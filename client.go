@@ -6573,11 +6573,13 @@ const (
 	EventMetadataResponseEventGroupsBlockModificationOfExistingResources             EventMetadataResponseEventGroups = "block_modification_of_existing_resources"
 	EventMetadataResponseEventGroupsCallDocumentAdded                                EventMetadataResponseEventGroups = "call_document_added"
 	EventMetadataResponseEventGroupsCallDocumentRemoved                              EventMetadataResponseEventGroups = "call_document_removed"
+	EventMetadataResponseEventGroupsChatAccessExplained                              EventMetadataResponseEventGroups = "chat_access_explained"
 	EventMetadataResponseEventGroupsChatFeedbackSubmitted                            EventMetadataResponseEventGroups = "chat_feedback_submitted"
 	EventMetadataResponseEventGroupsChatInjectionDetected                            EventMetadataResponseEventGroups = "chat_injection_detected"
 	EventMetadataResponseEventGroupsChatPiiDetected                                  EventMetadataResponseEventGroups = "chat_pii_detected"
 	EventMetadataResponseEventGroupsChatSessionAccessed                              EventMetadataResponseEventGroups = "chat_session_accessed"
 	EventMetadataResponseEventGroupsChatThreadAccessed                               EventMetadataResponseEventGroups = "chat_thread_accessed"
+	EventMetadataResponseEventGroupsChatUserFootprintViewed                          EventMetadataResponseEventGroups = "chat_user_footprint_viewed"
 	EventMetadataResponseEventGroupsCreateOfAffiliateByStaff                         EventMetadataResponseEventGroups = "create_of_affiliate_by_staff"
 	EventMetadataResponseEventGroupsCreateOfCreditByStaff                            EventMetadataResponseEventGroups = "create_of_credit_by_staff"
 	EventMetadataResponseEventGroupsCreateOfProjectCreditByStaff                     EventMetadataResponseEventGroups = "create_of_project_credit_by_staff"
@@ -7091,6 +7093,8 @@ func (e EventMetadataResponseEventGroups) Valid() bool {
 		return true
 	case EventMetadataResponseEventGroupsCallDocumentRemoved:
 		return true
+	case EventMetadataResponseEventGroupsChatAccessExplained:
+		return true
 	case EventMetadataResponseEventGroupsChatFeedbackSubmitted:
 		return true
 	case EventMetadataResponseEventGroupsChatInjectionDetected:
@@ -7100,6 +7104,8 @@ func (e EventMetadataResponseEventGroups) Valid() bool {
 	case EventMetadataResponseEventGroupsChatSessionAccessed:
 		return true
 	case EventMetadataResponseEventGroupsChatThreadAccessed:
+		return true
+	case EventMetadataResponseEventGroupsChatUserFootprintViewed:
 		return true
 	case EventMetadataResponseEventGroupsCreateOfAffiliateByStaff:
 		return true
@@ -8043,11 +8049,13 @@ const (
 	EventTypesEnumBlockModificationOfExistingResources             EventTypesEnum = "block_modification_of_existing_resources"
 	EventTypesEnumCallDocumentAdded                                EventTypesEnum = "call_document_added"
 	EventTypesEnumCallDocumentRemoved                              EventTypesEnum = "call_document_removed"
+	EventTypesEnumChatAccessExplained                              EventTypesEnum = "chat_access_explained"
 	EventTypesEnumChatFeedbackSubmitted                            EventTypesEnum = "chat_feedback_submitted"
 	EventTypesEnumChatInjectionDetected                            EventTypesEnum = "chat_injection_detected"
 	EventTypesEnumChatPiiDetected                                  EventTypesEnum = "chat_pii_detected"
 	EventTypesEnumChatSessionAccessed                              EventTypesEnum = "chat_session_accessed"
 	EventTypesEnumChatThreadAccessed                               EventTypesEnum = "chat_thread_accessed"
+	EventTypesEnumChatUserFootprintViewed                          EventTypesEnum = "chat_user_footprint_viewed"
 	EventTypesEnumCreateOfAffiliateByStaff                         EventTypesEnum = "create_of_affiliate_by_staff"
 	EventTypesEnumCreateOfCreditByStaff                            EventTypesEnum = "create_of_credit_by_staff"
 	EventTypesEnumCreateOfProjectCreditByStaff                     EventTypesEnum = "create_of_project_credit_by_staff"
@@ -8561,6 +8569,8 @@ func (e EventTypesEnum) Valid() bool {
 		return true
 	case EventTypesEnumCallDocumentRemoved:
 		return true
+	case EventTypesEnumChatAccessExplained:
+		return true
 	case EventTypesEnumChatFeedbackSubmitted:
 		return true
 	case EventTypesEnumChatInjectionDetected:
@@ -8570,6 +8580,8 @@ func (e EventTypesEnum) Valid() bool {
 	case EventTypesEnumChatSessionAccessed:
 		return true
 	case EventTypesEnumChatThreadAccessed:
+		return true
+	case EventTypesEnumChatUserFootprintViewed:
 		return true
 	case EventTypesEnumCreateOfAffiliateByStaff:
 		return true
@@ -35812,6 +35824,9 @@ type ChatRequestModeEnum string
 
 // ChatRequestRequest defines model for ChatRequestRequest.
 type ChatRequestRequest struct {
+	// ConfirmationToken The confirmation_token of a preview frame (vm_order with status='preview') the user confirmed, from the thread it was shown in. The server performs the previewed action itself, without the model, and streams its result; `input` is then ignored and stored as 'Create', and no token quota is used. Requires thread_uuid; not allowed with mode.
+	ConfirmationToken *string `json:"confirmation_token,omitempty"`
+
 	// EditMessageUuid UUID of the user message to edit. Required when mode='edit'.
 	EditMessageUuid *openapi_types.UUID `json:"edit_message_uuid,omitempty"`
 
@@ -35838,6 +35853,12 @@ type ChatResponse struct {
 	// CategoryUuid Category UUID filter hint. Present when k='resource_list'.
 	CategoryUuid *string `json:"category_uuid,omitempty"`
 
+	// ConfirmationExpiresAt When confirmation_token expires. Present with confirmation_token.
+	ConfirmationExpiresAt *time.Time `json:"confirmation_expires_at,omitempty"`
+
+	// ConfirmationToken Present in the live stream frame when k='vm_order' and status='preview', never in stored messages. Send it back as the stream request's confirmation_token, with the same thread_uuid, when the user confirms the preview; it is single-use and expires.
+	ConfirmationToken *string `json:"confirmation_token,omitempty"`
+
 	// Content Intro text or form instructions.
 	Content *string `json:"content,omitempty"`
 
@@ -35858,6 +35879,9 @@ type ChatResponse struct {
 
 	// Flavors Available flavor options [{name, cores, ram}]. Present when status='form'.
 	Flavors *[]interface{} `json:"flavors,omitempty"`
+
+	// HasUserData True when the VM gets a cloud-init script; show it prominently.
+	HasUserData *bool `json:"has_user_data,omitempty"`
 
 	// Image Image name.
 	Image *string `json:"image,omitempty"`
@@ -35880,6 +35904,9 @@ type ChatResponse struct {
 	// Network Network name (e.g. 'default'). Present when status='preview'.
 	Network *string `json:"network,omitempty"`
 
+	// Offering Offering the VM is ordered from.
+	Offering *string `json:"offering,omitempty"`
+
 	// Offerings Available offering options [{uuid, name}]. Present when status='offering_form'.
 	Offerings *[]interface{} `json:"offerings,omitempty"`
 
@@ -35889,6 +35916,15 @@ type ChatResponse struct {
 	// Organization Organization/customer name.
 	Organization *string `json:"organization,omitempty"`
 
+	// PreviewId Identifies a vm_order preview card, in the live frame and in stored messages; the success card of its order carries it too. Not a secret.
+	PreviewId *string `json:"preview_id,omitempty"`
+
+	// Price Plan price per period, e.g. '10.00 EUR per day', or 'No charge'.
+	Price *string `json:"price,omitempty"`
+
+	// PriceComponents Each priced plan component, e.g. 'Cores: 1.00 EUR per core'.
+	PriceComponents *[]string `json:"price_components,omitempty"`
+
 	// Project Project name.
 	Project *string `json:"project,omitempty"`
 
@@ -35897,6 +35933,9 @@ type ChatResponse struct {
 
 	// Projects Available project options [{name, organization, uuid}]. Present when status='project_form'.
 	Projects *[]interface{} `json:"projects,omitempty"`
+
+	// SecurityGroups Security group names attached to the VM.
+	SecurityGroups *[]string `json:"security_groups,omitempty"`
 
 	// SshKeyName SSH key name. Present when status='preview'.
 	SshKeyName *string `json:"ssh_key_name,omitempty"`
@@ -35912,6 +35951,12 @@ type ChatResponse struct {
 
 	// T Tag or language for dynamic blocks.
 	T *string `json:"t,omitempty"`
+
+	// UserData The full cloud-init script.
+	UserData *string `json:"user_data,omitempty"`
+
+	// UserDataExcerpt The start of the cloud-init script, ending in '…' when cut.
+	UserDataExcerpt *string `json:"user_data_excerpt,omitempty"`
 
 	// W PII detection warning message.
 	W *string `json:"w,omitempty"`
