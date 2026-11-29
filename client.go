@@ -32333,7 +32333,6 @@ type AuthResult struct {
 
 	// Message This message will be shown to user.
 	Message *string              `json:"message,omitempty"`
-	Phone   string               `json:"phone"`
 	State   *AuthResultStateEnum `json:"state,omitempty"`
 	Token   *string              `json:"token,omitempty"`
 	Uuid    *openapi_types.UUID  `json:"uuid,omitempty"`
@@ -32341,7 +32340,7 @@ type AuthResult struct {
 
 // AuthResultRequest defines model for AuthResultRequest.
 type AuthResultRequest struct {
-	Phone string `json:"phone"`
+	Phone *string `json:"phone,omitempty"`
 }
 
 // AuthResultStateEnum defines model for AuthResultStateEnum.
@@ -32942,8 +32941,6 @@ type BaseProviderPlan struct {
 
 // BaseProviderPlanRequest defines model for BaseProviderPlanRequest.
 type BaseProviderPlanRequest struct {
-	// Archived Forbids creation of new resources.
-	Archived    *bool   `json:"archived,omitempty"`
 	ArticleCode *string `json:"article_code,omitempty"`
 	BackendId   *string `json:"backend_id,omitempty"`
 
@@ -56568,7 +56565,6 @@ type PatchedCommentRequest struct {
 type PatchedComponentUserUsageLimitRequest struct {
 	Component *openapi_types.UUID `json:"component,omitempty"`
 	Limit     *string             `json:"limit,omitempty"`
-	Resource  *string             `json:"resource,omitempty"`
 	User      *string             `json:"user,omitempty"`
 }
 
@@ -56581,8 +56577,6 @@ type PatchedConflictOfInterestRequest struct {
 
 // PatchedCreateCustomerAffiliateRequest defines model for PatchedCreateCustomerAffiliateRequest.
 type PatchedCreateCustomerAffiliateRequest struct {
-	Affiliate  *string             `json:"affiliate,omitempty"`
-	Customer   *string             `json:"customer,omitempty"`
 	EndDate    *openapi_types.Date `json:"end_date,omitempty"`
 	FeePercent *string             `json:"fee_percent,omitempty"`
 	IsActive   *bool               `json:"is_active,omitempty"`
@@ -56592,7 +56586,6 @@ type PatchedCreateCustomerAffiliateRequest struct {
 // PatchedCreateCustomerCreditRequest defines model for PatchedCreateCustomerCreditRequest.
 type PatchedCreateCustomerCreditRequest struct {
 	ApplyAsMinimalConsumption *bool                        `json:"apply_as_minimal_consumption,omitempty"`
-	Customer                  *string                      `json:"customer,omitempty"`
 	EndDate                   *openapi_types.Date          `json:"end_date,omitempty"`
 	ExpectedConsumption       *string                      `json:"expected_consumption,omitempty"`
 	GraceCoefficient          *string                      `json:"grace_coefficient,omitempty"`
@@ -58474,8 +58467,6 @@ type PatchedProviderHelpdeskRequest struct {
 
 // PatchedProviderPlanDetailsRequest defines model for PatchedProviderPlanDetailsRequest.
 type PatchedProviderPlanDetailsRequest struct {
-	// Archived Forbids creation of new resources.
-	Archived    *bool   `json:"archived,omitempty"`
 	ArticleCode *string `json:"article_code,omitempty"`
 	BackendId   *string `json:"backend_id,omitempty"`
 
@@ -58856,7 +58847,6 @@ type PatchedReviewerPublicationRequest struct {
 type PatchedRobotAccountRequest struct {
 	Description     *string   `json:"description,omitempty"`
 	Keys            *[]string `json:"keys,omitempty"`
-	Resource        *string   `json:"resource,omitempty"`
 	ResponsibleUser *string   `json:"responsible_user,omitempty"`
 
 	// Type Type of the robot account.
@@ -63185,8 +63175,6 @@ type ProviderPlanDetails struct {
 
 // ProviderPlanDetailsRequest defines model for ProviderPlanDetailsRequest.
 type ProviderPlanDetailsRequest struct {
-	// Archived Forbids creation of new resources.
-	Archived    *bool   `json:"archived,omitempty"`
 	ArticleCode *string `json:"article_code,omitempty"`
 	BackendId   *string `json:"backend_id,omitempty"`
 
