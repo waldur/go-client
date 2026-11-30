@@ -13585,6 +13585,7 @@ const (
 	OfferingFieldEnumSlug                       OfferingFieldEnum = "slug"
 	OfferingFieldEnumSoftwareCatalogs           OfferingFieldEnum = "software_catalogs"
 	OfferingFieldEnumState                      OfferingFieldEnum = "state"
+	OfferingFieldEnumSupplierDetails            OfferingFieldEnum = "supplier_details"
 	OfferingFieldEnumTags                       OfferingFieldEnum = "tags"
 	OfferingFieldEnumThumbnail                  OfferingFieldEnum = "thumbnail"
 	OfferingFieldEnumTotalCost                  OfferingFieldEnum = "total_cost"
@@ -13758,6 +13759,8 @@ func (e OfferingFieldEnum) Valid() bool {
 	case OfferingFieldEnumSoftwareCatalogs:
 		return true
 	case OfferingFieldEnumState:
+		return true
+	case OfferingFieldEnumSupplierDetails:
 		return true
 	case OfferingFieldEnumTags:
 		return true
@@ -21807,6 +21810,7 @@ const (
 	PublicOfferingDetailsFieldEnumSlug                       PublicOfferingDetailsFieldEnum = "slug"
 	PublicOfferingDetailsFieldEnumSoftwareCatalogs           PublicOfferingDetailsFieldEnum = "software_catalogs"
 	PublicOfferingDetailsFieldEnumState                      PublicOfferingDetailsFieldEnum = "state"
+	PublicOfferingDetailsFieldEnumSupplierDetails            PublicOfferingDetailsFieldEnum = "supplier_details"
 	PublicOfferingDetailsFieldEnumTags                       PublicOfferingDetailsFieldEnum = "tags"
 	PublicOfferingDetailsFieldEnumThumbnail                  PublicOfferingDetailsFieldEnum = "thumbnail"
 	PublicOfferingDetailsFieldEnumTotalCost                  PublicOfferingDetailsFieldEnum = "total_cost"
@@ -21984,6 +21988,8 @@ func (e PublicOfferingDetailsFieldEnum) Valid() bool {
 	case PublicOfferingDetailsFieldEnumSoftwareCatalogs:
 		return true
 	case PublicOfferingDetailsFieldEnumState:
+		return true
+	case PublicOfferingDetailsFieldEnumSupplierDetails:
 		return true
 	case PublicOfferingDetailsFieldEnumTags:
 		return true
@@ -25294,6 +25300,7 @@ const (
 	ServiceProviderFieldEnumImage                ServiceProviderFieldEnum = "image"
 	ServiceProviderFieldEnumOfferingCount        ServiceProviderFieldEnum = "offering_count"
 	ServiceProviderFieldEnumOrganizationGroups   ServiceProviderFieldEnum = "organization_groups"
+	ServiceProviderFieldEnumShowSupplierDetails  ServiceProviderFieldEnum = "show_supplier_details"
 	ServiceProviderFieldEnumUrl                  ServiceProviderFieldEnum = "url"
 	ServiceProviderFieldEnumUuid                 ServiceProviderFieldEnum = "uuid"
 )
@@ -25332,6 +25339,8 @@ func (e ServiceProviderFieldEnum) Valid() bool {
 	case ServiceProviderFieldEnumOfferingCount:
 		return true
 	case ServiceProviderFieldEnumOrganizationGroups:
+		return true
+	case ServiceProviderFieldEnumShowSupplierDetails:
 		return true
 	case ServiceProviderFieldEnumUrl:
 		return true
@@ -40422,13 +40431,13 @@ type DailyOrderStats struct {
 	// Date Date of the statistics
 	Date openapi_types.Date `json:"date"`
 
-	// Revenue Revenue from create/update orders
+	// Revenue Revenue from create/update orders. A renewal counts its charge; a limit change of prepaid components quoted on the order counts its one-off prepaid charge (negative for a credit) plus the estimated change of the recurring cost of its other components.
 	Revenue *string `json:"revenue"`
 
 	// Total Total number of orders
 	Total int `json:"total"`
 
-	// TotalCost Total cost of orders
+	// TotalCost Total cost of orders. A renewal counts its charge; a limit change of prepaid components quoted on the order counts its one-off prepaid charge (negative for a credit) plus the estimated change of the recurring cost of its other components.
 	TotalCost *string `json:"total_cost"`
 }
 
@@ -49575,20 +49584,23 @@ type Offering struct {
 	Shared *bool `json:"shared,omitempty"`
 
 	// Slug URL-friendly identifier. Only editable by staff users.
-	Slug                *string                  `json:"slug,omitempty"`
-	SoftwareCatalogs    *[]NestedSoftwareCatalog `json:"software_catalogs,omitempty"`
-	State               *OfferingState           `json:"state,omitempty"`
-	Tags                *[]NestedTag             `json:"tags,omitempty"`
-	Thumbnail           *string                  `json:"thumbnail,omitempty"`
-	TotalCost           *int                     `json:"total_cost,omitempty"`
-	TotalCostEstimated  *int                     `json:"total_cost_estimated,omitempty"`
-	TotalCustomers      *int                     `json:"total_customers,omitempty"`
-	Type                *string                  `json:"type,omitempty"`
-	Url                 *string                  `json:"url,omitempty"`
-	UserHasConsent      *bool                    `json:"user_has_consent,omitempty"`
-	UserHasOfferingUser *bool                    `json:"user_has_offering_user,omitempty"`
-	Uuid                *openapi_types.UUID      `json:"uuid,omitempty"`
-	VendorDetails       *string                  `json:"vendor_details,omitempty"`
+	Slug             *string                  `json:"slug,omitempty"`
+	SoftwareCatalogs *[]NestedSoftwareCatalog `json:"software_catalogs,omitempty"`
+	State            *OfferingState           `json:"state,omitempty"`
+
+	// SupplierDetails The provider organization's contact details (name, address, phone, email, VAT and registration numbers, contact details), with only the fields that are set. The service provider chooses to show them to every signed-in user who can see its offerings; null when it does not, and for anonymous visitors.
+	SupplierDetails     *SupplierDetails    `json:"supplier_details,omitempty"`
+	Tags                *[]NestedTag        `json:"tags,omitempty"`
+	Thumbnail           *string             `json:"thumbnail,omitempty"`
+	TotalCost           *int                `json:"total_cost,omitempty"`
+	TotalCostEstimated  *int                `json:"total_cost_estimated,omitempty"`
+	TotalCustomers      *int                `json:"total_customers,omitempty"`
+	Type                *string             `json:"type,omitempty"`
+	Url                 *string             `json:"url,omitempty"`
+	UserHasConsent      *bool               `json:"user_has_consent,omitempty"`
+	UserHasOfferingUser *bool               `json:"user_has_offering_user,omitempty"`
+	Uuid                *openapi_types.UUID `json:"uuid,omitempty"`
+	VendorDetails       *string             `json:"vendor_details,omitempty"`
 }
 
 // Offering_Country Country code (ISO 3166-1 alpha-2)
@@ -55489,11 +55501,13 @@ type OrderDetails struct {
 	Limits                  *map[string]float64 `json:"limits,omitempty"`
 	MarketplaceResourceUuid *openapi_types.UUID `json:"marketplace_resource_uuid,omitempty"`
 	Modified                *time.Time          `json:"modified,omitempty"`
-	NewCostEstimate         *string             `json:"new_cost_estimate,omitempty"`
-	NewPlanBillingMode      *string             `json:"new_plan_billing_mode,omitempty"`
-	NewPlanName             *string             `json:"new_plan_name,omitempty"`
-	NewPlanUuid             *openapi_types.UUID `json:"new_plan_uuid,omitempty"`
-	Offering                *string             `json:"offering,omitempty"`
+
+	// NewCostEstimate Cost estimate for the new limits. For a renewal it is what the order charges. For a limit change of prepaid components quoted on the order (attributes.cost_lines) it is the one-off prepaid charge plus the estimated change of the recurring cost of the other components; old_cost_estimate is then 0.
+	NewCostEstimate    *string             `json:"new_cost_estimate,omitempty"`
+	NewPlanBillingMode *string             `json:"new_plan_billing_mode,omitempty"`
+	NewPlanName        *string             `json:"new_plan_name,omitempty"`
+	NewPlanUuid        *openapi_types.UUID `json:"new_plan_uuid,omitempty"`
+	Offering           *string             `json:"offering,omitempty"`
 
 	// OfferingBillable Purchase and usage is invoiced.
 	OfferingBillable    *bool   `json:"offering_billable,omitempty"`
@@ -55510,7 +55524,7 @@ type OrderDetails struct {
 	OfferingType      *string             `json:"offering_type,omitempty"`
 	OfferingUuid      *openapi_types.UUID `json:"offering_uuid,omitempty"`
 
-	// OldCostEstimate Cost estimate for the old limits, snapshotted when the order was created.
+	// OldCostEstimate Cost estimate for the old limits, snapshotted when the order was created. 0 for a limit change of prepaid components quoted on the order, whose new_cost_estimate is what it charges.
 	OldCostEstimate    *float64            `json:"old_cost_estimate,omitempty"`
 	OldPlanBillingMode *string             `json:"old_plan_billing_mode,omitempty"`
 	OldPlanName        *string             `json:"old_plan_name,omitempty"`
@@ -55818,10 +55832,10 @@ type OrderStatsSummary struct {
 	// Total Total number of orders
 	Total int `json:"total"`
 
-	// TotalCost Total cost of orders
+	// TotalCost Total cost of orders. A renewal counts its charge; a limit change of prepaid components quoted on the order counts its one-off prepaid charge (negative for a credit) plus the estimated change of the recurring cost of its other components.
 	TotalCost *string `json:"total_cost"`
 
-	// TotalRevenue Total revenue from create/update orders
+	// TotalRevenue Total revenue from create/update orders. A renewal counts its charge; a limit change of prepaid components quoted on the order counts its one-off prepaid charge (negative for a credit) plus the estimated change of the recurring cost of its other components.
 	TotalRevenue *string `json:"total_revenue"`
 }
 
@@ -59134,6 +59148,9 @@ type PatchedServiceProviderRequest struct {
 	Description         *string             `json:"description,omitempty"`
 	EnableNotifications *bool               `json:"enable_notifications,omitempty"`
 	Image               *openapi_types.File `json:"image,omitempty"`
+
+	// ShowSupplierDetails Show the provider organization's contact details (name, address, phone, email, VAT and registration numbers, contact details) to every signed-in user who can see its offerings.
+	ShowSupplierDetails *bool `json:"show_supplier_details,omitempty"`
 }
 
 // PatchedServiceProviderRequestForm defines model for PatchedServiceProviderRequestForm.
@@ -59146,6 +59163,9 @@ type PatchedServiceProviderRequestForm struct {
 	Description         *string             `json:"description,omitempty"`
 	EnableNotifications *bool               `json:"enable_notifications,omitempty"`
 	Image               *openapi_types.File `json:"image,omitempty"`
+
+	// ShowSupplierDetails Show the provider organization's contact details (name, address, phone, email, VAT and registration numbers, contact details) to every signed-in user who can see its offerings.
+	ShowSupplierDetails *bool `json:"show_supplier_details,omitempty"`
 }
 
 // PatchedServiceProviderRequestMultipart defines model for PatchedServiceProviderRequestMultipart.
@@ -59158,6 +59178,9 @@ type PatchedServiceProviderRequestMultipart struct {
 	Description         *string             `json:"description,omitempty"`
 	EnableNotifications *bool               `json:"enable_notifications,omitempty"`
 	Image               *openapi_types.File `json:"image,omitempty"`
+
+	// ShowSupplierDetails Show the provider organization's contact details (name, address, phone, email, VAT and registration numbers, contact details) to every signed-in user who can see its offerings.
+	ShowSupplierDetails *bool `json:"show_supplier_details,omitempty"`
 }
 
 // PatchedSlurmPeriodicUsagePolicyRequest defines model for PatchedSlurmPeriodicUsagePolicyRequest.
@@ -63920,20 +63943,23 @@ type PublicOfferingDetails struct {
 	Shared *bool `json:"shared,omitempty"`
 
 	// Slug URL-friendly identifier. Only editable by staff users.
-	Slug                *string                  `json:"slug,omitempty"`
-	SoftwareCatalogs    *[]NestedSoftwareCatalog `json:"software_catalogs,omitempty"`
-	State               *OfferingState           `json:"state,omitempty"`
-	Tags                *[]NestedTag             `json:"tags,omitempty"`
-	Thumbnail           *string                  `json:"thumbnail,omitempty"`
-	TotalCost           *int                     `json:"total_cost,omitempty"`
-	TotalCostEstimated  *int                     `json:"total_cost_estimated,omitempty"`
-	TotalCustomers      *int                     `json:"total_customers,omitempty"`
-	Type                *string                  `json:"type,omitempty"`
-	Url                 *string                  `json:"url,omitempty"`
-	UserHasConsent      *bool                    `json:"user_has_consent,omitempty"`
-	UserHasOfferingUser *bool                    `json:"user_has_offering_user,omitempty"`
-	Uuid                *openapi_types.UUID      `json:"uuid,omitempty"`
-	VendorDetails       *string                  `json:"vendor_details,omitempty"`
+	Slug             *string                  `json:"slug,omitempty"`
+	SoftwareCatalogs *[]NestedSoftwareCatalog `json:"software_catalogs,omitempty"`
+	State            *OfferingState           `json:"state,omitempty"`
+
+	// SupplierDetails The provider organization's contact details (name, address, phone, email, VAT and registration numbers, contact details), with only the fields that are set. The service provider chooses to show them to every signed-in user who can see its offerings; null when it does not, and for anonymous visitors.
+	SupplierDetails     *SupplierDetails    `json:"supplier_details,omitempty"`
+	Tags                *[]NestedTag        `json:"tags,omitempty"`
+	Thumbnail           *string             `json:"thumbnail,omitempty"`
+	TotalCost           *int                `json:"total_cost,omitempty"`
+	TotalCostEstimated  *int                `json:"total_cost_estimated,omitempty"`
+	TotalCustomers      *int                `json:"total_customers,omitempty"`
+	Type                *string             `json:"type,omitempty"`
+	Url                 *string             `json:"url,omitempty"`
+	UserHasConsent      *bool               `json:"user_has_consent,omitempty"`
+	UserHasOfferingUser *bool               `json:"user_has_offering_user,omitempty"`
+	Uuid                *openapi_types.UUID `json:"uuid,omitempty"`
+	VendorDetails       *string             `json:"vendor_details,omitempty"`
 }
 
 // PublicOfferingDetails_Country Country code (ISO 3166-1 alpha-2)
@@ -69866,8 +69892,11 @@ type ServiceProvider struct {
 	Image                *string              `json:"image,omitempty"`
 	OfferingCount        *int                 `json:"offering_count,omitempty"`
 	OrganizationGroups   *[]OrganizationGroup `json:"organization_groups,omitempty"`
-	Url                  *string              `json:"url,omitempty"`
-	Uuid                 *openapi_types.UUID  `json:"uuid,omitempty"`
+
+	// ShowSupplierDetails Show the provider organization's contact details (name, address, phone, email, VAT and registration numbers, contact details) to every signed-in user who can see its offerings.
+	ShowSupplierDetails *bool               `json:"show_supplier_details,omitempty"`
+	Url                 *string             `json:"url,omitempty"`
+	Uuid                *openapi_types.UUID `json:"uuid,omitempty"`
 }
 
 // ServiceProviderAccess defines model for ServiceProviderAccess.
@@ -70047,6 +70076,9 @@ type ServiceProviderRequest struct {
 	Description         *string             `json:"description,omitempty"`
 	EnableNotifications *bool               `json:"enable_notifications,omitempty"`
 	Image               *openapi_types.File `json:"image,omitempty"`
+
+	// ShowSupplierDetails Show the provider organization's contact details (name, address, phone, email, VAT and registration numbers, contact details) to every signed-in user who can see its offerings.
+	ShowSupplierDetails *bool `json:"show_supplier_details,omitempty"`
 }
 
 // ServiceProviderRequestForm defines model for ServiceProviderRequestForm.
@@ -70060,6 +70092,9 @@ type ServiceProviderRequestForm struct {
 	Description         *string             `json:"description,omitempty"`
 	EnableNotifications *bool               `json:"enable_notifications,omitempty"`
 	Image               *openapi_types.File `json:"image,omitempty"`
+
+	// ShowSupplierDetails Show the provider organization's contact details (name, address, phone, email, VAT and registration numbers, contact details) to every signed-in user who can see its offerings.
+	ShowSupplierDetails *bool `json:"show_supplier_details,omitempty"`
 }
 
 // ServiceProviderRequestMultipart defines model for ServiceProviderRequestMultipart.
@@ -70073,6 +70108,9 @@ type ServiceProviderRequestMultipart struct {
 	Description         *string             `json:"description,omitempty"`
 	EnableNotifications *bool               `json:"enable_notifications,omitempty"`
 	Image               *openapi_types.File `json:"image,omitempty"`
+
+	// ShowSupplierDetails Show the provider organization's contact details (name, address, phone, email, VAT and registration numbers, contact details) to every signed-in user who can see its offerings.
+	ShowSupplierDetails *bool `json:"show_supplier_details,omitempty"`
 }
 
 // ServiceProviderRevenues defines model for ServiceProviderRevenues.
@@ -71778,6 +71816,26 @@ type SuggestedReviewersActionRequest struct {
 type SuggestionRejectRequest struct {
 	// Reason Reason for rejecting the suggestion
 	Reason *string `json:"reason,omitempty"`
+}
+
+// SupplierDetails defines model for SupplierDetails.
+type SupplierDetails struct {
+	Address        *string              `json:"address,omitempty"`
+	City           *string              `json:"city,omitempty"`
+	ContactDetails *string              `json:"contact_details,omitempty"`
+	Country        *string              `json:"country,omitempty"`
+	Email          *openapi_types.Email `json:"email,omitempty"`
+	HouseNr        *string              `json:"house_nr,omitempty"`
+	Name           *string              `json:"name,omitempty"`
+	PhoneNumber    *string              `json:"phone_number,omitempty"`
+	Postal         *string              `json:"postal,omitempty"`
+
+	// RegistrationCode Company registration number
+	RegistrationCode *string `json:"registration_code,omitempty"`
+	Street           *string `json:"street,omitempty"`
+
+	// VatCode VAT number
+	VatCode *string `json:"vat_code,omitempty"`
 }
 
 // SupportStats defines model for SupportStats.
