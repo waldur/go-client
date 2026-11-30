@@ -13114,6 +13114,39 @@ func (e OPENPORTALMEMBERSHIPSYNCMODEEnum) Valid() bool {
 	}
 }
 
+// Defines values for OPERATORREPORTDAYOFWEEKEnum.
+const (
+	Friday    OPERATORREPORTDAYOFWEEKEnum = "friday"
+	Monday    OPERATORREPORTDAYOFWEEKEnum = "monday"
+	Saturday  OPERATORREPORTDAYOFWEEKEnum = "saturday"
+	Sunday    OPERATORREPORTDAYOFWEEKEnum = "sunday"
+	Thursday  OPERATORREPORTDAYOFWEEKEnum = "thursday"
+	Tuesday   OPERATORREPORTDAYOFWEEKEnum = "tuesday"
+	Wednesday OPERATORREPORTDAYOFWEEKEnum = "wednesday"
+)
+
+// Valid indicates whether the value is a known member of the OPERATORREPORTDAYOFWEEKEnum enum.
+func (e OPERATORREPORTDAYOFWEEKEnum) Valid() bool {
+	switch e {
+	case Friday:
+		return true
+	case Monday:
+		return true
+	case Saturday:
+		return true
+	case Sunday:
+		return true
+	case Thursday:
+		return true
+	case Tuesday:
+		return true
+	case Wednesday:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for ObservableObjectTypeEnum.
 const (
 	ObservableObjectTypeEnumCall                         ObservableObjectTypeEnum = "call"
@@ -37293,6 +37326,9 @@ type ConstanceSettings struct {
 	OPENPORTALMEMBERSHIPSYNCMODE                     *OPENPORTALMEMBERSHIPSYNCMODEEnum                                `json:"OPENPORTAL_MEMBERSHIP_SYNC_MODE,omitempty"`
 	OPENSTACKLOGCALLSENABLED                         *bool                                                            `json:"OPENSTACK_LOG_CALLS_ENABLED,omitempty"`
 	OPENSTACKLOGCALLSTHRESHOLDMS                     *int                                                             `json:"OPENSTACK_LOG_CALLS_THRESHOLD_MS,omitempty"`
+	OPERATORREPORTDAYOFWEEK                          *OPERATORREPORTDAYOFWEEKEnum                                     `json:"OPERATOR_REPORT_DAY_OF_WEEK,omitempty"`
+	OPERATORREPORTEMAILS                             *string                                                          `json:"OPERATOR_REPORT_EMAILS,omitempty"`
+	OPERATORREPORTMAXEMAILSIZEMB                     *int                                                             `json:"OPERATOR_REPORT_MAX_EMAIL_SIZE_MB,omitempty"`
 	ORCIDAPIURL                                      *string                                                          `json:"ORCID_API_URL,omitempty"`
 	ORCIDAUTHURL                                     *string                                                          `json:"ORCID_AUTH_URL,omitempty"`
 	ORCIDCLIENTID                                    *string                                                          `json:"ORCID_CLIENT_ID,omitempty"`
@@ -37749,6 +37785,9 @@ type ConstanceSettingsRequest struct {
 	OPENPORTALMEMBERSHIPSYNCMODE                     *OPENPORTALMEMBERSHIPSYNCMODEEnum                                       `json:"OPENPORTAL_MEMBERSHIP_SYNC_MODE,omitempty"`
 	OPENSTACKLOGCALLSENABLED                         *bool                                                                   `json:"OPENSTACK_LOG_CALLS_ENABLED,omitempty"`
 	OPENSTACKLOGCALLSTHRESHOLDMS                     *int                                                                    `json:"OPENSTACK_LOG_CALLS_THRESHOLD_MS,omitempty"`
+	OPERATORREPORTDAYOFWEEK                          *OPERATORREPORTDAYOFWEEKEnum                                            `json:"OPERATOR_REPORT_DAY_OF_WEEK,omitempty"`
+	OPERATORREPORTEMAILS                             *string                                                                 `json:"OPERATOR_REPORT_EMAILS,omitempty"`
+	OPERATORREPORTMAXEMAILSIZEMB                     *int                                                                    `json:"OPERATOR_REPORT_MAX_EMAIL_SIZE_MB,omitempty"`
 	ORCIDAPIURL                                      *string                                                                 `json:"ORCID_API_URL,omitempty"`
 	ORCIDAUTHURL                                     *string                                                                 `json:"ORCID_AUTH_URL,omitempty"`
 	ORCIDCLIENTID                                    *string                                                                 `json:"ORCID_CLIENT_ID,omitempty"`
@@ -38205,6 +38244,9 @@ type ConstanceSettingsRequestForm struct {
 	OPENPORTALMEMBERSHIPSYNCMODE                     *OPENPORTALMEMBERSHIPSYNCMODEEnum                                           `json:"OPENPORTAL_MEMBERSHIP_SYNC_MODE,omitempty"`
 	OPENSTACKLOGCALLSENABLED                         *bool                                                                       `json:"OPENSTACK_LOG_CALLS_ENABLED,omitempty"`
 	OPENSTACKLOGCALLSTHRESHOLDMS                     *int                                                                        `json:"OPENSTACK_LOG_CALLS_THRESHOLD_MS,omitempty"`
+	OPERATORREPORTDAYOFWEEK                          *OPERATORREPORTDAYOFWEEKEnum                                                `json:"OPERATOR_REPORT_DAY_OF_WEEK,omitempty"`
+	OPERATORREPORTEMAILS                             *string                                                                     `json:"OPERATOR_REPORT_EMAILS,omitempty"`
+	OPERATORREPORTMAXEMAILSIZEMB                     *int                                                                        `json:"OPERATOR_REPORT_MAX_EMAIL_SIZE_MB,omitempty"`
 	ORCIDAPIURL                                      *string                                                                     `json:"ORCID_API_URL,omitempty"`
 	ORCIDAUTHURL                                     *string                                                                     `json:"ORCID_AUTH_URL,omitempty"`
 	ORCIDCLIENTID                                    *string                                                                     `json:"ORCID_CLIENT_ID,omitempty"`
@@ -38661,6 +38703,9 @@ type ConstanceSettingsRequestMultipart struct {
 	OPENPORTALMEMBERSHIPSYNCMODE                     *OPENPORTALMEMBERSHIPSYNCMODEEnum                                                `json:"OPENPORTAL_MEMBERSHIP_SYNC_MODE,omitempty"`
 	OPENSTACKLOGCALLSENABLED                         *bool                                                                            `json:"OPENSTACK_LOG_CALLS_ENABLED,omitempty"`
 	OPENSTACKLOGCALLSTHRESHOLDMS                     *int                                                                             `json:"OPENSTACK_LOG_CALLS_THRESHOLD_MS,omitempty"`
+	OPERATORREPORTDAYOFWEEK                          *OPERATORREPORTDAYOFWEEKEnum                                                     `json:"OPERATOR_REPORT_DAY_OF_WEEK,omitempty"`
+	OPERATORREPORTEMAILS                             *string                                                                          `json:"OPERATOR_REPORT_EMAILS,omitempty"`
+	OPERATORREPORTMAXEMAILSIZEMB                     *int                                                                             `json:"OPERATOR_REPORT_MAX_EMAIL_SIZE_MB,omitempty"`
 	ORCIDAPIURL                                      *string                                                                          `json:"ORCID_API_URL,omitempty"`
 	ORCIDAUTHURL                                     *string                                                                          `json:"ORCID_AUTH_URL,omitempty"`
 	ORCIDCLIENTID                                    *string                                                                          `json:"ORCID_CLIENT_ID,omitempty"`
@@ -47155,6 +47200,9 @@ type MergedPluginOptions struct {
 	// HomedirPrefix Prefix of each account's home directory; the username follows.
 	HomedirPrefix *string `json:"homedir_prefix,omitempty"`
 
+	// IncludePurchaseOrdersInOperatorReport If set to True, the weekly operator report lists this offering's orders with a purchase order and attaches the documents. Only staff can change this option.
+	IncludePurchaseOrdersInOperatorReport *bool `json:"include_purchase_orders_in_operator_report,omitempty"`
+
 	// InstanceMetrics Instance and volume metrics shown to projects; empty shows all of them.
 	InstanceMetrics *[]InstanceMetricsEnum `json:"instance_metrics,omitempty"`
 
@@ -47565,6 +47613,9 @@ type MergedPluginOptionsRequest struct {
 
 	// HomedirPrefix Prefix of each account's home directory; the username follows.
 	HomedirPrefix *string `json:"homedir_prefix,omitempty"`
+
+	// IncludePurchaseOrdersInOperatorReport If set to True, the weekly operator report lists this offering's orders with a purchase order and attaches the documents. Only staff can change this option.
+	IncludePurchaseOrdersInOperatorReport *bool `json:"include_purchase_orders_in_operator_report,omitempty"`
 
 	// InstanceMetrics Instance and volume metrics shown to projects; empty shows all of them.
 	InstanceMetrics *[]InstanceMetricsEnum `json:"instance_metrics,omitempty"`
@@ -49326,6 +49377,9 @@ type NullEnum = interface{}
 
 // OPENPORTALMEMBERSHIPSYNCMODEEnum defines model for OPENPORTALMEMBERSHIPSYNCMODEEnum.
 type OPENPORTALMEMBERSHIPSYNCMODEEnum string
+
+// OPERATORREPORTDAYOFWEEKEnum defines model for OPERATORREPORTDAYOFWEEKEnum.
+type OPERATORREPORTDAYOFWEEKEnum string
 
 // ObservableObjectTypeEnum defines model for ObservableObjectTypeEnum.
 type ObservableObjectTypeEnum string
