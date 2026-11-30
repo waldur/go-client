@@ -11713,6 +11713,24 @@ func (e LikertScaleLengthEnum) Valid() bool {
 	}
 }
 
+// Defines values for LimitDecreasePolicyEnum.
+const (
+	LimitDecreasePolicyEnumCredit          LimitDecreasePolicyEnum = "credit"
+	LimitDecreasePolicyEnumStretchPaidTerm LimitDecreasePolicyEnum = "stretch_paid_term"
+)
+
+// Valid indicates whether the value is a known member of the LimitDecreasePolicyEnum enum.
+func (e LimitDecreasePolicyEnum) Valid() bool {
+	switch e {
+	case LimitDecreasePolicyEnumCredit:
+		return true
+	case LimitDecreasePolicyEnumStretchPaidTerm:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for LimitPeriodEnum.
 const (
 	LimitPeriodEnumAnnual    LimitPeriodEnum = "annual"
@@ -45870,6 +45888,58 @@ type LifecycleStateEnum string
 // LikertScaleLengthEnum defines model for LikertScaleLengthEnum.
 type LikertScaleLengthEnum int
 
+// LimitChangeEstimateLine defines model for LimitChangeEstimateLine.
+type LimitChangeEstimateLine struct {
+	ComponentName string  `json:"component_name"`
+	ComponentType string  `json:"component_type"`
+	CurrentLimit  float64 `json:"current_limit"`
+
+	// DiscountDeferred A volume discount may apply on the invoice that cannot be priced now, because it is aggregated over the organization's resources.
+	DiscountDeferred bool   `json:"discount_deferred"`
+	DiscountPercent  string `json:"discount_percent"`
+
+	// DiscountTotal The volume discount on this line, with the line's sign.
+	DiscountTotal string `json:"discount_total"`
+	MeasuredUnit  string `json:"measured_unit"`
+
+	// Months The months left of the term, a partial month counted as a whole one.
+	Months      int                `json:"months"`
+	NewLimit    float64            `json:"new_limit"`
+	PeriodEnd   openapi_types.Date `json:"period_end"`
+	PeriodStart openapi_types.Date `json:"period_start"`
+
+	// Quantity The units charged: the limit difference x months.
+	Quantity string `json:"quantity"`
+
+	// Total The line's price before any volume discount; negative for a credit.
+	Total string `json:"total"`
+
+	// UnitPrice The plan's price per unit per month.
+	UnitPrice string `json:"unit_price"`
+}
+
+// LimitChangeEstimateRequestRequest defines model for LimitChangeEstimateRequestRequest.
+type LimitChangeEstimateRequestRequest struct {
+	Limits map[string]float64 `json:"limits"`
+}
+
+// LimitChangeEstimateResponse defines model for LimitChangeEstimateResponse.
+type LimitChangeEstimateResponse struct {
+	DiscountTotal string                    `json:"discount_total"`
+	EndDate       *openapi_types.Date       `json:"end_date"`
+	Lines         []LimitChangeEstimateLine `json:"lines"`
+
+	// NewEndDate The end date after the change: later than end_date when the offering moves the end date out for a lowered limit instead of crediting it.
+	NewEndDate      *openapi_types.Date `json:"new_end_date"`
+	RemainingMonths int                 `json:"remaining_months"`
+
+	// Total What the limit change is charged now, less known discounts; negative for a credit.
+	Total string `json:"total"`
+}
+
+// LimitDecreasePolicyEnum defines model for LimitDecreasePolicyEnum.
+type LimitDecreasePolicyEnum string
+
 // LimitPeriodEnum defines model for LimitPeriodEnum.
 type LimitPeriodEnum string
 
@@ -47221,6 +47291,9 @@ type MergedPluginOptions struct {
 	// LbaasEnabled If True, Octavia LBaaS (load balancers) is intended to be available for tenants from this offering.
 	LbaasEnabled *bool `json:"lbaas_enabled,omitempty"`
 
+	// LimitDecreasePolicy What lowering a prepaid limit outside a renewal does with the value already paid for the rest of the term: 'credit' (the difference is credited for the months left, default) or 'stretch_paid_term' (nothing is credited and the end date moves out: the days left x the old limit / the new limit, from the day the new limits apply, at most by the components' maximum renewal duration). Staff only.
+	LimitDecreasePolicy *MergedPluginOptions_LimitDecreasePolicy `json:"limit_decrease_policy,omitempty"`
+
 	// LoginShell Login shell assigned to GLAuth/LDAP accounts.
 	LoginShell *string `json:"login_shell,omitempty"`
 
@@ -47432,6 +47505,11 @@ type MergedPluginOptions_ActionOnUsageLimit struct {
 	union json.RawMessage
 }
 
+// MergedPluginOptions_LimitDecreasePolicy What lowering a prepaid limit outside a renewal does with the value already paid for the rest of the term: 'credit' (the difference is credited for the months left, default) or 'stretch_paid_term' (nothing is credited and the end date moves out: the days left x the old limit / the new limit, from the day the new limits apply, at most by the components' maximum renewal duration). Staff only.
+type MergedPluginOptions_LimitDecreasePolicy struct {
+	union json.RawMessage
+}
+
 // MergedPluginOptions_RenewalLimitDecreasePolicy What a renewal that only lowers prepaid limits does with the value already paid for the rest of the current term: 'no_credit' (the lower limits apply at once and the extension starts at the current end date, default) or 'stretch_paid_term' (the value is spread over the lower limits, so the paid-up period lasts longer, and the extension starts when it runs out). Neither refunds or credits anything.
 type MergedPluginOptions_RenewalLimitDecreasePolicy struct {
 	union json.RawMessage
@@ -47634,6 +47712,9 @@ type MergedPluginOptionsRequest struct {
 
 	// LbaasEnabled If True, Octavia LBaaS (load balancers) is intended to be available for tenants from this offering.
 	LbaasEnabled *bool `json:"lbaas_enabled,omitempty"`
+
+	// LimitDecreasePolicy What lowering a prepaid limit outside a renewal does with the value already paid for the rest of the term: 'credit' (the difference is credited for the months left, default) or 'stretch_paid_term' (nothing is credited and the end date moves out: the days left x the old limit / the new limit, from the day the new limits apply, at most by the components' maximum renewal duration). Staff only.
+	LimitDecreasePolicy *MergedPluginOptionsRequest_LimitDecreasePolicy `json:"limit_decrease_policy,omitempty"`
 
 	// LoginShell Login shell assigned to GLAuth/LDAP accounts.
 	LoginShell *string `json:"login_shell,omitempty"`
@@ -47843,6 +47924,11 @@ type MergedPluginOptionsRequest_AccountScope struct {
 
 // MergedPluginOptionsRequest_ActionOnUsageLimit If set to 'pause' or 'downscale', resources are automatically paused or downscaled when reported usage in the current period reaches a component's limit_amount, and the restriction is lifted when usage drops below the limit again (e.g. a new billing period or a raised limit).
 type MergedPluginOptionsRequest_ActionOnUsageLimit struct {
+	union json.RawMessage
+}
+
+// MergedPluginOptionsRequest_LimitDecreasePolicy What lowering a prepaid limit outside a renewal does with the value already paid for the rest of the term: 'credit' (the difference is credited for the months left, default) or 'stretch_paid_term' (nothing is credited and the end date moves out: the days left x the old limit / the new limit, from the day the new limits apply, at most by the components' maximum renewal duration). Staff only.
+type MergedPluginOptionsRequest_LimitDecreasePolicy struct {
 	union json.RawMessage
 }
 
@@ -107795,6 +107881,9 @@ type MarketplaceResourcesAdjustDatesJSONRequestBody = AdjustResourceDatesRequest
 // MarketplaceResourcesDeleteUserJSONRequestBody defines body for MarketplaceResourcesDeleteUser for application/json ContentType.
 type MarketplaceResourcesDeleteUserJSONRequestBody = UserRoleDeleteRequest
 
+// MarketplaceResourcesEstimateLimitChangeJSONRequestBody defines body for MarketplaceResourcesEstimateLimitChange for application/json ContentType.
+type MarketplaceResourcesEstimateLimitChangeJSONRequestBody = LimitChangeEstimateRequestRequest
+
 // MarketplaceResourcesEstimateRenewalJSONRequestBody defines body for MarketplaceResourcesEstimateRenewal for application/json ContentType.
 type MarketplaceResourcesEstimateRenewalJSONRequestBody = RenewalEstimateRequestRequest
 
@@ -117958,6 +118047,68 @@ func (t *MergedPluginOptions_ActionOnUsageLimit) UnmarshalJSON(b []byte) error {
 	return err
 }
 
+// AsLimitDecreasePolicyEnum returns the union data inside the MergedPluginOptions_LimitDecreasePolicy as a LimitDecreasePolicyEnum
+func (t MergedPluginOptions_LimitDecreasePolicy) AsLimitDecreasePolicyEnum() (LimitDecreasePolicyEnum, error) {
+	var body LimitDecreasePolicyEnum
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromLimitDecreasePolicyEnum overwrites any union data inside the MergedPluginOptions_LimitDecreasePolicy as the provided LimitDecreasePolicyEnum
+func (t *MergedPluginOptions_LimitDecreasePolicy) FromLimitDecreasePolicyEnum(v LimitDecreasePolicyEnum) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeLimitDecreasePolicyEnum performs a merge with any union data inside the MergedPluginOptions_LimitDecreasePolicy, using the provided LimitDecreasePolicyEnum
+func (t *MergedPluginOptions_LimitDecreasePolicy) MergeLimitDecreasePolicyEnum(v LimitDecreasePolicyEnum) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsNullEnum returns the union data inside the MergedPluginOptions_LimitDecreasePolicy as a NullEnum
+func (t MergedPluginOptions_LimitDecreasePolicy) AsNullEnum() (NullEnum, error) {
+	var body NullEnum
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromNullEnum overwrites any union data inside the MergedPluginOptions_LimitDecreasePolicy as the provided NullEnum
+func (t *MergedPluginOptions_LimitDecreasePolicy) FromNullEnum(v NullEnum) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeNullEnum performs a merge with any union data inside the MergedPluginOptions_LimitDecreasePolicy, using the provided NullEnum
+func (t *MergedPluginOptions_LimitDecreasePolicy) MergeNullEnum(v NullEnum) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t MergedPluginOptions_LimitDecreasePolicy) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *MergedPluginOptions_LimitDecreasePolicy) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
 // AsRenewalLimitDecreasePolicyEnum returns the union data inside the MergedPluginOptions_RenewalLimitDecreasePolicy as a RenewalLimitDecreasePolicyEnum
 func (t MergedPluginOptions_RenewalLimitDecreasePolicy) AsRenewalLimitDecreasePolicyEnum() (RenewalLimitDecreasePolicyEnum, error) {
 	var body RenewalLimitDecreasePolicyEnum
@@ -118378,6 +118529,68 @@ func (t MergedPluginOptionsRequest_ActionOnUsageLimit) MarshalJSON() ([]byte, er
 }
 
 func (t *MergedPluginOptionsRequest_ActionOnUsageLimit) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsLimitDecreasePolicyEnum returns the union data inside the MergedPluginOptionsRequest_LimitDecreasePolicy as a LimitDecreasePolicyEnum
+func (t MergedPluginOptionsRequest_LimitDecreasePolicy) AsLimitDecreasePolicyEnum() (LimitDecreasePolicyEnum, error) {
+	var body LimitDecreasePolicyEnum
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromLimitDecreasePolicyEnum overwrites any union data inside the MergedPluginOptionsRequest_LimitDecreasePolicy as the provided LimitDecreasePolicyEnum
+func (t *MergedPluginOptionsRequest_LimitDecreasePolicy) FromLimitDecreasePolicyEnum(v LimitDecreasePolicyEnum) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeLimitDecreasePolicyEnum performs a merge with any union data inside the MergedPluginOptionsRequest_LimitDecreasePolicy, using the provided LimitDecreasePolicyEnum
+func (t *MergedPluginOptionsRequest_LimitDecreasePolicy) MergeLimitDecreasePolicyEnum(v LimitDecreasePolicyEnum) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsNullEnum returns the union data inside the MergedPluginOptionsRequest_LimitDecreasePolicy as a NullEnum
+func (t MergedPluginOptionsRequest_LimitDecreasePolicy) AsNullEnum() (NullEnum, error) {
+	var body NullEnum
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromNullEnum overwrites any union data inside the MergedPluginOptionsRequest_LimitDecreasePolicy as the provided NullEnum
+func (t *MergedPluginOptionsRequest_LimitDecreasePolicy) FromNullEnum(v NullEnum) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeNullEnum performs a merge with any union data inside the MergedPluginOptionsRequest_LimitDecreasePolicy, using the provided NullEnum
+func (t *MergedPluginOptionsRequest_LimitDecreasePolicy) MergeNullEnum(v NullEnum) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t MergedPluginOptionsRequest_LimitDecreasePolicy) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *MergedPluginOptionsRequest_LimitDecreasePolicy) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
@@ -142394,6 +142607,24 @@ type ClientInterface interface {
 	//
 	// Corresponds with GET /api/marketplace-resources/{uuid}/details/ (the `MarketplaceResourcesDetailsRetrieve` operationId).
 	MarketplaceResourcesDetailsRetrieve(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// MarketplaceResourcesEstimateLimitChangeWithBody Estimate the charge for a prepaid limit change
+	//
+	// Prices a change of a prepaid resource's limits outside a renewal as the invoice will: the difference for the months left of the term, with the volume discount known now. A lower limit is a credit.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/marketplace-resources/{uuid}/estimate_limit_change/ (the `MarketplaceResourcesEstimateLimitChange` operationId).
+	MarketplaceResourcesEstimateLimitChangeWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// MarketplaceResourcesEstimateLimitChange Estimate the charge for a prepaid limit change
+	//
+	// Prices a change of a prepaid resource's limits outside a renewal as the invoice will: the difference for the months left of the term, with the volume discount known now. A lower limit is a credit.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/marketplace-resources/{uuid}/estimate_limit_change/ (the `MarketplaceResourcesEstimateLimitChange` operationId).
+	MarketplaceResourcesEstimateLimitChange(ctx context.Context, uuid openapi_types.UUID, body MarketplaceResourcesEstimateLimitChangeJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// MarketplaceResourcesEstimateRenewalWithBody Estimate renewal cost breakdown
 	//
@@ -187778,6 +188009,44 @@ func (c *Client) MarketplaceResourcesDeleteUser(ctx context.Context, uuid openap
 // Corresponds with GET /api/marketplace-resources/{uuid}/details/ (the `MarketplaceResourcesDetailsRetrieve` operationId).
 func (c *Client) MarketplaceResourcesDetailsRetrieve(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewMarketplaceResourcesDetailsRetrieveRequest(c.Server, uuid)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// MarketplaceResourcesEstimateLimitChangeWithBody Estimate the charge for a prepaid limit change
+//
+// Prices a change of a prepaid resource's limits outside a renewal as the invoice will: the difference for the months left of the term, with the volume discount known now. A lower limit is a credit.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/marketplace-resources/{uuid}/estimate_limit_change/ (the `MarketplaceResourcesEstimateLimitChange` operationId).
+func (c *Client) MarketplaceResourcesEstimateLimitChangeWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewMarketplaceResourcesEstimateLimitChangeRequestWithBody(c.Server, uuid, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// MarketplaceResourcesEstimateLimitChange Estimate the charge for a prepaid limit change
+//
+// Prices a change of a prepaid resource's limits outside a renewal as the invoice will: the difference for the months left of the term, with the volume discount known now. A lower limit is a credit.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/marketplace-resources/{uuid}/estimate_limit_change/ (the `MarketplaceResourcesEstimateLimitChange` operationId).
+func (c *Client) MarketplaceResourcesEstimateLimitChange(ctx context.Context, uuid openapi_types.UUID, body MarketplaceResourcesEstimateLimitChangeJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewMarketplaceResourcesEstimateLimitChangeRequest(c.Server, uuid, body)
 	if err != nil {
 		return nil, err
 	}
@@ -337148,6 +337417,53 @@ func NewMarketplaceResourcesDetailsRetrieveRequest(server string, uuid openapi_t
 	if err != nil {
 		return nil, err
 	}
+
+	return req, nil
+}
+
+// NewMarketplaceResourcesEstimateLimitChangeRequest calls the generic MarketplaceResourcesEstimateLimitChange builder with application/json body
+func NewMarketplaceResourcesEstimateLimitChangeRequest(server string, uuid openapi_types.UUID, body MarketplaceResourcesEstimateLimitChangeJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewMarketplaceResourcesEstimateLimitChangeRequestWithBody(server, uuid, "application/json", bodyReader)
+}
+
+// NewMarketplaceResourcesEstimateLimitChangeRequestWithBody constructs an http.Request for the MarketplaceResourcesEstimateLimitChange method, with any body, and a specified content type
+func NewMarketplaceResourcesEstimateLimitChangeRequestWithBody(server string, uuid openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/marketplace-resources/%s/estimate_limit_change/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
 
 	return req, nil
 }
@@ -499250,6 +499566,24 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /api/marketplace-resources/{uuid}/details/ (the `MarketplaceResourcesDetailsRetrieve` operationId).
 	MarketplaceResourcesDetailsRetrieveWithResponse(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*MarketplaceResourcesDetailsRetrieveResponse, error)
 
+	// MarketplaceResourcesEstimateLimitChangeWithBodyWithResponse Estimate the charge for a prepaid limit change
+	//
+	// Prices a change of a prepaid resource's limits outside a renewal as the invoice will: the difference for the months left of the term, with the volume discount known now. A lower limit is a credit.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/marketplace-resources/{uuid}/estimate_limit_change/ (the `MarketplaceResourcesEstimateLimitChange` operationId).
+	MarketplaceResourcesEstimateLimitChangeWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*MarketplaceResourcesEstimateLimitChangeResponse, error)
+
+	// MarketplaceResourcesEstimateLimitChangeWithResponse Estimate the charge for a prepaid limit change
+	//
+	// Prices a change of a prepaid resource's limits outside a renewal as the invoice will: the difference for the months left of the term, with the volume discount known now. A lower limit is a credit.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/marketplace-resources/{uuid}/estimate_limit_change/ (the `MarketplaceResourcesEstimateLimitChange` operationId).
+	MarketplaceResourcesEstimateLimitChangeWithResponse(ctx context.Context, uuid openapi_types.UUID, body MarketplaceResourcesEstimateLimitChangeJSONRequestBody, reqEditors ...RequestEditorFn) (*MarketplaceResourcesEstimateLimitChangeResponse, error)
+
 	// MarketplaceResourcesEstimateRenewalWithBodyWithResponse Estimate renewal cost breakdown
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
@@ -573191,6 +573525,47 @@ func (r MarketplaceResourcesDetailsRetrieveResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r MarketplaceResourcesDetailsRetrieveResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type MarketplaceResourcesEstimateLimitChangeResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *LimitChangeEstimateResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r MarketplaceResourcesEstimateLimitChangeResponse) GetJSON200() *LimitChangeEstimateResponse {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r MarketplaceResourcesEstimateLimitChangeResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r MarketplaceResourcesEstimateLimitChangeResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r MarketplaceResourcesEstimateLimitChangeResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r MarketplaceResourcesEstimateLimitChangeResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -673766,6 +674141,36 @@ func (c *ClientWithResponses) MarketplaceResourcesDetailsRetrieveWithResponse(ct
 	return ParseMarketplaceResourcesDetailsRetrieveResponse(rsp)
 }
 
+// MarketplaceResourcesEstimateLimitChangeWithBodyWithResponse Estimate the charge for a prepaid limit change
+//
+// Prices a change of a prepaid resource's limits outside a renewal as the invoice will: the difference for the months left of the term, with the volume discount known now. A lower limit is a credit.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/marketplace-resources/{uuid}/estimate_limit_change/ (the `MarketplaceResourcesEstimateLimitChange` operationId).
+func (c *ClientWithResponses) MarketplaceResourcesEstimateLimitChangeWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*MarketplaceResourcesEstimateLimitChangeResponse, error) {
+	rsp, err := c.MarketplaceResourcesEstimateLimitChangeWithBody(ctx, uuid, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseMarketplaceResourcesEstimateLimitChangeResponse(rsp)
+}
+
+// MarketplaceResourcesEstimateLimitChangeWithResponse Estimate the charge for a prepaid limit change
+//
+// Prices a change of a prepaid resource's limits outside a renewal as the invoice will: the difference for the months left of the term, with the volume discount known now. A lower limit is a credit.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/marketplace-resources/{uuid}/estimate_limit_change/ (the `MarketplaceResourcesEstimateLimitChange` operationId).
+func (c *ClientWithResponses) MarketplaceResourcesEstimateLimitChangeWithResponse(ctx context.Context, uuid openapi_types.UUID, body MarketplaceResourcesEstimateLimitChangeJSONRequestBody, reqEditors ...RequestEditorFn) (*MarketplaceResourcesEstimateLimitChangeResponse, error) {
+	rsp, err := c.MarketplaceResourcesEstimateLimitChange(ctx, uuid, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseMarketplaceResourcesEstimateLimitChangeResponse(rsp)
+}
+
 // MarketplaceResourcesEstimateRenewalWithBodyWithResponse Estimate renewal cost breakdown
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
@@ -741981,6 +742386,32 @@ func ParseMarketplaceResourcesDetailsRetrieveResponse(rsp *http.Response) (*Mark
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest map[string]interface{}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseMarketplaceResourcesEstimateLimitChangeResponse parses an HTTP response from a MarketplaceResourcesEstimateLimitChangeWithResponse call
+func ParseMarketplaceResourcesEstimateLimitChangeResponse(rsp *http.Response) (*MarketplaceResourcesEstimateLimitChangeResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &MarketplaceResourcesEstimateLimitChangeResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest LimitChangeEstimateResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
