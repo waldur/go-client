@@ -55432,8 +55432,12 @@ type OptionDefaultConfigs struct {
 	MaxLength *int `json:"max_length,omitempty"`
 
 	// MinLength 1 when omitted.
-	MinLength          *int `json:"min_length,omitempty"`
+	MinLength *int `json:"min_length,omitempty"`
+
+	// MinimalWorkerRamGb Smallest RAM, in GB, of a flavor for worker and combined worker + storage node groups.
 	MinimalWorkerRamGb *int `json:"minimal_worker_ram_gb,omitempty"`
+
+	// MinimalWorkerVcpus Smallest vCPU count of a flavor for worker and combined worker + storage node groups.
 	MinimalWorkerVcpus *int `json:"minimal_worker_vcpus,omitempty"`
 
 	// Multiline Whether the secret may span lines, such as a PEM key or a kubeconfig. Off when omitted.
@@ -55532,8 +55536,12 @@ type OptionDefaultConfigsRequest struct {
 	MaxLength *int `json:"max_length,omitempty"`
 
 	// MinLength 1 when omitted.
-	MinLength          *int `json:"min_length,omitempty"`
+	MinLength *int `json:"min_length,omitempty"`
+
+	// MinimalWorkerRamGb Smallest RAM, in GB, of a flavor for worker and combined worker + storage node groups.
 	MinimalWorkerRamGb *int `json:"minimal_worker_ram_gb,omitempty"`
+
+	// MinimalWorkerVcpus Smallest vCPU count of a flavor for worker and combined worker + storage node groups.
 	MinimalWorkerVcpus *int `json:"minimal_worker_vcpus,omitempty"`
 
 	// Multiline Whether the secret may span lines, such as a PEM key or a kubeconfig. Off when omitted.
@@ -55710,7 +55718,7 @@ type OptionValidatorTypeEnum string
 
 // OptionVisibleIf defines model for OptionVisibleIf.
 type OptionVisibleIf struct {
-	// Field Key of an earlier option whose value controls visibility.
+	// Field Key of an earlier option whose value controls visibility, or a dotted path to a key inside an earlier Kubernetes cluster option, such as k8s_cluster.install_longhorn.
 	Field string `json:"field"`
 
 	// Values The option is shown when the referenced option has one of these values. For a multi-select option, when any of its selected values is listed.
@@ -55730,7 +55738,7 @@ type OptionVisibleIf_Values_Item struct {
 
 // OptionVisibleIfRequest defines model for OptionVisibleIfRequest.
 type OptionVisibleIfRequest struct {
-	// Field Key of an earlier option whose value controls visibility.
+	// Field Key of an earlier option whose value controls visibility, or a dotted path to a key inside an earlier Kubernetes cluster option, such as k8s_cluster.install_longhorn.
 	Field string `json:"field"`
 
 	// Values The option is shown when the referenced option has one of these values. For a multi-select option, when any of its selected values is listed.
