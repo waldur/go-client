@@ -45903,6 +45903,9 @@ type LimitChangeEstimateLine struct {
 	ComponentType string  `json:"component_type"`
 	CurrentLimit  float64 `json:"current_limit"`
 
+	// Days The days left of the term.
+	Days int `json:"days"`
+
 	// DiscountDeferred A volume discount may apply on the invoice that cannot be priced now, because it is aggregated over the organization's resources.
 	DiscountDeferred bool   `json:"discount_deferred"`
 	DiscountPercent  string `json:"discount_percent"`
@@ -45911,13 +45914,16 @@ type LimitChangeEstimateLine struct {
 	DiscountTotal string `json:"discount_total"`
 	MeasuredUnit  string `json:"measured_unit"`
 
-	// Months The months left of the term, a partial month counted as a whole one.
-	Months      int                `json:"months"`
+	// Months The months left of the term, a partial month counted as a whole one. Kept for older clients: the line is priced on months_exact.
+	Months int `json:"months"`
+
+	// MonthsExact The calendar months left of the term, which the line is priced for: whole months counted back from the end date, and the days left over as the fraction of the month they fall in.
+	MonthsExact string             `json:"months_exact"`
 	NewLimit    float64            `json:"new_limit"`
 	PeriodEnd   openapi_types.Date `json:"period_end"`
 	PeriodStart openapi_types.Date `json:"period_start"`
 
-	// Quantity The units charged: the limit difference x months.
+	// Quantity The units charged: the limit difference x months_exact; negative for a credit.
 	Quantity string `json:"quantity"`
 
 	// Total The line's price before any volume discount; negative for a credit.
@@ -45939,8 +45945,16 @@ type LimitChangeEstimateResponse struct {
 	Lines         []LimitChangeEstimateLine `json:"lines"`
 
 	// NewEndDate The end date after the change: later than end_date when the offering moves the end date out for a lowered limit instead of crediting it.
-	NewEndDate      *openapi_types.Date `json:"new_end_date"`
-	RemainingMonths int                 `json:"remaining_months"`
+	NewEndDate *openapi_types.Date `json:"new_end_date"`
+
+	// RemainingDays The days left of the term.
+	RemainingDays int `json:"remaining_days"`
+
+	// RemainingMonths The months left of the term, a partial month counted as a whole one. Kept for older clients: the change is priced on remaining_months_exact.
+	RemainingMonths int `json:"remaining_months"`
+
+	// RemainingMonthsExact The calendar months left of the term, a partial month as the fraction of its own days, which the change is priced for.
+	RemainingMonthsExact string `json:"remaining_months_exact"`
 
 	// Total What the limit change is charged now, less known discounts; negative for a credit.
 	Total string `json:"total"`
@@ -47300,7 +47314,7 @@ type MergedPluginOptions struct {
 	// LbaasEnabled If True, Octavia LBaaS (load balancers) is intended to be available for tenants from this offering.
 	LbaasEnabled *bool `json:"lbaas_enabled,omitempty"`
 
-	// LimitDecreasePolicy What lowering a prepaid limit outside a renewal does with the value already paid for the rest of the term: 'credit' (the difference is credited for the months left, default) or 'stretch_paid_term' (nothing is credited and the end date moves out: the days left x the old limit / the new limit, from the day the new limits apply, at most by the components' maximum renewal duration). Staff only.
+	// LimitDecreasePolicy What lowering a prepaid limit outside a renewal does with the value already paid for the rest of the term: 'credit' (the difference is credited for the calendar months left, a partial month as the fraction of its own days, default) or 'stretch_paid_term' (nothing is credited and the end date moves out: the days left x the old limit / the new limit, from the day the new limits apply, at most by the components' maximum renewal duration). Staff only.
 	LimitDecreasePolicy *MergedPluginOptions_LimitDecreasePolicy `json:"limit_decrease_policy,omitempty"`
 
 	// LoginShell Login shell assigned to GLAuth/LDAP accounts.
@@ -47514,7 +47528,7 @@ type MergedPluginOptions_ActionOnUsageLimit struct {
 	union json.RawMessage
 }
 
-// MergedPluginOptions_LimitDecreasePolicy What lowering a prepaid limit outside a renewal does with the value already paid for the rest of the term: 'credit' (the difference is credited for the months left, default) or 'stretch_paid_term' (nothing is credited and the end date moves out: the days left x the old limit / the new limit, from the day the new limits apply, at most by the components' maximum renewal duration). Staff only.
+// MergedPluginOptions_LimitDecreasePolicy What lowering a prepaid limit outside a renewal does with the value already paid for the rest of the term: 'credit' (the difference is credited for the calendar months left, a partial month as the fraction of its own days, default) or 'stretch_paid_term' (nothing is credited and the end date moves out: the days left x the old limit / the new limit, from the day the new limits apply, at most by the components' maximum renewal duration). Staff only.
 type MergedPluginOptions_LimitDecreasePolicy struct {
 	union json.RawMessage
 }
@@ -47722,7 +47736,7 @@ type MergedPluginOptionsRequest struct {
 	// LbaasEnabled If True, Octavia LBaaS (load balancers) is intended to be available for tenants from this offering.
 	LbaasEnabled *bool `json:"lbaas_enabled,omitempty"`
 
-	// LimitDecreasePolicy What lowering a prepaid limit outside a renewal does with the value already paid for the rest of the term: 'credit' (the difference is credited for the months left, default) or 'stretch_paid_term' (nothing is credited and the end date moves out: the days left x the old limit / the new limit, from the day the new limits apply, at most by the components' maximum renewal duration). Staff only.
+	// LimitDecreasePolicy What lowering a prepaid limit outside a renewal does with the value already paid for the rest of the term: 'credit' (the difference is credited for the calendar months left, a partial month as the fraction of its own days, default) or 'stretch_paid_term' (nothing is credited and the end date moves out: the days left x the old limit / the new limit, from the day the new limits apply, at most by the components' maximum renewal duration). Staff only.
 	LimitDecreasePolicy *MergedPluginOptionsRequest_LimitDecreasePolicy `json:"limit_decrease_policy,omitempty"`
 
 	// LoginShell Login shell assigned to GLAuth/LDAP accounts.
@@ -47936,7 +47950,7 @@ type MergedPluginOptionsRequest_ActionOnUsageLimit struct {
 	union json.RawMessage
 }
 
-// MergedPluginOptionsRequest_LimitDecreasePolicy What lowering a prepaid limit outside a renewal does with the value already paid for the rest of the term: 'credit' (the difference is credited for the months left, default) or 'stretch_paid_term' (nothing is credited and the end date moves out: the days left x the old limit / the new limit, from the day the new limits apply, at most by the components' maximum renewal duration). Staff only.
+// MergedPluginOptionsRequest_LimitDecreasePolicy What lowering a prepaid limit outside a renewal does with the value already paid for the rest of the term: 'credit' (the difference is credited for the calendar months left, a partial month as the fraction of its own days, default) or 'stretch_paid_term' (nothing is credited and the end date moves out: the days left x the old limit / the new limit, from the day the new limits apply, at most by the components' maximum renewal duration). Staff only.
 type MergedPluginOptionsRequest_LimitDecreasePolicy struct {
 	union json.RawMessage
 }
@@ -66161,6 +66175,9 @@ type RenewalEstimateComponent struct {
 	ComponentType string  `json:"component_type"`
 	CurrentLimit  float64 `json:"current_limit"`
 
+	// Days For the rest of the current term, the days left to period_end. Null for the extension and for limit-based components.
+	Days *int `json:"days"`
+
 	// DiscountDeferred A volume discount may apply on the invoice that cannot be priced now, because it is aggregated over the organization's resources.
 	DiscountDeferred bool `json:"discount_deferred"`
 
@@ -66168,14 +66185,17 @@ type RenewalEstimateComponent struct {
 	DiscountPercent string `json:"discount_percent"`
 
 	// DiscountTotal The volume discount on this line, as a positive amount.
-	DiscountTotal     string              `json:"discount_total"`
-	MeasuredUnit      string              `json:"measured_unit"`
+	DiscountTotal string `json:"discount_total"`
+	MeasuredUnit  string `json:"measured_unit"`
+
+	// MonthsExact For a prepaid line, the calendar months it is priced for, a partial month as the fraction of its own days: whole months for the extension. Null for limit-based components.
+	MonthsExact       *string             `json:"months_exact"`
 	NewLimit          float64             `json:"new_limit"`
 	PeriodDescription string              `json:"period_description"`
 	PeriodEnd         *openapi_types.Date `json:"period_end"`
 	PeriodStart       *openapi_types.Date `json:"period_start"`
 
-	// Quantity For a prepaid line, the units charged: limit x months.
+	// Quantity For a prepaid line, the units charged: limit x months_exact.
 	Quantity *string `json:"quantity"`
 
 	// Term For a prepaid line, the term it covers: the rest of the current term, charged for a raised limit, or the extension.
@@ -73811,6 +73831,16 @@ type UserResidenceCountryStats struct {
 
 	// CountryOfResidence Country of residence code
 	CountryOfResidence string `json:"country_of_residence"`
+}
+
+// UserResourceRole defines model for UserResourceRole.
+type UserResourceRole struct {
+	ResourceBackendId        string                             `json:"resource_backend_id"`
+	ResourceProjectBackendId *string                            `json:"resource_project_backend_id"`
+	ResourceProjectUuid      *string                            `json:"resource_project_uuid"`
+	ResourceUuid             string                             `json:"resource_uuid"`
+	RoleName                 string                             `json:"role_name"`
+	ScopeType                MemberSyncStatusEntryScopeTypeEnum `json:"scope_type"`
 }
 
 // UserRoleCreateRequest defines model for UserRoleCreateRequest.
@@ -86151,6 +86181,18 @@ type MarketplaceProviderOfferingsUpdateAttributesJSONBody map[string]interface{}
 type MarketplaceProviderOfferingsUserHasResourceAccessRetrieveParams struct {
 	// Username Username of the user to check.
 	Username string `form:"username" json:"username"`
+}
+
+// MarketplaceProviderOfferingsUserResourceRolesListParams defines parameters for MarketplaceProviderOfferingsUserResourceRolesList.
+type MarketplaceProviderOfferingsUserResourceRolesListParams struct {
+	// CivilNumber Civil number of the user.
+	CivilNumber string `form:"civil_number" json:"civil_number"`
+
+	// Page A page number within the paginated result set.
+	Page *Page `form:"page,omitempty" json:"page,omitempty"`
+
+	// PageSize Number of results to return per page.
+	PageSize *PageSize `form:"page_size,omitempty" json:"page_size,omitempty"`
 }
 
 // MarketplaceProviderResourceProjectsListParams defines parameters for MarketplaceProviderResourceProjectsList.
@@ -141006,12 +141048,19 @@ type ClientInterface interface {
 	// Corresponds with GET /api/marketplace-provider-offerings/{uuid}/user-attribute-config/ (the `MarketplaceProviderOfferingsUserAttributeConfigRetrieve` operationId).
 	MarketplaceProviderOfferingsUserAttributeConfigRetrieve(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// MarketplaceProviderOfferingsUserHasResourceAccessRetrieve Check user access to offering resources
+	// MarketplaceProviderOfferingsUserHasResourceAccessRetrieve Check whether a user has an offering account
 	//
-	// Checks if a specified user has access to any non-terminated resource of this offering.
+	// Checks whether a specified user has an offering account on this offering: a role on a project with a non-terminated resource of it. Roles held only on a resource or a resource project create no offering account and are not counted.
 	//
 	// Corresponds with GET /api/marketplace-provider-offerings/{uuid}/user_has_resource_access/ (the `MarketplaceProviderOfferingsUserHasResourceAccessRetrieve` operationId).
 	MarketplaceProviderOfferingsUserHasResourceAccessRetrieve(ctx context.Context, uuid openapi_types.UUID, params *MarketplaceProviderOfferingsUserHasResourceAccessRetrieveParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// MarketplaceProviderOfferingsUserResourceRolesList List a user's roles on the offering's resources
+	//
+	// Active roles the user with the given civil number holds on the offering's non-terminated resources and their resource projects. Meant for an identity provider that turns them into group claims at login. Answers only when the offering exposes civil_number to the provider. Roles that are revoked, expired or switched off, and roles of deactivated users, are left out. When the offering enforces terms of service, roles of users who have not accepted them are left out too, except for staff and support callers, who bypass that filter. Call it as a dedicated user that is neither staff nor support and is an offering manager of the listed offerings. The civil number travels in the query string: mask the civil_number parameter in reverse proxy access logs.
+	//
+	// Corresponds with GET /api/marketplace-provider-offerings/{uuid}/user_resource_roles/ (the `MarketplaceProviderOfferingsUserResourceRolesList` operationId).
+	MarketplaceProviderOfferingsUserResourceRolesList(ctx context.Context, uuid openapi_types.UUID, params *MarketplaceProviderOfferingsUserResourceRolesListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// MarketplaceProviderResourceProjectsList performs a GET /api/marketplace-provider-resource-projects/ (the `MarketplaceProviderResourceProjectsList` operationId) request.
 	MarketplaceProviderResourceProjectsList(ctx context.Context, params *MarketplaceProviderResourceProjectsListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -141385,7 +141434,7 @@ type ClientInterface interface {
 
 	// MarketplaceProviderResourcesRobotAccountUsersList List users a robot account on this resource may link
 	//
-	// Returns the project and organization users of this resource that a robot account may link as users or as the responsible user. When ENFORCE_USER_CONSENT_FOR_OFFERINGS is enabled and the offering has active Terms of Service, only users with active consent are returned, for every caller.
+	// Returns the project and organization users of this resource, and users with a role on the resource or one of its resource projects, that a robot account may link as users or as the responsible user. When ENFORCE_USER_CONSENT_FOR_OFFERINGS is enabled and the offering has active Terms of Service, only users with active consent are returned, for every caller.
 	//
 	// Corresponds with GET /api/marketplace-provider-resources/{uuid}/robot_account_users/ (the `MarketplaceProviderResourcesRobotAccountUsersList` operationId).
 	MarketplaceProviderResourcesRobotAccountUsersList(ctx context.Context, uuid openapi_types.UUID, params *MarketplaceProviderResourcesRobotAccountUsersListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -141707,7 +141756,7 @@ type ClientInterface interface {
 
 	// MarketplaceProviderResourcesTeamList Get resource team
 	//
-	// Returns project users for this resource from the service provider perspective. When ENFORCE_USER_CONSENT_FOR_OFFERINGS is enabled and the offering has active Terms of Service, only users with active consent are returned (staff and support still see the full team).
+	// Returns the project users of this resource from the service provider perspective; users with a role only on the resource or its resource projects are not listed. When ENFORCE_USER_CONSENT_FOR_OFFERINGS is enabled and the offering has active Terms of Service, only users with active consent are returned (staff and support still see the full team).
 	//
 	// Corresponds with GET /api/marketplace-provider-resources/{uuid}/team/ (the `MarketplaceProviderResourcesTeamList` operationId).
 	MarketplaceProviderResourcesTeamList(ctx context.Context, uuid openapi_types.UUID, params *MarketplaceProviderResourcesTeamListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -142668,7 +142717,7 @@ type ClientInterface interface {
 
 	// MarketplaceResourcesEstimateLimitChangeWithBody Estimate the charge for a prepaid limit change
 	//
-	// Prices a change of a prepaid resource's limits outside a renewal as the invoice will: the difference for the months left of the term, with the volume discount known now. A lower limit is a credit.
+	// Prices a change of a prepaid resource's limits outside a renewal as the invoice will: the difference for the calendar months left of the term, a partial month as the fraction of its own days, with the volume discount known now. A lower limit is a credit.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -142677,7 +142726,7 @@ type ClientInterface interface {
 
 	// MarketplaceResourcesEstimateLimitChange Estimate the charge for a prepaid limit change
 	//
-	// Prices a change of a prepaid resource's limits outside a renewal as the invoice will: the difference for the months left of the term, with the volume discount known now. A lower limit is a credit.
+	// Prices a change of a prepaid resource's limits outside a renewal as the invoice will: the difference for the calendar months left of the term, a partial month as the fraction of its own days, with the volume discount known now. A lower limit is a credit.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -143018,7 +143067,7 @@ type ClientInterface interface {
 
 	// MarketplaceResourcesTeamList Get resource team
 	//
-	// Returns project users for this resource, including project roles and offering-specific usernames. Use has_consent=true to list only users with active Terms of Service consent for the offering.
+	// Returns the resource's team: project users, and users with a role only on the resource or on one of its resource projects. Each row carries the user's project role, or else their resource or resource-project role, and offering-specific usernames. Use has_consent=true to list only users with active Terms of Service consent for the offering.
 	//
 	// Corresponds with GET /api/marketplace-resources/{uuid}/team/ (the `MarketplaceResourcesTeamList` operationId).
 	MarketplaceResourcesTeamList(ctx context.Context, uuid openapi_types.UUID, params *MarketplaceResourcesTeamListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -184162,13 +184211,30 @@ func (c *Client) MarketplaceProviderOfferingsUserAttributeConfigRetrieve(ctx con
 	return c.Client.Do(req)
 }
 
-// MarketplaceProviderOfferingsUserHasResourceAccessRetrieve Check user access to offering resources
+// MarketplaceProviderOfferingsUserHasResourceAccessRetrieve Check whether a user has an offering account
 //
-// Checks if a specified user has access to any non-terminated resource of this offering.
+// Checks whether a specified user has an offering account on this offering: a role on a project with a non-terminated resource of it. Roles held only on a resource or a resource project create no offering account and are not counted.
 //
 // Corresponds with GET /api/marketplace-provider-offerings/{uuid}/user_has_resource_access/ (the `MarketplaceProviderOfferingsUserHasResourceAccessRetrieve` operationId).
 func (c *Client) MarketplaceProviderOfferingsUserHasResourceAccessRetrieve(ctx context.Context, uuid openapi_types.UUID, params *MarketplaceProviderOfferingsUserHasResourceAccessRetrieveParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewMarketplaceProviderOfferingsUserHasResourceAccessRetrieveRequest(c.Server, uuid, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// MarketplaceProviderOfferingsUserResourceRolesList List a user's roles on the offering's resources
+//
+// Active roles the user with the given civil number holds on the offering's non-terminated resources and their resource projects. Meant for an identity provider that turns them into group claims at login. Answers only when the offering exposes civil_number to the provider. Roles that are revoked, expired or switched off, and roles of deactivated users, are left out. When the offering enforces terms of service, roles of users who have not accepted them are left out too, except for staff and support callers, who bypass that filter. Call it as a dedicated user that is neither staff nor support and is an offering manager of the listed offerings. The civil number travels in the query string: mask the civil_number parameter in reverse proxy access logs.
+//
+// Corresponds with GET /api/marketplace-provider-offerings/{uuid}/user_resource_roles/ (the `MarketplaceProviderOfferingsUserResourceRolesList` operationId).
+func (c *Client) MarketplaceProviderOfferingsUserResourceRolesList(ctx context.Context, uuid openapi_types.UUID, params *MarketplaceProviderOfferingsUserResourceRolesListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewMarketplaceProviderOfferingsUserResourceRolesListRequest(c.Server, uuid, params)
 	if err != nil {
 		return nil, err
 	}
@@ -185079,7 +185145,7 @@ func (c *Client) MarketplaceProviderResourcesRevealOptionSecret(ctx context.Cont
 
 // MarketplaceProviderResourcesRobotAccountUsersList List users a robot account on this resource may link
 //
-// Returns the project and organization users of this resource that a robot account may link as users or as the responsible user. When ENFORCE_USER_CONSENT_FOR_OFFERINGS is enabled and the offering has active Terms of Service, only users with active consent are returned, for every caller.
+// Returns the project and organization users of this resource, and users with a role on the resource or one of its resource projects, that a robot account may link as users or as the responsible user. When ENFORCE_USER_CONSENT_FOR_OFFERINGS is enabled and the offering has active Terms of Service, only users with active consent are returned, for every caller.
 //
 // Corresponds with GET /api/marketplace-provider-resources/{uuid}/robot_account_users/ (the `MarketplaceProviderResourcesRobotAccountUsersList` operationId).
 func (c *Client) MarketplaceProviderResourcesRobotAccountUsersList(ctx context.Context, uuid openapi_types.UUID, params *MarketplaceProviderResourcesRobotAccountUsersListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -185757,7 +185823,7 @@ func (c *Client) MarketplaceProviderResourcesSyncUserRoles(ctx context.Context, 
 
 // MarketplaceProviderResourcesTeamList Get resource team
 //
-// Returns project users for this resource from the service provider perspective. When ENFORCE_USER_CONSENT_FOR_OFFERINGS is enabled and the offering has active Terms of Service, only users with active consent are returned (staff and support still see the full team).
+// Returns the project users of this resource from the service provider perspective; users with a role only on the resource or its resource projects are not listed. When ENFORCE_USER_CONSENT_FOR_OFFERINGS is enabled and the offering has active Terms of Service, only users with active consent are returned (staff and support still see the full team).
 //
 // Corresponds with GET /api/marketplace-provider-resources/{uuid}/team/ (the `MarketplaceProviderResourcesTeamList` operationId).
 func (c *Client) MarketplaceProviderResourcesTeamList(ctx context.Context, uuid openapi_types.UUID, params *MarketplaceProviderResourcesTeamListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -188079,7 +188145,7 @@ func (c *Client) MarketplaceResourcesDetailsRetrieve(ctx context.Context, uuid o
 
 // MarketplaceResourcesEstimateLimitChangeWithBody Estimate the charge for a prepaid limit change
 //
-// Prices a change of a prepaid resource's limits outside a renewal as the invoice will: the difference for the months left of the term, with the volume discount known now. A lower limit is a credit.
+// Prices a change of a prepaid resource's limits outside a renewal as the invoice will: the difference for the calendar months left of the term, a partial month as the fraction of its own days, with the volume discount known now. A lower limit is a credit.
 //
 // Takes any type of body and a specified content type.
 //
@@ -188098,7 +188164,7 @@ func (c *Client) MarketplaceResourcesEstimateLimitChangeWithBody(ctx context.Con
 
 // MarketplaceResourcesEstimateLimitChange Estimate the charge for a prepaid limit change
 //
-// Prices a change of a prepaid resource's limits outside a renewal as the invoice will: the difference for the months left of the term, with the volume discount known now. A lower limit is a credit.
+// Prices a change of a prepaid resource's limits outside a renewal as the invoice will: the difference for the calendar months left of the term, a partial month as the fraction of its own days, with the volume discount known now. A lower limit is a credit.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -188847,7 +188913,7 @@ func (c *Client) MarketplaceResourcesSwitchPlan(ctx context.Context, uuid openap
 
 // MarketplaceResourcesTeamList Get resource team
 //
-// Returns project users for this resource, including project roles and offering-specific usernames. Use has_consent=true to list only users with active Terms of Service consent for the offering.
+// Returns the resource's team: project users, and users with a role only on the resource or on one of its resource projects. Each row carries the user's project role, or else their resource or resource-project role, and offering-specific usernames. Use has_consent=true to list only users with active Terms of Service consent for the offering.
 //
 // Corresponds with GET /api/marketplace-resources/{uuid}/team/ (the `MarketplaceResourcesTeamList` operationId).
 func (c *Client) MarketplaceResourcesTeamList(ctx context.Context, uuid openapi_types.UUID, params *MarketplaceResourcesTeamListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -321941,6 +322007,87 @@ func NewMarketplaceProviderOfferingsUserHasResourceAccessRetrieveRequest(server 
 			for _, qp := range strings.Split(queryFrag, "&") {
 				rawQueryFragments = append(rawQueryFragments, qp)
 			}
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewMarketplaceProviderOfferingsUserResourceRolesListRequest constructs an http.Request for the MarketplaceProviderOfferingsUserResourceRolesList method
+func NewMarketplaceProviderOfferingsUserResourceRolesListRequest(server string, uuid openapi_types.UUID, params *MarketplaceProviderOfferingsUserResourceRolesListParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/marketplace-provider-offerings/%s/user_resource_roles/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "civil_number", params.CivilNumber, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
+		}
+
+		if params.Page != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page", *params.Page, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PageSize != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page_size", *params.PageSize, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
 		}
 
 		if encoded := queryValues.Encode(); encoded != "" {
@@ -497758,14 +497905,23 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /api/marketplace-provider-offerings/{uuid}/user-attribute-config/ (the `MarketplaceProviderOfferingsUserAttributeConfigRetrieve` operationId).
 	MarketplaceProviderOfferingsUserAttributeConfigRetrieveWithResponse(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*MarketplaceProviderOfferingsUserAttributeConfigRetrieveResponse, error)
 
-	// MarketplaceProviderOfferingsUserHasResourceAccessRetrieveWithResponse Check user access to offering resources
+	// MarketplaceProviderOfferingsUserHasResourceAccessRetrieveWithResponse Check whether a user has an offering account
 	//
-	// Checks if a specified user has access to any non-terminated resource of this offering.
+	// Checks whether a specified user has an offering account on this offering: a role on a project with a non-terminated resource of it. Roles held only on a resource or a resource project create no offering account and are not counted.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /api/marketplace-provider-offerings/{uuid}/user_has_resource_access/ (the `MarketplaceProviderOfferingsUserHasResourceAccessRetrieve` operationId).
 	MarketplaceProviderOfferingsUserHasResourceAccessRetrieveWithResponse(ctx context.Context, uuid openapi_types.UUID, params *MarketplaceProviderOfferingsUserHasResourceAccessRetrieveParams, reqEditors ...RequestEditorFn) (*MarketplaceProviderOfferingsUserHasResourceAccessRetrieveResponse, error)
+
+	// MarketplaceProviderOfferingsUserResourceRolesListWithResponse List a user's roles on the offering's resources
+	//
+	// Active roles the user with the given civil number holds on the offering's non-terminated resources and their resource projects. Meant for an identity provider that turns them into group claims at login. Answers only when the offering exposes civil_number to the provider. Roles that are revoked, expired or switched off, and roles of deactivated users, are left out. When the offering enforces terms of service, roles of users who have not accepted them are left out too, except for staff and support callers, who bypass that filter. Call it as a dedicated user that is neither staff nor support and is an offering manager of the listed offerings. The civil number travels in the query string: mask the civil_number parameter in reverse proxy access logs.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/marketplace-provider-offerings/{uuid}/user_resource_roles/ (the `MarketplaceProviderOfferingsUserResourceRolesList` operationId).
+	MarketplaceProviderOfferingsUserResourceRolesListWithResponse(ctx context.Context, uuid openapi_types.UUID, params *MarketplaceProviderOfferingsUserResourceRolesListParams, reqEditors ...RequestEditorFn) (*MarketplaceProviderOfferingsUserResourceRolesListResponse, error)
 
 	// MarketplaceProviderResourceProjectsListWithResponse performs a GET /api/marketplace-provider-resource-projects/ (the `MarketplaceProviderResourceProjectsList` operationId) request.
 	//
@@ -498195,7 +498351,7 @@ type ClientWithResponsesInterface interface {
 
 	// MarketplaceProviderResourcesRobotAccountUsersListWithResponse List users a robot account on this resource may link
 	//
-	// Returns the project and organization users of this resource that a robot account may link as users or as the responsible user. When ENFORCE_USER_CONSENT_FOR_OFFERINGS is enabled and the offering has active Terms of Service, only users with active consent are returned, for every caller.
+	// Returns the project and organization users of this resource, and users with a role on the resource or one of its resource projects, that a robot account may link as users or as the responsible user. When ENFORCE_USER_CONSENT_FOR_OFFERINGS is enabled and the offering has active Terms of Service, only users with active consent are returned, for every caller.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -498525,7 +498681,7 @@ type ClientWithResponsesInterface interface {
 
 	// MarketplaceProviderResourcesTeamListWithResponse Get resource team
 	//
-	// Returns project users for this resource from the service provider perspective. When ENFORCE_USER_CONSENT_FOR_OFFERINGS is enabled and the offering has active Terms of Service, only users with active consent are returned (staff and support still see the full team).
+	// Returns the project users of this resource from the service provider perspective; users with a role only on the resource or its resource projects are not listed. When ENFORCE_USER_CONSENT_FOR_OFFERINGS is enabled and the offering has active Terms of Service, only users with active consent are returned (staff and support still see the full team).
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -499626,7 +499782,7 @@ type ClientWithResponsesInterface interface {
 
 	// MarketplaceResourcesEstimateLimitChangeWithBodyWithResponse Estimate the charge for a prepaid limit change
 	//
-	// Prices a change of a prepaid resource's limits outside a renewal as the invoice will: the difference for the months left of the term, with the volume discount known now. A lower limit is a credit.
+	// Prices a change of a prepaid resource's limits outside a renewal as the invoice will: the difference for the calendar months left of the term, a partial month as the fraction of its own days, with the volume discount known now. A lower limit is a credit.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -499635,7 +499791,7 @@ type ClientWithResponsesInterface interface {
 
 	// MarketplaceResourcesEstimateLimitChangeWithResponse Estimate the charge for a prepaid limit change
 	//
-	// Prices a change of a prepaid resource's limits outside a renewal as the invoice will: the difference for the months left of the term, with the volume discount known now. A lower limit is a credit.
+	// Prices a change of a prepaid resource's limits outside a renewal as the invoice will: the difference for the calendar months left of the term, a partial month as the fraction of its own days, with the volume discount known now. A lower limit is a credit.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -499996,7 +500152,7 @@ type ClientWithResponsesInterface interface {
 
 	// MarketplaceResourcesTeamListWithResponse Get resource team
 	//
-	// Returns project users for this resource, including project roles and offering-specific usernames. Use has_consent=true to list only users with active Terms of Service consent for the offering.
+	// Returns the resource's team: project users, and users with a role only on the resource or on one of its resource projects. Each row carries the user's project role, or else their resource or resource-project role, and offering-specific usernames. Use has_consent=true to list only users with active Terms of Service consent for the offering.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -567200,6 +567356,54 @@ func (r MarketplaceProviderOfferingsUserHasResourceAccessRetrieveResponse) Statu
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r MarketplaceProviderOfferingsUserHasResourceAccessRetrieveResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+// MarketplaceProviderOfferingsUserResourceRolesListResponse200Headers the declared response headers of an HTTP 200 response for MarketplaceProviderOfferingsUserResourceRolesList
+type MarketplaceProviderOfferingsUserResourceRolesListResponse200Headers struct {
+	XResultCount *int
+}
+
+type MarketplaceProviderOfferingsUserResourceRolesListResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *[]UserResourceRole
+	// Headers200 the parsed response headers for an HTTP 200 response
+	Headers200 *MarketplaceProviderOfferingsUserResourceRolesListResponse200Headers
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r MarketplaceProviderOfferingsUserResourceRolesListResponse) GetJSON200() *[]UserResourceRole {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r MarketplaceProviderOfferingsUserResourceRolesListResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r MarketplaceProviderOfferingsUserResourceRolesListResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r MarketplaceProviderOfferingsUserResourceRolesListResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r MarketplaceProviderOfferingsUserResourceRolesListResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -670983,9 +671187,9 @@ func (c *ClientWithResponses) MarketplaceProviderOfferingsUserAttributeConfigRet
 	return ParseMarketplaceProviderOfferingsUserAttributeConfigRetrieveResponse(rsp)
 }
 
-// MarketplaceProviderOfferingsUserHasResourceAccessRetrieveWithResponse Check user access to offering resources
+// MarketplaceProviderOfferingsUserHasResourceAccessRetrieveWithResponse Check whether a user has an offering account
 //
-// Checks if a specified user has access to any non-terminated resource of this offering.
+// Checks whether a specified user has an offering account on this offering: a role on a project with a non-terminated resource of it. Roles held only on a resource or a resource project create no offering account and are not counted.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -670996,6 +671200,21 @@ func (c *ClientWithResponses) MarketplaceProviderOfferingsUserHasResourceAccessR
 		return nil, err
 	}
 	return ParseMarketplaceProviderOfferingsUserHasResourceAccessRetrieveResponse(rsp)
+}
+
+// MarketplaceProviderOfferingsUserResourceRolesListWithResponse List a user's roles on the offering's resources
+//
+// Active roles the user with the given civil number holds on the offering's non-terminated resources and their resource projects. Meant for an identity provider that turns them into group claims at login. Answers only when the offering exposes civil_number to the provider. Roles that are revoked, expired or switched off, and roles of deactivated users, are left out. When the offering enforces terms of service, roles of users who have not accepted them are left out too, except for staff and support callers, who bypass that filter. Call it as a dedicated user that is neither staff nor support and is an offering manager of the listed offerings. The civil number travels in the query string: mask the civil_number parameter in reverse proxy access logs.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/marketplace-provider-offerings/{uuid}/user_resource_roles/ (the `MarketplaceProviderOfferingsUserResourceRolesList` operationId).
+func (c *ClientWithResponses) MarketplaceProviderOfferingsUserResourceRolesListWithResponse(ctx context.Context, uuid openapi_types.UUID, params *MarketplaceProviderOfferingsUserResourceRolesListParams, reqEditors ...RequestEditorFn) (*MarketplaceProviderOfferingsUserResourceRolesListResponse, error) {
+	rsp, err := c.MarketplaceProviderOfferingsUserResourceRolesList(ctx, uuid, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseMarketplaceProviderOfferingsUserResourceRolesListResponse(rsp)
 }
 
 // MarketplaceProviderResourceProjectsListWithResponse performs a GET /api/marketplace-provider-resource-projects/ (the `MarketplaceProviderResourceProjectsList` operationId) request.
@@ -671742,7 +671961,7 @@ func (c *ClientWithResponses) MarketplaceProviderResourcesRevealOptionSecretWith
 
 // MarketplaceProviderResourcesRobotAccountUsersListWithResponse List users a robot account on this resource may link
 //
-// Returns the project and organization users of this resource that a robot account may link as users or as the responsible user. When ENFORCE_USER_CONSENT_FOR_OFFERINGS is enabled and the offering has active Terms of Service, only users with active consent are returned, for every caller.
+// Returns the project and organization users of this resource, and users with a role on the resource or one of its resource projects, that a robot account may link as users or as the responsible user. When ENFORCE_USER_CONSENT_FOR_OFFERINGS is enabled and the offering has active Terms of Service, only users with active consent are returned, for every caller.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -672286,7 +672505,7 @@ func (c *ClientWithResponses) MarketplaceProviderResourcesSyncUserRolesWithRespo
 
 // MarketplaceProviderResourcesTeamListWithResponse Get resource team
 //
-// Returns project users for this resource from the service provider perspective. When ENFORCE_USER_CONSENT_FOR_OFFERINGS is enabled and the offering has active Terms of Service, only users with active consent are returned (staff and support still see the full team).
+// Returns the project users of this resource from the service provider perspective; users with a role only on the resource or its resource projects are not listed. When ENFORCE_USER_CONSENT_FOR_OFFERINGS is enabled and the offering has active Terms of Service, only users with active consent are returned (staff and support still see the full team).
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -674201,7 +674420,7 @@ func (c *ClientWithResponses) MarketplaceResourcesDetailsRetrieveWithResponse(ct
 
 // MarketplaceResourcesEstimateLimitChangeWithBodyWithResponse Estimate the charge for a prepaid limit change
 //
-// Prices a change of a prepaid resource's limits outside a renewal as the invoice will: the difference for the months left of the term, with the volume discount known now. A lower limit is a credit.
+// Prices a change of a prepaid resource's limits outside a renewal as the invoice will: the difference for the calendar months left of the term, a partial month as the fraction of its own days, with the volume discount known now. A lower limit is a credit.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -674216,7 +674435,7 @@ func (c *ClientWithResponses) MarketplaceResourcesEstimateLimitChangeWithBodyWit
 
 // MarketplaceResourcesEstimateLimitChangeWithResponse Estimate the charge for a prepaid limit change
 //
-// Prices a change of a prepaid resource's limits outside a renewal as the invoice will: the difference for the months left of the term, with the volume discount known now. A lower limit is a credit.
+// Prices a change of a prepaid resource's limits outside a renewal as the invoice will: the difference for the calendar months left of the term, a partial month as the fraction of its own days, with the volume discount known now. A lower limit is a credit.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -674822,7 +675041,7 @@ func (c *ClientWithResponses) MarketplaceResourcesSwitchPlanWithResponse(ctx con
 
 // MarketplaceResourcesTeamListWithResponse Get resource team
 //
-// Returns project users for this resource, including project roles and offering-specific usernames. Use has_consent=true to list only users with active Terms of Service consent for the offering.
+// Returns the resource's team: project users, and users with a role only on the resource or on one of its resource projects. Each row carries the user's project role, or else their resource or resource-project role, and offering-specific usernames. Use has_consent=true to list only users with active Terms of Service consent for the offering.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -738341,6 +738560,45 @@ func ParseMarketplaceProviderOfferingsUserHasResourceAccessRetrieveResponse(rsp 
 		}
 		response.JSON200 = &dest
 
+	}
+
+	return response, nil
+}
+
+// ParseMarketplaceProviderOfferingsUserResourceRolesListResponse parses an HTTP response from a MarketplaceProviderOfferingsUserResourceRolesListWithResponse call
+func ParseMarketplaceProviderOfferingsUserResourceRolesListResponse(rsp *http.Response) (*MarketplaceProviderOfferingsUserResourceRolesListResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &MarketplaceProviderOfferingsUserResourceRolesListResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest []UserResourceRole
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 200:
+		var headers MarketplaceProviderOfferingsUserResourceRolesListResponse200Headers
+		if values := rsp.Header.Values("x-result-count"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "x-result-count", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XResultCount = &value
+		}
+		response.Headers200 = &headers
 	}
 
 	return response, nil
