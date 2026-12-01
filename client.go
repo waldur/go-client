@@ -6328,6 +6328,27 @@ func (e EligibleFromEnum) Valid() bool {
 	}
 }
 
+// Defines values for EmailLevelEnum.
+const (
+	EmailLevelEnumAll      EmailLevelEnum = "all"
+	EmailLevelEnumMentions EmailLevelEnum = "mentions"
+	EmailLevelEnumOff      EmailLevelEnum = "off"
+)
+
+// Valid indicates whether the value is a known member of the EmailLevelEnum enum.
+func (e EmailLevelEnum) Valid() bool {
+	switch e {
+	case EmailLevelEnumAll:
+		return true
+	case EmailLevelEnumMentions:
+		return true
+	case EmailLevelEnumOff:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for EmailLogOEnum.
 const (
 	EmailLogOEnumMinusSentAt  EmailLogOEnum = "-sent_at"
@@ -37431,6 +37452,8 @@ type ConstanceSettings struct {
 	MATRIXAPPSERVICEHSTOKEN                          *string                                                          `json:"MATRIX_APPSERVICE_HS_TOKEN,omitempty"`
 	MATRIXAPPSERVICESENDERLOCALPART                  *string                                                          `json:"MATRIX_APPSERVICE_SENDER_LOCALPART,omitempty"`
 	MATRIXAUTOCREATEPROJECTROOMS                     *bool                                                            `json:"MATRIX_AUTO_CREATE_PROJECT_ROOMS,omitempty"`
+	MATRIXCHATMAILMORNINGHOUR                        *int                                                             `json:"MATRIX_CHAT_MAIL_MORNING_HOUR,omitempty"`
+	MATRIXCHATNOTIFICATIONSENABLED                   *bool                                                            `json:"MATRIX_CHAT_NOTIFICATIONS_ENABLED,omitempty"`
 	MATRIXENABLED                                    *bool                                                            `json:"MATRIX_ENABLED,omitempty"`
 	MATRIXEXPORTMEDIA                                *bool                                                            `json:"MATRIX_EXPORT_MEDIA,omitempty"`
 	MATRIXEXTERNALLOGINMETHOD                        *MatrixExternalLoginMethodEnum                                   `json:"MATRIX_EXTERNAL_LOGIN_METHOD,omitempty"`
@@ -37891,6 +37914,8 @@ type ConstanceSettingsRequest struct {
 	MATRIXAPPSERVICEHSTOKEN                          *string                                                                 `json:"MATRIX_APPSERVICE_HS_TOKEN,omitempty"`
 	MATRIXAPPSERVICESENDERLOCALPART                  *string                                                                 `json:"MATRIX_APPSERVICE_SENDER_LOCALPART,omitempty"`
 	MATRIXAUTOCREATEPROJECTROOMS                     *bool                                                                   `json:"MATRIX_AUTO_CREATE_PROJECT_ROOMS,omitempty"`
+	MATRIXCHATMAILMORNINGHOUR                        *int                                                                    `json:"MATRIX_CHAT_MAIL_MORNING_HOUR,omitempty"`
+	MATRIXCHATNOTIFICATIONSENABLED                   *bool                                                                   `json:"MATRIX_CHAT_NOTIFICATIONS_ENABLED,omitempty"`
 	MATRIXENABLED                                    *bool                                                                   `json:"MATRIX_ENABLED,omitempty"`
 	MATRIXEXPORTMEDIA                                *bool                                                                   `json:"MATRIX_EXPORT_MEDIA,omitempty"`
 	MATRIXEXTERNALLOGINMETHOD                        *MatrixExternalLoginMethodEnum                                          `json:"MATRIX_EXTERNAL_LOGIN_METHOD,omitempty"`
@@ -38351,6 +38376,8 @@ type ConstanceSettingsRequestForm struct {
 	MATRIXAPPSERVICEHSTOKEN                          *string                                                                     `json:"MATRIX_APPSERVICE_HS_TOKEN,omitempty"`
 	MATRIXAPPSERVICESENDERLOCALPART                  *string                                                                     `json:"MATRIX_APPSERVICE_SENDER_LOCALPART,omitempty"`
 	MATRIXAUTOCREATEPROJECTROOMS                     *bool                                                                       `json:"MATRIX_AUTO_CREATE_PROJECT_ROOMS,omitempty"`
+	MATRIXCHATMAILMORNINGHOUR                        *int                                                                        `json:"MATRIX_CHAT_MAIL_MORNING_HOUR,omitempty"`
+	MATRIXCHATNOTIFICATIONSENABLED                   *bool                                                                       `json:"MATRIX_CHAT_NOTIFICATIONS_ENABLED,omitempty"`
 	MATRIXENABLED                                    *bool                                                                       `json:"MATRIX_ENABLED,omitempty"`
 	MATRIXEXPORTMEDIA                                *bool                                                                       `json:"MATRIX_EXPORT_MEDIA,omitempty"`
 	MATRIXEXTERNALLOGINMETHOD                        *MatrixExternalLoginMethodEnum                                              `json:"MATRIX_EXTERNAL_LOGIN_METHOD,omitempty"`
@@ -38811,6 +38838,8 @@ type ConstanceSettingsRequestMultipart struct {
 	MATRIXAPPSERVICEHSTOKEN                          *string                                                                          `json:"MATRIX_APPSERVICE_HS_TOKEN,omitempty"`
 	MATRIXAPPSERVICESENDERLOCALPART                  *string                                                                          `json:"MATRIX_APPSERVICE_SENDER_LOCALPART,omitempty"`
 	MATRIXAUTOCREATEPROJECTROOMS                     *bool                                                                            `json:"MATRIX_AUTO_CREATE_PROJECT_ROOMS,omitempty"`
+	MATRIXCHATMAILMORNINGHOUR                        *int                                                                             `json:"MATRIX_CHAT_MAIL_MORNING_HOUR,omitempty"`
+	MATRIXCHATNOTIFICATIONSENABLED                   *bool                                                                            `json:"MATRIX_CHAT_NOTIFICATIONS_ENABLED,omitempty"`
 	MATRIXENABLED                                    *bool                                                                            `json:"MATRIX_ENABLED,omitempty"`
 	MATRIXEXPORTMEDIA                                *bool                                                                            `json:"MATRIX_EXPORT_MEDIA,omitempty"`
 	MATRIXEXTERNALLOGINMETHOD                        *MatrixExternalLoginMethodEnum                                                   `json:"MATRIX_EXTERNAL_LOGIN_METHOD,omitempty"`
@@ -42206,6 +42235,9 @@ type EmailInvitationRequest struct {
 	InvitationMessage *string `json:"invitation_message,omitempty"`
 	MaxAssignments    *int    `json:"max_assignments,omitempty"`
 }
+
+// EmailLevelEnum defines model for EmailLevelEnum.
+type EmailLevelEnum string
 
 // EmailLog defines model for EmailLog.
 type EmailLog struct {
@@ -47290,6 +47322,29 @@ type MatrixDiagnosticCheck struct {
 type MatrixDiagnosticsResponse struct {
 	Checks []MatrixDiagnosticCheck `json:"checks"`
 	Ok     bool                    `json:"ok"`
+}
+
+// MatrixEmailSettings defines model for MatrixEmailSettings.
+type MatrixEmailSettings struct {
+	// EmailLevel Which chat activity the user is emailed about.
+	EmailLevel EmailLevelEnum `json:"email_level"`
+
+	// MailAvailable Whether the operator has switched chat mail on; if not, no level sends anything.
+	MailAvailable *bool `json:"mail_available,omitempty"`
+
+	// PauseUntil No chat mail is sent before this time; at most 7 days ahead. A past time ends the pause.
+	PauseUntil *time.Time `json:"pause_until"`
+}
+
+// MatrixEmailUnsubscribeRequest defines model for MatrixEmailUnsubscribeRequest.
+type MatrixEmailUnsubscribeRequest struct {
+	// Token The token of the unsubscribe link in a chat mail.
+	Token *string `json:"token,omitempty"`
+}
+
+// MatrixEmailUnsubscribeResult defines model for MatrixEmailUnsubscribeResult.
+type MatrixEmailUnsubscribeResult struct {
+	EmailLevel EmailLevelEnum `json:"email_level"`
 }
 
 // MatrixExternalLoginMethodEnum defines model for MatrixExternalLoginMethodEnum.
@@ -57844,6 +57899,15 @@ type PatchedMatchingConfigurationRequest struct {
 	MinReviewersPerProposal *int     `json:"min_reviewers_per_proposal,omitempty"`
 	TextWeight              *float64 `json:"text_weight,omitempty"`
 	UseReviewerBids         *bool    `json:"use_reviewer_bids,omitempty"`
+}
+
+// PatchedMatrixEmailSettingsRequest defines model for PatchedMatrixEmailSettingsRequest.
+type PatchedMatrixEmailSettingsRequest struct {
+	// EmailLevel Which chat activity the user is emailed about.
+	EmailLevel *EmailLevelEnum `json:"email_level,omitempty"`
+
+	// PauseUntil No chat mail is sent before this time; at most 7 days ahead. A past time ends the pause.
+	PauseUntil *time.Time `json:"pause_until,omitempty"`
 }
 
 // PatchedMessageTemplateRequest defines model for PatchedMessageTemplateRequest.
@@ -93928,6 +93992,12 @@ type MarketplaceUserOfferingConsentsCountParams struct {
 	Version *string `form:"version,omitempty" json:"version,omitempty"`
 }
 
+// MatrixEmailUnsubscribeParams defines parameters for MatrixEmailUnsubscribe.
+type MatrixEmailUnsubscribeParams struct {
+	// Token The token, for the one-click POST of mail providers (RFC 8058); one in the body is used first.
+	Token *string `form:"token,omitempty" json:"token,omitempty"`
+}
+
 // MatrixExportsListParams defines parameters for MatrixExportsList.
 type MatrixExportsListParams struct {
 	ExportType *ExportTypeEnum `form:"export_type,omitempty" json:"export_type,omitempty"`
@@ -108842,6 +108912,12 @@ type MatrixCryptoLeaseJSONRequestBody = MatrixCryptoLeaseRequestRequest
 
 // MatrixCryptoLeaseReleaseJSONRequestBody defines body for MatrixCryptoLeaseRelease for application/json ContentType.
 type MatrixCryptoLeaseReleaseJSONRequestBody = MatrixCryptoLeaseReleaseRequest
+
+// MatrixEmailSettingsPartialUpdateJSONRequestBody defines body for MatrixEmailSettingsPartialUpdate for application/json ContentType.
+type MatrixEmailSettingsPartialUpdateJSONRequestBody = PatchedMatrixEmailSettingsRequest
+
+// MatrixEmailUnsubscribeJSONRequestBody defines body for MatrixEmailUnsubscribe for application/json ContentType.
+type MatrixEmailUnsubscribeJSONRequestBody = MatrixEmailUnsubscribeRequest
 
 // MatrixRoomsCreateJSONRequestBody defines body for MatrixRoomsCreate for application/json ContentType.
 type MatrixRoomsCreateJSONRequestBody = MatrixRoomCreateRequest
@@ -146164,6 +146240,49 @@ type ClientInterface interface {
 	//
 	// Corresponds with POST /api/matrix/crypto/lease/release/ (the `MatrixCryptoLeaseRelease` operationId).
 	MatrixCryptoLeaseRelease(ctx context.Context, body MatrixCryptoLeaseReleaseJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// MatrixEmailSettingsRetrieve Get own chat email settings
+	//
+	// Returns the caller's chat email level and pause, and whether chat mail is switched on at all.
+	//
+	// Corresponds with GET /api/matrix/email-settings/ (the `MatrixEmailSettingsRetrieve` operationId).
+	MatrixEmailSettingsRetrieve(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// MatrixEmailSettingsPartialUpdateWithBody Update own chat email settings
+	//
+	// Sets the caller's chat email level, or pauses chat mail for up to 7 days. A null or past pause_until ends the pause. Refused while staff have chat notifications off.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PATCH /api/matrix/email-settings/ (the `MatrixEmailSettingsPartialUpdate` operationId).
+	MatrixEmailSettingsPartialUpdateWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// MatrixEmailSettingsPartialUpdate Update own chat email settings
+	//
+	// Sets the caller's chat email level, or pauses chat mail for up to 7 days. A null or past pause_until ends the pause. Refused while staff have chat notifications off.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PATCH /api/matrix/email-settings/ (the `MatrixEmailSettingsPartialUpdate` operationId).
+	MatrixEmailSettingsPartialUpdate(ctx context.Context, body MatrixEmailSettingsPartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// MatrixEmailUnsubscribeWithBody Unsubscribe from chat mail
+	//
+	// Sets the chat email level of the user the token names to off. Repeating it changes nothing. Only a POST does it: link scanners follow links.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/matrix/email-unsubscribe/ (the `MatrixEmailUnsubscribe` operationId).
+	MatrixEmailUnsubscribeWithBody(ctx context.Context, params *MatrixEmailUnsubscribeParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// MatrixEmailUnsubscribe Unsubscribe from chat mail
+	//
+	// Sets the chat email level of the user the token names to off. Repeating it changes nothing. Only a POST does it: link scanners follow links.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/matrix/email-unsubscribe/ (the `MatrixEmailUnsubscribe` operationId).
+	MatrixEmailUnsubscribe(ctx context.Context, params *MatrixEmailUnsubscribeParams, body MatrixEmailUnsubscribeJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// MatrixExportsList performs a GET /api/matrix/exports/ (the `MatrixExportsList` operationId) request.
 	MatrixExportsList(ctx context.Context, params *MatrixExportsListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -196142,6 +196261,99 @@ func (c *Client) MatrixCryptoLeaseReleaseWithBody(ctx context.Context, contentTy
 // Corresponds with POST /api/matrix/crypto/lease/release/ (the `MatrixCryptoLeaseRelease` operationId).
 func (c *Client) MatrixCryptoLeaseRelease(ctx context.Context, body MatrixCryptoLeaseReleaseJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewMatrixCryptoLeaseReleaseRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// MatrixEmailSettingsRetrieve Get own chat email settings
+//
+// Returns the caller's chat email level and pause, and whether chat mail is switched on at all.
+//
+// Corresponds with GET /api/matrix/email-settings/ (the `MatrixEmailSettingsRetrieve` operationId).
+func (c *Client) MatrixEmailSettingsRetrieve(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewMatrixEmailSettingsRetrieveRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// MatrixEmailSettingsPartialUpdateWithBody Update own chat email settings
+//
+// Sets the caller's chat email level, or pauses chat mail for up to 7 days. A null or past pause_until ends the pause. Refused while staff have chat notifications off.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PATCH /api/matrix/email-settings/ (the `MatrixEmailSettingsPartialUpdate` operationId).
+func (c *Client) MatrixEmailSettingsPartialUpdateWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewMatrixEmailSettingsPartialUpdateRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// MatrixEmailSettingsPartialUpdate Update own chat email settings
+//
+// Sets the caller's chat email level, or pauses chat mail for up to 7 days. A null or past pause_until ends the pause. Refused while staff have chat notifications off.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PATCH /api/matrix/email-settings/ (the `MatrixEmailSettingsPartialUpdate` operationId).
+func (c *Client) MatrixEmailSettingsPartialUpdate(ctx context.Context, body MatrixEmailSettingsPartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewMatrixEmailSettingsPartialUpdateRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// MatrixEmailUnsubscribeWithBody Unsubscribe from chat mail
+//
+// Sets the chat email level of the user the token names to off. Repeating it changes nothing. Only a POST does it: link scanners follow links.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/matrix/email-unsubscribe/ (the `MatrixEmailUnsubscribe` operationId).
+func (c *Client) MatrixEmailUnsubscribeWithBody(ctx context.Context, params *MatrixEmailUnsubscribeParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewMatrixEmailUnsubscribeRequestWithBody(c.Server, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// MatrixEmailUnsubscribe Unsubscribe from chat mail
+//
+// Sets the chat email level of the user the token names to off. Repeating it changes nothing. Only a POST does it: link scanners follow links.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/matrix/email-unsubscribe/ (the `MatrixEmailUnsubscribe` operationId).
+func (c *Client) MatrixEmailUnsubscribe(ctx context.Context, params *MatrixEmailUnsubscribeParams, body MatrixEmailUnsubscribeJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewMatrixEmailUnsubscribeRequest(c.Server, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -371972,6 +372184,140 @@ func NewMatrixCryptoLeaseReleaseRequestWithBody(server string, contentType strin
 	return req, nil
 }
 
+// NewMatrixEmailSettingsRetrieveRequest constructs an http.Request for the MatrixEmailSettingsRetrieve method
+func NewMatrixEmailSettingsRetrieveRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/matrix/email-settings/")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewMatrixEmailSettingsPartialUpdateRequest calls the generic MatrixEmailSettingsPartialUpdate builder with application/json body
+func NewMatrixEmailSettingsPartialUpdateRequest(server string, body MatrixEmailSettingsPartialUpdateJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewMatrixEmailSettingsPartialUpdateRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewMatrixEmailSettingsPartialUpdateRequestWithBody constructs an http.Request for the MatrixEmailSettingsPartialUpdate method, with any body, and a specified content type
+func NewMatrixEmailSettingsPartialUpdateRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/matrix/email-settings/")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewMatrixEmailUnsubscribeRequest calls the generic MatrixEmailUnsubscribe builder with application/json body
+func NewMatrixEmailUnsubscribeRequest(server string, params *MatrixEmailUnsubscribeParams, body MatrixEmailUnsubscribeJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewMatrixEmailUnsubscribeRequestWithBody(server, params, "application/json", bodyReader)
+}
+
+// NewMatrixEmailUnsubscribeRequestWithBody constructs an http.Request for the MatrixEmailUnsubscribe method, with any body, and a specified content type
+func NewMatrixEmailUnsubscribeRequestWithBody(server string, params *MatrixEmailUnsubscribeParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/matrix/email-unsubscribe/")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Token != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "token", *params.Token, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewMatrixExportsListRequest constructs an http.Request for the MatrixExportsList method
 func NewMatrixExportsListRequest(server string, params *MatrixExportsListParams) (*http.Request, error) {
 	var err error
@@ -505600,6 +505946,51 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /api/matrix/crypto/lease/release/ (the `MatrixCryptoLeaseRelease` operationId).
 	MatrixCryptoLeaseReleaseWithResponse(ctx context.Context, body MatrixCryptoLeaseReleaseJSONRequestBody, reqEditors ...RequestEditorFn) (*MatrixCryptoLeaseReleaseResponse, error)
 
+	// MatrixEmailSettingsRetrieveWithResponse Get own chat email settings
+	//
+	// Returns the caller's chat email level and pause, and whether chat mail is switched on at all.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/matrix/email-settings/ (the `MatrixEmailSettingsRetrieve` operationId).
+	MatrixEmailSettingsRetrieveWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*MatrixEmailSettingsRetrieveResponse, error)
+
+	// MatrixEmailSettingsPartialUpdateWithBodyWithResponse Update own chat email settings
+	//
+	// Sets the caller's chat email level, or pauses chat mail for up to 7 days. A null or past pause_until ends the pause. Refused while staff have chat notifications off.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /api/matrix/email-settings/ (the `MatrixEmailSettingsPartialUpdate` operationId).
+	MatrixEmailSettingsPartialUpdateWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*MatrixEmailSettingsPartialUpdateResponse, error)
+
+	// MatrixEmailSettingsPartialUpdateWithResponse Update own chat email settings
+	//
+	// Sets the caller's chat email level, or pauses chat mail for up to 7 days. A null or past pause_until ends the pause. Refused while staff have chat notifications off.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /api/matrix/email-settings/ (the `MatrixEmailSettingsPartialUpdate` operationId).
+	MatrixEmailSettingsPartialUpdateWithResponse(ctx context.Context, body MatrixEmailSettingsPartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*MatrixEmailSettingsPartialUpdateResponse, error)
+
+	// MatrixEmailUnsubscribeWithBodyWithResponse Unsubscribe from chat mail
+	//
+	// Sets the chat email level of the user the token names to off. Repeating it changes nothing. Only a POST does it: link scanners follow links.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/matrix/email-unsubscribe/ (the `MatrixEmailUnsubscribe` operationId).
+	MatrixEmailUnsubscribeWithBodyWithResponse(ctx context.Context, params *MatrixEmailUnsubscribeParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*MatrixEmailUnsubscribeResponse, error)
+
+	// MatrixEmailUnsubscribeWithResponse Unsubscribe from chat mail
+	//
+	// Sets the chat email level of the user the token names to off. Repeating it changes nothing. Only a POST does it: link scanners follow links.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/matrix/email-unsubscribe/ (the `MatrixEmailUnsubscribe` operationId).
+	MatrixEmailUnsubscribeWithResponse(ctx context.Context, params *MatrixEmailUnsubscribeParams, body MatrixEmailUnsubscribeJSONRequestBody, reqEditors ...RequestEditorFn) (*MatrixEmailUnsubscribeResponse, error)
+
 	// MatrixExportsListWithResponse performs a GET /api/matrix/exports/ (the `MatrixExportsList` operationId) request.
 	//
 	// Returns a wrapper object for the known response body format(s).
@@ -590618,6 +591009,129 @@ func (r MatrixCryptoLeaseReleaseResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r MatrixCryptoLeaseReleaseResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type MatrixEmailSettingsRetrieveResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *MatrixEmailSettings
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r MatrixEmailSettingsRetrieveResponse) GetJSON200() *MatrixEmailSettings {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r MatrixEmailSettingsRetrieveResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r MatrixEmailSettingsRetrieveResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r MatrixEmailSettingsRetrieveResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r MatrixEmailSettingsRetrieveResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type MatrixEmailSettingsPartialUpdateResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *MatrixEmailSettings
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r MatrixEmailSettingsPartialUpdateResponse) GetJSON200() *MatrixEmailSettings {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r MatrixEmailSettingsPartialUpdateResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r MatrixEmailSettingsPartialUpdateResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r MatrixEmailSettingsPartialUpdateResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r MatrixEmailSettingsPartialUpdateResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type MatrixEmailUnsubscribeResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *MatrixEmailUnsubscribeResult
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r MatrixEmailUnsubscribeResponse) GetJSON200() *MatrixEmailUnsubscribeResult {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r MatrixEmailUnsubscribeResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r MatrixEmailUnsubscribeResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r MatrixEmailUnsubscribeResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r MatrixEmailUnsubscribeResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -683861,6 +684375,81 @@ func (c *ClientWithResponses) MatrixCryptoLeaseReleaseWithResponse(ctx context.C
 	return ParseMatrixCryptoLeaseReleaseResponse(rsp)
 }
 
+// MatrixEmailSettingsRetrieveWithResponse Get own chat email settings
+//
+// Returns the caller's chat email level and pause, and whether chat mail is switched on at all.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/matrix/email-settings/ (the `MatrixEmailSettingsRetrieve` operationId).
+func (c *ClientWithResponses) MatrixEmailSettingsRetrieveWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*MatrixEmailSettingsRetrieveResponse, error) {
+	rsp, err := c.MatrixEmailSettingsRetrieve(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseMatrixEmailSettingsRetrieveResponse(rsp)
+}
+
+// MatrixEmailSettingsPartialUpdateWithBodyWithResponse Update own chat email settings
+//
+// Sets the caller's chat email level, or pauses chat mail for up to 7 days. A null or past pause_until ends the pause. Refused while staff have chat notifications off.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /api/matrix/email-settings/ (the `MatrixEmailSettingsPartialUpdate` operationId).
+func (c *ClientWithResponses) MatrixEmailSettingsPartialUpdateWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*MatrixEmailSettingsPartialUpdateResponse, error) {
+	rsp, err := c.MatrixEmailSettingsPartialUpdateWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseMatrixEmailSettingsPartialUpdateResponse(rsp)
+}
+
+// MatrixEmailSettingsPartialUpdateWithResponse Update own chat email settings
+//
+// Sets the caller's chat email level, or pauses chat mail for up to 7 days. A null or past pause_until ends the pause. Refused while staff have chat notifications off.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /api/matrix/email-settings/ (the `MatrixEmailSettingsPartialUpdate` operationId).
+func (c *ClientWithResponses) MatrixEmailSettingsPartialUpdateWithResponse(ctx context.Context, body MatrixEmailSettingsPartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*MatrixEmailSettingsPartialUpdateResponse, error) {
+	rsp, err := c.MatrixEmailSettingsPartialUpdate(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseMatrixEmailSettingsPartialUpdateResponse(rsp)
+}
+
+// MatrixEmailUnsubscribeWithBodyWithResponse Unsubscribe from chat mail
+//
+// Sets the chat email level of the user the token names to off. Repeating it changes nothing. Only a POST does it: link scanners follow links.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/matrix/email-unsubscribe/ (the `MatrixEmailUnsubscribe` operationId).
+func (c *ClientWithResponses) MatrixEmailUnsubscribeWithBodyWithResponse(ctx context.Context, params *MatrixEmailUnsubscribeParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*MatrixEmailUnsubscribeResponse, error) {
+	rsp, err := c.MatrixEmailUnsubscribeWithBody(ctx, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseMatrixEmailUnsubscribeResponse(rsp)
+}
+
+// MatrixEmailUnsubscribeWithResponse Unsubscribe from chat mail
+//
+// Sets the chat email level of the user the token names to off. Repeating it changes nothing. Only a POST does it: link scanners follow links.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/matrix/email-unsubscribe/ (the `MatrixEmailUnsubscribe` operationId).
+func (c *ClientWithResponses) MatrixEmailUnsubscribeWithResponse(ctx context.Context, params *MatrixEmailUnsubscribeParams, body MatrixEmailUnsubscribeJSONRequestBody, reqEditors ...RequestEditorFn) (*MatrixEmailUnsubscribeResponse, error) {
+	rsp, err := c.MatrixEmailUnsubscribe(ctx, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseMatrixEmailUnsubscribeResponse(rsp)
+}
+
 // MatrixExportsListWithResponse performs a GET /api/matrix/exports/ (the `MatrixExportsList` operationId) request.
 //
 // Returns a wrapper object for the known response body format(s).
@@ -755630,6 +756219,96 @@ func ParseMatrixCryptoLeaseReleaseResponse(rsp *http.Response) (*MatrixCryptoLea
 	response := &MatrixCryptoLeaseReleaseResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParseMatrixEmailSettingsRetrieveResponse parses an HTTP response from a MatrixEmailSettingsRetrieveWithResponse call
+func ParseMatrixEmailSettingsRetrieveResponse(rsp *http.Response) (*MatrixEmailSettingsRetrieveResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &MatrixEmailSettingsRetrieveResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest MatrixEmailSettings
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case rsp.StatusCode == 404:
+		break // No content-type
+
+	}
+
+	return response, nil
+}
+
+// ParseMatrixEmailSettingsPartialUpdateResponse parses an HTTP response from a MatrixEmailSettingsPartialUpdateWithResponse call
+func ParseMatrixEmailSettingsPartialUpdateResponse(rsp *http.Response) (*MatrixEmailSettingsPartialUpdateResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &MatrixEmailSettingsPartialUpdateResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest MatrixEmailSettings
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case rsp.StatusCode == 404:
+		break // No content-type
+
+	case rsp.StatusCode == 409:
+		break // No content-type
+
+	}
+
+	return response, nil
+}
+
+// ParseMatrixEmailUnsubscribeResponse parses an HTTP response from a MatrixEmailUnsubscribeWithResponse call
+func ParseMatrixEmailUnsubscribeResponse(rsp *http.Response) (*MatrixEmailUnsubscribeResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &MatrixEmailUnsubscribeResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest MatrixEmailUnsubscribeResult
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case rsp.StatusCode == 400:
+		break // No content-type
+
 	}
 
 	return response, nil
