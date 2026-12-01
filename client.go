@@ -6600,6 +6600,7 @@ const (
 	EventMetadataResponseEventGroupsFeatureRuleCreated                               EventMetadataResponseEventGroups = "feature_rule_created"
 	EventMetadataResponseEventGroupsFeatureRuleDeleted                               EventMetadataResponseEventGroups = "feature_rule_deleted"
 	EventMetadataResponseEventGroupsFeatureRuleUpdated                               EventMetadataResponseEventGroups = "feature_rule_updated"
+	EventMetadataResponseEventGroupsFeedbackReportCreated                            EventMetadataResponseEventGroups = "feedback_report_created"
 	EventMetadataResponseEventGroupsFeedbackSurveyAnswered                           EventMetadataResponseEventGroups = "feedback_survey_answered"
 	EventMetadataResponseEventGroupsFreeipaProfileCreated                            EventMetadataResponseEventGroups = "freeipa_profile_created"
 	EventMetadataResponseEventGroupsFreeipaProfileDeleted                            EventMetadataResponseEventGroups = "freeipa_profile_deleted"
@@ -7027,7 +7028,13 @@ const (
 	EventMetadataResponseEventGroupsUserDetailsUpdateSucceeded                       EventMetadataResponseEventGroups = "user_details_update_succeeded"
 	EventMetadataResponseEventGroupsUserGroupInvitationUpdated                       EventMetadataResponseEventGroups = "user_group_invitation_updated"
 	EventMetadataResponseEventGroupsUserHasBeenCreatedByStaff                        EventMetadataResponseEventGroups = "user_has_been_created_by_staff"
+	EventMetadataResponseEventGroupsUserInvitationAccepted                           EventMetadataResponseEventGroups = "user_invitation_accepted"
+	EventMetadataResponseEventGroupsUserInvitationApproved                           EventMetadataResponseEventGroups = "user_invitation_approved"
+	EventMetadataResponseEventGroupsUserInvitationCanceled                           EventMetadataResponseEventGroups = "user_invitation_canceled"
+	EventMetadataResponseEventGroupsUserInvitationCreated                            EventMetadataResponseEventGroups = "user_invitation_created"
 	EventMetadataResponseEventGroupsUserInvitationDeleted                            EventMetadataResponseEventGroups = "user_invitation_deleted"
+	EventMetadataResponseEventGroupsUserInvitationRejected                           EventMetadataResponseEventGroups = "user_invitation_rejected"
+	EventMetadataResponseEventGroupsUserInvitationResent                             EventMetadataResponseEventGroups = "user_invitation_resent"
 	EventMetadataResponseEventGroupsUserInvitationUpdated                            EventMetadataResponseEventGroups = "user_invitation_updated"
 	EventMetadataResponseEventGroupsUserPasswordRemovedByStaff                       EventMetadataResponseEventGroups = "user_password_removed_by_staff"
 	EventMetadataResponseEventGroupsUserPasswordUpdated                              EventMetadataResponseEventGroups = "user_password_updated"
@@ -7146,6 +7153,8 @@ func (e EventMetadataResponseEventGroups) Valid() bool {
 	case EventMetadataResponseEventGroupsFeatureRuleDeleted:
 		return true
 	case EventMetadataResponseEventGroupsFeatureRuleUpdated:
+		return true
+	case EventMetadataResponseEventGroupsFeedbackReportCreated:
 		return true
 	case EventMetadataResponseEventGroupsFeedbackSurveyAnswered:
 		return true
@@ -8001,7 +8010,19 @@ func (e EventMetadataResponseEventGroups) Valid() bool {
 		return true
 	case EventMetadataResponseEventGroupsUserHasBeenCreatedByStaff:
 		return true
+	case EventMetadataResponseEventGroupsUserInvitationAccepted:
+		return true
+	case EventMetadataResponseEventGroupsUserInvitationApproved:
+		return true
+	case EventMetadataResponseEventGroupsUserInvitationCanceled:
+		return true
+	case EventMetadataResponseEventGroupsUserInvitationCreated:
+		return true
 	case EventMetadataResponseEventGroupsUserInvitationDeleted:
+		return true
+	case EventMetadataResponseEventGroupsUserInvitationRejected:
+		return true
+	case EventMetadataResponseEventGroupsUserInvitationResent:
 		return true
 	case EventMetadataResponseEventGroupsUserInvitationUpdated:
 		return true
@@ -8076,6 +8097,7 @@ const (
 	EventTypesEnumFeatureRuleCreated                               EventTypesEnum = "feature_rule_created"
 	EventTypesEnumFeatureRuleDeleted                               EventTypesEnum = "feature_rule_deleted"
 	EventTypesEnumFeatureRuleUpdated                               EventTypesEnum = "feature_rule_updated"
+	EventTypesEnumFeedbackReportCreated                            EventTypesEnum = "feedback_report_created"
 	EventTypesEnumFeedbackSurveyAnswered                           EventTypesEnum = "feedback_survey_answered"
 	EventTypesEnumFreeipaProfileCreated                            EventTypesEnum = "freeipa_profile_created"
 	EventTypesEnumFreeipaProfileDeleted                            EventTypesEnum = "freeipa_profile_deleted"
@@ -8503,7 +8525,13 @@ const (
 	EventTypesEnumUserDetailsUpdateSucceeded                       EventTypesEnum = "user_details_update_succeeded"
 	EventTypesEnumUserGroupInvitationUpdated                       EventTypesEnum = "user_group_invitation_updated"
 	EventTypesEnumUserHasBeenCreatedByStaff                        EventTypesEnum = "user_has_been_created_by_staff"
+	EventTypesEnumUserInvitationAccepted                           EventTypesEnum = "user_invitation_accepted"
+	EventTypesEnumUserInvitationApproved                           EventTypesEnum = "user_invitation_approved"
+	EventTypesEnumUserInvitationCanceled                           EventTypesEnum = "user_invitation_canceled"
+	EventTypesEnumUserInvitationCreated                            EventTypesEnum = "user_invitation_created"
 	EventTypesEnumUserInvitationDeleted                            EventTypesEnum = "user_invitation_deleted"
+	EventTypesEnumUserInvitationRejected                           EventTypesEnum = "user_invitation_rejected"
+	EventTypesEnumUserInvitationResent                             EventTypesEnum = "user_invitation_resent"
 	EventTypesEnumUserInvitationUpdated                            EventTypesEnum = "user_invitation_updated"
 	EventTypesEnumUserPasswordRemovedByStaff                       EventTypesEnum = "user_password_removed_by_staff"
 	EventTypesEnumUserPasswordUpdated                              EventTypesEnum = "user_password_updated"
@@ -8622,6 +8650,8 @@ func (e EventTypesEnum) Valid() bool {
 	case EventTypesEnumFeatureRuleDeleted:
 		return true
 	case EventTypesEnumFeatureRuleUpdated:
+		return true
+	case EventTypesEnumFeedbackReportCreated:
 		return true
 	case EventTypesEnumFeedbackSurveyAnswered:
 		return true
@@ -9477,7 +9507,19 @@ func (e EventTypesEnum) Valid() bool {
 		return true
 	case EventTypesEnumUserHasBeenCreatedByStaff:
 		return true
+	case EventTypesEnumUserInvitationAccepted:
+		return true
+	case EventTypesEnumUserInvitationApproved:
+		return true
+	case EventTypesEnumUserInvitationCanceled:
+		return true
+	case EventTypesEnumUserInvitationCreated:
+		return true
 	case EventTypesEnumUserInvitationDeleted:
+		return true
+	case EventTypesEnumUserInvitationRejected:
+		return true
+	case EventTypesEnumUserInvitationResent:
 		return true
 	case EventTypesEnumUserInvitationUpdated:
 		return true
@@ -9706,6 +9748,90 @@ func (e FeedbackCategoryEnum) Valid() bool {
 	case FeedbackCategoryEnumOther:
 		return true
 	case FeedbackCategoryEnumSlowOrFailed:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for FeedbackCollectorOEnum.
+const (
+	FeedbackCollectorOEnumCreated       FeedbackCollectorOEnum = "created"
+	FeedbackCollectorOEnumMinusCreated  FeedbackCollectorOEnum = "-created"
+	FeedbackCollectorOEnumMinusName     FeedbackCollectorOEnum = "-name"
+	FeedbackCollectorOEnumMinusPriority FeedbackCollectorOEnum = "-priority"
+	FeedbackCollectorOEnumName          FeedbackCollectorOEnum = "name"
+	FeedbackCollectorOEnumPriority      FeedbackCollectorOEnum = "priority"
+)
+
+// Valid indicates whether the value is a known member of the FeedbackCollectorOEnum enum.
+func (e FeedbackCollectorOEnum) Valid() bool {
+	switch e {
+	case FeedbackCollectorOEnumCreated:
+		return true
+	case FeedbackCollectorOEnumMinusCreated:
+		return true
+	case FeedbackCollectorOEnumMinusName:
+		return true
+	case FeedbackCollectorOEnumMinusPriority:
+		return true
+	case FeedbackCollectorOEnumName:
+		return true
+	case FeedbackCollectorOEnumPriority:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for FeedbackReportStaffOEnum.
+const (
+	FeedbackReportStaffOEnumCreated      FeedbackReportStaffOEnum = "created"
+	FeedbackReportStaffOEnumMinusCreated FeedbackReportStaffOEnum = "-created"
+	FeedbackReportStaffOEnumMinusState   FeedbackReportStaffOEnum = "-state"
+	FeedbackReportStaffOEnumState        FeedbackReportStaffOEnum = "state"
+)
+
+// Valid indicates whether the value is a known member of the FeedbackReportStaffOEnum enum.
+func (e FeedbackReportStaffOEnum) Valid() bool {
+	switch e {
+	case FeedbackReportStaffOEnumCreated:
+		return true
+	case FeedbackReportStaffOEnumMinusCreated:
+		return true
+	case FeedbackReportStaffOEnumMinusState:
+		return true
+	case FeedbackReportStaffOEnumState:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for FeedbackReportStateEnum.
+const (
+	FeedbackReportStateEnumDone      FeedbackReportStateEnum = "done"
+	FeedbackReportStateEnumDuplicate FeedbackReportStateEnum = "duplicate"
+	FeedbackReportStateEnumNew       FeedbackReportStateEnum = "new"
+	FeedbackReportStateEnumPlanned   FeedbackReportStateEnum = "planned"
+	FeedbackReportStateEnumTriaged   FeedbackReportStateEnum = "triaged"
+	FeedbackReportStateEnumWontFix   FeedbackReportStateEnum = "wont_fix"
+)
+
+// Valid indicates whether the value is a known member of the FeedbackReportStateEnum enum.
+func (e FeedbackReportStateEnum) Valid() bool {
+	switch e {
+	case FeedbackReportStateEnumDone:
+		return true
+	case FeedbackReportStateEnumDuplicate:
+		return true
+	case FeedbackReportStateEnumNew:
+		return true
+	case FeedbackReportStateEnumPlanned:
+		return true
+	case FeedbackReportStateEnumTriaged:
+		return true
+	case FeedbackReportStateEnumWontFix:
 		return true
 	default:
 		return false
@@ -19656,16 +19782,16 @@ func (e PlannedOutcomeEnum) Valid() bool {
 
 // Defines values for PolarityEnum.
 const (
-	Negative PolarityEnum = "negative"
-	Positive PolarityEnum = "positive"
+	PolarityEnumNegative PolarityEnum = "negative"
+	PolarityEnumPositive PolarityEnum = "positive"
 )
 
 // Valid indicates whether the value is a known member of the PolarityEnum enum.
 func (e PolarityEnum) Valid() bool {
 	switch e {
-	case Negative:
+	case PolarityEnumNegative:
 		return true
-	case Positive:
+	case PolarityEnumPositive:
 		return true
 	default:
 		return false
@@ -20617,30 +20743,6 @@ func (e ProposalRankingOEnum) Valid() bool {
 	case ProposalRankingOEnumProposalName:
 		return true
 	case ProposalRankingOEnumRank:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for ProposalReviewOEnum.
-const (
-	ProposalReviewOEnumCreated      ProposalReviewOEnum = "created"
-	ProposalReviewOEnumMinusCreated ProposalReviewOEnum = "-created"
-	ProposalReviewOEnumMinusState   ProposalReviewOEnum = "-state"
-	ProposalReviewOEnumState        ProposalReviewOEnum = "state"
-)
-
-// Valid indicates whether the value is a known member of the ProposalReviewOEnum enum.
-func (e ProposalReviewOEnum) Valid() bool {
-	switch e {
-	case ProposalReviewOEnumCreated:
-		return true
-	case ProposalReviewOEnumMinusCreated:
-		return true
-	case ProposalReviewOEnumMinusState:
-		return true
-	case ProposalReviewOEnumState:
 		return true
 	default:
 		return false
@@ -25180,6 +25282,27 @@ func (e SecurityGroupRuleDirectionEnum) Valid() bool {
 	}
 }
 
+// Defines values for SentimentEnum.
+const (
+	SentimentEnumIdea     SentimentEnum = "idea"
+	SentimentEnumNegative SentimentEnum = "negative"
+	SentimentEnumPositive SentimentEnum = "positive"
+)
+
+// Valid indicates whether the value is a known member of the SentimentEnum enum.
+func (e SentimentEnum) Valid() bool {
+	switch e {
+	case SentimentEnumIdea:
+		return true
+	case SentimentEnumNegative:
+		return true
+	case SentimentEnumPositive:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for ServiceAccountState.
 const (
 	ServiceAccountStateClosed ServiceAccountState = "Closed"
@@ -27223,6 +27346,27 @@ func (e UserFieldEnum) Valid() bool {
 	case UserFieldEnumUsername:
 		return true
 	case UserFieldEnumUuid:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UserKindsEnum.
+const (
+	UserKindsEnumRegular UserKindsEnum = "regular"
+	UserKindsEnumStaff   UserKindsEnum = "staff"
+	UserKindsEnumSupport UserKindsEnum = "support"
+)
+
+// Valid indicates whether the value is a known member of the UserKindsEnum enum.
+func (e UserKindsEnum) Valid() bool {
+	switch e {
+	case UserKindsEnumRegular:
+		return true
+	case UserKindsEnumStaff:
+		return true
+	case UserKindsEnumSupport:
 		return true
 	default:
 		return false
@@ -29430,22 +29574,22 @@ func (e WorkflowDescriptionCoiDeclarationSourceEnum) Valid() bool {
 
 // Defines values for WorkflowDescriptionFlagKindEnum.
 const (
-	Duplicate   WorkflowDescriptionFlagKindEnum = "duplicate"
-	LeakRisk    WorkflowDescriptionFlagKindEnum = "leak_risk"
-	Missing     WorkflowDescriptionFlagKindEnum = "missing"
-	Unreachable WorkflowDescriptionFlagKindEnum = "unreachable"
+	WorkflowDescriptionFlagKindEnumDuplicate   WorkflowDescriptionFlagKindEnum = "duplicate"
+	WorkflowDescriptionFlagKindEnumLeakRisk    WorkflowDescriptionFlagKindEnum = "leak_risk"
+	WorkflowDescriptionFlagKindEnumMissing     WorkflowDescriptionFlagKindEnum = "missing"
+	WorkflowDescriptionFlagKindEnumUnreachable WorkflowDescriptionFlagKindEnum = "unreachable"
 )
 
 // Valid indicates whether the value is a known member of the WorkflowDescriptionFlagKindEnum enum.
 func (e WorkflowDescriptionFlagKindEnum) Valid() bool {
 	switch e {
-	case Duplicate:
+	case WorkflowDescriptionFlagKindEnumDuplicate:
 		return true
-	case LeakRisk:
+	case WorkflowDescriptionFlagKindEnumLeakRisk:
 		return true
-	case Missing:
+	case WorkflowDescriptionFlagKindEnumMissing:
 		return true
-	case Unreachable:
+	case WorkflowDescriptionFlagKindEnumUnreachable:
 		return true
 	default:
 		return false
@@ -37241,6 +37385,7 @@ type ConstanceSettings struct {
 	FEDERATEDIDENTITYLOCKEDFIELDS                    *[]ConstanceSettings_FEDERATEDIDENTITYLOCKEDFIELDS_Item          `json:"FEDERATED_IDENTITY_LOCKED_FIELDS,omitempty"`
 	FEDERATEDIDENTITYSYNCALLOWEDATTRIBUTES           *[]ConstanceSettings_FEDERATEDIDENTITYSYNCALLOWEDATTRIBUTES_Item `json:"FEDERATED_IDENTITY_SYNC_ALLOWED_ATTRIBUTES,omitempty"`
 	FEDERATEDIDENTITYSYNCENABLED                     *bool                                                            `json:"FEDERATED_IDENTITY_SYNC_ENABLED,omitempty"`
+	FEEDBACKSCREENSHOTRETENTIONDAYS                  *int                                                             `json:"FEEDBACK_SCREENSHOT_RETENTION_DAYS,omitempty"`
 	FIRECRESTALLOWEDAPIURLS                          *string                                                          `json:"FIRECREST_ALLOWED_API_URLS,omitempty"`
 	FONTFAMILY                                       *FONTFAMILYEnum                                                  `json:"FONT_FAMILY,omitempty"`
 	FREEIPABLACKLISTEDUSERNAMES                      *[]string                                                        `json:"FREEIPA_BLACKLISTED_USERNAMES,omitempty"`
@@ -37700,6 +37845,7 @@ type ConstanceSettingsRequest struct {
 	FEDERATEDIDENTITYLOCKEDFIELDS                    *[]ConstanceSettingsRequest_FEDERATEDIDENTITYLOCKEDFIELDS_Item          `json:"FEDERATED_IDENTITY_LOCKED_FIELDS,omitempty"`
 	FEDERATEDIDENTITYSYNCALLOWEDATTRIBUTES           *[]ConstanceSettingsRequest_FEDERATEDIDENTITYSYNCALLOWEDATTRIBUTES_Item `json:"FEDERATED_IDENTITY_SYNC_ALLOWED_ATTRIBUTES,omitempty"`
 	FEDERATEDIDENTITYSYNCENABLED                     *bool                                                                   `json:"FEDERATED_IDENTITY_SYNC_ENABLED,omitempty"`
+	FEEDBACKSCREENSHOTRETENTIONDAYS                  *int                                                                    `json:"FEEDBACK_SCREENSHOT_RETENTION_DAYS,omitempty"`
 	FIRECRESTALLOWEDAPIURLS                          *string                                                                 `json:"FIRECREST_ALLOWED_API_URLS,omitempty"`
 	FONTFAMILY                                       *FONTFAMILYEnum                                                         `json:"FONT_FAMILY,omitempty"`
 	FREEIPABLACKLISTEDUSERNAMES                      *[]string                                                               `json:"FREEIPA_BLACKLISTED_USERNAMES,omitempty"`
@@ -38159,6 +38305,7 @@ type ConstanceSettingsRequestForm struct {
 	FEDERATEDIDENTITYLOCKEDFIELDS                    *[]ConstanceSettingsRequestForm_FEDERATEDIDENTITYLOCKEDFIELDS_Item          `json:"FEDERATED_IDENTITY_LOCKED_FIELDS,omitempty"`
 	FEDERATEDIDENTITYSYNCALLOWEDATTRIBUTES           *[]ConstanceSettingsRequestForm_FEDERATEDIDENTITYSYNCALLOWEDATTRIBUTES_Item `json:"FEDERATED_IDENTITY_SYNC_ALLOWED_ATTRIBUTES,omitempty"`
 	FEDERATEDIDENTITYSYNCENABLED                     *bool                                                                       `json:"FEDERATED_IDENTITY_SYNC_ENABLED,omitempty"`
+	FEEDBACKSCREENSHOTRETENTIONDAYS                  *int                                                                        `json:"FEEDBACK_SCREENSHOT_RETENTION_DAYS,omitempty"`
 	FIRECRESTALLOWEDAPIURLS                          *string                                                                     `json:"FIRECREST_ALLOWED_API_URLS,omitempty"`
 	FONTFAMILY                                       *FONTFAMILYEnum                                                             `json:"FONT_FAMILY,omitempty"`
 	FREEIPABLACKLISTEDUSERNAMES                      *[]string                                                                   `json:"FREEIPA_BLACKLISTED_USERNAMES,omitempty"`
@@ -38618,6 +38765,7 @@ type ConstanceSettingsRequestMultipart struct {
 	FEDERATEDIDENTITYLOCKEDFIELDS                    *[]ConstanceSettingsRequestMultipart_FEDERATEDIDENTITYLOCKEDFIELDS_Item          `json:"FEDERATED_IDENTITY_LOCKED_FIELDS,omitempty"`
 	FEDERATEDIDENTITYSYNCALLOWEDATTRIBUTES           *[]ConstanceSettingsRequestMultipart_FEDERATEDIDENTITYSYNCALLOWEDATTRIBUTES_Item `json:"FEDERATED_IDENTITY_SYNC_ALLOWED_ATTRIBUTES,omitempty"`
 	FEDERATEDIDENTITYSYNCENABLED                     *bool                                                                            `json:"FEDERATED_IDENTITY_SYNC_ENABLED,omitempty"`
+	FEEDBACKSCREENSHOTRETENTIONDAYS                  *int                                                                             `json:"FEEDBACK_SCREENSHOT_RETENTION_DAYS,omitempty"`
 	FIRECRESTALLOWEDAPIURLS                          *string                                                                          `json:"FIRECREST_ALLOWED_API_URLS,omitempty"`
 	FONTFAMILY                                       *FONTFAMILYEnum                                                                  `json:"FONT_FAMILY,omitempty"`
 	FREEIPABLACKLISTEDUSERNAMES                      *[]string                                                                        `json:"FREEIPA_BLACKLISTED_USERNAMES,omitempty"`
@@ -43021,8 +43169,133 @@ type Feedback struct {
 	Uuid         *openapi_types.UUID `json:"uuid,omitempty"`
 }
 
+// FeedbackAudienceCheck defines model for FeedbackAudienceCheck.
+type FeedbackAudienceCheck struct {
+	Matched bool                `json:"matched"`
+	Rules   []FeedbackRuleCheck `json:"rules"`
+}
+
+// FeedbackAudienceDraftRequest defines model for FeedbackAudienceDraftRequest.
+type FeedbackAudienceDraftRequest struct {
+	AudienceRules []FeedbackAudienceRuleRequest `json:"audience_rules"`
+	User          *openapi_types.UUID           `json:"user,omitempty"`
+}
+
+// FeedbackAudiencePreview defines model for FeedbackAudiencePreview.
+type FeedbackAudiencePreview struct {
+	Check *FeedbackAudienceCheck `json:"check"`
+	Count int                    `json:"count"`
+}
+
+// FeedbackAudienceRule defines model for FeedbackAudienceRule.
+type FeedbackAudienceRule struct {
+	Customers             *[]NamedUuid         `json:"customers,omitempty"`
+	Offerings             *[]NamedUuid         `json:"offerings,omitempty"`
+	Roles                 *[]NamedUuid         `json:"roles,omitempty"`
+	UserAffiliations      *[]string            `json:"user_affiliations,omitempty"`
+	UserAssuranceLevels   *[]string            `json:"user_assurance_levels,omitempty"`
+	UserClaims            *map[string][]string `json:"user_claims,omitempty"`
+	UserEmailPatterns     *[]string            `json:"user_email_patterns,omitempty"`
+	UserIdentitySources   *[]string            `json:"user_identity_sources,omitempty"`
+	UserKinds             *[]UserKindsEnum     `json:"user_kinds,omitempty"`
+	UserNationalities     *[]string            `json:"user_nationalities,omitempty"`
+	UserOrganizationTypes *[]string            `json:"user_organization_types,omitempty"`
+	Users                 *[]NamedUuid         `json:"users,omitempty"`
+	Uuid                  *openapi_types.UUID  `json:"uuid,omitempty"`
+}
+
+// FeedbackAudienceRuleRequest defines model for FeedbackAudienceRuleRequest.
+type FeedbackAudienceRuleRequest struct {
+	Customers             *[]NamedUuidRequest  `json:"customers,omitempty"`
+	Offerings             *[]NamedUuidRequest  `json:"offerings,omitempty"`
+	Roles                 *[]NamedUuidRequest  `json:"roles,omitempty"`
+	UserAffiliations      *[]string            `json:"user_affiliations,omitempty"`
+	UserAssuranceLevels   *[]string            `json:"user_assurance_levels,omitempty"`
+	UserClaims            *map[string][]string `json:"user_claims,omitempty"`
+	UserEmailPatterns     *[]string            `json:"user_email_patterns,omitempty"`
+	UserIdentitySources   *[]string            `json:"user_identity_sources,omitempty"`
+	UserKinds             *[]UserKindsEnum     `json:"user_kinds,omitempty"`
+	UserNationalities     *[]string            `json:"user_nationalities,omitempty"`
+	UserOrganizationTypes *[]string            `json:"user_organization_types,omitempty"`
+	Users                 *[]NamedUuidRequest  `json:"users,omitempty"`
+}
+
+// FeedbackAudienceSize defines model for FeedbackAudienceSize.
+type FeedbackAudienceSize struct {
+	Count int `json:"count"`
+}
+
 // FeedbackCategoryEnum defines model for FeedbackCategoryEnum.
 type FeedbackCategoryEnum string
+
+// FeedbackCollector defines model for FeedbackCollector.
+type FeedbackCollector struct {
+	AllowScreenshots *bool                   `json:"allow_screenshots,omitempty"`
+	AudienceRules    *[]FeedbackAudienceRule `json:"audience_rules,omitempty"`
+	Created          *time.Time              `json:"created,omitempty"`
+
+	// Description For staff only.
+	Description *string    `json:"description,omitempty"`
+	EndsAt      *time.Time `json:"ends_at,omitempty"`
+
+	// Intro Markdown text shown at the top of the widget.
+	Intro    *string `json:"intro,omitempty"`
+	IsActive *bool   `json:"is_active,omitempty"`
+	Name     string  `json:"name"`
+
+	// Priority Which collector wins when several match a user; ties go to the newest.
+	Priority *int `json:"priority,omitempty"`
+
+	// ShowLauncher Show a floating button as well as the menu entry.
+	ShowLauncher *bool               `json:"show_launcher,omitempty"`
+	StartsAt     *time.Time          `json:"starts_at,omitempty"`
+	Uuid         *openapi_types.UUID `json:"uuid,omitempty"`
+}
+
+// FeedbackCollectorOEnum defines model for FeedbackCollectorOEnum.
+type FeedbackCollectorOEnum string
+
+// FeedbackCollectorPublic defines model for FeedbackCollectorPublic.
+type FeedbackCollectorPublic struct {
+	AllowScreenshots *bool `json:"allow_screenshots,omitempty"`
+
+	// Intro Markdown text shown at the top of the widget.
+	Intro *string `json:"intro,omitempty"`
+	Name  string  `json:"name"`
+
+	// ShowLauncher Show a floating button as well as the menu entry.
+	ShowLauncher *bool               `json:"show_launcher,omitempty"`
+	Uuid         *openapi_types.UUID `json:"uuid,omitempty"`
+}
+
+// FeedbackCollectorRequest defines model for FeedbackCollectorRequest.
+type FeedbackCollectorRequest struct {
+	AllowScreenshots *bool                          `json:"allow_screenshots,omitempty"`
+	AudienceRules    *[]FeedbackAudienceRuleRequest `json:"audience_rules,omitempty"`
+
+	// Description For staff only.
+	Description *string    `json:"description,omitempty"`
+	EndsAt      *time.Time `json:"ends_at,omitempty"`
+
+	// Intro Markdown text shown at the top of the widget.
+	Intro    *string `json:"intro,omitempty"`
+	IsActive *bool   `json:"is_active,omitempty"`
+	Name     string  `json:"name"`
+
+	// Priority Which collector wins when several match a user; ties go to the newest.
+	Priority *int `json:"priority,omitempty"`
+
+	// ShowLauncher Show a floating button as well as the menu entry.
+	ShowLauncher *bool      `json:"show_launcher,omitempty"`
+	StartsAt     *time.Time `json:"starts_at,omitempty"`
+}
+
+// FeedbackConditionCheck defines model for FeedbackConditionCheck.
+type FeedbackConditionCheck struct {
+	Condition string `json:"condition"`
+	Matched   bool   `json:"matched"`
+	Reason    string `json:"reason"`
+}
 
 // FeedbackDistributionItem defines model for FeedbackDistributionItem.
 type FeedbackDistributionItem struct {
@@ -43045,6 +43318,117 @@ type FeedbackQuestionSummary struct {
 	Question     string                     `json:"question"`
 	QuestionType string                     `json:"question_type"`
 	QuestionUuid string                     `json:"question_uuid"`
+}
+
+// FeedbackReport defines model for FeedbackReport.
+type FeedbackReport struct {
+	ClosedAt          *time.Time              `json:"closed_at,omitempty"`
+	CollectorName     *string                 `json:"collector_name,omitempty"`
+	CollectorUuid     *openapi_types.UUID     `json:"collector_uuid,omitempty"`
+	Comment           string                  `json:"comment"`
+	Context           *map[string]interface{} `json:"context,omitempty"`
+	Created           *time.Time              `json:"created,omitempty"`
+	OrganizationNames *[]string               `json:"organization_names,omitempty"`
+
+	// ResolutionMessage Shown to the author.
+	ResolutionMessage *string                  `json:"resolution_message,omitempty"`
+	Screenshot        *string                  `json:"screenshot,omitempty"`
+	Sentiment         SentimentEnum            `json:"sentiment"`
+	State             *FeedbackReportStateEnum `json:"state,omitempty"`
+	Uuid              *openapi_types.UUID      `json:"uuid,omitempty"`
+}
+
+// FeedbackReportRequest defines model for FeedbackReportRequest.
+type FeedbackReportRequest struct {
+	Collector  *openapi_types.UUID     `json:"collector,omitempty"`
+	Comment    string                  `json:"comment"`
+	Context    *map[string]interface{} `json:"context,omitempty"`
+	Screenshot *openapi_types.File     `json:"screenshot,omitempty"`
+	Sentiment  SentimentEnum           `json:"sentiment"`
+}
+
+// FeedbackReportRequestForm defines model for FeedbackReportRequestForm.
+type FeedbackReportRequestForm struct {
+	Collector  *openapi_types.UUID     `json:"collector,omitempty"`
+	Comment    string                  `json:"comment"`
+	Context    *map[string]interface{} `json:"context,omitempty"`
+	Screenshot *openapi_types.File     `json:"screenshot,omitempty"`
+	Sentiment  SentimentEnum           `json:"sentiment"`
+}
+
+// FeedbackReportRequestMultipart defines model for FeedbackReportRequestMultipart.
+type FeedbackReportRequestMultipart struct {
+	Collector  *openapi_types.UUID     `json:"collector,omitempty"`
+	Comment    string                  `json:"comment"`
+	Context    *map[string]interface{} `json:"context,omitempty"`
+	Screenshot *openapi_types.File     `json:"screenshot,omitempty"`
+	Sentiment  SentimentEnum           `json:"sentiment"`
+}
+
+// FeedbackReportStaff defines model for FeedbackReportStaff.
+type FeedbackReportStaff struct {
+	Assignee          *openapi_types.UUID     `json:"assignee,omitempty"`
+	AssigneeFullName  *string                 `json:"assignee_full_name,omitempty"`
+	BackendVersion    *string                 `json:"backend_version,omitempty"`
+	ClosedAt          *time.Time              `json:"closed_at,omitempty"`
+	CollectorName     *string                 `json:"collector_name,omitempty"`
+	CollectorUuid     *openapi_types.UUID     `json:"collector_uuid,omitempty"`
+	Comment           string                  `json:"comment"`
+	Context           *map[string]interface{} `json:"context,omitempty"`
+	Created           *time.Time              `json:"created,omitempty"`
+	DuplicateOf       *openapi_types.UUID     `json:"duplicate_of,omitempty"`
+	InternalNote      *string                 `json:"internal_note,omitempty"`
+	IssueKey          *string                 `json:"issue_key,omitempty"`
+	IssueUuid         *openapi_types.UUID     `json:"issue_uuid,omitempty"`
+	OrganizationNames *[]string               `json:"organization_names,omitempty"`
+	OrganizationUuids *map[string]interface{} `json:"organization_uuids,omitempty"`
+
+	// ResolutionMessage Shown to the author.
+	ResolutionMessage *string                  `json:"resolution_message,omitempty"`
+	Screenshot        *string                  `json:"screenshot,omitempty"`
+	Sentiment         SentimentEnum            `json:"sentiment"`
+	State             *FeedbackReportStateEnum `json:"state,omitempty"`
+	Tags              *[]string                `json:"tags,omitempty"`
+	UserEmail         *openapi_types.Email     `json:"user_email,omitempty"`
+	UserFullName      *string                  `json:"user_full_name,omitempty"`
+	UserUuid          *openapi_types.UUID      `json:"user_uuid,omitempty"`
+	Uuid              *openapi_types.UUID      `json:"uuid,omitempty"`
+}
+
+// FeedbackReportStaffOEnum defines model for FeedbackReportStaffOEnum.
+type FeedbackReportStaffOEnum string
+
+// FeedbackReportStateEnum defines model for FeedbackReportStateEnum.
+type FeedbackReportStateEnum string
+
+// FeedbackReportTriage defines model for FeedbackReportTriage.
+type FeedbackReportTriage struct {
+	Assignee          *openapi_types.UUID     `json:"assignee,omitempty"`
+	AssigneeFullName  *string                 `json:"assignee_full_name,omitempty"`
+	BackendVersion    *string                 `json:"backend_version,omitempty"`
+	ClosedAt          *time.Time              `json:"closed_at,omitempty"`
+	CollectorName     *string                 `json:"collector_name,omitempty"`
+	CollectorUuid     *openapi_types.UUID     `json:"collector_uuid,omitempty"`
+	Comment           *string                 `json:"comment,omitempty"`
+	Context           *map[string]interface{} `json:"context,omitempty"`
+	Created           *time.Time              `json:"created,omitempty"`
+	DuplicateOf       *openapi_types.UUID     `json:"duplicate_of,omitempty"`
+	InternalNote      *string                 `json:"internal_note,omitempty"`
+	IssueKey          *string                 `json:"issue_key,omitempty"`
+	IssueUuid         *openapi_types.UUID     `json:"issue_uuid,omitempty"`
+	OrganizationNames *[]string               `json:"organization_names,omitempty"`
+	OrganizationUuids *map[string]interface{} `json:"organization_uuids,omitempty"`
+
+	// ResolutionMessage Shown to the author.
+	ResolutionMessage *string                  `json:"resolution_message,omitempty"`
+	Screenshot        *string                  `json:"screenshot,omitempty"`
+	Sentiment         *SentimentEnum           `json:"sentiment,omitempty"`
+	State             *FeedbackReportStateEnum `json:"state,omitempty"`
+	Tags              *[]string                `json:"tags,omitempty"`
+	UserEmail         *openapi_types.Email     `json:"user_email,omitempty"`
+	UserFullName      *string                  `json:"user_full_name,omitempty"`
+	UserUuid          *openapi_types.UUID      `json:"user_uuid,omitempty"`
+	Uuid              *openapi_types.UUID      `json:"uuid,omitempty"`
 }
 
 // FeedbackRequest defines model for FeedbackRequest.
@@ -43070,14 +43454,21 @@ type FeedbackRequest struct {
 // FeedbackRequestOEnum defines model for FeedbackRequestOEnum.
 type FeedbackRequestOEnum string
 
+// FeedbackRuleCheck defines model for FeedbackRuleCheck.
+type FeedbackRuleCheck struct {
+	Conditions []FeedbackConditionCheck `json:"conditions"`
+	Matched    bool                     `json:"matched"`
+	RuleUuid   string                   `json:"rule_uuid"`
+}
+
 // FeedbackStateEnum defines model for FeedbackStateEnum.
 type FeedbackStateEnum string
 
 // FeedbackSurvey defines model for FeedbackSurvey.
 type FeedbackSurvey struct {
-	Audience *QueryOutput `json:"audience,omitempty"`
-	Created  *time.Time   `json:"created,omitempty"`
-	EndsAt   time.Time    `json:"ends_at"`
+	AudienceRules *[]FeedbackAudienceRule `json:"audience_rules,omitempty"`
+	Created       *time.Time              `json:"created,omitempty"`
+	EndsAt        time.Time               `json:"ends_at"`
 
 	// Intro Markdown text shown above the questions.
 	Intro    *string `json:"intro,omitempty"`
@@ -43096,9 +43487,9 @@ type FeedbackSurvey struct {
 
 // FeedbackSurveyDetail defines model for FeedbackSurveyDetail.
 type FeedbackSurveyDetail struct {
-	Audience *QueryOutput `json:"audience,omitempty"`
-	Created  *time.Time   `json:"created,omitempty"`
-	EndsAt   time.Time    `json:"ends_at"`
+	AudienceRules *[]FeedbackAudienceRule `json:"audience_rules,omitempty"`
+	Created       *time.Time              `json:"created,omitempty"`
+	EndsAt        time.Time               `json:"ends_at"`
 
 	// Intro Markdown text shown above the questions.
 	Intro    *string `json:"intro,omitempty"`
@@ -43118,8 +43509,8 @@ type FeedbackSurveyDetail struct {
 
 // FeedbackSurveyDetailRequest defines model for FeedbackSurveyDetailRequest.
 type FeedbackSurveyDetailRequest struct {
-	AudienceQuery *BroadcastMessageQueryRequest `json:"audience_query,omitempty"`
-	EndsAt        time.Time                     `json:"ends_at"`
+	AudienceRules *[]FeedbackAudienceRuleRequest `json:"audience_rules,omitempty"`
+	EndsAt        time.Time                      `json:"ends_at"`
 
 	// Intro Markdown text shown above the questions.
 	Intro    *string `json:"intro,omitempty"`
@@ -47305,6 +47696,9 @@ type MergedPluginOptions struct {
 	// InstanceMetricsPollIntervalMinutes Minutes between custom metrics polls of each instance in tenants of this offering (default: 360).
 	InstanceMetricsPollIntervalMinutes *int `json:"instance_metrics_poll_interval_minutes,omitempty"`
 
+	// IsOrderStartDateRequired If set to True, orders for new resources must carry a start date. Takes effect only when ENABLE_ORDER_START_DATE is enabled.
+	IsOrderStartDateRequired *bool `json:"is_order_start_date_required,omitempty"`
+
 	// IsResourceTerminationDateRequired If set to True, resource termination date is required
 	IsResourceTerminationDateRequired *bool `json:"is_resource_termination_date_required,omitempty"`
 
@@ -47726,6 +48120,9 @@ type MergedPluginOptionsRequest struct {
 
 	// InstanceMetricsPollIntervalMinutes Minutes between custom metrics polls of each instance in tenants of this offering (default: 360).
 	InstanceMetricsPollIntervalMinutes *int `json:"instance_metrics_poll_interval_minutes,omitempty"`
+
+	// IsOrderStartDateRequired If set to True, orders for new resources must carry a start date. Takes effect only when ENABLE_ORDER_START_DATE is enabled.
+	IsOrderStartDateRequired *bool `json:"is_order_start_date_required,omitempty"`
 
 	// IsResourceTerminationDateRequired If set to True, resource termination date is required
 	IsResourceTerminationDateRequired *bool `json:"is_resource_termination_date_required,omitempty"`
@@ -48736,6 +49133,17 @@ type NameUUID struct {
 
 	// Uuid UUID of the entity
 	Uuid *openapi_types.UUID `json:"uuid,omitempty"`
+}
+
+// NamedUuid defines model for NamedUuid.
+type NamedUuid struct {
+	Name *string            `json:"name,omitempty"`
+	Uuid openapi_types.UUID `json:"uuid"`
+}
+
+// NamedUuidRequest defines model for NamedUuidRequest.
+type NamedUuidRequest struct {
+	Uuid openapi_types.UUID `json:"uuid"`
 }
 
 // NeededEnum defines model for NeededEnum.
@@ -57130,10 +57538,44 @@ type PatchedFeatureRuleRequest struct {
 	Users *[]openapi_types.UUID `json:"users,omitempty"`
 }
 
+// PatchedFeedbackCollectorRequest defines model for PatchedFeedbackCollectorRequest.
+type PatchedFeedbackCollectorRequest struct {
+	AllowScreenshots *bool                          `json:"allow_screenshots,omitempty"`
+	AudienceRules    *[]FeedbackAudienceRuleRequest `json:"audience_rules,omitempty"`
+
+	// Description For staff only.
+	Description *string    `json:"description,omitempty"`
+	EndsAt      *time.Time `json:"ends_at,omitempty"`
+
+	// Intro Markdown text shown at the top of the widget.
+	Intro    *string `json:"intro,omitempty"`
+	IsActive *bool   `json:"is_active,omitempty"`
+	Name     *string `json:"name,omitempty"`
+
+	// Priority Which collector wins when several match a user; ties go to the newest.
+	Priority *int `json:"priority,omitempty"`
+
+	// ShowLauncher Show a floating button as well as the menu entry.
+	ShowLauncher *bool      `json:"show_launcher,omitempty"`
+	StartsAt     *time.Time `json:"starts_at,omitempty"`
+}
+
+// PatchedFeedbackReportTriageRequest defines model for PatchedFeedbackReportTriageRequest.
+type PatchedFeedbackReportTriageRequest struct {
+	Assignee     *openapi_types.UUID `json:"assignee,omitempty"`
+	DuplicateOf  *openapi_types.UUID `json:"duplicate_of,omitempty"`
+	InternalNote *string             `json:"internal_note,omitempty"`
+
+	// ResolutionMessage Shown to the author.
+	ResolutionMessage *string                  `json:"resolution_message,omitempty"`
+	State             *FeedbackReportStateEnum `json:"state,omitempty"`
+	Tags              *[]string                `json:"tags,omitempty"`
+}
+
 // PatchedFeedbackSurveyDetailRequest defines model for PatchedFeedbackSurveyDetailRequest.
 type PatchedFeedbackSurveyDetailRequest struct {
-	AudienceQuery *BroadcastMessageQueryRequest `json:"audience_query,omitempty"`
-	EndsAt        *time.Time                    `json:"ends_at,omitempty"`
+	AudienceRules *[]FeedbackAudienceRuleRequest `json:"audience_rules,omitempty"`
+	EndsAt        *time.Time                     `json:"ends_at,omitempty"`
 
 	// Intro Markdown text shown above the questions.
 	Intro    *string `json:"intro,omitempty"`
@@ -61974,9 +62416,6 @@ type ProposalReview struct {
 type ProposalReview_RejectionCause struct {
 	union json.RawMessage
 }
-
-// ProposalReviewOEnum defines model for ProposalReviewOEnum.
-type ProposalReviewOEnum string
 
 // ProposalReviewRequest defines model for ProposalReviewRequest.
 type ProposalReviewRequest struct {
@@ -69873,6 +70312,9 @@ type SendNotificationResponse struct {
 	Status  string `json:"status"`
 }
 
+// SentimentEnum defines model for SentimentEnum.
+type SentimentEnum string
+
 // ServerInfo defines model for ServerInfo.
 type ServerInfo struct {
 	AuthUrl            string `json:"auth_url"`
@@ -73301,6 +73743,9 @@ type UserJobTitleCount struct {
 	// JobTitle Job title
 	JobTitle *string `json:"job_title"`
 }
+
+// UserKindsEnum defines model for UserKindsEnum.
+type UserKindsEnum string
 
 // UserLanguageCount defines model for UserLanguageCount.
 type UserLanguageCount struct {
@@ -79751,6 +80196,96 @@ type FeatureRulesCountParams struct {
 // FeatureValuesJSONBody defines parameters for FeatureValues.
 type FeatureValuesJSONBody map[string]interface{}
 
+// FeedbackCollectorsListParams defines parameters for FeedbackCollectorsList.
+type FeedbackCollectorsListParams struct {
+	IsActive *bool   `form:"is_active,omitempty" json:"is_active,omitempty"`
+	Name     *string `form:"name,omitempty" json:"name,omitempty"`
+
+	// O Ordering
+	//
+	O *[]FeedbackCollectorOEnum `form:"o,omitempty" json:"o,omitempty"`
+
+	// Page A page number within the paginated result set.
+	Page *Page `form:"page,omitempty" json:"page,omitempty"`
+
+	// PageSize Number of results to return per page.
+	PageSize *PageSize `form:"page_size,omitempty" json:"page_size,omitempty"`
+}
+
+// FeedbackCollectorsCountParams defines parameters for FeedbackCollectorsCount.
+type FeedbackCollectorsCountParams struct {
+	IsActive *bool   `form:"is_active,omitempty" json:"is_active,omitempty"`
+	Name     *string `form:"name,omitempty" json:"name,omitempty"`
+
+	// O Ordering
+	//
+	O *[]FeedbackCollectorOEnum `form:"o,omitempty" json:"o,omitempty"`
+
+	// Page A page number within the paginated result set.
+	Page *Page `form:"page,omitempty" json:"page,omitempty"`
+
+	// PageSize Number of results to return per page.
+	PageSize *PageSize `form:"page_size,omitempty" json:"page_size,omitempty"`
+}
+
+// FeedbackCollectorsCheckUserRetrieveParams defines parameters for FeedbackCollectorsCheckUserRetrieve.
+type FeedbackCollectorsCheckUserRetrieveParams struct {
+	// UserUuid The user to check against the audience.
+	UserUuid openapi_types.UUID `form:"user_uuid" json:"user_uuid"`
+}
+
+// FeedbackReportsListParams defines parameters for FeedbackReportsList.
+type FeedbackReportsListParams struct {
+	AssigneeUuid  *openapi_types.UUID `form:"assignee_uuid,omitempty" json:"assignee_uuid,omitempty"`
+	CollectorUuid *openapi_types.UUID `form:"collector_uuid,omitempty" json:"collector_uuid,omitempty"`
+	CreatedAfter  *openapi_types.Date `form:"created_after,omitempty" json:"created_after,omitempty"`
+	CreatedBefore *openapi_types.Date `form:"created_before,omitempty" json:"created_before,omitempty"`
+	CustomerUuid  *openapi_types.UUID `form:"customer_uuid,omitempty" json:"customer_uuid,omitempty"`
+	HasScreenshot *bool               `form:"has_screenshot,omitempty" json:"has_screenshot,omitempty"`
+
+	// O Ordering
+	//
+	O *[]FeedbackReportStaffOEnum `form:"o,omitempty" json:"o,omitempty"`
+
+	// Page A page number within the paginated result set.
+	Page *Page `form:"page,omitempty" json:"page,omitempty"`
+
+	// PageSize Number of results to return per page.
+	PageSize  *PageSize                  `form:"page_size,omitempty" json:"page_size,omitempty"`
+	Query     *string                    `form:"query,omitempty" json:"query,omitempty"`
+	RouteName *string                    `form:"route_name,omitempty" json:"route_name,omitempty"`
+	Sentiment *[]SentimentEnum           `form:"sentiment,omitempty" json:"sentiment,omitempty"`
+	State     *[]FeedbackReportStateEnum `form:"state,omitempty" json:"state,omitempty"`
+	Tag       *string                    `form:"tag,omitempty" json:"tag,omitempty"`
+	UserUuid  *openapi_types.UUID        `form:"user_uuid,omitempty" json:"user_uuid,omitempty"`
+}
+
+// FeedbackReportsCountParams defines parameters for FeedbackReportsCount.
+type FeedbackReportsCountParams struct {
+	AssigneeUuid  *openapi_types.UUID `form:"assignee_uuid,omitempty" json:"assignee_uuid,omitempty"`
+	CollectorUuid *openapi_types.UUID `form:"collector_uuid,omitempty" json:"collector_uuid,omitempty"`
+	CreatedAfter  *openapi_types.Date `form:"created_after,omitempty" json:"created_after,omitempty"`
+	CreatedBefore *openapi_types.Date `form:"created_before,omitempty" json:"created_before,omitempty"`
+	CustomerUuid  *openapi_types.UUID `form:"customer_uuid,omitempty" json:"customer_uuid,omitempty"`
+	HasScreenshot *bool               `form:"has_screenshot,omitempty" json:"has_screenshot,omitempty"`
+
+	// O Ordering
+	//
+	O *[]FeedbackReportStaffOEnum `form:"o,omitempty" json:"o,omitempty"`
+
+	// Page A page number within the paginated result set.
+	Page *Page `form:"page,omitempty" json:"page,omitempty"`
+
+	// PageSize Number of results to return per page.
+	PageSize  *PageSize                  `form:"page_size,omitempty" json:"page_size,omitempty"`
+	Query     *string                    `form:"query,omitempty" json:"query,omitempty"`
+	RouteName *string                    `form:"route_name,omitempty" json:"route_name,omitempty"`
+	Sentiment *[]SentimentEnum           `form:"sentiment,omitempty" json:"sentiment,omitempty"`
+	State     *[]FeedbackReportStateEnum `form:"state,omitempty" json:"state,omitempty"`
+	Tag       *string                    `form:"tag,omitempty" json:"tag,omitempty"`
+	UserUuid  *openapi_types.UUID        `form:"user_uuid,omitempty" json:"user_uuid,omitempty"`
+}
+
 // FeedbackRequestsListParams defines parameters for FeedbackRequestsList.
 type FeedbackRequestsListParams struct {
 	AnsweredAfter  *openapi_types.Date `form:"answered_after,omitempty" json:"answered_after,omitempty"`
@@ -79829,6 +80364,12 @@ type FeedbackSurveysCountParams struct {
 
 	// PageSize Number of results to return per page.
 	PageSize *PageSize `form:"page_size,omitempty" json:"page_size,omitempty"`
+}
+
+// FeedbackSurveysCheckUserRetrieveParams defines parameters for FeedbackSurveysCheckUserRetrieve.
+type FeedbackSurveysCheckUserRetrieveParams struct {
+	// UserUuid The user to check against the audience.
+	UserUuid openapi_types.UUID `form:"user_uuid" json:"user_uuid"`
 }
 
 // FinancialReportsListParams defines parameters for FinancialReportsList.
@@ -101634,8 +102175,8 @@ type ProposalReviewsListParams struct {
 
 	// O Ordering
 	//
-	O                *[]ProposalReviewOEnum `form:"o,omitempty" json:"o,omitempty"`
-	OrganizationUuid *openapi_types.UUID    `form:"organization_uuid,omitempty" json:"organization_uuid,omitempty"`
+	O                *[]FeedbackReportStaffOEnum `form:"o,omitempty" json:"o,omitempty"`
+	OrganizationUuid *openapi_types.UUID         `form:"organization_uuid,omitempty" json:"organization_uuid,omitempty"`
 
 	// Page A page number within the paginated result set.
 	Page *Page `form:"page,omitempty" json:"page,omitempty"`
@@ -101662,8 +102203,8 @@ type ProposalReviewsCountParams struct {
 
 	// O Ordering
 	//
-	O                *[]ProposalReviewOEnum `form:"o,omitempty" json:"o,omitempty"`
-	OrganizationUuid *openapi_types.UUID    `form:"organization_uuid,omitempty" json:"organization_uuid,omitempty"`
+	O                *[]FeedbackReportStaffOEnum `form:"o,omitempty" json:"o,omitempty"`
+	OrganizationUuid *openapi_types.UUID         `form:"organization_uuid,omitempty" json:"organization_uuid,omitempty"`
 
 	// Page A page number within the paginated result set.
 	Page *Page `form:"page,omitempty" json:"page,omitempty"`
@@ -101699,14 +102240,14 @@ type ProposalReviewsFacetsListParams struct {
 
 	// O Ordering
 	//
-	O                *[]ProposalReviewOEnum     `form:"o,omitempty" json:"o,omitempty"`
-	OrganizationUuid *openapi_types.UUID        `form:"organization_uuid,omitempty" json:"organization_uuid,omitempty"`
-	Proposal         *string                    `form:"proposal,omitempty" json:"proposal,omitempty"`
-	ProposalName     *string                    `form:"proposal_name,omitempty" json:"proposal_name,omitempty"`
-	ProposalUuid     *openapi_types.UUID        `form:"proposal_uuid,omitempty" json:"proposal_uuid,omitempty"`
-	ReviewerUuid     *openapi_types.UUID        `form:"reviewer_uuid,omitempty" json:"reviewer_uuid,omitempty"`
-	RoundUuid        *openapi_types.UUID        `form:"round_uuid,omitempty" json:"round_uuid,omitempty"`
-	State            *[]ProposalReviewStateEnum `form:"state,omitempty" json:"state,omitempty"`
+	O                *[]FeedbackReportStaffOEnum `form:"o,omitempty" json:"o,omitempty"`
+	OrganizationUuid *openapi_types.UUID         `form:"organization_uuid,omitempty" json:"organization_uuid,omitempty"`
+	Proposal         *string                     `form:"proposal,omitempty" json:"proposal,omitempty"`
+	ProposalName     *string                     `form:"proposal_name,omitempty" json:"proposal_name,omitempty"`
+	ProposalUuid     *openapi_types.UUID         `form:"proposal_uuid,omitempty" json:"proposal_uuid,omitempty"`
+	ReviewerUuid     *openapi_types.UUID         `form:"reviewer_uuid,omitempty" json:"reviewer_uuid,omitempty"`
+	RoundUuid        *openapi_types.UUID         `form:"round_uuid,omitempty" json:"round_uuid,omitempty"`
+	State            *[]ProposalReviewStateEnum  `form:"state,omitempty" json:"state,omitempty"`
 }
 
 // ProposalRoleAssignmentsListParams defines parameters for ProposalRoleAssignmentsList.
@@ -104730,7 +105271,7 @@ type UserPermissionRequestsListParams struct {
 
 	// O Ordering
 	//
-	O *[]ProposalReviewOEnum `form:"o,omitempty" json:"o,omitempty"`
+	O *[]FeedbackReportStaffOEnum `form:"o,omitempty" json:"o,omitempty"`
 
 	// Page A page number within the paginated result set.
 	Page *Page `form:"page,omitempty" json:"page,omitempty"`
@@ -104751,7 +105292,7 @@ type UserPermissionRequestsCountParams struct {
 
 	// O Ordering
 	//
-	O *[]ProposalReviewOEnum `form:"o,omitempty" json:"o,omitempty"`
+	O *[]FeedbackReportStaffOEnum `form:"o,omitempty" json:"o,omitempty"`
 
 	// Page A page number within the paginated result set.
 	Page *Page `form:"page,omitempty" json:"page,omitempty"`
@@ -106962,6 +107503,30 @@ type FeatureRulesTestMatchJSONRequestBody = FeatureRuleTestMatchRequestRequest
 
 // FeatureValuesJSONRequestBody defines body for FeatureValues for application/json ContentType.
 type FeatureValuesJSONRequestBody FeatureValuesJSONBody
+
+// FeedbackCollectorsCreateJSONRequestBody defines body for FeedbackCollectorsCreate for application/json ContentType.
+type FeedbackCollectorsCreateJSONRequestBody = FeedbackCollectorRequest
+
+// FeedbackCollectorsAudiencePreviewJSONRequestBody defines body for FeedbackCollectorsAudiencePreview for application/json ContentType.
+type FeedbackCollectorsAudiencePreviewJSONRequestBody = FeedbackAudienceDraftRequest
+
+// FeedbackCollectorsPartialUpdateJSONRequestBody defines body for FeedbackCollectorsPartialUpdate for application/json ContentType.
+type FeedbackCollectorsPartialUpdateJSONRequestBody = PatchedFeedbackCollectorRequest
+
+// FeedbackCollectorsUpdateJSONRequestBody defines body for FeedbackCollectorsUpdate for application/json ContentType.
+type FeedbackCollectorsUpdateJSONRequestBody = FeedbackCollectorRequest
+
+// FeedbackReportsCreateJSONRequestBody defines body for FeedbackReportsCreate for application/json ContentType.
+type FeedbackReportsCreateJSONRequestBody = FeedbackReportRequest
+
+// FeedbackReportsCreateFormdataRequestBody defines body for FeedbackReportsCreate for application/x-www-form-urlencoded ContentType.
+type FeedbackReportsCreateFormdataRequestBody = FeedbackReportRequestForm
+
+// FeedbackReportsCreateMultipartRequestBody defines body for FeedbackReportsCreate for multipart/form-data ContentType.
+type FeedbackReportsCreateMultipartRequestBody = FeedbackReportRequestMultipart
+
+// FeedbackReportsPartialUpdateJSONRequestBody defines body for FeedbackReportsPartialUpdate for application/json ContentType.
+type FeedbackReportsPartialUpdateJSONRequestBody = PatchedFeedbackReportTriageRequest
 
 // FeedbackRequestsLaterJSONRequestBody defines body for FeedbackRequestsLater for application/json ContentType.
 type FeedbackRequestsLaterJSONRequestBody = FeedbackRequestsLaterJSONBody
@@ -135043,6 +135608,108 @@ type ClientInterface interface {
 	// Corresponds with POST /api/feature-values/ (the `FeatureValues` operationId).
 	FeatureValues(ctx context.Context, body FeatureValuesJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// FeedbackCollectorsList performs a GET /api/feedback-collectors/ (the `FeedbackCollectorsList` operationId) request.
+	FeedbackCollectorsList(ctx context.Context, params *FeedbackCollectorsListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// FeedbackCollectorsCount performs a HEAD /api/feedback-collectors/ (the `FeedbackCollectorsCount` operationId) request.
+	//
+	// Get number of items in the collection matching the request parameters.
+	FeedbackCollectorsCount(ctx context.Context, params *FeedbackCollectorsCountParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// FeedbackCollectorsCreateWithBody performs a POST /api/feedback-collectors/ (the `FeedbackCollectorsCreate` operationId) request,
+	// with any type of body and a specified content type.
+	FeedbackCollectorsCreateWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// FeedbackCollectorsCreate performs a POST /api/feedback-collectors/ (the `FeedbackCollectorsCreate` operationId) request.
+	// Takes a body of the `application/json` content type.
+	FeedbackCollectorsCreate(ctx context.Context, body FeedbackCollectorsCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// FeedbackCollectorsAudiencePreviewWithBody performs a POST /api/feedback-collectors/audience_preview/ (the `FeedbackCollectorsAudiencePreview` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Who rules being edited would reach, for collectors and surveys alike, before they are saved.
+	FeedbackCollectorsAudiencePreviewWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// FeedbackCollectorsAudiencePreview performs a POST /api/feedback-collectors/audience_preview/ (the `FeedbackCollectorsAudiencePreview` operationId) request.
+	// Takes a body of the `application/json` content type.
+	//
+	// Who rules being edited would reach, for collectors and surveys alike, before they are saved.
+	FeedbackCollectorsAudiencePreview(ctx context.Context, body FeedbackCollectorsAudiencePreviewJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// FeedbackCollectorsAvailableRetrieve performs a GET /api/feedback-collectors/available/ (the `FeedbackCollectorsAvailableRetrieve` operationId) request.
+	//
+	// The collector the current user would send feedback to now, if any.
+	FeedbackCollectorsAvailableRetrieve(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// FeedbackCollectorsAvailableCount performs a HEAD /api/feedback-collectors/available/ (the `FeedbackCollectorsAvailableCount` operationId) request.
+	//
+	// Get number of items in the collection matching the request parameters.
+	FeedbackCollectorsAvailableCount(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// FeedbackCollectorsDestroy performs a DELETE /api/feedback-collectors/{uuid}/ (the `FeedbackCollectorsDestroy` operationId) request.
+	FeedbackCollectorsDestroy(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// FeedbackCollectorsRetrieve performs a GET /api/feedback-collectors/{uuid}/ (the `FeedbackCollectorsRetrieve` operationId) request.
+	FeedbackCollectorsRetrieve(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// FeedbackCollectorsPartialUpdateWithBody performs a PATCH /api/feedback-collectors/{uuid}/ (the `FeedbackCollectorsPartialUpdate` operationId) request,
+	// with any type of body and a specified content type.
+	FeedbackCollectorsPartialUpdateWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// FeedbackCollectorsPartialUpdate performs a PATCH /api/feedback-collectors/{uuid}/ (the `FeedbackCollectorsPartialUpdate` operationId) request.
+	// Takes a body of the `application/json` content type.
+	FeedbackCollectorsPartialUpdate(ctx context.Context, uuid openapi_types.UUID, body FeedbackCollectorsPartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// FeedbackCollectorsUpdateWithBody performs a PUT /api/feedback-collectors/{uuid}/ (the `FeedbackCollectorsUpdate` operationId) request,
+	// with any type of body and a specified content type.
+	FeedbackCollectorsUpdateWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// FeedbackCollectorsUpdate performs a PUT /api/feedback-collectors/{uuid}/ (the `FeedbackCollectorsUpdate` operationId) request.
+	// Takes a body of the `application/json` content type.
+	FeedbackCollectorsUpdate(ctx context.Context, uuid openapi_types.UUID, body FeedbackCollectorsUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// FeedbackCollectorsAudienceSizeRetrieve performs a GET /api/feedback-collectors/{uuid}/audience_size/ (the `FeedbackCollectorsAudienceSizeRetrieve` operationId) request.
+	FeedbackCollectorsAudienceSizeRetrieve(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// FeedbackCollectorsCheckUserRetrieve performs a GET /api/feedback-collectors/{uuid}/check_user/ (the `FeedbackCollectorsCheckUserRetrieve` operationId) request.
+	FeedbackCollectorsCheckUserRetrieve(ctx context.Context, uuid openapi_types.UUID, params *FeedbackCollectorsCheckUserRetrieveParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// FeedbackReportsList performs a GET /api/feedback-reports/ (the `FeedbackReportsList` operationId) request.
+	FeedbackReportsList(ctx context.Context, params *FeedbackReportsListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// FeedbackReportsCount performs a HEAD /api/feedback-reports/ (the `FeedbackReportsCount` operationId) request.
+	//
+	// Get number of items in the collection matching the request parameters.
+	FeedbackReportsCount(ctx context.Context, params *FeedbackReportsCountParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// FeedbackReportsCreateWithBody performs a POST /api/feedback-reports/ (the `FeedbackReportsCreate` operationId) request,
+	// with any type of body and a specified content type.
+	FeedbackReportsCreateWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// FeedbackReportsCreate performs a POST /api/feedback-reports/ (the `FeedbackReportsCreate` operationId) request.
+	// Takes a body of the `application/json` content type.
+	FeedbackReportsCreate(ctx context.Context, body FeedbackReportsCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// FeedbackReportsCreateWithFormdataBody performs a POST /api/feedback-reports/ (the `FeedbackReportsCreate` operationId) request.
+	// Takes a body of the `application/x-www-form-urlencoded` content type.
+	FeedbackReportsCreateWithFormdataBody(ctx context.Context, body FeedbackReportsCreateFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// FeedbackReportsRetrieve performs a GET /api/feedback-reports/{uuid}/ (the `FeedbackReportsRetrieve` operationId) request.
+	FeedbackReportsRetrieve(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// FeedbackReportsPartialUpdateWithBody performs a PATCH /api/feedback-reports/{uuid}/ (the `FeedbackReportsPartialUpdate` operationId) request,
+	// with any type of body and a specified content type.
+	FeedbackReportsPartialUpdateWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// FeedbackReportsPartialUpdate performs a PATCH /api/feedback-reports/{uuid}/ (the `FeedbackReportsPartialUpdate` operationId) request.
+	// Takes a body of the `application/json` content type.
+	FeedbackReportsPartialUpdate(ctx context.Context, uuid openapi_types.UUID, body FeedbackReportsPartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// FeedbackReportsEscalate performs a POST /api/feedback-reports/{uuid}/escalate/ (the `FeedbackReportsEscalate` operationId) request.
+	//
+	// Create a support request from the report, with the author as caller and the screenshot attached, and link it to the report.
+	FeedbackReportsEscalate(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// FeedbackRequestsList performs a GET /api/feedback-requests/ (the `FeedbackRequestsList` operationId) request.
 	FeedbackRequestsList(ctx context.Context, params *FeedbackRequestsListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -135133,6 +135800,12 @@ type ClientInterface interface {
 	// FeedbackSurveysUpdate performs a PUT /api/feedback-surveys/{uuid}/ (the `FeedbackSurveysUpdate` operationId) request.
 	// Takes a body of the `application/json` content type.
 	FeedbackSurveysUpdate(ctx context.Context, uuid openapi_types.UUID, body FeedbackSurveysUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// FeedbackSurveysAudienceSizeRetrieve performs a GET /api/feedback-surveys/{uuid}/audience_size/ (the `FeedbackSurveysAudienceSizeRetrieve` operationId) request.
+	FeedbackSurveysAudienceSizeRetrieve(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// FeedbackSurveysCheckUserRetrieve performs a GET /api/feedback-surveys/{uuid}/check_user/ (the `FeedbackSurveysCheckUserRetrieve` operationId) request.
+	FeedbackSurveysCheckUserRetrieve(ctx context.Context, uuid openapi_types.UUID, params *FeedbackSurveysCheckUserRetrieveParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// FeedbackSurveysSummaryRetrieve performs a GET /api/feedback-surveys/{uuid}/summary/ (the `FeedbackSurveysSummaryRetrieve` operationId) request.
 	FeedbackSurveysSummaryRetrieve(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -169114,6 +169787,358 @@ func (c *Client) FeatureValues(ctx context.Context, body FeatureValuesJSONReques
 	return c.Client.Do(req)
 }
 
+// FeedbackCollectorsList performs a GET /api/feedback-collectors/ (the `FeedbackCollectorsList` operationId) request.
+func (c *Client) FeedbackCollectorsList(ctx context.Context, params *FeedbackCollectorsListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewFeedbackCollectorsListRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// FeedbackCollectorsCount performs a HEAD /api/feedback-collectors/ (the `FeedbackCollectorsCount` operationId) request.
+//
+// Get number of items in the collection matching the request parameters.
+func (c *Client) FeedbackCollectorsCount(ctx context.Context, params *FeedbackCollectorsCountParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewFeedbackCollectorsCountRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// FeedbackCollectorsCreateWithBody performs a POST /api/feedback-collectors/ (the `FeedbackCollectorsCreate` operationId) request,
+// with any type of body and a specified content type.
+func (c *Client) FeedbackCollectorsCreateWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewFeedbackCollectorsCreateRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// FeedbackCollectorsCreate performs a POST /api/feedback-collectors/ (the `FeedbackCollectorsCreate` operationId) request.
+// Takes a body of the `application/json` content type.
+func (c *Client) FeedbackCollectorsCreate(ctx context.Context, body FeedbackCollectorsCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewFeedbackCollectorsCreateRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// FeedbackCollectorsAudiencePreviewWithBody performs a POST /api/feedback-collectors/audience_preview/ (the `FeedbackCollectorsAudiencePreview` operationId) request,
+// with any type of body and a specified content type.
+//
+// Who rules being edited would reach, for collectors and surveys alike, before they are saved.
+func (c *Client) FeedbackCollectorsAudiencePreviewWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewFeedbackCollectorsAudiencePreviewRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// FeedbackCollectorsAudiencePreview performs a POST /api/feedback-collectors/audience_preview/ (the `FeedbackCollectorsAudiencePreview` operationId) request.
+// Takes a body of the `application/json` content type.
+//
+// Who rules being edited would reach, for collectors and surveys alike, before they are saved.
+func (c *Client) FeedbackCollectorsAudiencePreview(ctx context.Context, body FeedbackCollectorsAudiencePreviewJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewFeedbackCollectorsAudiencePreviewRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// FeedbackCollectorsAvailableRetrieve performs a GET /api/feedback-collectors/available/ (the `FeedbackCollectorsAvailableRetrieve` operationId) request.
+//
+// The collector the current user would send feedback to now, if any.
+func (c *Client) FeedbackCollectorsAvailableRetrieve(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewFeedbackCollectorsAvailableRetrieveRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// FeedbackCollectorsAvailableCount performs a HEAD /api/feedback-collectors/available/ (the `FeedbackCollectorsAvailableCount` operationId) request.
+//
+// Get number of items in the collection matching the request parameters.
+func (c *Client) FeedbackCollectorsAvailableCount(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewFeedbackCollectorsAvailableCountRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// FeedbackCollectorsDestroy performs a DELETE /api/feedback-collectors/{uuid}/ (the `FeedbackCollectorsDestroy` operationId) request.
+func (c *Client) FeedbackCollectorsDestroy(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewFeedbackCollectorsDestroyRequest(c.Server, uuid)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// FeedbackCollectorsRetrieve performs a GET /api/feedback-collectors/{uuid}/ (the `FeedbackCollectorsRetrieve` operationId) request.
+func (c *Client) FeedbackCollectorsRetrieve(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewFeedbackCollectorsRetrieveRequest(c.Server, uuid)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// FeedbackCollectorsPartialUpdateWithBody performs a PATCH /api/feedback-collectors/{uuid}/ (the `FeedbackCollectorsPartialUpdate` operationId) request,
+// with any type of body and a specified content type.
+func (c *Client) FeedbackCollectorsPartialUpdateWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewFeedbackCollectorsPartialUpdateRequestWithBody(c.Server, uuid, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// FeedbackCollectorsPartialUpdate performs a PATCH /api/feedback-collectors/{uuid}/ (the `FeedbackCollectorsPartialUpdate` operationId) request.
+// Takes a body of the `application/json` content type.
+func (c *Client) FeedbackCollectorsPartialUpdate(ctx context.Context, uuid openapi_types.UUID, body FeedbackCollectorsPartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewFeedbackCollectorsPartialUpdateRequest(c.Server, uuid, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// FeedbackCollectorsUpdateWithBody performs a PUT /api/feedback-collectors/{uuid}/ (the `FeedbackCollectorsUpdate` operationId) request,
+// with any type of body and a specified content type.
+func (c *Client) FeedbackCollectorsUpdateWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewFeedbackCollectorsUpdateRequestWithBody(c.Server, uuid, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// FeedbackCollectorsUpdate performs a PUT /api/feedback-collectors/{uuid}/ (the `FeedbackCollectorsUpdate` operationId) request.
+// Takes a body of the `application/json` content type.
+func (c *Client) FeedbackCollectorsUpdate(ctx context.Context, uuid openapi_types.UUID, body FeedbackCollectorsUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewFeedbackCollectorsUpdateRequest(c.Server, uuid, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// FeedbackCollectorsAudienceSizeRetrieve performs a GET /api/feedback-collectors/{uuid}/audience_size/ (the `FeedbackCollectorsAudienceSizeRetrieve` operationId) request.
+func (c *Client) FeedbackCollectorsAudienceSizeRetrieve(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewFeedbackCollectorsAudienceSizeRetrieveRequest(c.Server, uuid)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// FeedbackCollectorsCheckUserRetrieve performs a GET /api/feedback-collectors/{uuid}/check_user/ (the `FeedbackCollectorsCheckUserRetrieve` operationId) request.
+func (c *Client) FeedbackCollectorsCheckUserRetrieve(ctx context.Context, uuid openapi_types.UUID, params *FeedbackCollectorsCheckUserRetrieveParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewFeedbackCollectorsCheckUserRetrieveRequest(c.Server, uuid, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// FeedbackReportsList performs a GET /api/feedback-reports/ (the `FeedbackReportsList` operationId) request.
+func (c *Client) FeedbackReportsList(ctx context.Context, params *FeedbackReportsListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewFeedbackReportsListRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// FeedbackReportsCount performs a HEAD /api/feedback-reports/ (the `FeedbackReportsCount` operationId) request.
+//
+// Get number of items in the collection matching the request parameters.
+func (c *Client) FeedbackReportsCount(ctx context.Context, params *FeedbackReportsCountParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewFeedbackReportsCountRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// FeedbackReportsCreateWithBody performs a POST /api/feedback-reports/ (the `FeedbackReportsCreate` operationId) request,
+// with any type of body and a specified content type.
+func (c *Client) FeedbackReportsCreateWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewFeedbackReportsCreateRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// FeedbackReportsCreate performs a POST /api/feedback-reports/ (the `FeedbackReportsCreate` operationId) request.
+// Takes a body of the `application/json` content type.
+func (c *Client) FeedbackReportsCreate(ctx context.Context, body FeedbackReportsCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewFeedbackReportsCreateRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// FeedbackReportsCreateWithFormdataBody performs a POST /api/feedback-reports/ (the `FeedbackReportsCreate` operationId) request.
+// Takes a body of the `application/x-www-form-urlencoded` content type.
+func (c *Client) FeedbackReportsCreateWithFormdataBody(ctx context.Context, body FeedbackReportsCreateFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewFeedbackReportsCreateRequestWithFormdataBody(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// FeedbackReportsRetrieve performs a GET /api/feedback-reports/{uuid}/ (the `FeedbackReportsRetrieve` operationId) request.
+func (c *Client) FeedbackReportsRetrieve(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewFeedbackReportsRetrieveRequest(c.Server, uuid)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// FeedbackReportsPartialUpdateWithBody performs a PATCH /api/feedback-reports/{uuid}/ (the `FeedbackReportsPartialUpdate` operationId) request,
+// with any type of body and a specified content type.
+func (c *Client) FeedbackReportsPartialUpdateWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewFeedbackReportsPartialUpdateRequestWithBody(c.Server, uuid, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// FeedbackReportsPartialUpdate performs a PATCH /api/feedback-reports/{uuid}/ (the `FeedbackReportsPartialUpdate` operationId) request.
+// Takes a body of the `application/json` content type.
+func (c *Client) FeedbackReportsPartialUpdate(ctx context.Context, uuid openapi_types.UUID, body FeedbackReportsPartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewFeedbackReportsPartialUpdateRequest(c.Server, uuid, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// FeedbackReportsEscalate performs a POST /api/feedback-reports/{uuid}/escalate/ (the `FeedbackReportsEscalate` operationId) request.
+//
+// Create a support request from the report, with the author as caller and the screenshot attached, and link it to the report.
+func (c *Client) FeedbackReportsEscalate(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewFeedbackReportsEscalateRequest(c.Server, uuid)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // FeedbackRequestsList performs a GET /api/feedback-requests/ (the `FeedbackRequestsList` operationId) request.
 func (c *Client) FeedbackRequestsList(ctx context.Context, params *FeedbackRequestsListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewFeedbackRequestsListRequest(c.Server, params)
@@ -169405,6 +170430,32 @@ func (c *Client) FeedbackSurveysUpdateWithBody(ctx context.Context, uuid openapi
 // Takes a body of the `application/json` content type.
 func (c *Client) FeedbackSurveysUpdate(ctx context.Context, uuid openapi_types.UUID, body FeedbackSurveysUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewFeedbackSurveysUpdateRequest(c.Server, uuid, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// FeedbackSurveysAudienceSizeRetrieve performs a GET /api/feedback-surveys/{uuid}/audience_size/ (the `FeedbackSurveysAudienceSizeRetrieve` operationId) request.
+func (c *Client) FeedbackSurveysAudienceSizeRetrieve(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewFeedbackSurveysAudienceSizeRetrieveRequest(c.Server, uuid)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// FeedbackSurveysCheckUserRetrieve performs a GET /api/feedback-surveys/{uuid}/check_user/ (the `FeedbackSurveysCheckUserRetrieve` operationId) request.
+func (c *Client) FeedbackSurveysCheckUserRetrieve(ctx context.Context, uuid openapi_types.UUID, params *FeedbackSurveysCheckUserRetrieveParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewFeedbackSurveysCheckUserRetrieveRequest(c.Server, uuid, params)
 	if err != nil {
 		return nil, err
 	}
@@ -268689,6 +269740,1207 @@ func NewFeatureValuesRequestWithBody(server string, contentType string, body io.
 	return req, nil
 }
 
+// NewFeedbackCollectorsListRequest constructs an http.Request for the FeedbackCollectorsList method
+func NewFeedbackCollectorsListRequest(server string, params *FeedbackCollectorsListParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/feedback-collectors/")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.IsActive != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "is_active", *params.IsActive, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Name != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "name", *params.Name, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.O != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", false, "o", *params.O, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Page != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page", *params.Page, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PageSize != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page_size", *params.PageSize, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewFeedbackCollectorsCountRequest constructs an http.Request for the FeedbackCollectorsCount method
+func NewFeedbackCollectorsCountRequest(server string, params *FeedbackCollectorsCountParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/feedback-collectors/")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.IsActive != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "is_active", *params.IsActive, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Name != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "name", *params.Name, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.O != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", false, "o", *params.O, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Page != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page", *params.Page, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PageSize != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page_size", *params.PageSize, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodHead, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewFeedbackCollectorsCreateRequest calls the generic FeedbackCollectorsCreate builder with application/json body
+func NewFeedbackCollectorsCreateRequest(server string, body FeedbackCollectorsCreateJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewFeedbackCollectorsCreateRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewFeedbackCollectorsCreateRequestWithBody constructs an http.Request for the FeedbackCollectorsCreate method, with any body, and a specified content type
+func NewFeedbackCollectorsCreateRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/feedback-collectors/")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewFeedbackCollectorsAudiencePreviewRequest calls the generic FeedbackCollectorsAudiencePreview builder with application/json body
+func NewFeedbackCollectorsAudiencePreviewRequest(server string, body FeedbackCollectorsAudiencePreviewJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewFeedbackCollectorsAudiencePreviewRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewFeedbackCollectorsAudiencePreviewRequestWithBody constructs an http.Request for the FeedbackCollectorsAudiencePreview method, with any body, and a specified content type
+func NewFeedbackCollectorsAudiencePreviewRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/feedback-collectors/audience_preview/")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewFeedbackCollectorsAvailableRetrieveRequest constructs an http.Request for the FeedbackCollectorsAvailableRetrieve method
+func NewFeedbackCollectorsAvailableRetrieveRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/feedback-collectors/available/")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewFeedbackCollectorsAvailableCountRequest constructs an http.Request for the FeedbackCollectorsAvailableCount method
+func NewFeedbackCollectorsAvailableCountRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/feedback-collectors/available/")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodHead, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewFeedbackCollectorsDestroyRequest constructs an http.Request for the FeedbackCollectorsDestroy method
+func NewFeedbackCollectorsDestroyRequest(server string, uuid openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/feedback-collectors/%s/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewFeedbackCollectorsRetrieveRequest constructs an http.Request for the FeedbackCollectorsRetrieve method
+func NewFeedbackCollectorsRetrieveRequest(server string, uuid openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/feedback-collectors/%s/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewFeedbackCollectorsPartialUpdateRequest calls the generic FeedbackCollectorsPartialUpdate builder with application/json body
+func NewFeedbackCollectorsPartialUpdateRequest(server string, uuid openapi_types.UUID, body FeedbackCollectorsPartialUpdateJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewFeedbackCollectorsPartialUpdateRequestWithBody(server, uuid, "application/json", bodyReader)
+}
+
+// NewFeedbackCollectorsPartialUpdateRequestWithBody constructs an http.Request for the FeedbackCollectorsPartialUpdate method, with any body, and a specified content type
+func NewFeedbackCollectorsPartialUpdateRequestWithBody(server string, uuid openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/feedback-collectors/%s/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewFeedbackCollectorsUpdateRequest calls the generic FeedbackCollectorsUpdate builder with application/json body
+func NewFeedbackCollectorsUpdateRequest(server string, uuid openapi_types.UUID, body FeedbackCollectorsUpdateJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewFeedbackCollectorsUpdateRequestWithBody(server, uuid, "application/json", bodyReader)
+}
+
+// NewFeedbackCollectorsUpdateRequestWithBody constructs an http.Request for the FeedbackCollectorsUpdate method, with any body, and a specified content type
+func NewFeedbackCollectorsUpdateRequestWithBody(server string, uuid openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/feedback-collectors/%s/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewFeedbackCollectorsAudienceSizeRetrieveRequest constructs an http.Request for the FeedbackCollectorsAudienceSizeRetrieve method
+func NewFeedbackCollectorsAudienceSizeRetrieveRequest(server string, uuid openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/feedback-collectors/%s/audience_size/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewFeedbackCollectorsCheckUserRetrieveRequest constructs an http.Request for the FeedbackCollectorsCheckUserRetrieve method
+func NewFeedbackCollectorsCheckUserRetrieveRequest(server string, uuid openapi_types.UUID, params *FeedbackCollectorsCheckUserRetrieveParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/feedback-collectors/%s/check_user/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "user_uuid", params.UserUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewFeedbackReportsListRequest constructs an http.Request for the FeedbackReportsList method
+func NewFeedbackReportsListRequest(server string, params *FeedbackReportsListParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/feedback-reports/")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.AssigneeUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "assignee_uuid", *params.AssigneeUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.CollectorUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "collector_uuid", *params.CollectorUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.CreatedAfter != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "created_after", *params.CreatedAfter, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.CreatedBefore != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "created_before", *params.CreatedBefore, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.CustomerUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "customer_uuid", *params.CustomerUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.HasScreenshot != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "has_screenshot", *params.HasScreenshot, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.O != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", false, "o", *params.O, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Page != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page", *params.Page, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PageSize != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page_size", *params.PageSize, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Query != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "query", *params.Query, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.RouteName != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "route_name", *params.RouteName, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Sentiment != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sentiment", *params.Sentiment, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.State != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "state", *params.State, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Tag != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "tag", *params.Tag, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.UserUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "user_uuid", *params.UserUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewFeedbackReportsCountRequest constructs an http.Request for the FeedbackReportsCount method
+func NewFeedbackReportsCountRequest(server string, params *FeedbackReportsCountParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/feedback-reports/")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.AssigneeUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "assignee_uuid", *params.AssigneeUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.CollectorUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "collector_uuid", *params.CollectorUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.CreatedAfter != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "created_after", *params.CreatedAfter, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.CreatedBefore != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "created_before", *params.CreatedBefore, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.CustomerUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "customer_uuid", *params.CustomerUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.HasScreenshot != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "has_screenshot", *params.HasScreenshot, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.O != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", false, "o", *params.O, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Page != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page", *params.Page, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PageSize != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page_size", *params.PageSize, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Query != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "query", *params.Query, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.RouteName != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "route_name", *params.RouteName, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Sentiment != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sentiment", *params.Sentiment, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.State != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "state", *params.State, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Tag != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "tag", *params.Tag, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.UserUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "user_uuid", *params.UserUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodHead, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewFeedbackReportsCreateRequest calls the generic FeedbackReportsCreate builder with application/json body
+func NewFeedbackReportsCreateRequest(server string, body FeedbackReportsCreateJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewFeedbackReportsCreateRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewFeedbackReportsCreateRequestWithFormdataBody calls the generic FeedbackReportsCreate builder with application/x-www-form-urlencoded body
+func NewFeedbackReportsCreateRequestWithFormdataBody(server string, body FeedbackReportsCreateFormdataRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	bodyStr, err := runtime.MarshalForm(body, nil)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = strings.NewReader(bodyStr.Encode())
+	return NewFeedbackReportsCreateRequestWithBody(server, "application/x-www-form-urlencoded", bodyReader)
+}
+
+// NewFeedbackReportsCreateRequestWithBody constructs an http.Request for the FeedbackReportsCreate method, with any body, and a specified content type
+func NewFeedbackReportsCreateRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/feedback-reports/")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewFeedbackReportsRetrieveRequest constructs an http.Request for the FeedbackReportsRetrieve method
+func NewFeedbackReportsRetrieveRequest(server string, uuid openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/feedback-reports/%s/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewFeedbackReportsPartialUpdateRequest calls the generic FeedbackReportsPartialUpdate builder with application/json body
+func NewFeedbackReportsPartialUpdateRequest(server string, uuid openapi_types.UUID, body FeedbackReportsPartialUpdateJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewFeedbackReportsPartialUpdateRequestWithBody(server, uuid, "application/json", bodyReader)
+}
+
+// NewFeedbackReportsPartialUpdateRequestWithBody constructs an http.Request for the FeedbackReportsPartialUpdate method, with any body, and a specified content type
+func NewFeedbackReportsPartialUpdateRequestWithBody(server string, uuid openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/feedback-reports/%s/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewFeedbackReportsEscalateRequest constructs an http.Request for the FeedbackReportsEscalate method
+func NewFeedbackReportsEscalateRequest(server string, uuid openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/feedback-reports/%s/escalate/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewFeedbackRequestsListRequest constructs an http.Request for the FeedbackRequestsList method
 func NewFeedbackRequestsListRequest(server string, params *FeedbackRequestsListParams) (*http.Request, error) {
 	var err error
@@ -269627,6 +271879,97 @@ func NewFeedbackSurveysUpdateRequestWithBody(server string, uuid openapi_types.U
 	}
 
 	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewFeedbackSurveysAudienceSizeRetrieveRequest constructs an http.Request for the FeedbackSurveysAudienceSizeRetrieve method
+func NewFeedbackSurveysAudienceSizeRetrieveRequest(server string, uuid openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/feedback-surveys/%s/audience_size/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewFeedbackSurveysCheckUserRetrieveRequest constructs an http.Request for the FeedbackSurveysCheckUserRetrieve method
+func NewFeedbackSurveysCheckUserRetrieveRequest(server string, uuid openapi_types.UUID, params *FeedbackSurveysCheckUserRetrieveParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/feedback-surveys/%s/check_user/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "user_uuid", params.UserUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
 
 	return req, nil
 }
@@ -490854,6 +493197,144 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /api/feature-values/ (the `FeatureValues` operationId).
 	FeatureValuesWithResponse(ctx context.Context, body FeatureValuesJSONRequestBody, reqEditors ...RequestEditorFn) (*FeatureValuesResponse, error)
 
+	// FeedbackCollectorsListWithResponse performs a GET /api/feedback-collectors/ (the `FeedbackCollectorsList` operationId) request.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	FeedbackCollectorsListWithResponse(ctx context.Context, params *FeedbackCollectorsListParams, reqEditors ...RequestEditorFn) (*FeedbackCollectorsListResponse, error)
+
+	// FeedbackCollectorsCountWithResponse performs a HEAD /api/feedback-collectors/ (the `FeedbackCollectorsCount` operationId) request.
+	//
+	// Get number of items in the collection matching the request parameters.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	FeedbackCollectorsCountWithResponse(ctx context.Context, params *FeedbackCollectorsCountParams, reqEditors ...RequestEditorFn) (*FeedbackCollectorsCountResponse, error)
+
+	// FeedbackCollectorsCreateWithBodyWithResponse performs a POST /api/feedback-collectors/ (the `FeedbackCollectorsCreate` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	FeedbackCollectorsCreateWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*FeedbackCollectorsCreateResponse, error)
+
+	// FeedbackCollectorsCreateWithResponse performs a POST /api/feedback-collectors/ (the `FeedbackCollectorsCreate` operationId) request.
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	FeedbackCollectorsCreateWithResponse(ctx context.Context, body FeedbackCollectorsCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*FeedbackCollectorsCreateResponse, error)
+
+	// FeedbackCollectorsAudiencePreviewWithBodyWithResponse performs a POST /api/feedback-collectors/audience_preview/ (the `FeedbackCollectorsAudiencePreview` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Who rules being edited would reach, for collectors and surveys alike, before they are saved.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	FeedbackCollectorsAudiencePreviewWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*FeedbackCollectorsAudiencePreviewResponse, error)
+
+	// FeedbackCollectorsAudiencePreviewWithResponse performs a POST /api/feedback-collectors/audience_preview/ (the `FeedbackCollectorsAudiencePreview` operationId) request.
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Who rules being edited would reach, for collectors and surveys alike, before they are saved.
+	FeedbackCollectorsAudiencePreviewWithResponse(ctx context.Context, body FeedbackCollectorsAudiencePreviewJSONRequestBody, reqEditors ...RequestEditorFn) (*FeedbackCollectorsAudiencePreviewResponse, error)
+
+	// FeedbackCollectorsAvailableRetrieveWithResponse performs a GET /api/feedback-collectors/available/ (the `FeedbackCollectorsAvailableRetrieve` operationId) request.
+	//
+	// The collector the current user would send feedback to now, if any.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	FeedbackCollectorsAvailableRetrieveWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*FeedbackCollectorsAvailableRetrieveResponse, error)
+
+	// FeedbackCollectorsAvailableCountWithResponse performs a HEAD /api/feedback-collectors/available/ (the `FeedbackCollectorsAvailableCount` operationId) request.
+	//
+	// Get number of items in the collection matching the request parameters.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	FeedbackCollectorsAvailableCountWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*FeedbackCollectorsAvailableCountResponse, error)
+
+	// FeedbackCollectorsDestroyWithResponse performs a DELETE /api/feedback-collectors/{uuid}/ (the `FeedbackCollectorsDestroy` operationId) request.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	FeedbackCollectorsDestroyWithResponse(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*FeedbackCollectorsDestroyResponse, error)
+
+	// FeedbackCollectorsRetrieveWithResponse performs a GET /api/feedback-collectors/{uuid}/ (the `FeedbackCollectorsRetrieve` operationId) request.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	FeedbackCollectorsRetrieveWithResponse(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*FeedbackCollectorsRetrieveResponse, error)
+
+	// FeedbackCollectorsPartialUpdateWithBodyWithResponse performs a PATCH /api/feedback-collectors/{uuid}/ (the `FeedbackCollectorsPartialUpdate` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	FeedbackCollectorsPartialUpdateWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*FeedbackCollectorsPartialUpdateResponse, error)
+
+	// FeedbackCollectorsPartialUpdateWithResponse performs a PATCH /api/feedback-collectors/{uuid}/ (the `FeedbackCollectorsPartialUpdate` operationId) request.
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	FeedbackCollectorsPartialUpdateWithResponse(ctx context.Context, uuid openapi_types.UUID, body FeedbackCollectorsPartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*FeedbackCollectorsPartialUpdateResponse, error)
+
+	// FeedbackCollectorsUpdateWithBodyWithResponse performs a PUT /api/feedback-collectors/{uuid}/ (the `FeedbackCollectorsUpdate` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	FeedbackCollectorsUpdateWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*FeedbackCollectorsUpdateResponse, error)
+
+	// FeedbackCollectorsUpdateWithResponse performs a PUT /api/feedback-collectors/{uuid}/ (the `FeedbackCollectorsUpdate` operationId) request.
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	FeedbackCollectorsUpdateWithResponse(ctx context.Context, uuid openapi_types.UUID, body FeedbackCollectorsUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*FeedbackCollectorsUpdateResponse, error)
+
+	// FeedbackCollectorsAudienceSizeRetrieveWithResponse performs a GET /api/feedback-collectors/{uuid}/audience_size/ (the `FeedbackCollectorsAudienceSizeRetrieve` operationId) request.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	FeedbackCollectorsAudienceSizeRetrieveWithResponse(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*FeedbackCollectorsAudienceSizeRetrieveResponse, error)
+
+	// FeedbackCollectorsCheckUserRetrieveWithResponse performs a GET /api/feedback-collectors/{uuid}/check_user/ (the `FeedbackCollectorsCheckUserRetrieve` operationId) request.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	FeedbackCollectorsCheckUserRetrieveWithResponse(ctx context.Context, uuid openapi_types.UUID, params *FeedbackCollectorsCheckUserRetrieveParams, reqEditors ...RequestEditorFn) (*FeedbackCollectorsCheckUserRetrieveResponse, error)
+
+	// FeedbackReportsListWithResponse performs a GET /api/feedback-reports/ (the `FeedbackReportsList` operationId) request.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	FeedbackReportsListWithResponse(ctx context.Context, params *FeedbackReportsListParams, reqEditors ...RequestEditorFn) (*FeedbackReportsListResponse, error)
+
+	// FeedbackReportsCountWithResponse performs a HEAD /api/feedback-reports/ (the `FeedbackReportsCount` operationId) request.
+	//
+	// Get number of items in the collection matching the request parameters.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	FeedbackReportsCountWithResponse(ctx context.Context, params *FeedbackReportsCountParams, reqEditors ...RequestEditorFn) (*FeedbackReportsCountResponse, error)
+
+	// FeedbackReportsCreateWithBodyWithResponse performs a POST /api/feedback-reports/ (the `FeedbackReportsCreate` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	FeedbackReportsCreateWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*FeedbackReportsCreateResponse, error)
+
+	// FeedbackReportsCreateWithResponse performs a POST /api/feedback-reports/ (the `FeedbackReportsCreate` operationId) request.
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	FeedbackReportsCreateWithResponse(ctx context.Context, body FeedbackReportsCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*FeedbackReportsCreateResponse, error)
+
+	// FeedbackReportsCreateWithFormdataBodyWithResponse performs a POST /api/feedback-reports/ (the `FeedbackReportsCreate` operationId) request.
+	// Takes a body of the `application/x-www-form-urlencoded` content type, and returns a wrapper object for the known response body format(s).
+	FeedbackReportsCreateWithFormdataBodyWithResponse(ctx context.Context, body FeedbackReportsCreateFormdataRequestBody, reqEditors ...RequestEditorFn) (*FeedbackReportsCreateResponse, error)
+
+	// FeedbackReportsRetrieveWithResponse performs a GET /api/feedback-reports/{uuid}/ (the `FeedbackReportsRetrieve` operationId) request.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	FeedbackReportsRetrieveWithResponse(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*FeedbackReportsRetrieveResponse, error)
+
+	// FeedbackReportsPartialUpdateWithBodyWithResponse performs a PATCH /api/feedback-reports/{uuid}/ (the `FeedbackReportsPartialUpdate` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	FeedbackReportsPartialUpdateWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*FeedbackReportsPartialUpdateResponse, error)
+
+	// FeedbackReportsPartialUpdateWithResponse performs a PATCH /api/feedback-reports/{uuid}/ (the `FeedbackReportsPartialUpdate` operationId) request.
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	FeedbackReportsPartialUpdateWithResponse(ctx context.Context, uuid openapi_types.UUID, body FeedbackReportsPartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*FeedbackReportsPartialUpdateResponse, error)
+
+	// FeedbackReportsEscalateWithResponse performs a POST /api/feedback-reports/{uuid}/escalate/ (the `FeedbackReportsEscalate` operationId) request.
+	//
+	// Create a support request from the report, with the author as caller and the screenshot attached, and link it to the report.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	FeedbackReportsEscalateWithResponse(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*FeedbackReportsEscalateResponse, error)
+
 	// FeedbackRequestsListWithResponse performs a GET /api/feedback-requests/ (the `FeedbackRequestsList` operationId) request.
 	//
 	// Returns a wrapper object for the known response body format(s).
@@ -490976,6 +493457,16 @@ type ClientWithResponsesInterface interface {
 	// FeedbackSurveysUpdateWithResponse performs a PUT /api/feedback-surveys/{uuid}/ (the `FeedbackSurveysUpdate` operationId) request.
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	FeedbackSurveysUpdateWithResponse(ctx context.Context, uuid openapi_types.UUID, body FeedbackSurveysUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*FeedbackSurveysUpdateResponse, error)
+
+	// FeedbackSurveysAudienceSizeRetrieveWithResponse performs a GET /api/feedback-surveys/{uuid}/audience_size/ (the `FeedbackSurveysAudienceSizeRetrieve` operationId) request.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	FeedbackSurveysAudienceSizeRetrieveWithResponse(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*FeedbackSurveysAudienceSizeRetrieveResponse, error)
+
+	// FeedbackSurveysCheckUserRetrieveWithResponse performs a GET /api/feedback-surveys/{uuid}/check_user/ (the `FeedbackSurveysCheckUserRetrieve` operationId) request.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	FeedbackSurveysCheckUserRetrieveWithResponse(ctx context.Context, uuid openapi_types.UUID, params *FeedbackSurveysCheckUserRetrieveParams, reqEditors ...RequestEditorFn) (*FeedbackSurveysCheckUserRetrieveResponse, error)
 
 	// FeedbackSurveysSummaryRetrieveWithResponse performs a GET /api/feedback-surveys/{uuid}/summary/ (the `FeedbackSurveysSummaryRetrieve` operationId) request.
 	//
@@ -540611,6 +543102,730 @@ func (r FeatureValuesResponse) ContentType() string {
 	return ""
 }
 
+// FeedbackCollectorsListResponse200Headers the declared response headers of an HTTP 200 response for FeedbackCollectorsList
+type FeedbackCollectorsListResponse200Headers struct {
+	XResultCount *int
+}
+
+type FeedbackCollectorsListResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *[]FeedbackCollector
+	// Headers200 the parsed response headers for an HTTP 200 response
+	Headers200 *FeedbackCollectorsListResponse200Headers
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r FeedbackCollectorsListResponse) GetJSON200() *[]FeedbackCollector {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r FeedbackCollectorsListResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r FeedbackCollectorsListResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r FeedbackCollectorsListResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r FeedbackCollectorsListResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type FeedbackCollectorsCountResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// GetBody returns the raw response body bytes
+func (r FeedbackCollectorsCountResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r FeedbackCollectorsCountResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r FeedbackCollectorsCountResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r FeedbackCollectorsCountResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type FeedbackCollectorsCreateResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *FeedbackCollector
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r FeedbackCollectorsCreateResponse) GetJSON201() *FeedbackCollector {
+	return r.JSON201
+}
+
+// GetBody returns the raw response body bytes
+func (r FeedbackCollectorsCreateResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r FeedbackCollectorsCreateResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r FeedbackCollectorsCreateResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r FeedbackCollectorsCreateResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type FeedbackCollectorsAudiencePreviewResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *FeedbackAudiencePreview
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r FeedbackCollectorsAudiencePreviewResponse) GetJSON200() *FeedbackAudiencePreview {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r FeedbackCollectorsAudiencePreviewResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r FeedbackCollectorsAudiencePreviewResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r FeedbackCollectorsAudiencePreviewResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r FeedbackCollectorsAudiencePreviewResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type FeedbackCollectorsAvailableRetrieveResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *FeedbackCollectorPublic
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r FeedbackCollectorsAvailableRetrieveResponse) GetJSON200() *FeedbackCollectorPublic {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r FeedbackCollectorsAvailableRetrieveResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r FeedbackCollectorsAvailableRetrieveResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r FeedbackCollectorsAvailableRetrieveResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r FeedbackCollectorsAvailableRetrieveResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type FeedbackCollectorsAvailableCountResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// GetBody returns the raw response body bytes
+func (r FeedbackCollectorsAvailableCountResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r FeedbackCollectorsAvailableCountResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r FeedbackCollectorsAvailableCountResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r FeedbackCollectorsAvailableCountResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type FeedbackCollectorsDestroyResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// GetBody returns the raw response body bytes
+func (r FeedbackCollectorsDestroyResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r FeedbackCollectorsDestroyResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r FeedbackCollectorsDestroyResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r FeedbackCollectorsDestroyResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type FeedbackCollectorsRetrieveResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *FeedbackCollector
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r FeedbackCollectorsRetrieveResponse) GetJSON200() *FeedbackCollector {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r FeedbackCollectorsRetrieveResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r FeedbackCollectorsRetrieveResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r FeedbackCollectorsRetrieveResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r FeedbackCollectorsRetrieveResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type FeedbackCollectorsPartialUpdateResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *FeedbackCollector
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r FeedbackCollectorsPartialUpdateResponse) GetJSON200() *FeedbackCollector {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r FeedbackCollectorsPartialUpdateResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r FeedbackCollectorsPartialUpdateResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r FeedbackCollectorsPartialUpdateResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r FeedbackCollectorsPartialUpdateResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type FeedbackCollectorsUpdateResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *FeedbackCollector
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r FeedbackCollectorsUpdateResponse) GetJSON200() *FeedbackCollector {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r FeedbackCollectorsUpdateResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r FeedbackCollectorsUpdateResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r FeedbackCollectorsUpdateResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r FeedbackCollectorsUpdateResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type FeedbackCollectorsAudienceSizeRetrieveResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *FeedbackAudienceSize
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r FeedbackCollectorsAudienceSizeRetrieveResponse) GetJSON200() *FeedbackAudienceSize {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r FeedbackCollectorsAudienceSizeRetrieveResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r FeedbackCollectorsAudienceSizeRetrieveResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r FeedbackCollectorsAudienceSizeRetrieveResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r FeedbackCollectorsAudienceSizeRetrieveResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type FeedbackCollectorsCheckUserRetrieveResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *FeedbackAudienceCheck
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r FeedbackCollectorsCheckUserRetrieveResponse) GetJSON200() *FeedbackAudienceCheck {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r FeedbackCollectorsCheckUserRetrieveResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r FeedbackCollectorsCheckUserRetrieveResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r FeedbackCollectorsCheckUserRetrieveResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r FeedbackCollectorsCheckUserRetrieveResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+// FeedbackReportsListResponse200Headers the declared response headers of an HTTP 200 response for FeedbackReportsList
+type FeedbackReportsListResponse200Headers struct {
+	XResultCount *int
+}
+
+type FeedbackReportsListResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *[]FeedbackReportStaff
+	// Headers200 the parsed response headers for an HTTP 200 response
+	Headers200 *FeedbackReportsListResponse200Headers
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r FeedbackReportsListResponse) GetJSON200() *[]FeedbackReportStaff {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r FeedbackReportsListResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r FeedbackReportsListResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r FeedbackReportsListResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r FeedbackReportsListResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type FeedbackReportsCountResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// GetBody returns the raw response body bytes
+func (r FeedbackReportsCountResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r FeedbackReportsCountResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r FeedbackReportsCountResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r FeedbackReportsCountResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type FeedbackReportsCreateResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *FeedbackReport
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r FeedbackReportsCreateResponse) GetJSON201() *FeedbackReport {
+	return r.JSON201
+}
+
+// GetBody returns the raw response body bytes
+func (r FeedbackReportsCreateResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r FeedbackReportsCreateResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r FeedbackReportsCreateResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r FeedbackReportsCreateResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type FeedbackReportsRetrieveResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *FeedbackReportStaff
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r FeedbackReportsRetrieveResponse) GetJSON200() *FeedbackReportStaff {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r FeedbackReportsRetrieveResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r FeedbackReportsRetrieveResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r FeedbackReportsRetrieveResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r FeedbackReportsRetrieveResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type FeedbackReportsPartialUpdateResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *FeedbackReportTriage
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r FeedbackReportsPartialUpdateResponse) GetJSON200() *FeedbackReportTriage {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r FeedbackReportsPartialUpdateResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r FeedbackReportsPartialUpdateResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r FeedbackReportsPartialUpdateResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r FeedbackReportsPartialUpdateResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type FeedbackReportsEscalateResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *FeedbackReportStaff
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r FeedbackReportsEscalateResponse) GetJSON200() *FeedbackReportStaff {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r FeedbackReportsEscalateResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r FeedbackReportsEscalateResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r FeedbackReportsEscalateResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r FeedbackReportsEscalateResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 // FeedbackRequestsListResponse200Headers the declared response headers of an HTTP 200 response for FeedbackRequestsList
 type FeedbackRequestsListResponse200Headers struct {
 	XResultCount *int
@@ -541268,6 +544483,88 @@ func (r FeedbackSurveysUpdateResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r FeedbackSurveysUpdateResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type FeedbackSurveysAudienceSizeRetrieveResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *FeedbackAudienceSize
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r FeedbackSurveysAudienceSizeRetrieveResponse) GetJSON200() *FeedbackAudienceSize {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r FeedbackSurveysAudienceSizeRetrieveResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r FeedbackSurveysAudienceSizeRetrieveResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r FeedbackSurveysAudienceSizeRetrieveResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r FeedbackSurveysAudienceSizeRetrieveResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type FeedbackSurveysCheckUserRetrieveResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *FeedbackAudienceCheck
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r FeedbackSurveysCheckUserRetrieveResponse) GetJSON200() *FeedbackAudienceCheck {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r FeedbackSurveysCheckUserRetrieveResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r FeedbackSurveysCheckUserRetrieveResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r FeedbackSurveysCheckUserRetrieveResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r FeedbackSurveysCheckUserRetrieveResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -658692,6 +661989,294 @@ func (c *ClientWithResponses) FeatureValuesWithResponse(ctx context.Context, bod
 	return ParseFeatureValuesResponse(rsp)
 }
 
+// FeedbackCollectorsListWithResponse performs a GET /api/feedback-collectors/ (the `FeedbackCollectorsList` operationId) request.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) FeedbackCollectorsListWithResponse(ctx context.Context, params *FeedbackCollectorsListParams, reqEditors ...RequestEditorFn) (*FeedbackCollectorsListResponse, error) {
+	rsp, err := c.FeedbackCollectorsList(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseFeedbackCollectorsListResponse(rsp)
+}
+
+// FeedbackCollectorsCountWithResponse performs a HEAD /api/feedback-collectors/ (the `FeedbackCollectorsCount` operationId) request.
+//
+// Get number of items in the collection matching the request parameters.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) FeedbackCollectorsCountWithResponse(ctx context.Context, params *FeedbackCollectorsCountParams, reqEditors ...RequestEditorFn) (*FeedbackCollectorsCountResponse, error) {
+	rsp, err := c.FeedbackCollectorsCount(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseFeedbackCollectorsCountResponse(rsp)
+}
+
+// FeedbackCollectorsCreateWithBodyWithResponse performs a POST /api/feedback-collectors/ (the `FeedbackCollectorsCreate` operationId) request,
+// with any type of body and a specified content type.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) FeedbackCollectorsCreateWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*FeedbackCollectorsCreateResponse, error) {
+	rsp, err := c.FeedbackCollectorsCreateWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseFeedbackCollectorsCreateResponse(rsp)
+}
+
+// FeedbackCollectorsCreateWithResponse performs a POST /api/feedback-collectors/ (the `FeedbackCollectorsCreate` operationId) request.
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) FeedbackCollectorsCreateWithResponse(ctx context.Context, body FeedbackCollectorsCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*FeedbackCollectorsCreateResponse, error) {
+	rsp, err := c.FeedbackCollectorsCreate(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseFeedbackCollectorsCreateResponse(rsp)
+}
+
+// FeedbackCollectorsAudiencePreviewWithBodyWithResponse performs a POST /api/feedback-collectors/audience_preview/ (the `FeedbackCollectorsAudiencePreview` operationId) request,
+// with any type of body and a specified content type.
+//
+// Who rules being edited would reach, for collectors and surveys alike, before they are saved.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) FeedbackCollectorsAudiencePreviewWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*FeedbackCollectorsAudiencePreviewResponse, error) {
+	rsp, err := c.FeedbackCollectorsAudiencePreviewWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseFeedbackCollectorsAudiencePreviewResponse(rsp)
+}
+
+// FeedbackCollectorsAudiencePreviewWithResponse performs a POST /api/feedback-collectors/audience_preview/ (the `FeedbackCollectorsAudiencePreview` operationId) request.
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Who rules being edited would reach, for collectors and surveys alike, before they are saved.
+func (c *ClientWithResponses) FeedbackCollectorsAudiencePreviewWithResponse(ctx context.Context, body FeedbackCollectorsAudiencePreviewJSONRequestBody, reqEditors ...RequestEditorFn) (*FeedbackCollectorsAudiencePreviewResponse, error) {
+	rsp, err := c.FeedbackCollectorsAudiencePreview(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseFeedbackCollectorsAudiencePreviewResponse(rsp)
+}
+
+// FeedbackCollectorsAvailableRetrieveWithResponse performs a GET /api/feedback-collectors/available/ (the `FeedbackCollectorsAvailableRetrieve` operationId) request.
+//
+// The collector the current user would send feedback to now, if any.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) FeedbackCollectorsAvailableRetrieveWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*FeedbackCollectorsAvailableRetrieveResponse, error) {
+	rsp, err := c.FeedbackCollectorsAvailableRetrieve(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseFeedbackCollectorsAvailableRetrieveResponse(rsp)
+}
+
+// FeedbackCollectorsAvailableCountWithResponse performs a HEAD /api/feedback-collectors/available/ (the `FeedbackCollectorsAvailableCount` operationId) request.
+//
+// Get number of items in the collection matching the request parameters.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) FeedbackCollectorsAvailableCountWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*FeedbackCollectorsAvailableCountResponse, error) {
+	rsp, err := c.FeedbackCollectorsAvailableCount(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseFeedbackCollectorsAvailableCountResponse(rsp)
+}
+
+// FeedbackCollectorsDestroyWithResponse performs a DELETE /api/feedback-collectors/{uuid}/ (the `FeedbackCollectorsDestroy` operationId) request.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) FeedbackCollectorsDestroyWithResponse(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*FeedbackCollectorsDestroyResponse, error) {
+	rsp, err := c.FeedbackCollectorsDestroy(ctx, uuid, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseFeedbackCollectorsDestroyResponse(rsp)
+}
+
+// FeedbackCollectorsRetrieveWithResponse performs a GET /api/feedback-collectors/{uuid}/ (the `FeedbackCollectorsRetrieve` operationId) request.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) FeedbackCollectorsRetrieveWithResponse(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*FeedbackCollectorsRetrieveResponse, error) {
+	rsp, err := c.FeedbackCollectorsRetrieve(ctx, uuid, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseFeedbackCollectorsRetrieveResponse(rsp)
+}
+
+// FeedbackCollectorsPartialUpdateWithBodyWithResponse performs a PATCH /api/feedback-collectors/{uuid}/ (the `FeedbackCollectorsPartialUpdate` operationId) request,
+// with any type of body and a specified content type.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) FeedbackCollectorsPartialUpdateWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*FeedbackCollectorsPartialUpdateResponse, error) {
+	rsp, err := c.FeedbackCollectorsPartialUpdateWithBody(ctx, uuid, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseFeedbackCollectorsPartialUpdateResponse(rsp)
+}
+
+// FeedbackCollectorsPartialUpdateWithResponse performs a PATCH /api/feedback-collectors/{uuid}/ (the `FeedbackCollectorsPartialUpdate` operationId) request.
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) FeedbackCollectorsPartialUpdateWithResponse(ctx context.Context, uuid openapi_types.UUID, body FeedbackCollectorsPartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*FeedbackCollectorsPartialUpdateResponse, error) {
+	rsp, err := c.FeedbackCollectorsPartialUpdate(ctx, uuid, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseFeedbackCollectorsPartialUpdateResponse(rsp)
+}
+
+// FeedbackCollectorsUpdateWithBodyWithResponse performs a PUT /api/feedback-collectors/{uuid}/ (the `FeedbackCollectorsUpdate` operationId) request,
+// with any type of body and a specified content type.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) FeedbackCollectorsUpdateWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*FeedbackCollectorsUpdateResponse, error) {
+	rsp, err := c.FeedbackCollectorsUpdateWithBody(ctx, uuid, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseFeedbackCollectorsUpdateResponse(rsp)
+}
+
+// FeedbackCollectorsUpdateWithResponse performs a PUT /api/feedback-collectors/{uuid}/ (the `FeedbackCollectorsUpdate` operationId) request.
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) FeedbackCollectorsUpdateWithResponse(ctx context.Context, uuid openapi_types.UUID, body FeedbackCollectorsUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*FeedbackCollectorsUpdateResponse, error) {
+	rsp, err := c.FeedbackCollectorsUpdate(ctx, uuid, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseFeedbackCollectorsUpdateResponse(rsp)
+}
+
+// FeedbackCollectorsAudienceSizeRetrieveWithResponse performs a GET /api/feedback-collectors/{uuid}/audience_size/ (the `FeedbackCollectorsAudienceSizeRetrieve` operationId) request.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) FeedbackCollectorsAudienceSizeRetrieveWithResponse(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*FeedbackCollectorsAudienceSizeRetrieveResponse, error) {
+	rsp, err := c.FeedbackCollectorsAudienceSizeRetrieve(ctx, uuid, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseFeedbackCollectorsAudienceSizeRetrieveResponse(rsp)
+}
+
+// FeedbackCollectorsCheckUserRetrieveWithResponse performs a GET /api/feedback-collectors/{uuid}/check_user/ (the `FeedbackCollectorsCheckUserRetrieve` operationId) request.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) FeedbackCollectorsCheckUserRetrieveWithResponse(ctx context.Context, uuid openapi_types.UUID, params *FeedbackCollectorsCheckUserRetrieveParams, reqEditors ...RequestEditorFn) (*FeedbackCollectorsCheckUserRetrieveResponse, error) {
+	rsp, err := c.FeedbackCollectorsCheckUserRetrieve(ctx, uuid, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseFeedbackCollectorsCheckUserRetrieveResponse(rsp)
+}
+
+// FeedbackReportsListWithResponse performs a GET /api/feedback-reports/ (the `FeedbackReportsList` operationId) request.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) FeedbackReportsListWithResponse(ctx context.Context, params *FeedbackReportsListParams, reqEditors ...RequestEditorFn) (*FeedbackReportsListResponse, error) {
+	rsp, err := c.FeedbackReportsList(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseFeedbackReportsListResponse(rsp)
+}
+
+// FeedbackReportsCountWithResponse performs a HEAD /api/feedback-reports/ (the `FeedbackReportsCount` operationId) request.
+//
+// Get number of items in the collection matching the request parameters.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) FeedbackReportsCountWithResponse(ctx context.Context, params *FeedbackReportsCountParams, reqEditors ...RequestEditorFn) (*FeedbackReportsCountResponse, error) {
+	rsp, err := c.FeedbackReportsCount(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseFeedbackReportsCountResponse(rsp)
+}
+
+// FeedbackReportsCreateWithBodyWithResponse performs a POST /api/feedback-reports/ (the `FeedbackReportsCreate` operationId) request,
+// with any type of body and a specified content type.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) FeedbackReportsCreateWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*FeedbackReportsCreateResponse, error) {
+	rsp, err := c.FeedbackReportsCreateWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseFeedbackReportsCreateResponse(rsp)
+}
+
+// FeedbackReportsCreateWithResponse performs a POST /api/feedback-reports/ (the `FeedbackReportsCreate` operationId) request.
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) FeedbackReportsCreateWithResponse(ctx context.Context, body FeedbackReportsCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*FeedbackReportsCreateResponse, error) {
+	rsp, err := c.FeedbackReportsCreate(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseFeedbackReportsCreateResponse(rsp)
+}
+
+// FeedbackReportsCreateWithFormdataBodyWithResponse performs a POST /api/feedback-reports/ (the `FeedbackReportsCreate` operationId) request.
+// Takes a body of the `application/x-www-form-urlencoded` content type, and returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) FeedbackReportsCreateWithFormdataBodyWithResponse(ctx context.Context, body FeedbackReportsCreateFormdataRequestBody, reqEditors ...RequestEditorFn) (*FeedbackReportsCreateResponse, error) {
+	rsp, err := c.FeedbackReportsCreateWithFormdataBody(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseFeedbackReportsCreateResponse(rsp)
+}
+
+// FeedbackReportsRetrieveWithResponse performs a GET /api/feedback-reports/{uuid}/ (the `FeedbackReportsRetrieve` operationId) request.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) FeedbackReportsRetrieveWithResponse(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*FeedbackReportsRetrieveResponse, error) {
+	rsp, err := c.FeedbackReportsRetrieve(ctx, uuid, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseFeedbackReportsRetrieveResponse(rsp)
+}
+
+// FeedbackReportsPartialUpdateWithBodyWithResponse performs a PATCH /api/feedback-reports/{uuid}/ (the `FeedbackReportsPartialUpdate` operationId) request,
+// with any type of body and a specified content type.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) FeedbackReportsPartialUpdateWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*FeedbackReportsPartialUpdateResponse, error) {
+	rsp, err := c.FeedbackReportsPartialUpdateWithBody(ctx, uuid, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseFeedbackReportsPartialUpdateResponse(rsp)
+}
+
+// FeedbackReportsPartialUpdateWithResponse performs a PATCH /api/feedback-reports/{uuid}/ (the `FeedbackReportsPartialUpdate` operationId) request.
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) FeedbackReportsPartialUpdateWithResponse(ctx context.Context, uuid openapi_types.UUID, body FeedbackReportsPartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*FeedbackReportsPartialUpdateResponse, error) {
+	rsp, err := c.FeedbackReportsPartialUpdate(ctx, uuid, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseFeedbackReportsPartialUpdateResponse(rsp)
+}
+
+// FeedbackReportsEscalateWithResponse performs a POST /api/feedback-reports/{uuid}/escalate/ (the `FeedbackReportsEscalate` operationId) request.
+//
+// Create a support request from the report, with the author as caller and the screenshot attached, and link it to the report.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) FeedbackReportsEscalateWithResponse(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*FeedbackReportsEscalateResponse, error) {
+	rsp, err := c.FeedbackReportsEscalate(ctx, uuid, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseFeedbackReportsEscalateResponse(rsp)
+}
+
 // FeedbackRequestsListWithResponse performs a GET /api/feedback-requests/ (the `FeedbackRequestsList` operationId) request.
 //
 // Returns a wrapper object for the known response body format(s).
@@ -658939,6 +662524,28 @@ func (c *ClientWithResponses) FeedbackSurveysUpdateWithResponse(ctx context.Cont
 		return nil, err
 	}
 	return ParseFeedbackSurveysUpdateResponse(rsp)
+}
+
+// FeedbackSurveysAudienceSizeRetrieveWithResponse performs a GET /api/feedback-surveys/{uuid}/audience_size/ (the `FeedbackSurveysAudienceSizeRetrieve` operationId) request.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) FeedbackSurveysAudienceSizeRetrieveWithResponse(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*FeedbackSurveysAudienceSizeRetrieveResponse, error) {
+	rsp, err := c.FeedbackSurveysAudienceSizeRetrieve(ctx, uuid, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseFeedbackSurveysAudienceSizeRetrieveResponse(rsp)
+}
+
+// FeedbackSurveysCheckUserRetrieveWithResponse performs a GET /api/feedback-surveys/{uuid}/check_user/ (the `FeedbackSurveysCheckUserRetrieve` operationId) request.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) FeedbackSurveysCheckUserRetrieveWithResponse(ctx context.Context, uuid openapi_types.UUID, params *FeedbackSurveysCheckUserRetrieveParams, reqEditors ...RequestEditorFn) (*FeedbackSurveysCheckUserRetrieveResponse, error) {
+	rsp, err := c.FeedbackSurveysCheckUserRetrieve(ctx, uuid, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseFeedbackSurveysCheckUserRetrieveResponse(rsp)
 }
 
 // FeedbackSurveysSummaryRetrieveWithResponse performs a GET /api/feedback-surveys/{uuid}/summary/ (the `FeedbackSurveysSummaryRetrieve` operationId) request.
@@ -721717,6 +725324,463 @@ func ParseFeatureValuesResponse(rsp *http.Response) (*FeatureValuesResponse, err
 	return response, nil
 }
 
+// ParseFeedbackCollectorsListResponse parses an HTTP response from a FeedbackCollectorsListWithResponse call
+func ParseFeedbackCollectorsListResponse(rsp *http.Response) (*FeedbackCollectorsListResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &FeedbackCollectorsListResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest []FeedbackCollector
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 200:
+		var headers FeedbackCollectorsListResponse200Headers
+		if values := rsp.Header.Values("x-result-count"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "x-result-count", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XResultCount = &value
+		}
+		response.Headers200 = &headers
+	}
+
+	return response, nil
+}
+
+// ParseFeedbackCollectorsCountResponse parses an HTTP response from a FeedbackCollectorsCountWithResponse call
+func ParseFeedbackCollectorsCountResponse(rsp *http.Response) (*FeedbackCollectorsCountResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &FeedbackCollectorsCountResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParseFeedbackCollectorsCreateResponse parses an HTTP response from a FeedbackCollectorsCreateWithResponse call
+func ParseFeedbackCollectorsCreateResponse(rsp *http.Response) (*FeedbackCollectorsCreateResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &FeedbackCollectorsCreateResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest FeedbackCollector
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseFeedbackCollectorsAudiencePreviewResponse parses an HTTP response from a FeedbackCollectorsAudiencePreviewWithResponse call
+func ParseFeedbackCollectorsAudiencePreviewResponse(rsp *http.Response) (*FeedbackCollectorsAudiencePreviewResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &FeedbackCollectorsAudiencePreviewResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest FeedbackAudiencePreview
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseFeedbackCollectorsAvailableRetrieveResponse parses an HTTP response from a FeedbackCollectorsAvailableRetrieveWithResponse call
+func ParseFeedbackCollectorsAvailableRetrieveResponse(rsp *http.Response) (*FeedbackCollectorsAvailableRetrieveResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &FeedbackCollectorsAvailableRetrieveResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest FeedbackCollectorPublic
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	}
+
+	return response, nil
+}
+
+// ParseFeedbackCollectorsAvailableCountResponse parses an HTTP response from a FeedbackCollectorsAvailableCountWithResponse call
+func ParseFeedbackCollectorsAvailableCountResponse(rsp *http.Response) (*FeedbackCollectorsAvailableCountResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &FeedbackCollectorsAvailableCountResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParseFeedbackCollectorsDestroyResponse parses an HTTP response from a FeedbackCollectorsDestroyWithResponse call
+func ParseFeedbackCollectorsDestroyResponse(rsp *http.Response) (*FeedbackCollectorsDestroyResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &FeedbackCollectorsDestroyResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParseFeedbackCollectorsRetrieveResponse parses an HTTP response from a FeedbackCollectorsRetrieveWithResponse call
+func ParseFeedbackCollectorsRetrieveResponse(rsp *http.Response) (*FeedbackCollectorsRetrieveResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &FeedbackCollectorsRetrieveResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest FeedbackCollector
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseFeedbackCollectorsPartialUpdateResponse parses an HTTP response from a FeedbackCollectorsPartialUpdateWithResponse call
+func ParseFeedbackCollectorsPartialUpdateResponse(rsp *http.Response) (*FeedbackCollectorsPartialUpdateResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &FeedbackCollectorsPartialUpdateResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest FeedbackCollector
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseFeedbackCollectorsUpdateResponse parses an HTTP response from a FeedbackCollectorsUpdateWithResponse call
+func ParseFeedbackCollectorsUpdateResponse(rsp *http.Response) (*FeedbackCollectorsUpdateResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &FeedbackCollectorsUpdateResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest FeedbackCollector
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseFeedbackCollectorsAudienceSizeRetrieveResponse parses an HTTP response from a FeedbackCollectorsAudienceSizeRetrieveWithResponse call
+func ParseFeedbackCollectorsAudienceSizeRetrieveResponse(rsp *http.Response) (*FeedbackCollectorsAudienceSizeRetrieveResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &FeedbackCollectorsAudienceSizeRetrieveResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest FeedbackAudienceSize
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseFeedbackCollectorsCheckUserRetrieveResponse parses an HTTP response from a FeedbackCollectorsCheckUserRetrieveWithResponse call
+func ParseFeedbackCollectorsCheckUserRetrieveResponse(rsp *http.Response) (*FeedbackCollectorsCheckUserRetrieveResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &FeedbackCollectorsCheckUserRetrieveResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest FeedbackAudienceCheck
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseFeedbackReportsListResponse parses an HTTP response from a FeedbackReportsListWithResponse call
+func ParseFeedbackReportsListResponse(rsp *http.Response) (*FeedbackReportsListResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &FeedbackReportsListResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest []FeedbackReportStaff
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 200:
+		var headers FeedbackReportsListResponse200Headers
+		if values := rsp.Header.Values("x-result-count"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "x-result-count", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XResultCount = &value
+		}
+		response.Headers200 = &headers
+	}
+
+	return response, nil
+}
+
+// ParseFeedbackReportsCountResponse parses an HTTP response from a FeedbackReportsCountWithResponse call
+func ParseFeedbackReportsCountResponse(rsp *http.Response) (*FeedbackReportsCountResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &FeedbackReportsCountResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParseFeedbackReportsCreateResponse parses an HTTP response from a FeedbackReportsCreateWithResponse call
+func ParseFeedbackReportsCreateResponse(rsp *http.Response) (*FeedbackReportsCreateResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &FeedbackReportsCreateResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest FeedbackReport
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseFeedbackReportsRetrieveResponse parses an HTTP response from a FeedbackReportsRetrieveWithResponse call
+func ParseFeedbackReportsRetrieveResponse(rsp *http.Response) (*FeedbackReportsRetrieveResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &FeedbackReportsRetrieveResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest FeedbackReportStaff
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseFeedbackReportsPartialUpdateResponse parses an HTTP response from a FeedbackReportsPartialUpdateWithResponse call
+func ParseFeedbackReportsPartialUpdateResponse(rsp *http.Response) (*FeedbackReportsPartialUpdateResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &FeedbackReportsPartialUpdateResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest FeedbackReportTriage
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseFeedbackReportsEscalateResponse parses an HTTP response from a FeedbackReportsEscalateWithResponse call
+func ParseFeedbackReportsEscalateResponse(rsp *http.Response) (*FeedbackReportsEscalateResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &FeedbackReportsEscalateResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest FeedbackReportStaff
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseFeedbackRequestsListResponse parses an HTTP response from a FeedbackRequestsListWithResponse call
 func ParseFeedbackRequestsListResponse(rsp *http.Response) (*FeedbackRequestsListResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -722130,6 +726194,58 @@ func ParseFeedbackSurveysUpdateResponse(rsp *http.Response) (*FeedbackSurveysUpd
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest FeedbackSurveyDetail
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseFeedbackSurveysAudienceSizeRetrieveResponse parses an HTTP response from a FeedbackSurveysAudienceSizeRetrieveWithResponse call
+func ParseFeedbackSurveysAudienceSizeRetrieveResponse(rsp *http.Response) (*FeedbackSurveysAudienceSizeRetrieveResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &FeedbackSurveysAudienceSizeRetrieveResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest FeedbackAudienceSize
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseFeedbackSurveysCheckUserRetrieveResponse parses an HTTP response from a FeedbackSurveysCheckUserRetrieveWithResponse call
+func ParseFeedbackSurveysCheckUserRetrieveResponse(rsp *http.Response) (*FeedbackSurveysCheckUserRetrieveResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &FeedbackSurveysCheckUserRetrieveResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest FeedbackAudienceCheck
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
