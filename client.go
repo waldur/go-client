@@ -5590,6 +5590,24 @@ func (e DashboardMyOrderTypeEnum) Valid() bool {
 	}
 }
 
+// Defines values for DefaultExternalNetworkSourceEnum.
+const (
+	DefaultExternalNetworkSourceEnumCloud        DefaultExternalNetworkSourceEnum = "cloud"
+	DefaultExternalNetworkSourceEnumOrganization DefaultExternalNetworkSourceEnum = "organization"
+)
+
+// Valid indicates whether the value is a known member of the DefaultExternalNetworkSourceEnum enum.
+func (e DefaultExternalNetworkSourceEnum) Valid() bool {
+	switch e {
+	case DefaultExternalNetworkSourceEnumCloud:
+		return true
+	case DefaultExternalNetworkSourceEnumOrganization:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for DefaultPermissionEnum.
 const (
 	N2770 DefaultPermissionEnum = "2770"
@@ -17483,6 +17501,8 @@ const (
 	OpenStackTenantFieldEnumCustomerName                     OpenStackTenantFieldEnum = "customer_name"
 	OpenStackTenantFieldEnumCustomerNativeName               OpenStackTenantFieldEnum = "customer_native_name"
 	OpenStackTenantFieldEnumCustomerUuid                     OpenStackTenantFieldEnum = "customer_uuid"
+	OpenStackTenantFieldEnumDefaultExternalNetworkId         OpenStackTenantFieldEnum = "default_external_network_id"
+	OpenStackTenantFieldEnumDefaultExternalNetworkSource     OpenStackTenantFieldEnum = "default_external_network_source"
 	OpenStackTenantFieldEnumDefaultVolumeTypeName            OpenStackTenantFieldEnum = "default_volume_type_name"
 	OpenStackTenantFieldEnumDescription                      OpenStackTenantFieldEnum = "description"
 	OpenStackTenantFieldEnumErrorMessage                     OpenStackTenantFieldEnum = "error_message"
@@ -17542,6 +17562,10 @@ func (e OpenStackTenantFieldEnum) Valid() bool {
 	case OpenStackTenantFieldEnumCustomerNativeName:
 		return true
 	case OpenStackTenantFieldEnumCustomerUuid:
+		return true
+	case OpenStackTenantFieldEnumDefaultExternalNetworkId:
+		return true
+	case OpenStackTenantFieldEnumDefaultExternalNetworkSource:
 		return true
 	case OpenStackTenantFieldEnumDefaultVolumeTypeName:
 		return true
@@ -41050,6 +41074,9 @@ type DedicatedUserTokenCreated struct {
 	Uuid     openapi_types.UUID `json:"uuid"`
 }
 
+// DefaultExternalNetworkSourceEnum defines model for DefaultExternalNetworkSourceEnum.
+type DefaultExternalNetworkSourceEnum string
+
 // DefaultPermissionEnum defines model for DefaultPermissionEnum.
 type DefaultPermissionEnum string
 
@@ -55315,6 +55342,12 @@ type OpenStackTenant struct {
 	CustomerNativeName   *string             `json:"customer_native_name,omitempty"`
 	CustomerUuid         *openapi_types.UUID `json:"customer_uuid,omitempty"`
 
+	// DefaultExternalNetworkId Backend ID of the provider's default external network for the tenant's organization on this cloud: the organization's own default, else the cloud's. A router uplink on this network is used for automatic floating IPs even when it is not shared.
+	DefaultExternalNetworkId *string `json:"default_external_network_id,omitempty"`
+
+	// DefaultExternalNetworkSource Where default_external_network_id comes from: 'organization' (the organization's own default on this cloud), 'cloud' (the cloud's default) or null when neither is set.
+	DefaultExternalNetworkSource *OpenStackTenant_DefaultExternalNetworkSource `json:"default_external_network_source,omitempty"`
+
 	// DefaultVolumeTypeName Volume type name to use when creating volumes.
 	DefaultVolumeTypeName *string `json:"default_volume_type_name,omitempty"`
 	Description           *string `json:"description,omitempty"`
@@ -55374,6 +55407,11 @@ type OpenStackTenantAccessUrl1 = string
 
 // OpenStackTenant_AccessUrl defines model for OpenStackTenant.AccessUrl.
 type OpenStackTenant_AccessUrl struct {
+	union json.RawMessage
+}
+
+// OpenStackTenant_DefaultExternalNetworkSource Where default_external_network_id comes from: 'organization' (the organization's own default on this cloud), 'cloud' (the cloud's default) or null when neither is set.
+type OpenStackTenant_DefaultExternalNetworkSource struct {
 	union json.RawMessage
 }
 
@@ -123652,6 +123690,68 @@ func (t OpenStackTenant_AccessUrl) MarshalJSON() ([]byte, error) {
 }
 
 func (t *OpenStackTenant_AccessUrl) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsDefaultExternalNetworkSourceEnum returns the union data inside the OpenStackTenant_DefaultExternalNetworkSource as a DefaultExternalNetworkSourceEnum
+func (t OpenStackTenant_DefaultExternalNetworkSource) AsDefaultExternalNetworkSourceEnum() (DefaultExternalNetworkSourceEnum, error) {
+	var body DefaultExternalNetworkSourceEnum
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromDefaultExternalNetworkSourceEnum overwrites any union data inside the OpenStackTenant_DefaultExternalNetworkSource as the provided DefaultExternalNetworkSourceEnum
+func (t *OpenStackTenant_DefaultExternalNetworkSource) FromDefaultExternalNetworkSourceEnum(v DefaultExternalNetworkSourceEnum) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeDefaultExternalNetworkSourceEnum performs a merge with any union data inside the OpenStackTenant_DefaultExternalNetworkSource, using the provided DefaultExternalNetworkSourceEnum
+func (t *OpenStackTenant_DefaultExternalNetworkSource) MergeDefaultExternalNetworkSourceEnum(v DefaultExternalNetworkSourceEnum) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsNullEnum returns the union data inside the OpenStackTenant_DefaultExternalNetworkSource as a NullEnum
+func (t OpenStackTenant_DefaultExternalNetworkSource) AsNullEnum() (NullEnum, error) {
+	var body NullEnum
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromNullEnum overwrites any union data inside the OpenStackTenant_DefaultExternalNetworkSource as the provided NullEnum
+func (t *OpenStackTenant_DefaultExternalNetworkSource) FromNullEnum(v NullEnum) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeNullEnum performs a merge with any union data inside the OpenStackTenant_DefaultExternalNetworkSource, using the provided NullEnum
+func (t *OpenStackTenant_DefaultExternalNetworkSource) MergeNullEnum(v NullEnum) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t OpenStackTenant_DefaultExternalNetworkSource) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *OpenStackTenant_DefaultExternalNetworkSource) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
