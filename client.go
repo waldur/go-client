@@ -1255,6 +1255,24 @@ func (e AuthorizedViaEnum) Valid() bool {
 	}
 }
 
+// Defines values for AutoApprovedByRuleScopeEnum.
+const (
+	AutoApprovedByRuleScopeEnumCustomer AutoApprovedByRuleScopeEnum = "customer"
+	AutoApprovedByRuleScopeEnumProject  AutoApprovedByRuleScopeEnum = "project"
+)
+
+// Valid indicates whether the value is a known member of the AutoApprovedByRuleScopeEnum enum.
+func (e AutoApprovedByRuleScopeEnum) Valid() bool {
+	switch e {
+	case AutoApprovedByRuleScopeEnumCustomer:
+		return true
+	case AutoApprovedByRuleScopeEnumProject:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for AutomaticDecisionGuardEnum.
 const (
 	EarlierStep        AutomaticDecisionGuardEnum = "earlier_step"
@@ -3087,28 +3105,28 @@ func (e ChangelogEntryListScopeEnum) Valid() bool {
 
 // Defines values for ChangelogEntryListTypeEnum.
 const (
-	Breaking    ChangelogEntryListTypeEnum = "breaking"
-	Deprecation ChangelogEntryListTypeEnum = "deprecation"
-	Feature     ChangelogEntryListTypeEnum = "feature"
-	Fix         ChangelogEntryListTypeEnum = "fix"
-	Improvement ChangelogEntryListTypeEnum = "improvement"
-	Security    ChangelogEntryListTypeEnum = "security"
+	ChangelogEntryListTypeEnumBreaking    ChangelogEntryListTypeEnum = "breaking"
+	ChangelogEntryListTypeEnumDeprecation ChangelogEntryListTypeEnum = "deprecation"
+	ChangelogEntryListTypeEnumFeature     ChangelogEntryListTypeEnum = "feature"
+	ChangelogEntryListTypeEnumFix         ChangelogEntryListTypeEnum = "fix"
+	ChangelogEntryListTypeEnumImprovement ChangelogEntryListTypeEnum = "improvement"
+	ChangelogEntryListTypeEnumSecurity    ChangelogEntryListTypeEnum = "security"
 )
 
 // Valid indicates whether the value is a known member of the ChangelogEntryListTypeEnum enum.
 func (e ChangelogEntryListTypeEnum) Valid() bool {
 	switch e {
-	case Breaking:
+	case ChangelogEntryListTypeEnumBreaking:
 		return true
-	case Deprecation:
+	case ChangelogEntryListTypeEnumDeprecation:
 		return true
-	case Feature:
+	case ChangelogEntryListTypeEnumFeature:
 		return true
-	case Fix:
+	case ChangelogEntryListTypeEnumFix:
 		return true
-	case Improvement:
+	case ChangelogEntryListTypeEnumImprovement:
 		return true
-	case Security:
+	case ChangelogEntryListTypeEnumSecurity:
 		return true
 	default:
 		return false
@@ -10123,24 +10141,6 @@ func (e GoodDirectionEnum) Valid() bool {
 	}
 }
 
-// Defines values for GroupEnum.
-const (
-	AllUsers           GroupEnum = "all_users"
-	AuthenticatedUsers GroupEnum = "authenticated_users"
-)
-
-// Valid indicates whether the value is a known member of the GroupEnum enum.
-func (e GroupEnum) Valid() bool {
-	switch e {
-	case AllUsers:
-		return true
-	case AuthenticatedUsers:
-		return true
-	default:
-		return false
-	}
-}
-
 // Defines values for GrowthPeriodEnum.
 const (
 	GrowthPeriodEnumMonthly GrowthPeriodEnum = "monthly"
@@ -10801,6 +10801,7 @@ func (e ImportPublicationsSourceEnum) Valid() bool {
 // Defines values for InfrastructureModeEnum.
 const (
 	InfrastructureModeEnumCustomerChoice InfrastructureModeEnum = "customer_choice"
+	InfrastructureModeEnumCustomerVpc    InfrastructureModeEnum = "customer_vpc"
 	InfrastructureModeEnumProviderFixed  InfrastructureModeEnum = "provider_fixed"
 )
 
@@ -10808,6 +10809,8 @@ const (
 func (e InfrastructureModeEnum) Valid() bool {
 	switch e {
 	case InfrastructureModeEnumCustomerChoice:
+		return true
+	case InfrastructureModeEnumCustomerVpc:
 		return true
 	case InfrastructureModeEnumProviderFixed:
 		return true
@@ -11088,27 +11091,28 @@ func (e InvitationStatusEnum) Valid() bool {
 
 // Defines values for InvoiceFieldEnum.
 const (
-	InvoiceFieldEnumBackendId       InvoiceFieldEnum = "backend_id"
-	InvoiceFieldEnumCompensations   InvoiceFieldEnum = "compensations"
-	InvoiceFieldEnumCustomer        InvoiceFieldEnum = "customer"
-	InvoiceFieldEnumCustomerDetails InvoiceFieldEnum = "customer_details"
-	InvoiceFieldEnumDueDate         InvoiceFieldEnum = "due_date"
-	InvoiceFieldEnumIncurredCosts   InvoiceFieldEnum = "incurred_costs"
-	InvoiceFieldEnumInvoiceDate     InvoiceFieldEnum = "invoice_date"
-	InvoiceFieldEnumIssuerDetails   InvoiceFieldEnum = "issuer_details"
-	InvoiceFieldEnumItems           InvoiceFieldEnum = "items"
-	InvoiceFieldEnumMonth           InvoiceFieldEnum = "month"
-	InvoiceFieldEnumNumber          InvoiceFieldEnum = "number"
-	InvoiceFieldEnumPaymentUrl      InvoiceFieldEnum = "payment_url"
-	InvoiceFieldEnumPrice           InvoiceFieldEnum = "price"
-	InvoiceFieldEnumReferenceNumber InvoiceFieldEnum = "reference_number"
-	InvoiceFieldEnumState           InvoiceFieldEnum = "state"
-	InvoiceFieldEnumTax             InvoiceFieldEnum = "tax"
-	InvoiceFieldEnumTotal           InvoiceFieldEnum = "total"
-	InvoiceFieldEnumUrl             InvoiceFieldEnum = "url"
-	InvoiceFieldEnumUuid            InvoiceFieldEnum = "uuid"
-	InvoiceFieldEnumVolumeDiscounts InvoiceFieldEnum = "volume_discounts"
-	InvoiceFieldEnumYear            InvoiceFieldEnum = "year"
+	InvoiceFieldEnumBackendId          InvoiceFieldEnum = "backend_id"
+	InvoiceFieldEnumCompensations      InvoiceFieldEnum = "compensations"
+	InvoiceFieldEnumCustomer           InvoiceFieldEnum = "customer"
+	InvoiceFieldEnumCustomerDetails    InvoiceFieldEnum = "customer_details"
+	InvoiceFieldEnumDueDate            InvoiceFieldEnum = "due_date"
+	InvoiceFieldEnumIncurredCosts      InvoiceFieldEnum = "incurred_costs"
+	InvoiceFieldEnumInvoiceDate        InvoiceFieldEnum = "invoice_date"
+	InvoiceFieldEnumIssuerDetails      InvoiceFieldEnum = "issuer_details"
+	InvoiceFieldEnumItems              InvoiceFieldEnum = "items"
+	InvoiceFieldEnumMonth              InvoiceFieldEnum = "month"
+	InvoiceFieldEnumNotificationSentAt InvoiceFieldEnum = "notification_sent_at"
+	InvoiceFieldEnumNumber             InvoiceFieldEnum = "number"
+	InvoiceFieldEnumPaymentUrl         InvoiceFieldEnum = "payment_url"
+	InvoiceFieldEnumPrice              InvoiceFieldEnum = "price"
+	InvoiceFieldEnumReferenceNumber    InvoiceFieldEnum = "reference_number"
+	InvoiceFieldEnumState              InvoiceFieldEnum = "state"
+	InvoiceFieldEnumTax                InvoiceFieldEnum = "tax"
+	InvoiceFieldEnumTotal              InvoiceFieldEnum = "total"
+	InvoiceFieldEnumUrl                InvoiceFieldEnum = "url"
+	InvoiceFieldEnumUuid               InvoiceFieldEnum = "uuid"
+	InvoiceFieldEnumVolumeDiscounts    InvoiceFieldEnum = "volume_discounts"
+	InvoiceFieldEnumYear               InvoiceFieldEnum = "year"
 )
 
 // Valid indicates whether the value is a known member of the InvoiceFieldEnum enum.
@@ -11133,6 +11137,8 @@ func (e InvoiceFieldEnum) Valid() bool {
 	case InvoiceFieldEnumItems:
 		return true
 	case InvoiceFieldEnumMonth:
+		return true
+	case InvoiceFieldEnumNotificationSentAt:
 		return true
 	case InvoiceFieldEnumNumber:
 		return true
@@ -17869,6 +17875,51 @@ func (e OptionFieldTypeEnum) Valid() bool {
 	}
 }
 
+// Defines values for OptionGroupEnum.
+const (
+	OptionGroupEnumAccess      OptionGroupEnum = "access"
+	OptionGroupEnumAddons      OptionGroupEnum = "addons"
+	OptionGroupEnumAdvanced    OptionGroupEnum = "advanced"
+	OptionGroupEnumBilling     OptionGroupEnum = "billing"
+	OptionGroupEnumCompute     OptionGroupEnum = "compute"
+	OptionGroupEnumCredentials OptionGroupEnum = "credentials"
+	OptionGroupEnumMain        OptionGroupEnum = "main"
+	OptionGroupEnumNetworking  OptionGroupEnum = "networking"
+	OptionGroupEnumSecurity    OptionGroupEnum = "security"
+	OptionGroupEnumStorage     OptionGroupEnum = "storage"
+	OptionGroupEnumSupport     OptionGroupEnum = "support"
+)
+
+// Valid indicates whether the value is a known member of the OptionGroupEnum enum.
+func (e OptionGroupEnum) Valid() bool {
+	switch e {
+	case OptionGroupEnumAccess:
+		return true
+	case OptionGroupEnumAddons:
+		return true
+	case OptionGroupEnumAdvanced:
+		return true
+	case OptionGroupEnumBilling:
+		return true
+	case OptionGroupEnumCompute:
+		return true
+	case OptionGroupEnumCredentials:
+		return true
+	case OptionGroupEnumMain:
+		return true
+	case OptionGroupEnumNetworking:
+		return true
+	case OptionGroupEnumSecurity:
+		return true
+	case OptionGroupEnumStorage:
+		return true
+	case OptionGroupEnumSupport:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for OptionSecretSourceEnum.
 const (
 	OptionSecretSourceEnumCustomer OptionSecretSourceEnum = "customer"
@@ -17960,6 +18011,7 @@ const (
 	OrderDetailsFieldEnumAttachment                        OrderDetailsFieldEnum = "attachment"
 	OrderDetailsFieldEnumAttributes                        OrderDetailsFieldEnum = "attributes"
 	OrderDetailsFieldEnumAutoApproved                      OrderDetailsFieldEnum = "auto_approved"
+	OrderDetailsFieldEnumAutoApprovedByRuleScope           OrderDetailsFieldEnum = "auto_approved_by_rule_scope"
 	OrderDetailsFieldEnumAutoApprovedByRuleUuid            OrderDetailsFieldEnum = "auto_approved_by_rule_uuid"
 	OrderDetailsFieldEnumAutoApprovedCostLimitSnapshot     OrderDetailsFieldEnum = "auto_approved_cost_limit_snapshot"
 	OrderDetailsFieldEnumAward                             OrderDetailsFieldEnum = "award"
@@ -18070,6 +18122,8 @@ func (e OrderDetailsFieldEnum) Valid() bool {
 	case OrderDetailsFieldEnumAttributes:
 		return true
 	case OrderDetailsFieldEnumAutoApproved:
+		return true
+	case OrderDetailsFieldEnumAutoApprovedByRuleScope:
 		return true
 	case OrderDetailsFieldEnumAutoApprovedByRuleUuid:
 		return true
@@ -18424,6 +18478,7 @@ func (e OrderFlowOrdererKindEnum) Valid() bool {
 // Defines values for OrderFlowSourceKindEnum.
 const (
 	OrderFlowSourceKindEnumConstance    OrderFlowSourceKindEnum = "constance"
+	OrderFlowSourceKindEnumCustomer     OrderFlowSourceKindEnum = "customer"
 	OrderFlowSourceKindEnumEngine       OrderFlowSourceKindEnum = "engine"
 	OrderFlowSourceKindEnumOffering     OrderFlowSourceKindEnum = "offering"
 	OrderFlowSourceKindEnumOrder        OrderFlowSourceKindEnum = "order"
@@ -18437,6 +18492,8 @@ const (
 func (e OrderFlowSourceKindEnum) Valid() bool {
 	switch e {
 	case OrderFlowSourceKindEnumConstance:
+		return true
+	case OrderFlowSourceKindEnumCustomer:
 		return true
 	case OrderFlowSourceKindEnumEngine:
 		return true
@@ -25045,6 +25102,24 @@ func (e S3BrowserFlavorEnum) Valid() bool {
 	}
 }
 
+// Defines values for S3GrantGroupEnum.
+const (
+	AllUsers           S3GrantGroupEnum = "all_users"
+	AuthenticatedUsers S3GrantGroupEnum = "authenticated_users"
+)
+
+// Valid indicates whether the value is a known member of the S3GrantGroupEnum enum.
+func (e S3GrantGroupEnum) Valid() bool {
+	switch e {
+	case AllUsers:
+		return true
+	case AuthenticatedUsers:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for S3QuotasScopeEnum.
 const (
 	S3QuotasScopeEnumAccount S3QuotasScopeEnum = "account"
@@ -26677,6 +26752,24 @@ const (
 func (e ThreadSessionScopeEnum) Valid() bool {
 	switch e {
 	case Own:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for TicketDescriptionFormatEnum.
+const (
+	TicketDescriptionFormatEnumText TicketDescriptionFormatEnum = "text"
+	TicketDescriptionFormatEnumYaml TicketDescriptionFormatEnum = "yaml"
+)
+
+// Valid indicates whether the value is a known member of the TicketDescriptionFormatEnum enum.
+func (e TicketDescriptionFormatEnum) Valid() bool {
+	switch e {
+	case TicketDescriptionFormatEnumText:
+		return true
+	case TicketDescriptionFormatEnumYaml:
 		return true
 	default:
 		return false
@@ -32613,6 +32706,9 @@ type AuthTypeEnum string
 // AuthorizedViaEnum defines model for AuthorizedViaEnum.
 type AuthorizedViaEnum string
 
+// AutoApprovedByRuleScopeEnum defines model for AutoApprovedByRuleScopeEnum.
+type AutoApprovedByRuleScopeEnum string
+
 // AutomaticDecisionGuardEnum defines model for AutomaticDecisionGuardEnum.
 type AutomaticDecisionGuardEnum string
 
@@ -37569,6 +37665,7 @@ type ConstanceSettings struct {
 	SCIMUSERMATCHWALDURATTRIBUTE                     *SCIMUSERMATCHWALDURATTRIBUTEEnum                                `json:"SCIM_USER_MATCH_WALDUR_ATTRIBUTE,omitempty"`
 	SCRIPTRUNMODE                                    *SCRIPTRUNMODEEnum                                               `json:"SCRIPT_RUN_MODE,omitempty"`
 	SEMANTICSCHOLARAPIKEY                            *string                                                          `json:"SEMANTIC_SCHOLAR_API_KEY,omitempty"`
+	SENDINVOICESONFINALIZATION                       *bool                                                            `json:"SEND_INVOICES_ON_FINALIZATION,omitempty"`
 	SERVICEACCESSMODE                                *SERVICEACCESSMODEEnum                                           `json:"SERVICE_ACCESS_MODE,omitempty"`
 	SHORTPAGETITLE                                   *string                                                          `json:"SHORT_PAGE_TITLE,omitempty"`
 	SHOWOFFERINGCOVERIMAGE                           *bool                                                            `json:"SHOW_OFFERING_COVER_IMAGE,omitempty"`
@@ -38031,6 +38128,7 @@ type ConstanceSettingsRequest struct {
 	SCIMUSERMATCHWALDURATTRIBUTE                     *SCIMUSERMATCHWALDURATTRIBUTEEnum                                       `json:"SCIM_USER_MATCH_WALDUR_ATTRIBUTE,omitempty"`
 	SCRIPTRUNMODE                                    *SCRIPTRUNMODEEnum                                                      `json:"SCRIPT_RUN_MODE,omitempty"`
 	SEMANTICSCHOLARAPIKEY                            *string                                                                 `json:"SEMANTIC_SCHOLAR_API_KEY,omitempty"`
+	SENDINVOICESONFINALIZATION                       *bool                                                                   `json:"SEND_INVOICES_ON_FINALIZATION,omitempty"`
 	SERVICEACCESSMODE                                *SERVICEACCESSMODEEnum                                                  `json:"SERVICE_ACCESS_MODE,omitempty"`
 	SHORTPAGETITLE                                   *string                                                                 `json:"SHORT_PAGE_TITLE,omitempty"`
 	SHOWOFFERINGCOVERIMAGE                           *bool                                                                   `json:"SHOW_OFFERING_COVER_IMAGE,omitempty"`
@@ -38493,6 +38591,7 @@ type ConstanceSettingsRequestForm struct {
 	SCIMUSERMATCHWALDURATTRIBUTE                     *SCIMUSERMATCHWALDURATTRIBUTEEnum                                           `json:"SCIM_USER_MATCH_WALDUR_ATTRIBUTE,omitempty"`
 	SCRIPTRUNMODE                                    *SCRIPTRUNMODEEnum                                                          `json:"SCRIPT_RUN_MODE,omitempty"`
 	SEMANTICSCHOLARAPIKEY                            *string                                                                     `json:"SEMANTIC_SCHOLAR_API_KEY,omitempty"`
+	SENDINVOICESONFINALIZATION                       *bool                                                                       `json:"SEND_INVOICES_ON_FINALIZATION,omitempty"`
 	SERVICEACCESSMODE                                *SERVICEACCESSMODEEnum                                                      `json:"SERVICE_ACCESS_MODE,omitempty"`
 	SHORTPAGETITLE                                   *string                                                                     `json:"SHORT_PAGE_TITLE,omitempty"`
 	SHOWOFFERINGCOVERIMAGE                           *bool                                                                       `json:"SHOW_OFFERING_COVER_IMAGE,omitempty"`
@@ -38955,6 +39054,7 @@ type ConstanceSettingsRequestMultipart struct {
 	SCIMUSERMATCHWALDURATTRIBUTE                     *SCIMUSERMATCHWALDURATTRIBUTEEnum                                                `json:"SCIM_USER_MATCH_WALDUR_ATTRIBUTE,omitempty"`
 	SCRIPTRUNMODE                                    *SCRIPTRUNMODEEnum                                                               `json:"SCRIPT_RUN_MODE,omitempty"`
 	SEMANTICSCHOLARAPIKEY                            *string                                                                          `json:"SEMANTIC_SCHOLAR_API_KEY,omitempty"`
+	SENDINVOICESONFINALIZATION                       *bool                                                                            `json:"SEND_INVOICES_ON_FINALIZATION,omitempty"`
 	SERVICEACCESSMODE                                *SERVICEACCESSMODEEnum                                                           `json:"SERVICE_ACCESS_MODE,omitempty"`
 	SHORTPAGETITLE                                   *string                                                                          `json:"SHORT_PAGE_TITLE,omitempty"`
 	SHOWOFFERINGCOVERIMAGE                           *bool                                                                            `json:"SHOW_OFFERING_COVER_IMAGE,omitempty"`
@@ -40202,6 +40302,40 @@ type CustomerOecdCodeStats struct {
 
 	// Uuid UUID from the record
 	Uuid *string `json:"uuid,omitempty"`
+}
+
+// CustomerOrderAutoApproval defines model for CustomerOrderAutoApproval.
+type CustomerOrderAutoApproval struct {
+	Created           *time.Time `json:"created,omitempty"`
+	CreatedByFullName *string    `json:"created_by_full_name,omitempty"`
+
+	// CreatedByUsername Required. 128 characters or fewer. Lowercase letters, numbers and @/./+/-/_ characters
+	CreatedByUsername  *string             `json:"created_by_username,omitempty"`
+	CreatedByUuid      *openapi_types.UUID `json:"created_by_uuid,omitempty"`
+	Customer           string              `json:"customer"`
+	CustomerName       *string             `json:"customer_name,omitempty"`
+	CustomerUuid       *openapi_types.UUID `json:"customer_uuid,omitempty"`
+	Enabled            *bool               `json:"enabled,omitempty"`
+	Modified           *time.Time          `json:"modified,omitempty"`
+	ModifiedByFullName *string             `json:"modified_by_full_name,omitempty"`
+
+	// ModifiedByUsername Required. 128 characters or fewer. Lowercase letters, numbers and @/./+/-/_ characters
+	ModifiedByUsername *string             `json:"modified_by_username,omitempty"`
+	ModifiedByUuid     *openapi_types.UUID `json:"modified_by_uuid,omitempty"`
+
+	// MonthlyCostLimit Orders whose estimated monthly cost is at most this are approved on the consumer side. Termination orders count as costing nothing, so every termination is approved while the rule is enabled.
+	MonthlyCostLimit string              `json:"monthly_cost_limit"`
+	Url              *string             `json:"url,omitempty"`
+	Uuid             *openapi_types.UUID `json:"uuid,omitempty"`
+}
+
+// CustomerOrderAutoApprovalRequest defines model for CustomerOrderAutoApprovalRequest.
+type CustomerOrderAutoApprovalRequest struct {
+	Customer string `json:"customer"`
+	Enabled  *bool  `json:"enabled,omitempty"`
+
+	// MonthlyCostLimit Orders whose estimated monthly cost is at most this are approved on the consumer side. Termination orders count as costing nothing, so every termination is approved while the rule is enabled.
+	MonthlyCostLimit string `json:"monthly_cost_limit"`
 }
 
 // CustomerPermissionReview defines model for CustomerPermissionReview.
@@ -43923,9 +44057,6 @@ type GlobalUserRoleCreateRequest struct {
 // GoodDirectionEnum defines model for GoodDirectionEnum.
 type GoodDirectionEnum string
 
-// GroupEnum defines model for GroupEnum.
-type GroupEnum string
-
 // GroupInvitation defines model for GroupInvitation.
 type GroupInvitation struct {
 	// AllowCustomProjectDetails Allow users to provide custom project name and description when accepting the invitation. If disabled, the project name is auto-generated from the template.
@@ -45454,7 +45585,10 @@ type Invoice struct {
 	IssuerDetails *CustomerDetails    `json:"issuer_details,omitempty"`
 	Items         *[]InvoiceItem      `json:"items,omitempty"`
 	Month         *int                `json:"month,omitempty"`
-	Number        *int                `json:"number,omitempty"`
+
+	// NotificationSentAt When the invoice was last emailed to its recipients.
+	NotificationSentAt *time.Time `json:"notification_sent_at,omitempty"`
+	Number             *int       `json:"number,omitempty"`
 
 	// PaymentUrl URL for initiating payment via payment gateway.
 	PaymentUrl *string `json:"payment_url,omitempty"`
@@ -47943,6 +48077,9 @@ type MergedPluginOptions struct {
 	// SupportsPausing If set to True, it will be possible to pause resources
 	SupportsPausing *bool `json:"supports_pausing,omitempty"`
 
+	// TicketDescriptionFormat How a create-order ticket describes the request. 'text' (default) writes a line per option; 'yaml' writes the order, organization, project, resource and every option as one YAML document, with a Kubernetes cluster's sites named and the project's tenants there listed.
+	TicketDescriptionFormat *TicketDescriptionFormatEnum `json:"ticket_description_format,omitempty"`
+
 	// UidSource Where each offering user's UID comes from: allocated from the POSIX ID pool (default), or taken from the user's uid_number attribute (e.g. an OIDC claim). Pair 'user_attribute' with a GID-only pool to avoid UID collisions.
 	UidSource *PosixIdSourceEnum `json:"uid_source,omitempty"`
 
@@ -48367,6 +48504,9 @@ type MergedPluginOptionsRequest struct {
 
 	// SupportsPausing If set to True, it will be possible to pause resources
 	SupportsPausing *bool `json:"supports_pausing,omitempty"`
+
+	// TicketDescriptionFormat How a create-order ticket describes the request. 'text' (default) writes a line per option; 'yaml' writes the order, organization, project, resource and every option as one YAML document, with a Kubernetes cluster's sites named and the project's tenants there listed.
+	TicketDescriptionFormat *TicketDescriptionFormatEnum `json:"ticket_description_format,omitempty"`
 
 	// UidSource Where each offering user's UID comes from: allocated from the POSIX ID pool (default), or taken from the user's uid_number attribute (e.g. an OIDC claim). Pair 'user_attribute' with a GID-only pool to avoid UID collisions.
 	UidSource *PosixIdSourceEnum `json:"uid_source,omitempty"`
@@ -52993,6 +53133,9 @@ type OpenStackConsoleLogRequest struct {
 
 // OpenStackCreateFloatingIPRequest defines model for OpenStackCreateFloatingIPRequest.
 type OpenStackCreateFloatingIPRequest struct {
+	// ExternalNetwork Backend ID of the external network a new floating IP is allocated from. It must be the uplink of a router connected to the subnet. When omitted, the uplink of the router on the subnet's gateway IP is used, falling back to the tenant's external network.
+	ExternalNetwork *string `json:"external_network,omitempty"`
+
 	// IpAddress Existing floating IP address in selected OpenStack tenant to be assigned to new virtual machine
 	IpAddress *OpenStackCreateFloatingIPRequest_IpAddress `json:"ip_address,omitempty"`
 	Subnet    string                                      `json:"subnet"`
@@ -55430,6 +55573,9 @@ type OpenStepDiscussionRequest struct {
 
 // OptionDefaultConfigs defines model for OptionDefaultConfigs.
 type OptionDefaultConfigs struct {
+	// AdministrativeAccessRulesEnabled Whether customers may give administrative access rules (inbound SSH and Kubernetes API access). On when omitted.
+	AdministrativeAccessRulesEnabled *bool `json:"administrative_access_rules_enabled,omitempty"`
+
 	// AllowPrivatePeer Whether the customer's gateway may have a private, loopback, link-local, multicast, reserved or CGNAT address. Off when omitted.
 	AllowPrivatePeer *bool `json:"allow_private_peer,omitempty"`
 
@@ -55445,6 +55591,10 @@ type OptionDefaultConfigs struct {
 	DefaultControllerRamGb        *int  `json:"default_controller_ram_gb,omitempty"`
 	DefaultControllerSystemDiskGb *int  `json:"default_controller_system_disk_gb,omitempty"`
 	DefaultControllerVcpus        *int  `json:"default_controller_vcpus,omitempty"`
+	DefaultFirewallLogsDiskGb     *int  `json:"default_firewall_logs_disk_gb,omitempty"`
+	DefaultFirewallRamGb          *int  `json:"default_firewall_ram_gb,omitempty"`
+	DefaultFirewallSystemDiskGb   *int  `json:"default_firewall_system_disk_gb,omitempty"`
+	DefaultFirewallVcpus          *int  `json:"default_firewall_vcpus,omitempty"`
 	DefaultLbLogsDiskGb           *int  `json:"default_lb_logs_disk_gb,omitempty"`
 	DefaultLbRamGb                *int  `json:"default_lb_ram_gb,omitempty"`
 	DefaultLbSystemDiskGb         *int  `json:"default_lb_system_disk_gb,omitempty"`
@@ -55465,13 +55615,16 @@ type OptionDefaultConfigs struct {
 	// ExcludedRanges Networks the value must not overlap.
 	ExcludedRanges *[]string `json:"excluded_ranges,omitempty"`
 
+	// FirewallMode Whether clusters get firewall nodes: always (required), at the customer's choice (optional) or never (disabled). Treated as disabled when omitted.
+	FirewallMode *LoadBalancerModeEnum `json:"firewall_mode,omitempty"`
+
 	// FixedOpenstackOfferings With provider_fixed: the UUIDs of the OpenStack tenant offerings a cluster is deployed to, per topology, in site order. "1-datacenter" takes one, "3-datacenter" three; every topology the option allows needs its list.
 	FixedOpenstackOfferings *map[string][]string `json:"fixed_openstack_offerings,omitempty"`
 
 	// Ikev1Allowed Whether IKEv1 is accepted. Off when omitted.
 	Ikev1Allowed *bool `json:"ikev1_allowed,omitempty"`
 
-	// InfrastructureMode Who picks the OpenStack infrastructure of each site: the customer, from the tenant offerings they can order (customer_choice), or the provider, in fixed_openstack_offerings (provider_fixed). Treated as customer_choice when omitted.
+	// InfrastructureMode Who picks the OpenStack infrastructure of each site: the customer, from the tenant offerings they can order, the VPC being created with the order (customer_choice); the provider, in fixed_openstack_offerings (provider_fixed); or the customer, from the project's existing VPCs, with a network and subnet of each (customer_vpc). Treated as customer_choice when omitted.
 	InfrastructureMode *InfrastructureModeEnum `json:"infrastructure_mode,omitempty"`
 
 	// IpVersion Which IP version the network may be. Any when omitted.
@@ -55485,6 +55638,12 @@ type OptionDefaultConfigs struct {
 
 	// MaxLength 4096 when omitted; at most 65536.
 	MaxLength *int `json:"max_length,omitempty"`
+
+	// MaximalWorkerRamGb Largest RAM, in GB, of a flavor for worker and combined worker + storage node groups. No limit when omitted.
+	MaximalWorkerRamGb *int `json:"maximal_worker_ram_gb,omitempty"`
+
+	// MaximalWorkerVcpus Largest vCPU count of a flavor for worker and combined worker + storage node groups. No limit when omitted.
+	MaximalWorkerVcpus *int `json:"maximal_worker_vcpus,omitempty"`
 
 	// MinLength 1 when omitted.
 	MinLength *int `json:"min_length,omitempty"`
@@ -55522,6 +55681,9 @@ type OptionDefaultConfigs struct {
 	// ProviderLocalSubnets The provider's end of new tunnels: the networks behind it.
 	ProviderLocalSubnets *[]string `json:"provider_local_subnets,omitempty"`
 
+	// PublicAccessRulesEnabled Whether customers may give public access rules (inbound traffic to the cluster's services). On when omitted.
+	PublicAccessRulesEnabled *bool `json:"public_access_rules_enabled,omitempty"`
+
 	// RemoteSubnets Rules for the networks behind the customer's gateway.
 	RemoteSubnets *CidrPolicy `json:"remote_subnets,omitempty"`
 
@@ -55534,6 +55696,9 @@ type OptionDefaultConfigs struct {
 
 // OptionDefaultConfigsRequest defines model for OptionDefaultConfigsRequest.
 type OptionDefaultConfigsRequest struct {
+	// AdministrativeAccessRulesEnabled Whether customers may give administrative access rules (inbound SSH and Kubernetes API access). On when omitted.
+	AdministrativeAccessRulesEnabled *bool `json:"administrative_access_rules_enabled,omitempty"`
+
 	// AllowPrivatePeer Whether the customer's gateway may have a private, loopback, link-local, multicast, reserved or CGNAT address. Off when omitted.
 	AllowPrivatePeer *bool `json:"allow_private_peer,omitempty"`
 
@@ -55549,6 +55714,10 @@ type OptionDefaultConfigsRequest struct {
 	DefaultControllerRamGb        *int  `json:"default_controller_ram_gb,omitempty"`
 	DefaultControllerSystemDiskGb *int  `json:"default_controller_system_disk_gb,omitempty"`
 	DefaultControllerVcpus        *int  `json:"default_controller_vcpus,omitempty"`
+	DefaultFirewallLogsDiskGb     *int  `json:"default_firewall_logs_disk_gb,omitempty"`
+	DefaultFirewallRamGb          *int  `json:"default_firewall_ram_gb,omitempty"`
+	DefaultFirewallSystemDiskGb   *int  `json:"default_firewall_system_disk_gb,omitempty"`
+	DefaultFirewallVcpus          *int  `json:"default_firewall_vcpus,omitempty"`
 	DefaultLbLogsDiskGb           *int  `json:"default_lb_logs_disk_gb,omitempty"`
 	DefaultLbRamGb                *int  `json:"default_lb_ram_gb,omitempty"`
 	DefaultLbSystemDiskGb         *int  `json:"default_lb_system_disk_gb,omitempty"`
@@ -55569,13 +55738,16 @@ type OptionDefaultConfigsRequest struct {
 	// ExcludedRanges Networks the value must not overlap.
 	ExcludedRanges *[]string `json:"excluded_ranges,omitempty"`
 
+	// FirewallMode Whether clusters get firewall nodes: always (required), at the customer's choice (optional) or never (disabled). Treated as disabled when omitted.
+	FirewallMode *LoadBalancerModeEnum `json:"firewall_mode,omitempty"`
+
 	// FixedOpenstackOfferings With provider_fixed: the UUIDs of the OpenStack tenant offerings a cluster is deployed to, per topology, in site order. "1-datacenter" takes one, "3-datacenter" three; every topology the option allows needs its list.
 	FixedOpenstackOfferings *map[string][]string `json:"fixed_openstack_offerings,omitempty"`
 
 	// Ikev1Allowed Whether IKEv1 is accepted. Off when omitted.
 	Ikev1Allowed *bool `json:"ikev1_allowed,omitempty"`
 
-	// InfrastructureMode Who picks the OpenStack infrastructure of each site: the customer, from the tenant offerings they can order (customer_choice), or the provider, in fixed_openstack_offerings (provider_fixed). Treated as customer_choice when omitted.
+	// InfrastructureMode Who picks the OpenStack infrastructure of each site: the customer, from the tenant offerings they can order, the VPC being created with the order (customer_choice); the provider, in fixed_openstack_offerings (provider_fixed); or the customer, from the project's existing VPCs, with a network and subnet of each (customer_vpc). Treated as customer_choice when omitted.
 	InfrastructureMode *InfrastructureModeEnum `json:"infrastructure_mode,omitempty"`
 
 	// IpVersion Which IP version the network may be. Any when omitted.
@@ -55589,6 +55761,12 @@ type OptionDefaultConfigsRequest struct {
 
 	// MaxLength 4096 when omitted; at most 65536.
 	MaxLength *int `json:"max_length,omitempty"`
+
+	// MaximalWorkerRamGb Largest RAM, in GB, of a flavor for worker and combined worker + storage node groups. No limit when omitted.
+	MaximalWorkerRamGb *int `json:"maximal_worker_ram_gb,omitempty"`
+
+	// MaximalWorkerVcpus Largest vCPU count of a flavor for worker and combined worker + storage node groups. No limit when omitted.
+	MaximalWorkerVcpus *int `json:"maximal_worker_vcpus,omitempty"`
 
 	// MinLength 1 when omitted.
 	MinLength *int `json:"min_length,omitempty"`
@@ -55626,6 +55804,9 @@ type OptionDefaultConfigsRequest struct {
 	// ProviderLocalSubnets The provider's end of new tunnels: the networks behind it.
 	ProviderLocalSubnets *[]string `json:"provider_local_subnets,omitempty"`
 
+	// PublicAccessRulesEnabled Whether customers may give public access rules (inbound traffic to the cluster's services). On when omitted.
+	PublicAccessRulesEnabled *bool `json:"public_access_rules_enabled,omitempty"`
+
 	// RemoteSubnets Rules for the networks behind the customer's gateway.
 	RemoteSubnets *CidrPolicyRequest `json:"remote_subnets,omitempty"`
 
@@ -55648,7 +55829,10 @@ type OptionField struct {
 
 	// DisplayLimitConfig Show this option's value as the limit of a usage-based component. Only for integer resource options; the value is not billed or enforced.
 	DisplayLimitConfig *DisplayLimitConfig `json:"display_limit_config,omitempty"`
-	HelpText           *string             `json:"help_text,omitempty"`
+
+	// Group The group the input is shown in; each group is a step of the order form. Inputs without a group are in the main group.
+	Group    *OptionField_Group `json:"group,omitempty"`
+	HelpText *string            `json:"help_text,omitempty"`
 
 	// K8sConfigOption For a k8s_egress_rules resource option: the Kubernetes cluster order option it pairs with. Set by the server.
 	K8sConfigOption *string `json:"k8s_config_option,omitempty"`
@@ -55676,6 +55860,11 @@ type OptionField struct {
 	VisibleIf *OptionVisibleIf `json:"visible_if,omitempty"`
 }
 
+// OptionField_Group The group the input is shown in; each group is a step of the order form. Inputs without a group are in the main group.
+type OptionField_Group struct {
+	union json.RawMessage
+}
+
 // OptionFieldRequest defines model for OptionFieldRequest.
 type OptionFieldRequest struct {
 	CascadeConfig             *CascadeConfigRequest             `json:"cascade_config,omitempty"`
@@ -55688,10 +55877,13 @@ type OptionFieldRequest struct {
 
 	// DisplayLimitConfig Show this option's value as the limit of a usage-based component. Only for integer resource options; the value is not billed or enforced.
 	DisplayLimitConfig *DisplayLimitConfigRequest `json:"display_limit_config,omitempty"`
-	HelpText           *string                    `json:"help_text,omitempty"`
-	Label              string                     `json:"label"`
-	Max                *int                       `json:"max,omitempty"`
-	Min                *int                       `json:"min,omitempty"`
+
+	// Group The group the input is shown in; each group is a step of the order form. Inputs without a group are in the main group.
+	Group    *OptionFieldRequest_Group `json:"group,omitempty"`
+	HelpText *string                   `json:"help_text,omitempty"`
+	Label    string                    `json:"label"`
+	Max      *int                      `json:"max,omitempty"`
+	Min      *int                      `json:"min,omitempty"`
 
 	// Pattern Regular expression the whole value must match. Only for string and text options. Use syntax common to Python and JavaScript, so the order form can check it too; \w, \d, \s and \b match ASCII characters only. Blank means no pattern.
 	Pattern *string `json:"pattern,omitempty"`
@@ -55713,8 +55905,16 @@ type OptionFieldRequest struct {
 	VisibleIf *OptionVisibleIfRequest `json:"visible_if,omitempty"`
 }
 
+// OptionFieldRequest_Group The group the input is shown in; each group is a step of the order form. Inputs without a group are in the main group.
+type OptionFieldRequest_Group struct {
+	union json.RawMessage
+}
+
 // OptionFieldTypeEnum defines model for OptionFieldTypeEnum.
 type OptionFieldTypeEnum string
+
+// OptionGroupEnum defines model for OptionGroupEnum.
+type OptionGroupEnum string
 
 // OptionSecretSourceEnum defines model for OptionSecretSourceEnum.
 type OptionSecretSourceEnum string
@@ -55931,24 +56131,29 @@ type OrderCreateRequest_Attributes struct {
 
 // OrderDetails defines model for OrderDetails.
 type OrderDetails struct {
-	ActivationPrice               *float64                `json:"activation_price,omitempty"`
-	Attachment                    *string                 `json:"attachment,omitempty"`
-	Attributes                    *map[string]interface{} `json:"attributes,omitempty"`
-	AutoApproved                  *bool                   `json:"auto_approved,omitempty"`
-	AutoApprovedByRuleUuid        *openapi_types.UUID     `json:"auto_approved_by_rule_uuid,omitempty"`
-	AutoApprovedCostLimitSnapshot *string                 `json:"auto_approved_cost_limit_snapshot,omitempty"`
-	Award                         *OrderAward             `json:"award,omitempty"`
-	BackendId                     *string                 `json:"backend_id,omitempty"`
-	CanTerminate                  *bool                   `json:"can_terminate,omitempty"`
-	CategoryIcon                  *string                 `json:"category_icon,omitempty"`
-	CategoryTitle                 *string                 `json:"category_title,omitempty"`
-	CategoryUuid                  *openapi_types.UUID     `json:"category_uuid,omitempty"`
-	CompletedAt                   *time.Time              `json:"completed_at,omitempty"`
-	ConsumerMessage               *string                 `json:"consumer_message,omitempty"`
-	ConsumerMessageAttachment     *string                 `json:"consumer_message_attachment,omitempty"`
-	ConsumerMessageUpdatedAt      *time.Time              `json:"consumer_message_updated_at,omitempty"`
-	ConsumerRejectionComment      *string                 `json:"consumer_rejection_comment,omitempty"`
-	ConsumerReviewedAt            *time.Time              `json:"consumer_reviewed_at,omitempty"`
+	ActivationPrice *float64                `json:"activation_price,omitempty"`
+	Attachment      *string                 `json:"attachment,omitempty"`
+	Attributes      *map[string]interface{} `json:"attributes,omitempty"`
+	AutoApproved    *bool                   `json:"auto_approved,omitempty"`
+
+	// AutoApprovedByRuleScope Whose auto-approval rule approved the order: 'project' or 'customer'; null when no rule did.
+	AutoApprovedByRuleScope *OrderDetails_AutoApprovedByRuleScope `json:"auto_approved_by_rule_scope,omitempty"`
+
+	// AutoApprovedByRuleUuid The auto-approval rule that approved the order: the project's or the organization's, as auto_approved_by_rule_scope says.
+	AutoApprovedByRuleUuid        *openapi_types.UUID `json:"auto_approved_by_rule_uuid,omitempty"`
+	AutoApprovedCostLimitSnapshot *string             `json:"auto_approved_cost_limit_snapshot,omitempty"`
+	Award                         *OrderAward         `json:"award,omitempty"`
+	BackendId                     *string             `json:"backend_id,omitempty"`
+	CanTerminate                  *bool               `json:"can_terminate,omitempty"`
+	CategoryIcon                  *string             `json:"category_icon,omitempty"`
+	CategoryTitle                 *string             `json:"category_title,omitempty"`
+	CategoryUuid                  *openapi_types.UUID `json:"category_uuid,omitempty"`
+	CompletedAt                   *time.Time          `json:"completed_at,omitempty"`
+	ConsumerMessage               *string             `json:"consumer_message,omitempty"`
+	ConsumerMessageAttachment     *string             `json:"consumer_message_attachment,omitempty"`
+	ConsumerMessageUpdatedAt      *time.Time          `json:"consumer_message_updated_at,omitempty"`
+	ConsumerRejectionComment      *string             `json:"consumer_rejection_comment,omitempty"`
+	ConsumerReviewedAt            *time.Time          `json:"consumer_reviewed_at,omitempty"`
 
 	// ConsumerReviewedBy Required. 128 characters or fewer. Lowercase letters, numbers and @/./+/-/_ characters
 	ConsumerReviewedBy         *string `json:"consumer_reviewed_by,omitempty"`
@@ -56060,6 +56265,11 @@ type OrderDetails struct {
 	Type               *RequestTypes       `json:"type,omitempty"`
 	Url                *string             `json:"url,omitempty"`
 	Uuid               *openapi_types.UUID `json:"uuid,omitempty"`
+}
+
+// OrderDetails_AutoApprovedByRuleScope Whose auto-approval rule approved the order: 'project' or 'customer'; null when no rule did.
+type OrderDetails_AutoApprovedByRuleScope struct {
+	union json.RawMessage
 }
 
 // OrderDetailsFieldEnum defines model for OrderDetailsFieldEnum.
@@ -57254,6 +57464,15 @@ type PatchedCustomerEstimatedCostPolicyRequest struct {
 	Options *map[string]interface{} `json:"options,omitempty"`
 	Period  *PolicyPeriodEnum       `json:"period,omitempty"`
 	Scope   *string                 `json:"scope,omitempty"`
+}
+
+// PatchedCustomerOrderAutoApprovalRequest defines model for PatchedCustomerOrderAutoApprovalRequest.
+type PatchedCustomerOrderAutoApprovalRequest struct {
+	Customer *string `json:"customer,omitempty"`
+	Enabled  *bool   `json:"enabled,omitempty"`
+
+	// MonthlyCostLimit Orders whose estimated monthly cost is at most this are approved on the consumer side. Termination orders count as costing nothing, so every termination is approved while the rule is enabled.
+	MonthlyCostLimit *string `json:"monthly_cost_limit,omitempty"`
 }
 
 // PatchedCustomerRequest defines model for PatchedCustomerRequest.
@@ -58565,7 +58784,9 @@ type PatchedProjectInfoRequest struct {
 
 // PatchedProjectOrderAutoApprovalRequest defines model for PatchedProjectOrderAutoApprovalRequest.
 type PatchedProjectOrderAutoApprovalRequest struct {
-	Enabled          *bool   `json:"enabled,omitempty"`
+	Enabled *bool `json:"enabled,omitempty"`
+
+	// MonthlyCostLimit Orders whose estimated monthly cost is at most this are approved on the consumer side. Termination orders count as costing nothing, so every termination is approved while the rule is enabled.
 	MonthlyCostLimit *string `json:"monthly_cost_limit,omitempty"`
 	Project          *string `json:"project,omitempty"`
 }
@@ -61546,17 +61767,21 @@ type ProjectOrderAutoApproval struct {
 	// ModifiedByUsername Required. 128 characters or fewer. Lowercase letters, numbers and @/./+/-/_ characters
 	ModifiedByUsername *string             `json:"modified_by_username,omitempty"`
 	ModifiedByUuid     *openapi_types.UUID `json:"modified_by_uuid,omitempty"`
-	MonthlyCostLimit   string              `json:"monthly_cost_limit"`
-	Project            string              `json:"project"`
-	ProjectName        *string             `json:"project_name,omitempty"`
-	ProjectUuid        *openapi_types.UUID `json:"project_uuid,omitempty"`
-	Url                *string             `json:"url,omitempty"`
-	Uuid               *openapi_types.UUID `json:"uuid,omitempty"`
+
+	// MonthlyCostLimit Orders whose estimated monthly cost is at most this are approved on the consumer side. Termination orders count as costing nothing, so every termination is approved while the rule is enabled.
+	MonthlyCostLimit string              `json:"monthly_cost_limit"`
+	Project          string              `json:"project"`
+	ProjectName      *string             `json:"project_name,omitempty"`
+	ProjectUuid      *openapi_types.UUID `json:"project_uuid,omitempty"`
+	Url              *string             `json:"url,omitempty"`
+	Uuid             *openapi_types.UUID `json:"uuid,omitempty"`
 }
 
 // ProjectOrderAutoApprovalRequest defines model for ProjectOrderAutoApprovalRequest.
 type ProjectOrderAutoApprovalRequest struct {
-	Enabled          *bool  `json:"enabled,omitempty"`
+	Enabled *bool `json:"enabled,omitempty"`
+
+	// MonthlyCostLimit Orders whose estimated monthly cost is at most this are approved on the consumer side. Termination orders count as costing nothing, so every termination is approved while the rule is enabled.
 	MonthlyCostLimit string `json:"monthly_cost_limit"`
 	Project          string `json:"project"`
 }
@@ -69848,6 +70073,9 @@ type S3Grant_Group struct {
 	union json.RawMessage
 }
 
+// S3GrantGroupEnum defines model for S3GrantGroupEnum.
+type S3GrantGroupEnum string
+
 // S3LifecycleRule defines model for S3LifecycleRule.
 type S3LifecycleRule struct {
 	AbortMultipartDays       *int   `json:"abort_multipart_days"`
@@ -72965,6 +73193,9 @@ type Throttled struct {
 	// RetryAfter Seconds to wait before trying again.
 	RetryAfter int `json:"retry_after"`
 }
+
+// TicketDescriptionFormatEnum defines model for TicketDescriptionFormatEnum.
+type TicketDescriptionFormatEnum string
 
 // TimeSeriesToSData defines model for TimeSeriesToSData.
 type TimeSeriesToSData struct {
@@ -82310,6 +82541,32 @@ type MarketplaceCustomerEstimatedCostPoliciesHistoryAtRetrieveParams struct {
 	Timestamp string `form:"timestamp" json:"timestamp"`
 }
 
+// MarketplaceCustomerOrderAutoApprovalsListParams defines parameters for MarketplaceCustomerOrderAutoApprovalsList.
+type MarketplaceCustomerOrderAutoApprovalsListParams struct {
+	// CustomerUuid Customer UUID
+	CustomerUuid *openapi_types.UUID `form:"customer_uuid,omitempty" json:"customer_uuid,omitempty"`
+	Enabled      *bool               `form:"enabled,omitempty" json:"enabled,omitempty"`
+
+	// Page A page number within the paginated result set.
+	Page *Page `form:"page,omitempty" json:"page,omitempty"`
+
+	// PageSize Number of results to return per page.
+	PageSize *PageSize `form:"page_size,omitempty" json:"page_size,omitempty"`
+}
+
+// MarketplaceCustomerOrderAutoApprovalsCountParams defines parameters for MarketplaceCustomerOrderAutoApprovalsCount.
+type MarketplaceCustomerOrderAutoApprovalsCountParams struct {
+	// CustomerUuid Customer UUID
+	CustomerUuid *openapi_types.UUID `form:"customer_uuid,omitempty" json:"customer_uuid,omitempty"`
+	Enabled      *bool               `form:"enabled,omitempty" json:"enabled,omitempty"`
+
+	// Page A page number within the paginated result set.
+	Page *Page `form:"page,omitempty" json:"page,omitempty"`
+
+	// PageSize Number of results to return per page.
+	PageSize *PageSize `form:"page_size,omitempty" json:"page_size,omitempty"`
+}
+
 // MarketplaceCustomerServiceAccountsListParams defines parameters for MarketplaceCustomerServiceAccountsList.
 type MarketplaceCustomerServiceAccountsListParams struct {
 	// Customer Customer URL
@@ -88392,50 +88649,11 @@ type MarketplaceResourceApiKeysS3BucketDetailsRetrieveParams struct {
 
 // MarketplaceResourceApiKeysS3BucketsListParams defines parameters for MarketplaceResourceApiKeysS3BucketsList.
 type MarketplaceResourceApiKeysS3BucketsListParams struct {
-	// CustomerUuid Consumer organization UUID
-	CustomerUuid *openapi_types.UUID `form:"customer_uuid,omitempty" json:"customer_uuid,omitempty"`
-
-	// HasPendingAction Has a pending command
-	HasPendingAction *bool `form:"has_pending_action,omitempty" json:"has_pending_action,omitempty"`
-
-	// ModifiedBefore Modified before
-	ModifiedBefore *time.Time `form:"modified_before,omitempty" json:"modified_before,omitempty"`
-
-	// O Ordering
-	//
-	O *[]ResourceApiKeyStatusOEnum `form:"o,omitempty" json:"o,omitempty"`
-
-	// OfferingUuid Offering UUID
-	OfferingUuid *openapi_types.UUID `form:"offering_uuid,omitempty" json:"offering_uuid,omitempty"`
-
 	// Page A page number within the paginated result set.
 	Page *Page `form:"page,omitempty" json:"page,omitempty"`
 
 	// PageSize Number of results to return per page.
 	PageSize *PageSize `form:"page_size,omitempty" json:"page_size,omitempty"`
-
-	// PausedByLimit Paused by a spending limit
-	PausedByLimit *bool `form:"paused_by_limit,omitempty" json:"paused_by_limit,omitempty"`
-
-	// PendingAction Pending command
-	//
-	PendingAction *[]ResourceApiKeyAction `form:"pending_action,omitempty" json:"pending_action,omitempty"`
-
-	// ProjectUuid Project UUID
-	ProjectUuid *openapi_types.UUID `form:"project_uuid,omitempty" json:"project_uuid,omitempty"`
-
-	// ProviderUuid Keys of resources of the offerings of this service provider organization, to callers the provider resource list shows those resources to.
-	ProviderUuid *openapi_types.UUID `form:"provider_uuid,omitempty" json:"provider_uuid,omitempty"`
-
-	// ResourceUuid Resource UUID
-	ResourceUuid *openapi_types.UUID `form:"resource_uuid,omitempty" json:"resource_uuid,omitempty"`
-
-	// State API key state
-	//
-	State *[]ResourceApiKeyState `form:"state,omitempty" json:"state,omitempty"`
-
-	// UserUuid Assignee UUID
-	UserUuid *openapi_types.UUID `form:"user_uuid,omitempty" json:"user_uuid,omitempty"`
 }
 
 // MarketplaceResourceApiKeysS3ObjectDetailsRetrieveParams defines parameters for MarketplaceResourceApiKeysS3ObjectDetailsRetrieve.
@@ -107906,6 +108124,15 @@ type MarketplaceCustomerEstimatedCostPoliciesPartialUpdateJSONRequestBody = Patc
 // MarketplaceCustomerEstimatedCostPoliciesUpdateJSONRequestBody defines body for MarketplaceCustomerEstimatedCostPoliciesUpdate for application/json ContentType.
 type MarketplaceCustomerEstimatedCostPoliciesUpdateJSONRequestBody = CustomerEstimatedCostPolicyRequest
 
+// MarketplaceCustomerOrderAutoApprovalsCreateJSONRequestBody defines body for MarketplaceCustomerOrderAutoApprovalsCreate for application/json ContentType.
+type MarketplaceCustomerOrderAutoApprovalsCreateJSONRequestBody = CustomerOrderAutoApprovalRequest
+
+// MarketplaceCustomerOrderAutoApprovalsPartialUpdateJSONRequestBody defines body for MarketplaceCustomerOrderAutoApprovalsPartialUpdate for application/json ContentType.
+type MarketplaceCustomerOrderAutoApprovalsPartialUpdateJSONRequestBody = PatchedCustomerOrderAutoApprovalRequest
+
+// MarketplaceCustomerOrderAutoApprovalsUpdateJSONRequestBody defines body for MarketplaceCustomerOrderAutoApprovalsUpdate for application/json ContentType.
+type MarketplaceCustomerOrderAutoApprovalsUpdateJSONRequestBody = CustomerOrderAutoApprovalRequest
+
 // MarketplaceCustomerServiceAccountsCreateJSONRequestBody defines body for MarketplaceCustomerServiceAccountsCreate for application/json ContentType.
 type MarketplaceCustomerServiceAccountsCreateJSONRequestBody = CustomerServiceAccountRequest
 
@@ -123452,6 +123679,182 @@ func (t *OpenStackVolume_AccessUrl) UnmarshalJSON(b []byte) error {
 	return err
 }
 
+// AsOptionGroupEnum returns the union data inside the OptionField_Group as a OptionGroupEnum
+func (t OptionField_Group) AsOptionGroupEnum() (OptionGroupEnum, error) {
+	var body OptionGroupEnum
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromOptionGroupEnum overwrites any union data inside the OptionField_Group as the provided OptionGroupEnum
+func (t *OptionField_Group) FromOptionGroupEnum(v OptionGroupEnum) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeOptionGroupEnum performs a merge with any union data inside the OptionField_Group, using the provided OptionGroupEnum
+func (t *OptionField_Group) MergeOptionGroupEnum(v OptionGroupEnum) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsBlankEnum returns the union data inside the OptionField_Group as a BlankEnum
+func (t OptionField_Group) AsBlankEnum() (BlankEnum, error) {
+	var body BlankEnum
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromBlankEnum overwrites any union data inside the OptionField_Group as the provided BlankEnum
+func (t *OptionField_Group) FromBlankEnum(v BlankEnum) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeBlankEnum performs a merge with any union data inside the OptionField_Group, using the provided BlankEnum
+func (t *OptionField_Group) MergeBlankEnum(v BlankEnum) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsNullEnum returns the union data inside the OptionField_Group as a NullEnum
+func (t OptionField_Group) AsNullEnum() (NullEnum, error) {
+	var body NullEnum
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromNullEnum overwrites any union data inside the OptionField_Group as the provided NullEnum
+func (t *OptionField_Group) FromNullEnum(v NullEnum) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeNullEnum performs a merge with any union data inside the OptionField_Group, using the provided NullEnum
+func (t *OptionField_Group) MergeNullEnum(v NullEnum) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t OptionField_Group) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *OptionField_Group) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsOptionGroupEnum returns the union data inside the OptionFieldRequest_Group as a OptionGroupEnum
+func (t OptionFieldRequest_Group) AsOptionGroupEnum() (OptionGroupEnum, error) {
+	var body OptionGroupEnum
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromOptionGroupEnum overwrites any union data inside the OptionFieldRequest_Group as the provided OptionGroupEnum
+func (t *OptionFieldRequest_Group) FromOptionGroupEnum(v OptionGroupEnum) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeOptionGroupEnum performs a merge with any union data inside the OptionFieldRequest_Group, using the provided OptionGroupEnum
+func (t *OptionFieldRequest_Group) MergeOptionGroupEnum(v OptionGroupEnum) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsBlankEnum returns the union data inside the OptionFieldRequest_Group as a BlankEnum
+func (t OptionFieldRequest_Group) AsBlankEnum() (BlankEnum, error) {
+	var body BlankEnum
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromBlankEnum overwrites any union data inside the OptionFieldRequest_Group as the provided BlankEnum
+func (t *OptionFieldRequest_Group) FromBlankEnum(v BlankEnum) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeBlankEnum performs a merge with any union data inside the OptionFieldRequest_Group, using the provided BlankEnum
+func (t *OptionFieldRequest_Group) MergeBlankEnum(v BlankEnum) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsNullEnum returns the union data inside the OptionFieldRequest_Group as a NullEnum
+func (t OptionFieldRequest_Group) AsNullEnum() (NullEnum, error) {
+	var body NullEnum
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromNullEnum overwrites any union data inside the OptionFieldRequest_Group as the provided NullEnum
+func (t *OptionFieldRequest_Group) FromNullEnum(v NullEnum) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeNullEnum performs a merge with any union data inside the OptionFieldRequest_Group, using the provided NullEnum
+func (t *OptionFieldRequest_Group) MergeNullEnum(v NullEnum) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t OptionFieldRequest_Group) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *OptionFieldRequest_Group) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
 // AsOptionTransformCase returns the union data inside the OptionTransform_Case as a OptionTransformCase
 func (t OptionTransform_Case) AsOptionTransformCase() (OptionTransformCase, error) {
 	var body OptionTransformCase
@@ -123888,6 +124291,68 @@ func (t OrderCreateRequest_Attributes) MarshalJSON() ([]byte, error) {
 }
 
 func (t *OrderCreateRequest_Attributes) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsAutoApprovedByRuleScopeEnum returns the union data inside the OrderDetails_AutoApprovedByRuleScope as a AutoApprovedByRuleScopeEnum
+func (t OrderDetails_AutoApprovedByRuleScope) AsAutoApprovedByRuleScopeEnum() (AutoApprovedByRuleScopeEnum, error) {
+	var body AutoApprovedByRuleScopeEnum
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromAutoApprovedByRuleScopeEnum overwrites any union data inside the OrderDetails_AutoApprovedByRuleScope as the provided AutoApprovedByRuleScopeEnum
+func (t *OrderDetails_AutoApprovedByRuleScope) FromAutoApprovedByRuleScopeEnum(v AutoApprovedByRuleScopeEnum) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeAutoApprovedByRuleScopeEnum performs a merge with any union data inside the OrderDetails_AutoApprovedByRuleScope, using the provided AutoApprovedByRuleScopeEnum
+func (t *OrderDetails_AutoApprovedByRuleScope) MergeAutoApprovedByRuleScopeEnum(v AutoApprovedByRuleScopeEnum) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsNullEnum returns the union data inside the OrderDetails_AutoApprovedByRuleScope as a NullEnum
+func (t OrderDetails_AutoApprovedByRuleScope) AsNullEnum() (NullEnum, error) {
+	var body NullEnum
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromNullEnum overwrites any union data inside the OrderDetails_AutoApprovedByRuleScope as the provided NullEnum
+func (t *OrderDetails_AutoApprovedByRuleScope) FromNullEnum(v NullEnum) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeNullEnum performs a merge with any union data inside the OrderDetails_AutoApprovedByRuleScope, using the provided NullEnum
+func (t *OrderDetails_AutoApprovedByRuleScope) MergeNullEnum(v NullEnum) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t OrderDetails_AutoApprovedByRuleScope) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *OrderDetails_AutoApprovedByRuleScope) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
@@ -129894,22 +130359,22 @@ func (t *S3Bucket_Versioning) UnmarshalJSON(b []byte) error {
 	return err
 }
 
-// AsGroupEnum returns the union data inside the S3Grant_Group as a GroupEnum
-func (t S3Grant_Group) AsGroupEnum() (GroupEnum, error) {
-	var body GroupEnum
+// AsS3GrantGroupEnum returns the union data inside the S3Grant_Group as a S3GrantGroupEnum
+func (t S3Grant_Group) AsS3GrantGroupEnum() (S3GrantGroupEnum, error) {
+	var body S3GrantGroupEnum
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromGroupEnum overwrites any union data inside the S3Grant_Group as the provided GroupEnum
-func (t *S3Grant_Group) FromGroupEnum(v GroupEnum) error {
+// FromS3GrantGroupEnum overwrites any union data inside the S3Grant_Group as the provided S3GrantGroupEnum
+func (t *S3Grant_Group) FromS3GrantGroupEnum(v S3GrantGroupEnum) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeGroupEnum performs a merge with any union data inside the S3Grant_Group, using the provided GroupEnum
-func (t *S3Grant_Group) MergeGroupEnum(v GroupEnum) error {
+// MergeS3GrantGroupEnum performs a merge with any union data inside the S3Grant_Group, using the provided S3GrantGroupEnum
+func (t *S3Grant_Group) MergeS3GrantGroupEnum(v S3GrantGroupEnum) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -138139,6 +138604,44 @@ type ClientInterface interface {
 	//
 	// Corresponds with GET /api/marketplace-customer-estimated-cost-policies/{uuid}/history/at/ (the `MarketplaceCustomerEstimatedCostPoliciesHistoryAtRetrieve` operationId).
 	MarketplaceCustomerEstimatedCostPoliciesHistoryAtRetrieve(ctx context.Context, uuid openapi_types.UUID, params *MarketplaceCustomerEstimatedCostPoliciesHistoryAtRetrieveParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// MarketplaceCustomerOrderAutoApprovalsList performs a GET /api/marketplace-customer-order-auto-approvals/ (the `MarketplaceCustomerOrderAutoApprovalsList` operationId) request.
+	MarketplaceCustomerOrderAutoApprovalsList(ctx context.Context, params *MarketplaceCustomerOrderAutoApprovalsListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// MarketplaceCustomerOrderAutoApprovalsCount performs a HEAD /api/marketplace-customer-order-auto-approvals/ (the `MarketplaceCustomerOrderAutoApprovalsCount` operationId) request.
+	//
+	// Get number of items in the collection matching the request parameters.
+	MarketplaceCustomerOrderAutoApprovalsCount(ctx context.Context, params *MarketplaceCustomerOrderAutoApprovalsCountParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// MarketplaceCustomerOrderAutoApprovalsCreateWithBody performs a POST /api/marketplace-customer-order-auto-approvals/ (the `MarketplaceCustomerOrderAutoApprovalsCreate` operationId) request,
+	// with any type of body and a specified content type.
+	MarketplaceCustomerOrderAutoApprovalsCreateWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// MarketplaceCustomerOrderAutoApprovalsCreate performs a POST /api/marketplace-customer-order-auto-approvals/ (the `MarketplaceCustomerOrderAutoApprovalsCreate` operationId) request.
+	// Takes a body of the `application/json` content type.
+	MarketplaceCustomerOrderAutoApprovalsCreate(ctx context.Context, body MarketplaceCustomerOrderAutoApprovalsCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// MarketplaceCustomerOrderAutoApprovalsDestroy performs a DELETE /api/marketplace-customer-order-auto-approvals/{uuid}/ (the `MarketplaceCustomerOrderAutoApprovalsDestroy` operationId) request.
+	MarketplaceCustomerOrderAutoApprovalsDestroy(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// MarketplaceCustomerOrderAutoApprovalsRetrieve performs a GET /api/marketplace-customer-order-auto-approvals/{uuid}/ (the `MarketplaceCustomerOrderAutoApprovalsRetrieve` operationId) request.
+	MarketplaceCustomerOrderAutoApprovalsRetrieve(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// MarketplaceCustomerOrderAutoApprovalsPartialUpdateWithBody performs a PATCH /api/marketplace-customer-order-auto-approvals/{uuid}/ (the `MarketplaceCustomerOrderAutoApprovalsPartialUpdate` operationId) request,
+	// with any type of body and a specified content type.
+	MarketplaceCustomerOrderAutoApprovalsPartialUpdateWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// MarketplaceCustomerOrderAutoApprovalsPartialUpdate performs a PATCH /api/marketplace-customer-order-auto-approvals/{uuid}/ (the `MarketplaceCustomerOrderAutoApprovalsPartialUpdate` operationId) request.
+	// Takes a body of the `application/json` content type.
+	MarketplaceCustomerOrderAutoApprovalsPartialUpdate(ctx context.Context, uuid openapi_types.UUID, body MarketplaceCustomerOrderAutoApprovalsPartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// MarketplaceCustomerOrderAutoApprovalsUpdateWithBody performs a PUT /api/marketplace-customer-order-auto-approvals/{uuid}/ (the `MarketplaceCustomerOrderAutoApprovalsUpdate` operationId) request,
+	// with any type of body and a specified content type.
+	MarketplaceCustomerOrderAutoApprovalsUpdateWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// MarketplaceCustomerOrderAutoApprovalsUpdate performs a PUT /api/marketplace-customer-order-auto-approvals/{uuid}/ (the `MarketplaceCustomerOrderAutoApprovalsUpdate` operationId) request.
+	// Takes a body of the `application/json` content type.
+	MarketplaceCustomerOrderAutoApprovalsUpdate(ctx context.Context, uuid openapi_types.UUID, body MarketplaceCustomerOrderAutoApprovalsUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// MarketplaceCustomerServiceAccountsList List service accounts
 	//
@@ -176226,6 +176729,144 @@ func (c *Client) MarketplaceCustomerEstimatedCostPoliciesHistoryList(ctx context
 // Corresponds with GET /api/marketplace-customer-estimated-cost-policies/{uuid}/history/at/ (the `MarketplaceCustomerEstimatedCostPoliciesHistoryAtRetrieve` operationId).
 func (c *Client) MarketplaceCustomerEstimatedCostPoliciesHistoryAtRetrieve(ctx context.Context, uuid openapi_types.UUID, params *MarketplaceCustomerEstimatedCostPoliciesHistoryAtRetrieveParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewMarketplaceCustomerEstimatedCostPoliciesHistoryAtRetrieveRequest(c.Server, uuid, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// MarketplaceCustomerOrderAutoApprovalsList performs a GET /api/marketplace-customer-order-auto-approvals/ (the `MarketplaceCustomerOrderAutoApprovalsList` operationId) request.
+func (c *Client) MarketplaceCustomerOrderAutoApprovalsList(ctx context.Context, params *MarketplaceCustomerOrderAutoApprovalsListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewMarketplaceCustomerOrderAutoApprovalsListRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// MarketplaceCustomerOrderAutoApprovalsCount performs a HEAD /api/marketplace-customer-order-auto-approvals/ (the `MarketplaceCustomerOrderAutoApprovalsCount` operationId) request.
+//
+// Get number of items in the collection matching the request parameters.
+func (c *Client) MarketplaceCustomerOrderAutoApprovalsCount(ctx context.Context, params *MarketplaceCustomerOrderAutoApprovalsCountParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewMarketplaceCustomerOrderAutoApprovalsCountRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// MarketplaceCustomerOrderAutoApprovalsCreateWithBody performs a POST /api/marketplace-customer-order-auto-approvals/ (the `MarketplaceCustomerOrderAutoApprovalsCreate` operationId) request,
+// with any type of body and a specified content type.
+func (c *Client) MarketplaceCustomerOrderAutoApprovalsCreateWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewMarketplaceCustomerOrderAutoApprovalsCreateRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// MarketplaceCustomerOrderAutoApprovalsCreate performs a POST /api/marketplace-customer-order-auto-approvals/ (the `MarketplaceCustomerOrderAutoApprovalsCreate` operationId) request.
+// Takes a body of the `application/json` content type.
+func (c *Client) MarketplaceCustomerOrderAutoApprovalsCreate(ctx context.Context, body MarketplaceCustomerOrderAutoApprovalsCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewMarketplaceCustomerOrderAutoApprovalsCreateRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// MarketplaceCustomerOrderAutoApprovalsDestroy performs a DELETE /api/marketplace-customer-order-auto-approvals/{uuid}/ (the `MarketplaceCustomerOrderAutoApprovalsDestroy` operationId) request.
+func (c *Client) MarketplaceCustomerOrderAutoApprovalsDestroy(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewMarketplaceCustomerOrderAutoApprovalsDestroyRequest(c.Server, uuid)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// MarketplaceCustomerOrderAutoApprovalsRetrieve performs a GET /api/marketplace-customer-order-auto-approvals/{uuid}/ (the `MarketplaceCustomerOrderAutoApprovalsRetrieve` operationId) request.
+func (c *Client) MarketplaceCustomerOrderAutoApprovalsRetrieve(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewMarketplaceCustomerOrderAutoApprovalsRetrieveRequest(c.Server, uuid)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// MarketplaceCustomerOrderAutoApprovalsPartialUpdateWithBody performs a PATCH /api/marketplace-customer-order-auto-approvals/{uuid}/ (the `MarketplaceCustomerOrderAutoApprovalsPartialUpdate` operationId) request,
+// with any type of body and a specified content type.
+func (c *Client) MarketplaceCustomerOrderAutoApprovalsPartialUpdateWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewMarketplaceCustomerOrderAutoApprovalsPartialUpdateRequestWithBody(c.Server, uuid, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// MarketplaceCustomerOrderAutoApprovalsPartialUpdate performs a PATCH /api/marketplace-customer-order-auto-approvals/{uuid}/ (the `MarketplaceCustomerOrderAutoApprovalsPartialUpdate` operationId) request.
+// Takes a body of the `application/json` content type.
+func (c *Client) MarketplaceCustomerOrderAutoApprovalsPartialUpdate(ctx context.Context, uuid openapi_types.UUID, body MarketplaceCustomerOrderAutoApprovalsPartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewMarketplaceCustomerOrderAutoApprovalsPartialUpdateRequest(c.Server, uuid, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// MarketplaceCustomerOrderAutoApprovalsUpdateWithBody performs a PUT /api/marketplace-customer-order-auto-approvals/{uuid}/ (the `MarketplaceCustomerOrderAutoApprovalsUpdate` operationId) request,
+// with any type of body and a specified content type.
+func (c *Client) MarketplaceCustomerOrderAutoApprovalsUpdateWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewMarketplaceCustomerOrderAutoApprovalsUpdateRequestWithBody(c.Server, uuid, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// MarketplaceCustomerOrderAutoApprovalsUpdate performs a PUT /api/marketplace-customer-order-auto-approvals/{uuid}/ (the `MarketplaceCustomerOrderAutoApprovalsUpdate` operationId) request.
+// Takes a body of the `application/json` content type.
+func (c *Client) MarketplaceCustomerOrderAutoApprovalsUpdate(ctx context.Context, uuid openapi_types.UUID, body MarketplaceCustomerOrderAutoApprovalsUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewMarketplaceCustomerOrderAutoApprovalsUpdateRequest(c.Server, uuid, body)
 	if err != nil {
 		return nil, err
 	}
@@ -290442,6 +291083,388 @@ func NewMarketplaceCustomerEstimatedCostPoliciesHistoryAtRetrieveRequest(server 
 	return req, nil
 }
 
+// NewMarketplaceCustomerOrderAutoApprovalsListRequest constructs an http.Request for the MarketplaceCustomerOrderAutoApprovalsList method
+func NewMarketplaceCustomerOrderAutoApprovalsListRequest(server string, params *MarketplaceCustomerOrderAutoApprovalsListParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/marketplace-customer-order-auto-approvals/")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.CustomerUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "customer_uuid", *params.CustomerUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Enabled != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "enabled", *params.Enabled, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Page != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page", *params.Page, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PageSize != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page_size", *params.PageSize, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewMarketplaceCustomerOrderAutoApprovalsCountRequest constructs an http.Request for the MarketplaceCustomerOrderAutoApprovalsCount method
+func NewMarketplaceCustomerOrderAutoApprovalsCountRequest(server string, params *MarketplaceCustomerOrderAutoApprovalsCountParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/marketplace-customer-order-auto-approvals/")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.CustomerUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "customer_uuid", *params.CustomerUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Enabled != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "enabled", *params.Enabled, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Page != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page", *params.Page, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PageSize != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page_size", *params.PageSize, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodHead, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewMarketplaceCustomerOrderAutoApprovalsCreateRequest calls the generic MarketplaceCustomerOrderAutoApprovalsCreate builder with application/json body
+func NewMarketplaceCustomerOrderAutoApprovalsCreateRequest(server string, body MarketplaceCustomerOrderAutoApprovalsCreateJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewMarketplaceCustomerOrderAutoApprovalsCreateRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewMarketplaceCustomerOrderAutoApprovalsCreateRequestWithBody constructs an http.Request for the MarketplaceCustomerOrderAutoApprovalsCreate method, with any body, and a specified content type
+func NewMarketplaceCustomerOrderAutoApprovalsCreateRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/marketplace-customer-order-auto-approvals/")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewMarketplaceCustomerOrderAutoApprovalsDestroyRequest constructs an http.Request for the MarketplaceCustomerOrderAutoApprovalsDestroy method
+func NewMarketplaceCustomerOrderAutoApprovalsDestroyRequest(server string, uuid openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/marketplace-customer-order-auto-approvals/%s/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewMarketplaceCustomerOrderAutoApprovalsRetrieveRequest constructs an http.Request for the MarketplaceCustomerOrderAutoApprovalsRetrieve method
+func NewMarketplaceCustomerOrderAutoApprovalsRetrieveRequest(server string, uuid openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/marketplace-customer-order-auto-approvals/%s/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewMarketplaceCustomerOrderAutoApprovalsPartialUpdateRequest calls the generic MarketplaceCustomerOrderAutoApprovalsPartialUpdate builder with application/json body
+func NewMarketplaceCustomerOrderAutoApprovalsPartialUpdateRequest(server string, uuid openapi_types.UUID, body MarketplaceCustomerOrderAutoApprovalsPartialUpdateJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewMarketplaceCustomerOrderAutoApprovalsPartialUpdateRequestWithBody(server, uuid, "application/json", bodyReader)
+}
+
+// NewMarketplaceCustomerOrderAutoApprovalsPartialUpdateRequestWithBody constructs an http.Request for the MarketplaceCustomerOrderAutoApprovalsPartialUpdate method, with any body, and a specified content type
+func NewMarketplaceCustomerOrderAutoApprovalsPartialUpdateRequestWithBody(server string, uuid openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/marketplace-customer-order-auto-approvals/%s/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewMarketplaceCustomerOrderAutoApprovalsUpdateRequest calls the generic MarketplaceCustomerOrderAutoApprovalsUpdate builder with application/json body
+func NewMarketplaceCustomerOrderAutoApprovalsUpdateRequest(server string, uuid openapi_types.UUID, body MarketplaceCustomerOrderAutoApprovalsUpdateJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewMarketplaceCustomerOrderAutoApprovalsUpdateRequestWithBody(server, uuid, "application/json", bodyReader)
+}
+
+// NewMarketplaceCustomerOrderAutoApprovalsUpdateRequestWithBody constructs an http.Request for the MarketplaceCustomerOrderAutoApprovalsUpdate method, with any body, and a specified content type
+func NewMarketplaceCustomerOrderAutoApprovalsUpdateRequestWithBody(server string, uuid openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/marketplace-customer-order-auto-approvals/%s/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewMarketplaceCustomerServiceAccountsListRequest constructs an http.Request for the MarketplaceCustomerServiceAccountsList method
 func NewMarketplaceCustomerServiceAccountsListRequest(server string, params *MarketplaceCustomerServiceAccountsListParams) (*http.Request, error) {
 	var err error
@@ -334954,66 +335977,6 @@ func NewMarketplaceResourceApiKeysS3BucketsListRequest(server string, uuid opena
 		// per the OpenAPI spec (e.g. "color=blue,black,brown").
 		var rawQueryFragments []string
 
-		if params.CustomerUuid != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "customer_uuid", *params.CustomerUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.HasPendingAction != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "has_pending_action", *params.HasPendingAction, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.ModifiedBefore != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "modified_before", *params.ModifiedBefore, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date-time"}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.O != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", false, "o", *params.O, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.OfferingUuid != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "offering_uuid", *params.OfferingUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
 		if params.Page != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page", *params.Page, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
@@ -335029,90 +335992,6 @@ func NewMarketplaceResourceApiKeysS3BucketsListRequest(server string, uuid opena
 		if params.PageSize != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page_size", *params.PageSize, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.PausedByLimit != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "paused_by_limit", *params.PausedByLimit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.PendingAction != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "pending_action", *params.PendingAction, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.ProjectUuid != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "project_uuid", *params.ProjectUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.ProviderUuid != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "provider_uuid", *params.ProviderUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.ResourceUuid != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "resource_uuid", *params.ResourceUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.State != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "state", *params.State, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.UserUuid != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "user_uuid", *params.UserUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -496481,6 +497360,58 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /api/marketplace-customer-estimated-cost-policies/{uuid}/history/at/ (the `MarketplaceCustomerEstimatedCostPoliciesHistoryAtRetrieve` operationId).
 	MarketplaceCustomerEstimatedCostPoliciesHistoryAtRetrieveWithResponse(ctx context.Context, uuid openapi_types.UUID, params *MarketplaceCustomerEstimatedCostPoliciesHistoryAtRetrieveParams, reqEditors ...RequestEditorFn) (*MarketplaceCustomerEstimatedCostPoliciesHistoryAtRetrieveResponse, error)
 
+	// MarketplaceCustomerOrderAutoApprovalsListWithResponse performs a GET /api/marketplace-customer-order-auto-approvals/ (the `MarketplaceCustomerOrderAutoApprovalsList` operationId) request.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	MarketplaceCustomerOrderAutoApprovalsListWithResponse(ctx context.Context, params *MarketplaceCustomerOrderAutoApprovalsListParams, reqEditors ...RequestEditorFn) (*MarketplaceCustomerOrderAutoApprovalsListResponse, error)
+
+	// MarketplaceCustomerOrderAutoApprovalsCountWithResponse performs a HEAD /api/marketplace-customer-order-auto-approvals/ (the `MarketplaceCustomerOrderAutoApprovalsCount` operationId) request.
+	//
+	// Get number of items in the collection matching the request parameters.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	MarketplaceCustomerOrderAutoApprovalsCountWithResponse(ctx context.Context, params *MarketplaceCustomerOrderAutoApprovalsCountParams, reqEditors ...RequestEditorFn) (*MarketplaceCustomerOrderAutoApprovalsCountResponse, error)
+
+	// MarketplaceCustomerOrderAutoApprovalsCreateWithBodyWithResponse performs a POST /api/marketplace-customer-order-auto-approvals/ (the `MarketplaceCustomerOrderAutoApprovalsCreate` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	MarketplaceCustomerOrderAutoApprovalsCreateWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*MarketplaceCustomerOrderAutoApprovalsCreateResponse, error)
+
+	// MarketplaceCustomerOrderAutoApprovalsCreateWithResponse performs a POST /api/marketplace-customer-order-auto-approvals/ (the `MarketplaceCustomerOrderAutoApprovalsCreate` operationId) request.
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	MarketplaceCustomerOrderAutoApprovalsCreateWithResponse(ctx context.Context, body MarketplaceCustomerOrderAutoApprovalsCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*MarketplaceCustomerOrderAutoApprovalsCreateResponse, error)
+
+	// MarketplaceCustomerOrderAutoApprovalsDestroyWithResponse performs a DELETE /api/marketplace-customer-order-auto-approvals/{uuid}/ (the `MarketplaceCustomerOrderAutoApprovalsDestroy` operationId) request.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	MarketplaceCustomerOrderAutoApprovalsDestroyWithResponse(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*MarketplaceCustomerOrderAutoApprovalsDestroyResponse, error)
+
+	// MarketplaceCustomerOrderAutoApprovalsRetrieveWithResponse performs a GET /api/marketplace-customer-order-auto-approvals/{uuid}/ (the `MarketplaceCustomerOrderAutoApprovalsRetrieve` operationId) request.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	MarketplaceCustomerOrderAutoApprovalsRetrieveWithResponse(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*MarketplaceCustomerOrderAutoApprovalsRetrieveResponse, error)
+
+	// MarketplaceCustomerOrderAutoApprovalsPartialUpdateWithBodyWithResponse performs a PATCH /api/marketplace-customer-order-auto-approvals/{uuid}/ (the `MarketplaceCustomerOrderAutoApprovalsPartialUpdate` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	MarketplaceCustomerOrderAutoApprovalsPartialUpdateWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*MarketplaceCustomerOrderAutoApprovalsPartialUpdateResponse, error)
+
+	// MarketplaceCustomerOrderAutoApprovalsPartialUpdateWithResponse performs a PATCH /api/marketplace-customer-order-auto-approvals/{uuid}/ (the `MarketplaceCustomerOrderAutoApprovalsPartialUpdate` operationId) request.
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	MarketplaceCustomerOrderAutoApprovalsPartialUpdateWithResponse(ctx context.Context, uuid openapi_types.UUID, body MarketplaceCustomerOrderAutoApprovalsPartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*MarketplaceCustomerOrderAutoApprovalsPartialUpdateResponse, error)
+
+	// MarketplaceCustomerOrderAutoApprovalsUpdateWithBodyWithResponse performs a PUT /api/marketplace-customer-order-auto-approvals/{uuid}/ (the `MarketplaceCustomerOrderAutoApprovalsUpdate` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	MarketplaceCustomerOrderAutoApprovalsUpdateWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*MarketplaceCustomerOrderAutoApprovalsUpdateResponse, error)
+
+	// MarketplaceCustomerOrderAutoApprovalsUpdateWithResponse performs a PUT /api/marketplace-customer-order-auto-approvals/{uuid}/ (the `MarketplaceCustomerOrderAutoApprovalsUpdate` operationId) request.
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	MarketplaceCustomerOrderAutoApprovalsUpdateWithResponse(ctx context.Context, uuid openapi_types.UUID, body MarketplaceCustomerOrderAutoApprovalsUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*MarketplaceCustomerOrderAutoApprovalsUpdateResponse, error)
+
 	// MarketplaceCustomerServiceAccountsListWithResponse List service accounts
 	//
 	// Returns a wrapper object for the known response body format(s).
@@ -555167,6 +556098,286 @@ func (r MarketplaceCustomerEstimatedCostPoliciesHistoryAtRetrieveResponse) Statu
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r MarketplaceCustomerEstimatedCostPoliciesHistoryAtRetrieveResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+// MarketplaceCustomerOrderAutoApprovalsListResponse200Headers the declared response headers of an HTTP 200 response for MarketplaceCustomerOrderAutoApprovalsList
+type MarketplaceCustomerOrderAutoApprovalsListResponse200Headers struct {
+	XResultCount *int
+}
+
+type MarketplaceCustomerOrderAutoApprovalsListResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *[]CustomerOrderAutoApproval
+	// Headers200 the parsed response headers for an HTTP 200 response
+	Headers200 *MarketplaceCustomerOrderAutoApprovalsListResponse200Headers
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r MarketplaceCustomerOrderAutoApprovalsListResponse) GetJSON200() *[]CustomerOrderAutoApproval {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r MarketplaceCustomerOrderAutoApprovalsListResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r MarketplaceCustomerOrderAutoApprovalsListResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r MarketplaceCustomerOrderAutoApprovalsListResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r MarketplaceCustomerOrderAutoApprovalsListResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type MarketplaceCustomerOrderAutoApprovalsCountResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// GetBody returns the raw response body bytes
+func (r MarketplaceCustomerOrderAutoApprovalsCountResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r MarketplaceCustomerOrderAutoApprovalsCountResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r MarketplaceCustomerOrderAutoApprovalsCountResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r MarketplaceCustomerOrderAutoApprovalsCountResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type MarketplaceCustomerOrderAutoApprovalsCreateResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *CustomerOrderAutoApproval
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r MarketplaceCustomerOrderAutoApprovalsCreateResponse) GetJSON201() *CustomerOrderAutoApproval {
+	return r.JSON201
+}
+
+// GetBody returns the raw response body bytes
+func (r MarketplaceCustomerOrderAutoApprovalsCreateResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r MarketplaceCustomerOrderAutoApprovalsCreateResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r MarketplaceCustomerOrderAutoApprovalsCreateResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r MarketplaceCustomerOrderAutoApprovalsCreateResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type MarketplaceCustomerOrderAutoApprovalsDestroyResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// GetBody returns the raw response body bytes
+func (r MarketplaceCustomerOrderAutoApprovalsDestroyResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r MarketplaceCustomerOrderAutoApprovalsDestroyResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r MarketplaceCustomerOrderAutoApprovalsDestroyResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r MarketplaceCustomerOrderAutoApprovalsDestroyResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type MarketplaceCustomerOrderAutoApprovalsRetrieveResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *CustomerOrderAutoApproval
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r MarketplaceCustomerOrderAutoApprovalsRetrieveResponse) GetJSON200() *CustomerOrderAutoApproval {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r MarketplaceCustomerOrderAutoApprovalsRetrieveResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r MarketplaceCustomerOrderAutoApprovalsRetrieveResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r MarketplaceCustomerOrderAutoApprovalsRetrieveResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r MarketplaceCustomerOrderAutoApprovalsRetrieveResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type MarketplaceCustomerOrderAutoApprovalsPartialUpdateResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *CustomerOrderAutoApproval
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r MarketplaceCustomerOrderAutoApprovalsPartialUpdateResponse) GetJSON200() *CustomerOrderAutoApproval {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r MarketplaceCustomerOrderAutoApprovalsPartialUpdateResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r MarketplaceCustomerOrderAutoApprovalsPartialUpdateResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r MarketplaceCustomerOrderAutoApprovalsPartialUpdateResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r MarketplaceCustomerOrderAutoApprovalsPartialUpdateResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type MarketplaceCustomerOrderAutoApprovalsUpdateResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *CustomerOrderAutoApproval
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r MarketplaceCustomerOrderAutoApprovalsUpdateResponse) GetJSON200() *CustomerOrderAutoApproval {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r MarketplaceCustomerOrderAutoApprovalsUpdateResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r MarketplaceCustomerOrderAutoApprovalsUpdateResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r MarketplaceCustomerOrderAutoApprovalsUpdateResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r MarketplaceCustomerOrderAutoApprovalsUpdateResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -667759,6 +668970,118 @@ func (c *ClientWithResponses) MarketplaceCustomerEstimatedCostPoliciesHistoryAtR
 	return ParseMarketplaceCustomerEstimatedCostPoliciesHistoryAtRetrieveResponse(rsp)
 }
 
+// MarketplaceCustomerOrderAutoApprovalsListWithResponse performs a GET /api/marketplace-customer-order-auto-approvals/ (the `MarketplaceCustomerOrderAutoApprovalsList` operationId) request.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) MarketplaceCustomerOrderAutoApprovalsListWithResponse(ctx context.Context, params *MarketplaceCustomerOrderAutoApprovalsListParams, reqEditors ...RequestEditorFn) (*MarketplaceCustomerOrderAutoApprovalsListResponse, error) {
+	rsp, err := c.MarketplaceCustomerOrderAutoApprovalsList(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseMarketplaceCustomerOrderAutoApprovalsListResponse(rsp)
+}
+
+// MarketplaceCustomerOrderAutoApprovalsCountWithResponse performs a HEAD /api/marketplace-customer-order-auto-approvals/ (the `MarketplaceCustomerOrderAutoApprovalsCount` operationId) request.
+//
+// Get number of items in the collection matching the request parameters.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) MarketplaceCustomerOrderAutoApprovalsCountWithResponse(ctx context.Context, params *MarketplaceCustomerOrderAutoApprovalsCountParams, reqEditors ...RequestEditorFn) (*MarketplaceCustomerOrderAutoApprovalsCountResponse, error) {
+	rsp, err := c.MarketplaceCustomerOrderAutoApprovalsCount(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseMarketplaceCustomerOrderAutoApprovalsCountResponse(rsp)
+}
+
+// MarketplaceCustomerOrderAutoApprovalsCreateWithBodyWithResponse performs a POST /api/marketplace-customer-order-auto-approvals/ (the `MarketplaceCustomerOrderAutoApprovalsCreate` operationId) request,
+// with any type of body and a specified content type.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) MarketplaceCustomerOrderAutoApprovalsCreateWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*MarketplaceCustomerOrderAutoApprovalsCreateResponse, error) {
+	rsp, err := c.MarketplaceCustomerOrderAutoApprovalsCreateWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseMarketplaceCustomerOrderAutoApprovalsCreateResponse(rsp)
+}
+
+// MarketplaceCustomerOrderAutoApprovalsCreateWithResponse performs a POST /api/marketplace-customer-order-auto-approvals/ (the `MarketplaceCustomerOrderAutoApprovalsCreate` operationId) request.
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) MarketplaceCustomerOrderAutoApprovalsCreateWithResponse(ctx context.Context, body MarketplaceCustomerOrderAutoApprovalsCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*MarketplaceCustomerOrderAutoApprovalsCreateResponse, error) {
+	rsp, err := c.MarketplaceCustomerOrderAutoApprovalsCreate(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseMarketplaceCustomerOrderAutoApprovalsCreateResponse(rsp)
+}
+
+// MarketplaceCustomerOrderAutoApprovalsDestroyWithResponse performs a DELETE /api/marketplace-customer-order-auto-approvals/{uuid}/ (the `MarketplaceCustomerOrderAutoApprovalsDestroy` operationId) request.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) MarketplaceCustomerOrderAutoApprovalsDestroyWithResponse(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*MarketplaceCustomerOrderAutoApprovalsDestroyResponse, error) {
+	rsp, err := c.MarketplaceCustomerOrderAutoApprovalsDestroy(ctx, uuid, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseMarketplaceCustomerOrderAutoApprovalsDestroyResponse(rsp)
+}
+
+// MarketplaceCustomerOrderAutoApprovalsRetrieveWithResponse performs a GET /api/marketplace-customer-order-auto-approvals/{uuid}/ (the `MarketplaceCustomerOrderAutoApprovalsRetrieve` operationId) request.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) MarketplaceCustomerOrderAutoApprovalsRetrieveWithResponse(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*MarketplaceCustomerOrderAutoApprovalsRetrieveResponse, error) {
+	rsp, err := c.MarketplaceCustomerOrderAutoApprovalsRetrieve(ctx, uuid, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseMarketplaceCustomerOrderAutoApprovalsRetrieveResponse(rsp)
+}
+
+// MarketplaceCustomerOrderAutoApprovalsPartialUpdateWithBodyWithResponse performs a PATCH /api/marketplace-customer-order-auto-approvals/{uuid}/ (the `MarketplaceCustomerOrderAutoApprovalsPartialUpdate` operationId) request,
+// with any type of body and a specified content type.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) MarketplaceCustomerOrderAutoApprovalsPartialUpdateWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*MarketplaceCustomerOrderAutoApprovalsPartialUpdateResponse, error) {
+	rsp, err := c.MarketplaceCustomerOrderAutoApprovalsPartialUpdateWithBody(ctx, uuid, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseMarketplaceCustomerOrderAutoApprovalsPartialUpdateResponse(rsp)
+}
+
+// MarketplaceCustomerOrderAutoApprovalsPartialUpdateWithResponse performs a PATCH /api/marketplace-customer-order-auto-approvals/{uuid}/ (the `MarketplaceCustomerOrderAutoApprovalsPartialUpdate` operationId) request.
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) MarketplaceCustomerOrderAutoApprovalsPartialUpdateWithResponse(ctx context.Context, uuid openapi_types.UUID, body MarketplaceCustomerOrderAutoApprovalsPartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*MarketplaceCustomerOrderAutoApprovalsPartialUpdateResponse, error) {
+	rsp, err := c.MarketplaceCustomerOrderAutoApprovalsPartialUpdate(ctx, uuid, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseMarketplaceCustomerOrderAutoApprovalsPartialUpdateResponse(rsp)
+}
+
+// MarketplaceCustomerOrderAutoApprovalsUpdateWithBodyWithResponse performs a PUT /api/marketplace-customer-order-auto-approvals/{uuid}/ (the `MarketplaceCustomerOrderAutoApprovalsUpdate` operationId) request,
+// with any type of body and a specified content type.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) MarketplaceCustomerOrderAutoApprovalsUpdateWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*MarketplaceCustomerOrderAutoApprovalsUpdateResponse, error) {
+	rsp, err := c.MarketplaceCustomerOrderAutoApprovalsUpdateWithBody(ctx, uuid, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseMarketplaceCustomerOrderAutoApprovalsUpdateResponse(rsp)
+}
+
+// MarketplaceCustomerOrderAutoApprovalsUpdateWithResponse performs a PUT /api/marketplace-customer-order-auto-approvals/{uuid}/ (the `MarketplaceCustomerOrderAutoApprovalsUpdate` operationId) request.
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) MarketplaceCustomerOrderAutoApprovalsUpdateWithResponse(ctx context.Context, uuid openapi_types.UUID, body MarketplaceCustomerOrderAutoApprovalsUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*MarketplaceCustomerOrderAutoApprovalsUpdateResponse, error) {
+	rsp, err := c.MarketplaceCustomerOrderAutoApprovalsUpdate(ctx, uuid, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseMarketplaceCustomerOrderAutoApprovalsUpdateResponse(rsp)
+}
+
 // MarketplaceCustomerServiceAccountsListWithResponse List service accounts
 //
 // Returns a wrapper object for the known response body format(s).
@@ -733285,6 +734608,181 @@ func ParseMarketplaceCustomerEstimatedCostPoliciesHistoryAtRetrieveResponse(rsp 
 			return nil, err
 		}
 		response.JSON404 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseMarketplaceCustomerOrderAutoApprovalsListResponse parses an HTTP response from a MarketplaceCustomerOrderAutoApprovalsListWithResponse call
+func ParseMarketplaceCustomerOrderAutoApprovalsListResponse(rsp *http.Response) (*MarketplaceCustomerOrderAutoApprovalsListResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &MarketplaceCustomerOrderAutoApprovalsListResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest []CustomerOrderAutoApproval
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 200:
+		var headers MarketplaceCustomerOrderAutoApprovalsListResponse200Headers
+		if values := rsp.Header.Values("x-result-count"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "x-result-count", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XResultCount = &value
+		}
+		response.Headers200 = &headers
+	}
+
+	return response, nil
+}
+
+// ParseMarketplaceCustomerOrderAutoApprovalsCountResponse parses an HTTP response from a MarketplaceCustomerOrderAutoApprovalsCountWithResponse call
+func ParseMarketplaceCustomerOrderAutoApprovalsCountResponse(rsp *http.Response) (*MarketplaceCustomerOrderAutoApprovalsCountResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &MarketplaceCustomerOrderAutoApprovalsCountResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParseMarketplaceCustomerOrderAutoApprovalsCreateResponse parses an HTTP response from a MarketplaceCustomerOrderAutoApprovalsCreateWithResponse call
+func ParseMarketplaceCustomerOrderAutoApprovalsCreateResponse(rsp *http.Response) (*MarketplaceCustomerOrderAutoApprovalsCreateResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &MarketplaceCustomerOrderAutoApprovalsCreateResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest CustomerOrderAutoApproval
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseMarketplaceCustomerOrderAutoApprovalsDestroyResponse parses an HTTP response from a MarketplaceCustomerOrderAutoApprovalsDestroyWithResponse call
+func ParseMarketplaceCustomerOrderAutoApprovalsDestroyResponse(rsp *http.Response) (*MarketplaceCustomerOrderAutoApprovalsDestroyResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &MarketplaceCustomerOrderAutoApprovalsDestroyResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParseMarketplaceCustomerOrderAutoApprovalsRetrieveResponse parses an HTTP response from a MarketplaceCustomerOrderAutoApprovalsRetrieveWithResponse call
+func ParseMarketplaceCustomerOrderAutoApprovalsRetrieveResponse(rsp *http.Response) (*MarketplaceCustomerOrderAutoApprovalsRetrieveResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &MarketplaceCustomerOrderAutoApprovalsRetrieveResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest CustomerOrderAutoApproval
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseMarketplaceCustomerOrderAutoApprovalsPartialUpdateResponse parses an HTTP response from a MarketplaceCustomerOrderAutoApprovalsPartialUpdateWithResponse call
+func ParseMarketplaceCustomerOrderAutoApprovalsPartialUpdateResponse(rsp *http.Response) (*MarketplaceCustomerOrderAutoApprovalsPartialUpdateResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &MarketplaceCustomerOrderAutoApprovalsPartialUpdateResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest CustomerOrderAutoApproval
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseMarketplaceCustomerOrderAutoApprovalsUpdateResponse parses an HTTP response from a MarketplaceCustomerOrderAutoApprovalsUpdateWithResponse call
+func ParseMarketplaceCustomerOrderAutoApprovalsUpdateResponse(rsp *http.Response) (*MarketplaceCustomerOrderAutoApprovalsUpdateResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &MarketplaceCustomerOrderAutoApprovalsUpdateResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest CustomerOrderAutoApproval
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
 
 	}
 
