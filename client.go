@@ -13210,6 +13210,24 @@ func (e NetworkRBACPolicyDirectionEnum) Valid() bool {
 	}
 }
 
+// Defines values for NodeConfigurationModeEnum.
+const (
+	NodeGroups     NodeConfigurationModeEnum = "node_groups"
+	WorkersPerSite NodeConfigurationModeEnum = "workers_per_site"
+)
+
+// Valid indicates whether the value is a known member of the NodeConfigurationModeEnum enum.
+func (e NodeConfigurationModeEnum) Valid() bool {
+	switch e {
+	case NodeGroups:
+		return true
+	case WorkersPerSite:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for NodeDiskDriverEnum.
 const (
 	Sd NodeDiskDriverEnum = "sd"
@@ -49927,6 +49945,9 @@ type NetworkRBACPolicyRequest struct {
 	TargetTenant string          `json:"target_tenant"`
 }
 
+// NodeConfigurationModeEnum defines model for NodeConfigurationModeEnum.
+type NodeConfigurationModeEnum string
+
 // NodeDiskDriverEnum defines model for NodeDiskDriverEnum.
 type NodeDiskDriverEnum string
 
@@ -55639,6 +55660,9 @@ type OptionDefaultConfigs struct {
 	// MaxLength 4096 when omitted; at most 65536.
 	MaxLength *int `json:"max_length,omitempty"`
 
+	// MaxWorkersPerSite Most workers per site with workers_per_site. No limit when omitted.
+	MaxWorkersPerSite *int `json:"max_workers_per_site,omitempty"`
+
 	// MaximalWorkerRamGb Largest RAM, in GB, of a flavor for worker and combined worker + storage node groups. No limit when omitted.
 	MaximalWorkerRamGb *int `json:"maximal_worker_ram_gb,omitempty"`
 
@@ -55647,6 +55671,9 @@ type OptionDefaultConfigs struct {
 
 	// MinLength 1 when omitted.
 	MinLength *int `json:"min_length,omitempty"`
+
+	// MinWorkersPerSite Fewest workers per site with workers_per_site. 1 when omitted.
+	MinWorkersPerSite *int `json:"min_workers_per_site,omitempty"`
 
 	// MinimalWorkerRamGb Smallest RAM, in GB, of a flavor for worker and combined worker + storage node groups.
 	MinimalWorkerRamGb *int `json:"minimal_worker_ram_gb,omitempty"`
@@ -55662,6 +55689,9 @@ type OptionDefaultConfigs struct {
 
 	// NoOverlapWith Names of cidr options whose networks the remote subnets must not overlap. A resource option may name order options too.
 	NoOverlapWith *[]string `json:"no_overlap_with,omitempty"`
+
+	// NodeConfigurationMode How customers order the cluster's nodes: node groups per site (node_groups) or a number of workers used on every site with one flavor (workers_per_site). Treated as node_groups when omitted.
+	NodeConfigurationMode *NodeConfigurationModeEnum `json:"node_configuration_mode,omitempty"`
 
 	// Phase1 Allowed IKE (phase 1) proposals and defaults.
 	Phase1 *IpsecPhase1Policy `json:"phase1,omitempty"`
@@ -55762,6 +55792,9 @@ type OptionDefaultConfigsRequest struct {
 	// MaxLength 4096 when omitted; at most 65536.
 	MaxLength *int `json:"max_length,omitempty"`
 
+	// MaxWorkersPerSite Most workers per site with workers_per_site. No limit when omitted.
+	MaxWorkersPerSite *int `json:"max_workers_per_site,omitempty"`
+
 	// MaximalWorkerRamGb Largest RAM, in GB, of a flavor for worker and combined worker + storage node groups. No limit when omitted.
 	MaximalWorkerRamGb *int `json:"maximal_worker_ram_gb,omitempty"`
 
@@ -55770,6 +55803,9 @@ type OptionDefaultConfigsRequest struct {
 
 	// MinLength 1 when omitted.
 	MinLength *int `json:"min_length,omitempty"`
+
+	// MinWorkersPerSite Fewest workers per site with workers_per_site. 1 when omitted.
+	MinWorkersPerSite *int `json:"min_workers_per_site,omitempty"`
 
 	// MinimalWorkerRamGb Smallest RAM, in GB, of a flavor for worker and combined worker + storage node groups.
 	MinimalWorkerRamGb *int `json:"minimal_worker_ram_gb,omitempty"`
@@ -55785,6 +55821,9 @@ type OptionDefaultConfigsRequest struct {
 
 	// NoOverlapWith Names of cidr options whose networks the remote subnets must not overlap. A resource option may name order options too.
 	NoOverlapWith *[]string `json:"no_overlap_with,omitempty"`
+
+	// NodeConfigurationMode How customers order the cluster's nodes: node groups per site (node_groups) or a number of workers used on every site with one flavor (workers_per_site). Treated as node_groups when omitted.
+	NodeConfigurationMode *NodeConfigurationModeEnum `json:"node_configuration_mode,omitempty"`
 
 	// Phase1 Allowed IKE (phase 1) proposals and defaults.
 	Phase1 *IpsecPhase1PolicyRequest `json:"phase1,omitempty"`
