@@ -6696,6 +6696,7 @@ const (
 	EventMetadataResponseEventGroupsMarketplaceOfferingResourceOptionsUpdated        EventMetadataResponseEventGroups = "marketplace_offering_resource_options_updated"
 	EventMetadataResponseEventGroupsMarketplaceOfferingUpdated                       EventMetadataResponseEventGroups = "marketplace_offering_updated"
 	EventMetadataResponseEventGroupsMarketplaceOfferingUserCreated                   EventMetadataResponseEventGroups = "marketplace_offering_user_created"
+	EventMetadataResponseEventGroupsMarketplaceOfferingUserCreationFailed            EventMetadataResponseEventGroups = "marketplace_offering_user_creation_failed"
 	EventMetadataResponseEventGroupsMarketplaceOfferingUserDeleted                   EventMetadataResponseEventGroups = "marketplace_offering_user_deleted"
 	EventMetadataResponseEventGroupsMarketplaceOfferingUserInitialPasswordCleared    EventMetadataResponseEventGroups = "marketplace_offering_user_initial_password_cleared"
 	EventMetadataResponseEventGroupsMarketplaceOfferingUserInitialPasswordRevealed   EventMetadataResponseEventGroups = "marketplace_offering_user_initial_password_revealed"
@@ -7289,6 +7290,8 @@ func (e EventMetadataResponseEventGroups) Valid() bool {
 	case EventMetadataResponseEventGroupsMarketplaceOfferingUpdated:
 		return true
 	case EventMetadataResponseEventGroupsMarketplaceOfferingUserCreated:
+		return true
+	case EventMetadataResponseEventGroupsMarketplaceOfferingUserCreationFailed:
 		return true
 	case EventMetadataResponseEventGroupsMarketplaceOfferingUserDeleted:
 		return true
@@ -8196,6 +8199,7 @@ const (
 	EventTypesEnumMarketplaceOfferingResourceOptionsUpdated        EventTypesEnum = "marketplace_offering_resource_options_updated"
 	EventTypesEnumMarketplaceOfferingUpdated                       EventTypesEnum = "marketplace_offering_updated"
 	EventTypesEnumMarketplaceOfferingUserCreated                   EventTypesEnum = "marketplace_offering_user_created"
+	EventTypesEnumMarketplaceOfferingUserCreationFailed            EventTypesEnum = "marketplace_offering_user_creation_failed"
 	EventTypesEnumMarketplaceOfferingUserDeleted                   EventTypesEnum = "marketplace_offering_user_deleted"
 	EventTypesEnumMarketplaceOfferingUserInitialPasswordCleared    EventTypesEnum = "marketplace_offering_user_initial_password_cleared"
 	EventTypesEnumMarketplaceOfferingUserInitialPasswordRevealed   EventTypesEnum = "marketplace_offering_user_initial_password_revealed"
@@ -8789,6 +8793,8 @@ func (e EventTypesEnum) Valid() bool {
 	case EventTypesEnumMarketplaceOfferingUpdated:
 		return true
 	case EventTypesEnumMarketplaceOfferingUserCreated:
+		return true
+	case EventTypesEnumMarketplaceOfferingUserCreationFailed:
 		return true
 	case EventTypesEnumMarketplaceOfferingUserDeleted:
 		return true
@@ -13704,6 +13710,7 @@ const (
 	OfferingFieldEnumAccessUrl                  OfferingFieldEnum = "access_url"
 	OfferingFieldEnumAccountSettings            OfferingFieldEnum = "account_settings"
 	OfferingFieldEnumAgentConfiguration         OfferingFieldEnum = "agent_configuration"
+	OfferingFieldEnumAggregatedOfferingCount    OfferingFieldEnum = "aggregated_offering_count"
 	OfferingFieldEnumAttributes                 OfferingFieldEnum = "attributes"
 	OfferingFieldEnumBackendId                  OfferingFieldEnum = "backend_id"
 	OfferingFieldEnumBackendMetadata            OfferingFieldEnum = "backend_metadata"
@@ -13802,6 +13809,8 @@ func (e OfferingFieldEnum) Valid() bool {
 	case OfferingFieldEnumAccountSettings:
 		return true
 	case OfferingFieldEnumAgentConfiguration:
+		return true
+	case OfferingFieldEnumAggregatedOfferingCount:
 		return true
 	case OfferingFieldEnumAttributes:
 		return true
@@ -21963,6 +21972,7 @@ const (
 	PublicOfferingDetailsFieldEnumAccessUrl                  PublicOfferingDetailsFieldEnum = "access_url"
 	PublicOfferingDetailsFieldEnumAccountSettings            PublicOfferingDetailsFieldEnum = "account_settings"
 	PublicOfferingDetailsFieldEnumAgentConfiguration         PublicOfferingDetailsFieldEnum = "agent_configuration"
+	PublicOfferingDetailsFieldEnumAggregatedOfferingCount    PublicOfferingDetailsFieldEnum = "aggregated_offering_count"
 	PublicOfferingDetailsFieldEnumAttributes                 PublicOfferingDetailsFieldEnum = "attributes"
 	PublicOfferingDetailsFieldEnumBackendId                  PublicOfferingDetailsFieldEnum = "backend_id"
 	PublicOfferingDetailsFieldEnumBackendMetadata            PublicOfferingDetailsFieldEnum = "backend_metadata"
@@ -22063,6 +22073,8 @@ func (e PublicOfferingDetailsFieldEnum) Valid() bool {
 	case PublicOfferingDetailsFieldEnumAccountSettings:
 		return true
 	case PublicOfferingDetailsFieldEnumAgentConfiguration:
+		return true
+	case PublicOfferingDetailsFieldEnumAggregatedOfferingCount:
 		return true
 	case PublicOfferingDetailsFieldEnumAttributes:
 		return true
@@ -50227,9 +50239,12 @@ type Offering struct {
 	// AccessUrl Publicly accessible offering access URL
 	AccessUrl       *string                  `json:"access_url,omitempty"`
 	AccountSettings *OfferingAccountSettings `json:"account_settings,omitempty"`
-	Attributes      *map[string]interface{}  `json:"attributes,omitempty"`
-	BackendId       *string                  `json:"backend_id,omitempty"`
-	BackendMetadata *map[string]interface{}  `json:"backend_metadata,omitempty"`
+
+	// AggregatedOfferingCount For an aggregate in a list with collapse_child_offerings: how many of the child offerings it stands for the caller could order, in the organization and project the list is narrowed to (for example the caller's tenants of an OpenStack cloud). Null otherwise.
+	AggregatedOfferingCount *int                    `json:"aggregated_offering_count,omitempty"`
+	Attributes              *map[string]interface{} `json:"attributes,omitempty"`
+	BackendId               *string                 `json:"backend_id,omitempty"`
+	BackendMetadata         *map[string]interface{} `json:"backend_metadata,omitempty"`
 
 	// Billable Purchase and usage is invoiced.
 	Billable *bool `json:"billable,omitempty"`
@@ -64752,9 +64767,12 @@ type PublicOfferingDetails struct {
 	// AccessUrl Publicly accessible offering access URL
 	AccessUrl       *string                  `json:"access_url,omitempty"`
 	AccountSettings *OfferingAccountSettings `json:"account_settings,omitempty"`
-	Attributes      *map[string]interface{}  `json:"attributes,omitempty"`
-	BackendId       *string                  `json:"backend_id,omitempty"`
-	BackendMetadata *map[string]interface{}  `json:"backend_metadata,omitempty"`
+
+	// AggregatedOfferingCount For an aggregate in a list with collapse_child_offerings: how many of the child offerings it stands for the caller could order, in the organization and project the list is narrowed to (for example the caller's tenants of an OpenStack cloud). Null otherwise.
+	AggregatedOfferingCount *int                    `json:"aggregated_offering_count,omitempty"`
+	Attributes              *map[string]interface{} `json:"attributes,omitempty"`
+	BackendId               *string                 `json:"backend_id,omitempty"`
+	BackendMetadata         *map[string]interface{} `json:"backend_metadata,omitempty"`
 
 	// Billable Purchase and usage is invoiced.
 	Billable *bool `json:"billable,omitempty"`
@@ -82098,6 +82116,9 @@ type MarketplaceCategoriesListParams struct {
 	// Accessible Only categories with offerings the current user can order
 	Accessible *bool `form:"accessible,omitempty" json:"accessible,omitempty"`
 
+	// CollapseChildOfferings Does not filter categories. offering_count counts offerings as the offering list's parameter of the same name lists them.
+	CollapseChildOfferings *bool `form:"collapse_child_offerings,omitempty" json:"collapse_child_offerings,omitempty"`
+
 	// CustomerUuid Customer UUID
 	CustomerUuid *openapi_types.UUID `form:"customer_uuid,omitempty" json:"customer_uuid,omitempty"`
 
@@ -82138,6 +82159,9 @@ type MarketplaceCategoriesListParams struct {
 type MarketplaceCategoriesCountParams struct {
 	// Accessible Only categories with offerings the current user can order
 	Accessible *bool `form:"accessible,omitempty" json:"accessible,omitempty"`
+
+	// CollapseChildOfferings Does not filter categories. offering_count counts offerings as the offering list's parameter of the same name lists them.
+	CollapseChildOfferings *bool `form:"collapse_child_offerings,omitempty" json:"collapse_child_offerings,omitempty"`
 
 	// CustomerUuid Customer UUID
 	CustomerUuid *openapi_types.UUID `form:"customer_uuid,omitempty" json:"customer_uuid,omitempty"`
@@ -85393,6 +85417,9 @@ type MarketplaceProviderOfferingsListParams struct {
 	// CategoryUuid Category UUID
 	CategoryUuid *openapi_types.UUID `form:"category_uuid,omitempty" json:"category_uuid,omitempty"`
 
+	// CollapseChildOfferings An aggregate is a scopeless child offering that stands for its siblings of the same type in the catalog, for example one VM entry for every tenant of an OpenStack cloud. When true, a list shows the aggregate instead of the child offerings it stands for. Otherwise a list leaves the aggregates out and shows the child offerings, as before aggregates existed. Retrieving an offering by UUID is not affected.
+	CollapseChildOfferings *bool `form:"collapse_child_offerings,omitempty" json:"collapse_child_offerings,omitempty"`
+
 	// ConsumerCustomerUuid Consumer customer UUID
 	ConsumerCustomerUuid *openapi_types.UUID `form:"consumer_customer_uuid,omitempty" json:"consumer_customer_uuid,omitempty"`
 
@@ -85534,6 +85561,9 @@ type MarketplaceProviderOfferingsCountParams struct {
 
 	// CategoryUuid Category UUID
 	CategoryUuid *openapi_types.UUID `form:"category_uuid,omitempty" json:"category_uuid,omitempty"`
+
+	// CollapseChildOfferings An aggregate is a scopeless child offering that stands for its siblings of the same type in the catalog, for example one VM entry for every tenant of an OpenStack cloud. When true, a list shows the aggregate instead of the child offerings it stands for. Otherwise a list leaves the aggregates out and shows the child offerings, as before aggregates existed. Retrieving an offering by UUID is not affected.
+	CollapseChildOfferings *bool `form:"collapse_child_offerings,omitempty" json:"collapse_child_offerings,omitempty"`
 
 	// ConsumerCustomerUuid Consumer customer UUID
 	ConsumerCustomerUuid *openapi_types.UUID `form:"consumer_customer_uuid,omitempty" json:"consumer_customer_uuid,omitempty"`
@@ -85694,6 +85724,9 @@ type MarketplaceProviderOfferingsFacetsListParams struct {
 	// CategoryUuid Category UUID
 	CategoryUuid *openapi_types.UUID `form:"category_uuid,omitempty" json:"category_uuid,omitempty"`
 
+	// CollapseChildOfferings An aggregate is a scopeless child offering that stands for its siblings of the same type in the catalog, for example one VM entry for every tenant of an OpenStack cloud. When true, a list shows the aggregate instead of the child offerings it stands for. Otherwise a list leaves the aggregates out and shows the child offerings, as before aggregates existed. Retrieving an offering by UUID is not affected.
+	CollapseChildOfferings *bool `form:"collapse_child_offerings,omitempty" json:"collapse_child_offerings,omitempty"`
+
 	// ConsumerCustomerUuid Consumer customer UUID
 	ConsumerCustomerUuid *openapi_types.UUID `form:"consumer_customer_uuid,omitempty" json:"consumer_customer_uuid,omitempty"`
 
@@ -85838,6 +85871,9 @@ type MarketplaceProviderOfferingsGroupsListParams struct {
 	// CategoryUuid Category UUID
 	CategoryUuid *openapi_types.UUID `form:"category_uuid,omitempty" json:"category_uuid,omitempty"`
 
+	// CollapseChildOfferings An aggregate is a scopeless child offering that stands for its siblings of the same type in the catalog, for example one VM entry for every tenant of an OpenStack cloud. When true, a list shows the aggregate instead of the child offerings it stands for. Otherwise a list leaves the aggregates out and shows the child offerings, as before aggregates existed. Retrieving an offering by UUID is not affected.
+	CollapseChildOfferings *bool `form:"collapse_child_offerings,omitempty" json:"collapse_child_offerings,omitempty"`
+
 	// ConsumerCustomerUuid Consumer customer UUID
 	ConsumerCustomerUuid *openapi_types.UUID `form:"consumer_customer_uuid,omitempty" json:"consumer_customer_uuid,omitempty"`
 
@@ -85975,6 +86011,9 @@ type MarketplaceProviderOfferingsGroupsCountParams struct {
 
 	// CategoryUuid Category UUID
 	CategoryUuid *openapi_types.UUID `form:"category_uuid,omitempty" json:"category_uuid,omitempty"`
+
+	// CollapseChildOfferings An aggregate is a scopeless child offering that stands for its siblings of the same type in the catalog, for example one VM entry for every tenant of an OpenStack cloud. When true, a list shows the aggregate instead of the child offerings it stands for. Otherwise a list leaves the aggregates out and shows the child offerings, as before aggregates existed. Retrieving an offering by UUID is not affected.
+	CollapseChildOfferings *bool `form:"collapse_child_offerings,omitempty" json:"collapse_child_offerings,omitempty"`
 
 	// ConsumerCustomerUuid Consumer customer UUID
 	ConsumerCustomerUuid *openapi_types.UUID `form:"consumer_customer_uuid,omitempty" json:"consumer_customer_uuid,omitempty"`
@@ -86118,6 +86157,9 @@ type MarketplaceProviderOfferingsComponentStatsListParams struct {
 
 	// CategoryUuid Category UUID
 	CategoryUuid *openapi_types.UUID `form:"category_uuid,omitempty" json:"category_uuid,omitempty"`
+
+	// CollapseChildOfferings An aggregate is a scopeless child offering that stands for its siblings of the same type in the catalog, for example one VM entry for every tenant of an OpenStack cloud. When true, a list shows the aggregate instead of the child offerings it stands for. Otherwise a list leaves the aggregates out and shows the child offerings, as before aggregates existed. Retrieving an offering by UUID is not affected.
+	CollapseChildOfferings *bool `form:"collapse_child_offerings,omitempty" json:"collapse_child_offerings,omitempty"`
 
 	// ConsumerCustomerUuid Consumer customer UUID
 	ConsumerCustomerUuid *openapi_types.UUID `form:"consumer_customer_uuid,omitempty" json:"consumer_customer_uuid,omitempty"`
@@ -86267,6 +86309,9 @@ type MarketplaceProviderOfferingsCostsListParams struct {
 	// CategoryUuid Category UUID
 	CategoryUuid *openapi_types.UUID `form:"category_uuid,omitempty" json:"category_uuid,omitempty"`
 
+	// CollapseChildOfferings An aggregate is a scopeless child offering that stands for its siblings of the same type in the catalog, for example one VM entry for every tenant of an OpenStack cloud. When true, a list shows the aggregate instead of the child offerings it stands for. Otherwise a list leaves the aggregates out and shows the child offerings, as before aggregates existed. Retrieving an offering by UUID is not affected.
+	CollapseChildOfferings *bool `form:"collapse_child_offerings,omitempty" json:"collapse_child_offerings,omitempty"`
+
 	// ConsumerCustomerUuid Consumer customer UUID
 	ConsumerCustomerUuid *openapi_types.UUID `form:"consumer_customer_uuid,omitempty" json:"consumer_customer_uuid,omitempty"`
 
@@ -86413,6 +86458,9 @@ type MarketplaceProviderOfferingsCustomersListParams struct {
 
 	// CategoryUuid Category UUID
 	CategoryUuid *openapi_types.UUID `form:"category_uuid,omitempty" json:"category_uuid,omitempty"`
+
+	// CollapseChildOfferings An aggregate is a scopeless child offering that stands for its siblings of the same type in the catalog, for example one VM entry for every tenant of an OpenStack cloud. When true, a list shows the aggregate instead of the child offerings it stands for. Otherwise a list leaves the aggregates out and shows the child offerings, as before aggregates existed. Retrieving an offering by UUID is not affected.
+	CollapseChildOfferings *bool `form:"collapse_child_offerings,omitempty" json:"collapse_child_offerings,omitempty"`
 
 	// ConsumerCustomerUuid Consumer customer UUID
 	ConsumerCustomerUuid *openapi_types.UUID `form:"consumer_customer_uuid,omitempty" json:"consumer_customer_uuid,omitempty"`
@@ -86571,6 +86619,9 @@ type MarketplaceProviderOfferingsHistoryListParams struct {
 
 	// CategoryUuid Category UUID
 	CategoryUuid *openapi_types.UUID `form:"category_uuid,omitempty" json:"category_uuid,omitempty"`
+
+	// CollapseChildOfferings An aggregate is a scopeless child offering that stands for its siblings of the same type in the catalog, for example one VM entry for every tenant of an OpenStack cloud. When true, a list shows the aggregate instead of the child offerings it stands for. Otherwise a list leaves the aggregates out and shows the child offerings, as before aggregates existed. Retrieving an offering by UUID is not affected.
+	CollapseChildOfferings *bool `form:"collapse_child_offerings,omitempty" json:"collapse_child_offerings,omitempty"`
 
 	// ConsumerCustomerUuid Consumer customer UUID
 	ConsumerCustomerUuid *openapi_types.UUID `form:"consumer_customer_uuid,omitempty" json:"consumer_customer_uuid,omitempty"`
@@ -86731,6 +86782,9 @@ type MarketplaceProviderOfferingsListCourseAccountsListParams struct {
 	// CategoryUuid Category UUID
 	CategoryUuid *openapi_types.UUID `form:"category_uuid,omitempty" json:"category_uuid,omitempty"`
 
+	// CollapseChildOfferings An aggregate is a scopeless child offering that stands for its siblings of the same type in the catalog, for example one VM entry for every tenant of an OpenStack cloud. When true, a list shows the aggregate instead of the child offerings it stands for. Otherwise a list leaves the aggregates out and shows the child offerings, as before aggregates existed. Retrieving an offering by UUID is not affected.
+	CollapseChildOfferings *bool `form:"collapse_child_offerings,omitempty" json:"collapse_child_offerings,omitempty"`
+
 	// ConsumerCustomerUuid Consumer customer UUID
 	ConsumerCustomerUuid *openapi_types.UUID `form:"consumer_customer_uuid,omitempty" json:"consumer_customer_uuid,omitempty"`
 
@@ -86883,6 +86937,9 @@ type MarketplaceProviderOfferingsListCustomerServiceAccountsListParams struct {
 	// CategoryUuid Category UUID
 	CategoryUuid *openapi_types.UUID `form:"category_uuid,omitempty" json:"category_uuid,omitempty"`
 
+	// CollapseChildOfferings An aggregate is a scopeless child offering that stands for its siblings of the same type in the catalog, for example one VM entry for every tenant of an OpenStack cloud. When true, a list shows the aggregate instead of the child offerings it stands for. Otherwise a list leaves the aggregates out and shows the child offerings, as before aggregates existed. Retrieving an offering by UUID is not affected.
+	CollapseChildOfferings *bool `form:"collapse_child_offerings,omitempty" json:"collapse_child_offerings,omitempty"`
+
 	// ConsumerCustomerUuid Consumer customer UUID
 	ConsumerCustomerUuid *openapi_types.UUID `form:"consumer_customer_uuid,omitempty" json:"consumer_customer_uuid,omitempty"`
 
@@ -87034,6 +87091,9 @@ type MarketplaceProviderOfferingsListProjectServiceAccountsListParams struct {
 
 	// CategoryUuid Category UUID
 	CategoryUuid *openapi_types.UUID `form:"category_uuid,omitempty" json:"category_uuid,omitempty"`
+
+	// CollapseChildOfferings An aggregate is a scopeless child offering that stands for its siblings of the same type in the catalog, for example one VM entry for every tenant of an OpenStack cloud. When true, a list shows the aggregate instead of the child offerings it stands for. Otherwise a list leaves the aggregates out and shows the child offerings, as before aggregates existed. Retrieving an offering by UUID is not affected.
+	CollapseChildOfferings *bool `form:"collapse_child_offerings,omitempty" json:"collapse_child_offerings,omitempty"`
 
 	// ConsumerCustomerUuid Consumer customer UUID
 	ConsumerCustomerUuid *openapi_types.UUID `form:"consumer_customer_uuid,omitempty" json:"consumer_customer_uuid,omitempty"`
@@ -88154,6 +88214,9 @@ type MarketplacePublicOfferingsListParams struct {
 	// CategoryUuid Category UUID
 	CategoryUuid *openapi_types.UUID `form:"category_uuid,omitempty" json:"category_uuid,omitempty"`
 
+	// CollapseChildOfferings An aggregate is a scopeless child offering that stands for its siblings of the same type in the catalog, for example one VM entry for every tenant of an OpenStack cloud. When true, a list shows the aggregate instead of the child offerings it stands for. Otherwise a list leaves the aggregates out and shows the child offerings, as before aggregates existed. Retrieving an offering by UUID is not affected.
+	CollapseChildOfferings *bool `form:"collapse_child_offerings,omitempty" json:"collapse_child_offerings,omitempty"`
+
 	// ConsumerCustomerUuid Consumer customer UUID
 	ConsumerCustomerUuid *openapi_types.UUID `form:"consumer_customer_uuid,omitempty" json:"consumer_customer_uuid,omitempty"`
 
@@ -88293,6 +88356,9 @@ type MarketplacePublicOfferingsCountParams struct {
 	// CategoryUuid Category UUID
 	CategoryUuid *openapi_types.UUID `form:"category_uuid,omitempty" json:"category_uuid,omitempty"`
 
+	// CollapseChildOfferings An aggregate is a scopeless child offering that stands for its siblings of the same type in the catalog, for example one VM entry for every tenant of an OpenStack cloud. When true, a list shows the aggregate instead of the child offerings it stands for. Otherwise a list leaves the aggregates out and shows the child offerings, as before aggregates existed. Retrieving an offering by UUID is not affected.
+	CollapseChildOfferings *bool `form:"collapse_child_offerings,omitempty" json:"collapse_child_offerings,omitempty"`
+
 	// ConsumerCustomerUuid Consumer customer UUID
 	ConsumerCustomerUuid *openapi_types.UUID `form:"consumer_customer_uuid,omitempty" json:"consumer_customer_uuid,omitempty"`
 
@@ -88430,6 +88496,9 @@ type MarketplacePublicOfferingsFacetsListParams struct {
 
 	// CategoryUuid Category UUID
 	CategoryUuid *openapi_types.UUID `form:"category_uuid,omitempty" json:"category_uuid,omitempty"`
+
+	// CollapseChildOfferings An aggregate is a scopeless child offering that stands for its siblings of the same type in the catalog, for example one VM entry for every tenant of an OpenStack cloud. When true, a list shows the aggregate instead of the child offerings it stands for. Otherwise a list leaves the aggregates out and shows the child offerings, as before aggregates existed. Retrieving an offering by UUID is not affected.
+	CollapseChildOfferings *bool `form:"collapse_child_offerings,omitempty" json:"collapse_child_offerings,omitempty"`
 
 	// ConsumerCustomerUuid Consumer customer UUID
 	ConsumerCustomerUuid *openapi_types.UUID `form:"consumer_customer_uuid,omitempty" json:"consumer_customer_uuid,omitempty"`
@@ -91094,6 +91163,9 @@ type MarketplaceServiceProvidersOfferingsListParams struct {
 	// CategoryUuid Category UUID
 	CategoryUuid *openapi_types.UUID `form:"category_uuid,omitempty" json:"category_uuid,omitempty"`
 
+	// CollapseChildOfferings An aggregate is a scopeless child offering that stands for its siblings of the same type in the catalog, for example one VM entry for every tenant of an OpenStack cloud. When true, a list shows the aggregate instead of the child offerings it stands for. Otherwise a list leaves the aggregates out and shows the child offerings, as before aggregates existed. Retrieving an offering by UUID is not affected.
+	CollapseChildOfferings *bool `form:"collapse_child_offerings,omitempty" json:"collapse_child_offerings,omitempty"`
+
 	// ConsumerCustomerUuid Consumer customer UUID
 	ConsumerCustomerUuid *openapi_types.UUID `form:"consumer_customer_uuid,omitempty" json:"consumer_customer_uuid,omitempty"`
 
@@ -91233,6 +91305,9 @@ type MarketplaceServiceProvidersOfferingsCountParams struct {
 	// CategoryUuid Category UUID
 	CategoryUuid *openapi_types.UUID `form:"category_uuid,omitempty" json:"category_uuid,omitempty"`
 
+	// CollapseChildOfferings An aggregate is a scopeless child offering that stands for its siblings of the same type in the catalog, for example one VM entry for every tenant of an OpenStack cloud. When true, a list shows the aggregate instead of the child offerings it stands for. Otherwise a list leaves the aggregates out and shows the child offerings, as before aggregates existed. Retrieving an offering by UUID is not affected.
+	CollapseChildOfferings *bool `form:"collapse_child_offerings,omitempty" json:"collapse_child_offerings,omitempty"`
+
 	// ConsumerCustomerUuid Consumer customer UUID
 	ConsumerCustomerUuid *openapi_types.UUID `form:"consumer_customer_uuid,omitempty" json:"consumer_customer_uuid,omitempty"`
 
@@ -91370,6 +91445,9 @@ type MarketplaceServiceProvidersOfferingsFacetsListParams struct {
 
 	// CategoryUuid Category UUID
 	CategoryUuid *openapi_types.UUID `form:"category_uuid,omitempty" json:"category_uuid,omitempty"`
+
+	// CollapseChildOfferings An aggregate is a scopeless child offering that stands for its siblings of the same type in the catalog, for example one VM entry for every tenant of an OpenStack cloud. When true, a list shows the aggregate instead of the child offerings it stands for. Otherwise a list leaves the aggregates out and shows the child offerings, as before aggregates existed. Retrieving an offering by UUID is not affected.
+	CollapseChildOfferings *bool `form:"collapse_child_offerings,omitempty" json:"collapse_child_offerings,omitempty"`
 
 	// ConsumerCustomerUuid Consumer customer UUID
 	ConsumerCustomerUuid *openapi_types.UUID `form:"consumer_customer_uuid,omitempty" json:"consumer_customer_uuid,omitempty"`
@@ -91512,6 +91590,9 @@ type MarketplaceServiceProvidersOfferingsTypesListParams struct {
 	// CategoryUuid Category UUID
 	CategoryUuid *openapi_types.UUID `form:"category_uuid,omitempty" json:"category_uuid,omitempty"`
 
+	// CollapseChildOfferings An aggregate is a scopeless child offering that stands for its siblings of the same type in the catalog, for example one VM entry for every tenant of an OpenStack cloud. When true, a list shows the aggregate instead of the child offerings it stands for. Otherwise a list leaves the aggregates out and shows the child offerings, as before aggregates existed. Retrieving an offering by UUID is not affected.
+	CollapseChildOfferings *bool `form:"collapse_child_offerings,omitempty" json:"collapse_child_offerings,omitempty"`
+
 	// ConsumerCustomerUuid Consumer customer UUID
 	ConsumerCustomerUuid *openapi_types.UUID `form:"consumer_customer_uuid,omitempty" json:"consumer_customer_uuid,omitempty"`
 
@@ -91649,6 +91730,9 @@ type MarketplaceServiceProvidersOfferingsTypesCountParams struct {
 
 	// CategoryUuid Category UUID
 	CategoryUuid *openapi_types.UUID `form:"category_uuid,omitempty" json:"category_uuid,omitempty"`
+
+	// CollapseChildOfferings An aggregate is a scopeless child offering that stands for its siblings of the same type in the catalog, for example one VM entry for every tenant of an OpenStack cloud. When true, a list shows the aggregate instead of the child offerings it stands for. Otherwise a list leaves the aggregates out and shows the child offerings, as before aggregates existed. Retrieving an offering by UUID is not affected.
+	CollapseChildOfferings *bool `form:"collapse_child_offerings,omitempty" json:"collapse_child_offerings,omitempty"`
 
 	// ConsumerCustomerUuid Consumer customer UUID
 	ConsumerCustomerUuid *openapi_types.UUID `form:"consumer_customer_uuid,omitempty" json:"consumer_customer_uuid,omitempty"`
@@ -285807,6 +285891,18 @@ func NewMarketplaceCategoriesListRequest(server string, params *MarketplaceCateg
 
 		}
 
+		if params.CollapseChildOfferings != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "collapse_child_offerings", *params.CollapseChildOfferings, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.CustomerUuid != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "customer_uuid", *params.CustomerUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
@@ -285996,6 +286092,18 @@ func NewMarketplaceCategoriesCountRequest(server string, params *MarketplaceCate
 		if params.Accessible != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "accessible", *params.Accessible, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.CollapseChildOfferings != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "collapse_child_offerings", *params.CollapseChildOfferings, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -314454,6 +314562,18 @@ func NewMarketplaceProviderOfferingsListRequest(server string, params *Marketpla
 
 		}
 
+		if params.CollapseChildOfferings != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "collapse_child_offerings", *params.CollapseChildOfferings, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.ConsumerCustomerUuid != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "consumer_customer_uuid", *params.ConsumerCustomerUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
@@ -315051,6 +315171,18 @@ func NewMarketplaceProviderOfferingsCountRequest(server string, params *Marketpl
 		if params.CategoryUuid != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "category_uuid", *params.CategoryUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.CollapseChildOfferings != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "collapse_child_offerings", *params.CollapseChildOfferings, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -315837,6 +315969,18 @@ func NewMarketplaceProviderOfferingsFacetsListRequest(server string, params *Mar
 
 		}
 
+		if params.CollapseChildOfferings != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "collapse_child_offerings", *params.CollapseChildOfferings, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.ConsumerCustomerUuid != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "consumer_customer_uuid", *params.ConsumerCustomerUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
@@ -316443,6 +316587,18 @@ func NewMarketplaceProviderOfferingsGroupsListRequest(server string, params *Mar
 
 		}
 
+		if params.CollapseChildOfferings != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "collapse_child_offerings", *params.CollapseChildOfferings, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.ConsumerCustomerUuid != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "consumer_customer_uuid", *params.ConsumerCustomerUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
@@ -317016,6 +317172,18 @@ func NewMarketplaceProviderOfferingsGroupsCountRequest(server string, params *Ma
 		if params.CategoryUuid != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "category_uuid", *params.CategoryUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.CollapseChildOfferings != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "collapse_child_offerings", *params.CollapseChildOfferings, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -318167,6 +318335,18 @@ func NewMarketplaceProviderOfferingsComponentStatsListRequest(server string, uui
 
 		}
 
+		if params.CollapseChildOfferings != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "collapse_child_offerings", *params.CollapseChildOfferings, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.ConsumerCustomerUuid != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "consumer_customer_uuid", *params.ConsumerCustomerUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
@@ -318795,6 +318975,18 @@ func NewMarketplaceProviderOfferingsCostsListRequest(server string, uuid openapi
 		if params.CategoryUuid != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "category_uuid", *params.CategoryUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.CollapseChildOfferings != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "collapse_child_offerings", *params.CollapseChildOfferings, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -319467,6 +319659,18 @@ func NewMarketplaceProviderOfferingsCustomersListRequest(server string, uuid ope
 		if params.CategoryUuid != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "category_uuid", *params.CategoryUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.CollapseChildOfferings != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "collapse_child_offerings", *params.CollapseChildOfferings, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -320644,6 +320848,18 @@ func NewMarketplaceProviderOfferingsHistoryListRequest(server string, uuid opena
 
 		}
 
+		if params.CollapseChildOfferings != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "collapse_child_offerings", *params.CollapseChildOfferings, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.ConsumerCustomerUuid != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "consumer_customer_uuid", *params.ConsumerCustomerUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
@@ -321528,6 +321744,18 @@ func NewMarketplaceProviderOfferingsListCourseAccountsListRequest(server string,
 
 		}
 
+		if params.CollapseChildOfferings != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "collapse_child_offerings", *params.CollapseChildOfferings, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.ConsumerCustomerUuid != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "consumer_customer_uuid", *params.ConsumerCustomerUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
@@ -322214,6 +322442,18 @@ func NewMarketplaceProviderOfferingsListCustomerServiceAccountsListRequest(serve
 
 		}
 
+		if params.CollapseChildOfferings != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "collapse_child_offerings", *params.CollapseChildOfferings, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.ConsumerCustomerUuid != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "consumer_customer_uuid", *params.ConsumerCustomerUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
@@ -322891,6 +323131,18 @@ func NewMarketplaceProviderOfferingsListProjectServiceAccountsListRequest(server
 		if params.CategoryUuid != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "category_uuid", *params.CategoryUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.CollapseChildOfferings != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "collapse_child_offerings", *params.CollapseChildOfferings, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -332584,6 +332836,18 @@ func NewMarketplacePublicOfferingsListRequest(server string, params *Marketplace
 
 		}
 
+		if params.CollapseChildOfferings != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "collapse_child_offerings", *params.CollapseChildOfferings, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.ConsumerCustomerUuid != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "consumer_customer_uuid", *params.ConsumerCustomerUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
@@ -333178,6 +333442,18 @@ func NewMarketplacePublicOfferingsCountRequest(server string, params *Marketplac
 
 		}
 
+		if params.CollapseChildOfferings != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "collapse_child_offerings", *params.CollapseChildOfferings, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.ConsumerCustomerUuid != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "consumer_customer_uuid", *params.ConsumerCustomerUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
@@ -333751,6 +334027,18 @@ func NewMarketplacePublicOfferingsFacetsListRequest(server string, params *Marke
 		if params.CategoryUuid != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "category_uuid", *params.CategoryUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.CollapseChildOfferings != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "collapse_child_offerings", *params.CollapseChildOfferings, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -351776,6 +352064,18 @@ func NewMarketplaceServiceProvidersOfferingsListRequest(server string, servicePr
 
 		}
 
+		if params.CollapseChildOfferings != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "collapse_child_offerings", *params.CollapseChildOfferings, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.ConsumerCustomerUuid != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "consumer_customer_uuid", *params.ConsumerCustomerUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
@@ -352377,6 +352677,18 @@ func NewMarketplaceServiceProvidersOfferingsCountRequest(server string, serviceP
 
 		}
 
+		if params.CollapseChildOfferings != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "collapse_child_offerings", *params.CollapseChildOfferings, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.ConsumerCustomerUuid != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "consumer_customer_uuid", *params.ConsumerCustomerUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
@@ -352957,6 +353269,18 @@ func NewMarketplaceServiceProvidersOfferingsFacetsListRequest(server string, ser
 		if params.CategoryUuid != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "category_uuid", *params.CategoryUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.CollapseChildOfferings != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "collapse_child_offerings", *params.CollapseChildOfferings, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -353567,6 +353891,18 @@ func NewMarketplaceServiceProvidersOfferingsTypesListRequest(server string, serv
 
 		}
 
+		if params.CollapseChildOfferings != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "collapse_child_offerings", *params.CollapseChildOfferings, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.ConsumerCustomerUuid != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "consumer_customer_uuid", *params.ConsumerCustomerUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
@@ -354147,6 +354483,18 @@ func NewMarketplaceServiceProvidersOfferingsTypesCountRequest(server string, ser
 		if params.CategoryUuid != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "category_uuid", *params.CategoryUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.CollapseChildOfferings != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "collapse_child_offerings", *params.CollapseChildOfferings, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
