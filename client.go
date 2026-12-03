@@ -6859,6 +6859,7 @@ const (
 	EventMetadataResponseEventGroupsPasskeyRevokedByStaff                            EventMetadataResponseEventGroups = "passkey_revoked_by_staff"
 	EventMetadataResponseEventGroupsPatAccessDeniedFromIp                            EventMetadataResponseEventGroups = "pat_access_denied_from_ip"
 	EventMetadataResponseEventGroupsPatAuthenticationRejected                        EventMetadataResponseEventGroups = "pat_authentication_rejected"
+	EventMetadataResponseEventGroupsPatBindingsUpdated                               EventMetadataResponseEventGroups = "pat_bindings_updated"
 	EventMetadataResponseEventGroupsPatCreated                                       EventMetadataResponseEventGroups = "pat_created"
 	EventMetadataResponseEventGroupsPatExpired                                       EventMetadataResponseEventGroups = "pat_expired"
 	EventMetadataResponseEventGroupsPatNetworkAclUpdated                             EventMetadataResponseEventGroups = "pat_network_acl_updated"
@@ -7615,6 +7616,8 @@ func (e EventMetadataResponseEventGroups) Valid() bool {
 		return true
 	case EventMetadataResponseEventGroupsPatAuthenticationRejected:
 		return true
+	case EventMetadataResponseEventGroupsPatBindingsUpdated:
+		return true
 	case EventMetadataResponseEventGroupsPatCreated:
 		return true
 	case EventMetadataResponseEventGroupsPatExpired:
@@ -8356,6 +8359,7 @@ const (
 	EventTypesEnumPasskeyRevokedByStaff                            EventTypesEnum = "passkey_revoked_by_staff"
 	EventTypesEnumPatAccessDeniedFromIp                            EventTypesEnum = "pat_access_denied_from_ip"
 	EventTypesEnumPatAuthenticationRejected                        EventTypesEnum = "pat_authentication_rejected"
+	EventTypesEnumPatBindingsUpdated                               EventTypesEnum = "pat_bindings_updated"
 	EventTypesEnumPatCreated                                       EventTypesEnum = "pat_created"
 	EventTypesEnumPatExpired                                       EventTypesEnum = "pat_expired"
 	EventTypesEnumPatNetworkAclUpdated                             EventTypesEnum = "pat_network_acl_updated"
@@ -9111,6 +9115,8 @@ func (e EventTypesEnum) Valid() bool {
 	case EventTypesEnumPatAccessDeniedFromIp:
 		return true
 	case EventTypesEnumPatAuthenticationRejected:
+		return true
+	case EventTypesEnumPatBindingsUpdated:
 		return true
 	case EventTypesEnumPatCreated:
 		return true
@@ -41088,17 +41094,29 @@ type DeclineStepContributionRequest struct {
 	ContributionUuid openapi_types.UUID `json:"contribution_uuid"`
 }
 
+// DedicatedUserTargetRequest defines model for DedicatedUserTargetRequest.
+type DedicatedUserTargetRequest struct {
+	TargetType string             `json:"target_type"`
+	TargetUuid openapi_types.UUID `json:"target_uuid"`
+	Template   string             `json:"template"`
+}
+
 // DedicatedUserTokenCreateRequest defines model for DedicatedUserTokenCreateRequest.
 type DedicatedUserTokenCreateRequest struct {
 	AllowedNetworks *[]string `json:"allowed_networks,omitempty"`
 	ExpiresAt       time.Time `json:"expires_at"`
 
 	// Features Keys of the template's optional features to add.
-	Features   *[]string          `json:"features,omitempty"`
-	Name       string             `json:"name"`
-	TargetType string             `json:"target_type"`
-	TargetUuid openapi_types.UUID `json:"target_uuid"`
-	Template   string             `json:"template"`
+	Features   *[]string `json:"features,omitempty"`
+	Name       string    `json:"name"`
+	TargetType string    `json:"target_type"`
+
+	// TargetUuid A single target; or give target_uuids.
+	TargetUuid *openapi_types.UUID `json:"target_uuid,omitempty"`
+
+	// TargetUuids Several targets of target_type, such as the offerings one site agent serves: the user gets the role on each, and the token is bound to all of them.
+	TargetUuids *[]openapi_types.UUID `json:"target_uuids,omitempty"`
+	Template    string                `json:"template"`
 
 	// Username Of the new user; derived from the target when left out.
 	Username *string `json:"username,omitempty"`
@@ -70799,6 +70817,38 @@ type ServerInfo struct {
 
 // ServiceAccountState defines model for ServiceAccountState.
 type ServiceAccountState string
+
+// ServiceAccountToken defines model for ServiceAccountToken.
+type ServiceAccountToken struct {
+	AllowedNetworks []string              `json:"allowed_networks"`
+	AllowedScopes   *[]AllowedScopeOutput `json:"allowed_scopes,omitempty"`
+	Created         time.Time             `json:"created"`
+	ExpiresAt       time.Time             `json:"expires_at"`
+	IsActive        bool                  `json:"is_active"`
+	LastUsedAt      time.Time             `json:"last_used_at"`
+
+	// LastUsedIp An IPv4 or IPv6 address.
+	LastUsedIp   ServiceAccountToken_LastUsedIp `json:"last_used_ip"`
+	Name         string                         `json:"name"`
+	Scopes       []string                       `json:"scopes"`
+	TokenPrefix  string                         `json:"token_prefix"`
+	UseCount     int                            `json:"use_count"`
+	UserIsActive bool                           `json:"user_is_active"`
+	UserUuid     openapi_types.UUID             `json:"user_uuid"`
+	Username     string                         `json:"username"`
+	Uuid         openapi_types.UUID             `json:"uuid"`
+}
+
+// ServiceAccountTokenLastUsedIp0 defines model for ServiceAccountToken.LastUsedIp.0.
+type ServiceAccountTokenLastUsedIp0 = string
+
+// ServiceAccountTokenLastUsedIp1 defines model for ServiceAccountToken.LastUsedIp.1.
+type ServiceAccountTokenLastUsedIp1 = string
+
+// ServiceAccountToken_LastUsedIp An IPv4 or IPv6 address.
+type ServiceAccountToken_LastUsedIp struct {
+	union json.RawMessage
+}
 
 // ServiceAttributesPreview defines model for ServiceAttributesPreview.
 type ServiceAttributesPreview struct {
@@ -104654,6 +104704,60 @@ type ScienceSubDomainsCountParams struct {
 	PageSize *PageSize `form:"page_size,omitempty" json:"page_size,omitempty"`
 }
 
+// ServiceAccountTokensListParams defines parameters for ServiceAccountTokensList.
+type ServiceAccountTokensListParams struct {
+	IsActive *bool `form:"is_active,omitempty" json:"is_active,omitempty"`
+
+	// Page A page number within the paginated result set.
+	Page *Page `form:"page,omitempty" json:"page,omitempty"`
+
+	// PageSize Number of results to return per page.
+	PageSize *PageSize `form:"page_size,omitempty" json:"page_size,omitempty"`
+
+	// ScopeType Type of the entity in scope_uuid, such as offering.
+	//
+	ScopeType *BindableEntityTypeEnum `form:"scope_type,omitempty" json:"scope_type,omitempty"`
+
+	// ScopeUuid Only tokens restricted to this entity; needs scope_type.
+	ScopeUuid *openapi_types.UUID `form:"scope_uuid,omitempty" json:"scope_uuid,omitempty"`
+
+	// UserUuid User UUID
+	UserUuid *openapi_types.UUID `form:"user_uuid,omitempty" json:"user_uuid,omitempty"`
+}
+
+// ServiceAccountTokensCountParams defines parameters for ServiceAccountTokensCount.
+type ServiceAccountTokensCountParams struct {
+	IsActive *bool `form:"is_active,omitempty" json:"is_active,omitempty"`
+
+	// Page A page number within the paginated result set.
+	Page *Page `form:"page,omitempty" json:"page,omitempty"`
+
+	// PageSize Number of results to return per page.
+	PageSize *PageSize `form:"page_size,omitempty" json:"page_size,omitempty"`
+
+	// ScopeType Type of the entity in scope_uuid, such as offering.
+	//
+	ScopeType *BindableEntityTypeEnum `form:"scope_type,omitempty" json:"scope_type,omitempty"`
+
+	// ScopeUuid Only tokens restricted to this entity; needs scope_type.
+	ScopeUuid *openapi_types.UUID `form:"scope_uuid,omitempty" json:"scope_uuid,omitempty"`
+
+	// UserUuid User UUID
+	UserUuid *openapi_types.UUID `form:"user_uuid,omitempty" json:"user_uuid,omitempty"`
+}
+
+// ServiceAccountTokensAddTargetParams defines parameters for ServiceAccountTokensAddTarget.
+type ServiceAccountTokensAddTargetParams struct {
+	// XReauthenticationGrant A re-authentication grant for this change, from /api/reauthentication/password/ or /api/reauthentication/passkey/. Without a valid one, a change that needs it is refused with a 401 challenge.
+	XReauthenticationGrant *string `json:"X-Reauthentication-Grant,omitempty"`
+}
+
+// ServiceAccountTokensRotateParams defines parameters for ServiceAccountTokensRotate.
+type ServiceAccountTokensRotateParams struct {
+	// XReauthenticationGrant A re-authentication grant for this change, from /api/reauthentication/password/ or /api/reauthentication/passkey/. Without a valid one, a change that needs it is refused with a 401 challenge.
+	XReauthenticationGrant *string `json:"X-Reauthentication-Grant,omitempty"`
+}
+
 // ServiceSettingsListParams defines parameters for ServiceSettingsList.
 type ServiceSettingsListParams struct {
 	// Customer Customer UUID
@@ -110724,6 +110828,12 @@ type ScienceSubDomainsPartialUpdateJSONRequestBody = PatchedScienceSubDomainRequ
 
 // ScienceSubDomainsUpdateJSONRequestBody defines body for ScienceSubDomainsUpdate for application/json ContentType.
 type ScienceSubDomainsUpdateJSONRequestBody = ScienceSubDomainRequest
+
+// ServiceAccountTokensAddTargetJSONRequestBody defines body for ServiceAccountTokensAddTarget for application/json ContentType.
+type ServiceAccountTokensAddTargetJSONRequestBody = DedicatedUserTargetRequest
+
+// ServiceAccountTokensRemoveTargetJSONRequestBody defines body for ServiceAccountTokensRemoveTarget for application/json ContentType.
+type ServiceAccountTokensRemoveTargetJSONRequestBody = DedicatedUserTargetRequest
 
 // SramProjectRulesCreateJSONRequestBody defines body for SramProjectRulesCreate for application/json ContentType.
 type SramProjectRulesCreateJSONRequestBody = SramProjectRuleRequest
@@ -130652,6 +130762,68 @@ func (t S3Grant_Group) MarshalJSON() ([]byte, error) {
 }
 
 func (t *S3Grant_Group) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsServiceAccountTokenLastUsedIp0 returns the union data inside the ServiceAccountToken_LastUsedIp as a ServiceAccountTokenLastUsedIp0
+func (t ServiceAccountToken_LastUsedIp) AsServiceAccountTokenLastUsedIp0() (ServiceAccountTokenLastUsedIp0, error) {
+	var body ServiceAccountTokenLastUsedIp0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromServiceAccountTokenLastUsedIp0 overwrites any union data inside the ServiceAccountToken_LastUsedIp as the provided ServiceAccountTokenLastUsedIp0
+func (t *ServiceAccountToken_LastUsedIp) FromServiceAccountTokenLastUsedIp0(v ServiceAccountTokenLastUsedIp0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeServiceAccountTokenLastUsedIp0 performs a merge with any union data inside the ServiceAccountToken_LastUsedIp, using the provided ServiceAccountTokenLastUsedIp0
+func (t *ServiceAccountToken_LastUsedIp) MergeServiceAccountTokenLastUsedIp0(v ServiceAccountTokenLastUsedIp0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsServiceAccountTokenLastUsedIp1 returns the union data inside the ServiceAccountToken_LastUsedIp as a ServiceAccountTokenLastUsedIp1
+func (t ServiceAccountToken_LastUsedIp) AsServiceAccountTokenLastUsedIp1() (ServiceAccountTokenLastUsedIp1, error) {
+	var body ServiceAccountTokenLastUsedIp1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromServiceAccountTokenLastUsedIp1 overwrites any union data inside the ServiceAccountToken_LastUsedIp as the provided ServiceAccountTokenLastUsedIp1
+func (t *ServiceAccountToken_LastUsedIp) FromServiceAccountTokenLastUsedIp1(v ServiceAccountTokenLastUsedIp1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeServiceAccountTokenLastUsedIp1 performs a merge with any union data inside the ServiceAccountToken_LastUsedIp, using the provided ServiceAccountTokenLastUsedIp1
+func (t *ServiceAccountToken_LastUsedIp) MergeServiceAccountTokenLastUsedIp1(v ServiceAccountTokenLastUsedIp1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t ServiceAccountToken_LastUsedIp) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *ServiceAccountToken_LastUsedIp) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
@@ -156803,6 +156975,80 @@ type ClientInterface interface {
 	// ScienceSubDomainsUpdate performs a PUT /api/science-sub-domains/{uuid}/ (the `ScienceSubDomainsUpdate` operationId) request.
 	// Takes a body of the `application/json` content type.
 	ScienceSubDomainsUpdate(ctx context.Context, uuid openapi_types.UUID, body ScienceSubDomainsUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ServiceAccountTokensList performs a GET /api/service-account-tokens/ (the `ServiceAccountTokensList` operationId) request.
+	ServiceAccountTokensList(ctx context.Context, params *ServiceAccountTokensListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ServiceAccountTokensCount performs a HEAD /api/service-account-tokens/ (the `ServiceAccountTokensCount` operationId) request.
+	//
+	// Get number of items in the collection matching the request parameters.
+	ServiceAccountTokensCount(ctx context.Context, params *ServiceAccountTokensCountParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ServiceAccountTokensDestroy Revoke a service account's token
+	//
+	// Corresponds with DELETE /api/service-account-tokens/{uuid}/ (the `ServiceAccountTokensDestroy` operationId).
+	ServiceAccountTokensDestroy(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ServiceAccountTokensRetrieve performs a GET /api/service-account-tokens/{uuid}/ (the `ServiceAccountTokensRetrieve` operationId) request.
+	ServiceAccountTokensRetrieve(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ServiceAccountTokensAddTargetWithBody Let a service account's token serve another target
+	//
+	// Give the service account the template's role on the target (an
+	// offering's manager, for a site agent) and bind its token there too.
+	// The secret does not change. The template's required scopes, and those
+	// of every optional feature the token carries, must be granted there; it
+	// widens the token, so it needs re-authentication.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/service-account-tokens/{uuid}/add_target/ (the `ServiceAccountTokensAddTarget` operationId).
+	ServiceAccountTokensAddTargetWithBody(ctx context.Context, uuid openapi_types.UUID, params *ServiceAccountTokensAddTargetParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ServiceAccountTokensAddTarget Let a service account's token serve another target
+	//
+	// Give the service account the template's role on the target (an
+	// offering's manager, for a site agent) and bind its token there too.
+	// The secret does not change. The template's required scopes, and those
+	// of every optional feature the token carries, must be granted there; it
+	// widens the token, so it needs re-authentication.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/service-account-tokens/{uuid}/add_target/ (the `ServiceAccountTokensAddTarget` operationId).
+	ServiceAccountTokensAddTarget(ctx context.Context, uuid openapi_types.UUID, params *ServiceAccountTokensAddTargetParams, body ServiceAccountTokensAddTargetJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ServiceAccountTokensRemoveTargetWithBody Stop a service account's token serving a target
+	//
+	// Unbind the token from the target, and take the template's role
+	// there from the service account unless another of its active tokens is
+	// still bound there. The last binding cannot be removed: a token with
+	// none is unrestricted.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/service-account-tokens/{uuid}/remove_target/ (the `ServiceAccountTokensRemoveTarget` operationId).
+	ServiceAccountTokensRemoveTargetWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ServiceAccountTokensRemoveTarget Stop a service account's token serving a target
+	//
+	// Unbind the token from the target, and take the template's role
+	// there from the service account unless another of its active tokens is
+	// still bound there. The last binding cannot be removed: a token with
+	// none is unrestricted.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/service-account-tokens/{uuid}/remove_target/ (the `ServiceAccountTokensRemoveTarget` operationId).
+	ServiceAccountTokensRemoveTarget(ctx context.Context, uuid openapi_types.UUID, body ServiceAccountTokensRemoveTargetJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ServiceAccountTokensRotate Rotate a service account's token
+	//
+	// Revoke the token and issue a new one for the same service account,
+	// with the same scopes, bindings, networks and expiry.
+	//
+	// Corresponds with POST /api/service-account-tokens/{uuid}/rotate/ (the `ServiceAccountTokensRotate` operationId).
+	ServiceAccountTokensRotate(ctx context.Context, uuid openapi_types.UUID, params *ServiceAccountTokensRotateParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ServiceSettingsList performs a GET /api/service-settings/ (the `ServiceSettingsList` operationId) request.
 	ServiceSettingsList(ctx context.Context, params *ServiceSettingsListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -223632,6 +223878,170 @@ func (c *Client) ScienceSubDomainsUpdateWithBody(ctx context.Context, uuid opena
 // Takes a body of the `application/json` content type.
 func (c *Client) ScienceSubDomainsUpdate(ctx context.Context, uuid openapi_types.UUID, body ScienceSubDomainsUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewScienceSubDomainsUpdateRequest(c.Server, uuid, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ServiceAccountTokensList performs a GET /api/service-account-tokens/ (the `ServiceAccountTokensList` operationId) request.
+func (c *Client) ServiceAccountTokensList(ctx context.Context, params *ServiceAccountTokensListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewServiceAccountTokensListRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ServiceAccountTokensCount performs a HEAD /api/service-account-tokens/ (the `ServiceAccountTokensCount` operationId) request.
+//
+// Get number of items in the collection matching the request parameters.
+func (c *Client) ServiceAccountTokensCount(ctx context.Context, params *ServiceAccountTokensCountParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewServiceAccountTokensCountRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ServiceAccountTokensDestroy Revoke a service account's token
+//
+// Corresponds with DELETE /api/service-account-tokens/{uuid}/ (the `ServiceAccountTokensDestroy` operationId).
+func (c *Client) ServiceAccountTokensDestroy(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewServiceAccountTokensDestroyRequest(c.Server, uuid)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ServiceAccountTokensRetrieve performs a GET /api/service-account-tokens/{uuid}/ (the `ServiceAccountTokensRetrieve` operationId) request.
+func (c *Client) ServiceAccountTokensRetrieve(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewServiceAccountTokensRetrieveRequest(c.Server, uuid)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ServiceAccountTokensAddTargetWithBody Let a service account's token serve another target
+//
+// Give the service account the template's role on the target (an
+// offering's manager, for a site agent) and bind its token there too.
+// The secret does not change. The template's required scopes, and those
+// of every optional feature the token carries, must be granted there; it
+// widens the token, so it needs re-authentication.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/service-account-tokens/{uuid}/add_target/ (the `ServiceAccountTokensAddTarget` operationId).
+func (c *Client) ServiceAccountTokensAddTargetWithBody(ctx context.Context, uuid openapi_types.UUID, params *ServiceAccountTokensAddTargetParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewServiceAccountTokensAddTargetRequestWithBody(c.Server, uuid, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ServiceAccountTokensAddTarget Let a service account's token serve another target
+//
+// Give the service account the template's role on the target (an
+// offering's manager, for a site agent) and bind its token there too.
+// The secret does not change. The template's required scopes, and those
+// of every optional feature the token carries, must be granted there; it
+// widens the token, so it needs re-authentication.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/service-account-tokens/{uuid}/add_target/ (the `ServiceAccountTokensAddTarget` operationId).
+func (c *Client) ServiceAccountTokensAddTarget(ctx context.Context, uuid openapi_types.UUID, params *ServiceAccountTokensAddTargetParams, body ServiceAccountTokensAddTargetJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewServiceAccountTokensAddTargetRequest(c.Server, uuid, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ServiceAccountTokensRemoveTargetWithBody Stop a service account's token serving a target
+//
+// Unbind the token from the target, and take the template's role
+// there from the service account unless another of its active tokens is
+// still bound there. The last binding cannot be removed: a token with
+// none is unrestricted.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/service-account-tokens/{uuid}/remove_target/ (the `ServiceAccountTokensRemoveTarget` operationId).
+func (c *Client) ServiceAccountTokensRemoveTargetWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewServiceAccountTokensRemoveTargetRequestWithBody(c.Server, uuid, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ServiceAccountTokensRemoveTarget Stop a service account's token serving a target
+//
+// Unbind the token from the target, and take the template's role
+// there from the service account unless another of its active tokens is
+// still bound there. The last binding cannot be removed: a token with
+// none is unrestricted.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/service-account-tokens/{uuid}/remove_target/ (the `ServiceAccountTokensRemoveTarget` operationId).
+func (c *Client) ServiceAccountTokensRemoveTarget(ctx context.Context, uuid openapi_types.UUID, body ServiceAccountTokensRemoveTargetJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewServiceAccountTokensRemoveTargetRequest(c.Server, uuid, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ServiceAccountTokensRotate Rotate a service account's token
+//
+// Revoke the token and issue a new one for the same service account,
+// with the same scopes, bindings, networks and expiry.
+//
+// Corresponds with POST /api/service-account-tokens/{uuid}/rotate/ (the `ServiceAccountTokensRotate` operationId).
+func (c *Client) ServiceAccountTokensRotate(ctx context.Context, uuid openapi_types.UUID, params *ServiceAccountTokensRotateParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewServiceAccountTokensRotateRequest(c.Server, uuid, params)
 	if err != nil {
 		return nil, err
 	}
@@ -465616,6 +466026,460 @@ func NewScienceSubDomainsUpdateRequestWithBody(server string, uuid openapi_types
 	return req, nil
 }
 
+// NewServiceAccountTokensListRequest constructs an http.Request for the ServiceAccountTokensList method
+func NewServiceAccountTokensListRequest(server string, params *ServiceAccountTokensListParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/service-account-tokens/")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.IsActive != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "is_active", *params.IsActive, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Page != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page", *params.Page, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PageSize != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page_size", *params.PageSize, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ScopeType != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "scope_type", *params.ScopeType, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ScopeUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "scope_uuid", *params.ScopeUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.UserUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "user_uuid", *params.UserUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewServiceAccountTokensCountRequest constructs an http.Request for the ServiceAccountTokensCount method
+func NewServiceAccountTokensCountRequest(server string, params *ServiceAccountTokensCountParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/service-account-tokens/")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.IsActive != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "is_active", *params.IsActive, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Page != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page", *params.Page, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PageSize != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page_size", *params.PageSize, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ScopeType != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "scope_type", *params.ScopeType, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ScopeUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "scope_uuid", *params.ScopeUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.UserUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "user_uuid", *params.UserUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodHead, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewServiceAccountTokensDestroyRequest constructs an http.Request for the ServiceAccountTokensDestroy method
+func NewServiceAccountTokensDestroyRequest(server string, uuid openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/service-account-tokens/%s/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewServiceAccountTokensRetrieveRequest constructs an http.Request for the ServiceAccountTokensRetrieve method
+func NewServiceAccountTokensRetrieveRequest(server string, uuid openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/service-account-tokens/%s/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewServiceAccountTokensAddTargetRequest calls the generic ServiceAccountTokensAddTarget builder with application/json body
+func NewServiceAccountTokensAddTargetRequest(server string, uuid openapi_types.UUID, params *ServiceAccountTokensAddTargetParams, body ServiceAccountTokensAddTargetJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewServiceAccountTokensAddTargetRequestWithBody(server, uuid, params, "application/json", bodyReader)
+}
+
+// NewServiceAccountTokensAddTargetRequestWithBody constructs an http.Request for the ServiceAccountTokensAddTarget method, with any body, and a specified content type
+func NewServiceAccountTokensAddTargetRequestWithBody(server string, uuid openapi_types.UUID, params *ServiceAccountTokensAddTargetParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/service-account-tokens/%s/add_target/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.XReauthenticationGrant != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-Reauthentication-Grant", *params.XReauthenticationGrant, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Reauthentication-Grant", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewServiceAccountTokensRemoveTargetRequest calls the generic ServiceAccountTokensRemoveTarget builder with application/json body
+func NewServiceAccountTokensRemoveTargetRequest(server string, uuid openapi_types.UUID, body ServiceAccountTokensRemoveTargetJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewServiceAccountTokensRemoveTargetRequestWithBody(server, uuid, "application/json", bodyReader)
+}
+
+// NewServiceAccountTokensRemoveTargetRequestWithBody constructs an http.Request for the ServiceAccountTokensRemoveTarget method, with any body, and a specified content type
+func NewServiceAccountTokensRemoveTargetRequestWithBody(server string, uuid openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/service-account-tokens/%s/remove_target/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewServiceAccountTokensRotateRequest constructs an http.Request for the ServiceAccountTokensRotate method
+func NewServiceAccountTokensRotateRequest(server string, uuid openapi_types.UUID, params *ServiceAccountTokensRotateParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/service-account-tokens/%s/rotate/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.XReauthenticationGrant != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-Reauthentication-Grant", *params.XReauthenticationGrant, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Reauthentication-Grant", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
 // NewServiceSettingsListRequest constructs an http.Request for the ServiceSettingsList method
 func NewServiceSettingsListRequest(server string, params *ServiceSettingsListParams) (*http.Request, error) {
 	var err error
@@ -519064,6 +519928,90 @@ type ClientWithResponsesInterface interface {
 	// ScienceSubDomainsUpdateWithResponse performs a PUT /api/science-sub-domains/{uuid}/ (the `ScienceSubDomainsUpdate` operationId) request.
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	ScienceSubDomainsUpdateWithResponse(ctx context.Context, uuid openapi_types.UUID, body ScienceSubDomainsUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*ScienceSubDomainsUpdateResponse, error)
+
+	// ServiceAccountTokensListWithResponse performs a GET /api/service-account-tokens/ (the `ServiceAccountTokensList` operationId) request.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	ServiceAccountTokensListWithResponse(ctx context.Context, params *ServiceAccountTokensListParams, reqEditors ...RequestEditorFn) (*ServiceAccountTokensListResponse, error)
+
+	// ServiceAccountTokensCountWithResponse performs a HEAD /api/service-account-tokens/ (the `ServiceAccountTokensCount` operationId) request.
+	//
+	// Get number of items in the collection matching the request parameters.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	ServiceAccountTokensCountWithResponse(ctx context.Context, params *ServiceAccountTokensCountParams, reqEditors ...RequestEditorFn) (*ServiceAccountTokensCountResponse, error)
+
+	// ServiceAccountTokensDestroyWithResponse Revoke a service account's token
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /api/service-account-tokens/{uuid}/ (the `ServiceAccountTokensDestroy` operationId).
+	ServiceAccountTokensDestroyWithResponse(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*ServiceAccountTokensDestroyResponse, error)
+
+	// ServiceAccountTokensRetrieveWithResponse performs a GET /api/service-account-tokens/{uuid}/ (the `ServiceAccountTokensRetrieve` operationId) request.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	ServiceAccountTokensRetrieveWithResponse(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*ServiceAccountTokensRetrieveResponse, error)
+
+	// ServiceAccountTokensAddTargetWithBodyWithResponse Let a service account's token serve another target
+	//
+	// Give the service account the template's role on the target (an
+	// offering's manager, for a site agent) and bind its token there too.
+	// The secret does not change. The template's required scopes, and those
+	// of every optional feature the token carries, must be granted there; it
+	// widens the token, so it needs re-authentication.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/service-account-tokens/{uuid}/add_target/ (the `ServiceAccountTokensAddTarget` operationId).
+	ServiceAccountTokensAddTargetWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, params *ServiceAccountTokensAddTargetParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ServiceAccountTokensAddTargetResponse, error)
+
+	// ServiceAccountTokensAddTargetWithResponse Let a service account's token serve another target
+	//
+	// Give the service account the template's role on the target (an
+	// offering's manager, for a site agent) and bind its token there too.
+	// The secret does not change. The template's required scopes, and those
+	// of every optional feature the token carries, must be granted there; it
+	// widens the token, so it needs re-authentication.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/service-account-tokens/{uuid}/add_target/ (the `ServiceAccountTokensAddTarget` operationId).
+	ServiceAccountTokensAddTargetWithResponse(ctx context.Context, uuid openapi_types.UUID, params *ServiceAccountTokensAddTargetParams, body ServiceAccountTokensAddTargetJSONRequestBody, reqEditors ...RequestEditorFn) (*ServiceAccountTokensAddTargetResponse, error)
+
+	// ServiceAccountTokensRemoveTargetWithBodyWithResponse Stop a service account's token serving a target
+	//
+	// Unbind the token from the target, and take the template's role
+	// there from the service account unless another of its active tokens is
+	// still bound there. The last binding cannot be removed: a token with
+	// none is unrestricted.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/service-account-tokens/{uuid}/remove_target/ (the `ServiceAccountTokensRemoveTarget` operationId).
+	ServiceAccountTokensRemoveTargetWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ServiceAccountTokensRemoveTargetResponse, error)
+
+	// ServiceAccountTokensRemoveTargetWithResponse Stop a service account's token serving a target
+	//
+	// Unbind the token from the target, and take the template's role
+	// there from the service account unless another of its active tokens is
+	// still bound there. The last binding cannot be removed: a token with
+	// none is unrestricted.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/service-account-tokens/{uuid}/remove_target/ (the `ServiceAccountTokensRemoveTarget` operationId).
+	ServiceAccountTokensRemoveTargetWithResponse(ctx context.Context, uuid openapi_types.UUID, body ServiceAccountTokensRemoveTargetJSONRequestBody, reqEditors ...RequestEditorFn) (*ServiceAccountTokensRemoveTargetResponse, error)
+
+	// ServiceAccountTokensRotateWithResponse Rotate a service account's token
+	//
+	// Revoke the token and issue a new one for the same service account,
+	// with the same scopes, bindings, networks and expiry.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/service-account-tokens/{uuid}/rotate/ (the `ServiceAccountTokensRotate` operationId).
+	ServiceAccountTokensRotateWithResponse(ctx context.Context, uuid openapi_types.UUID, params *ServiceAccountTokensRotateParams, reqEditors ...RequestEditorFn) (*ServiceAccountTokensRotateResponse, error)
 
 	// ServiceSettingsListWithResponse performs a GET /api/service-settings/ (the `ServiceSettingsList` operationId) request.
 	//
@@ -642177,6 +643125,300 @@ func (r ScienceSubDomainsUpdateResponse) ContentType() string {
 	return ""
 }
 
+// ServiceAccountTokensListResponse200Headers the declared response headers of an HTTP 200 response for ServiceAccountTokensList
+type ServiceAccountTokensListResponse200Headers struct {
+	XResultCount *int
+}
+
+type ServiceAccountTokensListResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *[]ServiceAccountToken
+	// Headers200 the parsed response headers for an HTTP 200 response
+	Headers200 *ServiceAccountTokensListResponse200Headers
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ServiceAccountTokensListResponse) GetJSON200() *[]ServiceAccountToken {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r ServiceAccountTokensListResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ServiceAccountTokensListResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ServiceAccountTokensListResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ServiceAccountTokensListResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ServiceAccountTokensCountResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// GetBody returns the raw response body bytes
+func (r ServiceAccountTokensCountResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ServiceAccountTokensCountResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ServiceAccountTokensCountResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ServiceAccountTokensCountResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ServiceAccountTokensDestroyResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// GetBody returns the raw response body bytes
+func (r ServiceAccountTokensDestroyResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ServiceAccountTokensDestroyResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ServiceAccountTokensDestroyResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ServiceAccountTokensDestroyResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ServiceAccountTokensRetrieveResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ServiceAccountToken
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ServiceAccountTokensRetrieveResponse) GetJSON200() *ServiceAccountToken {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r ServiceAccountTokensRetrieveResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ServiceAccountTokensRetrieveResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ServiceAccountTokensRetrieveResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ServiceAccountTokensRetrieveResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ServiceAccountTokensAddTargetResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ServiceAccountToken
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *ReauthenticationChallenge
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ServiceAccountTokensAddTargetResponse) GetJSON200() *ServiceAccountToken {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ServiceAccountTokensAddTargetResponse) GetJSON401() *ReauthenticationChallenge {
+	return r.JSON401
+}
+
+// GetBody returns the raw response body bytes
+func (r ServiceAccountTokensAddTargetResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ServiceAccountTokensAddTargetResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ServiceAccountTokensAddTargetResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ServiceAccountTokensAddTargetResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ServiceAccountTokensRemoveTargetResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ServiceAccountToken
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ServiceAccountTokensRemoveTargetResponse) GetJSON200() *ServiceAccountToken {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r ServiceAccountTokensRemoveTargetResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ServiceAccountTokensRemoveTargetResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ServiceAccountTokensRemoveTargetResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ServiceAccountTokensRemoveTargetResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ServiceAccountTokensRotateResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *DedicatedUserTokenCreated
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *ReauthenticationChallenge
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r ServiceAccountTokensRotateResponse) GetJSON201() *DedicatedUserTokenCreated {
+	return r.JSON201
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ServiceAccountTokensRotateResponse) GetJSON401() *ReauthenticationChallenge {
+	return r.JSON401
+}
+
+// GetBody returns the raw response body bytes
+func (r ServiceAccountTokensRotateResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ServiceAccountTokensRotateResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ServiceAccountTokensRotateResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ServiceAccountTokensRotateResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 // ServiceSettingsListResponse200Headers the declared response headers of an HTTP 200 response for ServiceSettingsList
 type ServiceSettingsListResponse200Headers struct {
 	XResultCount *int
@@ -707896,6 +709138,144 @@ func (c *ClientWithResponses) ScienceSubDomainsUpdateWithResponse(ctx context.Co
 		return nil, err
 	}
 	return ParseScienceSubDomainsUpdateResponse(rsp)
+}
+
+// ServiceAccountTokensListWithResponse performs a GET /api/service-account-tokens/ (the `ServiceAccountTokensList` operationId) request.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) ServiceAccountTokensListWithResponse(ctx context.Context, params *ServiceAccountTokensListParams, reqEditors ...RequestEditorFn) (*ServiceAccountTokensListResponse, error) {
+	rsp, err := c.ServiceAccountTokensList(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseServiceAccountTokensListResponse(rsp)
+}
+
+// ServiceAccountTokensCountWithResponse performs a HEAD /api/service-account-tokens/ (the `ServiceAccountTokensCount` operationId) request.
+//
+// Get number of items in the collection matching the request parameters.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) ServiceAccountTokensCountWithResponse(ctx context.Context, params *ServiceAccountTokensCountParams, reqEditors ...RequestEditorFn) (*ServiceAccountTokensCountResponse, error) {
+	rsp, err := c.ServiceAccountTokensCount(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseServiceAccountTokensCountResponse(rsp)
+}
+
+// ServiceAccountTokensDestroyWithResponse Revoke a service account's token
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /api/service-account-tokens/{uuid}/ (the `ServiceAccountTokensDestroy` operationId).
+func (c *ClientWithResponses) ServiceAccountTokensDestroyWithResponse(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*ServiceAccountTokensDestroyResponse, error) {
+	rsp, err := c.ServiceAccountTokensDestroy(ctx, uuid, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseServiceAccountTokensDestroyResponse(rsp)
+}
+
+// ServiceAccountTokensRetrieveWithResponse performs a GET /api/service-account-tokens/{uuid}/ (the `ServiceAccountTokensRetrieve` operationId) request.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) ServiceAccountTokensRetrieveWithResponse(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*ServiceAccountTokensRetrieveResponse, error) {
+	rsp, err := c.ServiceAccountTokensRetrieve(ctx, uuid, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseServiceAccountTokensRetrieveResponse(rsp)
+}
+
+// ServiceAccountTokensAddTargetWithBodyWithResponse Let a service account's token serve another target
+//
+// Give the service account the template's role on the target (an
+// offering's manager, for a site agent) and bind its token there too.
+// The secret does not change. The template's required scopes, and those
+// of every optional feature the token carries, must be granted there; it
+// widens the token, so it needs re-authentication.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/service-account-tokens/{uuid}/add_target/ (the `ServiceAccountTokensAddTarget` operationId).
+func (c *ClientWithResponses) ServiceAccountTokensAddTargetWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, params *ServiceAccountTokensAddTargetParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ServiceAccountTokensAddTargetResponse, error) {
+	rsp, err := c.ServiceAccountTokensAddTargetWithBody(ctx, uuid, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseServiceAccountTokensAddTargetResponse(rsp)
+}
+
+// ServiceAccountTokensAddTargetWithResponse Let a service account's token serve another target
+//
+// Give the service account the template's role on the target (an
+// offering's manager, for a site agent) and bind its token there too.
+// The secret does not change. The template's required scopes, and those
+// of every optional feature the token carries, must be granted there; it
+// widens the token, so it needs re-authentication.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/service-account-tokens/{uuid}/add_target/ (the `ServiceAccountTokensAddTarget` operationId).
+func (c *ClientWithResponses) ServiceAccountTokensAddTargetWithResponse(ctx context.Context, uuid openapi_types.UUID, params *ServiceAccountTokensAddTargetParams, body ServiceAccountTokensAddTargetJSONRequestBody, reqEditors ...RequestEditorFn) (*ServiceAccountTokensAddTargetResponse, error) {
+	rsp, err := c.ServiceAccountTokensAddTarget(ctx, uuid, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseServiceAccountTokensAddTargetResponse(rsp)
+}
+
+// ServiceAccountTokensRemoveTargetWithBodyWithResponse Stop a service account's token serving a target
+//
+// Unbind the token from the target, and take the template's role
+// there from the service account unless another of its active tokens is
+// still bound there. The last binding cannot be removed: a token with
+// none is unrestricted.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/service-account-tokens/{uuid}/remove_target/ (the `ServiceAccountTokensRemoveTarget` operationId).
+func (c *ClientWithResponses) ServiceAccountTokensRemoveTargetWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ServiceAccountTokensRemoveTargetResponse, error) {
+	rsp, err := c.ServiceAccountTokensRemoveTargetWithBody(ctx, uuid, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseServiceAccountTokensRemoveTargetResponse(rsp)
+}
+
+// ServiceAccountTokensRemoveTargetWithResponse Stop a service account's token serving a target
+//
+// Unbind the token from the target, and take the template's role
+// there from the service account unless another of its active tokens is
+// still bound there. The last binding cannot be removed: a token with
+// none is unrestricted.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/service-account-tokens/{uuid}/remove_target/ (the `ServiceAccountTokensRemoveTarget` operationId).
+func (c *ClientWithResponses) ServiceAccountTokensRemoveTargetWithResponse(ctx context.Context, uuid openapi_types.UUID, body ServiceAccountTokensRemoveTargetJSONRequestBody, reqEditors ...RequestEditorFn) (*ServiceAccountTokensRemoveTargetResponse, error) {
+	rsp, err := c.ServiceAccountTokensRemoveTarget(ctx, uuid, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseServiceAccountTokensRemoveTargetResponse(rsp)
+}
+
+// ServiceAccountTokensRotateWithResponse Rotate a service account's token
+//
+// Revoke the token and issue a new one for the same service account,
+// with the same scopes, bindings, networks and expiry.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/service-account-tokens/{uuid}/rotate/ (the `ServiceAccountTokensRotate` operationId).
+func (c *ClientWithResponses) ServiceAccountTokensRotateWithResponse(ctx context.Context, uuid openapi_types.UUID, params *ServiceAccountTokensRotateParams, reqEditors ...RequestEditorFn) (*ServiceAccountTokensRotateResponse, error) {
+	rsp, err := c.ServiceAccountTokensRotate(ctx, uuid, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseServiceAccountTokensRotateResponse(rsp)
 }
 
 // ServiceSettingsListWithResponse performs a GET /api/service-settings/ (the `ServiceSettingsList` operationId) request.
@@ -789649,6 +791029,195 @@ func ParseScienceSubDomainsUpdateResponse(rsp *http.Response) (*ScienceSubDomain
 			return nil, err
 		}
 		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseServiceAccountTokensListResponse parses an HTTP response from a ServiceAccountTokensListWithResponse call
+func ParseServiceAccountTokensListResponse(rsp *http.Response) (*ServiceAccountTokensListResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ServiceAccountTokensListResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest []ServiceAccountToken
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 200:
+		var headers ServiceAccountTokensListResponse200Headers
+		if values := rsp.Header.Values("x-result-count"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "x-result-count", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XResultCount = &value
+		}
+		response.Headers200 = &headers
+	}
+
+	return response, nil
+}
+
+// ParseServiceAccountTokensCountResponse parses an HTTP response from a ServiceAccountTokensCountWithResponse call
+func ParseServiceAccountTokensCountResponse(rsp *http.Response) (*ServiceAccountTokensCountResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ServiceAccountTokensCountResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParseServiceAccountTokensDestroyResponse parses an HTTP response from a ServiceAccountTokensDestroyWithResponse call
+func ParseServiceAccountTokensDestroyResponse(rsp *http.Response) (*ServiceAccountTokensDestroyResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ServiceAccountTokensDestroyResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParseServiceAccountTokensRetrieveResponse parses an HTTP response from a ServiceAccountTokensRetrieveWithResponse call
+func ParseServiceAccountTokensRetrieveResponse(rsp *http.Response) (*ServiceAccountTokensRetrieveResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ServiceAccountTokensRetrieveResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ServiceAccountToken
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseServiceAccountTokensAddTargetResponse parses an HTTP response from a ServiceAccountTokensAddTargetWithResponse call
+func ParseServiceAccountTokensAddTargetResponse(rsp *http.Response) (*ServiceAccountTokensAddTargetResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ServiceAccountTokensAddTargetResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ServiceAccountToken
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ReauthenticationChallenge
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseServiceAccountTokensRemoveTargetResponse parses an HTTP response from a ServiceAccountTokensRemoveTargetWithResponse call
+func ParseServiceAccountTokensRemoveTargetResponse(rsp *http.Response) (*ServiceAccountTokensRemoveTargetResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ServiceAccountTokensRemoveTargetResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ServiceAccountToken
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseServiceAccountTokensRotateResponse parses an HTTP response from a ServiceAccountTokensRotateWithResponse call
+func ParseServiceAccountTokensRotateResponse(rsp *http.Response) (*ServiceAccountTokensRotateResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ServiceAccountTokensRotateResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest DedicatedUserTokenCreated
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ReauthenticationChallenge
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
 
 	}
 
