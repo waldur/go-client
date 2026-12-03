@@ -37788,6 +37788,8 @@ type ConstanceSettings struct {
 	SITENAME                                         *string                                                          `json:"SITE_NAME,omitempty"`
 	SITEPHONE                                        *string                                                          `json:"SITE_PHONE,omitempty"`
 	SLURMMONITORALLOWEDAPIURLS                       *string                                                          `json:"SLURM_MONITOR_ALLOWED_API_URLS,omitempty"`
+	SLURMPOLICYCOMMANDHISTORYMAXPERRESOURCE          *int                                                             `json:"SLURM_POLICY_COMMAND_HISTORY_MAX_PER_RESOURCE,omitempty"`
+	SLURMPOLICYCOMMANDHISTORYRETENTIONDAYS           *int                                                             `json:"SLURM_POLICY_COMMAND_HISTORY_RETENTION_DAYS,omitempty"`
 	SLURMPOLICYEVALUATIONLOGRETENTIONDAYS            *int                                                             `json:"SLURM_POLICY_EVALUATION_LOG_RETENTION_DAYS,omitempty"`
 	SMAXAFFECTEDRESOURCEFIELD                        *string                                                          `json:"SMAX_AFFECTED_RESOURCE_FIELD,omitempty"`
 	SMAXAPIURL                                       *string                                                          `json:"SMAX_API_URL,omitempty"`
@@ -38251,6 +38253,8 @@ type ConstanceSettingsRequest struct {
 	SITENAME                                         *string                                                                 `json:"SITE_NAME,omitempty"`
 	SITEPHONE                                        *string                                                                 `json:"SITE_PHONE,omitempty"`
 	SLURMMONITORALLOWEDAPIURLS                       *string                                                                 `json:"SLURM_MONITOR_ALLOWED_API_URLS,omitempty"`
+	SLURMPOLICYCOMMANDHISTORYMAXPERRESOURCE          *int                                                                    `json:"SLURM_POLICY_COMMAND_HISTORY_MAX_PER_RESOURCE,omitempty"`
+	SLURMPOLICYCOMMANDHISTORYRETENTIONDAYS           *int                                                                    `json:"SLURM_POLICY_COMMAND_HISTORY_RETENTION_DAYS,omitempty"`
 	SLURMPOLICYEVALUATIONLOGRETENTIONDAYS            *int                                                                    `json:"SLURM_POLICY_EVALUATION_LOG_RETENTION_DAYS,omitempty"`
 	SMAXAFFECTEDRESOURCEFIELD                        *string                                                                 `json:"SMAX_AFFECTED_RESOURCE_FIELD,omitempty"`
 	SMAXAPIURL                                       *string                                                                 `json:"SMAX_API_URL,omitempty"`
@@ -38714,6 +38718,8 @@ type ConstanceSettingsRequestForm struct {
 	SITENAME                                         *string                                                                     `json:"SITE_NAME,omitempty"`
 	SITEPHONE                                        *string                                                                     `json:"SITE_PHONE,omitempty"`
 	SLURMMONITORALLOWEDAPIURLS                       *string                                                                     `json:"SLURM_MONITOR_ALLOWED_API_URLS,omitempty"`
+	SLURMPOLICYCOMMANDHISTORYMAXPERRESOURCE          *int                                                                        `json:"SLURM_POLICY_COMMAND_HISTORY_MAX_PER_RESOURCE,omitempty"`
+	SLURMPOLICYCOMMANDHISTORYRETENTIONDAYS           *int                                                                        `json:"SLURM_POLICY_COMMAND_HISTORY_RETENTION_DAYS,omitempty"`
 	SLURMPOLICYEVALUATIONLOGRETENTIONDAYS            *int                                                                        `json:"SLURM_POLICY_EVALUATION_LOG_RETENTION_DAYS,omitempty"`
 	SMAXAFFECTEDRESOURCEFIELD                        *string                                                                     `json:"SMAX_AFFECTED_RESOURCE_FIELD,omitempty"`
 	SMAXAPIURL                                       *string                                                                     `json:"SMAX_API_URL,omitempty"`
@@ -39177,6 +39183,8 @@ type ConstanceSettingsRequestMultipart struct {
 	SITENAME                                         *string                                                                          `json:"SITE_NAME,omitempty"`
 	SITEPHONE                                        *string                                                                          `json:"SITE_PHONE,omitempty"`
 	SLURMMONITORALLOWEDAPIURLS                       *string                                                                          `json:"SLURM_MONITOR_ALLOWED_API_URLS,omitempty"`
+	SLURMPOLICYCOMMANDHISTORYMAXPERRESOURCE          *int                                                                             `json:"SLURM_POLICY_COMMAND_HISTORY_MAX_PER_RESOURCE,omitempty"`
+	SLURMPOLICYCOMMANDHISTORYRETENTIONDAYS           *int                                                                             `json:"SLURM_POLICY_COMMAND_HISTORY_RETENTION_DAYS,omitempty"`
 	SLURMPOLICYEVALUATIONLOGRETENTIONDAYS            *int                                                                             `json:"SLURM_POLICY_EVALUATION_LOG_RETENTION_DAYS,omitempty"`
 	SMAXAFFECTEDRESOURCEFIELD                        *string                                                                          `json:"SMAX_AFFECTED_RESOURCE_FIELD,omitempty"`
 	SMAXAPIURL                                       *string                                                                          `json:"SMAX_API_URL,omitempty"`
@@ -48185,7 +48193,7 @@ type MergedPluginOptions struct {
 	// SlurmMonitorClusterName Name of the cluster in slurm-monitor (Sonar's cluster name).
 	SlurmMonitorClusterName *string `json:"slurm_monitor_cluster_name,omitempty"`
 
-	// SlurmPeriodicPolicyEnabled Enable SLURM periodic usage policy configuration. When enabled, allows configuring QoS-based threshold enforcement, carryover logic, and fairshare decay for site-agent managed SLURM offerings.
+	// SlurmPeriodicPolicyEnabled Enable SLURM periodic usage policy configuration. When enabled, allows configuring QoS-based threshold enforcement, carryover logic, and raw usage resets for site-agent managed SLURM offerings.
 	SlurmPeriodicPolicyEnabled *bool `json:"slurm_periodic_policy_enabled,omitempty"`
 
 	// SnapshotSizeLimitGb Default limit for snapshot size in GB
@@ -48613,7 +48621,7 @@ type MergedPluginOptionsRequest struct {
 	// SlurmMonitorClusterName Name of the cluster in slurm-monitor (Sonar's cluster name).
 	SlurmMonitorClusterName *string `json:"slurm_monitor_cluster_name,omitempty"`
 
-	// SlurmPeriodicPolicyEnabled Enable SLURM periodic usage policy configuration. When enabled, allows configuring QoS-based threshold enforcement, carryover logic, and fairshare decay for site-agent managed SLURM offerings.
+	// SlurmPeriodicPolicyEnabled Enable SLURM periodic usage policy configuration. When enabled, allows configuring QoS-based threshold enforcement, carryover logic, and raw usage resets for site-agent managed SLURM offerings.
 	SlurmPeriodicPolicyEnabled *bool `json:"slurm_periodic_policy_enabled,omitempty"`
 
 	// SnapshotSizeLimitGb Default limit for snapshot size in GB
