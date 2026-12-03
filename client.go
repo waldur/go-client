@@ -17848,6 +17848,7 @@ const (
 	OptionFieldTypeEnumK8sClusterConfig                 OptionFieldTypeEnum = "k8s_cluster_config"
 	OptionFieldTypeEnumK8sEgressRules                   OptionFieldTypeEnum = "k8s_egress_rules"
 	OptionFieldTypeEnumMoney                            OptionFieldTypeEnum = "money"
+	OptionFieldTypeEnumResourceReference                OptionFieldTypeEnum = "resource_reference"
 	OptionFieldTypeEnumSecret                           OptionFieldTypeEnum = "secret"
 	OptionFieldTypeEnumSelectMultipleOpenstackInstances OptionFieldTypeEnum = "select_multiple_openstack_instances"
 	OptionFieldTypeEnumSelectMultipleOpenstackTenants   OptionFieldTypeEnum = "select_multiple_openstack_tenants"
@@ -17889,6 +17890,8 @@ func (e OptionFieldTypeEnum) Valid() bool {
 	case OptionFieldTypeEnumK8sEgressRules:
 		return true
 	case OptionFieldTypeEnumMoney:
+		return true
+	case OptionFieldTypeEnumResourceReference:
 		return true
 	case OptionFieldTypeEnumSecret:
 		return true
@@ -24277,6 +24280,51 @@ func (e ResourceProjectsLimitPolicyEnum) Valid() bool {
 	case ResourceProjectsLimitPolicyEnumNone:
 		return true
 	case ResourceProjectsLimitPolicyEnumPerProject:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ResourceReferenceScopeEnum.
+const (
+	ResourceReferenceScopeEnumOrganization ResourceReferenceScopeEnum = "organization"
+	ResourceReferenceScopeEnumProject      ResourceReferenceScopeEnum = "project"
+)
+
+// Valid indicates whether the value is a known member of the ResourceReferenceScopeEnum enum.
+func (e ResourceReferenceScopeEnum) Valid() bool {
+	switch e {
+	case ResourceReferenceScopeEnumOrganization:
+		return true
+	case ResourceReferenceScopeEnumProject:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ResourceReferenceStateEnum.
+const (
+	ResourceReferenceStateEnumCreating    ResourceReferenceStateEnum = "Creating"
+	ResourceReferenceStateEnumErred       ResourceReferenceStateEnum = "Erred"
+	ResourceReferenceStateEnumOK          ResourceReferenceStateEnum = "OK"
+	ResourceReferenceStateEnumTerminating ResourceReferenceStateEnum = "Terminating"
+	ResourceReferenceStateEnumUpdating    ResourceReferenceStateEnum = "Updating"
+)
+
+// Valid indicates whether the value is a known member of the ResourceReferenceStateEnum enum.
+func (e ResourceReferenceStateEnum) Valid() bool {
+	switch e {
+	case ResourceReferenceStateEnumCreating:
+		return true
+	case ResourceReferenceStateEnumErred:
+		return true
+	case ResourceReferenceStateEnumOK:
+		return true
+	case ResourceReferenceStateEnumTerminating:
+		return true
+	case ResourceReferenceStateEnumUpdating:
 		return true
 	default:
 		return false
@@ -55921,9 +55969,12 @@ type OptionField struct {
 	Pattern *string `json:"pattern,omitempty"`
 
 	// PatternError Error shown when the value does not match the pattern.
-	PatternError        *string              `json:"pattern_error,omitempty"`
-	Required            *bool                `json:"required,omitempty"`
-	StorageFolderConfig *StorageFolderConfig `json:"storage_folder_config,omitempty"`
+	PatternError *string `json:"pattern_error,omitempty"`
+	Required     *bool   `json:"required,omitempty"`
+
+	// ResourceReferenceConfig For a resource_reference input: which resources it accepts.
+	ResourceReferenceConfig *ResourceReferenceConfig `json:"resource_reference_config,omitempty"`
+	StorageFolderConfig     *StorageFolderConfig     `json:"storage_folder_config,omitempty"`
 
 	// Transform Rewrite the value before it is stored: add a prefix or suffix, or change its case. Only for string and text options. The pattern is checked against the value the user typed. A value that already carries the prefix or suffix does not get it twice.
 	Transform *OptionTransform    `json:"transform,omitempty"`
@@ -55966,9 +56017,12 @@ type OptionFieldRequest struct {
 	Pattern *string `json:"pattern,omitempty"`
 
 	// PatternError Error shown when the value does not match the pattern.
-	PatternError        *string                     `json:"pattern_error,omitempty"`
-	Required            *bool                       `json:"required,omitempty"`
-	StorageFolderConfig *StorageFolderConfigRequest `json:"storage_folder_config,omitempty"`
+	PatternError *string `json:"pattern_error,omitempty"`
+	Required     *bool   `json:"required,omitempty"`
+
+	// ResourceReferenceConfig For a resource_reference input: which resources it accepts.
+	ResourceReferenceConfig *ResourceReferenceConfigRequest `json:"resource_reference_config,omitempty"`
+	StorageFolderConfig     *StorageFolderConfigRequest     `json:"storage_folder_config,omitempty"`
 
 	// Transform Rewrite the value before it is stored: add a prefix or suffix, or change its case. Only for string and text options. The pattern is checked against the value the user typed. A value that already carries the prefix or suffix does not get it twice.
 	Transform *OptionTransformRequest `json:"transform,omitempty"`
@@ -68126,6 +68180,48 @@ type ResourceReallocateTargetRequest struct {
 	AllocatedLimits map[string]float64 `json:"allocated_limits"`
 	ResourceUuid    openapi_types.UUID `json:"resource_uuid"`
 }
+
+// ResourceReferenceConfig defines model for ResourceReferenceConfig.
+type ResourceReferenceConfig struct {
+	// AllowedStates Resource states that count. OK when omitted.
+	AllowedStates *[]ResourceReferenceStateEnum `json:"allowed_states,omitempty"`
+
+	// MaxCount Most resources to select. 1 when omitted.
+	MaxCount *int `json:"max_count,omitempty"`
+
+	// MinCount Fewest resources to select when any is selected.
+	MinCount *int `json:"min_count,omitempty"`
+
+	// OfferingUuids Offerings whose resources may be referred to; the provider's own.
+	OfferingUuids []openapi_types.UUID `json:"offering_uuids"`
+
+	// Scope Where the resources must be: the order's project, or any project of the ordering organization.
+	Scope *ResourceReferenceScopeEnum `json:"scope,omitempty"`
+}
+
+// ResourceReferenceConfigRequest defines model for ResourceReferenceConfigRequest.
+type ResourceReferenceConfigRequest struct {
+	// AllowedStates Resource states that count. OK when omitted.
+	AllowedStates *[]ResourceReferenceStateEnum `json:"allowed_states,omitempty"`
+
+	// MaxCount Most resources to select. 1 when omitted.
+	MaxCount *int `json:"max_count,omitempty"`
+
+	// MinCount Fewest resources to select when any is selected.
+	MinCount *int `json:"min_count,omitempty"`
+
+	// OfferingUuids Offerings whose resources may be referred to; the provider's own.
+	OfferingUuids []openapi_types.UUID `json:"offering_uuids"`
+
+	// Scope Where the resources must be: the order's project, or any project of the ordering organization.
+	Scope *ResourceReferenceScopeEnum `json:"scope,omitempty"`
+}
+
+// ResourceReferenceScopeEnum defines model for ResourceReferenceScopeEnum.
+type ResourceReferenceScopeEnum string
+
+// ResourceReferenceStateEnum defines model for ResourceReferenceStateEnum.
+type ResourceReferenceStateEnum string
 
 // ResourceRenewRequest defines model for ResourceRenewRequest.
 type ResourceRenewRequest struct {
