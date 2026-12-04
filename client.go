@@ -136377,6 +136377,8 @@ type ClientInterface interface {
 	EventsStatsCount(ctx context.Context, params *EventsStatsCountParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EventsList performs a GET /api/events/ (the `EventsList` operationId) request.
+	//
+	// Events, newest first. The total in `X-Result-Count` is exact up to 10,000. Past that it is 10,000, the `last` link in the `Link` header carries `capped="true"`, and pages beyond it are not served: narrow the filter to reach the rest, for example by period with `created_from` / `created_to` (Unix seconds; `created_to` is exclusive).
 	EventsList(ctx context.Context, params *EventsListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EventsCount performs a HEAD /api/events/ (the `EventsCount` operationId) request.
@@ -170291,6 +170293,8 @@ func (c *Client) EventsStatsCount(ctx context.Context, params *EventsStatsCountP
 }
 
 // EventsList performs a GET /api/events/ (the `EventsList` operationId) request.
+//
+// Events, newest first. The total in `X-Result-Count` is exact up to 10,000. Past that it is 10,000, the `last` link in the `Link` header carries `capped="true"`, and pages beyond it are not served: narrow the filter to reach the rest, for example by period with `created_from` / `created_to` (Unix seconds; `created_to` is exclusive).
 func (c *Client) EventsList(ctx context.Context, params *EventsListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewEventsListRequest(c.Server, params)
 	if err != nil {
@@ -495559,6 +495563,8 @@ type ClientWithResponsesInterface interface {
 
 	// EventsListWithResponse performs a GET /api/events/ (the `EventsList` operationId) request.
 	//
+	// Events, newest first. The total in `X-Result-Count` is exact up to 10,000. Past that it is 10,000, the `last` link in the `Link` header carries `capped="true"`, and pages beyond it are not served: narrow the filter to reach the rest, for example by period with `created_from` / `created_to` (Unix seconds; `created_to` is exclusive).
+	//
 	// Returns a wrapper object for the known response body format(s).
 	EventsListWithResponse(ctx context.Context, params *EventsListParams, reqEditors ...RequestEditorFn) (*EventsListResponse, error)
 
@@ -664976,6 +664982,8 @@ func (c *ClientWithResponses) EventsStatsCountWithResponse(ctx context.Context, 
 }
 
 // EventsListWithResponse performs a GET /api/events/ (the `EventsList` operationId) request.
+//
+// Events, newest first. The total in `X-Result-Count` is exact up to 10,000. Past that it is 10,000, the `last` link in the `Link` header carries `capped="true"`, and pages beyond it are not served: narrow the filter to reach the rest, for example by period with `created_from` / `created_to` (Unix seconds; `created_to` is exclusive).
 //
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) EventsListWithResponse(ctx context.Context, params *EventsListParams, reqEditors ...RequestEditorFn) (*EventsListResponse, error) {
