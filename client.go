@@ -27636,6 +27636,7 @@ const (
 	UserMeFieldEnumJobTitle                      UserMeFieldEnum = "job_title"
 	UserMeFieldEnumLastName                      UserMeFieldEnum = "last_name"
 	UserMeFieldEnumManagedIsds                   UserMeFieldEnum = "managed_isds"
+	UserMeFieldEnumMicroAppConfig                UserMeFieldEnum = "micro_app_config"
 	UserMeFieldEnumMicroApps                     UserMeFieldEnum = "micro_apps"
 	UserMeFieldEnumNationalities                 UserMeFieldEnum = "nationalities"
 	UserMeFieldEnumNationality                   UserMeFieldEnum = "nationality"
@@ -27748,6 +27749,8 @@ func (e UserMeFieldEnum) Valid() bool {
 	case UserMeFieldEnumLastName:
 		return true
 	case UserMeFieldEnumManagedIsds:
+		return true
+	case UserMeFieldEnumMicroAppConfig:
 		return true
 	case UserMeFieldEnumMicroApps:
 		return true
@@ -49210,7 +49213,9 @@ type MicroAppModeEnum string
 
 // MicroAppSetting defines model for MicroAppSetting.
 type MicroAppSetting struct {
-	Created *time.Time `json:"created,omitempty"`
+	// Config Values for the settings the app declares, such as the offerings it works with. A setting left out takes the app's default.
+	Config  *map[string]interface{} `json:"config,omitempty"`
+	Created *time.Time              `json:"created,omitempty"`
 
 	// FeatureKey The feature_key of the rules that pick this app's audience.
 	FeatureKey *string           `json:"feature_key,omitempty"`
@@ -49226,7 +49231,9 @@ type MicroAppSetting struct {
 
 // MicroAppSettingRequest defines model for MicroAppSettingRequest.
 type MicroAppSettingRequest struct {
-	Mode *MicroAppModeEnum `json:"mode,omitempty"`
+	// Config Values for the settings the app declares, such as the offerings it works with. A setting left out takes the app's default.
+	Config *map[string]interface{} `json:"config,omitempty"`
+	Mode   *MicroAppModeEnum       `json:"mode,omitempty"`
 
 	// Name The app's directory under apps/ and its path under the portal.
 	Name string `json:"name"`
@@ -58344,7 +58351,9 @@ type PatchedMetricGoalRequest struct {
 
 // PatchedMicroAppSettingRequest defines model for PatchedMicroAppSettingRequest.
 type PatchedMicroAppSettingRequest struct {
-	Mode *MicroAppModeEnum `json:"mode,omitempty"`
+	// Config Values for the settings the app declares, such as the offerings it works with. A setting left out takes the app's default.
+	Config *map[string]interface{} `json:"config,omitempty"`
+	Mode   *MicroAppModeEnum       `json:"mode,omitempty"`
 
 	// Name The app's directory under apps/ and its path under the portal.
 	Name *string `json:"name,omitempty"`
@@ -74386,6 +74395,9 @@ type UserMe struct {
 	JobTitle    *string   `json:"job_title,omitempty"`
 	LastName    *string   `json:"last_name,omitempty"`
 	ManagedIsds *[]string `json:"managed_isds,omitempty"`
+
+	// MicroAppConfig The operator's values for the settings of each micro-app this user may open, by app; a setting left out takes the app's default.
+	MicroAppConfig *map[string]map[string]interface{} `json:"micro_app_config,omitempty"`
 
 	// MicroApps Whether each micro-app with an operator setting is offered to this user. An app that is absent has no setting and follows the user.show_micro_apps feature.
 	MicroApps     *map[string]bool `json:"micro_apps,omitempty"`
