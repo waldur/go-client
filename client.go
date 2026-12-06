@@ -3469,6 +3469,27 @@ func (e CidrIpVersionEnum) Valid() bool {
 	}
 }
 
+// Defines values for CodesEnum.
+const (
+	MemberAccessRestricted CodesEnum = "member_access_restricted"
+	NoBackendId            CodesEnum = "no_backend_id"
+	NotSynced              CodesEnum = "not_synced"
+)
+
+// Valid indicates whether the value is a known member of the CodesEnum enum.
+func (e CodesEnum) Valid() bool {
+	switch e {
+	case MemberAccessRestricted:
+		return true
+	case NoBackendId:
+		return true
+	case NotSynced:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for CoiTypeEnum.
 const (
 	COAUTHOLD     CoiTypeEnum = "COAUTH_OLD"
@@ -13084,6 +13105,24 @@ func (e MinimalConsumptionLogicEnum) Valid() bool {
 	}
 }
 
+// Defines values for MissingOfferingUserKindEnum.
+const (
+	MissingOfferingUserKindEnumMissing           MissingOfferingUserKindEnum = "missing"
+	MissingOfferingUserKindEnumWaitingForConsent MissingOfferingUserKindEnum = "waiting_for_consent"
+)
+
+// Valid indicates whether the value is a known member of the MissingOfferingUserKindEnum enum.
+func (e MissingOfferingUserKindEnum) Valid() bool {
+	switch e {
+	case MissingOfferingUserKindEnumMissing:
+		return true
+	case MissingOfferingUserKindEnumWaitingForConsent:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for MissingUsagePolicyEnum.
 const (
 	MissingUsagePolicyEnumNone  MissingUsagePolicyEnum = "none"
@@ -14071,6 +14110,27 @@ func (e OfferingGroupFieldEnum) Valid() bool {
 	}
 }
 
+// Defines values for OfferingLevelWarningCodeEnum.
+const (
+	AgentDisconnected     OfferingLevelWarningCodeEnum = "agent_disconnected"
+	UsernamesDisabled     OfferingLevelWarningCodeEnum = "usernames_disabled"
+	UsernamesNotGenerated OfferingLevelWarningCodeEnum = "usernames_not_generated"
+)
+
+// Valid indicates whether the value is a known member of the OfferingLevelWarningCodeEnum enum.
+func (e OfferingLevelWarningCodeEnum) Valid() bool {
+	switch e {
+	case AgentDisconnected:
+		return true
+	case UsernamesDisabled:
+		return true
+	case UsernamesNotGenerated:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for OfferingMergeAreaEnum.
 const (
 	OfferingMergeAreaEnumAccountsAndAccess     OfferingMergeAreaEnum = "accounts_and_access"
@@ -14478,6 +14538,7 @@ const (
 	OfferingUserFieldEnumUserUuid                       OfferingUserFieldEnum = "user_uuid"
 	OfferingUserFieldEnumUsername                       OfferingUserFieldEnum = "username"
 	OfferingUserFieldEnumUuid                           OfferingUserFieldEnum = "uuid"
+	OfferingUserFieldEnumWarnings                       OfferingUserFieldEnum = "warnings"
 )
 
 // Valid indicates whether the value is a known member of the OfferingUserFieldEnum enum.
@@ -14602,6 +14663,8 @@ func (e OfferingUserFieldEnum) Valid() bool {
 	case OfferingUserFieldEnumUsername:
 		return true
 	case OfferingUserFieldEnumUuid:
+		return true
+	case OfferingUserFieldEnumWarnings:
 		return true
 	default:
 		return false
@@ -29629,6 +29692,51 @@ func (e WALDURSUPPORTACTIVEBACKENDTYPEEnum) Valid() bool {
 	}
 }
 
+// Defines values for WarningsEnum.
+const (
+	WarningsEnumError              WarningsEnum = "error"
+	WarningsEnumErrorWithoutReason WarningsEnum = "error_without_reason"
+	WarningsEnumMissingPosixIds    WarningsEnum = "missing_posix_ids"
+	WarningsEnumNoUsername         WarningsEnum = "no_username"
+	WarningsEnumNotProviderBacked  WarningsEnum = "not_provider_backed"
+	WarningsEnumRestricted         WarningsEnum = "restricted"
+	WarningsEnumStuckCreating      WarningsEnum = "stuck_creating"
+	WarningsEnumStuckDeleting      WarningsEnum = "stuck_deleting"
+	WarningsEnumStuckValidation    WarningsEnum = "stuck_validation"
+	WarningsEnumUsernameConflict   WarningsEnum = "username_conflict"
+	WarningsEnumWithoutAccess      WarningsEnum = "without_access"
+)
+
+// Valid indicates whether the value is a known member of the WarningsEnum enum.
+func (e WarningsEnum) Valid() bool {
+	switch e {
+	case WarningsEnumError:
+		return true
+	case WarningsEnumErrorWithoutReason:
+		return true
+	case WarningsEnumMissingPosixIds:
+		return true
+	case WarningsEnumNoUsername:
+		return true
+	case WarningsEnumNotProviderBacked:
+		return true
+	case WarningsEnumRestricted:
+		return true
+	case WarningsEnumStuckCreating:
+		return true
+	case WarningsEnumStuckDeleting:
+		return true
+	case WarningsEnumStuckValidation:
+		return true
+	case WarningsEnumUsernameConflict:
+		return true
+	case WarningsEnumWithoutAccess:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for WebHookContentTypeEnum.
 const (
 	Form WebHookContentTypeEnum = "form"
@@ -30216,6 +30324,12 @@ type AccessorUser struct {
 	FullName string             `json:"full_name"`
 	Username string             `json:"username"`
 	Uuid     openapi_types.UUID `json:"uuid"`
+}
+
+// AccountCreationFailure defines model for AccountCreationFailure.
+type AccountCreationFailure struct {
+	Created time.Time `json:"created"`
+	Reason  string    `json:"reason"`
 }
 
 // AccountExample defines model for AccountExample.
@@ -36776,6 +36890,9 @@ type ClusterSecurityGroupRequest struct {
 	Rules []RancherClusterSecurityGroupRuleRequest `json:"rules"`
 }
 
+// CodesEnum defines model for CodesEnum.
+type CodesEnum string
+
 // CoiTypeEnum defines model for CoiTypeEnum.
 type CoiTypeEnum string
 
@@ -37711,6 +37828,7 @@ type ConstanceSettings struct {
 	NOTIFYABOUTRESOURCECHANGE                        *bool                                                            `json:"NOTIFY_ABOUT_RESOURCE_CHANGE,omitempty"`
 	NOTIFYSTAFFABOUTAPPROVALS                        *bool                                                            `json:"NOTIFY_STAFF_ABOUT_APPROVALS,omitempty"`
 	OFFERINGLOGOPLACEHOLDER                          *string                                                          `json:"OFFERING_LOGO_PLACEHOLDER,omitempty"`
+	OFFERINGUSERSTUCKAFTERHOURS                      *int                                                             `json:"OFFERING_USER_STUCK_AFTER_HOURS,omitempty"`
 	OIDCACCESSTOKENENABLED                           *bool                                                            `json:"OIDC_ACCESS_TOKEN_ENABLED,omitempty"`
 	OIDCALLOWEDUSEREMAILPATTERNS                     *[]string                                                        `json:"OIDC_ALLOWED_USER_EMAIL_PATTERNS,omitempty"`
 	OIDCAUTHURL                                      *string                                                          `json:"OIDC_AUTH_URL,omitempty"`
@@ -38176,6 +38294,7 @@ type ConstanceSettingsRequest struct {
 	NOTIFYABOUTRESOURCECHANGE                        *bool                                                                   `json:"NOTIFY_ABOUT_RESOURCE_CHANGE,omitempty"`
 	NOTIFYSTAFFABOUTAPPROVALS                        *bool                                                                   `json:"NOTIFY_STAFF_ABOUT_APPROVALS,omitempty"`
 	OFFERINGLOGOPLACEHOLDER                          *openapi_types.File                                                     `json:"OFFERING_LOGO_PLACEHOLDER,omitempty"`
+	OFFERINGUSERSTUCKAFTERHOURS                      *int                                                                    `json:"OFFERING_USER_STUCK_AFTER_HOURS,omitempty"`
 	OIDCACCESSTOKENENABLED                           *bool                                                                   `json:"OIDC_ACCESS_TOKEN_ENABLED,omitempty"`
 	OIDCALLOWEDUSEREMAILPATTERNS                     *[]string                                                               `json:"OIDC_ALLOWED_USER_EMAIL_PATTERNS,omitempty"`
 	OIDCAUTHURL                                      *string                                                                 `json:"OIDC_AUTH_URL,omitempty"`
@@ -38641,6 +38760,7 @@ type ConstanceSettingsRequestForm struct {
 	NOTIFYABOUTRESOURCECHANGE                        *bool                                                                       `json:"NOTIFY_ABOUT_RESOURCE_CHANGE,omitempty"`
 	NOTIFYSTAFFABOUTAPPROVALS                        *bool                                                                       `json:"NOTIFY_STAFF_ABOUT_APPROVALS,omitempty"`
 	OFFERINGLOGOPLACEHOLDER                          *openapi_types.File                                                         `json:"OFFERING_LOGO_PLACEHOLDER,omitempty"`
+	OFFERINGUSERSTUCKAFTERHOURS                      *int                                                                        `json:"OFFERING_USER_STUCK_AFTER_HOURS,omitempty"`
 	OIDCACCESSTOKENENABLED                           *bool                                                                       `json:"OIDC_ACCESS_TOKEN_ENABLED,omitempty"`
 	OIDCALLOWEDUSEREMAILPATTERNS                     *[]string                                                                   `json:"OIDC_ALLOWED_USER_EMAIL_PATTERNS,omitempty"`
 	OIDCAUTHURL                                      *string                                                                     `json:"OIDC_AUTH_URL,omitempty"`
@@ -39106,6 +39226,7 @@ type ConstanceSettingsRequestMultipart struct {
 	NOTIFYABOUTRESOURCECHANGE                        *bool                                                                            `json:"NOTIFY_ABOUT_RESOURCE_CHANGE,omitempty"`
 	NOTIFYSTAFFABOUTAPPROVALS                        *bool                                                                            `json:"NOTIFY_STAFF_ABOUT_APPROVALS,omitempty"`
 	OFFERINGLOGOPLACEHOLDER                          *openapi_types.File                                                              `json:"OFFERING_LOGO_PLACEHOLDER,omitempty"`
+	OFFERINGUSERSTUCKAFTERHOURS                      *int                                                                             `json:"OFFERING_USER_STUCK_AFTER_HOURS,omitempty"`
 	OIDCACCESSTOKENENABLED                           *bool                                                                            `json:"OIDC_ACCESS_TOKEN_ENABLED,omitempty"`
 	OIDCALLOWEDUSEREMAILPATTERNS                     *[]string                                                                        `json:"OIDC_ALLOWED_USER_EMAIL_PATTERNS,omitempty"`
 	OIDCAUTHURL                                      *string                                                                          `json:"OIDC_AUTH_URL,omitempty"`
@@ -49307,6 +49428,29 @@ type MigrationDetails struct {
 // MinimalConsumptionLogicEnum defines model for MinimalConsumptionLogicEnum.
 type MinimalConsumptionLogicEnum string
 
+// MissingOfferingUser defines model for MissingOfferingUser.
+type MissingOfferingUser struct {
+	// Kind missing: Waldur should have created the account. waiting_for_consent: the user has not accepted the offering's terms of service, which the account waits for.
+	Kind MissingOfferingUserKindEnum `json:"kind"`
+
+	// LastFailure The latest reported failure to create the account, if any.
+	LastFailure *AccountCreationFailure `json:"last_failure"`
+	Projects    []WarningProject        `json:"projects"`
+
+	// UserEmail Present when the offering exposes emails to its provider and the user is not waiting for consent.
+	UserEmail *openapi_types.Email `json:"user_email,omitempty"`
+
+	// UserFullName Present when the offering exposes full names to its provider and the user is not waiting for consent.
+	UserFullName *string `json:"user_full_name,omitempty"`
+
+	// UserUsername Present when the offering exposes usernames to its provider.
+	UserUsername *string            `json:"user_username,omitempty"`
+	UserUuid     openapi_types.UUID `json:"user_uuid"`
+}
+
+// MissingOfferingUserKindEnum defines model for MissingOfferingUserKindEnum.
+type MissingOfferingUserKindEnum string
+
 // MissingUsagePolicyEnum defines model for MissingUsagePolicyEnum.
 type MissingUsagePolicyEnum string
 
@@ -51267,6 +51411,18 @@ type OfferingIntegrationUpdateRequest struct {
 	ServiceAttributes  *map[string]interface{}     `json:"service_attributes,omitempty"`
 }
 
+// OfferingLevelWarning defines model for OfferingLevelWarning.
+type OfferingLevelWarning struct {
+	// Code usernames_not_generated: the username policy is service_provider and accounts have waited longer than OFFERING_USER_STUCK_AFTER_HOURS for the provider, or its site agent, to set their usernames. usernames_disabled: the policy is service_provider but service_provider_can_create_offering_user is off, so the site agent generates no usernames and skips membership sync. agent_disconnected: a site agent integration of the offering has stopped reporting.
+	Code OfferingLevelWarningCodeEnum `json:"code"`
+
+	// Count Accounts waiting for a username, members left without an account, or disconnected integrations.
+	Count int `json:"count"`
+}
+
+// OfferingLevelWarningCodeEnum defines model for OfferingLevelWarningCodeEnum.
+type OfferingLevelWarningCodeEnum string
+
 // OfferingLocationUpdateRequest defines model for OfferingLocationUpdateRequest.
 type OfferingLocationUpdateRequest struct {
 	Latitude  float64 `json:"latitude"`
@@ -52630,6 +52786,9 @@ type OfferingUser struct {
 	UserUuid     *openapi_types.UUID `json:"user_uuid,omitempty"`
 	Username     *string             `json:"username,omitempty"`
 	Uuid         *openapi_types.UUID `json:"uuid,omitempty"`
+
+	// Warnings What needs the service provider's attention about this account. Shown to staff, support and the offering's service provider; empty for everyone else.
+	Warnings *[]WarningsEnum `json:"warnings,omitempty"`
 }
 
 // OfferingUser_UserGender User's gender (male, female, or unknown)
@@ -52831,6 +52990,32 @@ type OfferingUserUpdateRuntimeStateRequest struct {
 
 	// ServiceProviderCommentUrl Optional URL with additional information for the user.
 	ServiceProviderCommentUrl *string `json:"service_provider_comment_url,omitempty"`
+}
+
+// OfferingUserWarningCounts defines model for OfferingUserWarningCounts.
+type OfferingUserWarningCounts struct {
+	Error              int `json:"error"`
+	ErrorWithoutReason int `json:"error_without_reason"`
+	MissingPosixIds    int `json:"missing_posix_ids"`
+	NoUsername         int `json:"no_username"`
+	NotProviderBacked  int `json:"not_provider_backed"`
+	Restricted         int `json:"restricted"`
+	StuckCreating      int `json:"stuck_creating"`
+	StuckDeleting      int `json:"stuck_deleting"`
+	StuckValidation    int `json:"stuck_validation"`
+	UsernameConflict   int `json:"username_conflict"`
+	WithoutAccess      int `json:"without_access"`
+}
+
+// OfferingUserWarnings defines model for OfferingUserWarnings.
+type OfferingUserWarnings struct {
+	AccountWarnings OfferingUserWarningCounts `json:"account_warnings"`
+
+	// HiddenIncompleteProfile Accounts hidden from service providers because profile completeness is enforced and their user's profile is incomplete.
+	HiddenIncompleteProfile int                    `json:"hidden_incomplete_profile"`
+	MissingAccounts         []MissingOfferingUser  `json:"missing_accounts"`
+	OfferingWarnings        []OfferingLevelWarning `json:"offering_warnings"`
+	Resources               []ResourceWarning      `json:"resources"`
 }
 
 // OidcEndpoints defines model for OidcEndpoints.
@@ -68543,6 +68728,16 @@ type ResourceUsageByOrgType struct {
 	Usage string `json:"usage"`
 }
 
+// ResourceWarning defines model for ResourceWarning.
+type ResourceWarning struct {
+	// Codes no_backend_id: the site agent leaves the resource out of membership sync. member_access_restricted: members are given no access. not_synced: the site agent has run membership sync on the offering, but not on this resource within the threshold.
+	Codes        []CodesEnum        `json:"codes"`
+	ProjectName  string             `json:"project_name"`
+	ProjectUuid  openapi_types.UUID `json:"project_uuid"`
+	ResourceName string             `json:"resource_name"`
+	ResourceUuid openapi_types.UUID `json:"resource_uuid"`
+}
+
 // ResourcesGeographySummary defines model for ResourcesGeographySummary.
 type ResourcesGeographySummary struct {
 	// CountriesCount Number of countries with active resources
@@ -75481,6 +75676,15 @@ type WaldurResourceForLinking struct {
 	State        string             `json:"state"`
 	Uuid         openapi_types.UUID `json:"uuid"`
 }
+
+// WarningProject defines model for WarningProject.
+type WarningProject struct {
+	Name string             `json:"name"`
+	Uuid openapi_types.UUID `json:"uuid"`
+}
+
+// WarningsEnum defines model for WarningsEnum.
+type WarningsEnum string
 
 // WebHook defines model for WebHook.
 type WebHook struct {
@@ -83987,6 +84191,10 @@ type MarketplaceOfferingUsersListParams struct {
 
 	// Username Username
 	Username *string `form:"username,omitempty" json:"username,omitempty"`
+
+	// Warning Has any of these warnings
+	//
+	Warning *[]WarningsEnum `form:"warning,omitempty" json:"warning,omitempty"`
 }
 
 // MarketplaceOfferingUsersCountParams defines parameters for MarketplaceOfferingUsersCount.
@@ -84064,6 +84272,10 @@ type MarketplaceOfferingUsersCountParams struct {
 
 	// Username Username
 	Username *string `form:"username,omitempty" json:"username,omitempty"`
+
+	// Warning Has any of these warnings
+	//
+	Warning *[]WarningsEnum `form:"warning,omitempty" json:"warning,omitempty"`
 }
 
 // MarketplaceOfferingUsersFacetsListParams defines parameters for MarketplaceOfferingUsersFacetsList.
@@ -84144,6 +84356,10 @@ type MarketplaceOfferingUsersFacetsListParams struct {
 
 	// Username Username
 	Username *string `form:"username,omitempty" json:"username,omitempty"`
+
+	// Warning Has any of these warnings
+	//
+	Warning *[]WarningsEnum `form:"warning,omitempty" json:"warning,omitempty"`
 }
 
 // MarketplaceOfferingUsersPosixIdentitiesListParams defines parameters for MarketplaceOfferingUsersPosixIdentitiesList.
@@ -84219,6 +84435,10 @@ type MarketplaceOfferingUsersPosixIdentitiesListParams struct {
 
 	// Username Username
 	Username *string `form:"username,omitempty" json:"username,omitempty"`
+
+	// Warning Has any of these warnings
+	//
+	Warning *[]WarningsEnum `form:"warning,omitempty" json:"warning,omitempty"`
 }
 
 // MarketplaceOfferingUsersPosixIdentitiesCountParams defines parameters for MarketplaceOfferingUsersPosixIdentitiesCount.
@@ -84294,6 +84514,10 @@ type MarketplaceOfferingUsersPosixIdentitiesCountParams struct {
 
 	// Username Username
 	Username *string `form:"username,omitempty" json:"username,omitempty"`
+
+	// Warning Has any of these warnings
+	//
+	Warning *[]WarningsEnum `form:"warning,omitempty" json:"warning,omitempty"`
 }
 
 // MarketplaceOfferingUsersRetrieveParams defines parameters for MarketplaceOfferingUsersRetrieve.
@@ -84382,6 +84606,10 @@ type MarketplaceOfferingUsersPosixAllocationsListParams struct {
 
 	// Username Username
 	Username *string `form:"username,omitempty" json:"username,omitempty"`
+
+	// Warning Has any of these warnings
+	//
+	Warning *[]WarningsEnum `form:"warning,omitempty" json:"warning,omitempty"`
 }
 
 // MarketplaceOfferingUsersPosixGroupsListParams defines parameters for MarketplaceOfferingUsersPosixGroupsList.
@@ -84459,6 +84687,10 @@ type MarketplaceOfferingUsersPosixGroupsListParams struct {
 
 	// Username Username
 	Username *string `form:"username,omitempty" json:"username,omitempty"`
+
+	// Warning Has any of these warnings
+	//
+	Warning *[]WarningsEnum `form:"warning,omitempty" json:"warning,omitempty"`
 }
 
 // MarketplaceOfferingUsersSubmitAnswersJSONBody defines parameters for MarketplaceOfferingUsersSubmitAnswers.
@@ -142108,6 +142340,13 @@ type ClientInterface interface {
 	// Corresponds with POST /api/marketplace-provider-offerings/{uuid}/move_offering/ (the `MarketplaceProviderOfferingsMoveOffering` operationId).
 	MarketplaceProviderOfferingsMoveOffering(ctx context.Context, uuid openapi_types.UUID, body MarketplaceProviderOfferingsMoveOfferingJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// MarketplaceProviderOfferingsOfferingUserWarningsRetrieve Warnings about an offering's accounts
+	//
+	// What needs the service provider's attention about the offering's accounts: how many carry each account warning, members expected to hold an account who have none, accounts hidden by profile completeness, offering-level warnings and resources the site agent does not sync.
+	//
+	// Corresponds with GET /api/marketplace-provider-offerings/{uuid}/offering_user_warnings/ (the `MarketplaceProviderOfferingsOfferingUserWarningsRetrieve` operationId).
+	MarketplaceProviderOfferingsOfferingUserWarningsRetrieve(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// MarketplaceProviderOfferingsOrderFlowDescriptionRetrieve Describe how orders for the offering move from placement to done
 	//
 	// For one kind of order and one kind of orderer: the steps an order goes through, who acts at each, the rules that decide whether a review step runs and the settings each rule reads. Review steps are decided by the same rules that route real orders. A fact that depends on the order, such as an attached purchase order, is drawn as a branch. With `with_stats`, how many of the offering's orders are in each state and how long each step has taken.
@@ -185036,6 +185275,23 @@ func (c *Client) MarketplaceProviderOfferingsMoveOfferingWithBody(ctx context.Co
 // Corresponds with POST /api/marketplace-provider-offerings/{uuid}/move_offering/ (the `MarketplaceProviderOfferingsMoveOffering` operationId).
 func (c *Client) MarketplaceProviderOfferingsMoveOffering(ctx context.Context, uuid openapi_types.UUID, body MarketplaceProviderOfferingsMoveOfferingJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewMarketplaceProviderOfferingsMoveOfferingRequest(c.Server, uuid, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// MarketplaceProviderOfferingsOfferingUserWarningsRetrieve Warnings about an offering's accounts
+//
+// What needs the service provider's attention about the offering's accounts: how many carry each account warning, members expected to hold an account who have none, accounts hidden by profile completeness, offering-level warnings and resources the site agent does not sync.
+//
+// Corresponds with GET /api/marketplace-provider-offerings/{uuid}/offering_user_warnings/ (the `MarketplaceProviderOfferingsOfferingUserWarningsRetrieve` operationId).
+func (c *Client) MarketplaceProviderOfferingsOfferingUserWarningsRetrieve(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewMarketplaceProviderOfferingsOfferingUserWarningsRetrieveRequest(c.Server, uuid)
 	if err != nil {
 		return nil, err
 	}
@@ -303048,6 +303304,18 @@ func NewMarketplaceOfferingUsersListRequest(server string, params *MarketplaceOf
 
 		}
 
+		if params.Warning != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "warning", *params.Warning, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if encoded := queryValues.Encode(); encoded != "" {
 			rawQueryFragments = append(rawQueryFragments, encoded)
 		}
@@ -303381,6 +303649,18 @@ func NewMarketplaceOfferingUsersCountRequest(server string, params *MarketplaceO
 		if params.Username != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "username", *params.Username, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Warning != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "warning", *params.Warning, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -303784,6 +304064,18 @@ func NewMarketplaceOfferingUsersFacetsListRequest(server string, params *Marketp
 
 		}
 
+		if params.Warning != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "warning", *params.Warning, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if encoded := queryValues.Encode(); encoded != "" {
 			rawQueryFragments = append(rawQueryFragments, encoded)
 		}
@@ -304122,6 +304414,18 @@ func NewMarketplaceOfferingUsersPosixIdentitiesListRequest(server string, params
 
 		}
 
+		if params.Warning != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "warning", *params.Warning, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if encoded := queryValues.Encode(); encoded != "" {
 			rawQueryFragments = append(rawQueryFragments, encoded)
 		}
@@ -304451,6 +304755,18 @@ func NewMarketplaceOfferingUsersPosixIdentitiesCountRequest(server string, param
 		if params.Username != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "username", *params.Username, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Warning != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "warning", *params.Warning, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -305283,6 +305599,18 @@ func NewMarketplaceOfferingUsersPosixAllocationsListRequest(server string, uuid 
 
 		}
 
+		if params.Warning != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "warning", *params.Warning, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if encoded := queryValues.Encode(); encoded != "" {
 			rawQueryFragments = append(rawQueryFragments, encoded)
 		}
@@ -305623,6 +305951,18 @@ func NewMarketplaceOfferingUsersPosixGroupsListRequest(server string, uuid opena
 		if params.Username != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "username", *params.Username, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Warning != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "warning", *params.Warning, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -324260,6 +324600,40 @@ func NewMarketplaceProviderOfferingsMoveOfferingRequestWithBody(server string, u
 	}
 
 	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewMarketplaceProviderOfferingsOfferingUserWarningsRetrieveRequest constructs an http.Request for the MarketplaceProviderOfferingsOfferingUserWarningsRetrieve method
+func NewMarketplaceProviderOfferingsOfferingUserWarningsRetrieveRequest(server string, uuid openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/marketplace-provider-offerings/%s/offering_user_warnings/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
 
 	return req, nil
 }
@@ -502439,6 +502813,15 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /api/marketplace-provider-offerings/{uuid}/move_offering/ (the `MarketplaceProviderOfferingsMoveOffering` operationId).
 	MarketplaceProviderOfferingsMoveOfferingWithResponse(ctx context.Context, uuid openapi_types.UUID, body MarketplaceProviderOfferingsMoveOfferingJSONRequestBody, reqEditors ...RequestEditorFn) (*MarketplaceProviderOfferingsMoveOfferingResponse, error)
 
+	// MarketplaceProviderOfferingsOfferingUserWarningsRetrieveWithResponse Warnings about an offering's accounts
+	//
+	// What needs the service provider's attention about the offering's accounts: how many carry each account warning, members expected to hold an account who have none, accounts hidden by profile completeness, offering-level warnings and resources the site agent does not sync.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/marketplace-provider-offerings/{uuid}/offering_user_warnings/ (the `MarketplaceProviderOfferingsOfferingUserWarningsRetrieve` operationId).
+	MarketplaceProviderOfferingsOfferingUserWarningsRetrieveWithResponse(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*MarketplaceProviderOfferingsOfferingUserWarningsRetrieveResponse, error)
+
 	// MarketplaceProviderOfferingsOrderFlowDescriptionRetrieveWithResponse Describe how orders for the offering move from placement to done
 	//
 	// For one kind of order and one kind of orderer: the steps an order goes through, who acts at each, the rules that decide whether a review step runs and the settings each rule reads. Review steps are decided by the same rules that route real orders. A fact that depends on the order, such as an attached purchase order, is drawn as a branch. With `with_stats`, how many of the offering's orders are in each state and how long each step has taken.
@@ -572025,6 +572408,47 @@ func (r MarketplaceProviderOfferingsMoveOfferingResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r MarketplaceProviderOfferingsMoveOfferingResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type MarketplaceProviderOfferingsOfferingUserWarningsRetrieveResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *OfferingUserWarnings
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r MarketplaceProviderOfferingsOfferingUserWarningsRetrieveResponse) GetJSON200() *OfferingUserWarnings {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r MarketplaceProviderOfferingsOfferingUserWarningsRetrieveResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r MarketplaceProviderOfferingsOfferingUserWarningsRetrieveResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r MarketplaceProviderOfferingsOfferingUserWarningsRetrieveResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r MarketplaceProviderOfferingsOfferingUserWarningsRetrieveResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -677261,6 +677685,21 @@ func (c *ClientWithResponses) MarketplaceProviderOfferingsMoveOfferingWithRespon
 	return ParseMarketplaceProviderOfferingsMoveOfferingResponse(rsp)
 }
 
+// MarketplaceProviderOfferingsOfferingUserWarningsRetrieveWithResponse Warnings about an offering's accounts
+//
+// What needs the service provider's attention about the offering's accounts: how many carry each account warning, members expected to hold an account who have none, accounts hidden by profile completeness, offering-level warnings and resources the site agent does not sync.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/marketplace-provider-offerings/{uuid}/offering_user_warnings/ (the `MarketplaceProviderOfferingsOfferingUserWarningsRetrieve` operationId).
+func (c *ClientWithResponses) MarketplaceProviderOfferingsOfferingUserWarningsRetrieveWithResponse(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*MarketplaceProviderOfferingsOfferingUserWarningsRetrieveResponse, error) {
+	rsp, err := c.MarketplaceProviderOfferingsOfferingUserWarningsRetrieve(ctx, uuid, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseMarketplaceProviderOfferingsOfferingUserWarningsRetrieveResponse(rsp)
+}
+
 // MarketplaceProviderOfferingsOrderFlowDescriptionRetrieveWithResponse Describe how orders for the offering move from placement to done
 //
 // For one kind of order and one kind of orderer: the steps an order goes through, who acts at each, the rules that decide whether a review step runs and the settings each rule reads. Review steps are decided by the same rules that route real orders. A fact that depends on the order, such as an attached purchase order, is drawn as a branch. With `with_stats`, how many of the offering's orders are in each state and how long each step has taken.
@@ -745763,6 +746202,32 @@ func ParseMarketplaceProviderOfferingsMoveOfferingResponse(rsp *http.Response) (
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest PublicOfferingDetails
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseMarketplaceProviderOfferingsOfferingUserWarningsRetrieveResponse parses an HTTP response from a MarketplaceProviderOfferingsOfferingUserWarningsRetrieveWithResponse call
+func ParseMarketplaceProviderOfferingsOfferingUserWarningsRetrieveResponse(rsp *http.Response) (*MarketplaceProviderOfferingsOfferingUserWarningsRetrieveResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &MarketplaceProviderOfferingsOfferingUserWarningsRetrieveResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest OfferingUserWarnings
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
