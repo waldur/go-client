@@ -11970,19 +11970,22 @@ func (e LimitPeriodEnum) Valid() bool {
 
 // Defines values for LimitTypeEnum.
 const (
-	GrpTRES     LimitTypeEnum = "GrpTRES"
-	GrpTRESMins LimitTypeEnum = "GrpTRESMins"
-	MaxTRESMins LimitTypeEnum = "MaxTRESMins"
+	LimitTypeEnumGrpTRES     LimitTypeEnum = "GrpTRES"
+	LimitTypeEnumGrpTRESMins LimitTypeEnum = "GrpTRESMins"
+	LimitTypeEnumMaxTRESMins LimitTypeEnum = "MaxTRESMins"
+	LimitTypeEnumNone        LimitTypeEnum = "none"
 )
 
 // Valid indicates whether the value is a known member of the LimitTypeEnum enum.
 func (e LimitTypeEnum) Valid() bool {
 	switch e {
-	case GrpTRES:
+	case LimitTypeEnumGrpTRES:
 		return true
-	case GrpTRESMins:
+	case LimitTypeEnumGrpTRESMins:
 		return true
-	case MaxTRESMins:
+	case LimitTypeEnumMaxTRESMins:
+		return true
+	case LimitTypeEnumNone:
 		return true
 	default:
 		return false
@@ -60345,7 +60348,7 @@ type PatchedSlurmPeriodicUsagePolicyRequest struct {
 	// GraceRatio Grace period ratio (0.2 = 20% overconsumption allowed)
 	GraceRatio *float64 `json:"grace_ratio,omitempty"`
 
-	// LimitType SLURM limit type to apply
+	// LimitType SLURM limit type the periodic sync writes. With 'none' it writes no TRES limit; fairshare, raw usage reset and QoS actions still apply, and SLURM still enforces the limit the site agent sets when a resource is created or its limits change, without grace or carryover.
 	LimitType *LimitTypeEnum `json:"limit_type,omitempty"`
 
 	// Options Fields for saving actions extra data. Keys are name of actions.
@@ -71888,7 +71891,7 @@ type SlurmPeriodicUsagePolicy struct {
 	GraceRatio *float64 `json:"grace_ratio,omitempty"`
 	HasFired   *bool    `json:"has_fired,omitempty"`
 
-	// LimitType SLURM limit type to apply
+	// LimitType SLURM limit type the periodic sync writes. With 'none' it writes no TRES limit; fairshare, raw usage reset and QoS actions still apply, and SLURM still enforces the limit the site agent sets when a resource is created or its limits change, without grace or carryover.
 	LimitType *LimitTypeEnum `json:"limit_type,omitempty"`
 
 	// Options Fields for saving actions extra data. Keys are name of actions.
@@ -71935,7 +71938,7 @@ type SlurmPeriodicUsagePolicyRequest struct {
 	// GraceRatio Grace period ratio (0.2 = 20% overconsumption allowed)
 	GraceRatio *float64 `json:"grace_ratio,omitempty"`
 
-	// LimitType SLURM limit type to apply
+	// LimitType SLURM limit type the periodic sync writes. With 'none' it writes no TRES limit; fairshare, raw usage reset and QoS actions still apply, and SLURM still enforces the limit the site agent sets when a resource is created or its limits change, without grace or carryover.
 	LimitType *LimitTypeEnum `json:"limit_type,omitempty"`
 
 	// Options Fields for saving actions extra data. Keys are name of actions.
@@ -72080,6 +72083,9 @@ type SlurmPolicyPreviewRequestRequest struct {
 
 	// GraceRatio Grace ratio for overconsumption allowance (0.2 = 20%)
 	GraceRatio *float64 `json:"grace_ratio,omitempty"`
+
+	// LimitType SLURM limit type the command preview uses; 'none' previews no limit command. Defaults to the limit type of the offering's saved policy, else GrpTRESMins.
+	LimitType *LimitTypeEnum `json:"limit_type,omitempty"`
 
 	// PreviousUsage Usage from the previous period
 	PreviousUsage *float64 `json:"previous_usage,omitempty"`
