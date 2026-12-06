@@ -3609,6 +3609,9 @@ const (
 	ComponentUsageFieldEnumName               ComponentUsageFieldEnum = "name"
 	ComponentUsageFieldEnumOfferingName       ComponentUsageFieldEnum = "offering_name"
 	ComponentUsageFieldEnumOfferingUuid       ComponentUsageFieldEnum = "offering_uuid"
+	ComponentUsageFieldEnumPlanName           ComponentUsageFieldEnum = "plan_name"
+	ComponentUsageFieldEnumPlanPeriodUuid     ComponentUsageFieldEnum = "plan_period_uuid"
+	ComponentUsageFieldEnumPlanUuid           ComponentUsageFieldEnum = "plan_uuid"
 	ComponentUsageFieldEnumProjectName        ComponentUsageFieldEnum = "project_name"
 	ComponentUsageFieldEnumProjectUuid        ComponentUsageFieldEnum = "project_uuid"
 	ComponentUsageFieldEnumRecurring          ComponentUsageFieldEnum = "recurring"
@@ -3645,6 +3648,12 @@ func (e ComponentUsageFieldEnum) Valid() bool {
 	case ComponentUsageFieldEnumOfferingName:
 		return true
 	case ComponentUsageFieldEnumOfferingUuid:
+		return true
+	case ComponentUsageFieldEnumPlanName:
+		return true
+	case ComponentUsageFieldEnumPlanPeriodUuid:
+		return true
+	case ComponentUsageFieldEnumPlanUuid:
 		return true
 	case ComponentUsageFieldEnumProjectName:
 		return true
@@ -27637,6 +27646,7 @@ const (
 	UserMeFieldEnumLastName                      UserMeFieldEnum = "last_name"
 	UserMeFieldEnumManagedIsds                   UserMeFieldEnum = "managed_isds"
 	UserMeFieldEnumMicroAppConfig                UserMeFieldEnum = "micro_app_config"
+	UserMeFieldEnumMicroAppFeedback              UserMeFieldEnum = "micro_app_feedback"
 	UserMeFieldEnumMicroApps                     UserMeFieldEnum = "micro_apps"
 	UserMeFieldEnumNationalities                 UserMeFieldEnum = "nationalities"
 	UserMeFieldEnumNationality                   UserMeFieldEnum = "nationality"
@@ -27751,6 +27761,8 @@ func (e UserMeFieldEnum) Valid() bool {
 	case UserMeFieldEnumManagedIsds:
 		return true
 	case UserMeFieldEnumMicroAppConfig:
+		return true
+	case UserMeFieldEnumMicroAppFeedback:
 		return true
 	case UserMeFieldEnumMicroApps:
 		return true
@@ -37104,8 +37116,17 @@ type ComponentUsage struct {
 	Name         *string             `json:"name,omitempty"`
 	OfferingName *string             `json:"offering_name,omitempty"`
 	OfferingUuid *openapi_types.UUID `json:"offering_uuid,omitempty"`
-	ProjectName  *string             `json:"project_name,omitempty"`
-	ProjectUuid  *string             `json:"project_uuid,omitempty"`
+
+	// PlanName Name of the plan this usage is billed under.
+	PlanName *string `json:"plan_name,omitempty"`
+
+	// PlanPeriodUuid Plan period this usage is billed under.
+	PlanPeriodUuid *openapi_types.UUID `json:"plan_period_uuid,omitempty"`
+
+	// PlanUuid Plan this usage is billed under.
+	PlanUuid    *openapi_types.UUID `json:"plan_uuid,omitempty"`
+	ProjectName *string             `json:"project_name,omitempty"`
+	ProjectUuid *string             `json:"project_uuid,omitempty"`
 
 	// Recurring Deprecated, use missing_usage_policy instead. True when the reported value is reused every month until changed.
 	Recurring    *bool               `json:"recurring,omitempty"`
@@ -49218,9 +49239,12 @@ type MicroAppSetting struct {
 	Created *time.Time              `json:"created,omitempty"`
 
 	// FeatureKey The feature_key of the rules that pick this app's audience.
-	FeatureKey *string           `json:"feature_key,omitempty"`
-	Mode       *MicroAppModeEnum `json:"mode,omitempty"`
-	Modified   *time.Time        `json:"modified,omitempty"`
+	FeatureKey *string `json:"feature_key,omitempty"`
+
+	// FeedbackEnabled Whether the app offers its users the feedback launcher, when an open feedback collector targets them.
+	FeedbackEnabled *bool             `json:"feedback_enabled,omitempty"`
+	Mode            *MicroAppModeEnum `json:"mode,omitempty"`
+	Modified        *time.Time        `json:"modified,omitempty"`
 
 	// Name The app's directory under apps/ and its path under the portal.
 	Name       string              `json:"name"`
@@ -49233,7 +49257,10 @@ type MicroAppSetting struct {
 type MicroAppSettingRequest struct {
 	// Config Values for the settings the app declares, such as the offerings it works with. A setting left out takes the app's default.
 	Config *map[string]interface{} `json:"config,omitempty"`
-	Mode   *MicroAppModeEnum       `json:"mode,omitempty"`
+
+	// FeedbackEnabled Whether the app offers its users the feedback launcher, when an open feedback collector targets them.
+	FeedbackEnabled *bool             `json:"feedback_enabled,omitempty"`
+	Mode            *MicroAppModeEnum `json:"mode,omitempty"`
 
 	// Name The app's directory under apps/ and its path under the portal.
 	Name string `json:"name"`
@@ -58353,7 +58380,10 @@ type PatchedMetricGoalRequest struct {
 type PatchedMicroAppSettingRequest struct {
 	// Config Values for the settings the app declares, such as the offerings it works with. A setting left out takes the app's default.
 	Config *map[string]interface{} `json:"config,omitempty"`
-	Mode   *MicroAppModeEnum       `json:"mode,omitempty"`
+
+	// FeedbackEnabled Whether the app offers its users the feedback launcher, when an open feedback collector targets them.
+	FeedbackEnabled *bool             `json:"feedback_enabled,omitempty"`
+	Mode            *MicroAppModeEnum `json:"mode,omitempty"`
 
 	// Name The app's directory under apps/ and its path under the portal.
 	Name *string `json:"name,omitempty"`
@@ -74399,6 +74429,9 @@ type UserMe struct {
 	// MicroAppConfig The operator's values for the settings of each micro-app this user may open, by app; a setting left out takes the app's default.
 	MicroAppConfig *map[string]map[string]interface{} `json:"micro_app_config,omitempty"`
 
+	// MicroAppFeedback The micro-apps this user may open that collect feedback.
+	MicroAppFeedback *[]string `json:"micro_app_feedback,omitempty"`
+
 	// MicroApps Whether each micro-app with an operator setting is offered to this user. An app that is absent has no setting and follows the user.show_micro_apps feature.
 	MicroApps     *map[string]bool `json:"micro_apps,omitempty"`
 	Nationalities *[]string        `json:"nationalities,omitempty"`
@@ -80806,6 +80839,7 @@ type FeedbackReportsListParams struct {
 	CreatedBefore *openapi_types.Date `form:"created_before,omitempty" json:"created_before,omitempty"`
 	CustomerUuid  *openapi_types.UUID `form:"customer_uuid,omitempty" json:"customer_uuid,omitempty"`
 	HasScreenshot *bool               `form:"has_screenshot,omitempty" json:"has_screenshot,omitempty"`
+	MicroApp      *string             `form:"micro_app,omitempty" json:"micro_app,omitempty"`
 
 	// O Ordering
 	//
@@ -80832,6 +80866,7 @@ type FeedbackReportsCountParams struct {
 	CreatedBefore *openapi_types.Date `form:"created_before,omitempty" json:"created_before,omitempty"`
 	CustomerUuid  *openapi_types.UUID `form:"customer_uuid,omitempty" json:"customer_uuid,omitempty"`
 	HasScreenshot *bool               `form:"has_screenshot,omitempty" json:"has_screenshot,omitempty"`
+	MicroApp      *string             `form:"micro_app,omitempty" json:"micro_app,omitempty"`
 
 	// O Ordering
 	//
@@ -272045,6 +272080,18 @@ func NewFeedbackReportsListRequest(server string, params *FeedbackReportsListPar
 
 		}
 
+		if params.MicroApp != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "micro_app", *params.MicroApp, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.O != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", false, "o", *params.O, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
@@ -272258,6 +272305,18 @@ func NewFeedbackReportsCountRequest(server string, params *FeedbackReportsCountP
 		if params.HasScreenshot != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "has_screenshot", *params.HasScreenshot, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.MicroApp != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "micro_app", *params.MicroApp, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
