@@ -6881,6 +6881,8 @@ const (
 	EventMetadataResponseEventGroupsOpenstackSubnetImported                          EventMetadataResponseEventGroups = "openstack_subnet_imported"
 	EventMetadataResponseEventGroupsOpenstackSubnetPulled                            EventMetadataResponseEventGroups = "openstack_subnet_pulled"
 	EventMetadataResponseEventGroupsOpenstackSubnetUpdated                           EventMetadataResponseEventGroups = "openstack_subnet_updated"
+	EventMetadataResponseEventGroupsOpenstackTenantFederatedRoleGranted              EventMetadataResponseEventGroups = "openstack_tenant_federated_role_granted"
+	EventMetadataResponseEventGroupsOpenstackTenantFederatedRoleRevoked              EventMetadataResponseEventGroups = "openstack_tenant_federated_role_revoked"
 	EventMetadataResponseEventGroupsOpenstackTenantQuotaLimitUpdated                 EventMetadataResponseEventGroups = "openstack_tenant_quota_limit_updated"
 	EventMetadataResponseEventGroupsPasskeyAuthenticationFailed                      EventMetadataResponseEventGroups = "passkey_authentication_failed"
 	EventMetadataResponseEventGroupsPasskeyAuthenticationSucceeded                   EventMetadataResponseEventGroups = "passkey_authentication_succeeded"
@@ -7630,6 +7632,10 @@ func (e EventMetadataResponseEventGroups) Valid() bool {
 	case EventMetadataResponseEventGroupsOpenstackSubnetPulled:
 		return true
 	case EventMetadataResponseEventGroupsOpenstackSubnetUpdated:
+		return true
+	case EventMetadataResponseEventGroupsOpenstackTenantFederatedRoleGranted:
+		return true
+	case EventMetadataResponseEventGroupsOpenstackTenantFederatedRoleRevoked:
 		return true
 	case EventMetadataResponseEventGroupsOpenstackTenantQuotaLimitUpdated:
 		return true
@@ -8384,6 +8390,8 @@ const (
 	EventTypesEnumOpenstackSubnetImported                          EventTypesEnum = "openstack_subnet_imported"
 	EventTypesEnumOpenstackSubnetPulled                            EventTypesEnum = "openstack_subnet_pulled"
 	EventTypesEnumOpenstackSubnetUpdated                           EventTypesEnum = "openstack_subnet_updated"
+	EventTypesEnumOpenstackTenantFederatedRoleGranted              EventTypesEnum = "openstack_tenant_federated_role_granted"
+	EventTypesEnumOpenstackTenantFederatedRoleRevoked              EventTypesEnum = "openstack_tenant_federated_role_revoked"
 	EventTypesEnumOpenstackTenantQuotaLimitUpdated                 EventTypesEnum = "openstack_tenant_quota_limit_updated"
 	EventTypesEnumPasskeyAuthenticationFailed                      EventTypesEnum = "passkey_authentication_failed"
 	EventTypesEnumPasskeyAuthenticationSucceeded                   EventTypesEnum = "passkey_authentication_succeeded"
@@ -9133,6 +9141,10 @@ func (e EventTypesEnum) Valid() bool {
 	case EventTypesEnumOpenstackSubnetPulled:
 		return true
 	case EventTypesEnumOpenstackSubnetUpdated:
+		return true
+	case EventTypesEnumOpenstackTenantFederatedRoleGranted:
+		return true
+	case EventTypesEnumOpenstackTenantFederatedRoleRevoked:
 		return true
 	case EventTypesEnumOpenstackTenantQuotaLimitUpdated:
 		return true
@@ -21143,6 +21155,7 @@ const (
 	ProtectedCallFieldEnumFixedDurationInDays                 ProtectedCallFieldEnum = "fixed_duration_in_days"
 	ProtectedCallFieldEnumHasEligibilityRestrictions          ProtectedCallFieldEnum = "has_eligibility_restrictions"
 	ProtectedCallFieldEnumHasProposals                        ProtectedCallFieldEnum = "has_proposals"
+	ProtectedCallFieldEnumHasScoredReviews                    ProtectedCallFieldEnum = "has_scored_reviews"
 	ProtectedCallFieldEnumImage                               ProtectedCallFieldEnum = "image"
 	ProtectedCallFieldEnumManager                             ProtectedCallFieldEnum = "manager"
 	ProtectedCallFieldEnumManagerUuid                         ProtectedCallFieldEnum = "manager_uuid"
@@ -21168,6 +21181,9 @@ const (
 	ProtectedCallFieldEnumReferenceCode                       ProtectedCallFieldEnum = "reference_code"
 	ProtectedCallFieldEnumResourceTemplateSelectionMode       ProtectedCallFieldEnum = "resource_template_selection_mode"
 	ProtectedCallFieldEnumResourceTemplates                   ProtectedCallFieldEnum = "resource_templates"
+	ProtectedCallFieldEnumReviewScoreMax                      ProtectedCallFieldEnum = "review_score_max"
+	ProtectedCallFieldEnumReviewScoreMin                      ProtectedCallFieldEnum = "review_score_min"
+	ProtectedCallFieldEnumReviewScoreStep                     ProtectedCallFieldEnum = "review_score_step"
 	ProtectedCallFieldEnumReviewerEligibility                 ProtectedCallFieldEnum = "reviewer_eligibility"
 	ProtectedCallFieldEnumReviewerIdentityVisibleToSubmitters ProtectedCallFieldEnum = "reviewer_identity_visible_to_submitters"
 	ProtectedCallFieldEnumReviewsVisibleToSubmitters          ProtectedCallFieldEnum = "reviews_visible_to_submitters"
@@ -21240,6 +21256,8 @@ func (e ProtectedCallFieldEnum) Valid() bool {
 		return true
 	case ProtectedCallFieldEnumHasProposals:
 		return true
+	case ProtectedCallFieldEnumHasScoredReviews:
+		return true
 	case ProtectedCallFieldEnumImage:
 		return true
 	case ProtectedCallFieldEnumManager:
@@ -21289,6 +21307,12 @@ func (e ProtectedCallFieldEnum) Valid() bool {
 	case ProtectedCallFieldEnumResourceTemplateSelectionMode:
 		return true
 	case ProtectedCallFieldEnumResourceTemplates:
+		return true
+	case ProtectedCallFieldEnumReviewScoreMax:
+		return true
+	case ProtectedCallFieldEnumReviewScoreMin:
+		return true
+	case ProtectedCallFieldEnumReviewScoreStep:
 		return true
 	case ProtectedCallFieldEnumReviewerEligibility:
 		return true
@@ -59400,16 +59424,16 @@ type PatchedProposalReviewRequest struct {
 	CommentResourceRequests               *string `json:"comment_resource_requests,omitempty"`
 	CommentTeam                           *string `json:"comment_team,omitempty"`
 
-	// CriteriaScores Score per criterion, 1-5, keyed by criterion UUID. Writing it replaces the scores, and summary_score becomes their weighted average, rounded half up.
-	CriteriaScores *map[string]*int `json:"criteria_scores,omitempty"`
+	// CriteriaScores Score per criterion, on score_scale, keyed by criterion UUID. Writing it replaces the scores, and summary_score becomes their weighted average, rounded half up to the nearest score of the scale.
+	CriteriaScores *map[string]*float64 `json:"criteria_scores,omitempty"`
 
 	// OverrideWorkloadLimit Create the review even if this takes the reviewer above their maximum number of open assignments in the call's reviewer pool. The override is logged.
 	OverrideWorkloadLimit *bool   `json:"override_workload_limit,omitempty"`
 	SummaryPrivateComment *string `json:"summary_private_comment,omitempty"`
 	SummaryPublicComment  *string `json:"summary_public_comment,omitempty"`
 
-	// SummaryScore The review's overall score, 1-5 (0 until rated). When the step has criteria, it is their weighted average.
-	SummaryScore *int `json:"summary_score,omitempty"`
+	// SummaryScore The review's overall score, on score_scale; null until rated. When the step has criteria, it is their weighted average.
+	SummaryScore *float64 `json:"summary_score,omitempty"`
 }
 
 // PatchedProposalRunUpdateRequest defines model for PatchedProposalRunUpdateRequest.
@@ -59480,6 +59504,15 @@ type PatchedProtectedCallRequest struct {
 
 	// ResourceTemplateSelectionMode Whether a proposal may request several of the call's resource templates or at most one of them. Cannot be set to single while a draft proposal holds several resource requests.
 	ResourceTemplateSelectionMode *ResourceTemplateSelectionModeEnum `json:"resource_template_selection_mode,omitempty"`
+
+	// ReviewScoreMax The highest score of the call's review scale. Cannot be changed once a review of the call is scored.
+	ReviewScoreMax *float64 `json:"review_score_max,omitempty"`
+
+	// ReviewScoreMin The lowest score of the call's review scale. Cannot be changed once a review of the call is scored.
+	ReviewScoreMin *float64 `json:"review_score_min,omitempty"`
+
+	// ReviewScoreStep The step between two scores of the call's review scale: 1 for whole points, 0.5 for half points. It divides the range from the lowest to the highest score. Cannot be changed once a review of the call is scored.
+	ReviewScoreStep *float64 `json:"review_score_step,omitempty"`
 
 	// ReviewerEligibility Who may review for the call: checked when a reviewer is invited, accepts, is suggested or is given the call's reviewer role. Kept apart from the restrictions on applicants.
 	ReviewerEligibility *CallReviewerEligibilityRequest `json:"reviewer_eligibility,omitempty"`
@@ -59579,6 +59612,15 @@ type PatchedProtectedCallRequestForm struct {
 	// ResourceTemplateSelectionMode Whether a proposal may request several of the call's resource templates or at most one of them. Cannot be set to single while a draft proposal holds several resource requests.
 	ResourceTemplateSelectionMode *ResourceTemplateSelectionModeEnum `json:"resource_template_selection_mode,omitempty"`
 
+	// ReviewScoreMax The highest score of the call's review scale. Cannot be changed once a review of the call is scored.
+	ReviewScoreMax *float64 `json:"review_score_max,omitempty"`
+
+	// ReviewScoreMin The lowest score of the call's review scale. Cannot be changed once a review of the call is scored.
+	ReviewScoreMin *float64 `json:"review_score_min,omitempty"`
+
+	// ReviewScoreStep The step between two scores of the call's review scale: 1 for whole points, 0.5 for half points. It divides the range from the lowest to the highest score. Cannot be changed once a review of the call is scored.
+	ReviewScoreStep *float64 `json:"review_score_step,omitempty"`
+
 	// ReviewerEligibility Who may review for the call: checked when a reviewer is invited, accepts, is suggested or is given the call's reviewer role. Kept apart from the restrictions on applicants.
 	ReviewerEligibility *CallReviewerEligibilityRequest `json:"reviewer_eligibility,omitempty"`
 
@@ -59676,6 +59718,15 @@ type PatchedProtectedCallRequestMultipart struct {
 
 	// ResourceTemplateSelectionMode Whether a proposal may request several of the call's resource templates or at most one of them. Cannot be set to single while a draft proposal holds several resource requests.
 	ResourceTemplateSelectionMode *ResourceTemplateSelectionModeEnum `json:"resource_template_selection_mode,omitempty"`
+
+	// ReviewScoreMax The highest score of the call's review scale. Cannot be changed once a review of the call is scored.
+	ReviewScoreMax *float64 `json:"review_score_max,omitempty"`
+
+	// ReviewScoreMin The lowest score of the call's review scale. Cannot be changed once a review of the call is scored.
+	ReviewScoreMin *float64 `json:"review_score_min,omitempty"`
+
+	// ReviewScoreStep The step between two scores of the call's review scale: 1 for whole points, 0.5 for half points. It divides the range from the lowest to the highest score. Cannot be changed once a review of the call is scored.
+	ReviewScoreStep *float64 `json:"review_score_step,omitempty"`
 
 	// ReviewerEligibility Who may review for the call: checked when a reviewer is invited, accepts, is suggested or is given the call's reviewer role. Kept apart from the restrictions on applicants.
 	ReviewerEligibility *CallReviewerEligibilityRequest `json:"reviewer_eligibility,omitempty"`
@@ -61234,8 +61285,11 @@ type PortfolioReportBlock struct {
 	Draft    int `json:"draft"`
 	InReview int `json:"in_review"`
 
-	// MeanScore Mean overall score of the submitted reviews, 1-5.
+	// MeanScore Mean overall score of the submitted reviews, in points. Null when they were scored on calls with different scales.
 	MeanScore *float64 `json:"mean_score"`
+
+	// MeanScorePercent Mean overall score of the submitted reviews, as a percentage of each review's call scale: 0 for the lowest score, 100 for the highest.
+	MeanScorePercent *float64 `json:"mean_score_percent"`
 
 	// Proposals Proposals counted: those submitted within the dates when dates are given, else every proposal, drafts included.
 	Proposals int `json:"proposals"`
@@ -61273,8 +61327,11 @@ type PortfolioReportCall struct {
 	Draft    int `json:"draft"`
 	InReview int `json:"in_review"`
 
-	// MeanScore Mean overall score of the submitted reviews, 1-5.
+	// MeanScore Mean overall score of the submitted reviews, in points. Null when they were scored on calls with different scales.
 	MeanScore *float64 `json:"mean_score"`
+
+	// MeanScorePercent Mean overall score of the submitted reviews, as a percentage of each review's call scale: 0 for the lowest score, 100 for the highest.
+	MeanScorePercent *float64 `json:"mean_score_percent"`
 
 	// OrganisationName The name of the call managing organization's customer.
 	OrganisationName string `json:"organisation_name"`
@@ -61326,8 +61383,11 @@ type PortfolioReportRound struct {
 	Draft    int `json:"draft"`
 	InReview int `json:"in_review"`
 
-	// MeanScore Mean overall score of the submitted reviews, 1-5.
+	// MeanScore Mean overall score of the submitted reviews, in points. Null when they were scored on calls with different scales.
 	MeanScore *float64 `json:"mean_score"`
+
+	// MeanScorePercent Mean overall score of the submitted reviews, as a percentage of each review's call scale: 0 for the lowest score, 100 for the highest.
+	MeanScorePercent *float64 `json:"mean_score_percent"`
 
 	// Proposals Proposals counted: those submitted within the dates when dates are given, else every proposal, drafts included.
 	Proposals int                `json:"proposals"`
@@ -63056,11 +63116,11 @@ type ProposalReview struct {
 	CommentTeam                           *string    `json:"comment_team,omitempty"`
 	Created                               *time.Time `json:"created,omitempty"`
 
-	// Criteria The criteria of the step the review is given in, each rated 1-5 in criteria_scores and weighted in the summary_score. Empty when the step has none, and the review is then rated by its summary_score alone.
+	// Criteria The criteria of the step the review is given in, each rated on score_scale in criteria_scores and weighted in the summary_score. Empty when the step has none, and the review is then rated by its summary_score alone.
 	Criteria *[]ReviewCriterion `json:"criteria,omitempty"`
 
-	// CriteriaScores Score per criterion, 1-5, keyed by criterion UUID. Writing it replaces the scores, and summary_score becomes their weighted average, rounded half up.
-	CriteriaScores *map[string]*int `json:"criteria_scores,omitempty"`
+	// CriteriaScores Score per criterion, on score_scale, keyed by criterion UUID. Writing it replaces the scores, and summary_score becomes their weighted average, rounded half up to the nearest score of the scale.
+	CriteriaScores *map[string]*float64 `json:"criteria_scores,omitempty"`
 
 	// DeclineReason Why the reviewer sent the review back, as they gave it. For the call team only; empty when no reason was given, and on reviews that expired or were withdrawn.
 	DeclineReason *string             `json:"decline_reason,omitempty"`
@@ -63090,20 +63150,23 @@ type ProposalReview struct {
 	ReviewerUuid         *openapi_types.UUID  `json:"reviewer_uuid,omitempty"`
 
 	// RoundCutoffTime When submission closes. Empty: the round stays open until a call manager closes it.
-	RoundCutoffTime *time.Time               `json:"round_cutoff_time,omitempty"`
-	RoundName       *string                  `json:"round_name,omitempty"`
-	RoundSlug       *string                  `json:"round_slug,omitempty"`
-	RoundStartTime  *time.Time               `json:"round_start_time,omitempty"`
-	RoundUuid       *openapi_types.UUID      `json:"round_uuid,omitempty"`
-	State           *ProposalReviewStateEnum `json:"state,omitempty"`
+	RoundCutoffTime *time.Time          `json:"round_cutoff_time,omitempty"`
+	RoundName       *string             `json:"round_name,omitempty"`
+	RoundSlug       *string             `json:"round_slug,omitempty"`
+	RoundStartTime  *time.Time          `json:"round_start_time,omitempty"`
+	RoundUuid       *openapi_types.UUID `json:"round_uuid,omitempty"`
+
+	// ScoreScale The scale the review is scored on, its call's: every score is a number from min to max in steps of step.
+	ScoreScale *ReviewScale             `json:"score_scale,omitempty"`
+	State      *ProposalReviewStateEnum `json:"state,omitempty"`
 
 	// SubmittedAt When the reviewer submitted the review. Empty while it is not submitted, and for reviews submitted before this was recorded.
 	SubmittedAt           *time.Time `json:"submitted_at,omitempty"`
 	SummaryPrivateComment *string    `json:"summary_private_comment,omitempty"`
 	SummaryPublicComment  *string    `json:"summary_public_comment,omitempty"`
 
-	// SummaryScore The review's overall score, 1-5 (0 until rated). When the step has criteria, it is their weighted average.
-	SummaryScore *int                `json:"summary_score,omitempty"`
+	// SummaryScore The review's overall score, on score_scale; null until rated. When the step has criteria, it is their weighted average.
+	SummaryScore *float64            `json:"summary_score,omitempty"`
 	Url          *string             `json:"url,omitempty"`
 	Uuid         *openapi_types.UUID `json:"uuid,omitempty"`
 }
@@ -63122,8 +63185,8 @@ type ProposalReviewRequest struct {
 	CommentResourceRequests               *string `json:"comment_resource_requests,omitempty"`
 	CommentTeam                           *string `json:"comment_team,omitempty"`
 
-	// CriteriaScores Score per criterion, 1-5, keyed by criterion UUID. Writing it replaces the scores, and summary_score becomes their weighted average, rounded half up.
-	CriteriaScores *map[string]*int `json:"criteria_scores,omitempty"`
+	// CriteriaScores Score per criterion, on score_scale, keyed by criterion UUID. Writing it replaces the scores, and summary_score becomes their weighted average, rounded half up to the nearest score of the scale.
+	CriteriaScores *map[string]*float64 `json:"criteria_scores,omitempty"`
 
 	// OverrideWorkloadLimit Create the review even if this takes the reviewer above their maximum number of open assignments in the call's reviewer pool. The override is logged.
 	OverrideWorkloadLimit *bool   `json:"override_workload_limit,omitempty"`
@@ -63132,8 +63195,8 @@ type ProposalReviewRequest struct {
 	SummaryPrivateComment *string `json:"summary_private_comment,omitempty"`
 	SummaryPublicComment  *string `json:"summary_public_comment,omitempty"`
 
-	// SummaryScore The review's overall score, 1-5 (0 until rated). When the step has criteria, it is their weighted average.
-	SummaryScore *int `json:"summary_score,omitempty"`
+	// SummaryScore The review's overall score, on score_scale; null until rated. When the step has criteria, it is their weighted average.
+	SummaryScore *float64 `json:"summary_score,omitempty"`
 }
 
 // ProposalReviewStateEnum defines model for ProposalReviewStateEnum.
@@ -63543,6 +63606,9 @@ type ProtectedCall struct {
 	// HasProposals Whether any proposal has been submitted to this call. Used by the frontend to gate slug-template and checklist fields.
 	HasProposals *bool `json:"has_proposals,omitempty"`
 
+	// HasScoredReviews Whether a review of the call is scored: the review scale can no longer be changed.
+	HasScoredReviews *bool `json:"has_scored_reviews,omitempty"`
+
 	// Image Logo shown on the call's card in place of its initials. A PNG, JPEG or GIF of at most 2 MB; null or an empty value removes it.
 	Image       *string             `json:"image,omitempty"`
 	Manager     *string             `json:"manager,omitempty"`
@@ -63587,6 +63653,15 @@ type ProtectedCall struct {
 	// ResourceTemplateSelectionMode Whether a proposal may request several of the call's resource templates or at most one of them. Cannot be set to single while a draft proposal holds several resource requests.
 	ResourceTemplateSelectionMode *ResourceTemplateSelectionModeEnum `json:"resource_template_selection_mode,omitempty"`
 	ResourceTemplates             *[]CallResourceTemplate            `json:"resource_templates,omitempty"`
+
+	// ReviewScoreMax The highest score of the call's review scale. Cannot be changed once a review of the call is scored.
+	ReviewScoreMax *float64 `json:"review_score_max,omitempty"`
+
+	// ReviewScoreMin The lowest score of the call's review scale. Cannot be changed once a review of the call is scored.
+	ReviewScoreMin *float64 `json:"review_score_min,omitempty"`
+
+	// ReviewScoreStep The step between two scores of the call's review scale: 1 for whole points, 0.5 for half points. It divides the range from the lowest to the highest score. Cannot be changed once a review of the call is scored.
+	ReviewScoreStep *float64 `json:"review_score_step,omitempty"`
 
 	// ReviewerEligibility Who may review for the call: checked when a reviewer is invited, accepts, is suggested or is given the call's reviewer role. Kept apart from the restrictions on applicants.
 	ReviewerEligibility *CallReviewerEligibility `json:"reviewer_eligibility,omitempty"`
@@ -63706,6 +63781,15 @@ type ProtectedCallRequest struct {
 	// ResourceTemplateSelectionMode Whether a proposal may request several of the call's resource templates or at most one of them. Cannot be set to single while a draft proposal holds several resource requests.
 	ResourceTemplateSelectionMode *ResourceTemplateSelectionModeEnum `json:"resource_template_selection_mode,omitempty"`
 
+	// ReviewScoreMax The highest score of the call's review scale. Cannot be changed once a review of the call is scored.
+	ReviewScoreMax *float64 `json:"review_score_max,omitempty"`
+
+	// ReviewScoreMin The lowest score of the call's review scale. Cannot be changed once a review of the call is scored.
+	ReviewScoreMin *float64 `json:"review_score_min,omitempty"`
+
+	// ReviewScoreStep The step between two scores of the call's review scale: 1 for whole points, 0.5 for half points. It divides the range from the lowest to the highest score. Cannot be changed once a review of the call is scored.
+	ReviewScoreStep *float64 `json:"review_score_step,omitempty"`
+
 	// ReviewerEligibility Who may review for the call: checked when a reviewer is invited, accepts, is suggested or is given the call's reviewer role. Kept apart from the restrictions on applicants.
 	ReviewerEligibility *CallReviewerEligibilityRequest `json:"reviewer_eligibility,omitempty"`
 
@@ -63805,6 +63889,15 @@ type ProtectedCallRequestForm struct {
 	// ResourceTemplateSelectionMode Whether a proposal may request several of the call's resource templates or at most one of them. Cannot be set to single while a draft proposal holds several resource requests.
 	ResourceTemplateSelectionMode *ResourceTemplateSelectionModeEnum `json:"resource_template_selection_mode,omitempty"`
 
+	// ReviewScoreMax The highest score of the call's review scale. Cannot be changed once a review of the call is scored.
+	ReviewScoreMax *float64 `json:"review_score_max,omitempty"`
+
+	// ReviewScoreMin The lowest score of the call's review scale. Cannot be changed once a review of the call is scored.
+	ReviewScoreMin *float64 `json:"review_score_min,omitempty"`
+
+	// ReviewScoreStep The step between two scores of the call's review scale: 1 for whole points, 0.5 for half points. It divides the range from the lowest to the highest score. Cannot be changed once a review of the call is scored.
+	ReviewScoreStep *float64 `json:"review_score_step,omitempty"`
+
 	// ReviewerEligibility Who may review for the call: checked when a reviewer is invited, accepts, is suggested or is given the call's reviewer role. Kept apart from the restrictions on applicants.
 	ReviewerEligibility *CallReviewerEligibilityRequest `json:"reviewer_eligibility,omitempty"`
 
@@ -63903,6 +63996,15 @@ type ProtectedCallRequestMultipart struct {
 
 	// ResourceTemplateSelectionMode Whether a proposal may request several of the call's resource templates or at most one of them. Cannot be set to single while a draft proposal holds several resource requests.
 	ResourceTemplateSelectionMode *ResourceTemplateSelectionModeEnum `json:"resource_template_selection_mode,omitempty"`
+
+	// ReviewScoreMax The highest score of the call's review scale. Cannot be changed once a review of the call is scored.
+	ReviewScoreMax *float64 `json:"review_score_max,omitempty"`
+
+	// ReviewScoreMin The lowest score of the call's review scale. Cannot be changed once a review of the call is scored.
+	ReviewScoreMin *float64 `json:"review_score_min,omitempty"`
+
+	// ReviewScoreStep The step between two scores of the call's review scale: 1 for whole points, 0.5 for half points. It divides the range from the lowest to the highest score. Cannot be changed once a review of the call is scored.
+	ReviewScoreStep *float64 `json:"review_score_step,omitempty"`
 
 	// ReviewerEligibility Who may review for the call: checked when a reviewer is invited, accepts, is suggested or is given the call's reviewer role. Kept apart from the restrictions on applicants.
 	ReviewerEligibility *CallReviewerEligibilityRequest `json:"reviewer_eligibility,omitempty"`
@@ -68823,18 +68925,30 @@ type ReviewRejectRequest struct {
 	Reason *string `json:"reason,omitempty"`
 }
 
+// ReviewScale defines model for ReviewScale.
+type ReviewScale struct {
+	// Max The highest score.
+	Max float64 `json:"max"`
+
+	// Min The lowest score.
+	Min float64 `json:"min"`
+
+	// Step The step between two scores: 1 for whole points, 0.5 for half points.
+	Step float64 `json:"step"`
+}
+
 // ReviewSubmitRequest defines model for ReviewSubmitRequest.
 type ReviewSubmitRequest struct {
 	// CoiConfirmed Reviewer confirmed absence of conflict of interest with this proposal.
 	CoiConfirmed *bool `json:"coi_confirmed,omitempty"`
 
 	// CriteriaScores Score per criterion, keyed by criterion UUID; the review's saved scores when left out. Every criterion of the step must be scored.
-	CriteriaScores        *map[string]*int `json:"criteria_scores,omitempty"`
-	SummaryPrivateComment *string          `json:"summary_private_comment,omitempty"`
-	SummaryPublicComment  *string          `json:"summary_public_comment,omitempty"`
+	CriteriaScores        *map[string]*float64 `json:"criteria_scores,omitempty"`
+	SummaryPrivateComment *string              `json:"summary_private_comment,omitempty"`
+	SummaryPublicComment  *string              `json:"summary_public_comment,omitempty"`
 
-	// SummaryScore The review's overall score, 1-5 (0 until rated). When the step has criteria, it is their weighted average.
-	SummaryScore *int `json:"summary_score,omitempty"`
+	// SummaryScore The review's overall score, on the review's score_scale.
+	SummaryScore *float64 `json:"summary_score,omitempty"`
 }
 
 // ReviewerAffiliation defines model for ReviewerAffiliation.
@@ -69186,8 +69300,11 @@ type ReviewerReportRow struct {
 	IsActive        *bool      `json:"is_active"`
 	LastSubmittedAt *time.Time `json:"last_submitted_at"`
 
-	// MeanScore Mean overall score of the submitted reviews, 1-5.
+	// MeanScore Mean overall score of the submitted reviews, in points. Null when the report covers calls with different scales.
 	MeanScore *float64 `json:"mean_score"`
+
+	// MeanScorePercent Mean overall score of the submitted reviews, as a percentage of each review's call scale: 0 for the lowest score, 100 for the highest.
+	MeanScorePercent *float64 `json:"mean_score_percent"`
 
 	// MedianResponseDays Median days from an assignment batch being sent to the reviewer accepting or declining a proposal of it.
 	MedianResponseDays *float64 `json:"median_response_days"`
@@ -69281,8 +69398,11 @@ type ReviewerStats struct {
 	// AverageReviewTimeDays Mean days from a review's creation to its submission.
 	AverageReviewTimeDays *float64 `json:"average_review_time_days,omitempty"`
 
-	// AverageScoreGiven Mean overall score of the submitted reviews, 1-5.
+	// AverageScoreGiven Mean overall score of the submitted reviews, in points. Null when they were scored on calls with different scales.
 	AverageScoreGiven *float64 `json:"average_score_given,omitempty"`
+
+	// AverageScoreGivenPercent Mean overall score of the submitted reviews, as a percentage of each review's call scale: 0 for the lowest score, 100 for the highest.
+	AverageScoreGivenPercent *float64 `json:"average_score_given_percent,omitempty"`
 
 	// LastReviewDate When the reviewer last submitted a review.
 	LastReviewDate *openapi_types.Date `json:"last_review_date,omitempty"`
