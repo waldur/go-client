@@ -1986,6 +1986,7 @@ const (
 	BookingResourceFieldEnumOfferingImage              BookingResourceFieldEnum = "offering_image"
 	BookingResourceFieldEnumOfferingName               BookingResourceFieldEnum = "offering_name"
 	BookingResourceFieldEnumOfferingPluginOptions      BookingResourceFieldEnum = "offering_plugin_options"
+	BookingResourceFieldEnumOfferingReleaseSettings    BookingResourceFieldEnum = "offering_release_settings"
 	BookingResourceFieldEnumOfferingShared             BookingResourceFieldEnum = "offering_shared"
 	BookingResourceFieldEnumOfferingSlug               BookingResourceFieldEnum = "offering_slug"
 	BookingResourceFieldEnumOfferingState              BookingResourceFieldEnum = "offering_state"
@@ -2147,6 +2148,8 @@ func (e BookingResourceFieldEnum) Valid() bool {
 	case BookingResourceFieldEnumOfferingName:
 		return true
 	case BookingResourceFieldEnumOfferingPluginOptions:
+		return true
+	case BookingResourceFieldEnumOfferingReleaseSettings:
 		return true
 	case BookingResourceFieldEnumOfferingShared:
 		return true
@@ -14344,6 +14347,24 @@ func (e OfferingReferralOEnum) Valid() bool {
 	}
 }
 
+// Defines values for OfferingReleaseStatusEnum.
+const (
+	OfferingReleaseStatusEnumAvailable  OfferingReleaseStatusEnum = "available"
+	OfferingReleaseStatusEnumDeprecated OfferingReleaseStatusEnum = "deprecated"
+)
+
+// Valid indicates whether the value is a known member of the OfferingReleaseStatusEnum enum.
+func (e OfferingReleaseStatusEnum) Valid() bool {
+	switch e {
+	case OfferingReleaseStatusEnumAvailable:
+		return true
+	case OfferingReleaseStatusEnumDeprecated:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for OfferingState.
 const (
 	OfferingStateActive      OfferingState = "Active"
@@ -23497,6 +23518,54 @@ func (e RelationshipTypeEnum) Valid() bool {
 	}
 }
 
+// Defines values for ReleaseStabilityEnum.
+const (
+	Alpha  ReleaseStabilityEnum = "alpha"
+	Beta   ReleaseStabilityEnum = "beta"
+	Rc     ReleaseStabilityEnum = "rc"
+	Stable ReleaseStabilityEnum = "stable"
+)
+
+// Valid indicates whether the value is a known member of the ReleaseStabilityEnum enum.
+func (e ReleaseStabilityEnum) Valid() bool {
+	switch e {
+	case Alpha:
+		return true
+	case Beta:
+		return true
+	case Rc:
+		return true
+	case Stable:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ReleaseUpgradePolicyEnum.
+const (
+	ReleaseUpgradePolicyEnumAny   ReleaseUpgradePolicyEnum = "any"
+	ReleaseUpgradePolicyEnumMinor ReleaseUpgradePolicyEnum = "minor"
+	ReleaseUpgradePolicyEnumNone  ReleaseUpgradePolicyEnum = "none"
+	ReleaseUpgradePolicyEnumPatch ReleaseUpgradePolicyEnum = "patch"
+)
+
+// Valid indicates whether the value is a known member of the ReleaseUpgradePolicyEnum enum.
+func (e ReleaseUpgradePolicyEnum) Valid() bool {
+	switch e {
+	case ReleaseUpgradePolicyEnumAny:
+		return true
+	case ReleaseUpgradePolicyEnumMinor:
+		return true
+	case ReleaseUpgradePolicyEnumNone:
+		return true
+	case ReleaseUpgradePolicyEnumPatch:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for RemoteAllocationFieldEnum.
 const (
 	RemoteAllocationFieldEnumAccessUrl                        RemoteAllocationFieldEnum = "access_url"
@@ -24060,6 +24129,7 @@ const (
 	ResourceFieldEnumOfferingImage              ResourceFieldEnum = "offering_image"
 	ResourceFieldEnumOfferingName               ResourceFieldEnum = "offering_name"
 	ResourceFieldEnumOfferingPluginOptions      ResourceFieldEnum = "offering_plugin_options"
+	ResourceFieldEnumOfferingReleaseSettings    ResourceFieldEnum = "offering_release_settings"
 	ResourceFieldEnumOfferingShared             ResourceFieldEnum = "offering_shared"
 	ResourceFieldEnumOfferingSlug               ResourceFieldEnum = "offering_slug"
 	ResourceFieldEnumOfferingState              ResourceFieldEnum = "offering_state"
@@ -24208,6 +24278,8 @@ func (e ResourceFieldEnum) Valid() bool {
 	case ResourceFieldEnumOfferingName:
 		return true
 	case ResourceFieldEnumOfferingPluginOptions:
+		return true
+	case ResourceFieldEnumOfferingReleaseSettings:
 		return true
 	case ResourceFieldEnumOfferingShared:
 		return true
@@ -31039,24 +31111,28 @@ type AgentPlugin struct {
 // AgentProcessor defines model for AgentProcessor.
 type AgentProcessor struct {
 	// BackendType Type of the backend, for example SLURM.
-	BackendType    string              `json:"backend_type"`
-	BackendVersion *string             `json:"backend_version,omitempty"`
-	Created        *time.Time          `json:"created,omitempty"`
-	LastRun        *time.Time          `json:"last_run,omitempty"`
-	Modified       *time.Time          `json:"modified,omitempty"`
-	Name           string              `json:"name"`
-	Service        openapi_types.UUID  `json:"service"`
-	ServiceName    *string             `json:"service_name,omitempty"`
-	Url            *string             `json:"url,omitempty"`
-	Uuid           *openapi_types.UUID `json:"uuid,omitempty"`
+	BackendType    string  `json:"backend_type"`
+	BackendVersion *string `json:"backend_version,omitempty"`
+
+	// Capabilities What the processor's backend can carry out, as the agent reported it when it registered, for example release_changes.
+	Capabilities *map[string]interface{} `json:"capabilities,omitempty"`
+	Created      *time.Time              `json:"created,omitempty"`
+	LastRun      *time.Time              `json:"last_run,omitempty"`
+	Modified     *time.Time              `json:"modified,omitempty"`
+	Name         string                  `json:"name"`
+	Service      openapi_types.UUID      `json:"service"`
+	ServiceName  *string                 `json:"service_name,omitempty"`
+	Url          *string                 `json:"url,omitempty"`
+	Uuid         *openapi_types.UUID     `json:"uuid,omitempty"`
 }
 
 // AgentProcessorCreateRequest defines model for AgentProcessorCreateRequest.
 type AgentProcessorCreateRequest struct {
 	// BackendType Type of the backend, for example SLURM.
-	BackendType    string  `json:"backend_type"`
-	BackendVersion *string `json:"backend_version,omitempty"`
-	Name           string  `json:"name"`
+	BackendType    string    `json:"backend_type"`
+	BackendVersion *string   `json:"backend_version,omitempty"`
+	Capabilities   *[]string `json:"capabilities,omitempty"`
+	Name           string    `json:"name"`
 }
 
 // AgentQueueInfo defines model for AgentQueueInfo.
@@ -33808,7 +33884,8 @@ type BookingResource struct {
 	OfferingName        *string              `json:"offering_name,omitempty"`
 
 	// OfferingPluginOptions Public data used by specific plugin, such as storage mode for OpenStack.
-	OfferingPluginOptions *map[string]interface{} `json:"offering_plugin_options,omitempty"`
+	OfferingPluginOptions   *map[string]interface{}  `json:"offering_plugin_options,omitempty"`
+	OfferingReleaseSettings *ResourceReleaseSettings `json:"offering_release_settings,omitempty"`
 
 	// OfferingShared Accessible to all customers.
 	OfferingShared    *bool               `json:"offering_shared,omitempty"`
@@ -48293,6 +48370,24 @@ type MergedPluginOptions struct {
 	// ProjectPermanentDirectory HEAppE project permanent directory
 	ProjectPermanentDirectory *string `json:"project_permanent_directory,omitempty"`
 
+	// ReleaseAllowDowngrade If set to True, a resource may also move to an earlier release.
+	ReleaseAllowDowngrade *bool `json:"release_allow_downgrade,omitempty"`
+
+	// ReleaseLabel What the UI calls a release, such as 'Platform version'. 'Release' when empty.
+	ReleaseLabel *string `json:"release_label,omitempty"`
+
+	// ReleaseMinimumStability The least stable release that may be ordered or moved to: stable, rc, beta or alpha. Stable when omitted.
+	ReleaseMinimumStability *ReleaseStabilityEnum `json:"release_minimum_stability,omitempty"`
+
+	// ReleaseRequired If set to True, an order must name a release.
+	ReleaseRequired *bool `json:"release_required,omitempty"`
+
+	// ReleaseUpgradePolicy Which releases a resource may move to: none; patch, within its major.minor; minor, within its major version; or any. Any when omitted.
+	ReleaseUpgradePolicy *ReleaseUpgradePolicyEnum `json:"release_upgrade_policy,omitempty"`
+
+	// ReleasesEnabled If set to True, the offering publishes releases: an order may name one, and a resource may move to another under the rules below.
+	ReleasesEnabled *bool `json:"releases_enabled,omitempty"`
+
 	// RenewalLimitDecreasePolicy What a renewal that only lowers prepaid limits does with the value already paid for the rest of the current term: 'no_credit' (the lower limits apply at once and the extension starts at the current end date, default) or 'stretch_paid_term' (the value is spread over the lower limits, so the paid-up period lasts longer, and the extension starts when it runs out). Neither refunds or credits anything.
 	RenewalLimitDecreasePolicy *MergedPluginOptions_RenewalLimitDecreasePolicy `json:"renewal_limit_decrease_policy,omitempty"`
 
@@ -48720,6 +48815,24 @@ type MergedPluginOptionsRequest struct {
 
 	// ProjectPermanentDirectory HEAppE project permanent directory
 	ProjectPermanentDirectory *string `json:"project_permanent_directory,omitempty"`
+
+	// ReleaseAllowDowngrade If set to True, a resource may also move to an earlier release.
+	ReleaseAllowDowngrade *bool `json:"release_allow_downgrade,omitempty"`
+
+	// ReleaseLabel What the UI calls a release, such as 'Platform version'. 'Release' when empty.
+	ReleaseLabel *string `json:"release_label,omitempty"`
+
+	// ReleaseMinimumStability The least stable release that may be ordered or moved to: stable, rc, beta or alpha. Stable when omitted.
+	ReleaseMinimumStability *ReleaseStabilityEnum `json:"release_minimum_stability,omitempty"`
+
+	// ReleaseRequired If set to True, an order must name a release.
+	ReleaseRequired *bool `json:"release_required,omitempty"`
+
+	// ReleaseUpgradePolicy Which releases a resource may move to: none; patch, within its major.minor; minor, within its major version; or any. Any when omitted.
+	ReleaseUpgradePolicy *ReleaseUpgradePolicyEnum `json:"release_upgrade_policy,omitempty"`
+
+	// ReleasesEnabled If set to True, the offering publishes releases: an order may name one, and a resource may move to another under the rules below.
+	ReleasesEnabled *bool `json:"releases_enabled,omitempty"`
 
 	// RenewalLimitDecreasePolicy What a renewal that only lowers prepaid limits does with the value already paid for the rest of the current term: 'no_credit' (the lower limits apply at once and the extension starts at the current end date, default) or 'stretch_paid_term' (the value is spread over the lower limits, so the paid-up period lasts longer, and the extension starts when it runs out). Neither refunds or credits anything.
 	RenewalLimitDecreasePolicy *MergedPluginOptionsRequest_RenewalLimitDecreasePolicy `json:"renewal_limit_decrease_policy,omitempty"`
@@ -49692,14 +49805,17 @@ type NeededEnum string
 // NestedAgentProcessor defines model for NestedAgentProcessor.
 type NestedAgentProcessor struct {
 	// BackendType Type of the backend, for example SLURM.
-	BackendType    string              `json:"backend_type"`
-	BackendVersion *string             `json:"backend_version,omitempty"`
-	Created        *time.Time          `json:"created,omitempty"`
-	LastRun        *time.Time          `json:"last_run,omitempty"`
-	Modified       *time.Time          `json:"modified,omitempty"`
-	Name           string              `json:"name"`
-	Url            *string             `json:"url,omitempty"`
-	Uuid           *openapi_types.UUID `json:"uuid,omitempty"`
+	BackendType    string  `json:"backend_type"`
+	BackendVersion *string `json:"backend_version,omitempty"`
+
+	// Capabilities What the processor's backend can carry out, as the agent reported it when it registered, for example release_changes.
+	Capabilities *map[string]interface{} `json:"capabilities,omitempty"`
+	Created      *time.Time              `json:"created,omitempty"`
+	LastRun      *time.Time              `json:"last_run,omitempty"`
+	Modified     *time.Time              `json:"modified,omitempty"`
+	Name         string                  `json:"name"`
+	Url          *string                 `json:"url,omitempty"`
+	Uuid         *openapi_types.UUID     `json:"uuid,omitempty"`
 }
 
 // NestedAgentService defines model for NestedAgentService.
@@ -52180,6 +52296,45 @@ type OfferingReferral struct {
 
 // OfferingReferralOEnum defines model for OfferingReferralOEnum.
 type OfferingReferralOEnum string
+
+// OfferingRelease defines model for OfferingRelease.
+type OfferingRelease struct {
+	// Changelog What the release brings, in markdown.
+	Changelog *string    `json:"changelog,omitempty"`
+	Created   *time.Time `json:"created,omitempty"`
+
+	// MinUpgradeFrom The earliest version a resource may move to this release from. Any when empty.
+	MinUpgradeFrom *string                    `json:"min_upgrade_from,omitempty"`
+	Modified       *time.Time                 `json:"modified,omitempty"`
+	Offering       string                     `json:"offering"`
+	OfferingUuid   *openapi_types.UUID        `json:"offering_uuid,omitempty"`
+	ReleasedAt     *time.Time                 `json:"released_at,omitempty"`
+	Stability      *ReleaseStabilityEnum      `json:"stability,omitempty"`
+	Status         *OfferingReleaseStatusEnum `json:"status,omitempty"`
+	Url            *string                    `json:"url,omitempty"`
+	Uuid           *openapi_types.UUID        `json:"uuid,omitempty"`
+
+	// Version SemVer 2.0.0 version, such as 1.2.0 or v1.2.0-rc.1.
+	Version string `json:"version"`
+}
+
+// OfferingReleaseRequest defines model for OfferingReleaseRequest.
+type OfferingReleaseRequest struct {
+	// Changelog What the release brings, in markdown.
+	Changelog *string `json:"changelog,omitempty"`
+
+	// MinUpgradeFrom The earliest version a resource may move to this release from. Any when empty.
+	MinUpgradeFrom *string                    `json:"min_upgrade_from,omitempty"`
+	Offering       string                     `json:"offering"`
+	ReleasedAt     *time.Time                 `json:"released_at,omitempty"`
+	Status         *OfferingReleaseStatusEnum `json:"status,omitempty"`
+
+	// Version SemVer 2.0.0 version, such as 1.2.0 or v1.2.0-rc.1.
+	Version string `json:"version"`
+}
+
+// OfferingReleaseStatusEnum defines model for OfferingReleaseStatusEnum.
+type OfferingReleaseStatusEnum string
 
 // OfferingResourceOptionsUpdateRequest defines model for OfferingResourceOptionsUpdateRequest.
 type OfferingResourceOptionsUpdateRequest struct {
@@ -58816,6 +58971,17 @@ type PatchedOfferingQoSUpdateRequest struct {
 	// Priority Scheduling priority
 	Priority *int                `json:"priority,omitempty"`
 	QosUuid  *openapi_types.UUID `json:"qos_uuid,omitempty"`
+}
+
+// PatchedOfferingReleaseRequest defines model for PatchedOfferingReleaseRequest.
+type PatchedOfferingReleaseRequest struct {
+	// Changelog What the release brings, in markdown.
+	Changelog *string `json:"changelog,omitempty"`
+
+	// MinUpgradeFrom The earliest version a resource may move to this release from. Any when empty.
+	MinUpgradeFrom *string                    `json:"min_upgrade_from,omitempty"`
+	ReleasedAt     *time.Time                 `json:"released_at,omitempty"`
+	Status         *OfferingReleaseStatusEnum `json:"status,omitempty"`
 }
 
 // PatchedOfferingRoleRequest defines model for PatchedOfferingRoleRequest.
@@ -67026,6 +67192,17 @@ type RejectionCauseEnum string
 // RelationshipTypeEnum defines model for RelationshipTypeEnum.
 type RelationshipTypeEnum string
 
+// ReleaseChangelog defines model for ReleaseChangelog.
+type ReleaseChangelog struct {
+	// Changelog Markdown.
+	Changelog  string     `json:"changelog"`
+	ReleasedAt *time.Time `json:"released_at"`
+	Version    string     `json:"version"`
+}
+
+// ReleaseStabilityEnum defines model for ReleaseStabilityEnum.
+type ReleaseStabilityEnum string
+
 // ReleaseStepReportRequest defines model for ReleaseStepReportRequest.
 type ReleaseStepReportRequest struct {
 	// StepUuid UUID of the call step whose report is released.
@@ -67034,6 +67211,9 @@ type ReleaseStepReportRequest struct {
 	// Text The text the applicant reads in place of the step's report, such as the report edited by the call manager. The report itself when left out.
 	Text *string `json:"text,omitempty"`
 }
+
+// ReleaseUpgradePolicyEnum defines model for ReleaseUpgradePolicyEnum.
+type ReleaseUpgradePolicyEnum string
 
 // ReleasedReport defines model for ReleasedReport.
 type ReleasedReport struct {
@@ -67913,7 +68093,8 @@ type Resource struct {
 	OfferingName        *string              `json:"offering_name,omitempty"`
 
 	// OfferingPluginOptions Public data used by specific plugin, such as storage mode for OpenStack.
-	OfferingPluginOptions *map[string]interface{} `json:"offering_plugin_options,omitempty"`
+	OfferingPluginOptions   *map[string]interface{}  `json:"offering_plugin_options,omitempty"`
+	OfferingReleaseSettings *ResourceReleaseSettings `json:"offering_release_settings,omitempty"`
 
 	// OfferingShared Accessible to all customers.
 	OfferingShared    *bool               `json:"offering_shared,omitempty"`
@@ -68686,6 +68867,58 @@ type ResourceReferenceScopeEnum string
 // ResourceReferenceStateEnum defines model for ResourceReferenceStateEnum.
 type ResourceReferenceStateEnum string
 
+// ResourceRelease defines model for ResourceRelease.
+type ResourceRelease struct {
+	// Changelog Markdown.
+	Changelog  string                    `json:"changelog"`
+	ReleasedAt *time.Time                `json:"released_at"`
+	Stability  *ReleaseStabilityEnum     `json:"stability,omitempty"`
+	Status     OfferingReleaseStatusEnum `json:"status"`
+	Uuid       openapi_types.UUID        `json:"uuid"`
+	Version    string                    `json:"version"`
+}
+
+// ResourceReleaseSettings defines model for ResourceReleaseSettings.
+type ResourceReleaseSettings struct {
+	Enabled *bool `json:"enabled,omitempty"`
+
+	// Label What the offering calls a release.
+	Label         *string                   `json:"label,omitempty"`
+	UpgradePolicy *ReleaseUpgradePolicyEnum `json:"upgrade_policy,omitempty"`
+}
+
+// ResourceReleaseTarget defines model for ResourceReleaseTarget.
+type ResourceReleaseTarget struct {
+	// Changelog Markdown.
+	Changelog        string                    `json:"changelog"`
+	IncludedReleases *[]ReleaseChangelog       `json:"included_releases,omitempty"`
+	IsUpgrade        *bool                     `json:"is_upgrade,omitempty"`
+	ReleasedAt       *time.Time                `json:"released_at"`
+	Stability        *ReleaseStabilityEnum     `json:"stability,omitempty"`
+	Status           OfferingReleaseStatusEnum `json:"status"`
+	Uuid             openapi_types.UUID        `json:"uuid"`
+	Version          string                    `json:"version"`
+}
+
+// ResourceReleaseTargets defines model for ResourceReleaseTargets.
+type ResourceReleaseTargets struct {
+	// ChangeRefusal Why the resource cannot move to another release now: the offering's rules, its integration, the resource's state or an unfinished change. Empty when it can move to one of the targets.
+	ChangeRefusal string `json:"change_refusal"`
+
+	// Current The offering's release the resource runs, if the offering still has it.
+	Current *ResourceRelease `json:"current"`
+
+	// CurrentVersion The release the resource runs; empty when none.
+	CurrentVersion string `json:"current_version"`
+
+	// PendingVersion The release an unfinished order moves the resource to; empty when none.
+	PendingVersion string                  `json:"pending_version"`
+	Settings       ResourceReleaseSettings `json:"settings"`
+
+	// Targets The releases the resource may move to, newest first.
+	Targets []ResourceReleaseTarget `json:"targets"`
+}
+
 // ResourceRenewRequest defines model for ResourceRenewRequest.
 type ResourceRenewRequest struct {
 	// Attachment Optional PDF attachment for the renewal request.
@@ -68787,6 +69020,13 @@ type ResourceSuggestNameRequest struct {
 // ResourceSwitchPlanRequest defines model for ResourceSwitchPlanRequest.
 type ResourceSwitchPlanRequest struct {
 	Plan string `json:"plan"`
+}
+
+// ResourceSwitchReleaseRequest defines model for ResourceSwitchReleaseRequest.
+type ResourceSwitchReleaseRequest struct {
+	// ReleaseVersion Version of the release to move the resource to.
+	ReleaseVersion string  `json:"release_version"`
+	RequestComment *string `json:"request_comment,omitempty"`
 }
 
 // ResourceTeamMember defines model for ResourceTeamMember.
@@ -84127,6 +84367,44 @@ type MarketplaceOfferingReferralsCountParams struct {
 
 	// Scope Filter by scope URL.
 	Scope *string `form:"scope,omitempty" json:"scope,omitempty"`
+}
+
+// MarketplaceOfferingReleasesListParams defines parameters for MarketplaceOfferingReleasesList.
+type MarketplaceOfferingReleasesListParams struct {
+	// Offering Offering URL
+	Offering *string `form:"offering,omitempty" json:"offering,omitempty"`
+
+	// OfferingUuid Offering UUID
+	OfferingUuid *openapi_types.UUID `form:"offering_uuid,omitempty" json:"offering_uuid,omitempty"`
+
+	// Page A page number within the paginated result set.
+	Page *Page `form:"page,omitempty" json:"page,omitempty"`
+
+	// PageSize Number of results to return per page.
+	PageSize *PageSize                  `form:"page_size,omitempty" json:"page_size,omitempty"`
+	Status   *OfferingReleaseStatusEnum `form:"status,omitempty" json:"status,omitempty"`
+
+	// Version Version
+	Version *string `form:"version,omitempty" json:"version,omitempty"`
+}
+
+// MarketplaceOfferingReleasesCountParams defines parameters for MarketplaceOfferingReleasesCount.
+type MarketplaceOfferingReleasesCountParams struct {
+	// Offering Offering URL
+	Offering *string `form:"offering,omitempty" json:"offering,omitempty"`
+
+	// OfferingUuid Offering UUID
+	OfferingUuid *openapi_types.UUID `form:"offering_uuid,omitempty" json:"offering_uuid,omitempty"`
+
+	// Page A page number within the paginated result set.
+	Page *Page `form:"page,omitempty" json:"page,omitempty"`
+
+	// PageSize Number of results to return per page.
+	PageSize *PageSize                  `form:"page_size,omitempty" json:"page_size,omitempty"`
+	Status   *OfferingReleaseStatusEnum `form:"status,omitempty" json:"status,omitempty"`
+
+	// Version Version
+	Version *string `form:"version,omitempty" json:"version,omitempty"`
 }
 
 // MarketplaceOfferingRolesListParams defines parameters for MarketplaceOfferingRolesList.
@@ -109126,6 +109404,15 @@ type MarketplaceOfferingProfilesAddRoleJSONRequestBody = OfferingProfileRoleAssi
 // MarketplaceOfferingProfilesRemoveRoleJSONRequestBody defines body for MarketplaceOfferingProfilesRemoveRole for application/json ContentType.
 type MarketplaceOfferingProfilesRemoveRoleJSONRequestBody = OfferingProfileRoleAssignRequest
 
+// MarketplaceOfferingReleasesCreateJSONRequestBody defines body for MarketplaceOfferingReleasesCreate for application/json ContentType.
+type MarketplaceOfferingReleasesCreateJSONRequestBody = OfferingReleaseRequest
+
+// MarketplaceOfferingReleasesPartialUpdateJSONRequestBody defines body for MarketplaceOfferingReleasesPartialUpdate for application/json ContentType.
+type MarketplaceOfferingReleasesPartialUpdateJSONRequestBody = PatchedOfferingReleaseRequest
+
+// MarketplaceOfferingReleasesUpdateJSONRequestBody defines body for MarketplaceOfferingReleasesUpdate for application/json ContentType.
+type MarketplaceOfferingReleasesUpdateJSONRequestBody = OfferingReleaseRequest
+
 // MarketplaceOfferingRolesCreateJSONRequestBody defines body for MarketplaceOfferingRolesCreate for application/json ContentType.
 type MarketplaceOfferingRolesCreateJSONRequestBody = OfferingRoleRequest
 
@@ -109770,6 +110057,9 @@ type MarketplaceResourcesSetSpendingLimitsJSONRequestBody = SetResourceSpendingL
 
 // MarketplaceResourcesSwitchPlanJSONRequestBody defines body for MarketplaceResourcesSwitchPlan for application/json ContentType.
 type MarketplaceResourcesSwitchPlanJSONRequestBody = ResourceSwitchPlanRequest
+
+// MarketplaceResourcesSwitchReleaseJSONRequestBody defines body for MarketplaceResourcesSwitchRelease for application/json ContentType.
+type MarketplaceResourcesSwitchReleaseJSONRequestBody = ResourceSwitchReleaseRequest
 
 // MarketplaceResourcesTerminateJSONRequestBody defines body for MarketplaceResourcesTerminate for application/json ContentType.
 type MarketplaceResourcesTerminateJSONRequestBody = ResourceTerminateRequest
@@ -140399,6 +140689,82 @@ type ClientInterface interface {
 	// Corresponds with GET /api/marketplace-offering-referrals/{uuid}/ (the `MarketplaceOfferingReferralsRetrieve` operationId).
 	MarketplaceOfferingReferralsRetrieve(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// MarketplaceOfferingReleasesList List offering releases
+	//
+	// Returns the releases of offerings, newest first by SemVer precedence. Filter by offering to list one offering's releases.
+	//
+	// Corresponds with GET /api/marketplace-offering-releases/ (the `MarketplaceOfferingReleasesList` operationId).
+	MarketplaceOfferingReleasesList(ctx context.Context, params *MarketplaceOfferingReleasesListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// MarketplaceOfferingReleasesCount List offering releases
+	//
+	// Get number of items in the collection matching the request parameters.
+	//
+	// Corresponds with HEAD /api/marketplace-offering-releases/ (the `MarketplaceOfferingReleasesCount` operationId).
+	MarketplaceOfferingReleasesCount(ctx context.Context, params *MarketplaceOfferingReleasesCountParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// MarketplaceOfferingReleasesCreateWithBody Create an offering release
+	//
+	// Adds a release to an offering. The version must be SemVer 2.0.0 and differ in precedence from the offering's other releases.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/marketplace-offering-releases/ (the `MarketplaceOfferingReleasesCreate` operationId).
+	MarketplaceOfferingReleasesCreateWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// MarketplaceOfferingReleasesCreate Create an offering release
+	//
+	// Adds a release to an offering. The version must be SemVer 2.0.0 and differ in precedence from the offering's other releases.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/marketplace-offering-releases/ (the `MarketplaceOfferingReleasesCreate` operationId).
+	MarketplaceOfferingReleasesCreate(ctx context.Context, body MarketplaceOfferingReleasesCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// MarketplaceOfferingReleasesDestroy Delete an offering release
+	//
+	// Deletes a release that no live resource runs and no unfinished order asks for; deprecate it otherwise.
+	//
+	// Corresponds with DELETE /api/marketplace-offering-releases/{uuid}/ (the `MarketplaceOfferingReleasesDestroy` operationId).
+	MarketplaceOfferingReleasesDestroy(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// MarketplaceOfferingReleasesRetrieve Retrieve an offering release
+	//
+	// Corresponds with GET /api/marketplace-offering-releases/{uuid}/ (the `MarketplaceOfferingReleasesRetrieve` operationId).
+	MarketplaceOfferingReleasesRetrieve(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// MarketplaceOfferingReleasesPartialUpdateWithBody Partially update an offering release
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PATCH /api/marketplace-offering-releases/{uuid}/ (the `MarketplaceOfferingReleasesPartialUpdate` operationId).
+	MarketplaceOfferingReleasesPartialUpdateWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// MarketplaceOfferingReleasesPartialUpdate Partially update an offering release
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PATCH /api/marketplace-offering-releases/{uuid}/ (the `MarketplaceOfferingReleasesPartialUpdate` operationId).
+	MarketplaceOfferingReleasesPartialUpdate(ctx context.Context, uuid openapi_types.UUID, body MarketplaceOfferingReleasesPartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// MarketplaceOfferingReleasesUpdateWithBody Update an offering release
+	//
+	// Updates a release. Its offering and version cannot change.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PUT /api/marketplace-offering-releases/{uuid}/ (the `MarketplaceOfferingReleasesUpdate` operationId).
+	MarketplaceOfferingReleasesUpdateWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// MarketplaceOfferingReleasesUpdate Update an offering release
+	//
+	// Updates a release. Its offering and version cannot change.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PUT /api/marketplace-offering-releases/{uuid}/ (the `MarketplaceOfferingReleasesUpdate` operationId).
+	MarketplaceOfferingReleasesUpdate(ctx context.Context, uuid openapi_types.UUID, body MarketplaceOfferingReleasesUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// MarketplaceOfferingRolesList performs a GET /api/marketplace-offering-roles/ (the `MarketplaceOfferingRolesList` operationId) request.
 	MarketplaceOfferingRolesList(ctx context.Context, params *MarketplaceOfferingRolesListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -145109,6 +145475,13 @@ type ClientInterface interface {
 	// Corresponds with POST /api/marketplace-resources/{uuid}/reallocate_limits/ (the `MarketplaceResourcesReallocateLimits` operationId).
 	MarketplaceResourcesReallocateLimits(ctx context.Context, uuid openapi_types.UUID, body MarketplaceResourcesReallocateLimitsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// MarketplaceResourcesReleaseTargetsRetrieve List the releases a resource may move to
+	//
+	// Returns the release the resource runs, the offering's release settings, and the releases the offering's rules let it move to, newest first. Each target lists the releases the move brings in, with their changelogs.
+	//
+	// Corresponds with GET /api/marketplace-resources/{uuid}/release_targets/ (the `MarketplaceResourcesReleaseTargetsRetrieve` operationId).
+	MarketplaceResourcesReleaseTargetsRetrieve(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// MarketplaceResourcesRenewWithBody Renew a prepaid resource
 	//
 	// Creates a renewal order to extend the subscription period of a prepaid resource. Optionally, limits can be upgraded at the same time.
@@ -145327,6 +145700,24 @@ type ClientInterface interface {
 	//
 	// Corresponds with POST /api/marketplace-resources/{uuid}/switch_plan/ (the `MarketplaceResourcesSwitchPlan` operationId).
 	MarketplaceResourcesSwitchPlan(ctx context.Context, uuid openapi_types.UUID, body MarketplaceResourcesSwitchPlanJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// MarketplaceResourcesSwitchReleaseWithBody Move a resource to another release
+	//
+	// Creates an update order that moves the resource to another release of its offering, within the offering's rules (see release_targets). The order is an option change that holds only the release_version option; the resource records the new release when it is done. It costs nothing and changes neither plan nor limits. update_options cannot change the release.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/marketplace-resources/{uuid}/switch_release/ (the `MarketplaceResourcesSwitchRelease` operationId).
+	MarketplaceResourcesSwitchReleaseWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// MarketplaceResourcesSwitchRelease Move a resource to another release
+	//
+	// Creates an update order that moves the resource to another release of its offering, within the offering's rules (see release_targets). The order is an option change that holds only the release_version option; the resource records the new release when it is done. It costs nothing and changes neither plan nor limits. update_options cannot change the release.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/marketplace-resources/{uuid}/switch_release/ (the `MarketplaceResourcesSwitchRelease` operationId).
+	MarketplaceResourcesSwitchRelease(ctx context.Context, uuid openapi_types.UUID, body MarketplaceResourcesSwitchReleaseJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// MarketplaceResourcesTeamList Get resource team
 	//
@@ -180244,6 +180635,182 @@ func (c *Client) MarketplaceOfferingReferralsRetrieve(ctx context.Context, uuid 
 	return c.Client.Do(req)
 }
 
+// MarketplaceOfferingReleasesList List offering releases
+//
+// Returns the releases of offerings, newest first by SemVer precedence. Filter by offering to list one offering's releases.
+//
+// Corresponds with GET /api/marketplace-offering-releases/ (the `MarketplaceOfferingReleasesList` operationId).
+func (c *Client) MarketplaceOfferingReleasesList(ctx context.Context, params *MarketplaceOfferingReleasesListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewMarketplaceOfferingReleasesListRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// MarketplaceOfferingReleasesCount List offering releases
+//
+// Get number of items in the collection matching the request parameters.
+//
+// Corresponds with HEAD /api/marketplace-offering-releases/ (the `MarketplaceOfferingReleasesCount` operationId).
+func (c *Client) MarketplaceOfferingReleasesCount(ctx context.Context, params *MarketplaceOfferingReleasesCountParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewMarketplaceOfferingReleasesCountRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// MarketplaceOfferingReleasesCreateWithBody Create an offering release
+//
+// Adds a release to an offering. The version must be SemVer 2.0.0 and differ in precedence from the offering's other releases.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/marketplace-offering-releases/ (the `MarketplaceOfferingReleasesCreate` operationId).
+func (c *Client) MarketplaceOfferingReleasesCreateWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewMarketplaceOfferingReleasesCreateRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// MarketplaceOfferingReleasesCreate Create an offering release
+//
+// Adds a release to an offering. The version must be SemVer 2.0.0 and differ in precedence from the offering's other releases.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/marketplace-offering-releases/ (the `MarketplaceOfferingReleasesCreate` operationId).
+func (c *Client) MarketplaceOfferingReleasesCreate(ctx context.Context, body MarketplaceOfferingReleasesCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewMarketplaceOfferingReleasesCreateRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// MarketplaceOfferingReleasesDestroy Delete an offering release
+//
+// Deletes a release that no live resource runs and no unfinished order asks for; deprecate it otherwise.
+//
+// Corresponds with DELETE /api/marketplace-offering-releases/{uuid}/ (the `MarketplaceOfferingReleasesDestroy` operationId).
+func (c *Client) MarketplaceOfferingReleasesDestroy(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewMarketplaceOfferingReleasesDestroyRequest(c.Server, uuid)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// MarketplaceOfferingReleasesRetrieve Retrieve an offering release
+//
+// Corresponds with GET /api/marketplace-offering-releases/{uuid}/ (the `MarketplaceOfferingReleasesRetrieve` operationId).
+func (c *Client) MarketplaceOfferingReleasesRetrieve(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewMarketplaceOfferingReleasesRetrieveRequest(c.Server, uuid)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// MarketplaceOfferingReleasesPartialUpdateWithBody Partially update an offering release
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PATCH /api/marketplace-offering-releases/{uuid}/ (the `MarketplaceOfferingReleasesPartialUpdate` operationId).
+func (c *Client) MarketplaceOfferingReleasesPartialUpdateWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewMarketplaceOfferingReleasesPartialUpdateRequestWithBody(c.Server, uuid, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// MarketplaceOfferingReleasesPartialUpdate Partially update an offering release
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PATCH /api/marketplace-offering-releases/{uuid}/ (the `MarketplaceOfferingReleasesPartialUpdate` operationId).
+func (c *Client) MarketplaceOfferingReleasesPartialUpdate(ctx context.Context, uuid openapi_types.UUID, body MarketplaceOfferingReleasesPartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewMarketplaceOfferingReleasesPartialUpdateRequest(c.Server, uuid, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// MarketplaceOfferingReleasesUpdateWithBody Update an offering release
+//
+// Updates a release. Its offering and version cannot change.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PUT /api/marketplace-offering-releases/{uuid}/ (the `MarketplaceOfferingReleasesUpdate` operationId).
+func (c *Client) MarketplaceOfferingReleasesUpdateWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewMarketplaceOfferingReleasesUpdateRequestWithBody(c.Server, uuid, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// MarketplaceOfferingReleasesUpdate Update an offering release
+//
+// Updates a release. Its offering and version cannot change.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PUT /api/marketplace-offering-releases/{uuid}/ (the `MarketplaceOfferingReleasesUpdate` operationId).
+func (c *Client) MarketplaceOfferingReleasesUpdate(ctx context.Context, uuid openapi_types.UUID, body MarketplaceOfferingReleasesUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewMarketplaceOfferingReleasesUpdateRequest(c.Server, uuid, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // MarketplaceOfferingRolesList performs a GET /api/marketplace-offering-roles/ (the `MarketplaceOfferingRolesList` operationId) request.
 func (c *Client) MarketplaceOfferingRolesList(ctx context.Context, params *MarketplaceOfferingRolesListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewMarketplaceOfferingRolesListRequest(c.Server, params)
@@ -191359,6 +191926,23 @@ func (c *Client) MarketplaceResourcesReallocateLimits(ctx context.Context, uuid 
 	return c.Client.Do(req)
 }
 
+// MarketplaceResourcesReleaseTargetsRetrieve List the releases a resource may move to
+//
+// Returns the release the resource runs, the offering's release settings, and the releases the offering's rules let it move to, newest first. Each target lists the releases the move brings in, with their changelogs.
+//
+// Corresponds with GET /api/marketplace-resources/{uuid}/release_targets/ (the `MarketplaceResourcesReleaseTargetsRetrieve` operationId).
+func (c *Client) MarketplaceResourcesReleaseTargetsRetrieve(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewMarketplaceResourcesReleaseTargetsRetrieveRequest(c.Server, uuid)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // MarketplaceResourcesRenewWithBody Renew a prepaid resource
 //
 // Creates a renewal order to extend the subscription period of a prepaid resource. Optionally, limits can be upgraded at the same time.
@@ -191816,6 +192400,44 @@ func (c *Client) MarketplaceResourcesSwitchPlanWithBody(ctx context.Context, uui
 // Corresponds with POST /api/marketplace-resources/{uuid}/switch_plan/ (the `MarketplaceResourcesSwitchPlan` operationId).
 func (c *Client) MarketplaceResourcesSwitchPlan(ctx context.Context, uuid openapi_types.UUID, body MarketplaceResourcesSwitchPlanJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewMarketplaceResourcesSwitchPlanRequest(c.Server, uuid, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// MarketplaceResourcesSwitchReleaseWithBody Move a resource to another release
+//
+// Creates an update order that moves the resource to another release of its offering, within the offering's rules (see release_targets). The order is an option change that holds only the release_version option; the resource records the new release when it is done. It costs nothing and changes neither plan nor limits. update_options cannot change the release.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/marketplace-resources/{uuid}/switch_release/ (the `MarketplaceResourcesSwitchRelease` operationId).
+func (c *Client) MarketplaceResourcesSwitchReleaseWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewMarketplaceResourcesSwitchReleaseRequestWithBody(c.Server, uuid, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// MarketplaceResourcesSwitchRelease Move a resource to another release
+//
+// Creates an update order that moves the resource to another release of its offering, within the offering's rules (see release_targets). The order is an option change that holds only the release_version option; the resource records the new release when it is done. It costs nothing and changes neither plan nor limits. update_options cannot change the release.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/marketplace-resources/{uuid}/switch_release/ (the `MarketplaceResourcesSwitchRelease` operationId).
+func (c *Client) MarketplaceResourcesSwitchRelease(ctx context.Context, uuid openapi_types.UUID, body MarketplaceResourcesSwitchReleaseJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewMarketplaceResourcesSwitchReleaseRequest(c.Server, uuid, body)
 	if err != nil {
 		return nil, err
 	}
@@ -300897,6 +301519,436 @@ func NewMarketplaceOfferingReferralsRetrieveRequest(server string, uuid openapi_
 	return req, nil
 }
 
+// NewMarketplaceOfferingReleasesListRequest constructs an http.Request for the MarketplaceOfferingReleasesList method
+func NewMarketplaceOfferingReleasesListRequest(server string, params *MarketplaceOfferingReleasesListParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/marketplace-offering-releases/")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Offering != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "offering", *params.Offering, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uri"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.OfferingUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "offering_uuid", *params.OfferingUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Page != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page", *params.Page, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PageSize != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page_size", *params.PageSize, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Status != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "status", *params.Status, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Version != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "version", *params.Version, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewMarketplaceOfferingReleasesCountRequest constructs an http.Request for the MarketplaceOfferingReleasesCount method
+func NewMarketplaceOfferingReleasesCountRequest(server string, params *MarketplaceOfferingReleasesCountParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/marketplace-offering-releases/")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Offering != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "offering", *params.Offering, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uri"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.OfferingUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "offering_uuid", *params.OfferingUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Page != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page", *params.Page, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PageSize != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page_size", *params.PageSize, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Status != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "status", *params.Status, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Version != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "version", *params.Version, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodHead, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewMarketplaceOfferingReleasesCreateRequest calls the generic MarketplaceOfferingReleasesCreate builder with application/json body
+func NewMarketplaceOfferingReleasesCreateRequest(server string, body MarketplaceOfferingReleasesCreateJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewMarketplaceOfferingReleasesCreateRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewMarketplaceOfferingReleasesCreateRequestWithBody constructs an http.Request for the MarketplaceOfferingReleasesCreate method, with any body, and a specified content type
+func NewMarketplaceOfferingReleasesCreateRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/marketplace-offering-releases/")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewMarketplaceOfferingReleasesDestroyRequest constructs an http.Request for the MarketplaceOfferingReleasesDestroy method
+func NewMarketplaceOfferingReleasesDestroyRequest(server string, uuid openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/marketplace-offering-releases/%s/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewMarketplaceOfferingReleasesRetrieveRequest constructs an http.Request for the MarketplaceOfferingReleasesRetrieve method
+func NewMarketplaceOfferingReleasesRetrieveRequest(server string, uuid openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/marketplace-offering-releases/%s/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewMarketplaceOfferingReleasesPartialUpdateRequest calls the generic MarketplaceOfferingReleasesPartialUpdate builder with application/json body
+func NewMarketplaceOfferingReleasesPartialUpdateRequest(server string, uuid openapi_types.UUID, body MarketplaceOfferingReleasesPartialUpdateJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewMarketplaceOfferingReleasesPartialUpdateRequestWithBody(server, uuid, "application/json", bodyReader)
+}
+
+// NewMarketplaceOfferingReleasesPartialUpdateRequestWithBody constructs an http.Request for the MarketplaceOfferingReleasesPartialUpdate method, with any body, and a specified content type
+func NewMarketplaceOfferingReleasesPartialUpdateRequestWithBody(server string, uuid openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/marketplace-offering-releases/%s/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewMarketplaceOfferingReleasesUpdateRequest calls the generic MarketplaceOfferingReleasesUpdate builder with application/json body
+func NewMarketplaceOfferingReleasesUpdateRequest(server string, uuid openapi_types.UUID, body MarketplaceOfferingReleasesUpdateJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewMarketplaceOfferingReleasesUpdateRequestWithBody(server, uuid, "application/json", bodyReader)
+}
+
+// NewMarketplaceOfferingReleasesUpdateRequestWithBody constructs an http.Request for the MarketplaceOfferingReleasesUpdate method, with any body, and a specified content type
+func NewMarketplaceOfferingReleasesUpdateRequestWithBody(server string, uuid openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/marketplace-offering-releases/%s/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewMarketplaceOfferingRolesListRequest constructs an http.Request for the MarketplaceOfferingRolesList method
 func NewMarketplaceOfferingRolesListRequest(server string, params *MarketplaceOfferingRolesListParams) (*http.Request, error) {
 	var err error
@@ -344175,6 +345227,40 @@ func NewMarketplaceResourcesReallocateLimitsRequestWithBody(server string, uuid 
 	return req, nil
 }
 
+// NewMarketplaceResourcesReleaseTargetsRetrieveRequest constructs an http.Request for the MarketplaceResourcesReleaseTargetsRetrieve method
+func NewMarketplaceResourcesReleaseTargetsRetrieveRequest(server string, uuid openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/marketplace-resources/%s/release_targets/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewMarketplaceResourcesRenewRequest calls the generic MarketplaceResourcesRenew builder with application/json body
 func NewMarketplaceResourcesRenewRequest(server string, uuid openapi_types.UUID, body MarketplaceResourcesRenewJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
@@ -344731,6 +345817,53 @@ func NewMarketplaceResourcesSwitchPlanRequestWithBody(server string, uuid openap
 	}
 
 	operationPath := fmt.Sprintf("/api/marketplace-resources/%s/switch_plan/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewMarketplaceResourcesSwitchReleaseRequest calls the generic MarketplaceResourcesSwitchRelease builder with application/json body
+func NewMarketplaceResourcesSwitchReleaseRequest(server string, uuid openapi_types.UUID, body MarketplaceResourcesSwitchReleaseJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewMarketplaceResourcesSwitchReleaseRequestWithBody(server, uuid, "application/json", bodyReader)
+}
+
+// NewMarketplaceResourcesSwitchReleaseRequestWithBody constructs an http.Request for the MarketplaceResourcesSwitchRelease method, with any body, and a specified content type
+func NewMarketplaceResourcesSwitchReleaseRequestWithBody(server string, uuid openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/marketplace-resources/%s/switch_release/", pathParam0)
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -500508,6 +501641,90 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /api/marketplace-offering-referrals/{uuid}/ (the `MarketplaceOfferingReferralsRetrieve` operationId).
 	MarketplaceOfferingReferralsRetrieveWithResponse(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*MarketplaceOfferingReferralsRetrieveResponse, error)
 
+	// MarketplaceOfferingReleasesListWithResponse List offering releases
+	//
+	// Returns the releases of offerings, newest first by SemVer precedence. Filter by offering to list one offering's releases.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/marketplace-offering-releases/ (the `MarketplaceOfferingReleasesList` operationId).
+	MarketplaceOfferingReleasesListWithResponse(ctx context.Context, params *MarketplaceOfferingReleasesListParams, reqEditors ...RequestEditorFn) (*MarketplaceOfferingReleasesListResponse, error)
+
+	// MarketplaceOfferingReleasesCountWithResponse List offering releases
+	//
+	// Get number of items in the collection matching the request parameters.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with HEAD /api/marketplace-offering-releases/ (the `MarketplaceOfferingReleasesCount` operationId).
+	MarketplaceOfferingReleasesCountWithResponse(ctx context.Context, params *MarketplaceOfferingReleasesCountParams, reqEditors ...RequestEditorFn) (*MarketplaceOfferingReleasesCountResponse, error)
+
+	// MarketplaceOfferingReleasesCreateWithBodyWithResponse Create an offering release
+	//
+	// Adds a release to an offering. The version must be SemVer 2.0.0 and differ in precedence from the offering's other releases.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/marketplace-offering-releases/ (the `MarketplaceOfferingReleasesCreate` operationId).
+	MarketplaceOfferingReleasesCreateWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*MarketplaceOfferingReleasesCreateResponse, error)
+
+	// MarketplaceOfferingReleasesCreateWithResponse Create an offering release
+	//
+	// Adds a release to an offering. The version must be SemVer 2.0.0 and differ in precedence from the offering's other releases.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/marketplace-offering-releases/ (the `MarketplaceOfferingReleasesCreate` operationId).
+	MarketplaceOfferingReleasesCreateWithResponse(ctx context.Context, body MarketplaceOfferingReleasesCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*MarketplaceOfferingReleasesCreateResponse, error)
+
+	// MarketplaceOfferingReleasesDestroyWithResponse Delete an offering release
+	//
+	// Deletes a release that no live resource runs and no unfinished order asks for; deprecate it otherwise.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /api/marketplace-offering-releases/{uuid}/ (the `MarketplaceOfferingReleasesDestroy` operationId).
+	MarketplaceOfferingReleasesDestroyWithResponse(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*MarketplaceOfferingReleasesDestroyResponse, error)
+
+	// MarketplaceOfferingReleasesRetrieveWithResponse Retrieve an offering release
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/marketplace-offering-releases/{uuid}/ (the `MarketplaceOfferingReleasesRetrieve` operationId).
+	MarketplaceOfferingReleasesRetrieveWithResponse(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*MarketplaceOfferingReleasesRetrieveResponse, error)
+
+	// MarketplaceOfferingReleasesPartialUpdateWithBodyWithResponse Partially update an offering release
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /api/marketplace-offering-releases/{uuid}/ (the `MarketplaceOfferingReleasesPartialUpdate` operationId).
+	MarketplaceOfferingReleasesPartialUpdateWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*MarketplaceOfferingReleasesPartialUpdateResponse, error)
+
+	// MarketplaceOfferingReleasesPartialUpdateWithResponse Partially update an offering release
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /api/marketplace-offering-releases/{uuid}/ (the `MarketplaceOfferingReleasesPartialUpdate` operationId).
+	MarketplaceOfferingReleasesPartialUpdateWithResponse(ctx context.Context, uuid openapi_types.UUID, body MarketplaceOfferingReleasesPartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*MarketplaceOfferingReleasesPartialUpdateResponse, error)
+
+	// MarketplaceOfferingReleasesUpdateWithBodyWithResponse Update an offering release
+	//
+	// Updates a release. Its offering and version cannot change.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /api/marketplace-offering-releases/{uuid}/ (the `MarketplaceOfferingReleasesUpdate` operationId).
+	MarketplaceOfferingReleasesUpdateWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*MarketplaceOfferingReleasesUpdateResponse, error)
+
+	// MarketplaceOfferingReleasesUpdateWithResponse Update an offering release
+	//
+	// Updates a release. Its offering and version cannot change.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /api/marketplace-offering-releases/{uuid}/ (the `MarketplaceOfferingReleasesUpdate` operationId).
+	MarketplaceOfferingReleasesUpdateWithResponse(ctx context.Context, uuid openapi_types.UUID, body MarketplaceOfferingReleasesUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*MarketplaceOfferingReleasesUpdateResponse, error)
+
 	// MarketplaceOfferingRolesListWithResponse performs a GET /api/marketplace-offering-roles/ (the `MarketplaceOfferingRolesList` operationId) request.
 	//
 	// Returns a wrapper object for the known response body format(s).
@@ -505836,6 +507053,15 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /api/marketplace-resources/{uuid}/reallocate_limits/ (the `MarketplaceResourcesReallocateLimits` operationId).
 	MarketplaceResourcesReallocateLimitsWithResponse(ctx context.Context, uuid openapi_types.UUID, body MarketplaceResourcesReallocateLimitsJSONRequestBody, reqEditors ...RequestEditorFn) (*MarketplaceResourcesReallocateLimitsResponse, error)
 
+	// MarketplaceResourcesReleaseTargetsRetrieveWithResponse List the releases a resource may move to
+	//
+	// Returns the release the resource runs, the offering's release settings, and the releases the offering's rules let it move to, newest first. Each target lists the releases the move brings in, with their changelogs.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/marketplace-resources/{uuid}/release_targets/ (the `MarketplaceResourcesReleaseTargetsRetrieve` operationId).
+	MarketplaceResourcesReleaseTargetsRetrieveWithResponse(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*MarketplaceResourcesReleaseTargetsRetrieveResponse, error)
+
 	// MarketplaceResourcesRenewWithBodyWithResponse Renew a prepaid resource
 	//
 	// Creates a renewal order to extend the subscription period of a prepaid resource. Optionally, limits can be upgraded at the same time.
@@ -506056,6 +507282,24 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with POST /api/marketplace-resources/{uuid}/switch_plan/ (the `MarketplaceResourcesSwitchPlan` operationId).
 	MarketplaceResourcesSwitchPlanWithResponse(ctx context.Context, uuid openapi_types.UUID, body MarketplaceResourcesSwitchPlanJSONRequestBody, reqEditors ...RequestEditorFn) (*MarketplaceResourcesSwitchPlanResponse, error)
+
+	// MarketplaceResourcesSwitchReleaseWithBodyWithResponse Move a resource to another release
+	//
+	// Creates an update order that moves the resource to another release of its offering, within the offering's rules (see release_targets). The order is an option change that holds only the release_version option; the resource records the new release when it is done. It costs nothing and changes neither plan nor limits. update_options cannot change the release.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/marketplace-resources/{uuid}/switch_release/ (the `MarketplaceResourcesSwitchRelease` operationId).
+	MarketplaceResourcesSwitchReleaseWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*MarketplaceResourcesSwitchReleaseResponse, error)
+
+	// MarketplaceResourcesSwitchReleaseWithResponse Move a resource to another release
+	//
+	// Creates an update order that moves the resource to another release of its offering, within the offering's rules (see release_targets). The order is an option change that holds only the release_version option; the resource records the new release when it is done. It costs nothing and changes neither plan nor limits. update_options cannot change the release.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/marketplace-resources/{uuid}/switch_release/ (the `MarketplaceResourcesSwitchRelease` operationId).
+	MarketplaceResourcesSwitchReleaseWithResponse(ctx context.Context, uuid openapi_types.UUID, body MarketplaceResourcesSwitchReleaseJSONRequestBody, reqEditors ...RequestEditorFn) (*MarketplaceResourcesSwitchReleaseResponse, error)
 
 	// MarketplaceResourcesTeamListWithResponse Get resource team
 	//
@@ -563231,6 +564475,286 @@ func (r MarketplaceOfferingReferralsRetrieveResponse) ContentType() string {
 	return ""
 }
 
+// MarketplaceOfferingReleasesListResponse200Headers the declared response headers of an HTTP 200 response for MarketplaceOfferingReleasesList
+type MarketplaceOfferingReleasesListResponse200Headers struct {
+	XResultCount *int
+}
+
+type MarketplaceOfferingReleasesListResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *[]OfferingRelease
+	// Headers200 the parsed response headers for an HTTP 200 response
+	Headers200 *MarketplaceOfferingReleasesListResponse200Headers
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r MarketplaceOfferingReleasesListResponse) GetJSON200() *[]OfferingRelease {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r MarketplaceOfferingReleasesListResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r MarketplaceOfferingReleasesListResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r MarketplaceOfferingReleasesListResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r MarketplaceOfferingReleasesListResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type MarketplaceOfferingReleasesCountResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// GetBody returns the raw response body bytes
+func (r MarketplaceOfferingReleasesCountResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r MarketplaceOfferingReleasesCountResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r MarketplaceOfferingReleasesCountResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r MarketplaceOfferingReleasesCountResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type MarketplaceOfferingReleasesCreateResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *OfferingRelease
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r MarketplaceOfferingReleasesCreateResponse) GetJSON201() *OfferingRelease {
+	return r.JSON201
+}
+
+// GetBody returns the raw response body bytes
+func (r MarketplaceOfferingReleasesCreateResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r MarketplaceOfferingReleasesCreateResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r MarketplaceOfferingReleasesCreateResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r MarketplaceOfferingReleasesCreateResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type MarketplaceOfferingReleasesDestroyResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// GetBody returns the raw response body bytes
+func (r MarketplaceOfferingReleasesDestroyResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r MarketplaceOfferingReleasesDestroyResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r MarketplaceOfferingReleasesDestroyResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r MarketplaceOfferingReleasesDestroyResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type MarketplaceOfferingReleasesRetrieveResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *OfferingRelease
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r MarketplaceOfferingReleasesRetrieveResponse) GetJSON200() *OfferingRelease {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r MarketplaceOfferingReleasesRetrieveResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r MarketplaceOfferingReleasesRetrieveResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r MarketplaceOfferingReleasesRetrieveResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r MarketplaceOfferingReleasesRetrieveResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type MarketplaceOfferingReleasesPartialUpdateResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *OfferingRelease
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r MarketplaceOfferingReleasesPartialUpdateResponse) GetJSON200() *OfferingRelease {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r MarketplaceOfferingReleasesPartialUpdateResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r MarketplaceOfferingReleasesPartialUpdateResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r MarketplaceOfferingReleasesPartialUpdateResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r MarketplaceOfferingReleasesPartialUpdateResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type MarketplaceOfferingReleasesUpdateResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *OfferingRelease
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r MarketplaceOfferingReleasesUpdateResponse) GetJSON200() *OfferingRelease {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r MarketplaceOfferingReleasesUpdateResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r MarketplaceOfferingReleasesUpdateResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r MarketplaceOfferingReleasesUpdateResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r MarketplaceOfferingReleasesUpdateResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 // MarketplaceOfferingRolesListResponse200Headers the declared response headers of an HTTP 200 response for MarketplaceOfferingRolesList
 type MarketplaceOfferingRolesListResponse200Headers struct {
 	XResultCount *int
@@ -581549,6 +583073,47 @@ func (r MarketplaceResourcesReallocateLimitsResponse) ContentType() string {
 	return ""
 }
 
+type MarketplaceResourcesReleaseTargetsRetrieveResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ResourceReleaseTargets
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r MarketplaceResourcesReleaseTargetsRetrieveResponse) GetJSON200() *ResourceReleaseTargets {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r MarketplaceResourcesReleaseTargetsRetrieveResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r MarketplaceResourcesReleaseTargetsRetrieveResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r MarketplaceResourcesReleaseTargetsRetrieveResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r MarketplaceResourcesReleaseTargetsRetrieveResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type MarketplaceResourcesRenewResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -582021,6 +583586,47 @@ func (r MarketplaceResourcesSwitchPlanResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r MarketplaceResourcesSwitchPlanResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type MarketplaceResourcesSwitchReleaseResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *OrderUUID
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r MarketplaceResourcesSwitchReleaseResponse) GetJSON200() *OrderUUID {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r MarketplaceResourcesSwitchReleaseResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r MarketplaceResourcesSwitchReleaseResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r MarketplaceResourcesSwitchReleaseResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r MarketplaceResourcesSwitchReleaseResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -673524,6 +675130,150 @@ func (c *ClientWithResponses) MarketplaceOfferingReferralsRetrieveWithResponse(c
 	return ParseMarketplaceOfferingReferralsRetrieveResponse(rsp)
 }
 
+// MarketplaceOfferingReleasesListWithResponse List offering releases
+//
+// Returns the releases of offerings, newest first by SemVer precedence. Filter by offering to list one offering's releases.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/marketplace-offering-releases/ (the `MarketplaceOfferingReleasesList` operationId).
+func (c *ClientWithResponses) MarketplaceOfferingReleasesListWithResponse(ctx context.Context, params *MarketplaceOfferingReleasesListParams, reqEditors ...RequestEditorFn) (*MarketplaceOfferingReleasesListResponse, error) {
+	rsp, err := c.MarketplaceOfferingReleasesList(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseMarketplaceOfferingReleasesListResponse(rsp)
+}
+
+// MarketplaceOfferingReleasesCountWithResponse List offering releases
+//
+// Get number of items in the collection matching the request parameters.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with HEAD /api/marketplace-offering-releases/ (the `MarketplaceOfferingReleasesCount` operationId).
+func (c *ClientWithResponses) MarketplaceOfferingReleasesCountWithResponse(ctx context.Context, params *MarketplaceOfferingReleasesCountParams, reqEditors ...RequestEditorFn) (*MarketplaceOfferingReleasesCountResponse, error) {
+	rsp, err := c.MarketplaceOfferingReleasesCount(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseMarketplaceOfferingReleasesCountResponse(rsp)
+}
+
+// MarketplaceOfferingReleasesCreateWithBodyWithResponse Create an offering release
+//
+// Adds a release to an offering. The version must be SemVer 2.0.0 and differ in precedence from the offering's other releases.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/marketplace-offering-releases/ (the `MarketplaceOfferingReleasesCreate` operationId).
+func (c *ClientWithResponses) MarketplaceOfferingReleasesCreateWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*MarketplaceOfferingReleasesCreateResponse, error) {
+	rsp, err := c.MarketplaceOfferingReleasesCreateWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseMarketplaceOfferingReleasesCreateResponse(rsp)
+}
+
+// MarketplaceOfferingReleasesCreateWithResponse Create an offering release
+//
+// Adds a release to an offering. The version must be SemVer 2.0.0 and differ in precedence from the offering's other releases.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/marketplace-offering-releases/ (the `MarketplaceOfferingReleasesCreate` operationId).
+func (c *ClientWithResponses) MarketplaceOfferingReleasesCreateWithResponse(ctx context.Context, body MarketplaceOfferingReleasesCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*MarketplaceOfferingReleasesCreateResponse, error) {
+	rsp, err := c.MarketplaceOfferingReleasesCreate(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseMarketplaceOfferingReleasesCreateResponse(rsp)
+}
+
+// MarketplaceOfferingReleasesDestroyWithResponse Delete an offering release
+//
+// Deletes a release that no live resource runs and no unfinished order asks for; deprecate it otherwise.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /api/marketplace-offering-releases/{uuid}/ (the `MarketplaceOfferingReleasesDestroy` operationId).
+func (c *ClientWithResponses) MarketplaceOfferingReleasesDestroyWithResponse(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*MarketplaceOfferingReleasesDestroyResponse, error) {
+	rsp, err := c.MarketplaceOfferingReleasesDestroy(ctx, uuid, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseMarketplaceOfferingReleasesDestroyResponse(rsp)
+}
+
+// MarketplaceOfferingReleasesRetrieveWithResponse Retrieve an offering release
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/marketplace-offering-releases/{uuid}/ (the `MarketplaceOfferingReleasesRetrieve` operationId).
+func (c *ClientWithResponses) MarketplaceOfferingReleasesRetrieveWithResponse(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*MarketplaceOfferingReleasesRetrieveResponse, error) {
+	rsp, err := c.MarketplaceOfferingReleasesRetrieve(ctx, uuid, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseMarketplaceOfferingReleasesRetrieveResponse(rsp)
+}
+
+// MarketplaceOfferingReleasesPartialUpdateWithBodyWithResponse Partially update an offering release
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /api/marketplace-offering-releases/{uuid}/ (the `MarketplaceOfferingReleasesPartialUpdate` operationId).
+func (c *ClientWithResponses) MarketplaceOfferingReleasesPartialUpdateWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*MarketplaceOfferingReleasesPartialUpdateResponse, error) {
+	rsp, err := c.MarketplaceOfferingReleasesPartialUpdateWithBody(ctx, uuid, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseMarketplaceOfferingReleasesPartialUpdateResponse(rsp)
+}
+
+// MarketplaceOfferingReleasesPartialUpdateWithResponse Partially update an offering release
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /api/marketplace-offering-releases/{uuid}/ (the `MarketplaceOfferingReleasesPartialUpdate` operationId).
+func (c *ClientWithResponses) MarketplaceOfferingReleasesPartialUpdateWithResponse(ctx context.Context, uuid openapi_types.UUID, body MarketplaceOfferingReleasesPartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*MarketplaceOfferingReleasesPartialUpdateResponse, error) {
+	rsp, err := c.MarketplaceOfferingReleasesPartialUpdate(ctx, uuid, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseMarketplaceOfferingReleasesPartialUpdateResponse(rsp)
+}
+
+// MarketplaceOfferingReleasesUpdateWithBodyWithResponse Update an offering release
+//
+// Updates a release. Its offering and version cannot change.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /api/marketplace-offering-releases/{uuid}/ (the `MarketplaceOfferingReleasesUpdate` operationId).
+func (c *ClientWithResponses) MarketplaceOfferingReleasesUpdateWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*MarketplaceOfferingReleasesUpdateResponse, error) {
+	rsp, err := c.MarketplaceOfferingReleasesUpdateWithBody(ctx, uuid, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseMarketplaceOfferingReleasesUpdateResponse(rsp)
+}
+
+// MarketplaceOfferingReleasesUpdateWithResponse Update an offering release
+//
+// Updates a release. Its offering and version cannot change.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /api/marketplace-offering-releases/{uuid}/ (the `MarketplaceOfferingReleasesUpdate` operationId).
+func (c *ClientWithResponses) MarketplaceOfferingReleasesUpdateWithResponse(ctx context.Context, uuid openapi_types.UUID, body MarketplaceOfferingReleasesUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*MarketplaceOfferingReleasesUpdateResponse, error) {
+	rsp, err := c.MarketplaceOfferingReleasesUpdate(ctx, uuid, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseMarketplaceOfferingReleasesUpdateResponse(rsp)
+}
+
 // MarketplaceOfferingRolesListWithResponse performs a GET /api/marketplace-offering-roles/ (the `MarketplaceOfferingRolesList` operationId) request.
 //
 // Returns a wrapper object for the known response body format(s).
@@ -682688,6 +684438,21 @@ func (c *ClientWithResponses) MarketplaceResourcesReallocateLimitsWithResponse(c
 	return ParseMarketplaceResourcesReallocateLimitsResponse(rsp)
 }
 
+// MarketplaceResourcesReleaseTargetsRetrieveWithResponse List the releases a resource may move to
+//
+// Returns the release the resource runs, the offering's release settings, and the releases the offering's rules let it move to, newest first. Each target lists the releases the move brings in, with their changelogs.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/marketplace-resources/{uuid}/release_targets/ (the `MarketplaceResourcesReleaseTargetsRetrieve` operationId).
+func (c *ClientWithResponses) MarketplaceResourcesReleaseTargetsRetrieveWithResponse(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*MarketplaceResourcesReleaseTargetsRetrieveResponse, error) {
+	rsp, err := c.MarketplaceResourcesReleaseTargetsRetrieve(ctx, uuid, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseMarketplaceResourcesReleaseTargetsRetrieveResponse(rsp)
+}
+
 // MarketplaceResourcesRenewWithBodyWithResponse Renew a prepaid resource
 //
 // Creates a renewal order to extend the subscription period of a prepaid resource. Optionally, limits can be upgraded at the same time.
@@ -683056,6 +684821,36 @@ func (c *ClientWithResponses) MarketplaceResourcesSwitchPlanWithResponse(ctx con
 		return nil, err
 	}
 	return ParseMarketplaceResourcesSwitchPlanResponse(rsp)
+}
+
+// MarketplaceResourcesSwitchReleaseWithBodyWithResponse Move a resource to another release
+//
+// Creates an update order that moves the resource to another release of its offering, within the offering's rules (see release_targets). The order is an option change that holds only the release_version option; the resource records the new release when it is done. It costs nothing and changes neither plan nor limits. update_options cannot change the release.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/marketplace-resources/{uuid}/switch_release/ (the `MarketplaceResourcesSwitchRelease` operationId).
+func (c *ClientWithResponses) MarketplaceResourcesSwitchReleaseWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*MarketplaceResourcesSwitchReleaseResponse, error) {
+	rsp, err := c.MarketplaceResourcesSwitchReleaseWithBody(ctx, uuid, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseMarketplaceResourcesSwitchReleaseResponse(rsp)
+}
+
+// MarketplaceResourcesSwitchReleaseWithResponse Move a resource to another release
+//
+// Creates an update order that moves the resource to another release of its offering, within the offering's rules (see release_targets). The order is an option change that holds only the release_version option; the resource records the new release when it is done. It costs nothing and changes neither plan nor limits. update_options cannot change the release.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/marketplace-resources/{uuid}/switch_release/ (the `MarketplaceResourcesSwitchRelease` operationId).
+func (c *ClientWithResponses) MarketplaceResourcesSwitchReleaseWithResponse(ctx context.Context, uuid openapi_types.UUID, body MarketplaceResourcesSwitchReleaseJSONRequestBody, reqEditors ...RequestEditorFn) (*MarketplaceResourcesSwitchReleaseResponse, error) {
+	rsp, err := c.MarketplaceResourcesSwitchRelease(ctx, uuid, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseMarketplaceResourcesSwitchReleaseResponse(rsp)
 }
 
 // MarketplaceResourcesTeamListWithResponse Get resource team
@@ -740464,6 +742259,181 @@ func ParseMarketplaceOfferingReferralsRetrieveResponse(rsp *http.Response) (*Mar
 	return response, nil
 }
 
+// ParseMarketplaceOfferingReleasesListResponse parses an HTTP response from a MarketplaceOfferingReleasesListWithResponse call
+func ParseMarketplaceOfferingReleasesListResponse(rsp *http.Response) (*MarketplaceOfferingReleasesListResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &MarketplaceOfferingReleasesListResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest []OfferingRelease
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 200:
+		var headers MarketplaceOfferingReleasesListResponse200Headers
+		if values := rsp.Header.Values("x-result-count"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "x-result-count", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XResultCount = &value
+		}
+		response.Headers200 = &headers
+	}
+
+	return response, nil
+}
+
+// ParseMarketplaceOfferingReleasesCountResponse parses an HTTP response from a MarketplaceOfferingReleasesCountWithResponse call
+func ParseMarketplaceOfferingReleasesCountResponse(rsp *http.Response) (*MarketplaceOfferingReleasesCountResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &MarketplaceOfferingReleasesCountResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParseMarketplaceOfferingReleasesCreateResponse parses an HTTP response from a MarketplaceOfferingReleasesCreateWithResponse call
+func ParseMarketplaceOfferingReleasesCreateResponse(rsp *http.Response) (*MarketplaceOfferingReleasesCreateResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &MarketplaceOfferingReleasesCreateResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest OfferingRelease
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseMarketplaceOfferingReleasesDestroyResponse parses an HTTP response from a MarketplaceOfferingReleasesDestroyWithResponse call
+func ParseMarketplaceOfferingReleasesDestroyResponse(rsp *http.Response) (*MarketplaceOfferingReleasesDestroyResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &MarketplaceOfferingReleasesDestroyResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParseMarketplaceOfferingReleasesRetrieveResponse parses an HTTP response from a MarketplaceOfferingReleasesRetrieveWithResponse call
+func ParseMarketplaceOfferingReleasesRetrieveResponse(rsp *http.Response) (*MarketplaceOfferingReleasesRetrieveResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &MarketplaceOfferingReleasesRetrieveResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest OfferingRelease
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseMarketplaceOfferingReleasesPartialUpdateResponse parses an HTTP response from a MarketplaceOfferingReleasesPartialUpdateWithResponse call
+func ParseMarketplaceOfferingReleasesPartialUpdateResponse(rsp *http.Response) (*MarketplaceOfferingReleasesPartialUpdateResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &MarketplaceOfferingReleasesPartialUpdateResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest OfferingRelease
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseMarketplaceOfferingReleasesUpdateResponse parses an HTTP response from a MarketplaceOfferingReleasesUpdateWithResponse call
+func ParseMarketplaceOfferingReleasesUpdateResponse(rsp *http.Response) (*MarketplaceOfferingReleasesUpdateResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &MarketplaceOfferingReleasesUpdateResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest OfferingRelease
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseMarketplaceOfferingRolesListResponse parses an HTTP response from a MarketplaceOfferingRolesListWithResponse call
 func ParseMarketplaceOfferingRolesListResponse(rsp *http.Response) (*MarketplaceOfferingRolesListResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -752077,6 +754047,32 @@ func ParseMarketplaceResourcesReallocateLimitsResponse(rsp *http.Response) (*Mar
 	return response, nil
 }
 
+// ParseMarketplaceResourcesReleaseTargetsRetrieveResponse parses an HTTP response from a MarketplaceResourcesReleaseTargetsRetrieveWithResponse call
+func ParseMarketplaceResourcesReleaseTargetsRetrieveResponse(rsp *http.Response) (*MarketplaceResourcesReleaseTargetsRetrieveResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &MarketplaceResourcesReleaseTargetsRetrieveResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ResourceReleaseTargets
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseMarketplaceResourcesRenewResponse parses an HTTP response from a MarketplaceResourcesRenewWithResponse call
 func ParseMarketplaceResourcesRenewResponse(rsp *http.Response) (*MarketplaceResourcesRenewResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -752355,6 +754351,32 @@ func ParseMarketplaceResourcesSwitchPlanResponse(rsp *http.Response) (*Marketpla
 	}
 
 	response := &MarketplaceResourcesSwitchPlanResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest OrderUUID
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseMarketplaceResourcesSwitchReleaseResponse parses an HTTP response from a MarketplaceResourcesSwitchReleaseWithResponse call
+func ParseMarketplaceResourcesSwitchReleaseResponse(rsp *http.Response) (*MarketplaceResourcesSwitchReleaseResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &MarketplaceResourcesSwitchReleaseResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
 	}
