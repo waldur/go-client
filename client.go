@@ -20873,7 +20873,7 @@ func (e ProjectPosixGroupKindEnum) Valid() bool {
 const (
 	ProposalConfigurableFieldEnumDescription             ProposalConfigurableFieldEnum = "description"
 	ProposalConfigurableFieldEnumProjectSummary          ProposalConfigurableFieldEnum = "project_summary"
-	ProposalConfigurableFieldEnumScienceSubDomain        ProposalConfigurableFieldEnum = "science_sub_domain"
+	ProposalConfigurableFieldEnumScienceFields           ProposalConfigurableFieldEnum = "science_fields"
 	ProposalConfigurableFieldEnumSupportingDocumentation ProposalConfigurableFieldEnum = "supporting_documentation"
 )
 
@@ -20884,7 +20884,7 @@ func (e ProposalConfigurableFieldEnum) Valid() bool {
 		return true
 	case ProposalConfigurableFieldEnumProjectSummary:
 		return true
-	case ProposalConfigurableFieldEnumScienceSubDomain:
+	case ProposalConfigurableFieldEnumScienceFields:
 		return true
 	case ProposalConfigurableFieldEnumSupportingDocumentation:
 		return true
@@ -34889,7 +34889,7 @@ type CallPoolSummary struct {
 type CallProposalFieldConfig struct {
 	FieldDescription             *ProposalFieldStateEnum `json:"field_description,omitempty"`
 	FieldProjectSummary          *ProposalFieldStateEnum `json:"field_project_summary,omitempty"`
-	FieldScienceSubDomain        *ProposalFieldStateEnum `json:"field_science_sub_domain,omitempty"`
+	FieldScienceFields           *ProposalFieldStateEnum `json:"field_science_fields,omitempty"`
 	FieldSupportingDocumentation *ProposalFieldStateEnum `json:"field_supporting_documentation,omitempty"`
 
 	// MinimumSupportingDocuments How many supporting documents a proposal needs before it can be submitted, while supporting documentation is required. Ignored when it is optional or hidden.
@@ -34900,7 +34900,7 @@ type CallProposalFieldConfig struct {
 type CallProposalFieldConfigRequest struct {
 	FieldDescription             *ProposalFieldStateEnum `json:"field_description,omitempty"`
 	FieldProjectSummary          *ProposalFieldStateEnum `json:"field_project_summary,omitempty"`
-	FieldScienceSubDomain        *ProposalFieldStateEnum `json:"field_science_sub_domain,omitempty"`
+	FieldScienceFields           *ProposalFieldStateEnum `json:"field_science_fields,omitempty"`
 	FieldSupportingDocumentation *ProposalFieldStateEnum `json:"field_supporting_documentation,omitempty"`
 
 	// MinimumSupportingDocuments How many supporting documents a proposal needs before it can be submitted, while supporting documentation is required. Ignored when it is optional or hidden.
@@ -62973,14 +62973,13 @@ type Proposal struct {
 	ReadsOwnOfferingsOnly *bool `json:"reads_own_offerings_only,omitempty"`
 
 	// RequestedDurationMonths The project length the applicant chose from the call's allowed_duration_months. Written through update_project_details.
-	RequestedDurationMonths *int                `json:"requested_duration_months,omitempty"`
-	Round                   *NestedRound        `json:"round,omitempty"`
-	ScienceDomainName       *string             `json:"science_domain_name,omitempty"`
-	ScienceDomainUuid       *openapi_types.UUID `json:"science_domain_uuid,omitempty"`
-	ScienceSubDomain        *openapi_types.UUID `json:"science_sub_domain,omitempty"`
-	ScienceSubDomainName    *string             `json:"science_sub_domain_name,omitempty"`
-	Slug                    *string             `json:"slug,omitempty"`
-	State                   *ProposalStates     `json:"state,omitempty"`
+	RequestedDurationMonths *int         `json:"requested_duration_months,omitempty"`
+	Round                   *NestedRound `json:"round,omitempty"`
+
+	// ScienceFields The research fields the proposal names, each a science sub-domain with a share, in the applicant's order.
+	ScienceFields *[]ProposalScienceField `json:"science_fields,omitempty"`
+	Slug          *string                 `json:"slug,omitempty"`
+	State         *ProposalStates         `json:"state,omitempty"`
 
 	// StatusLabels What the call configured the caller's dashboard to call the proposal's current stage: one label per step of the stage that has one for the caller (several when the stage runs steps side by side). Empty when nothing is configured, so the state stands.
 	StatusLabels *[]ProposalStatusLabel `json:"status_labels,omitempty"`
@@ -63259,12 +63258,14 @@ type ProposalRankingRequest struct {
 
 // ProposalRequest defines model for ProposalRequest.
 type ProposalRequest struct {
-	Description      *string                          `json:"description,omitempty"`
-	Name             string                           `json:"name"`
-	OecdFos2007Code  *ProposalRequest_OecdFos2007Code `json:"oecd_fos_2007_code,omitempty"`
-	ProjectSummary   *string                          `json:"project_summary,omitempty"`
-	RoundUuid        *openapi_types.UUID              `json:"round_uuid,omitempty"`
-	ScienceSubDomain *openapi_types.UUID              `json:"science_sub_domain,omitempty"`
+	Description     *string                          `json:"description,omitempty"`
+	Name            string                           `json:"name"`
+	OecdFos2007Code *ProposalRequest_OecdFos2007Code `json:"oecd_fos_2007_code,omitempty"`
+	ProjectSummary  *string                          `json:"project_summary,omitempty"`
+	RoundUuid       *openapi_types.UUID              `json:"round_uuid,omitempty"`
+
+	// ScienceFields The research fields the proposal names, each a science sub-domain with a share, in the applicant's order.
+	ScienceFields *[]ProposalScienceFieldRequest `json:"science_fields,omitempty"`
 }
 
 // ProposalRequest_OecdFos2007Code defines model for ProposalRequest.OecdFos2007Code.
@@ -63553,6 +63554,30 @@ type ProposalRunPhaseEnum string
 // ProposalRunStateEnum defines model for ProposalRunStateEnum.
 type ProposalRunStateEnum string
 
+// ProposalScienceField defines model for ProposalScienceField.
+type ProposalScienceField struct {
+	DomainName *string             `json:"domain_name,omitempty"`
+	DomainUuid *openapi_types.UUID `json:"domain_uuid,omitempty"`
+
+	// IsPrimary The field with the largest share, the first listed on a tie: its sub-domain routes the proposal to a panel.
+	IsPrimary *bool `json:"is_primary,omitempty"`
+
+	// Share Share of the proposal in this field, in whole percent. The shares of a submitted proposal total 100.
+	Share     int                `json:"share"`
+	SubDomain openapi_types.UUID `json:"sub_domain"`
+
+	// SubDomainCode Sub-domain code (e.g. '1.1'). Auto-derived from domain code if left blank.
+	SubDomainCode *string `json:"sub_domain_code,omitempty"`
+	SubDomainName *string `json:"sub_domain_name,omitempty"`
+}
+
+// ProposalScienceFieldRequest defines model for ProposalScienceFieldRequest.
+type ProposalScienceFieldRequest struct {
+	// Share Share of the proposal in this field, in whole percent. The shares of a submitted proposal total 100.
+	Share     int                `json:"share"`
+	SubDomain openapi_types.UUID `json:"sub_domain"`
+}
+
 // ProposalSetPanelRequest defines model for ProposalSetPanelRequest.
 type ProposalSetPanelRequest struct {
 	// Panel The panel of the proposal's call that evaluates it from now on; null takes it off any panel.
@@ -63577,8 +63602,10 @@ type ProposalUpdateProjectDetailsRequest struct {
 	ProjectSummary *string `json:"project_summary,omitempty"`
 
 	// RequestedDurationMonths The project length, in months: one of the call's allowed_duration_months.
-	RequestedDurationMonths *int                `json:"requested_duration_months,omitempty"`
-	ScienceSubDomain        *openapi_types.UUID `json:"science_sub_domain,omitempty"`
+	RequestedDurationMonths *int `json:"requested_duration_months,omitempty"`
+
+	// ScienceFields The proposal's science fields, in order. Replaces those it has; left out, they are kept.
+	ScienceFields *[]ProposalScienceFieldRequest `json:"science_fields,omitempty"`
 }
 
 // ProposalWithdrawRequest defines model for ProposalWithdrawRequest.
@@ -101448,6 +101475,12 @@ type ProposalProposalsListParams struct {
 	//
 	RunState *ProposalRunStateEnum `form:"run_state,omitempty" json:"run_state,omitempty"`
 
+	// ScienceDomainUuid Only proposals naming a science field in this domain
+	ScienceDomainUuid *openapi_types.UUID `form:"science_domain_uuid,omitempty" json:"science_domain_uuid,omitempty"`
+
+	// ScienceSubDomainUuid Only proposals naming this science sub-domain as one of their fields
+	ScienceSubDomainUuid *openapi_types.UUID `form:"science_sub_domain_uuid,omitempty" json:"science_sub_domain_uuid,omitempty"`
+
 	// Slug Slug
 	Slug  *string           `form:"slug,omitempty" json:"slug,omitempty"`
 	State *[]ProposalStates `form:"state,omitempty" json:"state,omitempty"`
@@ -101502,6 +101535,12 @@ type ProposalProposalsCountParams struct {
 	// RunState Only proposals with a run in this state
 	//
 	RunState *ProposalRunStateEnum `form:"run_state,omitempty" json:"run_state,omitempty"`
+
+	// ScienceDomainUuid Only proposals naming a science field in this domain
+	ScienceDomainUuid *openapi_types.UUID `form:"science_domain_uuid,omitempty" json:"science_domain_uuid,omitempty"`
+
+	// ScienceSubDomainUuid Only proposals naming this science sub-domain as one of their fields
+	ScienceSubDomainUuid *openapi_types.UUID `form:"science_sub_domain_uuid,omitempty" json:"science_sub_domain_uuid,omitempty"`
 
 	// Slug Slug
 	Slug  *string           `form:"slug,omitempty" json:"slug,omitempty"`
@@ -101560,6 +101599,12 @@ type ProposalProposalsFacetsListParams struct {
 	// RunState Only proposals with a run in this state
 	//
 	RunState *ProposalRunStateEnum `form:"run_state,omitempty" json:"run_state,omitempty"`
+
+	// ScienceDomainUuid Only proposals naming a science field in this domain
+	ScienceDomainUuid *openapi_types.UUID `form:"science_domain_uuid,omitempty" json:"science_domain_uuid,omitempty"`
+
+	// ScienceSubDomainUuid Only proposals naming this science sub-domain as one of their fields
+	ScienceSubDomainUuid *openapi_types.UUID `form:"science_sub_domain_uuid,omitempty" json:"science_sub_domain_uuid,omitempty"`
 
 	// Slug Slug
 	Slug  *string           `form:"slug,omitempty" json:"slug,omitempty"`
@@ -101625,6 +101670,12 @@ type ProposalProposalsChangeRequestsListParams struct {
 	//
 	RunState *ProposalRunStateEnum `form:"run_state,omitempty" json:"run_state,omitempty"`
 
+	// ScienceDomainUuid Only proposals naming a science field in this domain
+	ScienceDomainUuid *openapi_types.UUID `form:"science_domain_uuid,omitempty" json:"science_domain_uuid,omitempty"`
+
+	// ScienceSubDomainUuid Only proposals naming this science sub-domain as one of their fields
+	ScienceSubDomainUuid *openapi_types.UUID `form:"science_sub_domain_uuid,omitempty" json:"science_sub_domain_uuid,omitempty"`
+
 	// Slug Slug
 	Slug  *string           `form:"slug,omitempty" json:"slug,omitempty"`
 	State *[]ProposalStates `form:"state,omitempty" json:"state,omitempty"`
@@ -101686,6 +101737,12 @@ type ProposalProposalsContributionsListParams struct {
 	//
 	RunState *ProposalRunStateEnum `form:"run_state,omitempty" json:"run_state,omitempty"`
 
+	// ScienceDomainUuid Only proposals naming a science field in this domain
+	ScienceDomainUuid *openapi_types.UUID `form:"science_domain_uuid,omitempty" json:"science_domain_uuid,omitempty"`
+
+	// ScienceSubDomainUuid Only proposals naming this science sub-domain as one of their fields
+	ScienceSubDomainUuid *openapi_types.UUID `form:"science_sub_domain_uuid,omitempty" json:"science_sub_domain_uuid,omitempty"`
+
 	// Slug Slug
 	Slug  *string           `form:"slug,omitempty" json:"slug,omitempty"`
 	State *[]ProposalStates `form:"state,omitempty" json:"state,omitempty"`
@@ -101743,6 +101800,12 @@ type ProposalProposalsDiscardSuggestedReviewersParams struct {
 	// RunState Only proposals with a run in this state
 	//
 	RunState *ProposalRunStateEnum `form:"run_state,omitempty" json:"run_state,omitempty"`
+
+	// ScienceDomainUuid Only proposals naming a science field in this domain
+	ScienceDomainUuid *openapi_types.UUID `form:"science_domain_uuid,omitempty" json:"science_domain_uuid,omitempty"`
+
+	// ScienceSubDomainUuid Only proposals naming this science sub-domain as one of their fields
+	ScienceSubDomainUuid *openapi_types.UUID `form:"science_sub_domain_uuid,omitempty" json:"science_sub_domain_uuid,omitempty"`
 
 	// Slug Slug
 	Slug  *string           `form:"slug,omitempty" json:"slug,omitempty"`
@@ -101892,6 +101955,12 @@ type ProposalProposalsOfferingAssessmentsListParams struct {
 	//
 	RunState *ProposalRunStateEnum `form:"run_state,omitempty" json:"run_state,omitempty"`
 
+	// ScienceDomainUuid Only proposals naming a science field in this domain
+	ScienceDomainUuid *openapi_types.UUID `form:"science_domain_uuid,omitempty" json:"science_domain_uuid,omitempty"`
+
+	// ScienceSubDomainUuid Only proposals naming this science sub-domain as one of their fields
+	ScienceSubDomainUuid *openapi_types.UUID `form:"science_sub_domain_uuid,omitempty" json:"science_sub_domain_uuid,omitempty"`
+
 	// Slug Slug
 	Slug  *string           `form:"slug,omitempty" json:"slug,omitempty"`
 	State *[]ProposalStates `form:"state,omitempty" json:"state,omitempty"`
@@ -101955,6 +102024,12 @@ type ProposalProposalsReleasedReportsListParams struct {
 	// RunState Only proposals with a run in this state
 	//
 	RunState *ProposalRunStateEnum `form:"run_state,omitempty" json:"run_state,omitempty"`
+
+	// ScienceDomainUuid Only proposals naming a science field in this domain
+	ScienceDomainUuid *openapi_types.UUID `form:"science_domain_uuid,omitempty" json:"science_domain_uuid,omitempty"`
+
+	// ScienceSubDomainUuid Only proposals naming this science sub-domain as one of their fields
+	ScienceSubDomainUuid *openapi_types.UUID `form:"science_sub_domain_uuid,omitempty" json:"science_sub_domain_uuid,omitempty"`
 
 	// Slug Slug
 	Slug  *string           `form:"slug,omitempty" json:"slug,omitempty"`
@@ -102068,6 +102143,12 @@ type ProposalProposalsStepChecklistResponsesListParams struct {
 	//
 	RunState *ProposalRunStateEnum `form:"run_state,omitempty" json:"run_state,omitempty"`
 
+	// ScienceDomainUuid Only proposals naming a science field in this domain
+	ScienceDomainUuid *openapi_types.UUID `form:"science_domain_uuid,omitempty" json:"science_domain_uuid,omitempty"`
+
+	// ScienceSubDomainUuid Only proposals naming this science sub-domain as one of their fields
+	ScienceSubDomainUuid *openapi_types.UUID `form:"science_sub_domain_uuid,omitempty" json:"science_sub_domain_uuid,omitempty"`
+
 	// Slug Slug
 	Slug  *string           `form:"slug,omitempty" json:"slug,omitempty"`
 	State *[]ProposalStates `form:"state,omitempty" json:"state,omitempty"`
@@ -102144,6 +102225,12 @@ type ProposalProposalsStepInputsListParams struct {
 	//
 	RunState *ProposalRunStateEnum `form:"run_state,omitempty" json:"run_state,omitempty"`
 
+	// ScienceDomainUuid Only proposals naming a science field in this domain
+	ScienceDomainUuid *openapi_types.UUID `form:"science_domain_uuid,omitempty" json:"science_domain_uuid,omitempty"`
+
+	// ScienceSubDomainUuid Only proposals naming this science sub-domain as one of their fields
+	ScienceSubDomainUuid *openapi_types.UUID `form:"science_sub_domain_uuid,omitempty" json:"science_sub_domain_uuid,omitempty"`
+
 	// Slug Slug
 	Slug  *string           `form:"slug,omitempty" json:"slug,omitempty"`
 	State *[]ProposalStates `form:"state,omitempty" json:"state,omitempty"`
@@ -102219,6 +102306,12 @@ type ProposalProposalsSubmitChangesParams struct {
 	// RunState Only proposals with a run in this state
 	//
 	RunState *ProposalRunStateEnum `form:"run_state,omitempty" json:"run_state,omitempty"`
+
+	// ScienceDomainUuid Only proposals naming a science field in this domain
+	ScienceDomainUuid *openapi_types.UUID `form:"science_domain_uuid,omitempty" json:"science_domain_uuid,omitempty"`
+
+	// ScienceSubDomainUuid Only proposals naming this science sub-domain as one of their fields
+	ScienceSubDomainUuid *openapi_types.UUID `form:"science_sub_domain_uuid,omitempty" json:"science_sub_domain_uuid,omitempty"`
 
 	// Slug Slug
 	Slug  *string           `form:"slug,omitempty" json:"slug,omitempty"`
@@ -102299,6 +102392,12 @@ type ProposalProposalsWorkflowStatesListParams struct {
 	// RunState Only proposals with a run in this state
 	//
 	RunState *ProposalRunStateEnum `form:"run_state,omitempty" json:"run_state,omitempty"`
+
+	// ScienceDomainUuid Only proposals naming a science field in this domain
+	ScienceDomainUuid *openapi_types.UUID `form:"science_domain_uuid,omitempty" json:"science_domain_uuid,omitempty"`
+
+	// ScienceSubDomainUuid Only proposals naming this science sub-domain as one of their fields
+	ScienceSubDomainUuid *openapi_types.UUID `form:"science_sub_domain_uuid,omitempty" json:"science_sub_domain_uuid,omitempty"`
 
 	// Slug Slug
 	Slug  *string           `form:"slug,omitempty" json:"slug,omitempty"`
@@ -155136,13 +155235,13 @@ type ClientInterface interface {
 	// ProposalProtectedCallsPanelsSetWithBody performs a POST /api/proposal-protected-calls/{uuid}/panels/ (the `ProposalProtectedCallsPanelsSet` operationId) request,
 	// with any type of body and a specified content type.
 	//
-	// Add a panel to the call. Proposals are routed to it by their science sub-domain when their evaluation starts.
+	// Add a panel to the call. Proposals are routed to it by the sub-domain of their primary science field when their evaluation starts.
 	ProposalProtectedCallsPanelsSetWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ProposalProtectedCallsPanelsSet performs a POST /api/proposal-protected-calls/{uuid}/panels/ (the `ProposalProtectedCallsPanelsSet` operationId) request.
 	// Takes a body of the `application/json` content type.
 	//
-	// Add a panel to the call. Proposals are routed to it by their science sub-domain when their evaluation starts.
+	// Add a panel to the call. Proposals are routed to it by the sub-domain of their primary science field when their evaluation starts.
 	ProposalProtectedCallsPanelsSet(ctx context.Context, uuid openapi_types.UUID, body ProposalProtectedCallsPanelsSetJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ProposalProtectedCallsPanelsDestroy performs a DELETE /api/proposal-protected-calls/{uuid}/panels/{obj_uuid}/ (the `ProposalProtectedCallsPanelsDestroy` operationId) request.
@@ -216612,7 +216711,7 @@ func (c *Client) ProposalProtectedCallsPanelsList(ctx context.Context, uuid open
 // ProposalProtectedCallsPanelsSetWithBody performs a POST /api/proposal-protected-calls/{uuid}/panels/ (the `ProposalProtectedCallsPanelsSet` operationId) request,
 // with any type of body and a specified content type.
 //
-// Add a panel to the call. Proposals are routed to it by their science sub-domain when their evaluation starts.
+// Add a panel to the call. Proposals are routed to it by the sub-domain of their primary science field when their evaluation starts.
 func (c *Client) ProposalProtectedCallsPanelsSetWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewProposalProtectedCallsPanelsSetRequestWithBody(c.Server, uuid, contentType, body)
 	if err != nil {
@@ -216628,7 +216727,7 @@ func (c *Client) ProposalProtectedCallsPanelsSetWithBody(ctx context.Context, uu
 // ProposalProtectedCallsPanelsSet performs a POST /api/proposal-protected-calls/{uuid}/panels/ (the `ProposalProtectedCallsPanelsSet` operationId) request.
 // Takes a body of the `application/json` content type.
 //
-// Add a panel to the call. Proposals are routed to it by their science sub-domain when their evaluation starts.
+// Add a panel to the call. Proposals are routed to it by the sub-domain of their primary science field when their evaluation starts.
 func (c *Client) ProposalProtectedCallsPanelsSet(ctx context.Context, uuid openapi_types.UUID, body ProposalProtectedCallsPanelsSetJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewProposalProtectedCallsPanelsSetRequest(c.Server, uuid, body)
 	if err != nil {
@@ -425974,6 +426073,30 @@ func NewProposalProposalsListRequest(server string, params *ProposalProposalsLis
 
 		}
 
+		if params.ScienceDomainUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "science_domain_uuid", *params.ScienceDomainUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ScienceSubDomainUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "science_sub_domain_uuid", *params.ScienceSubDomainUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.Slug != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "slug", *params.Slug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
@@ -426259,6 +426382,30 @@ func NewProposalProposalsCountRequest(server string, params *ProposalProposalsCo
 		if params.RunState != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "run_state", *params.RunState, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ScienceDomainUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "science_domain_uuid", *params.ScienceDomainUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ScienceSubDomainUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "science_sub_domain_uuid", *params.ScienceSubDomainUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -426632,6 +426779,30 @@ func NewProposalProposalsFacetsListRequest(server string, params *ProposalPropos
 		if params.RunState != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "run_state", *params.RunState, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ScienceDomainUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "science_domain_uuid", *params.ScienceDomainUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ScienceSubDomainUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "science_sub_domain_uuid", *params.ScienceSubDomainUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -427587,6 +427758,30 @@ func NewProposalProposalsChangeRequestsListRequest(server string, uuid openapi_t
 
 		}
 
+		if params.ScienceDomainUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "science_domain_uuid", *params.ScienceDomainUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ScienceSubDomainUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "science_sub_domain_uuid", *params.ScienceSubDomainUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.Slug != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "slug", *params.Slug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
@@ -428089,6 +428284,30 @@ func NewProposalProposalsContributionsListRequest(server string, uuid openapi_ty
 		if params.RunState != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "run_state", *params.RunState, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ScienceDomainUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "science_domain_uuid", *params.ScienceDomainUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ScienceSubDomainUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "science_sub_domain_uuid", *params.ScienceSubDomainUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -428601,6 +428820,30 @@ func NewProposalProposalsDiscardSuggestedReviewersRequestWithBody(server string,
 		if params.RunState != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "run_state", *params.RunState, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ScienceDomainUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "science_domain_uuid", *params.ScienceDomainUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ScienceSubDomainUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "science_sub_domain_uuid", *params.ScienceSubDomainUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -429490,6 +429733,30 @@ func NewProposalProposalsOfferingAssessmentsListRequest(server string, uuid open
 
 		}
 
+		if params.ScienceDomainUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "science_domain_uuid", *params.ScienceDomainUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ScienceSubDomainUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "science_sub_domain_uuid", *params.ScienceSubDomainUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.Slug != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "slug", *params.Slug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
@@ -430111,6 +430378,30 @@ func NewProposalProposalsReleasedReportsListRequest(server string, uuid openapi_
 		if params.RunState != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "run_state", *params.RunState, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ScienceDomainUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "science_domain_uuid", *params.ScienceDomainUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ScienceSubDomainUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "science_sub_domain_uuid", *params.ScienceSubDomainUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -431687,6 +431978,30 @@ func NewProposalProposalsStepChecklistResponsesListRequest(server string, uuid o
 
 		}
 
+		if params.ScienceDomainUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "science_domain_uuid", *params.ScienceDomainUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ScienceSubDomainUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "science_sub_domain_uuid", *params.ScienceSubDomainUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.Slug != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "slug", *params.Slug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
@@ -432100,6 +432415,30 @@ func NewProposalProposalsStepInputsListRequest(server string, uuid openapi_types
 		if params.RunState != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "run_state", *params.RunState, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ScienceDomainUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "science_domain_uuid", *params.ScienceDomainUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ScienceSubDomainUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "science_sub_domain_uuid", *params.ScienceSubDomainUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -432588,6 +432927,30 @@ func NewProposalProposalsSubmitChangesRequest(server string, uuid openapi_types.
 		if params.RunState != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "run_state", *params.RunState, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ScienceDomainUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "science_domain_uuid", *params.ScienceDomainUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ScienceSubDomainUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "science_sub_domain_uuid", *params.ScienceSubDomainUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -433424,6 +433787,30 @@ func NewProposalProposalsWorkflowStatesListRequest(server string, uuid openapi_t
 		if params.RunState != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "run_state", *params.RunState, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ScienceDomainUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "science_domain_uuid", *params.ScienceDomainUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ScienceSubDomainUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "science_sub_domain_uuid", *params.ScienceSubDomainUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -518576,7 +518963,7 @@ type ClientWithResponsesInterface interface {
 	// ProposalProtectedCallsPanelsSetWithBodyWithResponse performs a POST /api/proposal-protected-calls/{uuid}/panels/ (the `ProposalProtectedCallsPanelsSet` operationId) request,
 	// with any type of body and a specified content type.
 	//
-	// Add a panel to the call. Proposals are routed to it by their science sub-domain when their evaluation starts.
+	// Add a panel to the call. Proposals are routed to it by the sub-domain of their primary science field when their evaluation starts.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	ProposalProtectedCallsPanelsSetWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsPanelsSetResponse, error)
@@ -518584,7 +518971,7 @@ type ClientWithResponsesInterface interface {
 	// ProposalProtectedCallsPanelsSetWithResponse performs a POST /api/proposal-protected-calls/{uuid}/panels/ (the `ProposalProtectedCallsPanelsSet` operationId) request.
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
-	// Add a panel to the call. Proposals are routed to it by their science sub-domain when their evaluation starts.
+	// Add a panel to the call. Proposals are routed to it by the sub-domain of their primary science field when their evaluation starts.
 	ProposalProtectedCallsPanelsSetWithResponse(ctx context.Context, uuid openapi_types.UUID, body ProposalProtectedCallsPanelsSetJSONRequestBody, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsPanelsSetResponse, error)
 
 	// ProposalProtectedCallsPanelsDestroyWithResponse performs a DELETE /api/proposal-protected-calls/{uuid}/panels/{obj_uuid}/ (the `ProposalProtectedCallsPanelsDestroy` operationId) request.
@@ -704982,7 +705369,7 @@ func (c *ClientWithResponses) ProposalProtectedCallsPanelsListWithResponse(ctx c
 // ProposalProtectedCallsPanelsSetWithBodyWithResponse performs a POST /api/proposal-protected-calls/{uuid}/panels/ (the `ProposalProtectedCallsPanelsSet` operationId) request,
 // with any type of body and a specified content type.
 //
-// Add a panel to the call. Proposals are routed to it by their science sub-domain when their evaluation starts.
+// Add a panel to the call. Proposals are routed to it by the sub-domain of their primary science field when their evaluation starts.
 //
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) ProposalProtectedCallsPanelsSetWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsPanelsSetResponse, error) {
@@ -704996,7 +705383,7 @@ func (c *ClientWithResponses) ProposalProtectedCallsPanelsSetWithBodyWithRespons
 // ProposalProtectedCallsPanelsSetWithResponse performs a POST /api/proposal-protected-calls/{uuid}/panels/ (the `ProposalProtectedCallsPanelsSet` operationId) request.
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
-// Add a panel to the call. Proposals are routed to it by their science sub-domain when their evaluation starts.
+// Add a panel to the call. Proposals are routed to it by the sub-domain of their primary science field when their evaluation starts.
 func (c *ClientWithResponses) ProposalProtectedCallsPanelsSetWithResponse(ctx context.Context, uuid openapi_types.UUID, body ProposalProtectedCallsPanelsSetJSONRequestBody, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsPanelsSetResponse, error) {
 	rsp, err := c.ProposalProtectedCallsPanelsSet(ctx, uuid, body, reqEditors...)
 	if err != nil {
