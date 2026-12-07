@@ -22419,24 +22419,25 @@ func (e QueryFileFormatEnum) Valid() bool {
 
 // Defines values for QuestionTypeEnum.
 const (
-	QuestionTypeEnumBoolean       QuestionTypeEnum = "boolean"
-	QuestionTypeEnumCountry       QuestionTypeEnum = "country"
-	QuestionTypeEnumDate          QuestionTypeEnum = "date"
-	QuestionTypeEnumDatetime      QuestionTypeEnum = "datetime"
-	QuestionTypeEnumEmail         QuestionTypeEnum = "email"
-	QuestionTypeEnumFile          QuestionTypeEnum = "file"
-	QuestionTypeEnumLikert        QuestionTypeEnum = "likert"
-	QuestionTypeEnumMultiSelect   QuestionTypeEnum = "multi_select"
-	QuestionTypeEnumMultipleFiles QuestionTypeEnum = "multiple_files"
-	QuestionTypeEnumNumber        QuestionTypeEnum = "number"
-	QuestionTypeEnumPhoneNumber   QuestionTypeEnum = "phone_number"
-	QuestionTypeEnumRating        QuestionTypeEnum = "rating"
-	QuestionTypeEnumRichText      QuestionTypeEnum = "rich_text"
-	QuestionTypeEnumSingleSelect  QuestionTypeEnum = "single_select"
-	QuestionTypeEnumTextArea      QuestionTypeEnum = "text_area"
-	QuestionTypeEnumTextInput     QuestionTypeEnum = "text_input"
-	QuestionTypeEnumUrl           QuestionTypeEnum = "url"
-	QuestionTypeEnumYear          QuestionTypeEnum = "year"
+	QuestionTypeEnumBoolean        QuestionTypeEnum = "boolean"
+	QuestionTypeEnumCountry        QuestionTypeEnum = "country"
+	QuestionTypeEnumDate           QuestionTypeEnum = "date"
+	QuestionTypeEnumDatetime       QuestionTypeEnum = "datetime"
+	QuestionTypeEnumEmail          QuestionTypeEnum = "email"
+	QuestionTypeEnumFile           QuestionTypeEnum = "file"
+	QuestionTypeEnumLikert         QuestionTypeEnum = "likert"
+	QuestionTypeEnumMultiSelect    QuestionTypeEnum = "multi_select"
+	QuestionTypeEnumMultipleFiles  QuestionTypeEnum = "multiple_files"
+	QuestionTypeEnumNumber         QuestionTypeEnum = "number"
+	QuestionTypeEnumPhoneNumber    QuestionTypeEnum = "phone_number"
+	QuestionTypeEnumRating         QuestionTypeEnum = "rating"
+	QuestionTypeEnumRepeatingGroup QuestionTypeEnum = "repeating_group"
+	QuestionTypeEnumRichText       QuestionTypeEnum = "rich_text"
+	QuestionTypeEnumSingleSelect   QuestionTypeEnum = "single_select"
+	QuestionTypeEnumTextArea       QuestionTypeEnum = "text_area"
+	QuestionTypeEnumTextInput      QuestionTypeEnum = "text_input"
+	QuestionTypeEnumUrl            QuestionTypeEnum = "url"
+	QuestionTypeEnumYear           QuestionTypeEnum = "year"
 )
 
 // Valid indicates whether the value is a known member of the QuestionTypeEnum enum.
@@ -22465,6 +22466,8 @@ func (e QuestionTypeEnum) Valid() bool {
 	case QuestionTypeEnumPhoneNumber:
 		return true
 	case QuestionTypeEnumRating:
+		return true
+	case QuestionTypeEnumRepeatingGroup:
 		return true
 	case QuestionTypeEnumRichText:
 		return true
@@ -26595,22 +26598,23 @@ func (e SupportUserOEnum) Valid() bool {
 
 // Defines values for SurveyQuestionTypeEnum.
 const (
-	SurveyQuestionTypeEnumBoolean      SurveyQuestionTypeEnum = "boolean"
-	SurveyQuestionTypeEnumCountry      SurveyQuestionTypeEnum = "country"
-	SurveyQuestionTypeEnumDate         SurveyQuestionTypeEnum = "date"
-	SurveyQuestionTypeEnumDatetime     SurveyQuestionTypeEnum = "datetime"
-	SurveyQuestionTypeEnumEmail        SurveyQuestionTypeEnum = "email"
-	SurveyQuestionTypeEnumLikert       SurveyQuestionTypeEnum = "likert"
-	SurveyQuestionTypeEnumMultiSelect  SurveyQuestionTypeEnum = "multi_select"
-	SurveyQuestionTypeEnumNumber       SurveyQuestionTypeEnum = "number"
-	SurveyQuestionTypeEnumPhoneNumber  SurveyQuestionTypeEnum = "phone_number"
-	SurveyQuestionTypeEnumRating       SurveyQuestionTypeEnum = "rating"
-	SurveyQuestionTypeEnumRichText     SurveyQuestionTypeEnum = "rich_text"
-	SurveyQuestionTypeEnumSingleSelect SurveyQuestionTypeEnum = "single_select"
-	SurveyQuestionTypeEnumTextArea     SurveyQuestionTypeEnum = "text_area"
-	SurveyQuestionTypeEnumTextInput    SurveyQuestionTypeEnum = "text_input"
-	SurveyQuestionTypeEnumUrl          SurveyQuestionTypeEnum = "url"
-	SurveyQuestionTypeEnumYear         SurveyQuestionTypeEnum = "year"
+	SurveyQuestionTypeEnumBoolean        SurveyQuestionTypeEnum = "boolean"
+	SurveyQuestionTypeEnumCountry        SurveyQuestionTypeEnum = "country"
+	SurveyQuestionTypeEnumDate           SurveyQuestionTypeEnum = "date"
+	SurveyQuestionTypeEnumDatetime       SurveyQuestionTypeEnum = "datetime"
+	SurveyQuestionTypeEnumEmail          SurveyQuestionTypeEnum = "email"
+	SurveyQuestionTypeEnumLikert         SurveyQuestionTypeEnum = "likert"
+	SurveyQuestionTypeEnumMultiSelect    SurveyQuestionTypeEnum = "multi_select"
+	SurveyQuestionTypeEnumNumber         SurveyQuestionTypeEnum = "number"
+	SurveyQuestionTypeEnumPhoneNumber    SurveyQuestionTypeEnum = "phone_number"
+	SurveyQuestionTypeEnumRating         SurveyQuestionTypeEnum = "rating"
+	SurveyQuestionTypeEnumRepeatingGroup SurveyQuestionTypeEnum = "repeating_group"
+	SurveyQuestionTypeEnumRichText       SurveyQuestionTypeEnum = "rich_text"
+	SurveyQuestionTypeEnumSingleSelect   SurveyQuestionTypeEnum = "single_select"
+	SurveyQuestionTypeEnumTextArea       SurveyQuestionTypeEnum = "text_area"
+	SurveyQuestionTypeEnumTextInput      SurveyQuestionTypeEnum = "text_input"
+	SurveyQuestionTypeEnumUrl            SurveyQuestionTypeEnum = "url"
+	SurveyQuestionTypeEnumYear           SurveyQuestionTypeEnum = "year"
 )
 
 // Valid indicates whether the value is a known member of the SurveyQuestionTypeEnum enum.
@@ -26635,6 +26639,8 @@ func (e SurveyQuestionTypeEnum) Valid() bool {
 	case SurveyQuestionTypeEnumPhoneNumber:
 		return true
 	case SurveyQuestionTypeEnumRating:
+		return true
+	case SurveyQuestionTypeEnumRepeatingGroup:
 		return true
 	case SurveyQuestionTypeEnumRichText:
 		return true
@@ -59895,13 +59901,22 @@ type PatchedQuestionAdminRequest struct {
 	// MaxFilesCount Maximum number of files allowed for MULTIPLE_FILES type questions. If not set, no count limit is enforced.
 	MaxFilesCount *int `json:"max_files_count,omitempty"`
 
+	// MaxItems Most rows a REPEATING_GROUP answer may have.
+	MaxItems *int `json:"max_items,omitempty"`
+
 	// MaxValue Maximum value allowed for NUMBER, YEAR, and RATING type questions
 	MaxValue *string `json:"max_value,omitempty"`
+
+	// MinItems Fewest rows a REPEATING_GROUP answer may have. A required group needs at least one row either way.
+	MinItems *int `json:"min_items,omitempty"`
 
 	// MinValue Minimum value allowed for NUMBER, YEAR, and RATING type questions
 	MinValue *string                               `json:"min_value,omitempty"`
 	Operator *PatchedQuestionAdminRequest_Operator `json:"operator,omitempty"`
 	Order    *int                                  `json:"order,omitempty"`
+
+	// Parent Repeating group the question belongs to; its answers are kept per row in the group's answer.
+	Parent *openapi_types.UUID `json:"parent,omitempty"`
 
 	// QuestionType Type of question and expected answer format
 	QuestionType      *QuestionTypeEnum `json:"question_type,omitempty"`
@@ -65472,14 +65487,23 @@ type Question struct {
 	// MaxFilesCount Maximum number of files allowed for MULTIPLE_FILES type questions. If not set, no count limit is enforced.
 	MaxFilesCount *int `json:"max_files_count,omitempty"`
 
+	// MaxItems Most rows a REPEATING_GROUP answer may have.
+	MaxItems *int `json:"max_items,omitempty"`
+
 	// MaxValue Maximum value allowed for NUMBER, YEAR, and RATING type questions
 	MaxValue *string `json:"max_value,omitempty"`
 
+	// MinItems Fewest rows a REPEATING_GROUP answer may have. A required group needs at least one row either way.
+	MinItems *int `json:"min_items,omitempty"`
+
 	// MinValue Minimum value allowed for NUMBER, YEAR, and RATING type questions
-	MinValue        *string            `json:"min_value,omitempty"`
-	Operator        *Question_Operator `json:"operator,omitempty"`
-	Order           *int               `json:"order,omitempty"`
-	QuestionOptions *[]QuestionOptions `json:"question_options,omitempty"`
+	MinValue *string            `json:"min_value,omitempty"`
+	Operator *Question_Operator `json:"operator,omitempty"`
+	Order    *int               `json:"order,omitempty"`
+
+	// Parent Repeating group the question belongs to; its answers are kept per row in the group's answer.
+	Parent          *openapi_types.UUID `json:"parent,omitempty"`
+	QuestionOptions *[]QuestionOptions  `json:"question_options,omitempty"`
 
 	// QuestionType Type of question and expected answer format
 	QuestionType      *QuestionTypeEnum `json:"question_type,omitempty"`
@@ -65560,13 +65584,22 @@ type QuestionAdmin struct {
 	// MaxFilesCount Maximum number of files allowed for MULTIPLE_FILES type questions. If not set, no count limit is enforced.
 	MaxFilesCount *int `json:"max_files_count,omitempty"`
 
+	// MaxItems Most rows a REPEATING_GROUP answer may have.
+	MaxItems *int `json:"max_items,omitempty"`
+
 	// MaxValue Maximum value allowed for NUMBER, YEAR, and RATING type questions
 	MaxValue *string `json:"max_value,omitempty"`
 
+	// MinItems Fewest rows a REPEATING_GROUP answer may have. A required group needs at least one row either way.
+	MinItems *int `json:"min_items,omitempty"`
+
 	// MinValue Minimum value allowed for NUMBER, YEAR, and RATING type questions
-	MinValue        *string                 `json:"min_value,omitempty"`
-	Operator        *QuestionAdmin_Operator `json:"operator,omitempty"`
-	Order           *int                    `json:"order,omitempty"`
+	MinValue *string                 `json:"min_value,omitempty"`
+	Operator *QuestionAdmin_Operator `json:"operator,omitempty"`
+	Order    *int                    `json:"order,omitempty"`
+
+	// Parent Repeating group the question belongs to; its answers are kept per row in the group's answer.
+	Parent          *openapi_types.UUID     `json:"parent,omitempty"`
 	QuestionOptions *[]QuestionOptionsAdmin `json:"question_options,omitempty"`
 
 	// QuestionType Type of question and expected answer format
@@ -65646,13 +65679,22 @@ type QuestionAdminRequest struct {
 	// MaxFilesCount Maximum number of files allowed for MULTIPLE_FILES type questions. If not set, no count limit is enforced.
 	MaxFilesCount *int `json:"max_files_count,omitempty"`
 
+	// MaxItems Most rows a REPEATING_GROUP answer may have.
+	MaxItems *int `json:"max_items,omitempty"`
+
 	// MaxValue Maximum value allowed for NUMBER, YEAR, and RATING type questions
 	MaxValue *string `json:"max_value,omitempty"`
+
+	// MinItems Fewest rows a REPEATING_GROUP answer may have. A required group needs at least one row either way.
+	MinItems *int `json:"min_items,omitempty"`
 
 	// MinValue Minimum value allowed for NUMBER, YEAR, and RATING type questions
 	MinValue *string                        `json:"min_value,omitempty"`
 	Operator *QuestionAdminRequest_Operator `json:"operator,omitempty"`
 	Order    *int                           `json:"order,omitempty"`
+
+	// Parent Repeating group the question belongs to; its answers are kept per row in the group's answer.
+	Parent *openapi_types.UUID `json:"parent,omitempty"`
 
 	// QuestionType Type of question and expected answer format
 	QuestionType      *QuestionTypeEnum `json:"question_type,omitempty"`
@@ -65776,6 +65818,9 @@ type QuestionWithAnswer struct {
 
 	// AllowedMimeTypes List of allowed MIME types (e.g., ['application/pdf', 'application/msword']). If empty, MIME type validation is not enforced. When both extensions and MIME types are specified, files must match both criteria for security.
 	AllowedMimeTypes *map[string]interface{} `json:"allowed_mime_types,omitempty"`
+
+	// Children The questions of a repeating group, one column each. Empty for any other question.
+	Children         *[]RepeatingGroupChild  `json:"children,omitempty"`
 	DependenciesInfo *QuestionDependencyInfo `json:"dependencies_info,omitempty"`
 	Description      *string                 `json:"description,omitempty"`
 	ExistingAnswer   *Answer                 `json:"existing_answer,omitempty"`
@@ -65798,8 +65843,14 @@ type QuestionWithAnswer struct {
 	// MaxFilesCount Maximum number of files allowed for MULTIPLE_FILES type questions. If not set, no count limit is enforced.
 	MaxFilesCount *int `json:"max_files_count,omitempty"`
 
+	// MaxItems Most rows a REPEATING_GROUP answer may have.
+	MaxItems *int `json:"max_items,omitempty"`
+
 	// MaxValue Maximum value allowed for NUMBER, YEAR, and RATING type questions
 	MaxValue *string `json:"max_value,omitempty"`
+
+	// MinItems Fewest rows a REPEATING_GROUP answer may have. A required group needs at least one row either way.
+	MinItems *int `json:"min_items,omitempty"`
 
 	// MinValue Minimum value allowed for NUMBER, YEAR, and RATING type questions
 	MinValue        *string        `json:"min_value,omitempty"`
@@ -65833,10 +65884,13 @@ type QuestionWithAnswerReviewer struct {
 	AllowedMimeTypes *map[string]interface{} `json:"allowed_mime_types,omitempty"`
 
 	// AlwaysRequiresReview This question always requires review regardless of answer
-	AlwaysRequiresReview *bool                   `json:"always_requires_review,omitempty"`
-	DependenciesInfo     *QuestionDependencyInfo `json:"dependencies_info,omitempty"`
-	Description          *string                 `json:"description,omitempty"`
-	ExistingAnswer       *Answer                 `json:"existing_answer,omitempty"`
+	AlwaysRequiresReview *bool `json:"always_requires_review,omitempty"`
+
+	// Children The questions of a repeating group, one column each. Empty for any other question.
+	Children         *[]RepeatingGroupChild  `json:"children,omitempty"`
+	DependenciesInfo *QuestionDependencyInfo `json:"dependencies_info,omitempty"`
+	Description      *string                 `json:"description,omitempty"`
+	ExistingAnswer   *Answer                 `json:"existing_answer,omitempty"`
 
 	// LikertAllowNa Allow respondents to choose 'N/A' as an answer for LIKERT type questions.
 	LikertAllowNa *bool `json:"likert_allow_na,omitempty"`
@@ -65856,8 +65910,14 @@ type QuestionWithAnswerReviewer struct {
 	// MaxFilesCount Maximum number of files allowed for MULTIPLE_FILES type questions. If not set, no count limit is enforced.
 	MaxFilesCount *int `json:"max_files_count,omitempty"`
 
+	// MaxItems Most rows a REPEATING_GROUP answer may have.
+	MaxItems *int `json:"max_items,omitempty"`
+
 	// MaxValue Maximum value allowed for NUMBER, YEAR, and RATING type questions
 	MaxValue *string `json:"max_value,omitempty"`
+
+	// MinItems Fewest rows a REPEATING_GROUP answer may have. A required group needs at least one row either way.
+	MinItems *int `json:"min_items,omitempty"`
 
 	// MinValue Minimum value allowed for NUMBER, YEAR, and RATING type questions
 	MinValue        *string                              `json:"min_value,omitempty"`
@@ -67502,6 +67562,33 @@ type ReopenDecisionRequest struct {
 
 	// Reason Why the held decision is taken back, e.g. the board changed the outcome when adopting the list. Never sent to the applicant and kept out of the proposal's event feed, which the applicant team reads; recorded in the server log.
 	Reason string `json:"reason"`
+}
+
+// RepeatingGroupChild defines model for RepeatingGroupChild.
+type RepeatingGroupChild struct {
+	Description *string `json:"description,omitempty"`
+
+	// MaxValue Maximum value allowed for NUMBER, YEAR, and RATING type questions
+	MaxValue *string `json:"max_value,omitempty"`
+
+	// MinValue Minimum value allowed for NUMBER, YEAR, and RATING type questions
+	MinValue        *string            `json:"min_value,omitempty"`
+	Order           *int               `json:"order,omitempty"`
+	QuestionOptions *[]QuestionOptions `json:"question_options,omitempty"`
+
+	// QuestionType Type of question and expected answer format
+	QuestionType *QuestionTypeEnum `json:"question_type,omitempty"`
+	Required     *bool             `json:"required,omitempty"`
+
+	// RichTextCharLimit Maximum number of characters allowed in RICH_TEXT type answers. If not set, no limit is enforced.
+	RichTextCharLimit *int `json:"rich_text_char_limit,omitempty"`
+
+	// RichTextToolbarLevel Toolbar level for the rich text editor: 'minimal', 'standard', or 'extended'.
+	RichTextToolbarLevel *RichTextToolbarLevelEnum `json:"rich_text_toolbar_level,omitempty"`
+
+	// UserGuidance Additional guidance text visible to users when answering and reviewing
+	UserGuidance *string             `json:"user_guidance,omitempty"`
+	Uuid         *openapi_types.UUID `json:"uuid,omitempty"`
 }
 
 // ReplicationStats defines model for ReplicationStats.
