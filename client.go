@@ -31251,6 +31251,9 @@ type AgentSettings struct {
 	// PreserveUnmanagedBackendUsers Membership sync keeps backend users Waldur has never known as offering users, instead of removing every user not on the resource team.
 	PreserveUnmanagedBackendUsers *bool `json:"preserve_unmanaged_backend_users,omitempty"`
 
+	// ReleaseChangesEnabled Carry out the offering's releases: create a resource on the release its order names and move it to another release. Takes effect only with an order-processing backend that supports release changes; the agent then reports the release_changes capability, which lets the offering publish releases.
+	ReleaseChangesEnabled *bool `json:"release_changes_enabled,omitempty"`
+
 	// ResourceImportEnabled Import resources found on the backend into Waldur.
 	ResourceImportEnabled *bool `json:"resource_import_enabled,omitempty"`
 
@@ -31265,6 +31268,9 @@ type AgentSettingsRequest struct {
 
 	// PreserveUnmanagedBackendUsers Membership sync keeps backend users Waldur has never known as offering users, instead of removing every user not on the resource team.
 	PreserveUnmanagedBackendUsers *bool `json:"preserve_unmanaged_backend_users,omitempty"`
+
+	// ReleaseChangesEnabled Carry out the offering's releases: create a resource on the release its order names and move it to another release. Takes effect only with an order-processing backend that supports release changes; the agent then reports the release_changes capability, which lets the offering publish releases.
+	ReleaseChangesEnabled *bool `json:"release_changes_enabled,omitempty"`
 
 	// ResourceImportEnabled Import resources found on the backend into Waldur.
 	ResourceImportEnabled *bool `json:"resource_import_enabled,omitempty"`
@@ -72242,8 +72248,11 @@ type SiteAgentOfferingSettings struct {
 	PolicySettings *map[string]interface{} `json:"policy_settings,omitempty"`
 
 	// PreserveUnmanagedBackendUsers Membership sync keeps backend users Waldur has never known as offering users, instead of removing every user not on the resource team.
-	PreserveUnmanagedBackendUsers *bool   `json:"preserve_unmanaged_backend_users,omitempty"`
-	ReportingBackend              *string `json:"reporting_backend,omitempty"`
+	PreserveUnmanagedBackendUsers *bool `json:"preserve_unmanaged_backend_users,omitempty"`
+
+	// ReleaseChangesEnabled Carry out the offering's releases: create a resource on the release its order names and move it to another release. Takes effect only with an order-processing backend that supports release changes; the agent then reports the release_changes capability, which lets the offering publish releases.
+	ReleaseChangesEnabled *bool   `json:"release_changes_enabled,omitempty"`
+	ReportingBackend      *string `json:"reporting_backend,omitempty"`
 
 	// ResourceImportEnabled Import resources found on the backend into Waldur.
 	ResourceImportEnabled *bool `json:"resource_import_enabled,omitempty"`
