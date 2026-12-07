@@ -3372,6 +3372,7 @@ const (
 	ChecklistOperatorsContains  ChecklistOperators = "contains"
 	ChecklistOperatorsEquals    ChecklistOperators = "equals"
 	ChecklistOperatorsIn        ChecklistOperators = "in"
+	ChecklistOperatorsNotEmpty  ChecklistOperators = "not_empty"
 	ChecklistOperatorsNotEquals ChecklistOperators = "not_equals"
 	ChecklistOperatorsNotIn     ChecklistOperators = "not_in"
 )
@@ -3384,6 +3385,8 @@ func (e ChecklistOperators) Valid() bool {
 	case ChecklistOperatorsEquals:
 		return true
 	case ChecklistOperatorsIn:
+		return true
+	case ChecklistOperatorsNotEmpty:
 		return true
 	case ChecklistOperatorsNotEquals:
 		return true
@@ -49382,7 +49385,7 @@ type MicroAppModeEnum string
 
 // MicroAppSetting defines model for MicroAppSetting.
 type MicroAppSetting struct {
-	// Config Values for the settings the app declares, such as the offerings it works with. A setting left out takes the app's default.
+	// Config Values for the settings the app declares, such as the offerings it works with. A setting left out takes the app's default. The app's users can read these values, so they must not hold secrets.
 	Config  *map[string]interface{} `json:"config,omitempty"`
 	Created *time.Time              `json:"created,omitempty"`
 
@@ -49403,7 +49406,7 @@ type MicroAppSetting struct {
 
 // MicroAppSettingRequest defines model for MicroAppSettingRequest.
 type MicroAppSettingRequest struct {
-	// Config Values for the settings the app declares, such as the offerings it works with. A setting left out takes the app's default.
+	// Config Values for the settings the app declares, such as the offerings it works with. A setting left out takes the app's default. The app's users can read these values, so they must not hold secrets.
 	Config *map[string]interface{} `json:"config,omitempty"`
 
 	// FeedbackEnabled Whether the app offers its users the feedback launcher, when an open feedback collector targets them.
@@ -58590,7 +58593,7 @@ type PatchedMetricGoalRequest struct {
 
 // PatchedMicroAppSettingRequest defines model for PatchedMicroAppSettingRequest.
 type PatchedMicroAppSettingRequest struct {
-	// Config Values for the settings the app declares, such as the offerings it works with. A setting left out takes the app's default.
+	// Config Values for the settings the app declares, such as the offerings it works with. A setting left out takes the app's default. The app's users can read these values, so they must not hold secrets.
 	Config *map[string]interface{} `json:"config,omitempty"`
 
 	// FeedbackEnabled Whether the app offers its users the feedback launcher, when an open feedback collector targets them.
@@ -73329,8 +73332,8 @@ type SurveyQuestionCondition struct {
 	DependsOn string             `json:"depends_on"`
 	Operator  ChecklistOperators `json:"operator"`
 
-	// RequiredAnswerValue For a select question, option keys instead of option UUIDs.
-	RequiredAnswerValue interface{} `json:"required_answer_value"`
+	// RequiredAnswerValue For a select question, option keys instead of option UUIDs. Not needed for the not_empty operator.
+	RequiredAnswerValue interface{} `json:"required_answer_value,omitempty"`
 }
 
 // SurveyQuestionConditionRequest defines model for SurveyQuestionConditionRequest.
@@ -73339,8 +73342,8 @@ type SurveyQuestionConditionRequest struct {
 	DependsOn string             `json:"depends_on"`
 	Operator  ChecklistOperators `json:"operator"`
 
-	// RequiredAnswerValue For a select question, option keys instead of option UUIDs.
-	RequiredAnswerValue interface{} `json:"required_answer_value"`
+	// RequiredAnswerValue For a select question, option keys instead of option UUIDs. Not needed for the not_empty operator.
+	RequiredAnswerValue interface{} `json:"required_answer_value,omitempty"`
 }
 
 // SurveyQuestionOption defines model for SurveyQuestionOption.
