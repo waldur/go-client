@@ -17974,6 +17974,7 @@ const (
 	OptionFieldTypeEnumK8sClusterConfig                 OptionFieldTypeEnum = "k8s_cluster_config"
 	OptionFieldTypeEnumK8sEgressRules                   OptionFieldTypeEnum = "k8s_egress_rules"
 	OptionFieldTypeEnumMoney                            OptionFieldTypeEnum = "money"
+	OptionFieldTypeEnumRelease                          OptionFieldTypeEnum = "release"
 	OptionFieldTypeEnumResourceReference                OptionFieldTypeEnum = "resource_reference"
 	OptionFieldTypeEnumSecret                           OptionFieldTypeEnum = "secret"
 	OptionFieldTypeEnumSelectMultipleOpenstackInstances OptionFieldTypeEnum = "select_multiple_openstack_instances"
@@ -18016,6 +18017,8 @@ func (e OptionFieldTypeEnum) Valid() bool {
 	case OptionFieldTypeEnumK8sEgressRules:
 		return true
 	case OptionFieldTypeEnumMoney:
+		return true
+	case OptionFieldTypeEnumRelease:
 		return true
 	case OptionFieldTypeEnumResourceReference:
 		return true
@@ -18145,6 +18148,24 @@ func (e OptionValidatorTypeEnum) Valid() bool {
 	case Lt:
 		return true
 	case Lte:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for OptionVisibleIfOperatorEnum.
+const (
+	OptionVisibleIfOperatorEnumIn       OptionVisibleIfOperatorEnum = "in"
+	OptionVisibleIfOperatorEnumNotEmpty OptionVisibleIfOperatorEnum = "not_empty"
+)
+
+// Valid indicates whether the value is a known member of the OptionVisibleIfOperatorEnum enum.
+func (e OptionVisibleIfOperatorEnum) Valid() bool {
+	switch e {
+	case OptionVisibleIfOperatorEnumIn:
+		return true
+	case OptionVisibleIfOperatorEnumNotEmpty:
 		return true
 	default:
 		return false
@@ -48379,19 +48400,13 @@ type MergedPluginOptions struct {
 	// ReleaseAllowDowngrade If set to True, a resource may also move to an earlier release.
 	ReleaseAllowDowngrade *bool `json:"release_allow_downgrade,omitempty"`
 
-	// ReleaseLabel What the UI calls a release, such as 'Platform version'. 'Release' when empty.
-	ReleaseLabel *string `json:"release_label,omitempty"`
-
 	// ReleaseMinimumStability The least stable release that may be ordered or moved to: stable, rc, beta or alpha. Stable when omitted.
 	ReleaseMinimumStability *ReleaseStabilityEnum `json:"release_minimum_stability,omitempty"`
-
-	// ReleaseRequired If set to True, an order must name a release.
-	ReleaseRequired *bool `json:"release_required,omitempty"`
 
 	// ReleaseUpgradePolicy Which releases a resource may move to: none; patch, within its major.minor; minor, within its major version; or any. Any when omitted.
 	ReleaseUpgradePolicy *ReleaseUpgradePolicyEnum `json:"release_upgrade_policy,omitempty"`
 
-	// ReleasesEnabled If set to True, the offering publishes releases: an order may name one, and a resource may move to another under the rules below.
+	// ReleasesEnabled If set to True, the offering publishes releases: an order may name one through the offering's release option, and a resource may move to another under the rules below.
 	ReleasesEnabled *bool `json:"releases_enabled,omitempty"`
 
 	// RenewalLimitDecreasePolicy What a renewal that only lowers prepaid limits does with the value already paid for the rest of the current term: 'no_credit' (the lower limits apply at once and the extension starts at the current end date, default) or 'stretch_paid_term' (the value is spread over the lower limits, so the paid-up period lasts longer, and the extension starts when it runs out). Neither refunds or credits anything.
@@ -48825,19 +48840,13 @@ type MergedPluginOptionsRequest struct {
 	// ReleaseAllowDowngrade If set to True, a resource may also move to an earlier release.
 	ReleaseAllowDowngrade *bool `json:"release_allow_downgrade,omitempty"`
 
-	// ReleaseLabel What the UI calls a release, such as 'Platform version'. 'Release' when empty.
-	ReleaseLabel *string `json:"release_label,omitempty"`
-
 	// ReleaseMinimumStability The least stable release that may be ordered or moved to: stable, rc, beta or alpha. Stable when omitted.
 	ReleaseMinimumStability *ReleaseStabilityEnum `json:"release_minimum_stability,omitempty"`
-
-	// ReleaseRequired If set to True, an order must name a release.
-	ReleaseRequired *bool `json:"release_required,omitempty"`
 
 	// ReleaseUpgradePolicy Which releases a resource may move to: none; patch, within its major.minor; minor, within its major version; or any. Any when omitted.
 	ReleaseUpgradePolicy *ReleaseUpgradePolicyEnum `json:"release_upgrade_policy,omitempty"`
 
-	// ReleasesEnabled If set to True, the offering publishes releases: an order may name one, and a resource may move to another under the rules below.
+	// ReleasesEnabled If set to True, the offering publishes releases: an order may name one through the offering's release option, and a resource may move to another under the rules below.
 	ReleasesEnabled *bool `json:"releases_enabled,omitempty"`
 
 	// RenewalLimitDecreasePolicy What a renewal that only lowers prepaid limits does with the value already paid for the rest of the current term: 'no_credit' (the lower limits apply at once and the extension starts at the current end date, default) or 'stretch_paid_term' (the value is spread over the lower limits, so the paid-up period lasts longer, and the extension starts when it runs out). Neither refunds or credits anything.
@@ -56194,6 +56203,9 @@ type OptionDefaultConfigs struct {
 	// IpVersion Which IP version the network may be. Any when omitted.
 	IpVersion *CidrIpVersionEnum `json:"ip_version,omitempty"`
 
+	// KubernetesVersionEnabled Whether customers pick the cluster's Kubernetes version from available_kubernetes_versions. Turn it off where something else decides the version, such as the release the order names; an order then names none. On when omitted.
+	KubernetesVersionEnabled *bool `json:"kubernetes_version_enabled,omitempty"`
+
 	// LoadBalancerMode Whether clusters get a load balancer: always (required), at the customer's choice (optional) or never (disabled). Treated as required when omitted.
 	LoadBalancerMode *LoadBalancerModeEnum `json:"load_balancer_mode,omitempty"`
 
@@ -56325,6 +56337,9 @@ type OptionDefaultConfigsRequest struct {
 
 	// IpVersion Which IP version the network may be. Any when omitted.
 	IpVersion *CidrIpVersionEnum `json:"ip_version,omitempty"`
+
+	// KubernetesVersionEnabled Whether customers pick the cluster's Kubernetes version from available_kubernetes_versions. Turn it off where something else decides the version, such as the release the order names; an order then names none. On when omitted.
+	KubernetesVersionEnabled *bool `json:"kubernetes_version_enabled,omitempty"`
 
 	// LoadBalancerMode Whether clusters get a load balancer: always (required), at the customer's choice (optional) or never (disabled). Treated as required when omitted.
 	LoadBalancerMode *LoadBalancerModeEnum `json:"load_balancer_mode,omitempty"`
@@ -56564,8 +56579,11 @@ type OptionVisibleIf struct {
 	// Field Key of an earlier option whose value controls visibility, or a dotted path to a key inside an earlier Kubernetes cluster option, such as k8s_cluster.install_longhorn.
 	Field string `json:"field"`
 
-	// Values The option is shown when the referenced option has one of these values. For a multi-select option, when any of its selected values is listed.
-	Values []OptionVisibleIf_Values_Item `json:"values"`
+	// Operator in (the default): the option is shown when the referenced option has one of the values. not_empty: when the referenced option has any value; a blank text, an empty list or nothing is no value, while 0 is a value. not_empty cannot refer to a boolean option.
+	Operator *OptionVisibleIfOperatorEnum `json:"operator,omitempty"`
+
+	// Values The option is shown when the referenced option has one of these values. For a multi-select option, when any of its selected values is listed. Required unless the operator is not_empty, which does not use them.
+	Values *[]OptionVisibleIf_Values_Item `json:"values,omitempty"`
 }
 
 // OptionVisibleIfValues0 defines model for OptionVisibleIf.Values.0.
@@ -56579,13 +56597,19 @@ type OptionVisibleIf_Values_Item struct {
 	union json.RawMessage
 }
 
+// OptionVisibleIfOperatorEnum defines model for OptionVisibleIfOperatorEnum.
+type OptionVisibleIfOperatorEnum string
+
 // OptionVisibleIfRequest defines model for OptionVisibleIfRequest.
 type OptionVisibleIfRequest struct {
 	// Field Key of an earlier option whose value controls visibility, or a dotted path to a key inside an earlier Kubernetes cluster option, such as k8s_cluster.install_longhorn.
 	Field string `json:"field"`
 
-	// Values The option is shown when the referenced option has one of these values. For a multi-select option, when any of its selected values is listed.
-	Values []OptionVisibleIfRequest_Values_Item `json:"values"`
+	// Operator in (the default): the option is shown when the referenced option has one of the values. not_empty: when the referenced option has any value; a blank text, an empty list or nothing is no value, while 0 is a value. not_empty cannot refer to a boolean option.
+	Operator *OptionVisibleIfOperatorEnum `json:"operator,omitempty"`
+
+	// Values The option is shown when the referenced option has one of these values. For a multi-select option, when any of its selected values is listed. Required unless the operator is not_empty, which does not use them.
+	Values *[]OptionVisibleIfRequest_Values_Item `json:"values,omitempty"`
 }
 
 // OptionVisibleIfRequestValues0 defines model for OptionVisibleIfRequest.Values.0.
