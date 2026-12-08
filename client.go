@@ -53918,7 +53918,12 @@ type OpenStackFloatingIP_ExternalAddress struct {
 
 // OpenStackFloatingIPAttachRequest defines model for OpenStackFloatingIPAttachRequest.
 type OpenStackFloatingIPAttachRequest struct {
-	Port string `json:"port"`
+	// FixedIpAddress IPv4 address among the port's fixed IPs to map the floating IP to. Required when the port has more than one IPv4 fixed IP; defaults to the port's only IPv4 fixed IP otherwise.
+	FixedIpAddress *string `json:"fixed_ip_address,omitempty"`
+	Port           string  `json:"port"`
+
+	// ReplaceExisting If the target fixed IP already has a floating IP, detach that one first. The detached floating IP stays allocated in the tenant. If the attachment then fails, it is re-attached.
+	ReplaceExisting *bool `json:"replace_existing,omitempty"`
 }
 
 // OpenStackFloatingIPDescriptionUpdateRequest defines model for OpenStackFloatingIPDescriptionUpdateRequest.
