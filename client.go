@@ -13350,6 +13350,7 @@ const (
 	NotificationPreviewSourceEnumCall    NotificationPreviewSourceEnum = "call"
 	NotificationPreviewSourceEnumDefault NotificationPreviewSourceEnum = "default"
 	NotificationPreviewSourceEnumPortal  NotificationPreviewSourceEnum = "portal"
+	NotificationPreviewSourceEnumStep    NotificationPreviewSourceEnum = "step"
 )
 
 // Valid indicates whether the value is a known member of the NotificationPreviewSourceEnum enum.
@@ -13360,6 +13361,8 @@ func (e NotificationPreviewSourceEnum) Valid() bool {
 	case NotificationPreviewSourceEnumDefault:
 		return true
 	case NotificationPreviewSourceEnumPortal:
+		return true
+	case NotificationPreviewSourceEnumStep:
 		return true
 	default:
 		return false
@@ -34738,29 +34741,38 @@ type CallManagingOrganisationStat struct {
 
 // CallNotificationMailType defines model for CallNotificationMailType.
 type CallNotificationMailType struct {
-	Audience string                    `json:"audience"`
-	Key      string                    `json:"key"`
-	Label    string                    `json:"label"`
-	MailType string                    `json:"mail_type"`
+	Audience string `json:"audience"`
+	Key      string `json:"key"`
+	Label    string `json:"label"`
+	MailType string `json:"mail_type"`
+
+	// Override The call's wording, for every step.
 	Override *CallNotificationOverride `json:"override"`
 
 	// PortalOverridden Whether staff reworded this mail for the whole portal.
 	PortalOverridden bool `json:"portal_overridden"`
 
 	// PortalWording The portal's wording: where the call's own wording starts from.
-	PortalWording NotificationWording    `json:"portal_wording"`
-	Variables     []NotificationVariable `json:"variables"`
-	Variant       string                 `json:"variant"`
+	PortalWording NotificationWording `json:"portal_wording"`
+
+	// StepOverrides The steps' own wording of the step mail, each sent in place of the call's for its step; empty for every other mail.
+	StepOverrides []CallNotificationOverride `json:"step_overrides"`
+	Variables     []NotificationVariable     `json:"variables"`
+	Variant       string                     `json:"variant"`
 }
 
 // CallNotificationOverride defines model for CallNotificationOverride.
 type CallNotificationOverride struct {
-	BodyHtml      *string             `json:"body_html,omitempty"`
-	BodyText      string              `json:"body_text"`
-	Enabled       *bool               `json:"enabled,omitempty"`
-	Key           *string             `json:"key,omitempty"`
-	MailType      string              `json:"mail_type"`
-	Modified      *time.Time          `json:"modified,omitempty"`
+	BodyHtml *string    `json:"body_html,omitempty"`
+	BodyText string     `json:"body_text"`
+	Enabled  *bool      `json:"enabled,omitempty"`
+	Key      *string    `json:"key,omitempty"`
+	MailType string     `json:"mail_type"`
+	Modified *time.Time `json:"modified,omitempty"`
+
+	// Step Key of the step whose mail this words, for the step mail only; empty for the call's wording of every step.
+	Step          *string             `json:"step,omitempty"`
+	StepName      *string             `json:"step_name,omitempty"`
 	Subject       string              `json:"subject"`
 	UpdatedByName *string             `json:"updated_by_name,omitempty"`
 	Uuid          *openapi_types.UUID `json:"uuid,omitempty"`
@@ -34773,8 +34785,11 @@ type CallNotificationOverrideRequest struct {
 	BodyText string  `json:"body_text"`
 	Enabled  *bool   `json:"enabled,omitempty"`
 	MailType string  `json:"mail_type"`
-	Subject  string  `json:"subject"`
-	Variant  *string `json:"variant,omitempty"`
+
+	// Step Key of the step whose mail this words, for the step mail only; empty for the call's wording of every step.
+	Step    *string `json:"step,omitempty"`
+	Subject string  `json:"subject"`
+	Variant *string `json:"variant,omitempty"`
 }
 
 // CallOfferingComponent defines model for CallOfferingComponent.
@@ -37910,6 +37925,7 @@ type ConstanceSettings struct {
 	HOMEPORTURL                                      *string                                                          `json:"HOMEPORT_URL,omitempty"`
 	INVITATIONALLOWEDFIELDS                          *[]ConstanceSettings_INVITATIONALLOWEDFIELDS_Item                `json:"INVITATION_ALLOWED_FIELDS,omitempty"`
 	INVITATIONDISABLEMULTIPLEROLES                   *bool                                                            `json:"INVITATION_DISABLE_MULTIPLE_ROLES,omitempty"`
+	INVITATIONREMINDERHOURSBEFOREEXPIRATION          *int                                                             `json:"INVITATION_REMINDER_HOURS_BEFORE_EXPIRATION,omitempty"`
 	JIRAWEBHOOKSHAREDSECRET                          *string                                                          `json:"JIRA_WEBHOOK_SHARED_SECRET,omitempty"`
 	K8SCONFIGPATH                                    *string                                                          `json:"K8S_CONFIG_PATH,omitempty"`
 	K8SJOBTIMEOUT                                    *int                                                             `json:"K8S_JOB_TIMEOUT,omitempty"`
@@ -38376,6 +38392,7 @@ type ConstanceSettingsRequest struct {
 	HOMEPORTURL                                      *string                                                                 `json:"HOMEPORT_URL,omitempty"`
 	INVITATIONALLOWEDFIELDS                          *[]ConstanceSettingsRequest_INVITATIONALLOWEDFIELDS_Item                `json:"INVITATION_ALLOWED_FIELDS,omitempty"`
 	INVITATIONDISABLEMULTIPLEROLES                   *bool                                                                   `json:"INVITATION_DISABLE_MULTIPLE_ROLES,omitempty"`
+	INVITATIONREMINDERHOURSBEFOREEXPIRATION          *int                                                                    `json:"INVITATION_REMINDER_HOURS_BEFORE_EXPIRATION,omitempty"`
 	JIRAWEBHOOKSHAREDSECRET                          *string                                                                 `json:"JIRA_WEBHOOK_SHARED_SECRET,omitempty"`
 	K8SCONFIGPATH                                    *string                                                                 `json:"K8S_CONFIG_PATH,omitempty"`
 	K8SJOBTIMEOUT                                    *int                                                                    `json:"K8S_JOB_TIMEOUT,omitempty"`
@@ -38842,6 +38859,7 @@ type ConstanceSettingsRequestForm struct {
 	HOMEPORTURL                                      *string                                                                     `json:"HOMEPORT_URL,omitempty"`
 	INVITATIONALLOWEDFIELDS                          *[]ConstanceSettingsRequestForm_INVITATIONALLOWEDFIELDS_Item                `json:"INVITATION_ALLOWED_FIELDS,omitempty"`
 	INVITATIONDISABLEMULTIPLEROLES                   *bool                                                                       `json:"INVITATION_DISABLE_MULTIPLE_ROLES,omitempty"`
+	INVITATIONREMINDERHOURSBEFOREEXPIRATION          *int                                                                        `json:"INVITATION_REMINDER_HOURS_BEFORE_EXPIRATION,omitempty"`
 	JIRAWEBHOOKSHAREDSECRET                          *string                                                                     `json:"JIRA_WEBHOOK_SHARED_SECRET,omitempty"`
 	K8SCONFIGPATH                                    *string                                                                     `json:"K8S_CONFIG_PATH,omitempty"`
 	K8SJOBTIMEOUT                                    *int                                                                        `json:"K8S_JOB_TIMEOUT,omitempty"`
@@ -39308,6 +39326,7 @@ type ConstanceSettingsRequestMultipart struct {
 	HOMEPORTURL                                      *string                                                                          `json:"HOMEPORT_URL,omitempty"`
 	INVITATIONALLOWEDFIELDS                          *[]ConstanceSettingsRequestMultipart_INVITATIONALLOWEDFIELDS_Item                `json:"INVITATION_ALLOWED_FIELDS,omitempty"`
 	INVITATIONDISABLEMULTIPLEROLES                   *bool                                                                            `json:"INVITATION_DISABLE_MULTIPLE_ROLES,omitempty"`
+	INVITATIONREMINDERHOURSBEFOREEXPIRATION          *int                                                                             `json:"INVITATION_REMINDER_HOURS_BEFORE_EXPIRATION,omitempty"`
 	JIRAWEBHOOKSHAREDSECRET                          *string                                                                          `json:"JIRA_WEBHOOK_SHARED_SECRET,omitempty"`
 	K8SCONFIGPATH                                    *string                                                                          `json:"K8S_CONFIG_PATH,omitempty"`
 	K8SJOBTIMEOUT                                    *int                                                                             `json:"K8S_JOB_TIMEOUT,omitempty"`
@@ -50450,7 +50469,7 @@ type NotificationPreview struct {
 	Notification string  `json:"notification"`
 	Recipient    *string `json:"recipient"`
 
-	// Source Whose wording: the call's own, the portal's, or Waldur's.
+	// Source Whose wording: the step's own, the call's, the portal's, or Waldur's.
 	Source  NotificationPreviewSourceEnum `json:"source"`
 	Step    *string                       `json:"step"`
 	Subject string                        `json:"subject"`
@@ -50461,15 +50480,43 @@ type NotificationPreview struct {
 
 // NotificationPreviewDraftRequest defines model for NotificationPreviewDraftRequest.
 type NotificationPreviewDraftRequest struct {
-	BodyHtml   *string        `json:"body_html,omitempty"`
-	BodyText   string         `json:"body_text"`
-	DaysBefore *int           `json:"days_before,omitempty"`
-	MailType   *string        `json:"mail_type,omitempty"`
-	Recipient  *RecipientEnum `json:"recipient,omitempty"`
-	Step       *string        `json:"step,omitempty"`
-	Subject    string         `json:"subject"`
-	Trigger    *TriggerEnum   `json:"trigger,omitempty"`
-	Variant    *string        `json:"variant,omitempty"`
+	BodyHtml   *string `json:"body_html,omitempty"`
+	BodyText   string  `json:"body_text"`
+	DaysBefore *int    `json:"days_before,omitempty"`
+
+	// ForStep Whether the draft is the step's own wording, not the call's.
+	ForStep   *bool          `json:"for_step,omitempty"`
+	MailType  *string        `json:"mail_type,omitempty"`
+	Recipient *RecipientEnum `json:"recipient,omitempty"`
+	Step      *string        `json:"step,omitempty"`
+	Subject   string         `json:"subject"`
+	Trigger   *TriggerEnum   `json:"trigger,omitempty"`
+	Variant   *string        `json:"variant,omitempty"`
+}
+
+// NotificationPreviewSendRequest defines model for NotificationPreviewSendRequest.
+type NotificationPreviewSendRequest struct {
+	BodyHtml   *string `json:"body_html,omitempty"`
+	BodyText   *string `json:"body_text,omitempty"`
+	DaysBefore *int    `json:"days_before,omitempty"`
+
+	// ForStep Whether the draft is the step's own wording, not the call's.
+	ForStep   *bool          `json:"for_step,omitempty"`
+	MailType  *string        `json:"mail_type,omitempty"`
+	Recipient *RecipientEnum `json:"recipient,omitempty"`
+	Step      *string        `json:"step,omitempty"`
+	Subject   *string        `json:"subject,omitempty"`
+	Trigger   *TriggerEnum   `json:"trigger,omitempty"`
+	Variant   *string        `json:"variant,omitempty"`
+}
+
+// NotificationPreviewSendResult defines model for NotificationPreviewSendResult.
+type NotificationPreviewSendResult struct {
+	Detail string `json:"detail"`
+
+	// Email The address the preview went to.
+	Email string `json:"email"`
+	Sent  bool   `json:"sent"`
 }
 
 // NotificationPreviewSourceEnum defines model for NotificationPreviewSourceEnum.
@@ -57666,8 +57713,11 @@ type PatchedCallNotificationOverrideRequest struct {
 	BodyText *string `json:"body_text,omitempty"`
 	Enabled  *bool   `json:"enabled,omitempty"`
 	MailType *string `json:"mail_type,omitempty"`
-	Subject  *string `json:"subject,omitempty"`
-	Variant  *string `json:"variant,omitempty"`
+
+	// Step Key of the step whose mail this words, for the step mail only; empty for the call's wording of every step.
+	Step    *string `json:"step,omitempty"`
+	Subject *string `json:"subject,omitempty"`
+	Variant *string `json:"variant,omitempty"`
 }
 
 // PatchedCallOfferingComponentRequest defines model for PatchedCallOfferingComponentRequest.
@@ -76498,7 +76548,7 @@ type WorkflowDescriptionFlagSeverityEnum string
 type WorkflowDescriptionNotifications struct {
 	AlwaysSent []WorkflowDescriptionAlwaysSent `json:"always_sent"`
 
-	// Customised Keys of the mail types the call words itself.
+	// Customised Keys of the mail types the call words itself; a step's own wording as <mail type key>@<step key>.
 	Customised []string                  `json:"customised"`
 	Flags      []WorkflowDescriptionFlag `json:"flags"`
 }
@@ -76590,7 +76640,7 @@ type WorkflowDescriptionRound struct {
 type WorkflowDescriptionRule struct {
 	Actors []string `json:"actors"`
 
-	// Customised Whether the call words this mail itself.
+	// Customised Whether the call words this mail itself, for every step or for this one.
 	Customised bool `json:"customised"`
 	DaysBefore *int `json:"days_before"`
 	Enabled    bool `json:"enabled"`
@@ -76600,7 +76650,10 @@ type WorkflowDescriptionRule struct {
 	NotifiedProposalRoles []string `json:"notified_proposal_roles"`
 	ProposalRole          *string  `json:"proposal_role"`
 	Recipient             string   `json:"recipient"`
-	Trigger               string   `json:"trigger"`
+
+	// StepCustomised Whether this step words the mail for itself, in place of the call's wording.
+	StepCustomised *bool  `json:"step_customised,omitempty"`
+	Trigger        string `json:"trigger"`
 
 	// Variant The audience the mail is worded for: applicant or call_team.
 	Variant string `json:"variant"`
@@ -111368,6 +111421,9 @@ type ProposalProtectedCallsNotificationOverridesUpdateJSONRequestBody = CallNoti
 
 // ProposalProtectedCallsNotificationPreviewDraftJSONRequestBody defines body for ProposalProtectedCallsNotificationPreviewDraft for application/json ContentType.
 type ProposalProtectedCallsNotificationPreviewDraftJSONRequestBody = NotificationPreviewDraftRequest
+
+// ProposalProtectedCallsNotificationPreviewSendJSONRequestBody defines body for ProposalProtectedCallsNotificationPreviewSend for application/json ContentType.
+type ProposalProtectedCallsNotificationPreviewSendJSONRequestBody = NotificationPreviewSendRequest
 
 // ProposalProtectedCallsNotifyProposalsJSONRequestBody defines body for ProposalProtectedCallsNotifyProposals for application/json ContentType.
 type ProposalProtectedCallsNotifyProposalsJSONRequestBody = NotifyProposalsRequest
@@ -155119,13 +155175,13 @@ type ClientInterface interface {
 	// ProposalProtectedCallsNotificationOverridesSetWithBody performs a POST /api/proposal-protected-calls/{uuid}/notification_overrides/ (the `ProposalProtectedCallsNotificationOverridesSet` operationId) request,
 	// with any type of body and a specified content type.
 	//
-	// Word a mail of the call itself: subject, text body and HTML body, replacing the portal's wording for that mail on this call. Replaces the call's earlier wording of the same mail. Validated by rendering it in the sandbox against an example context; errors are given by field.
+	// Word a mail of the call itself: subject, text body and HTML body, replacing the portal's wording for that mail on this call. With `step`, the step mail is worded for that step only, in place of the call's wording. Replaces the earlier wording of the same mail (and step). Validated by rendering it in the sandbox against an example context; errors are given by field.
 	ProposalProtectedCallsNotificationOverridesSetWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ProposalProtectedCallsNotificationOverridesSet performs a POST /api/proposal-protected-calls/{uuid}/notification_overrides/ (the `ProposalProtectedCallsNotificationOverridesSet` operationId) request.
 	// Takes a body of the `application/json` content type.
 	//
-	// Word a mail of the call itself: subject, text body and HTML body, replacing the portal's wording for that mail on this call. Replaces the call's earlier wording of the same mail. Validated by rendering it in the sandbox against an example context; errors are given by field.
+	// Word a mail of the call itself: subject, text body and HTML body, replacing the portal's wording for that mail on this call. With `step`, the step mail is worded for that step only, in place of the call's wording. Replaces the earlier wording of the same mail (and step). Validated by rendering it in the sandbox against an example context; errors are given by field.
 	ProposalProtectedCallsNotificationOverridesSet(ctx context.Context, uuid openapi_types.UUID, body ProposalProtectedCallsNotificationOverridesSetJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ProposalProtectedCallsNotificationOverridesDestroy performs a DELETE /api/proposal-protected-calls/{uuid}/notification_overrides/{obj_uuid}/ (the `ProposalProtectedCallsNotificationOverridesDestroy` operationId) request.
@@ -155174,6 +155230,24 @@ type ClientInterface interface {
 	//
 	// Corresponds with POST /api/proposal-protected-calls/{uuid}/notification_preview_draft/ (the `ProposalProtectedCallsNotificationPreviewDraft` operationId).
 	ProposalProtectedCallsNotificationPreviewDraft(ctx context.Context, uuid openapi_types.UUID, body ProposalProtectedCallsNotificationPreviewDraftJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ProposalProtectedCallsNotificationPreviewSendWithBody Mail a preview of a mail of the call to oneself
+	//
+	// Render the mail as notification_preview does -- or, given a subject and a text body, a draft of the call's wording as notification_preview_draft does -- and mail it to the requesting user's own address only, its subject starting with '[Preview] '. The mail is about the synthetic proposal and names no real person. For those who may update the call. `sent` is false, with the reason in `detail`, when the mail relay refuses it.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/proposal-protected-calls/{uuid}/notification_preview_send/ (the `ProposalProtectedCallsNotificationPreviewSend` operationId).
+	ProposalProtectedCallsNotificationPreviewSendWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ProposalProtectedCallsNotificationPreviewSend Mail a preview of a mail of the call to oneself
+	//
+	// Render the mail as notification_preview does -- or, given a subject and a text body, a draft of the call's wording as notification_preview_draft does -- and mail it to the requesting user's own address only, its subject starting with '[Preview] '. The mail is about the synthetic proposal and names no real person. For those who may update the call. `sent` is false, with the reason in `detail`, when the mail relay refuses it.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/proposal-protected-calls/{uuid}/notification_preview_send/ (the `ProposalProtectedCallsNotificationPreviewSend` operationId).
+	ProposalProtectedCallsNotificationPreviewSend(ctx context.Context, uuid openapi_types.UUID, body ProposalProtectedCallsNotificationPreviewSendJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ProposalProtectedCallsNotifyProposalsWithBody performs a POST /api/proposal-protected-calls/{uuid}/notify-proposals/ (the `ProposalProtectedCallsNotifyProposals` operationId) request,
 	// with any type of body and a specified content type.
@@ -216275,7 +216349,7 @@ func (c *Client) ProposalProtectedCallsNotificationOverridesList(ctx context.Con
 // ProposalProtectedCallsNotificationOverridesSetWithBody performs a POST /api/proposal-protected-calls/{uuid}/notification_overrides/ (the `ProposalProtectedCallsNotificationOverridesSet` operationId) request,
 // with any type of body and a specified content type.
 //
-// Word a mail of the call itself: subject, text body and HTML body, replacing the portal's wording for that mail on this call. Replaces the call's earlier wording of the same mail. Validated by rendering it in the sandbox against an example context; errors are given by field.
+// Word a mail of the call itself: subject, text body and HTML body, replacing the portal's wording for that mail on this call. With `step`, the step mail is worded for that step only, in place of the call's wording. Replaces the earlier wording of the same mail (and step). Validated by rendering it in the sandbox against an example context; errors are given by field.
 func (c *Client) ProposalProtectedCallsNotificationOverridesSetWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewProposalProtectedCallsNotificationOverridesSetRequestWithBody(c.Server, uuid, contentType, body)
 	if err != nil {
@@ -216291,7 +216365,7 @@ func (c *Client) ProposalProtectedCallsNotificationOverridesSetWithBody(ctx cont
 // ProposalProtectedCallsNotificationOverridesSet performs a POST /api/proposal-protected-calls/{uuid}/notification_overrides/ (the `ProposalProtectedCallsNotificationOverridesSet` operationId) request.
 // Takes a body of the `application/json` content type.
 //
-// Word a mail of the call itself: subject, text body and HTML body, replacing the portal's wording for that mail on this call. Replaces the call's earlier wording of the same mail. Validated by rendering it in the sandbox against an example context; errors are given by field.
+// Word a mail of the call itself: subject, text body and HTML body, replacing the portal's wording for that mail on this call. With `step`, the step mail is worded for that step only, in place of the call's wording. Replaces the earlier wording of the same mail (and step). Validated by rendering it in the sandbox against an example context; errors are given by field.
 func (c *Client) ProposalProtectedCallsNotificationOverridesSet(ctx context.Context, uuid openapi_types.UUID, body ProposalProtectedCallsNotificationOverridesSetJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewProposalProtectedCallsNotificationOverridesSetRequest(c.Server, uuid, body)
 	if err != nil {
@@ -216431,6 +216505,44 @@ func (c *Client) ProposalProtectedCallsNotificationPreviewDraftWithBody(ctx cont
 // Corresponds with POST /api/proposal-protected-calls/{uuid}/notification_preview_draft/ (the `ProposalProtectedCallsNotificationPreviewDraft` operationId).
 func (c *Client) ProposalProtectedCallsNotificationPreviewDraft(ctx context.Context, uuid openapi_types.UUID, body ProposalProtectedCallsNotificationPreviewDraftJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewProposalProtectedCallsNotificationPreviewDraftRequest(c.Server, uuid, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ProposalProtectedCallsNotificationPreviewSendWithBody Mail a preview of a mail of the call to oneself
+//
+// Render the mail as notification_preview does -- or, given a subject and a text body, a draft of the call's wording as notification_preview_draft does -- and mail it to the requesting user's own address only, its subject starting with '[Preview] '. The mail is about the synthetic proposal and names no real person. For those who may update the call. `sent` is false, with the reason in `detail`, when the mail relay refuses it.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/proposal-protected-calls/{uuid}/notification_preview_send/ (the `ProposalProtectedCallsNotificationPreviewSend` operationId).
+func (c *Client) ProposalProtectedCallsNotificationPreviewSendWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewProposalProtectedCallsNotificationPreviewSendRequestWithBody(c.Server, uuid, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ProposalProtectedCallsNotificationPreviewSend Mail a preview of a mail of the call to oneself
+//
+// Render the mail as notification_preview does -- or, given a subject and a text body, a draft of the call's wording as notification_preview_draft does -- and mail it to the requesting user's own address only, its subject starting with '[Preview] '. The mail is about the synthetic proposal and names no real person. For those who may update the call. `sent` is false, with the reason in `detail`, when the mail relay refuses it.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/proposal-protected-calls/{uuid}/notification_preview_send/ (the `ProposalProtectedCallsNotificationPreviewSend` operationId).
+func (c *Client) ProposalProtectedCallsNotificationPreviewSend(ctx context.Context, uuid openapi_types.UUID, body ProposalProtectedCallsNotificationPreviewSendJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewProposalProtectedCallsNotificationPreviewSendRequest(c.Server, uuid, body)
 	if err != nil {
 		return nil, err
 	}
@@ -438827,6 +438939,53 @@ func NewProposalProtectedCallsNotificationPreviewDraftRequestWithBody(server str
 	return req, nil
 }
 
+// NewProposalProtectedCallsNotificationPreviewSendRequest calls the generic ProposalProtectedCallsNotificationPreviewSend builder with application/json body
+func NewProposalProtectedCallsNotificationPreviewSendRequest(server string, uuid openapi_types.UUID, body ProposalProtectedCallsNotificationPreviewSendJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewProposalProtectedCallsNotificationPreviewSendRequestWithBody(server, uuid, "application/json", bodyReader)
+}
+
+// NewProposalProtectedCallsNotificationPreviewSendRequestWithBody constructs an http.Request for the ProposalProtectedCallsNotificationPreviewSend method, with any body, and a specified content type
+func NewProposalProtectedCallsNotificationPreviewSendRequestWithBody(server string, uuid openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/proposal-protected-calls/%s/notification_preview_send/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewProposalProtectedCallsNotifyProposalsRequest calls the generic ProposalProtectedCallsNotifyProposals builder with application/json body
 func NewProposalProtectedCallsNotifyProposalsRequest(server string, uuid openapi_types.UUID, body ProposalProtectedCallsNotifyProposalsJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
@@ -518807,7 +518966,7 @@ type ClientWithResponsesInterface interface {
 	// ProposalProtectedCallsNotificationOverridesSetWithBodyWithResponse performs a POST /api/proposal-protected-calls/{uuid}/notification_overrides/ (the `ProposalProtectedCallsNotificationOverridesSet` operationId) request,
 	// with any type of body and a specified content type.
 	//
-	// Word a mail of the call itself: subject, text body and HTML body, replacing the portal's wording for that mail on this call. Replaces the call's earlier wording of the same mail. Validated by rendering it in the sandbox against an example context; errors are given by field.
+	// Word a mail of the call itself: subject, text body and HTML body, replacing the portal's wording for that mail on this call. With `step`, the step mail is worded for that step only, in place of the call's wording. Replaces the earlier wording of the same mail (and step). Validated by rendering it in the sandbox against an example context; errors are given by field.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	ProposalProtectedCallsNotificationOverridesSetWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsNotificationOverridesSetResponse, error)
@@ -518815,7 +518974,7 @@ type ClientWithResponsesInterface interface {
 	// ProposalProtectedCallsNotificationOverridesSetWithResponse performs a POST /api/proposal-protected-calls/{uuid}/notification_overrides/ (the `ProposalProtectedCallsNotificationOverridesSet` operationId) request.
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
-	// Word a mail of the call itself: subject, text body and HTML body, replacing the portal's wording for that mail on this call. Replaces the call's earlier wording of the same mail. Validated by rendering it in the sandbox against an example context; errors are given by field.
+	// Word a mail of the call itself: subject, text body and HTML body, replacing the portal's wording for that mail on this call. With `step`, the step mail is worded for that step only, in place of the call's wording. Replaces the earlier wording of the same mail (and step). Validated by rendering it in the sandbox against an example context; errors are given by field.
 	ProposalProtectedCallsNotificationOverridesSetWithResponse(ctx context.Context, uuid openapi_types.UUID, body ProposalProtectedCallsNotificationOverridesSetJSONRequestBody, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsNotificationOverridesSetResponse, error)
 
 	// ProposalProtectedCallsNotificationOverridesDestroyWithResponse performs a DELETE /api/proposal-protected-calls/{uuid}/notification_overrides/{obj_uuid}/ (the `ProposalProtectedCallsNotificationOverridesDestroy` operationId) request.
@@ -518874,6 +519033,24 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with POST /api/proposal-protected-calls/{uuid}/notification_preview_draft/ (the `ProposalProtectedCallsNotificationPreviewDraft` operationId).
 	ProposalProtectedCallsNotificationPreviewDraftWithResponse(ctx context.Context, uuid openapi_types.UUID, body ProposalProtectedCallsNotificationPreviewDraftJSONRequestBody, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsNotificationPreviewDraftResponse, error)
+
+	// ProposalProtectedCallsNotificationPreviewSendWithBodyWithResponse Mail a preview of a mail of the call to oneself
+	//
+	// Render the mail as notification_preview does -- or, given a subject and a text body, a draft of the call's wording as notification_preview_draft does -- and mail it to the requesting user's own address only, its subject starting with '[Preview] '. The mail is about the synthetic proposal and names no real person. For those who may update the call. `sent` is false, with the reason in `detail`, when the mail relay refuses it.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/proposal-protected-calls/{uuid}/notification_preview_send/ (the `ProposalProtectedCallsNotificationPreviewSend` operationId).
+	ProposalProtectedCallsNotificationPreviewSendWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsNotificationPreviewSendResponse, error)
+
+	// ProposalProtectedCallsNotificationPreviewSendWithResponse Mail a preview of a mail of the call to oneself
+	//
+	// Render the mail as notification_preview does -- or, given a subject and a text body, a draft of the call's wording as notification_preview_draft does -- and mail it to the requesting user's own address only, its subject starting with '[Preview] '. The mail is about the synthetic proposal and names no real person. For those who may update the call. `sent` is false, with the reason in `detail`, when the mail relay refuses it.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/proposal-protected-calls/{uuid}/notification_preview_send/ (the `ProposalProtectedCallsNotificationPreviewSend` operationId).
+	ProposalProtectedCallsNotificationPreviewSendWithResponse(ctx context.Context, uuid openapi_types.UUID, body ProposalProtectedCallsNotificationPreviewSendJSONRequestBody, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsNotificationPreviewSendResponse, error)
 
 	// ProposalProtectedCallsNotifyProposalsWithBodyWithResponse performs a POST /api/proposal-protected-calls/{uuid}/notify-proposals/ (the `ProposalProtectedCallsNotifyProposals` operationId) request,
 	// with any type of body and a specified content type.
@@ -628400,6 +628577,47 @@ func (r ProposalProtectedCallsNotificationPreviewDraftResponse) ContentType() st
 	return ""
 }
 
+type ProposalProtectedCallsNotificationPreviewSendResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *NotificationPreviewSendResult
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ProposalProtectedCallsNotificationPreviewSendResponse) GetJSON200() *NotificationPreviewSendResult {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r ProposalProtectedCallsNotificationPreviewSendResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ProposalProtectedCallsNotificationPreviewSendResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ProposalProtectedCallsNotificationPreviewSendResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ProposalProtectedCallsNotificationPreviewSendResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type ProposalProtectedCallsNotifyProposalsResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -705021,7 +705239,7 @@ func (c *ClientWithResponses) ProposalProtectedCallsNotificationOverridesListWit
 // ProposalProtectedCallsNotificationOverridesSetWithBodyWithResponse performs a POST /api/proposal-protected-calls/{uuid}/notification_overrides/ (the `ProposalProtectedCallsNotificationOverridesSet` operationId) request,
 // with any type of body and a specified content type.
 //
-// Word a mail of the call itself: subject, text body and HTML body, replacing the portal's wording for that mail on this call. Replaces the call's earlier wording of the same mail. Validated by rendering it in the sandbox against an example context; errors are given by field.
+// Word a mail of the call itself: subject, text body and HTML body, replacing the portal's wording for that mail on this call. With `step`, the step mail is worded for that step only, in place of the call's wording. Replaces the earlier wording of the same mail (and step). Validated by rendering it in the sandbox against an example context; errors are given by field.
 //
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) ProposalProtectedCallsNotificationOverridesSetWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsNotificationOverridesSetResponse, error) {
@@ -705035,7 +705253,7 @@ func (c *ClientWithResponses) ProposalProtectedCallsNotificationOverridesSetWith
 // ProposalProtectedCallsNotificationOverridesSetWithResponse performs a POST /api/proposal-protected-calls/{uuid}/notification_overrides/ (the `ProposalProtectedCallsNotificationOverridesSet` operationId) request.
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
-// Word a mail of the call itself: subject, text body and HTML body, replacing the portal's wording for that mail on this call. Replaces the call's earlier wording of the same mail. Validated by rendering it in the sandbox against an example context; errors are given by field.
+// Word a mail of the call itself: subject, text body and HTML body, replacing the portal's wording for that mail on this call. With `step`, the step mail is worded for that step only, in place of the call's wording. Replaces the earlier wording of the same mail (and step). Validated by rendering it in the sandbox against an example context; errors are given by field.
 func (c *ClientWithResponses) ProposalProtectedCallsNotificationOverridesSetWithResponse(ctx context.Context, uuid openapi_types.UUID, body ProposalProtectedCallsNotificationOverridesSetJSONRequestBody, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsNotificationOverridesSetResponse, error) {
 	rsp, err := c.ProposalProtectedCallsNotificationOverridesSet(ctx, uuid, body, reqEditors...)
 	if err != nil {
@@ -705153,6 +705371,36 @@ func (c *ClientWithResponses) ProposalProtectedCallsNotificationPreviewDraftWith
 		return nil, err
 	}
 	return ParseProposalProtectedCallsNotificationPreviewDraftResponse(rsp)
+}
+
+// ProposalProtectedCallsNotificationPreviewSendWithBodyWithResponse Mail a preview of a mail of the call to oneself
+//
+// Render the mail as notification_preview does -- or, given a subject and a text body, a draft of the call's wording as notification_preview_draft does -- and mail it to the requesting user's own address only, its subject starting with '[Preview] '. The mail is about the synthetic proposal and names no real person. For those who may update the call. `sent` is false, with the reason in `detail`, when the mail relay refuses it.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/proposal-protected-calls/{uuid}/notification_preview_send/ (the `ProposalProtectedCallsNotificationPreviewSend` operationId).
+func (c *ClientWithResponses) ProposalProtectedCallsNotificationPreviewSendWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsNotificationPreviewSendResponse, error) {
+	rsp, err := c.ProposalProtectedCallsNotificationPreviewSendWithBody(ctx, uuid, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseProposalProtectedCallsNotificationPreviewSendResponse(rsp)
+}
+
+// ProposalProtectedCallsNotificationPreviewSendWithResponse Mail a preview of a mail of the call to oneself
+//
+// Render the mail as notification_preview does -- or, given a subject and a text body, a draft of the call's wording as notification_preview_draft does -- and mail it to the requesting user's own address only, its subject starting with '[Preview] '. The mail is about the synthetic proposal and names no real person. For those who may update the call. `sent` is false, with the reason in `detail`, when the mail relay refuses it.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/proposal-protected-calls/{uuid}/notification_preview_send/ (the `ProposalProtectedCallsNotificationPreviewSend` operationId).
+func (c *ClientWithResponses) ProposalProtectedCallsNotificationPreviewSendWithResponse(ctx context.Context, uuid openapi_types.UUID, body ProposalProtectedCallsNotificationPreviewSendJSONRequestBody, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsNotificationPreviewSendResponse, error) {
+	rsp, err := c.ProposalProtectedCallsNotificationPreviewSend(ctx, uuid, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseProposalProtectedCallsNotificationPreviewSendResponse(rsp)
 }
 
 // ProposalProtectedCallsNotifyProposalsWithBodyWithResponse performs a POST /api/proposal-protected-calls/{uuid}/notify-proposals/ (the `ProposalProtectedCallsNotifyProposals` operationId) request,
@@ -783212,6 +783460,32 @@ func ParseProposalProtectedCallsNotificationPreviewDraftResponse(rsp *http.Respo
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest NotificationPreview
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseProposalProtectedCallsNotificationPreviewSendResponse parses an HTTP response from a ProposalProtectedCallsNotificationPreviewSendWithResponse call
+func ParseProposalProtectedCallsNotificationPreviewSendResponse(rsp *http.Response) (*ProposalProtectedCallsNotificationPreviewSendResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ProposalProtectedCallsNotificationPreviewSendResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest NotificationPreviewSendResult
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
