@@ -5232,78 +5232,79 @@ func (e CustomerEstimatedCostPolicyFieldEnum) Valid() bool {
 
 // Defines values for CustomerFieldEnum.
 const (
-	CustomerFieldEnumAbbreviation                 CustomerFieldEnum = "abbreviation"
-	CustomerFieldEnumAccessSubnets                CustomerFieldEnum = "access_subnets"
-	CustomerFieldEnumAccountingStartDate          CustomerFieldEnum = "accounting_start_date"
-	CustomerFieldEnumAddress                      CustomerFieldEnum = "address"
-	CustomerFieldEnumAgreementNumber              CustomerFieldEnum = "agreement_number"
-	CustomerFieldEnumApartmentNr                  CustomerFieldEnum = "apartment_nr"
-	CustomerFieldEnumArchived                     CustomerFieldEnum = "archived"
-	CustomerFieldEnumBackendId                    CustomerFieldEnum = "backend_id"
-	CustomerFieldEnumBankAccount                  CustomerFieldEnum = "bank_account"
-	CustomerFieldEnumBankName                     CustomerFieldEnum = "bank_name"
-	CustomerFieldEnumBillingPriceEstimate         CustomerFieldEnum = "billing_price_estimate"
-	CustomerFieldEnumBlocked                      CustomerFieldEnum = "blocked"
-	CustomerFieldEnumCallManagingOrganizationUuid CustomerFieldEnum = "call_managing_organization_uuid"
-	CustomerFieldEnumCity                         CustomerFieldEnum = "city"
-	CustomerFieldEnumContactDetails               CustomerFieldEnum = "contact_details"
-	CustomerFieldEnumCountry                      CustomerFieldEnum = "country"
-	CustomerFieldEnumCountryName                  CustomerFieldEnum = "country_name"
-	CustomerFieldEnumCreated                      CustomerFieldEnum = "created"
-	CustomerFieldEnumCustomerCredit               CustomerFieldEnum = "customer_credit"
-	CustomerFieldEnumCustomerUnallocatedCredit    CustomerFieldEnum = "customer_unallocated_credit"
-	CustomerFieldEnumDefaultAffiliations          CustomerFieldEnum = "default_affiliations"
-	CustomerFieldEnumDefaultTaxPercent            CustomerFieldEnum = "default_tax_percent"
-	CustomerFieldEnumDescription                  CustomerFieldEnum = "description"
-	CustomerFieldEnumDisplayBillingInfoInProjects CustomerFieldEnum = "display_billing_info_in_projects"
-	CustomerFieldEnumDisplayName                  CustomerFieldEnum = "display_name"
-	CustomerFieldEnumDomain                       CustomerFieldEnum = "domain"
-	CustomerFieldEnumEmail                        CustomerFieldEnum = "email"
-	CustomerFieldEnumGracePeriodDays              CustomerFieldEnum = "grace_period_days"
-	CustomerFieldEnumHasActiveHelpdesk            CustomerFieldEnum = "has_active_helpdesk"
-	CustomerFieldEnumHasAffiliateLinks            CustomerFieldEnum = "has_affiliate_links"
-	CustomerFieldEnumHomepage                     CustomerFieldEnum = "homepage"
-	CustomerFieldEnumHouseNr                      CustomerFieldEnum = "house_nr"
-	CustomerFieldEnumHousehold                    CustomerFieldEnum = "household"
-	CustomerFieldEnumImage                        CustomerFieldEnum = "image"
-	CustomerFieldEnumInvoiceEmails                CustomerFieldEnum = "invoice_emails"
-	CustomerFieldEnumIsPrivatePerson              CustomerFieldEnum = "is_private_person"
-	CustomerFieldEnumIsServiceProvider            CustomerFieldEnum = "is_service_provider"
-	CustomerFieldEnumIsServiceProviderManagerOnly CustomerFieldEnum = "is_service_provider_manager_only"
-	CustomerFieldEnumLatitude                     CustomerFieldEnum = "latitude"
-	CustomerFieldEnumLongitude                    CustomerFieldEnum = "longitude"
-	CustomerFieldEnumMaxServiceAccounts           CustomerFieldEnum = "max_service_accounts"
-	CustomerFieldEnumName                         CustomerFieldEnum = "name"
-	CustomerFieldEnumNativeName                   CustomerFieldEnum = "native_name"
-	CustomerFieldEnumNotificationEmails           CustomerFieldEnum = "notification_emails"
-	CustomerFieldEnumOrganizationGroups           CustomerFieldEnum = "organization_groups"
-	CustomerFieldEnumParish                       CustomerFieldEnum = "parish"
-	CustomerFieldEnumPaymentProfiles              CustomerFieldEnum = "payment_profiles"
-	CustomerFieldEnumPhoneNumber                  CustomerFieldEnum = "phone_number"
-	CustomerFieldEnumPostal                       CustomerFieldEnum = "postal"
-	CustomerFieldEnumProjectMetadataChecklist     CustomerFieldEnum = "project_metadata_checklist"
-	CustomerFieldEnumProjectSlugTemplate          CustomerFieldEnum = "project_slug_template"
-	CustomerFieldEnumProjectsCount                CustomerFieldEnum = "projects_count"
-	CustomerFieldEnumRegistrationCode             CustomerFieldEnum = "registration_code"
-	CustomerFieldEnumServiceProvider              CustomerFieldEnum = "service_provider"
-	CustomerFieldEnumServiceProviderUuid          CustomerFieldEnum = "service_provider_uuid"
-	CustomerFieldEnumSlug                         CustomerFieldEnum = "slug"
-	CustomerFieldEnumSponsorNumber                CustomerFieldEnum = "sponsor_number"
-	CustomerFieldEnumState                        CustomerFieldEnum = "state"
-	CustomerFieldEnumStreet                       CustomerFieldEnum = "street"
-	CustomerFieldEnumUrl                          CustomerFieldEnum = "url"
-	CustomerFieldEnumUserAffiliations             CustomerFieldEnum = "user_affiliations"
-	CustomerFieldEnumUserAssuranceLevels          CustomerFieldEnum = "user_assurance_levels"
-	CustomerFieldEnumUserEmailPatterns            CustomerFieldEnum = "user_email_patterns"
-	CustomerFieldEnumUserIdentitySources          CustomerFieldEnum = "user_identity_sources"
-	CustomerFieldEnumUserNationalities            CustomerFieldEnum = "user_nationalities"
-	CustomerFieldEnumUserOrganizationTypes        CustomerFieldEnum = "user_organization_types"
-	CustomerFieldEnumUsersCount                   CustomerFieldEnum = "users_count"
-	CustomerFieldEnumUuid                         CustomerFieldEnum = "uuid"
-	CustomerFieldEnumVatCode                      CustomerFieldEnum = "vat_code"
-	CustomerFieldEnumVatCodeVerified              CustomerFieldEnum = "vat_code_verified"
-	CustomerFieldEnumVatPercent                   CustomerFieldEnum = "vat_percent"
-	CustomerFieldEnumVatRule                      CustomerFieldEnum = "vat_rule"
+	CustomerFieldEnumAbbreviation                       CustomerFieldEnum = "abbreviation"
+	CustomerFieldEnumAccessSubnets                      CustomerFieldEnum = "access_subnets"
+	CustomerFieldEnumAccountingStartDate                CustomerFieldEnum = "accounting_start_date"
+	CustomerFieldEnumAddress                            CustomerFieldEnum = "address"
+	CustomerFieldEnumAgreementNumber                    CustomerFieldEnum = "agreement_number"
+	CustomerFieldEnumAllowProjectInvitationsBeforeStart CustomerFieldEnum = "allow_project_invitations_before_start"
+	CustomerFieldEnumApartmentNr                        CustomerFieldEnum = "apartment_nr"
+	CustomerFieldEnumArchived                           CustomerFieldEnum = "archived"
+	CustomerFieldEnumBackendId                          CustomerFieldEnum = "backend_id"
+	CustomerFieldEnumBankAccount                        CustomerFieldEnum = "bank_account"
+	CustomerFieldEnumBankName                           CustomerFieldEnum = "bank_name"
+	CustomerFieldEnumBillingPriceEstimate               CustomerFieldEnum = "billing_price_estimate"
+	CustomerFieldEnumBlocked                            CustomerFieldEnum = "blocked"
+	CustomerFieldEnumCallManagingOrganizationUuid       CustomerFieldEnum = "call_managing_organization_uuid"
+	CustomerFieldEnumCity                               CustomerFieldEnum = "city"
+	CustomerFieldEnumContactDetails                     CustomerFieldEnum = "contact_details"
+	CustomerFieldEnumCountry                            CustomerFieldEnum = "country"
+	CustomerFieldEnumCountryName                        CustomerFieldEnum = "country_name"
+	CustomerFieldEnumCreated                            CustomerFieldEnum = "created"
+	CustomerFieldEnumCustomerCredit                     CustomerFieldEnum = "customer_credit"
+	CustomerFieldEnumCustomerUnallocatedCredit          CustomerFieldEnum = "customer_unallocated_credit"
+	CustomerFieldEnumDefaultAffiliations                CustomerFieldEnum = "default_affiliations"
+	CustomerFieldEnumDefaultTaxPercent                  CustomerFieldEnum = "default_tax_percent"
+	CustomerFieldEnumDescription                        CustomerFieldEnum = "description"
+	CustomerFieldEnumDisplayBillingInfoInProjects       CustomerFieldEnum = "display_billing_info_in_projects"
+	CustomerFieldEnumDisplayName                        CustomerFieldEnum = "display_name"
+	CustomerFieldEnumDomain                             CustomerFieldEnum = "domain"
+	CustomerFieldEnumEmail                              CustomerFieldEnum = "email"
+	CustomerFieldEnumGracePeriodDays                    CustomerFieldEnum = "grace_period_days"
+	CustomerFieldEnumHasActiveHelpdesk                  CustomerFieldEnum = "has_active_helpdesk"
+	CustomerFieldEnumHasAffiliateLinks                  CustomerFieldEnum = "has_affiliate_links"
+	CustomerFieldEnumHomepage                           CustomerFieldEnum = "homepage"
+	CustomerFieldEnumHouseNr                            CustomerFieldEnum = "house_nr"
+	CustomerFieldEnumHousehold                          CustomerFieldEnum = "household"
+	CustomerFieldEnumImage                              CustomerFieldEnum = "image"
+	CustomerFieldEnumInvoiceEmails                      CustomerFieldEnum = "invoice_emails"
+	CustomerFieldEnumIsPrivatePerson                    CustomerFieldEnum = "is_private_person"
+	CustomerFieldEnumIsServiceProvider                  CustomerFieldEnum = "is_service_provider"
+	CustomerFieldEnumIsServiceProviderManagerOnly       CustomerFieldEnum = "is_service_provider_manager_only"
+	CustomerFieldEnumLatitude                           CustomerFieldEnum = "latitude"
+	CustomerFieldEnumLongitude                          CustomerFieldEnum = "longitude"
+	CustomerFieldEnumMaxServiceAccounts                 CustomerFieldEnum = "max_service_accounts"
+	CustomerFieldEnumName                               CustomerFieldEnum = "name"
+	CustomerFieldEnumNativeName                         CustomerFieldEnum = "native_name"
+	CustomerFieldEnumNotificationEmails                 CustomerFieldEnum = "notification_emails"
+	CustomerFieldEnumOrganizationGroups                 CustomerFieldEnum = "organization_groups"
+	CustomerFieldEnumParish                             CustomerFieldEnum = "parish"
+	CustomerFieldEnumPaymentProfiles                    CustomerFieldEnum = "payment_profiles"
+	CustomerFieldEnumPhoneNumber                        CustomerFieldEnum = "phone_number"
+	CustomerFieldEnumPostal                             CustomerFieldEnum = "postal"
+	CustomerFieldEnumProjectMetadataChecklist           CustomerFieldEnum = "project_metadata_checklist"
+	CustomerFieldEnumProjectSlugTemplate                CustomerFieldEnum = "project_slug_template"
+	CustomerFieldEnumProjectsCount                      CustomerFieldEnum = "projects_count"
+	CustomerFieldEnumRegistrationCode                   CustomerFieldEnum = "registration_code"
+	CustomerFieldEnumServiceProvider                    CustomerFieldEnum = "service_provider"
+	CustomerFieldEnumServiceProviderUuid                CustomerFieldEnum = "service_provider_uuid"
+	CustomerFieldEnumSlug                               CustomerFieldEnum = "slug"
+	CustomerFieldEnumSponsorNumber                      CustomerFieldEnum = "sponsor_number"
+	CustomerFieldEnumState                              CustomerFieldEnum = "state"
+	CustomerFieldEnumStreet                             CustomerFieldEnum = "street"
+	CustomerFieldEnumUrl                                CustomerFieldEnum = "url"
+	CustomerFieldEnumUserAffiliations                   CustomerFieldEnum = "user_affiliations"
+	CustomerFieldEnumUserAssuranceLevels                CustomerFieldEnum = "user_assurance_levels"
+	CustomerFieldEnumUserEmailPatterns                  CustomerFieldEnum = "user_email_patterns"
+	CustomerFieldEnumUserIdentitySources                CustomerFieldEnum = "user_identity_sources"
+	CustomerFieldEnumUserNationalities                  CustomerFieldEnum = "user_nationalities"
+	CustomerFieldEnumUserOrganizationTypes              CustomerFieldEnum = "user_organization_types"
+	CustomerFieldEnumUsersCount                         CustomerFieldEnum = "users_count"
+	CustomerFieldEnumUuid                               CustomerFieldEnum = "uuid"
+	CustomerFieldEnumVatCode                            CustomerFieldEnum = "vat_code"
+	CustomerFieldEnumVatCodeVerified                    CustomerFieldEnum = "vat_code_verified"
+	CustomerFieldEnumVatPercent                         CustomerFieldEnum = "vat_percent"
+	CustomerFieldEnumVatRule                            CustomerFieldEnum = "vat_rule"
 )
 
 // Valid indicates whether the value is a known member of the CustomerFieldEnum enum.
@@ -5318,6 +5319,8 @@ func (e CustomerFieldEnum) Valid() bool {
 	case CustomerFieldEnumAddress:
 		return true
 	case CustomerFieldEnumAgreementNumber:
+		return true
+	case CustomerFieldEnumAllowProjectInvitationsBeforeStart:
 		return true
 	case CustomerFieldEnumApartmentNr:
 		return true
@@ -40270,8 +40273,11 @@ type Customer struct {
 	AccountingStartDate *time.Time `json:"accounting_start_date,omitempty"`
 	Address             *string    `json:"address,omitempty"`
 	AgreementNumber     *string    `json:"agreement_number,omitempty"`
-	ApartmentNr         *string    `json:"apartment_nr,omitempty"`
-	Archived            *bool      `json:"archived,omitempty"`
+
+	// AllowProjectInvitationsBeforeStart When enabled, project invitations are sent and can be accepted before the project's start date. Turning this on sends invitations that are already waiting. Turning it off does not withdraw invitations already sent. Resource orders still wait for the start date. An invitation sent early stays valid until the invitation lifetime has passed after the start date.
+	AllowProjectInvitationsBeforeStart *bool   `json:"allow_project_invitations_before_start,omitempty"`
+	ApartmentNr                        *string `json:"apartment_nr,omitempty"`
+	Archived                           *bool   `json:"archived,omitempty"`
 
 	// BackendId Organization identifier in another application.
 	BackendId                    *string              `json:"backend_id,omitempty"`
@@ -40793,8 +40799,11 @@ type CustomerRequest struct {
 	AccountingStartDate *time.Time `json:"accounting_start_date,omitempty"`
 	Address             *string    `json:"address,omitempty"`
 	AgreementNumber     *string    `json:"agreement_number,omitempty"`
-	ApartmentNr         *string    `json:"apartment_nr,omitempty"`
-	Archived            *bool      `json:"archived,omitempty"`
+
+	// AllowProjectInvitationsBeforeStart When enabled, project invitations are sent and can be accepted before the project's start date. Turning this on sends invitations that are already waiting. Turning it off does not withdraw invitations already sent. Resource orders still wait for the start date. An invitation sent early stays valid until the invitation lifetime has passed after the start date.
+	AllowProjectInvitationsBeforeStart *bool   `json:"allow_project_invitations_before_start,omitempty"`
+	ApartmentNr                        *string `json:"apartment_nr,omitempty"`
+	Archived                           *bool   `json:"archived,omitempty"`
 
 	// BackendId Organization identifier in another application.
 	BackendId      *string `json:"backend_id,omitempty"`
@@ -40883,8 +40892,11 @@ type CustomerRequestForm struct {
 	AccountingStartDate *time.Time `json:"accounting_start_date,omitempty"`
 	Address             *string    `json:"address,omitempty"`
 	AgreementNumber     *string    `json:"agreement_number,omitempty"`
-	ApartmentNr         *string    `json:"apartment_nr,omitempty"`
-	Archived            *bool      `json:"archived,omitempty"`
+
+	// AllowProjectInvitationsBeforeStart When enabled, project invitations are sent and can be accepted before the project's start date. Turning this on sends invitations that are already waiting. Turning it off does not withdraw invitations already sent. Resource orders still wait for the start date. An invitation sent early stays valid until the invitation lifetime has passed after the start date.
+	AllowProjectInvitationsBeforeStart *bool   `json:"allow_project_invitations_before_start,omitempty"`
+	ApartmentNr                        *string `json:"apartment_nr,omitempty"`
+	Archived                           *bool   `json:"archived,omitempty"`
 
 	// BackendId Organization identifier in another application.
 	BackendId      *string `json:"backend_id,omitempty"`
@@ -40973,8 +40985,11 @@ type CustomerRequestMultipart struct {
 	AccountingStartDate *time.Time `json:"accounting_start_date,omitempty"`
 	Address             *string    `json:"address,omitempty"`
 	AgreementNumber     *string    `json:"agreement_number,omitempty"`
-	ApartmentNr         *string    `json:"apartment_nr,omitempty"`
-	Archived            *bool      `json:"archived,omitempty"`
+
+	// AllowProjectInvitationsBeforeStart When enabled, project invitations are sent and can be accepted before the project's start date. Turning this on sends invitations that are already waiting. Turning it off does not withdraw invitations already sent. Resource orders still wait for the start date. An invitation sent early stays valid until the invitation lifetime has passed after the start date.
+	AllowProjectInvitationsBeforeStart *bool   `json:"allow_project_invitations_before_start,omitempty"`
+	ApartmentNr                        *string `json:"apartment_nr,omitempty"`
+	Archived                           *bool   `json:"archived,omitempty"`
 
 	// BackendId Organization identifier in another application.
 	BackendId      *string `json:"backend_id,omitempty"`
@@ -58151,8 +58166,11 @@ type PatchedCustomerRequest struct {
 	AccountingStartDate *time.Time `json:"accounting_start_date,omitempty"`
 	Address             *string    `json:"address,omitempty"`
 	AgreementNumber     *string    `json:"agreement_number,omitempty"`
-	ApartmentNr         *string    `json:"apartment_nr,omitempty"`
-	Archived            *bool      `json:"archived,omitempty"`
+
+	// AllowProjectInvitationsBeforeStart When enabled, project invitations are sent and can be accepted before the project's start date. Turning this on sends invitations that are already waiting. Turning it off does not withdraw invitations already sent. Resource orders still wait for the start date. An invitation sent early stays valid until the invitation lifetime has passed after the start date.
+	AllowProjectInvitationsBeforeStart *bool   `json:"allow_project_invitations_before_start,omitempty"`
+	ApartmentNr                        *string `json:"apartment_nr,omitempty"`
+	Archived                           *bool   `json:"archived,omitempty"`
 
 	// BackendId Organization identifier in another application.
 	BackendId      *string `json:"backend_id,omitempty"`
@@ -58241,8 +58259,11 @@ type PatchedCustomerRequestForm struct {
 	AccountingStartDate *time.Time `json:"accounting_start_date,omitempty"`
 	Address             *string    `json:"address,omitempty"`
 	AgreementNumber     *string    `json:"agreement_number,omitempty"`
-	ApartmentNr         *string    `json:"apartment_nr,omitempty"`
-	Archived            *bool      `json:"archived,omitempty"`
+
+	// AllowProjectInvitationsBeforeStart When enabled, project invitations are sent and can be accepted before the project's start date. Turning this on sends invitations that are already waiting. Turning it off does not withdraw invitations already sent. Resource orders still wait for the start date. An invitation sent early stays valid until the invitation lifetime has passed after the start date.
+	AllowProjectInvitationsBeforeStart *bool   `json:"allow_project_invitations_before_start,omitempty"`
+	ApartmentNr                        *string `json:"apartment_nr,omitempty"`
+	Archived                           *bool   `json:"archived,omitempty"`
 
 	// BackendId Organization identifier in another application.
 	BackendId      *string `json:"backend_id,omitempty"`
@@ -58331,8 +58352,11 @@ type PatchedCustomerRequestMultipart struct {
 	AccountingStartDate *time.Time `json:"accounting_start_date,omitempty"`
 	Address             *string    `json:"address,omitempty"`
 	AgreementNumber     *string    `json:"agreement_number,omitempty"`
-	ApartmentNr         *string    `json:"apartment_nr,omitempty"`
-	Archived            *bool      `json:"archived,omitempty"`
+
+	// AllowProjectInvitationsBeforeStart When enabled, project invitations are sent and can be accepted before the project's start date. Turning this on sends invitations that are already waiting. Turning it off does not withdraw invitations already sent. Resource orders still wait for the start date. An invitation sent early stays valid until the invitation lifetime has passed after the start date.
+	AllowProjectInvitationsBeforeStart *bool   `json:"allow_project_invitations_before_start,omitempty"`
+	ApartmentNr                        *string `json:"apartment_nr,omitempty"`
+	Archived                           *bool   `json:"archived,omitempty"`
 
 	// BackendId Organization identifier in another application.
 	BackendId      *string `json:"backend_id,omitempty"`
@@ -66031,9 +66055,14 @@ type QuestionAnswer struct {
 
 // QuestionCondition defines model for QuestionCondition.
 type QuestionCondition struct {
-	Operator            string                 `json:"operator"`
-	QuestionDescription string                 `json:"question_description"`
-	RequiredValue       map[string]interface{} `json:"required_value"`
+	Operator string `json:"operator"`
+
+	// QuestionDescription Description of the question this condition depends on, for display.
+	QuestionDescription string `json:"question_description"`
+
+	// QuestionUuid UUID (hex) of the question this condition depends on. Match the parent by it: descriptions need not be unique.
+	QuestionUuid  openapi_types.UUID     `json:"question_uuid"`
+	RequiredValue map[string]interface{} `json:"required_value"`
 }
 
 // QuestionDependency defines model for QuestionDependency.
@@ -159706,7 +159735,7 @@ type ClientInterface interface {
 
 	// UserInvitationsSend Resend an invitation
 	//
-	// Resends an email for a pending, expired, or canceled invitation. If the invitation was expired or canceled, its state is reset to 'pending' and its creation time is updated.
+	// Resends an email for a pending, expired, or canceled invitation. A pending invitation is emailed again and stays pending. An expired or canceled invitation is revived: its creation time is refreshed, and if the project is still waiting for its start date the invitation is held and no email is sent. An invitation already held for a future project start is sent when the organization allows acceptance before the start date, or once that date has arrived.
 	//
 	// Corresponds with POST /api/user-invitations/{uuid}/send/ (the `UserInvitationsSend` operationId).
 	UserInvitationsSend(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -229718,7 +229747,7 @@ func (c *Client) UserInvitationsDetailsRetrieve(ctx context.Context, uuid openap
 
 // UserInvitationsSend Resend an invitation
 //
-// Resends an email for a pending, expired, or canceled invitation. If the invitation was expired or canceled, its state is reset to 'pending' and its creation time is updated.
+// Resends an email for a pending, expired, or canceled invitation. A pending invitation is emailed again and stays pending. An expired or canceled invitation is revived: its creation time is refreshed, and if the project is still waiting for its start date the invitation is held and no email is sent. An invitation already held for a future project start is sent when the organization allows acceptance before the start date, or once that date has arrived.
 //
 // Corresponds with POST /api/user-invitations/{uuid}/send/ (the `UserInvitationsSend` operationId).
 func (c *Client) UserInvitationsSend(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -524699,7 +524728,7 @@ type ClientWithResponsesInterface interface {
 
 	// UserInvitationsSendWithResponse Resend an invitation
 	//
-	// Resends an email for a pending, expired, or canceled invitation. If the invitation was expired or canceled, its state is reset to 'pending' and its creation time is updated.
+	// Resends an email for a pending, expired, or canceled invitation. A pending invitation is emailed again and stays pending. An expired or canceled invitation is revived: its creation time is refreshed, and if the project is still waiting for its start date the invitation is held and no email is sent. An invitation already held for a future project start is sent when the organization allows acceptance before the start date, or once that date has arrived.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -716274,7 +716303,7 @@ func (c *ClientWithResponses) UserInvitationsDetailsRetrieveWithResponse(ctx con
 
 // UserInvitationsSendWithResponse Resend an invitation
 //
-// Resends an email for a pending, expired, or canceled invitation. If the invitation was expired or canceled, its state is reset to 'pending' and its creation time is updated.
+// Resends an email for a pending, expired, or canceled invitation. A pending invitation is emailed again and stays pending. An expired or canceled invitation is revived: its creation time is refreshed, and if the project is still waiting for its start date the invitation is held and no email is sent. An invitation already held for a future project start is sent when the organization allows acceptance before the start date, or once that date has arrived.
 //
 // Returns a wrapper object for the known response body format(s).
 //
