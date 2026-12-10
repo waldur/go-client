@@ -20395,6 +20395,7 @@ func (e PostAwardStatusEnum) Valid() bool {
 // Defines values for PresetEnum.
 const (
 	Cscs        PresetEnum = "cscs"
+	Erc         PresetEnum = "erc"
 	OecdFos2007 PresetEnum = "oecd_fos_2007"
 )
 
@@ -20402,6 +20403,8 @@ const (
 func (e PresetEnum) Valid() bool {
 	switch e {
 	case Cscs:
+		return true
+	case Erc:
 		return true
 	case OecdFos2007:
 		return true
@@ -26689,6 +26692,36 @@ func (e SupportUserOEnum) Valid() bool {
 	case SupportUserOEnumMinusName:
 		return true
 	case SupportUserOEnumName:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SupportingDocumentationTypesEnum.
+const (
+	Doc  SupportingDocumentationTypesEnum = "doc"
+	Docx SupportingDocumentationTypesEnum = "docx"
+	Jpeg SupportingDocumentationTypesEnum = "jpeg"
+	Odt  SupportingDocumentationTypesEnum = "odt"
+	Pdf  SupportingDocumentationTypesEnum = "pdf"
+	Png  SupportingDocumentationTypesEnum = "png"
+)
+
+// Valid indicates whether the value is a known member of the SupportingDocumentationTypesEnum enum.
+func (e SupportingDocumentationTypesEnum) Valid() bool {
+	switch e {
+	case Doc:
+		return true
+	case Docx:
+		return true
+	case Jpeg:
+		return true
+	case Odt:
+		return true
+	case Pdf:
+		return true
+	case Png:
 		return true
 	default:
 		return false
@@ -34939,6 +34972,9 @@ type CallProposalFieldConfig struct {
 
 	// MinimumSupportingDocuments How many supporting documents a proposal needs before it can be submitted, while supporting documentation is required. Ignored when it is optional or hidden.
 	MinimumSupportingDocuments *int `json:"minimum_supporting_documents,omitempty"`
+
+	// SupportingDocumentationTypes The document formats a supporting document may have. Empty accepts every format.
+	SupportingDocumentationTypes *[]SupportingDocumentationTypesEnum `json:"supporting_documentation_types,omitempty"`
 }
 
 // CallProposalFieldConfigRequest defines model for CallProposalFieldConfigRequest.
@@ -34950,6 +34986,9 @@ type CallProposalFieldConfigRequest struct {
 
 	// MinimumSupportingDocuments How many supporting documents a proposal needs before it can be submitted, while supporting documentation is required. Ignored when it is optional or hidden.
 	MinimumSupportingDocuments *int `json:"minimum_supporting_documents,omitempty"`
+
+	// SupportingDocumentationTypes The document formats a supporting document may have. Empty accepts every format.
+	SupportingDocumentationTypes *[]SupportingDocumentationTypesEnum `json:"supporting_documentation_types,omitempty"`
 }
 
 // CallProposalRole defines model for CallProposalRole.
@@ -63161,8 +63200,14 @@ type ProposalBudgetEntry struct {
 
 // ProposalCanSubmitResponse defines model for ProposalCanSubmitResponse.
 type ProposalCanSubmitResponse struct {
-	CanSubmit bool    `json:"can_submit"`
-	Error     *string `json:"error"`
+	CanSubmit bool `json:"can_submit"`
+
+	// Code What holds the submission back, for a client to tell the refusals apart: 'unanswered_compliance_questions', or null where the refusal has no code yet.
+	Code  *string `json:"code"`
+	Error *string `json:"error"`
+
+	// UnansweredQuestions With the code 'unanswered_compliance_questions', the required compliance questions left unanswered, in the form's order. Null otherwise, and for a viewer who may not read the proposal's checklist: which questions show depends on the answers.
+	UnansweredQuestions *[]UnansweredComplianceQuestion `json:"unanswered_questions"`
 }
 
 // ProposalChangeRequest defines model for ProposalChangeRequest.
@@ -68163,6 +68208,44 @@ type ReservedAgentTask struct {
 // ResolutionEnum defines model for ResolutionEnum.
 type ResolutionEnum string
 
+// ResolvedSoftwareModule defines model for ResolvedSoftwareModule.
+type ResolvedSoftwareModule struct {
+	// Module Module name as requested, without surrounding whitespace
+	Module  string                   `json:"module"`
+	Version *ResolvedSoftwareVersion `json:"version,omitempty"`
+}
+
+// ResolvedSoftwareNewerVersion defines model for ResolvedSoftwareNewerVersion.
+type ResolvedSoftwareNewerVersion struct {
+	ModuleVersion string             `json:"module_version"`
+	Uuid          openapi_types.UUID `json:"uuid"`
+	Version       string             `json:"version"`
+}
+
+// ResolvedSoftwareVersion defines model for ResolvedSoftwareVersion.
+type ResolvedSoftwareVersion struct {
+	CatalogName    string             `json:"catalog_name"`
+	CatalogUuid    openapi_types.UUID `json:"catalog_uuid"`
+	CatalogVersion string             `json:"catalog_version"`
+
+	// HasGpuBuild Whether any version of the package has a GPU build
+	HasGpuBuild   bool   `json:"has_gpu_build"`
+	ModuleVersion string `json:"module_version"`
+
+	// NewerVersions Newer versions of the package in the same catalog, newest first
+	NewerVersions   []ResolvedSoftwareNewerVersion `json:"newer_versions"`
+	PackageName     string                         `json:"package_name"`
+	PackageUuid     openapi_types.UUID             `json:"package_uuid"`
+	ReleaseDate     *openapi_types.Date            `json:"release_date"`
+	RequiredModules *[]SoftwareModule              `json:"required_modules,omitempty"`
+
+	// Target Target of this version matching the requested build
+	Target    *NestedSoftwareTarget `json:"target"`
+	Toolchain *SoftwareToolchain    `json:"toolchain,omitempty"`
+	Uuid      openapi_types.UUID    `json:"uuid"`
+	Version   string                `json:"version"`
+}
+
 // Resource defines model for Resource.
 type Resource struct {
 	// ApiKeyCounts How many keys the resource has in each state, deleted ones left out, as {state: count}. States with no keys are absent.
@@ -72822,6 +72905,18 @@ type SoftwareModule struct {
 	ModuleVersion *string `json:"module_version,omitempty"`
 }
 
+// SoftwareModuleResolveRequest defines model for SoftwareModuleResolveRequest.
+type SoftwareModuleResolveRequest struct {
+	// Build Build the modules ran from: a target location or its trailing part, such as the EESSI software subdirectory x86_64/amd/zen3
+	Build *string `json:"build,omitempty"`
+
+	// Modules Module names in Name/Version form, e.g. GROMACS/2024.1-foss-2023b
+	Modules []string `json:"modules"`
+
+	// OfferingUuid Offering whose linked software catalogs are searched
+	OfferingUuid openapi_types.UUID `json:"offering_uuid"`
+}
+
 // SoftwarePackage defines model for SoftwarePackage.
 type SoftwarePackage struct {
 	Catalog            string                  `json:"catalog"`
@@ -73772,6 +73867,9 @@ type SupportedCountriesResponse struct {
 	SupportedCountries []string `json:"supported_countries"`
 }
 
+// SupportingDocumentationTypesEnum defines model for SupportingDocumentationTypesEnum.
+type SupportingDocumentationTypesEnum string
+
 // SurveyQuestion defines model for SurveyQuestion.
 type SurveyQuestion struct {
 	Conditions              *[]SurveyQuestionCondition        `json:"conditions,omitempty"`
@@ -74493,6 +74591,12 @@ type TriggerSyncRequestRequest struct {
 	ResourceUuid *openapi_types.UUID `json:"resource_uuid,omitempty"`
 	SettingsUuid *openapi_types.UUID `json:"settings_uuid,omitempty"`
 	Year         int                 `json:"year"`
+}
+
+// UnansweredComplianceQuestion defines model for UnansweredComplianceQuestion.
+type UnansweredComplianceQuestion struct {
+	Description string             `json:"description"`
+	Uuid        openapi_types.UUID `json:"uuid"`
 }
 
 // UndecidedAtRoundCompletionEnum defines model for UndecidedAtRoundCompletionEnum.
@@ -110491,6 +110595,9 @@ type MarketplaceSoftwarePackagesPartialUpdateJSONRequestBody = PatchedSoftwarePa
 
 // MarketplaceSoftwarePackagesUpdateJSONRequestBody defines body for MarketplaceSoftwarePackagesUpdate for application/json ContentType.
 type MarketplaceSoftwarePackagesUpdateJSONRequestBody = SoftwarePackageRequest
+
+// MarketplaceSoftwareVersionsResolveJSONRequestBody defines body for MarketplaceSoftwareVersionsResolve for application/json ContentType.
+type MarketplaceSoftwareVersionsResolveJSONRequestBody = SoftwareModuleResolveRequest
 
 // MarketplaceTagsCreateJSONRequestBody defines body for MarketplaceTagsCreate for application/json ContentType.
 type MarketplaceTagsCreateJSONRequestBody = TagRequest
@@ -147664,6 +147771,24 @@ type ClientInterface interface {
 	//
 	// Corresponds with POST /api/marketplace-software-versions/ (the `MarketplaceSoftwareVersionsCreate` operationId).
 	MarketplaceSoftwareVersionsCreate(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// MarketplaceSoftwareVersionsResolveWithBody Resolve software module names against an offering's catalogs
+	//
+	// For each module name (Name/Version, e.g. GROMACS/2024.1-foss-2023b), returns the matching version among the software catalogs linked to the offering: matched on package name and module_version, falling back to version. Extension packages are not matched. When several versions match, an exact module_version match wins, then a version without a module_version, then one with a target for build, then the newest catalog. With build, the target whose location is or ends with it is returned too. Names without a match come back with version null. At most 200 modules per request; duplicates are returned once. A read-only lookup: it is a POST only because that many module names do not fit in a URL.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/marketplace-software-versions/resolve/ (the `MarketplaceSoftwareVersionsResolve` operationId).
+	MarketplaceSoftwareVersionsResolveWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// MarketplaceSoftwareVersionsResolve Resolve software module names against an offering's catalogs
+	//
+	// For each module name (Name/Version, e.g. GROMACS/2024.1-foss-2023b), returns the matching version among the software catalogs linked to the offering: matched on package name and module_version, falling back to version. Extension packages are not matched. When several versions match, an exact module_version match wins, then a version without a module_version, then one with a target for build, then the newest catalog. With build, the target whose location is or ends with it is returned too. Names without a match come back with version null. At most 200 modules per request; duplicates are returned once. A read-only lookup: it is a POST only because that many module names do not fit in a URL.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/marketplace-software-versions/resolve/ (the `MarketplaceSoftwareVersionsResolve` operationId).
+	MarketplaceSoftwareVersionsResolve(ctx context.Context, body MarketplaceSoftwareVersionsResolveJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// MarketplaceSoftwareVersionsDestroy Delete a software version
 	//
@@ -196875,6 +197000,44 @@ func (c *Client) MarketplaceSoftwareVersionsCount(ctx context.Context, params *M
 // Corresponds with POST /api/marketplace-software-versions/ (the `MarketplaceSoftwareVersionsCreate` operationId).
 func (c *Client) MarketplaceSoftwareVersionsCreate(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewMarketplaceSoftwareVersionsCreateRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// MarketplaceSoftwareVersionsResolveWithBody Resolve software module names against an offering's catalogs
+//
+// For each module name (Name/Version, e.g. GROMACS/2024.1-foss-2023b), returns the matching version among the software catalogs linked to the offering: matched on package name and module_version, falling back to version. Extension packages are not matched. When several versions match, an exact module_version match wins, then a version without a module_version, then one with a target for build, then the newest catalog. With build, the target whose location is or ends with it is returned too. Names without a match come back with version null. At most 200 modules per request; duplicates are returned once. A read-only lookup: it is a POST only because that many module names do not fit in a URL.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/marketplace-software-versions/resolve/ (the `MarketplaceSoftwareVersionsResolve` operationId).
+func (c *Client) MarketplaceSoftwareVersionsResolveWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewMarketplaceSoftwareVersionsResolveRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// MarketplaceSoftwareVersionsResolve Resolve software module names against an offering's catalogs
+//
+// For each module name (Name/Version, e.g. GROMACS/2024.1-foss-2023b), returns the matching version among the software catalogs linked to the offering: matched on package name and module_version, falling back to version. Extension packages are not matched. When several versions match, an exact module_version match wins, then a version without a module_version, then one with a target for build, then the newest catalog. With build, the target whose location is or ends with it is returned too. Names without a match come back with version null. At most 200 modules per request; duplicates are returned once. A read-only lookup: it is a POST only because that many module names do not fit in a URL.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/marketplace-software-versions/resolve/ (the `MarketplaceSoftwareVersionsResolve` operationId).
+func (c *Client) MarketplaceSoftwareVersionsResolve(ctx context.Context, body MarketplaceSoftwareVersionsResolveJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewMarketplaceSoftwareVersionsResolveRequest(c.Server, body)
 	if err != nil {
 		return nil, err
 	}
@@ -368157,6 +368320,46 @@ func NewMarketplaceSoftwareVersionsCreateRequest(server string) (*http.Request, 
 	return req, nil
 }
 
+// NewMarketplaceSoftwareVersionsResolveRequest calls the generic MarketplaceSoftwareVersionsResolve builder with application/json body
+func NewMarketplaceSoftwareVersionsResolveRequest(server string, body MarketplaceSoftwareVersionsResolveJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewMarketplaceSoftwareVersionsResolveRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewMarketplaceSoftwareVersionsResolveRequestWithBody constructs an http.Request for the MarketplaceSoftwareVersionsResolve method, with any body, and a specified content type
+func NewMarketplaceSoftwareVersionsResolveRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/marketplace-software-versions/resolve/")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewMarketplaceSoftwareVersionsDestroyRequest constructs an http.Request for the MarketplaceSoftwareVersionsDestroy method
 func NewMarketplaceSoftwareVersionsDestroyRequest(server string, uuid openapi_types.UUID) (*http.Request, error) {
 	var err error
@@ -509934,6 +510137,24 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /api/marketplace-software-versions/ (the `MarketplaceSoftwareVersionsCreate` operationId).
 	MarketplaceSoftwareVersionsCreateWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*MarketplaceSoftwareVersionsCreateResponse, error)
 
+	// MarketplaceSoftwareVersionsResolveWithBodyWithResponse Resolve software module names against an offering's catalogs
+	//
+	// For each module name (Name/Version, e.g. GROMACS/2024.1-foss-2023b), returns the matching version among the software catalogs linked to the offering: matched on package name and module_version, falling back to version. Extension packages are not matched. When several versions match, an exact module_version match wins, then a version without a module_version, then one with a target for build, then the newest catalog. With build, the target whose location is or ends with it is returned too. Names without a match come back with version null. At most 200 modules per request; duplicates are returned once. A read-only lookup: it is a POST only because that many module names do not fit in a URL.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/marketplace-software-versions/resolve/ (the `MarketplaceSoftwareVersionsResolve` operationId).
+	MarketplaceSoftwareVersionsResolveWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*MarketplaceSoftwareVersionsResolveResponse, error)
+
+	// MarketplaceSoftwareVersionsResolveWithResponse Resolve software module names against an offering's catalogs
+	//
+	// For each module name (Name/Version, e.g. GROMACS/2024.1-foss-2023b), returns the matching version among the software catalogs linked to the offering: matched on package name and module_version, falling back to version. Extension packages are not matched. When several versions match, an exact module_version match wins, then a version without a module_version, then one with a target for build, then the newest catalog. With build, the target whose location is or ends with it is returned too. Names without a match come back with version null. At most 200 modules per request; duplicates are returned once. A read-only lookup: it is a POST only because that many module names do not fit in a URL.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/marketplace-software-versions/resolve/ (the `MarketplaceSoftwareVersionsResolve` operationId).
+	MarketplaceSoftwareVersionsResolveWithResponse(ctx context.Context, body MarketplaceSoftwareVersionsResolveJSONRequestBody, reqEditors ...RequestEditorFn) (*MarketplaceSoftwareVersionsResolveResponse, error)
+
 	// MarketplaceSoftwareVersionsDestroyWithResponse Delete a software version
 	//
 	// Deletes a software version. Requires staff permissions.
@@ -591809,6 +592030,47 @@ func (r MarketplaceSoftwareVersionsCreateResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r MarketplaceSoftwareVersionsCreateResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type MarketplaceSoftwareVersionsResolveResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *[]ResolvedSoftwareModule
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r MarketplaceSoftwareVersionsResolveResponse) GetJSON200() *[]ResolvedSoftwareModule {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r MarketplaceSoftwareVersionsResolveResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r MarketplaceSoftwareVersionsResolveResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r MarketplaceSoftwareVersionsResolveResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r MarketplaceSoftwareVersionsResolveResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -689027,6 +689289,36 @@ func (c *ClientWithResponses) MarketplaceSoftwareVersionsCreateWithResponse(ctx 
 	return ParseMarketplaceSoftwareVersionsCreateResponse(rsp)
 }
 
+// MarketplaceSoftwareVersionsResolveWithBodyWithResponse Resolve software module names against an offering's catalogs
+//
+// For each module name (Name/Version, e.g. GROMACS/2024.1-foss-2023b), returns the matching version among the software catalogs linked to the offering: matched on package name and module_version, falling back to version. Extension packages are not matched. When several versions match, an exact module_version match wins, then a version without a module_version, then one with a target for build, then the newest catalog. With build, the target whose location is or ends with it is returned too. Names without a match come back with version null. At most 200 modules per request; duplicates are returned once. A read-only lookup: it is a POST only because that many module names do not fit in a URL.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/marketplace-software-versions/resolve/ (the `MarketplaceSoftwareVersionsResolve` operationId).
+func (c *ClientWithResponses) MarketplaceSoftwareVersionsResolveWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*MarketplaceSoftwareVersionsResolveResponse, error) {
+	rsp, err := c.MarketplaceSoftwareVersionsResolveWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseMarketplaceSoftwareVersionsResolveResponse(rsp)
+}
+
+// MarketplaceSoftwareVersionsResolveWithResponse Resolve software module names against an offering's catalogs
+//
+// For each module name (Name/Version, e.g. GROMACS/2024.1-foss-2023b), returns the matching version among the software catalogs linked to the offering: matched on package name and module_version, falling back to version. Extension packages are not matched. When several versions match, an exact module_version match wins, then a version without a module_version, then one with a target for build, then the newest catalog. With build, the target whose location is or ends with it is returned too. Names without a match come back with version null. At most 200 modules per request; duplicates are returned once. A read-only lookup: it is a POST only because that many module names do not fit in a URL.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/marketplace-software-versions/resolve/ (the `MarketplaceSoftwareVersionsResolve` operationId).
+func (c *ClientWithResponses) MarketplaceSoftwareVersionsResolveWithResponse(ctx context.Context, body MarketplaceSoftwareVersionsResolveJSONRequestBody, reqEditors ...RequestEditorFn) (*MarketplaceSoftwareVersionsResolveResponse, error) {
+	rsp, err := c.MarketplaceSoftwareVersionsResolve(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseMarketplaceSoftwareVersionsResolveResponse(rsp)
+}
+
 // MarketplaceSoftwareVersionsDestroyWithResponse Delete a software version
 //
 // Deletes a software version. Requires staff permissions.
@@ -759989,6 +760281,32 @@ func ParseMarketplaceSoftwareVersionsCreateResponse(rsp *http.Response) (*Market
 			return nil, err
 		}
 		response.JSON201 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseMarketplaceSoftwareVersionsResolveResponse parses an HTTP response from a MarketplaceSoftwareVersionsResolveWithResponse call
+func ParseMarketplaceSoftwareVersionsResolveResponse(rsp *http.Response) (*MarketplaceSoftwareVersionsResolveResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &MarketplaceSoftwareVersionsResolveResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest []ResolvedSoftwareModule
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
 
 	}
 
