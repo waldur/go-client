@@ -267,9 +267,7 @@ const (
 	AdminAnnouncementOEnumMinusActiveFrom AdminAnnouncementOEnum = "-active_from"
 	AdminAnnouncementOEnumMinusActiveTo   AdminAnnouncementOEnum = "-active_to"
 	AdminAnnouncementOEnumMinusCreated    AdminAnnouncementOEnum = "-created"
-	AdminAnnouncementOEnumMinusName       AdminAnnouncementOEnum = "-name"
 	AdminAnnouncementOEnumMinusType       AdminAnnouncementOEnum = "-type"
-	AdminAnnouncementOEnumName            AdminAnnouncementOEnum = "name"
 	AdminAnnouncementOEnumType            AdminAnnouncementOEnum = "type"
 )
 
@@ -288,11 +286,7 @@ func (e AdminAnnouncementOEnum) Valid() bool {
 		return true
 	case AdminAnnouncementOEnumMinusCreated:
 		return true
-	case AdminAnnouncementOEnumMinusName:
-		return true
 	case AdminAnnouncementOEnumMinusType:
-		return true
-	case AdminAnnouncementOEnumName:
 		return true
 	case AdminAnnouncementOEnumType:
 		return true
@@ -19080,9 +19074,11 @@ const (
 	PermissionMetadataResponsePermissionMapPROJECTUPDATEPERMISSION                      PermissionMetadataResponsePermissionMap = "PROJECT.UPDATE_PERMISSION"
 	PermissionMetadataResponsePermissionMapPROJECTVIEWTEAM                              PermissionMetadataResponsePermissionMap = "PROJECT.VIEW_TEAM"
 	PermissionMetadataResponsePermissionMapPROPOSALDELETEPERMISSION                     PermissionMetadataResponsePermissionMap = "PROPOSAL.DELETE_PERMISSION"
+	PermissionMetadataResponsePermissionMapPROPOSALEVALUATE                             PermissionMetadataResponsePermissionMap = "PROPOSAL.EVALUATE"
 	PermissionMetadataResponsePermissionMapPROPOSALLIST                                 PermissionMetadataResponsePermissionMap = "PROPOSAL.LIST"
 	PermissionMetadataResponsePermissionMapPROPOSALMANAGE                               PermissionMetadataResponsePermissionMap = "PROPOSAL.MANAGE"
 	PermissionMetadataResponsePermissionMapPROPOSALMANAGEREVIEW                         PermissionMetadataResponsePermissionMap = "PROPOSAL.MANAGE_REVIEW"
+	PermissionMetadataResponsePermissionMapPROPOSALREVIEW                               PermissionMetadataResponsePermissionMap = "PROPOSAL.REVIEW"
 	PermissionMetadataResponsePermissionMapPROPOSALUPDATE                               PermissionMetadataResponsePermissionMap = "PROPOSAL.UPDATE"
 	PermissionMetadataResponsePermissionMapPROPOSALUPDATEPERMISSION                     PermissionMetadataResponsePermissionMap = "PROPOSAL.UPDATE_PERMISSION"
 	PermissionMetadataResponsePermissionMapRESOURCEACCEPTBOOKINGREQUEST                 PermissionMetadataResponsePermissionMap = "RESOURCE.ACCEPT_BOOKING_REQUEST"
@@ -19338,11 +19334,15 @@ func (e PermissionMetadataResponsePermissionMap) Valid() bool {
 		return true
 	case PermissionMetadataResponsePermissionMapPROPOSALDELETEPERMISSION:
 		return true
+	case PermissionMetadataResponsePermissionMapPROPOSALEVALUATE:
+		return true
 	case PermissionMetadataResponsePermissionMapPROPOSALLIST:
 		return true
 	case PermissionMetadataResponsePermissionMapPROPOSALMANAGE:
 		return true
 	case PermissionMetadataResponsePermissionMapPROPOSALMANAGEREVIEW:
+		return true
+	case PermissionMetadataResponsePermissionMapPROPOSALREVIEW:
 		return true
 	case PermissionMetadataResponsePermissionMapPROPOSALUPDATE:
 		return true
@@ -19563,9 +19563,11 @@ const (
 	PermissionMetadataResponsePermissionsPROJECTUPDATEPERMISSION                      PermissionMetadataResponsePermissions = "PROJECT.UPDATE_PERMISSION"
 	PermissionMetadataResponsePermissionsPROJECTVIEWTEAM                              PermissionMetadataResponsePermissions = "PROJECT.VIEW_TEAM"
 	PermissionMetadataResponsePermissionsPROPOSALDELETEPERMISSION                     PermissionMetadataResponsePermissions = "PROPOSAL.DELETE_PERMISSION"
+	PermissionMetadataResponsePermissionsPROPOSALEVALUATE                             PermissionMetadataResponsePermissions = "PROPOSAL.EVALUATE"
 	PermissionMetadataResponsePermissionsPROPOSALLIST                                 PermissionMetadataResponsePermissions = "PROPOSAL.LIST"
 	PermissionMetadataResponsePermissionsPROPOSALMANAGE                               PermissionMetadataResponsePermissions = "PROPOSAL.MANAGE"
 	PermissionMetadataResponsePermissionsPROPOSALMANAGEREVIEW                         PermissionMetadataResponsePermissions = "PROPOSAL.MANAGE_REVIEW"
+	PermissionMetadataResponsePermissionsPROPOSALREVIEW                               PermissionMetadataResponsePermissions = "PROPOSAL.REVIEW"
 	PermissionMetadataResponsePermissionsPROPOSALUPDATE                               PermissionMetadataResponsePermissions = "PROPOSAL.UPDATE"
 	PermissionMetadataResponsePermissionsPROPOSALUPDATEPERMISSION                     PermissionMetadataResponsePermissions = "PROPOSAL.UPDATE_PERMISSION"
 	PermissionMetadataResponsePermissionsRESOURCEACCEPTBOOKINGREQUEST                 PermissionMetadataResponsePermissions = "RESOURCE.ACCEPT_BOOKING_REQUEST"
@@ -19821,11 +19823,15 @@ func (e PermissionMetadataResponsePermissions) Valid() bool {
 		return true
 	case PermissionMetadataResponsePermissionsPROPOSALDELETEPERMISSION:
 		return true
+	case PermissionMetadataResponsePermissionsPROPOSALEVALUATE:
+		return true
 	case PermissionMetadataResponsePermissionsPROPOSALLIST:
 		return true
 	case PermissionMetadataResponsePermissionsPROPOSALMANAGE:
 		return true
 	case PermissionMetadataResponsePermissionsPROPOSALMANAGEREVIEW:
+		return true
+	case PermissionMetadataResponsePermissionsPROPOSALREVIEW:
 		return true
 	case PermissionMetadataResponsePermissionsPROPOSALUPDATE:
 		return true
@@ -19967,6 +19973,8 @@ const (
 	PermissionMetadataResponseRolesPROPOSALADMIN                PermissionMetadataResponseRoles = "PROPOSAL.ADMIN"
 	PermissionMetadataResponseRolesPROPOSALMANAGER              PermissionMetadataResponseRoles = "PROPOSAL.MANAGER"
 	PermissionMetadataResponseRolesPROPOSALMEMBER               PermissionMetadataResponseRoles = "PROPOSAL.MEMBER"
+	PermissionMetadataResponseRolesROUNDPANELMEMBER             PermissionMetadataResponseRoles = "ROUND.PANEL_MEMBER"
+	PermissionMetadataResponseRolesROUNDREVIEWER                PermissionMetadataResponseRoles = "ROUND.REVIEWER"
 )
 
 // Valid indicates whether the value is a known member of the PermissionMetadataResponseRoles enum.
@@ -20005,6 +20013,10 @@ func (e PermissionMetadataResponseRoles) Valid() bool {
 	case PermissionMetadataResponseRolesPROPOSALMANAGER:
 		return true
 	case PermissionMetadataResponseRolesPROPOSALMEMBER:
+		return true
+	case PermissionMetadataResponseRolesROUNDPANELMEMBER:
+		return true
+	case PermissionMetadataResponseRolesROUNDREVIEWER:
 		return true
 	default:
 		return false
@@ -21246,6 +21258,8 @@ const (
 	ProtectedCallFieldEnumStartDate                           ProtectedCallFieldEnum = "start_date"
 	ProtectedCallFieldEnumState                               ProtectedCallFieldEnum = "state"
 	ProtectedCallFieldEnumTargetDecisionDays                  ProtectedCallFieldEnum = "target_decision_days"
+	ProtectedCallFieldEnumTeamRounds                          ProtectedCallFieldEnum = "team_rounds"
+	ProtectedCallFieldEnumTeamScope                           ProtectedCallFieldEnum = "team_scope"
 	ProtectedCallFieldEnumTemplateLatestVersion               ProtectedCallFieldEnum = "template_latest_version"
 	ProtectedCallFieldEnumTemplateName                        ProtectedCallFieldEnum = "template_name"
 	ProtectedCallFieldEnumTemplateUuid                        ProtectedCallFieldEnum = "template_uuid"
@@ -21383,6 +21397,10 @@ func (e ProtectedCallFieldEnum) Valid() bool {
 	case ProtectedCallFieldEnumState:
 		return true
 	case ProtectedCallFieldEnumTargetDecisionDays:
+		return true
+	case ProtectedCallFieldEnumTeamRounds:
+		return true
+	case ProtectedCallFieldEnumTeamScope:
 		return true
 	case ProtectedCallFieldEnumTemplateLatestVersion:
 		return true
@@ -22414,6 +22432,42 @@ func (e PublicOfferingDetailsFieldEnum) Valid() bool {
 	}
 }
 
+// Defines values for PublicOfferingDetailsOEnum.
+const (
+	PublicOfferingDetailsOEnumCreated      PublicOfferingDetailsOEnum = "created"
+	PublicOfferingDetailsOEnumMinusCreated PublicOfferingDetailsOEnum = "-created"
+	PublicOfferingDetailsOEnumMinusName    PublicOfferingDetailsOEnum = "-name"
+	PublicOfferingDetailsOEnumMinusState   PublicOfferingDetailsOEnum = "-state"
+	PublicOfferingDetailsOEnumMinusType    PublicOfferingDetailsOEnum = "-type"
+	PublicOfferingDetailsOEnumName         PublicOfferingDetailsOEnum = "name"
+	PublicOfferingDetailsOEnumState        PublicOfferingDetailsOEnum = "state"
+	PublicOfferingDetailsOEnumType         PublicOfferingDetailsOEnum = "type"
+)
+
+// Valid indicates whether the value is a known member of the PublicOfferingDetailsOEnum enum.
+func (e PublicOfferingDetailsOEnum) Valid() bool {
+	switch e {
+	case PublicOfferingDetailsOEnumCreated:
+		return true
+	case PublicOfferingDetailsOEnumMinusCreated:
+		return true
+	case PublicOfferingDetailsOEnumMinusName:
+		return true
+	case PublicOfferingDetailsOEnumMinusState:
+		return true
+	case PublicOfferingDetailsOEnumMinusType:
+		return true
+	case PublicOfferingDetailsOEnumName:
+		return true
+	case PublicOfferingDetailsOEnumState:
+		return true
+	case PublicOfferingDetailsOEnumType:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for PublishResultsEnum.
 const (
 	Immediately PublishResultsEnum = "immediately"
@@ -22476,6 +22530,7 @@ const (
 	QuestionTypeEnumDatetime       QuestionTypeEnum = "datetime"
 	QuestionTypeEnumEmail          QuestionTypeEnum = "email"
 	QuestionTypeEnumFile           QuestionTypeEnum = "file"
+	QuestionTypeEnumInstructions   QuestionTypeEnum = "instructions"
 	QuestionTypeEnumLikert         QuestionTypeEnum = "likert"
 	QuestionTypeEnumMultiSelect    QuestionTypeEnum = "multi_select"
 	QuestionTypeEnumMultipleFiles  QuestionTypeEnum = "multiple_files"
@@ -22484,9 +22539,11 @@ const (
 	QuestionTypeEnumRating         QuestionTypeEnum = "rating"
 	QuestionTypeEnumRepeatingGroup QuestionTypeEnum = "repeating_group"
 	QuestionTypeEnumRichText       QuestionTypeEnum = "rich_text"
+	QuestionTypeEnumSection        QuestionTypeEnum = "section"
 	QuestionTypeEnumSingleSelect   QuestionTypeEnum = "single_select"
 	QuestionTypeEnumTextArea       QuestionTypeEnum = "text_area"
 	QuestionTypeEnumTextInput      QuestionTypeEnum = "text_input"
+	QuestionTypeEnumTitle          QuestionTypeEnum = "title"
 	QuestionTypeEnumUrl            QuestionTypeEnum = "url"
 	QuestionTypeEnumYear           QuestionTypeEnum = "year"
 )
@@ -22506,6 +22563,8 @@ func (e QuestionTypeEnum) Valid() bool {
 		return true
 	case QuestionTypeEnumFile:
 		return true
+	case QuestionTypeEnumInstructions:
+		return true
 	case QuestionTypeEnumLikert:
 		return true
 	case QuestionTypeEnumMultiSelect:
@@ -22522,11 +22581,15 @@ func (e QuestionTypeEnum) Valid() bool {
 		return true
 	case QuestionTypeEnumRichText:
 		return true
+	case QuestionTypeEnumSection:
+		return true
 	case QuestionTypeEnumSingleSelect:
 		return true
 	case QuestionTypeEnumTextArea:
 		return true
 	case QuestionTypeEnumTextInput:
+		return true
+	case QuestionTypeEnumTitle:
 		return true
 	case QuestionTypeEnumUrl:
 		return true
@@ -23365,6 +23428,8 @@ const (
 	ReauthenticationActionEnumChangePassword                   ReauthenticationActionEnum = "change_password"
 	ReauthenticationActionEnumCreatePersonalAccessToken        ReauthenticationActionEnum = "create_personal_access_token"
 	ReauthenticationActionEnumRegisterPasskey                  ReauthenticationActionEnum = "register_passkey"
+	ReauthenticationActionEnumRevealApiKey                     ReauthenticationActionEnum = "reveal_api_key"
+	ReauthenticationActionEnumRevealInitialPassword            ReauthenticationActionEnum = "reveal_initial_password"
 	ReauthenticationActionEnumRevokePasskey                    ReauthenticationActionEnum = "revoke_passkey"
 	ReauthenticationActionEnumTokenLifetime                    ReauthenticationActionEnum = "token_lifetime"
 	ReauthenticationActionEnumWidenPersonalAccessTokenNetworks ReauthenticationActionEnum = "widen_personal_access_token_networks"
@@ -23380,6 +23445,10 @@ func (e ReauthenticationActionEnum) Valid() bool {
 	case ReauthenticationActionEnumCreatePersonalAccessToken:
 		return true
 	case ReauthenticationActionEnumRegisterPasskey:
+		return true
+	case ReauthenticationActionEnumRevealApiKey:
+		return true
+	case ReauthenticationActionEnumRevealInitialPassword:
 		return true
 	case ReauthenticationActionEnumRevokePasskey:
 		return true
@@ -25215,6 +25284,7 @@ const (
 	RoleTypeProposal        RoleType = "proposal"
 	RoleTypeResource        RoleType = "resource"
 	RoleTypeResourceProject RoleType = "resource_project"
+	RoleTypeRound           RoleType = "round"
 	RoleTypeServiceProvider RoleType = "service_provider"
 )
 
@@ -25238,6 +25308,8 @@ func (e RoleType) Valid() bool {
 	case RoleTypeResource:
 		return true
 	case RoleTypeResourceProject:
+		return true
+	case RoleTypeRound:
 		return true
 	case RoleTypeServiceProvider:
 		return true
@@ -26941,6 +27013,24 @@ func (e TeamPartEnum) Valid() bool {
 	}
 }
 
+// Defines values for TeamScopeEnum.
+const (
+	TeamScopeEnumCall  TeamScopeEnum = "call"
+	TeamScopeEnumRound TeamScopeEnum = "round"
+)
+
+// Valid indicates whether the value is a known member of the TeamScopeEnum enum.
+func (e TeamScopeEnum) Valid() bool {
+	switch e {
+	case TeamScopeEnumCall:
+		return true
+	case TeamScopeEnumRound:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for ThreadSessionFieldEnum.
 const (
 	ThreadSessionFieldEnumCacheRatio               ThreadSessionFieldEnum = "cache_ratio"
@@ -27368,6 +27458,7 @@ func (e TriggerCOIDetectionJobTypeEnum) Valid() bool {
 const (
 	ChangesRequested      TriggerEnum = "changes_requested"
 	ChangesSubmitted      TriggerEnum = "changes_submitted"
+	ContributionDeclined  TriggerEnum = "contribution_declined"
 	ContributionReopened  TriggerEnum = "contribution_reopened"
 	ContributionSubmitted TriggerEnum = "contribution_submitted"
 	DeadlineApproaching   TriggerEnum = "deadline_approaching"
@@ -27383,6 +27474,8 @@ func (e TriggerEnum) Valid() bool {
 	case ChangesRequested:
 		return true
 	case ChangesSubmitted:
+		return true
+	case ContributionDeclined:
 		return true
 	case ContributionReopened:
 		return true
@@ -28881,9 +28974,11 @@ const (
 	ValueEnumPROJECTUPDATEPERMISSION                      ValueEnum = "PROJECT.UPDATE_PERMISSION"
 	ValueEnumPROJECTVIEWTEAM                              ValueEnum = "PROJECT.VIEW_TEAM"
 	ValueEnumPROPOSALDELETEPERMISSION                     ValueEnum = "PROPOSAL.DELETE_PERMISSION"
+	ValueEnumPROPOSALEVALUATE                             ValueEnum = "PROPOSAL.EVALUATE"
 	ValueEnumPROPOSALLIST                                 ValueEnum = "PROPOSAL.LIST"
 	ValueEnumPROPOSALMANAGE                               ValueEnum = "PROPOSAL.MANAGE"
 	ValueEnumPROPOSALMANAGEREVIEW                         ValueEnum = "PROPOSAL.MANAGE_REVIEW"
+	ValueEnumPROPOSALREVIEW                               ValueEnum = "PROPOSAL.REVIEW"
 	ValueEnumPROPOSALUPDATE                               ValueEnum = "PROPOSAL.UPDATE"
 	ValueEnumPROPOSALUPDATEPERMISSION                     ValueEnum = "PROPOSAL.UPDATE_PERMISSION"
 	ValueEnumRESOURCEACCEPTBOOKINGREQUEST                 ValueEnum = "RESOURCE.ACCEPT_BOOKING_REQUEST"
@@ -29139,11 +29234,15 @@ func (e ValueEnum) Valid() bool {
 		return true
 	case ValueEnumPROPOSALDELETEPERMISSION:
 		return true
+	case ValueEnumPROPOSALEVALUATE:
+		return true
 	case ValueEnumPROPOSALLIST:
 		return true
 	case ValueEnumPROPOSALMANAGE:
 		return true
 	case ValueEnumPROPOSALMANAGEREVIEW:
+		return true
+	case ValueEnumPROPOSALREVIEW:
 		return true
 	case ValueEnumPROPOSALUPDATE:
 		return true
@@ -35203,9 +35302,13 @@ type CallReviewerPool struct {
 	// Previously counted reviews in 'created' state, but that state
 	// has been removed. Reviews are now created directly in 'in_review' state.
 	// Kept for backwards compatibility with frontend.
-	ReviewsPending *int                `json:"reviews_pending,omitempty"`
-	Url            *string             `json:"url,omitempty"`
-	Uuid           *openapi_types.UUID `json:"uuid,omitempty"`
+	ReviewsPending *int    `json:"reviews_pending,omitempty"`
+	RoundName      *string `json:"round_name,omitempty"`
+
+	// RoundUuid The round the reviewer is invited for, on a call whose team is per round; null for every round.
+	RoundUuid *openapi_types.UUID `json:"round_uuid,omitempty"`
+	Url       *string             `json:"url,omitempty"`
+	Uuid      *openapi_types.UUID `json:"uuid,omitempty"`
 }
 
 // CallReviewerPool_ReviewerStanding The reviewer's standing with the platform operator; only an active reviewer takes on new review work. Empty without a profile.
@@ -37163,9 +37266,13 @@ type CompleteRoundResponse struct {
 	HeldDecisionsCount *int `json:"held_decisions_count,omitempty"`
 
 	// LifecycleState Where the round stands after its cut-off: evaluating, deciding, results_published or closed. Empty before the cut-off.
-	LifecycleState *CompleteRoundResponse_LifecycleState `json:"lifecycle_state,omitempty"`
-	Name           *string                               `json:"name,omitempty"`
-	Proposals      *[]ProtectedProposalList              `json:"proposals,omitempty"`
+	LifecycleState     *CompleteRoundResponse_LifecycleState `json:"lifecycle_state,omitempty"`
+	Name               *string                               `json:"name,omitempty"`
+	PanelChairName     *string                               `json:"panel_chair_name,omitempty"`
+	PanelChairUuid     *openapi_types.UUID                   `json:"panel_chair_uuid,omitempty"`
+	PanelViceChairName *string                               `json:"panel_vice_chair_name,omitempty"`
+	PanelViceChairUuid *openapi_types.UUID                   `json:"panel_vice_chair_uuid,omitempty"`
+	Proposals          *[]ProtectedProposalList              `json:"proposals,omitempty"`
 
 	// RejectedProposals Proposals without a decision that completing the round rejected.
 	RejectedProposals *[]PublishRoundResultsFailure `json:"rejected_proposals,omitempty"`
@@ -38091,7 +38198,9 @@ type ConstanceSettings struct {
 	PROPOSALREVIEWDURATION                           *int                                                             `json:"PROPOSAL_REVIEW_DURATION,omitempty"`
 	RANCHERUSERNAMEINPUTLABEL                        *string                                                          `json:"RANCHER_USERNAME_INPUT_LABEL,omitempty"`
 	REAUTHENTICATIONGRANTLIFETIMESECONDS             *int                                                             `json:"REAUTHENTICATION_GRANT_LIFETIME_SECONDS,omitempty"`
+	REAUTHENTICATIONREVEALREUSESECONDS               *int                                                             `json:"REAUTHENTICATION_REVEAL_REUSE_SECONDS,omitempty"`
 	REMOTEEDUTEAMSREFRESHTOKEN                       *string                                                          `json:"REMOTE_EDUTEAMS_REFRESH_TOKEN,omitempty"`
+	RESOURCEENDINGEMAILREMINDERS                     *[]string                                                        `json:"RESOURCE_ENDING_EMAIL_REMINDERS,omitempty"`
 	RESTRICTEDOFFERINGVISIBILITYMODE                 *RESTRICTEDOFFERINGVISIBILITYMODEEnum                            `json:"RESTRICTED_OFFERING_VISIBILITY_MODE,omitempty"`
 	REVIEWERPROFILESENABLED                          *bool                                                            `json:"REVIEWER_PROFILES_ENABLED,omitempty"`
 	REVIEWERPUBLICATIONREQUIRESAPPROVAL              *bool                                                            `json:"REVIEWER_PUBLICATION_REQUIRES_APPROVAL,omitempty"`
@@ -38558,7 +38667,9 @@ type ConstanceSettingsRequest struct {
 	PROPOSALREVIEWDURATION                           *int                                                                    `json:"PROPOSAL_REVIEW_DURATION,omitempty"`
 	RANCHERUSERNAMEINPUTLABEL                        *string                                                                 `json:"RANCHER_USERNAME_INPUT_LABEL,omitempty"`
 	REAUTHENTICATIONGRANTLIFETIMESECONDS             *int                                                                    `json:"REAUTHENTICATION_GRANT_LIFETIME_SECONDS,omitempty"`
+	REAUTHENTICATIONREVEALREUSESECONDS               *int                                                                    `json:"REAUTHENTICATION_REVEAL_REUSE_SECONDS,omitempty"`
 	REMOTEEDUTEAMSREFRESHTOKEN                       *string                                                                 `json:"REMOTE_EDUTEAMS_REFRESH_TOKEN,omitempty"`
+	RESOURCEENDINGEMAILREMINDERS                     *[]string                                                               `json:"RESOURCE_ENDING_EMAIL_REMINDERS,omitempty"`
 	RESTRICTEDOFFERINGVISIBILITYMODE                 *RESTRICTEDOFFERINGVISIBILITYMODEEnum                                   `json:"RESTRICTED_OFFERING_VISIBILITY_MODE,omitempty"`
 	REVIEWERPROFILESENABLED                          *bool                                                                   `json:"REVIEWER_PROFILES_ENABLED,omitempty"`
 	REVIEWERPUBLICATIONREQUIRESAPPROVAL              *bool                                                                   `json:"REVIEWER_PUBLICATION_REQUIRES_APPROVAL,omitempty"`
@@ -39025,7 +39136,9 @@ type ConstanceSettingsRequestForm struct {
 	PROPOSALREVIEWDURATION                           *int                                                                        `json:"PROPOSAL_REVIEW_DURATION,omitempty"`
 	RANCHERUSERNAMEINPUTLABEL                        *string                                                                     `json:"RANCHER_USERNAME_INPUT_LABEL,omitempty"`
 	REAUTHENTICATIONGRANTLIFETIMESECONDS             *int                                                                        `json:"REAUTHENTICATION_GRANT_LIFETIME_SECONDS,omitempty"`
+	REAUTHENTICATIONREVEALREUSESECONDS               *int                                                                        `json:"REAUTHENTICATION_REVEAL_REUSE_SECONDS,omitempty"`
 	REMOTEEDUTEAMSREFRESHTOKEN                       *string                                                                     `json:"REMOTE_EDUTEAMS_REFRESH_TOKEN,omitempty"`
+	RESOURCEENDINGEMAILREMINDERS                     *[]string                                                                   `json:"RESOURCE_ENDING_EMAIL_REMINDERS,omitempty"`
 	RESTRICTEDOFFERINGVISIBILITYMODE                 *RESTRICTEDOFFERINGVISIBILITYMODEEnum                                       `json:"RESTRICTED_OFFERING_VISIBILITY_MODE,omitempty"`
 	REVIEWERPROFILESENABLED                          *bool                                                                       `json:"REVIEWER_PROFILES_ENABLED,omitempty"`
 	REVIEWERPUBLICATIONREQUIRESAPPROVAL              *bool                                                                       `json:"REVIEWER_PUBLICATION_REQUIRES_APPROVAL,omitempty"`
@@ -39492,7 +39605,9 @@ type ConstanceSettingsRequestMultipart struct {
 	PROPOSALREVIEWDURATION                           *int                                                                             `json:"PROPOSAL_REVIEW_DURATION,omitempty"`
 	RANCHERUSERNAMEINPUTLABEL                        *string                                                                          `json:"RANCHER_USERNAME_INPUT_LABEL,omitempty"`
 	REAUTHENTICATIONGRANTLIFETIMESECONDS             *int                                                                             `json:"REAUTHENTICATION_GRANT_LIFETIME_SECONDS,omitempty"`
+	REAUTHENTICATIONREVEALREUSESECONDS               *int                                                                             `json:"REAUTHENTICATION_REVEAL_REUSE_SECONDS,omitempty"`
 	REMOTEEDUTEAMSREFRESHTOKEN                       *string                                                                          `json:"REMOTE_EDUTEAMS_REFRESH_TOKEN,omitempty"`
+	RESOURCEENDINGEMAILREMINDERS                     *[]string                                                                        `json:"RESOURCE_ENDING_EMAIL_REMINDERS,omitempty"`
 	RESTRICTEDOFFERINGVISIBILITYMODE                 *RESTRICTEDOFFERINGVISIBILITYMODEEnum                                            `json:"RESTRICTED_OFFERING_VISIBILITY_MODE,omitempty"`
 	REVIEWERPROFILESENABLED                          *bool                                                                            `json:"REVIEWER_PROFILES_ENABLED,omitempty"`
 	REVIEWERPUBLICATIONREQUIRESAPPROVAL              *bool                                                                            `json:"REVIEWER_PUBLICATION_REQUIRES_APPROVAL,omitempty"`
@@ -42857,6 +42972,9 @@ type EmailInvitationRequest struct {
 	// InvitationMessage Custom message to include in invitation email
 	InvitationMessage *string `json:"invitation_message,omitempty"`
 	MaxAssignments    *int    `json:"max_assignments,omitempty"`
+
+	// Round The round the reviewers are invited for, on a call whose team is per round. Left out on a call whose team is the same for every round.
+	Round *openapi_types.UUID `json:"round,omitempty"`
 }
 
 // EmailLevelEnum defines model for EmailLevelEnum.
@@ -48494,7 +48612,7 @@ type MergedPluginOptions struct {
 	// RequiredTeamRoleForProvisioning Required user role in a project for provisioning of resources
 	RequiredTeamRoleForProvisioning *string `json:"required_team_role_for_provisioning,omitempty"`
 
-	// ResourceExpirationReminders Days before a resource's end date on which its users are reminded, by email and on the dashboard. When empty or unset, the email goes out 7 days and 1 day before the end, and the dashboard follows USER_ACTIONS_DEFAULT_EXPIRATION_REMINDERS. Only staff can change it.
+	// ResourceExpirationReminders Days before a resource's end date on which its users are reminded, by email and on the dashboard. When empty or unset, the email follows RESOURCE_ENDING_EMAIL_REMINDERS, and goes out 7 days and 1 day before the end when that is empty too; the dashboard follows USER_ACTIONS_DEFAULT_EXPIRATION_REMINDERS. Only staff can change it.
 	ResourceExpirationReminders *[]int `json:"resource_expiration_reminders,omitempty"`
 
 	// ResourceExpirationThreshold Resource expiration threshold in days.
@@ -48934,7 +49052,7 @@ type MergedPluginOptionsRequest struct {
 	// RequiredTeamRoleForProvisioning Required user role in a project for provisioning of resources
 	RequiredTeamRoleForProvisioning *string `json:"required_team_role_for_provisioning,omitempty"`
 
-	// ResourceExpirationReminders Days before a resource's end date on which its users are reminded, by email and on the dashboard. When empty or unset, the email goes out 7 days and 1 day before the end, and the dashboard follows USER_ACTIONS_DEFAULT_EXPIRATION_REMINDERS. Only staff can change it.
+	// ResourceExpirationReminders Days before a resource's end date on which its users are reminded, by email and on the dashboard. When empty or unset, the email follows RESOURCE_ENDING_EMAIL_REMINDERS, and goes out 7 days and 1 day before the end when that is empty too; the dashboard follows USER_ACTIONS_DEFAULT_EXPIRATION_REMINDERS. Only staff can change it.
 	ResourceExpirationReminders *[]int `json:"resource_expiration_reminders,omitempty"`
 
 	// ResourceExpirationThreshold Resource expiration threshold in days.
@@ -51690,6 +51808,23 @@ type OfferingLevelWarning struct {
 
 // OfferingLevelWarningCodeEnum defines model for OfferingLevelWarningCodeEnum.
 type OfferingLevelWarningCodeEnum string
+
+// OfferingLint defines model for OfferingLint.
+type OfferingLint struct {
+	Counts   map[string]int        `json:"counts"`
+	Findings []OfferingLintFinding `json:"findings"`
+}
+
+// OfferingLintFinding defines model for OfferingLintFinding.
+type OfferingLintFinding struct {
+	Code          string `json:"code"`
+	ComponentType string `json:"component_type"`
+	Message       string `json:"message"`
+	PlanName      string `json:"plan_name"`
+
+	// Severity info, warning or error.
+	Severity string `json:"severity"`
+}
 
 // OfferingLocationUpdateRequest defines model for OfferingLocationUpdateRequest.
 type OfferingLocationUpdateRequest struct {
@@ -59852,6 +59987,12 @@ type PatchedProtectedCallRequest struct {
 	// TargetDecisionDays Days from a round's cut-off to its decision the workflow is planned for, when the round has no allocation date. The workflow check compares the steps' durations with it.
 	TargetDecisionDays *int `json:"target_decision_days,omitempty"`
 
+	// TeamRounds With team_scope changed to per round: the UUIDs of the call's rounds that get the call's panel members, reviewers, reviewer pool and panel chair seats. The other rounds start with no team.
+	TeamRounds *[]openapi_types.UUID `json:"team_rounds,omitempty"`
+
+	// TeamScope Where the call's panel members and reviewers are named: on the call, the same for every round, or on each round, its own. Changing it to per round moves them to the rounds named in team_rounds only, and to no round when none is named: access to a round's proposals is given round by round. Changing it back to the call gathers every round's team on the call. Cannot be changed once a round has begun evaluation, nor set to per round while the call has no round.
+	TeamScope *TeamScopeEnum `json:"team_scope,omitempty"`
+
 	// UndecidedAtRoundCompletion What completing a round does with its proposals that still have no decision: refuse to complete the round, or reject them. A round may override it.
 	UndecidedAtRoundCompletion *UndecidedAtRoundCompletionEnum `json:"undecided_at_round_completion,omitempty"`
 
@@ -59959,6 +60100,12 @@ type PatchedProtectedCallRequestForm struct {
 	// TargetDecisionDays Days from a round's cut-off to its decision the workflow is planned for, when the round has no allocation date. The workflow check compares the steps' durations with it.
 	TargetDecisionDays *int `json:"target_decision_days,omitempty"`
 
+	// TeamRounds With team_scope changed to per round: the UUIDs of the call's rounds that get the call's panel members, reviewers, reviewer pool and panel chair seats. The other rounds start with no team.
+	TeamRounds *[]openapi_types.UUID `json:"team_rounds,omitempty"`
+
+	// TeamScope Where the call's panel members and reviewers are named: on the call, the same for every round, or on each round, its own. Changing it to per round moves them to the rounds named in team_rounds only, and to no round when none is named: access to a round's proposals is given round by round. Changing it back to the call gathers every round's team on the call. Cannot be changed once a round has begun evaluation, nor set to per round while the call has no round.
+	TeamScope *TeamScopeEnum `json:"team_scope,omitempty"`
+
 	// UndecidedAtRoundCompletion What completing a round does with its proposals that still have no decision: refuse to complete the round, or reject them. A round may override it.
 	UndecidedAtRoundCompletion *UndecidedAtRoundCompletionEnum `json:"undecided_at_round_completion,omitempty"`
 
@@ -60065,6 +60212,12 @@ type PatchedProtectedCallRequestMultipart struct {
 
 	// TargetDecisionDays Days from a round's cut-off to its decision the workflow is planned for, when the round has no allocation date. The workflow check compares the steps' durations with it.
 	TargetDecisionDays *int `json:"target_decision_days,omitempty"`
+
+	// TeamRounds With team_scope changed to per round: the UUIDs of the call's rounds that get the call's panel members, reviewers, reviewer pool and panel chair seats. The other rounds start with no team.
+	TeamRounds *[]openapi_types.UUID `json:"team_rounds,omitempty"`
+
+	// TeamScope Where the call's panel members and reviewers are named: on the call, the same for every round, or on each round, its own. Changing it to per round moves them to the rounds named in team_rounds only, and to no round when none is named: access to a round's proposals is given round by round. Changing it back to the call gathers every round's team on the call. Cannot be changed once a round has begun evaluation, nor set to per round while the call has no round.
+	TeamScope *TeamScopeEnum `json:"team_scope,omitempty"`
 
 	// UndecidedAtRoundCompletion What completing a round does with its proposals that still have no decision: refuse to complete the round, or reject them. A round may override it.
 	UndecidedAtRoundCompletion *UndecidedAtRoundCompletionEnum `json:"undecided_at_round_completion,omitempty"`
@@ -60242,6 +60395,9 @@ type PatchedQuestionAdminRequest struct {
 
 	// RichTextToolbarLevel Toolbar level for the rich text editor: 'minimal', 'standard', or 'extended'.
 	RichTextToolbarLevel *PatchedQuestionAdminRequest_RichTextToolbarLevel `json:"rich_text_toolbar_level,omitempty"`
+
+	// Section SECTION type question the question is shown under. Hiding the section hides it.
+	Section *openapi_types.UUID `json:"section,omitempty"`
 
 	// UserGuidance Additional guidance text visible to users when answering and reviewing
 	UserGuidance *string `json:"user_guidance,omitempty"`
@@ -61588,6 +61744,12 @@ type PolicyTriggerStatus struct {
 
 // PolicyTypeEnum defines model for PolicyTypeEnum.
 type PolicyTypeEnum string
+
+// PoolRoundRequest defines model for PoolRoundRequest.
+type PoolRoundRequest struct {
+	// Round The round the reviewers are invited for, on a call whose team is per round. Left out on a call whose team is the same for every round.
+	Round *openapi_types.UUID `json:"round,omitempty"`
+}
 
 // PoolStatusEnum defines model for PoolStatusEnum.
 type PoolStatusEnum string
@@ -64046,6 +64208,9 @@ type ProtectedCall struct {
 	// TargetDecisionDays Days from a round's cut-off to its decision the workflow is planned for, when the round has no allocation date. The workflow check compares the steps' durations with it.
 	TargetDecisionDays *int `json:"target_decision_days,omitempty"`
 
+	// TeamScope Where the call's panel members and reviewers are named: on the call, the same for every round, or on each round, its own. Changing it to per round moves them to the rounds named in team_rounds only, and to no round when none is named: access to a round's proposals is given round by round. Changing it back to the call gathers every round's team on the call. Cannot be changed once a round has begun evaluation, nor set to per round while the call has no round.
+	TeamScope *TeamScopeEnum `json:"team_scope,omitempty"`
+
 	// TemplateLatestVersion The template's current version.
 	TemplateLatestVersion *int                `json:"template_latest_version,omitempty"`
 	TemplateName          *string             `json:"template_name,omitempty"`
@@ -64170,6 +64335,12 @@ type ProtectedCallRequest struct {
 	// TargetDecisionDays Days from a round's cut-off to its decision the workflow is planned for, when the round has no allocation date. The workflow check compares the steps' durations with it.
 	TargetDecisionDays *int `json:"target_decision_days,omitempty"`
 
+	// TeamRounds With team_scope changed to per round: the UUIDs of the call's rounds that get the call's panel members, reviewers, reviewer pool and panel chair seats. The other rounds start with no team.
+	TeamRounds *[]openapi_types.UUID `json:"team_rounds,omitempty"`
+
+	// TeamScope Where the call's panel members and reviewers are named: on the call, the same for every round, or on each round, its own. Changing it to per round moves them to the rounds named in team_rounds only, and to no round when none is named: access to a round's proposals is given round by round. Changing it back to the call gathers every round's team on the call. Cannot be changed once a round has begun evaluation, nor set to per round while the call has no round.
+	TeamScope *TeamScopeEnum `json:"team_scope,omitempty"`
+
 	// UndecidedAtRoundCompletion What completing a round does with its proposals that still have no decision: refuse to complete the round, or reject them. A round may override it.
 	UndecidedAtRoundCompletion *UndecidedAtRoundCompletionEnum `json:"undecided_at_round_completion,omitempty"`
 
@@ -64277,6 +64448,12 @@ type ProtectedCallRequestForm struct {
 
 	// TargetDecisionDays Days from a round's cut-off to its decision the workflow is planned for, when the round has no allocation date. The workflow check compares the steps' durations with it.
 	TargetDecisionDays *int `json:"target_decision_days,omitempty"`
+
+	// TeamRounds With team_scope changed to per round: the UUIDs of the call's rounds that get the call's panel members, reviewers, reviewer pool and panel chair seats. The other rounds start with no team.
+	TeamRounds *[]openapi_types.UUID `json:"team_rounds,omitempty"`
+
+	// TeamScope Where the call's panel members and reviewers are named: on the call, the same for every round, or on each round, its own. Changing it to per round moves them to the rounds named in team_rounds only, and to no round when none is named: access to a round's proposals is given round by round. Changing it back to the call gathers every round's team on the call. Cannot be changed once a round has begun evaluation, nor set to per round while the call has no round.
+	TeamScope *TeamScopeEnum `json:"team_scope,omitempty"`
 
 	// UndecidedAtRoundCompletion What completing a round does with its proposals that still have no decision: refuse to complete the round, or reject them. A round may override it.
 	UndecidedAtRoundCompletion *UndecidedAtRoundCompletionEnum `json:"undecided_at_round_completion,omitempty"`
@@ -64386,6 +64563,12 @@ type ProtectedCallRequestMultipart struct {
 	// TargetDecisionDays Days from a round's cut-off to its decision the workflow is planned for, when the round has no allocation date. The workflow check compares the steps' durations with it.
 	TargetDecisionDays *int `json:"target_decision_days,omitempty"`
 
+	// TeamRounds With team_scope changed to per round: the UUIDs of the call's rounds that get the call's panel members, reviewers, reviewer pool and panel chair seats. The other rounds start with no team.
+	TeamRounds *[]openapi_types.UUID `json:"team_rounds,omitempty"`
+
+	// TeamScope Where the call's panel members and reviewers are named: on the call, the same for every round, or on each round, its own. Changing it to per round moves them to the rounds named in team_rounds only, and to no round when none is named: access to a round's proposals is given round by round. Changing it back to the call gathers every round's team on the call. Cannot be changed once a round has begun evaluation, nor set to per round while the call has no round.
+	TeamScope *TeamScopeEnum `json:"team_scope,omitempty"`
+
 	// UndecidedAtRoundCompletion What completing a round does with its proposals that still have no decision: refuse to complete the round, or reject them. A round may override it.
 	UndecidedAtRoundCompletion *UndecidedAtRoundCompletionEnum `json:"undecided_at_round_completion,omitempty"`
 
@@ -64447,9 +64630,13 @@ type ProtectedRound struct {
 	HeldDecisionsCount *int `json:"held_decisions_count,omitempty"`
 
 	// LifecycleState Where the round stands after its cut-off: evaluating, deciding, results_published or closed. Empty before the cut-off.
-	LifecycleState *ProtectedRound_LifecycleState `json:"lifecycle_state,omitempty"`
-	Name           *string                        `json:"name,omitempty"`
-	Proposals      *[]ProtectedProposalList       `json:"proposals,omitempty"`
+	LifecycleState     *ProtectedRound_LifecycleState `json:"lifecycle_state,omitempty"`
+	Name               *string                        `json:"name,omitempty"`
+	PanelChairName     *string                        `json:"panel_chair_name,omitempty"`
+	PanelChairUuid     *openapi_types.UUID            `json:"panel_chair_uuid,omitempty"`
+	PanelViceChairName *string                        `json:"panel_vice_chair_name,omitempty"`
+	PanelViceChairUuid *openapi_types.UUID            `json:"panel_vice_chair_uuid,omitempty"`
+	Proposals          *[]ProtectedProposalList       `json:"proposals,omitempty"`
 
 	// ResultsForcedReason Why results were published while some proposals of the round still had no decision.
 	ResultsForcedReason    *string    `json:"results_forced_reason,omitempty"`
@@ -65594,6 +65781,9 @@ type PublicOfferingDetails_ScopeState struct {
 // PublicOfferingDetailsFieldEnum defines model for PublicOfferingDetailsFieldEnum.
 type PublicOfferingDetailsFieldEnum string
 
+// PublicOfferingDetailsOEnum defines model for PublicOfferingDetailsOEnum.
+type PublicOfferingDetailsOEnum string
+
 // PublishResultsEnum defines model for PublishResultsEnum.
 type PublishResultsEnum string
 
@@ -65644,9 +65834,13 @@ type PublishRoundResultsResponse struct {
 	HeldDecisionsCount *int `json:"held_decisions_count,omitempty"`
 
 	// LifecycleState Where the round stands after its cut-off: evaluating, deciding, results_published or closed. Empty before the cut-off.
-	LifecycleState *PublishRoundResultsResponse_LifecycleState `json:"lifecycle_state,omitempty"`
-	Name           *string                                     `json:"name,omitempty"`
-	Proposals      *[]ProtectedProposalList                    `json:"proposals,omitempty"`
+	LifecycleState     *PublishRoundResultsResponse_LifecycleState `json:"lifecycle_state,omitempty"`
+	Name               *string                                     `json:"name,omitempty"`
+	PanelChairName     *string                                     `json:"panel_chair_name,omitempty"`
+	PanelChairUuid     *openapi_types.UUID                         `json:"panel_chair_uuid,omitempty"`
+	PanelViceChairName *string                                     `json:"panel_vice_chair_name,omitempty"`
+	PanelViceChairUuid *openapi_types.UUID                         `json:"panel_vice_chair_uuid,omitempty"`
+	Proposals          *[]ProtectedProposalList                    `json:"proposals,omitempty"`
 
 	// ResultsForcedReason Why results were published while some proposals of the round still had no decision.
 	ResultsForcedReason    *string    `json:"results_forced_reason,omitempty"`
@@ -65863,6 +66057,9 @@ type Question struct {
 	// RichTextToolbarLevel Toolbar level for the rich text editor: 'minimal', 'standard', or 'extended'.
 	RichTextToolbarLevel *Question_RichTextToolbarLevel `json:"rich_text_toolbar_level,omitempty"`
 
+	// Section SECTION type question the question is shown under. Hiding the section hides it.
+	Section *openapi_types.UUID `json:"section,omitempty"`
+
 	// UserGuidance Additional guidance text visible to users when answering and reviewing
 	UserGuidance *string             `json:"user_guidance,omitempty"`
 	Uuid         *openapi_types.UUID `json:"uuid,omitempty"`
@@ -65959,7 +66156,10 @@ type QuestionAdmin struct {
 
 	// RichTextToolbarLevel Toolbar level for the rich text editor: 'minimal', 'standard', or 'extended'.
 	RichTextToolbarLevel *QuestionAdmin_RichTextToolbarLevel `json:"rich_text_toolbar_level,omitempty"`
-	Url                  *string                             `json:"url,omitempty"`
+
+	// Section SECTION type question the question is shown under. Hiding the section hides it.
+	Section *openapi_types.UUID `json:"section,omitempty"`
+	Url     *string             `json:"url,omitempty"`
 
 	// UserGuidance Additional guidance text visible to users when answering and reviewing
 	UserGuidance *string             `json:"user_guidance,omitempty"`
@@ -66053,6 +66253,9 @@ type QuestionAdminRequest struct {
 
 	// RichTextToolbarLevel Toolbar level for the rich text editor: 'minimal', 'standard', or 'extended'.
 	RichTextToolbarLevel *QuestionAdminRequest_RichTextToolbarLevel `json:"rich_text_toolbar_level,omitempty"`
+
+	// Section SECTION type question the question is shown under. Hiding the section hides it.
+	Section *openapi_types.UUID `json:"section,omitempty"`
 
 	// UserGuidance Additional guidance text visible to users when answering and reviewing
 	UserGuidance *string `json:"user_guidance,omitempty"`
@@ -66218,8 +66421,11 @@ type QuestionWithAnswer struct {
 
 	// RichTextToolbarLevel Toolbar level for the rich text editor: 'minimal', 'standard', or 'extended'.
 	RichTextToolbarLevel *RichTextToolbarLevelEnum `json:"rich_text_toolbar_level,omitempty"`
-	UserGuidance         *string                   `json:"user_guidance,omitempty"`
-	Uuid                 *openapi_types.UUID       `json:"uuid,omitempty"`
+
+	// Section SECTION type question the question is shown under.
+	Section      *openapi_types.UUID `json:"section,omitempty"`
+	UserGuidance *string             `json:"user_guidance,omitempty"`
+	Uuid         *openapi_types.UUID `json:"uuid,omitempty"`
 }
 
 // QuestionWithAnswer_LikertScaleLength Number of points on the Likert scale (3, 5, or 7). Required for LIKERT type questions.
@@ -66287,8 +66493,11 @@ type QuestionWithAnswerReviewer struct {
 
 	// RichTextToolbarLevel Toolbar level for the rich text editor: 'minimal', 'standard', or 'extended'.
 	RichTextToolbarLevel *RichTextToolbarLevelEnum `json:"rich_text_toolbar_level,omitempty"`
-	UserGuidance         *string                   `json:"user_guidance,omitempty"`
-	Uuid                 *openapi_types.UUID       `json:"uuid,omitempty"`
+
+	// Section SECTION type question the question is shown under.
+	Section      *openapi_types.UUID `json:"section,omitempty"`
+	UserGuidance *string             `json:"user_guidance,omitempty"`
+	Uuid         *openapi_types.UUID `json:"uuid,omitempty"`
 }
 
 // QuestionWithAnswerReviewer_LikertScaleLength Number of points on the Likert scale (3, 5, or 7). Required for LIKERT type questions.
@@ -67260,6 +67469,9 @@ type ReauthenticationChallenge struct {
 
 	// Methods The methods this user can obtain a grant with.
 	Methods []ReauthenticationMethodEnum `json:"methods"`
+
+	// ReuseSeconds How long, in seconds from its first use, a grant for this action keeps working for further requests of the same action. 0 means the grant is used up by its first use. A client may keep a reusable grant for that long and send it again instead of asking the user to confirm once more.
+	ReuseSeconds int `json:"reuse_seconds"`
 }
 
 // ReauthenticationGrant defines model for ReauthenticationGrant.
@@ -67932,7 +68144,8 @@ type ReopenDecisionRequest struct {
 
 // RepeatingGroupChild defines model for RepeatingGroupChild.
 type RepeatingGroupChild struct {
-	Description *string `json:"description,omitempty"`
+	DependenciesInfo *QuestionDependencyInfo `json:"dependencies_info,omitempty"`
+	Description      *string                 `json:"description,omitempty"`
 
 	// MaxValue Maximum value allowed for NUMBER, YEAR, and RATING type questions
 	MaxValue *string `json:"max_value,omitempty"`
@@ -69630,6 +69843,9 @@ type ReviewerInvitationRequest struct {
 
 	// ReviewerUuids List of reviewer profile UUIDs to invite
 	ReviewerUuids []openapi_types.UUID `json:"reviewer_uuids"`
+
+	// Round The round the reviewers are invited for, on a call whose team is per round. Left out on a call whose team is the same for every round.
+	Round *openapi_types.UUID `json:"round,omitempty"`
 }
 
 // ReviewerProfile defines model for ReviewerProfile.
@@ -70750,6 +70966,12 @@ type RoundMeetingNoteRequest struct {
 	Title            string                `json:"title"`
 }
 
+// RoundPanelChairsRequest defines model for RoundPanelChairsRequest.
+type RoundPanelChairsRequest struct {
+	PanelChair     *openapi_types.UUID `json:"panel_chair,omitempty"`
+	PanelViceChair *openapi_types.UUID `json:"panel_vice_chair,omitempty"`
+}
+
 // RoundReport defines model for RoundReport.
 type RoundReport struct {
 	Rounds []RoundReportRow  `json:"rounds"`
@@ -70904,6 +71126,30 @@ type RoundStepProposalResult struct {
 	ProposalName    string             `json:"proposal_name"`
 	ProposalState   *string            `json:"proposal_state,omitempty"`
 	ProposalUuid    openapi_types.UUID `json:"proposal_uuid"`
+}
+
+// RoundTeamCopyRequest defines model for RoundTeamCopyRequest.
+type RoundTeamCopyRequest struct {
+	// SourceRound The round of the same call whose team is copied.
+	SourceRound openapi_types.UUID `json:"source_round"`
+}
+
+// RoundTeamCopyResult defines model for RoundTeamCopyResult.
+type RoundTeamCopyResult struct {
+	// Granted How many roles were granted on the round.
+	Granted int `json:"granted"`
+
+	// Skipped The roles of the other round's team not granted on the round, as granting them there would be refused.
+	Skipped []RoundTeamCopySkipped `json:"skipped"`
+}
+
+// RoundTeamCopySkipped defines model for RoundTeamCopySkipped.
+type RoundTeamCopySkipped struct {
+	// Reason Why the role was not copied.
+	Reason       string             `json:"reason"`
+	RoleName     string             `json:"role_name"`
+	UserFullName string             `json:"user_full_name"`
+	UserUuid     openapi_types.UUID `json:"user_uuid"`
 }
 
 // RoundWorkflowStepDueDateRequest defines model for RoundWorkflowStepDueDateRequest.
@@ -74243,6 +74489,9 @@ type TargetUser struct {
 
 // TeamPartEnum defines model for TeamPartEnum.
 type TeamPartEnum string
+
+// TeamScopeEnum defines model for TeamScopeEnum.
+type TeamScopeEnum string
 
 // TeamWorkload defines model for TeamWorkload.
 type TeamWorkload struct {
@@ -79380,6 +79629,9 @@ type CallReviewerPoolsListParams struct {
 	// PageSize Number of results to return per page.
 	PageSize     *PageSize           `form:"page_size,omitempty" json:"page_size,omitempty"`
 	ReviewerUuid *openapi_types.UUID `form:"reviewer_uuid,omitempty" json:"reviewer_uuid,omitempty"`
+
+	// RoundUuid The pool of this round: its own entries and those of every round.
+	RoundUuid *openapi_types.UUID `form:"round_uuid,omitempty" json:"round_uuid,omitempty"`
 }
 
 // CallReviewerPoolsCountParams defines parameters for CallReviewerPoolsCount.
@@ -79398,6 +79650,9 @@ type CallReviewerPoolsCountParams struct {
 	// PageSize Number of results to return per page.
 	PageSize     *PageSize           `form:"page_size,omitempty" json:"page_size,omitempty"`
 	ReviewerUuid *openapi_types.UUID `form:"reviewer_uuid,omitempty" json:"reviewer_uuid,omitempty"`
+
+	// RoundUuid The pool of this round: its own entries and those of every round.
+	RoundUuid *openapi_types.UUID `form:"round_uuid,omitempty" json:"round_uuid,omitempty"`
 }
 
 // CallReviewerPoolsAcceptJSONBody defines parameters for CallReviewerPoolsAccept.
@@ -79437,6 +79692,90 @@ type CallRoundsDashboardDeadlinesCountParams struct {
 
 	// PageSize Number of results to return per page.
 	PageSize *PageSize `form:"page_size,omitempty" json:"page_size,omitempty"`
+}
+
+// CallRoundsListUsersListParams defines parameters for CallRoundsListUsersList.
+type CallRoundsListUsersListParams struct {
+	// Field Fields to include in response
+	Field *[]UserRoleDetailsFieldEnum `form:"field,omitempty" json:"field,omitempty"`
+
+	// FullName User full name
+	FullName *string `form:"full_name,omitempty" json:"full_name,omitempty"`
+
+	// NativeName User native name
+	NativeName *string `form:"native_name,omitempty" json:"native_name,omitempty"`
+
+	// O Ordering fields
+	O *[]UserRoleDetailsOEnum `form:"o,omitempty" json:"o,omitempty"`
+
+	// Page A page number within the paginated result set.
+	Page *Page `form:"page,omitempty" json:"page,omitempty"`
+
+	// PageSize Number of results to return per page.
+	PageSize *PageSize `form:"page_size,omitempty" json:"page_size,omitempty"`
+
+	// Role Role UUID or name. Repeat to filter by several roles.
+	Role *[]string `form:"role,omitempty" json:"role,omitempty"`
+
+	// RoleTemplate Role name. Matches that role and organization copies of it. Repeat to match several. Omit to leave the role filter unchanged.
+	RoleTemplate *[]string `form:"role_template,omitempty" json:"role_template,omitempty"`
+
+	// SearchString Search string for user
+	SearchString *string `form:"search_string,omitempty" json:"search_string,omitempty"`
+
+	// User User UUID
+	User *openapi_types.UUID `form:"user,omitempty" json:"user,omitempty"`
+
+	// UserSlug User slug
+	UserSlug *string `form:"user_slug,omitempty" json:"user_slug,omitempty"`
+
+	// UserUrl User URL
+	UserUrl *string `form:"user_url,omitempty" json:"user_url,omitempty"`
+
+	// Username User username
+	Username *string `form:"username,omitempty" json:"username,omitempty"`
+}
+
+// CallRoundsListUsersCountParams defines parameters for CallRoundsListUsersCount.
+type CallRoundsListUsersCountParams struct {
+	// Field Fields to include in response
+	Field *[]UserRoleDetailsFieldEnum `form:"field,omitempty" json:"field,omitempty"`
+
+	// FullName User full name
+	FullName *string `form:"full_name,omitempty" json:"full_name,omitempty"`
+
+	// NativeName User native name
+	NativeName *string `form:"native_name,omitempty" json:"native_name,omitempty"`
+
+	// O Ordering fields
+	O *[]UserRoleDetailsOEnum `form:"o,omitempty" json:"o,omitempty"`
+
+	// Page A page number within the paginated result set.
+	Page *Page `form:"page,omitempty" json:"page,omitempty"`
+
+	// PageSize Number of results to return per page.
+	PageSize *PageSize `form:"page_size,omitempty" json:"page_size,omitempty"`
+
+	// Role Role UUID or name. Repeat to filter by several roles.
+	Role *[]string `form:"role,omitempty" json:"role,omitempty"`
+
+	// RoleTemplate Role name. Matches that role and organization copies of it. Repeat to match several. Omit to leave the role filter unchanged.
+	RoleTemplate *[]string `form:"role_template,omitempty" json:"role_template,omitempty"`
+
+	// SearchString Search string for user
+	SearchString *string `form:"search_string,omitempty" json:"search_string,omitempty"`
+
+	// User User UUID
+	User *openapi_types.UUID `form:"user,omitempty" json:"user,omitempty"`
+
+	// UserSlug User slug
+	UserSlug *string `form:"user_slug,omitempty" json:"user_slug,omitempty"`
+
+	// UserUrl User URL
+	UserUrl *string `form:"user_url,omitempty" json:"user_url,omitempty"`
+
+	// Username User username
+	Username *string `form:"username,omitempty" json:"username,omitempty"`
 }
 
 // CallRoundsReviewersListParams defines parameters for CallRoundsReviewersList.
@@ -85438,6 +85777,12 @@ type MarketplaceOfferingUsersPosixGroupsListParams struct {
 	Warning *[]WarningsEnum `form:"warning,omitempty" json:"warning,omitempty"`
 }
 
+// MarketplaceOfferingUsersRevealInitialPasswordParams defines parameters for MarketplaceOfferingUsersRevealInitialPassword.
+type MarketplaceOfferingUsersRevealInitialPasswordParams struct {
+	// XReauthenticationGrant A re-authentication grant for this change, from /api/reauthentication/password/ or /api/reauthentication/passkey/. Without a valid one, a change that needs it is refused with a 401 challenge.
+	XReauthenticationGrant *string `json:"X-Reauthentication-Grant,omitempty"`
+}
+
 // MarketplaceOfferingUsersSubmitAnswersJSONBody defines parameters for MarketplaceOfferingUsersSubmitAnswers.
 type MarketplaceOfferingUsersSubmitAnswersJSONBody = []AnswerSubmitRequest
 
@@ -89291,7 +89636,7 @@ type MarketplacePublicOfferingsListParams struct {
 
 	// O Ordering
 	//
-	O *[]ProviderOfferingDetailsOEnum `form:"o,omitempty" json:"o,omitempty"`
+	O *[]PublicOfferingDetailsOEnum `form:"o,omitempty" json:"o,omitempty"`
 
 	// OfferingGroupUuid Offering group UUID
 	OfferingGroupUuid *openapi_types.UUID `form:"offering_group_uuid,omitempty" json:"offering_group_uuid,omitempty"`
@@ -89432,7 +89777,7 @@ type MarketplacePublicOfferingsCountParams struct {
 
 	// O Ordering
 	//
-	O *[]ProviderOfferingDetailsOEnum `form:"o,omitempty" json:"o,omitempty"`
+	O *[]PublicOfferingDetailsOEnum `form:"o,omitempty" json:"o,omitempty"`
 
 	// OfferingGroupUuid Offering group UUID
 	OfferingGroupUuid *openapi_types.UUID `form:"offering_group_uuid,omitempty" json:"offering_group_uuid,omitempty"`
@@ -89582,7 +89927,7 @@ type MarketplacePublicOfferingsFacetsListParams struct {
 
 	// O Ordering
 	//
-	O *[]ProviderOfferingDetailsOEnum `form:"o,omitempty" json:"o,omitempty"`
+	O *[]PublicOfferingDetailsOEnum `form:"o,omitempty" json:"o,omitempty"`
 
 	// OfferingGroupUuid Offering group UUID
 	OfferingGroupUuid *openapi_types.UUID `form:"offering_group_uuid,omitempty" json:"offering_group_uuid,omitempty"`
@@ -89964,6 +90309,18 @@ type MarketplaceResourceApiKeysUsageTotalsCountParams struct {
 
 	// UserUuid Assignee UUID
 	UserUuid *openapi_types.UUID `form:"user_uuid,omitempty" json:"user_uuid,omitempty"`
+}
+
+// MarketplaceResourceApiKeysRevealRetrieveParams defines parameters for MarketplaceResourceApiKeysRevealRetrieve.
+type MarketplaceResourceApiKeysRevealRetrieveParams struct {
+	// XReauthenticationGrant A re-authentication grant for this change, from /api/reauthentication/password/ or /api/reauthentication/passkey/. Without a valid one, a change that needs it is refused with a 401 challenge.
+	XReauthenticationGrant *string `json:"X-Reauthentication-Grant,omitempty"`
+}
+
+// MarketplaceResourceApiKeysRevealParams defines parameters for MarketplaceResourceApiKeysReveal.
+type MarketplaceResourceApiKeysRevealParams struct {
+	// XReauthenticationGrant A re-authentication grant for this change, from /api/reauthentication/password/ or /api/reauthentication/passkey/. Without a valid one, a change that needs it is refused with a 401 challenge.
+	XReauthenticationGrant *string `json:"X-Reauthentication-Grant,omitempty"`
 }
 
 // MarketplaceResourceApiKeysS3BucketDetailsRetrieveParams defines parameters for MarketplaceResourceApiKeysS3BucketDetailsRetrieve.
@@ -92240,7 +92597,7 @@ type MarketplaceServiceProvidersOfferingsListParams struct {
 
 	// O Ordering
 	//
-	O *[]ProviderOfferingDetailsOEnum `form:"o,omitempty" json:"o,omitempty"`
+	O *[]PublicOfferingDetailsOEnum `form:"o,omitempty" json:"o,omitempty"`
 
 	// OfferingGroupUuid Offering group UUID
 	OfferingGroupUuid *openapi_types.UUID `form:"offering_group_uuid,omitempty" json:"offering_group_uuid,omitempty"`
@@ -92381,7 +92738,7 @@ type MarketplaceServiceProvidersOfferingsCountParams struct {
 
 	// O Ordering
 	//
-	O *[]ProviderOfferingDetailsOEnum `form:"o,omitempty" json:"o,omitempty"`
+	O *[]PublicOfferingDetailsOEnum `form:"o,omitempty" json:"o,omitempty"`
 
 	// OfferingGroupUuid Offering group UUID
 	OfferingGroupUuid *openapi_types.UUID `form:"offering_group_uuid,omitempty" json:"offering_group_uuid,omitempty"`
@@ -92531,7 +92888,7 @@ type MarketplaceServiceProvidersOfferingsFacetsListParams struct {
 
 	// O Ordering
 	//
-	O *[]ProviderOfferingDetailsOEnum `form:"o,omitempty" json:"o,omitempty"`
+	O *[]PublicOfferingDetailsOEnum `form:"o,omitempty" json:"o,omitempty"`
 
 	// OfferingGroupUuid Offering group UUID
 	OfferingGroupUuid *openapi_types.UUID `form:"offering_group_uuid,omitempty" json:"offering_group_uuid,omitempty"`
@@ -92666,7 +93023,7 @@ type MarketplaceServiceProvidersOfferingsTypesListParams struct {
 
 	// O Ordering
 	//
-	O *[]ProviderOfferingDetailsOEnum `form:"o,omitempty" json:"o,omitempty"`
+	O *[]PublicOfferingDetailsOEnum `form:"o,omitempty" json:"o,omitempty"`
 
 	// OfferingGroupUuid Offering group UUID
 	OfferingGroupUuid *openapi_types.UUID `form:"offering_group_uuid,omitempty" json:"offering_group_uuid,omitempty"`
@@ -92807,7 +93164,7 @@ type MarketplaceServiceProvidersOfferingsTypesCountParams struct {
 
 	// O Ordering
 	//
-	O *[]ProviderOfferingDetailsOEnum `form:"o,omitempty" json:"o,omitempty"`
+	O *[]PublicOfferingDetailsOEnum `form:"o,omitempty" json:"o,omitempty"`
 
 	// OfferingGroupUuid Offering group UUID
 	OfferingGroupUuid *openapi_types.UUID `form:"offering_group_uuid,omitempty" json:"offering_group_uuid,omitempty"`
@@ -95788,12 +96145,6 @@ type NotificationMessagesListParams struct {
 	IsOverridden *bool   `form:"is_overridden,omitempty" json:"is_overridden,omitempty"`
 	Key          *string `form:"key,omitempty" json:"key,omitempty"`
 
-	// Name Name
-	Name *string `form:"name,omitempty" json:"name,omitempty"`
-
-	// NameExact Name (exact)
-	NameExact *string `form:"name_exact,omitempty" json:"name_exact,omitempty"`
-
 	// Page A page number within the paginated result set.
 	Page *Page `form:"page,omitempty" json:"page,omitempty"`
 
@@ -95811,12 +96162,6 @@ type NotificationMessagesCountParams struct {
 	// IsOverridden Is overridden
 	IsOverridden *bool   `form:"is_overridden,omitempty" json:"is_overridden,omitempty"`
 	Key          *string `form:"key,omitempty" json:"key,omitempty"`
-
-	// Name Name
-	Name *string `form:"name,omitempty" json:"name,omitempty"`
-
-	// NameExact Name (exact)
-	NameExact *string `form:"name_exact,omitempty" json:"name_exact,omitempty"`
 
 	// Page A page number within the paginated result set.
 	Page *Page `form:"page,omitempty" json:"page,omitempty"`
@@ -108987,6 +109332,21 @@ type CallReviewerPoolsDeclineJSONRequestBody = InvitationDeclineRequest
 // CallReviewerPoolsForceAcceptJSONRequestBody defines body for CallReviewerPoolsForceAccept for application/json ContentType.
 type CallReviewerPoolsForceAcceptJSONRequestBody = ForceAcceptPoolRequest
 
+// CallRoundsAddUserJSONRequestBody defines body for CallRoundsAddUser for application/json ContentType.
+type CallRoundsAddUserJSONRequestBody = UserRoleCreateRequest
+
+// CallRoundsCopyTeamJSONRequestBody defines body for CallRoundsCopyTeam for application/json ContentType.
+type CallRoundsCopyTeamJSONRequestBody = RoundTeamCopyRequest
+
+// CallRoundsDeleteUserJSONRequestBody defines body for CallRoundsDeleteUser for application/json ContentType.
+type CallRoundsDeleteUserJSONRequestBody = UserRoleDeleteRequest
+
+// CallRoundsSetPanelChairsJSONRequestBody defines body for CallRoundsSetPanelChairs for application/json ContentType.
+type CallRoundsSetPanelChairsJSONRequestBody = RoundPanelChairsRequest
+
+// CallRoundsUpdateUserJSONRequestBody defines body for CallRoundsUpdateUser for application/json ContentType.
+type CallRoundsUpdateUserJSONRequestBody = UserRoleUpdateRequest
+
 // CallTemplatesCreateJSONRequestBody defines body for CallTemplatesCreate for application/json ContentType.
 type CallTemplatesCreateJSONRequestBody = CallTemplateRequest
 
@@ -111671,6 +112031,9 @@ type ProposalProtectedCallsSaveAsTemplateJSONRequestBody = CallSaveAsTemplateReq
 
 // ProposalProtectedCallsSendAllAssignmentsJSONRequestBody defines body for ProposalProtectedCallsSendAllAssignments for application/json ContentType.
 type ProposalProtectedCallsSendAllAssignmentsJSONRequestBody = SendAllAssignmentBatchesRequest
+
+// ProposalProtectedCallsSendInvitationsJSONRequestBody defines body for ProposalProtectedCallsSendInvitations for application/json ContentType.
+type ProposalProtectedCallsSendInvitationsJSONRequestBody = PoolRoundRequest
 
 // ProposalProtectedCallsUpdateUserJSONRequestBody defines body for ProposalProtectedCallsUpdateUser for application/json ContentType.
 type ProposalProtectedCallsUpdateUserJSONRequestBody = UserRoleUpdateRequest
@@ -135556,10 +135919,114 @@ type ClientInterface interface {
 	// CallRoundsRetrieve performs a GET /api/call-rounds/{uuid}/ (the `CallRoundsRetrieve` operationId) request.
 	CallRoundsRetrieve(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// CallRoundsAddUserWithBody Grant a role to a user
+	//
+	// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/call-rounds/{uuid}/add_user/ (the `CallRoundsAddUser` operationId).
+	CallRoundsAddUserWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CallRoundsAddUser Grant a role to a user
+	//
+	// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/call-rounds/{uuid}/add_user/ (the `CallRoundsAddUser` operationId).
+	CallRoundsAddUser(ctx context.Context, uuid openapi_types.UUID, body CallRoundsAddUserJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CallRoundsCopyTeamWithBody Copy another round's team to the round
+	//
+	// On a call whose team is per round: grant the round the panel members and reviewers of another round of the call, keeping those it has, and that round's panel chair and vice-chair where the round names none.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/call-rounds/{uuid}/copy_team/ (the `CallRoundsCopyTeam` operationId).
+	CallRoundsCopyTeamWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CallRoundsCopyTeam Copy another round's team to the round
+	//
+	// On a call whose team is per round: grant the round the panel members and reviewers of another round of the call, keeping those it has, and that round's panel chair and vice-chair where the round names none.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/call-rounds/{uuid}/copy_team/ (the `CallRoundsCopyTeam` operationId).
+	CallRoundsCopyTeam(ctx context.Context, uuid openapi_types.UUID, body CallRoundsCopyTeamJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CallRoundsDeleteUserWithBody Revoke a role from a user
+	//
+	// Removes a specific role from a user within the current scope. This effectively revokes their permissions associated with that role.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/call-rounds/{uuid}/delete_user/ (the `CallRoundsDeleteUser` operationId).
+	CallRoundsDeleteUserWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CallRoundsDeleteUser Revoke a role from a user
+	//
+	// Removes a specific role from a user within the current scope. This effectively revokes their permissions associated with that role.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/call-rounds/{uuid}/delete_user/ (the `CallRoundsDeleteUser` operationId).
+	CallRoundsDeleteUser(ctx context.Context, uuid openapi_types.UUID, body CallRoundsDeleteUserJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CallRoundsListUsersList List users and their roles in a scope
+	//
+	// Retrieves a list of users who have a role within a specific scope (e.g., a project or an organization). The list can be filtered by user details or role.
+	//
+	// Corresponds with GET /api/call-rounds/{uuid}/list_users/ (the `CallRoundsListUsersList` operationId).
+	CallRoundsListUsersList(ctx context.Context, uuid openapi_types.UUID, params *CallRoundsListUsersListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CallRoundsListUsersCount List users and their roles in a scope
+	//
+	// Get number of items in the collection matching the request parameters.
+	//
+	// Corresponds with HEAD /api/call-rounds/{uuid}/list_users/ (the `CallRoundsListUsersCount` operationId).
+	CallRoundsListUsersCount(ctx context.Context, uuid openapi_types.UUID, params *CallRoundsListUsersCountParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// CallRoundsReviewersList performs a GET /api/call-rounds/{uuid}/reviewers/ (the `CallRoundsReviewersList` operationId) request.
 	//
 	// Return list of reviewers for round.
 	CallRoundsReviewersList(ctx context.Context, uuid openapi_types.UUID, params *CallRoundsReviewersListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CallRoundsSetPanelChairsWithBody Set the round's panel chair and vice-chair
+	//
+	// On a call whose team is per round: who of the round's panel members chairs its panel, and who deputises. A field left out keeps its seat; null empties it.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/call-rounds/{uuid}/set_panel_chairs/ (the `CallRoundsSetPanelChairs` operationId).
+	CallRoundsSetPanelChairsWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CallRoundsSetPanelChairs Set the round's panel chair and vice-chair
+	//
+	// On a call whose team is per round: who of the round's panel members chairs its panel, and who deputises. A field left out keeps its seat; null empties it.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/call-rounds/{uuid}/set_panel_chairs/ (the `CallRoundsSetPanelChairs` operationId).
+	CallRoundsSetPanelChairs(ctx context.Context, uuid openapi_types.UUID, body CallRoundsSetPanelChairsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CallRoundsUpdateUserWithBody Update a user's role expiration
+	//
+	// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/call-rounds/{uuid}/update_user/ (the `CallRoundsUpdateUser` operationId).
+	CallRoundsUpdateUserWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CallRoundsUpdateUser Update a user's role expiration
+	//
+	// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/call-rounds/{uuid}/update_user/ (the `CallRoundsUpdateUser` operationId).
+	CallRoundsUpdateUser(ctx context.Context, uuid openapi_types.UUID, body CallRoundsUpdateUserJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CallTemplatesList performs a GET /api/call-templates/ (the `CallTemplatesList` operationId) request.
 	CallTemplatesList(ctx context.Context, params *CallTemplatesListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -141532,12 +141999,12 @@ type ClientInterface interface {
 	// Corresponds with POST /api/marketplace-offering-users/{uuid}/request_deletion/ (the `MarketplaceOfferingUsersRequestDeletion` operationId).
 	MarketplaceOfferingUsersRequestDeletion(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// MarketplaceOfferingUsersRevealInitialPasswordRetrieve Reveal the user's initial password
+	// MarketplaceOfferingUsersRevealInitialPassword Reveal the user's initial password
 	//
-	// Returns the password the site agent created the user's account with at the backend. Revealed only to the user it belongs to, signed in as themselves: refused with 403 to anyone else, to staff impersonating the user, and to a personal access token. Audit-logged. It is the initial password: once the user changes it at the backend, it no longer works.
+	// Returns the password the site agent created the user's account with at the backend. Revealed only to the user it belongs to, signed in as themselves: refused with 403 to anyone else, to staff impersonating the user, and to a personal access token. Signed in with the API token or a session, the request needs a re-authentication grant for reveal_initial_password in X-Reauthentication-Grant, or gets a 401 challenge; a user who signs in only through an identity provider, with no method to re-authenticate with, reveals without one, as does an OIDC access token. Audit-logged. It is the initial password: once the user changes it at the backend, it no longer works.
 	//
-	// Corresponds with GET /api/marketplace-offering-users/{uuid}/reveal_initial_password/ (the `MarketplaceOfferingUsersRevealInitialPasswordRetrieve` operationId).
-	MarketplaceOfferingUsersRevealInitialPasswordRetrieve(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+	// Corresponds with POST /api/marketplace-offering-users/{uuid}/reveal_initial_password/ (the `MarketplaceOfferingUsersRevealInitialPassword` operationId).
+	MarketplaceOfferingUsersRevealInitialPassword(ctx context.Context, uuid openapi_types.UUID, params *MarketplaceOfferingUsersRevealInitialPasswordParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// MarketplaceOfferingUsersSetDeleted Set state to Deleted
 	//
@@ -143162,6 +143629,13 @@ type ClientInterface interface {
 	//
 	// Corresponds with GET /api/marketplace-provider-offerings/{uuid}/importable_resources/ (the `MarketplaceProviderOfferingsImportableResourcesList` operationId).
 	MarketplaceProviderOfferingsImportableResourcesList(ctx context.Context, uuid openapi_types.UUID, params *MarketplaceProviderOfferingsImportableResourcesListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// MarketplaceProviderOfferingsLintRetrieve Check the offering's data for what breaks cost estimates
+	//
+	// Findings on the offering's prices, units, billing types and site that make it bill something other than intended. Plans of the provider's other offerings that the caller may list are compared too.
+	//
+	// Corresponds with GET /api/marketplace-provider-offerings/{uuid}/lint/ (the `MarketplaceProviderOfferingsLintRetrieve` operationId).
+	MarketplaceProviderOfferingsLintRetrieve(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// MarketplaceProviderOfferingsListCourseAccountsList List course accounts for an offering
 	//
@@ -145092,19 +145566,19 @@ type ClientInterface interface {
 
 	// MarketplaceResourceApiKeysRevealRetrieve Reveal an API key (deprecated: use POST)
 	//
-	// Returns the decrypted key value. A key with an assignee is revealed only to the assignee. Any other key is revealed to whoever holds RESOURCE.REVEAL_API_KEY on the resource's project or organization. Staff and support are no exception: staff reveal a key by impersonating a user who may. A personal access token reveals a key only when it carries RESOURCE.REVEAL_API_KEY and is unbound or bound to the key's resource, project or organization; otherwise it is refused with 403. Audit-logged; under impersonation the event names the impersonator. Deprecated: reveal with POST; GET will be removed.
+	// Returns the decrypted key value. A key with an assignee is revealed only to the assignee. Any other key is revealed to whoever holds RESOURCE.REVEAL_API_KEY on the resource's project or organization. Staff and support are no exception, and a reveal while impersonating a user is refused with 403. Signed in with the API token or a session, the request needs a re-authentication grant for reveal_api_key in X-Reauthentication-Grant, or gets a 401 challenge; a user who signs in only through an identity provider, with no method to re-authenticate with, reveals without one. A personal access token needs no grant: it reveals a key only when it carries RESOURCE.REVEAL_API_KEY and is unbound or bound to the key's resource, project or organization; otherwise it is refused with 403. An OIDC access token needs no grant either. Audit-logged. Deprecated: reveal with POST; GET will be removed.
 	//
 	// Corresponds with GET /api/marketplace-resource-api-keys/{uuid}/reveal/ (the `MarketplaceResourceApiKeysRevealRetrieve` operationId).
 	//
 	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
-	MarketplaceResourceApiKeysRevealRetrieve(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+	MarketplaceResourceApiKeysRevealRetrieve(ctx context.Context, uuid openapi_types.UUID, params *MarketplaceResourceApiKeysRevealRetrieveParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// MarketplaceResourceApiKeysReveal Reveal an API key
 	//
-	// Returns the decrypted key value. A key with an assignee is revealed only to the assignee. Any other key is revealed to whoever holds RESOURCE.REVEAL_API_KEY on the resource's project or organization. Staff and support are no exception: staff reveal a key by impersonating a user who may. A personal access token reveals a key only when it carries RESOURCE.REVEAL_API_KEY and is unbound or bound to the key's resource, project or organization; otherwise it is refused with 403. Audit-logged; under impersonation the event names the impersonator.
+	// Returns the decrypted key value. A key with an assignee is revealed only to the assignee. Any other key is revealed to whoever holds RESOURCE.REVEAL_API_KEY on the resource's project or organization. Staff and support are no exception, and a reveal while impersonating a user is refused with 403. Signed in with the API token or a session, the request needs a re-authentication grant for reveal_api_key in X-Reauthentication-Grant, or gets a 401 challenge; a user who signs in only through an identity provider, with no method to re-authenticate with, reveals without one. A personal access token needs no grant: it reveals a key only when it carries RESOURCE.REVEAL_API_KEY and is unbound or bound to the key's resource, project or organization; otherwise it is refused with 403. An OIDC access token needs no grant either. Audit-logged.
 	//
 	// Corresponds with POST /api/marketplace-resource-api-keys/{uuid}/reveal/ (the `MarketplaceResourceApiKeysReveal` operationId).
-	MarketplaceResourceApiKeysReveal(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+	MarketplaceResourceApiKeysReveal(ctx context.Context, uuid openapi_types.UUID, params *MarketplaceResourceApiKeysRevealParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// MarketplaceResourceApiKeysRotate Rotate an API key
 	//
@@ -155906,10 +156380,17 @@ type ClientInterface interface {
 	// Send all draft assignment batches for this call.
 	ProposalProtectedCallsSendAllAssignments(ctx context.Context, uuid openapi_types.UUID, body ProposalProtectedCallsSendAllAssignmentsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// ProposalProtectedCallsSendInvitations performs a POST /api/proposal-protected-calls/{uuid}/send-invitations/ (the `ProposalProtectedCallsSendInvitations` operationId) request.
+	// ProposalProtectedCallsSendInvitationsWithBody performs a POST /api/proposal-protected-calls/{uuid}/send-invitations/ (the `ProposalProtectedCallsSendInvitations` operationId) request,
+	// with any type of body and a specified content type.
 	//
-	// Send invitations to all confirmed suggestions.
-	ProposalProtectedCallsSendInvitations(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+	// Send invitations to all confirmed suggestions: to the round named, on a call whose team is per round.
+	ProposalProtectedCallsSendInvitationsWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ProposalProtectedCallsSendInvitations performs a POST /api/proposal-protected-calls/{uuid}/send-invitations/ (the `ProposalProtectedCallsSendInvitations` operationId) request.
+	// Takes a body of the `application/json` content type.
+	//
+	// Send invitations to all confirmed suggestions: to the round named, on a call whose team is per round.
+	ProposalProtectedCallsSendInvitations(ctx context.Context, uuid openapi_types.UUID, body ProposalProtectedCallsSendInvitationsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ProposalProtectedCallsStatsRetrieve performs a GET /api/proposal-protected-calls/{uuid}/stats/ (the `ProposalProtectedCallsStatsRetrieve` operationId) request.
 	//
@@ -166367,11 +166848,235 @@ func (c *Client) CallRoundsRetrieve(ctx context.Context, uuid openapi_types.UUID
 	return c.Client.Do(req)
 }
 
+// CallRoundsAddUserWithBody Grant a role to a user
+//
+// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/call-rounds/{uuid}/add_user/ (the `CallRoundsAddUser` operationId).
+func (c *Client) CallRoundsAddUserWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCallRoundsAddUserRequestWithBody(c.Server, uuid, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CallRoundsAddUser Grant a role to a user
+//
+// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/call-rounds/{uuid}/add_user/ (the `CallRoundsAddUser` operationId).
+func (c *Client) CallRoundsAddUser(ctx context.Context, uuid openapi_types.UUID, body CallRoundsAddUserJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCallRoundsAddUserRequest(c.Server, uuid, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CallRoundsCopyTeamWithBody Copy another round's team to the round
+//
+// On a call whose team is per round: grant the round the panel members and reviewers of another round of the call, keeping those it has, and that round's panel chair and vice-chair where the round names none.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/call-rounds/{uuid}/copy_team/ (the `CallRoundsCopyTeam` operationId).
+func (c *Client) CallRoundsCopyTeamWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCallRoundsCopyTeamRequestWithBody(c.Server, uuid, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CallRoundsCopyTeam Copy another round's team to the round
+//
+// On a call whose team is per round: grant the round the panel members and reviewers of another round of the call, keeping those it has, and that round's panel chair and vice-chair where the round names none.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/call-rounds/{uuid}/copy_team/ (the `CallRoundsCopyTeam` operationId).
+func (c *Client) CallRoundsCopyTeam(ctx context.Context, uuid openapi_types.UUID, body CallRoundsCopyTeamJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCallRoundsCopyTeamRequest(c.Server, uuid, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CallRoundsDeleteUserWithBody Revoke a role from a user
+//
+// Removes a specific role from a user within the current scope. This effectively revokes their permissions associated with that role.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/call-rounds/{uuid}/delete_user/ (the `CallRoundsDeleteUser` operationId).
+func (c *Client) CallRoundsDeleteUserWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCallRoundsDeleteUserRequestWithBody(c.Server, uuid, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CallRoundsDeleteUser Revoke a role from a user
+//
+// Removes a specific role from a user within the current scope. This effectively revokes their permissions associated with that role.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/call-rounds/{uuid}/delete_user/ (the `CallRoundsDeleteUser` operationId).
+func (c *Client) CallRoundsDeleteUser(ctx context.Context, uuid openapi_types.UUID, body CallRoundsDeleteUserJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCallRoundsDeleteUserRequest(c.Server, uuid, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CallRoundsListUsersList List users and their roles in a scope
+//
+// Retrieves a list of users who have a role within a specific scope (e.g., a project or an organization). The list can be filtered by user details or role.
+//
+// Corresponds with GET /api/call-rounds/{uuid}/list_users/ (the `CallRoundsListUsersList` operationId).
+func (c *Client) CallRoundsListUsersList(ctx context.Context, uuid openapi_types.UUID, params *CallRoundsListUsersListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCallRoundsListUsersListRequest(c.Server, uuid, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CallRoundsListUsersCount List users and their roles in a scope
+//
+// Get number of items in the collection matching the request parameters.
+//
+// Corresponds with HEAD /api/call-rounds/{uuid}/list_users/ (the `CallRoundsListUsersCount` operationId).
+func (c *Client) CallRoundsListUsersCount(ctx context.Context, uuid openapi_types.UUID, params *CallRoundsListUsersCountParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCallRoundsListUsersCountRequest(c.Server, uuid, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // CallRoundsReviewersList performs a GET /api/call-rounds/{uuid}/reviewers/ (the `CallRoundsReviewersList` operationId) request.
 //
 // Return list of reviewers for round.
 func (c *Client) CallRoundsReviewersList(ctx context.Context, uuid openapi_types.UUID, params *CallRoundsReviewersListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCallRoundsReviewersListRequest(c.Server, uuid, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CallRoundsSetPanelChairsWithBody Set the round's panel chair and vice-chair
+//
+// On a call whose team is per round: who of the round's panel members chairs its panel, and who deputises. A field left out keeps its seat; null empties it.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/call-rounds/{uuid}/set_panel_chairs/ (the `CallRoundsSetPanelChairs` operationId).
+func (c *Client) CallRoundsSetPanelChairsWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCallRoundsSetPanelChairsRequestWithBody(c.Server, uuid, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CallRoundsSetPanelChairs Set the round's panel chair and vice-chair
+//
+// On a call whose team is per round: who of the round's panel members chairs its panel, and who deputises. A field left out keeps its seat; null empties it.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/call-rounds/{uuid}/set_panel_chairs/ (the `CallRoundsSetPanelChairs` operationId).
+func (c *Client) CallRoundsSetPanelChairs(ctx context.Context, uuid openapi_types.UUID, body CallRoundsSetPanelChairsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCallRoundsSetPanelChairsRequest(c.Server, uuid, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CallRoundsUpdateUserWithBody Update a user's role expiration
+//
+// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/call-rounds/{uuid}/update_user/ (the `CallRoundsUpdateUser` operationId).
+func (c *Client) CallRoundsUpdateUserWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCallRoundsUpdateUserRequestWithBody(c.Server, uuid, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CallRoundsUpdateUser Update a user's role expiration
+//
+// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/call-rounds/{uuid}/update_user/ (the `CallRoundsUpdateUser` operationId).
+func (c *Client) CallRoundsUpdateUser(ctx context.Context, uuid openapi_types.UUID, body CallRoundsUpdateUserJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCallRoundsUpdateUserRequest(c.Server, uuid, body)
 	if err != nil {
 		return nil, err
 	}
@@ -182372,13 +183077,13 @@ func (c *Client) MarketplaceOfferingUsersRequestDeletion(ctx context.Context, uu
 	return c.Client.Do(req)
 }
 
-// MarketplaceOfferingUsersRevealInitialPasswordRetrieve Reveal the user's initial password
+// MarketplaceOfferingUsersRevealInitialPassword Reveal the user's initial password
 //
-// Returns the password the site agent created the user's account with at the backend. Revealed only to the user it belongs to, signed in as themselves: refused with 403 to anyone else, to staff impersonating the user, and to a personal access token. Audit-logged. It is the initial password: once the user changes it at the backend, it no longer works.
+// Returns the password the site agent created the user's account with at the backend. Revealed only to the user it belongs to, signed in as themselves: refused with 403 to anyone else, to staff impersonating the user, and to a personal access token. Signed in with the API token or a session, the request needs a re-authentication grant for reveal_initial_password in X-Reauthentication-Grant, or gets a 401 challenge; a user who signs in only through an identity provider, with no method to re-authenticate with, reveals without one, as does an OIDC access token. Audit-logged. It is the initial password: once the user changes it at the backend, it no longer works.
 //
-// Corresponds with GET /api/marketplace-offering-users/{uuid}/reveal_initial_password/ (the `MarketplaceOfferingUsersRevealInitialPasswordRetrieve` operationId).
-func (c *Client) MarketplaceOfferingUsersRevealInitialPasswordRetrieve(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewMarketplaceOfferingUsersRevealInitialPasswordRetrieveRequest(c.Server, uuid)
+// Corresponds with POST /api/marketplace-offering-users/{uuid}/reveal_initial_password/ (the `MarketplaceOfferingUsersRevealInitialPassword` operationId).
+func (c *Client) MarketplaceOfferingUsersRevealInitialPassword(ctx context.Context, uuid openapi_types.UUID, params *MarketplaceOfferingUsersRevealInitialPasswordParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewMarketplaceOfferingUsersRevealInitialPasswordRequest(c.Server, uuid, params)
 	if err != nil {
 		return nil, err
 	}
@@ -186215,6 +186920,23 @@ func (c *Client) MarketplaceProviderOfferingsImportResource(ctx context.Context,
 // Corresponds with GET /api/marketplace-provider-offerings/{uuid}/importable_resources/ (the `MarketplaceProviderOfferingsImportableResourcesList` operationId).
 func (c *Client) MarketplaceProviderOfferingsImportableResourcesList(ctx context.Context, uuid openapi_types.UUID, params *MarketplaceProviderOfferingsImportableResourcesListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewMarketplaceProviderOfferingsImportableResourcesListRequest(c.Server, uuid, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// MarketplaceProviderOfferingsLintRetrieve Check the offering's data for what breaks cost estimates
+//
+// Findings on the offering's prices, units, billing types and site that make it bill something other than intended. Plans of the provider's other offerings that the caller may list are compared too.
+//
+// Corresponds with GET /api/marketplace-provider-offerings/{uuid}/lint/ (the `MarketplaceProviderOfferingsLintRetrieve` operationId).
+func (c *Client) MarketplaceProviderOfferingsLintRetrieve(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewMarketplaceProviderOfferingsLintRetrieveRequest(c.Server, uuid)
 	if err != nil {
 		return nil, err
 	}
@@ -190560,12 +191282,12 @@ func (c *Client) MarketplaceResourceApiKeysRetry(ctx context.Context, uuid opena
 
 // MarketplaceResourceApiKeysRevealRetrieve Reveal an API key (deprecated: use POST)
 //
-// Returns the decrypted key value. A key with an assignee is revealed only to the assignee. Any other key is revealed to whoever holds RESOURCE.REVEAL_API_KEY on the resource's project or organization. Staff and support are no exception: staff reveal a key by impersonating a user who may. A personal access token reveals a key only when it carries RESOURCE.REVEAL_API_KEY and is unbound or bound to the key's resource, project or organization; otherwise it is refused with 403. Audit-logged; under impersonation the event names the impersonator. Deprecated: reveal with POST; GET will be removed.
+// Returns the decrypted key value. A key with an assignee is revealed only to the assignee. Any other key is revealed to whoever holds RESOURCE.REVEAL_API_KEY on the resource's project or organization. Staff and support are no exception, and a reveal while impersonating a user is refused with 403. Signed in with the API token or a session, the request needs a re-authentication grant for reveal_api_key in X-Reauthentication-Grant, or gets a 401 challenge; a user who signs in only through an identity provider, with no method to re-authenticate with, reveals without one. A personal access token needs no grant: it reveals a key only when it carries RESOURCE.REVEAL_API_KEY and is unbound or bound to the key's resource, project or organization; otherwise it is refused with 403. An OIDC access token needs no grant either. Audit-logged. Deprecated: reveal with POST; GET will be removed.
 //
 // Corresponds with GET /api/marketplace-resource-api-keys/{uuid}/reveal/ (the `MarketplaceResourceApiKeysRevealRetrieve` operationId).
 // Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
-func (c *Client) MarketplaceResourceApiKeysRevealRetrieve(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewMarketplaceResourceApiKeysRevealRetrieveRequest(c.Server, uuid)
+func (c *Client) MarketplaceResourceApiKeysRevealRetrieve(ctx context.Context, uuid openapi_types.UUID, params *MarketplaceResourceApiKeysRevealRetrieveParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewMarketplaceResourceApiKeysRevealRetrieveRequest(c.Server, uuid, params)
 	if err != nil {
 		return nil, err
 	}
@@ -190578,11 +191300,11 @@ func (c *Client) MarketplaceResourceApiKeysRevealRetrieve(ctx context.Context, u
 
 // MarketplaceResourceApiKeysReveal Reveal an API key
 //
-// Returns the decrypted key value. A key with an assignee is revealed only to the assignee. Any other key is revealed to whoever holds RESOURCE.REVEAL_API_KEY on the resource's project or organization. Staff and support are no exception: staff reveal a key by impersonating a user who may. A personal access token reveals a key only when it carries RESOURCE.REVEAL_API_KEY and is unbound or bound to the key's resource, project or organization; otherwise it is refused with 403. Audit-logged; under impersonation the event names the impersonator.
+// Returns the decrypted key value. A key with an assignee is revealed only to the assignee. Any other key is revealed to whoever holds RESOURCE.REVEAL_API_KEY on the resource's project or organization. Staff and support are no exception, and a reveal while impersonating a user is refused with 403. Signed in with the API token or a session, the request needs a re-authentication grant for reveal_api_key in X-Reauthentication-Grant, or gets a 401 challenge; a user who signs in only through an identity provider, with no method to re-authenticate with, reveals without one. A personal access token needs no grant: it reveals a key only when it carries RESOURCE.REVEAL_API_KEY and is unbound or bound to the key's resource, project or organization; otherwise it is refused with 403. An OIDC access token needs no grant either. Audit-logged.
 //
 // Corresponds with POST /api/marketplace-resource-api-keys/{uuid}/reveal/ (the `MarketplaceResourceApiKeysReveal` operationId).
-func (c *Client) MarketplaceResourceApiKeysReveal(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewMarketplaceResourceApiKeysRevealRequest(c.Server, uuid)
+func (c *Client) MarketplaceResourceApiKeysReveal(ctx context.Context, uuid openapi_types.UUID, params *MarketplaceResourceApiKeysRevealParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewMarketplaceResourceApiKeysRevealRequest(c.Server, uuid, params)
 	if err != nil {
 		return nil, err
 	}
@@ -218278,11 +219000,28 @@ func (c *Client) ProposalProtectedCallsSendAllAssignments(ctx context.Context, u
 	return c.Client.Do(req)
 }
 
-// ProposalProtectedCallsSendInvitations performs a POST /api/proposal-protected-calls/{uuid}/send-invitations/ (the `ProposalProtectedCallsSendInvitations` operationId) request.
+// ProposalProtectedCallsSendInvitationsWithBody performs a POST /api/proposal-protected-calls/{uuid}/send-invitations/ (the `ProposalProtectedCallsSendInvitations` operationId) request,
+// with any type of body and a specified content type.
 //
-// Send invitations to all confirmed suggestions.
-func (c *Client) ProposalProtectedCallsSendInvitations(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewProposalProtectedCallsSendInvitationsRequest(c.Server, uuid)
+// Send invitations to all confirmed suggestions: to the round named, on a call whose team is per round.
+func (c *Client) ProposalProtectedCallsSendInvitationsWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewProposalProtectedCallsSendInvitationsRequestWithBody(c.Server, uuid, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ProposalProtectedCallsSendInvitations performs a POST /api/proposal-protected-calls/{uuid}/send-invitations/ (the `ProposalProtectedCallsSendInvitations` operationId) request.
+// Takes a body of the `application/json` content type.
+//
+// Send invitations to all confirmed suggestions: to the round named, on a call whose team is per round.
+func (c *Client) ProposalProtectedCallsSendInvitations(ctx context.Context, uuid openapi_types.UUID, body ProposalProtectedCallsSendInvitationsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewProposalProtectedCallsSendInvitationsRequest(c.Server, uuid, body)
 	if err != nil {
 		return nil, err
 	}
@@ -251666,6 +252405,18 @@ func NewCallReviewerPoolsListRequest(server string, params *CallReviewerPoolsLis
 
 		}
 
+		if params.RoundUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "round_uuid", *params.RoundUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if encoded := queryValues.Encode(); encoded != "" {
 			rawQueryFragments = append(rawQueryFragments, encoded)
 		}
@@ -251783,6 +252534,18 @@ func NewCallReviewerPoolsCountRequest(server string, params *CallReviewerPoolsCo
 		if params.ReviewerUuid != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "reviewer_uuid", *params.ReviewerUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.RoundUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "round_uuid", *params.RoundUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -252360,6 +253123,557 @@ func NewCallRoundsRetrieveRequest(server string, uuid openapi_types.UUID) (*http
 	return req, nil
 }
 
+// NewCallRoundsAddUserRequest calls the generic CallRoundsAddUser builder with application/json body
+func NewCallRoundsAddUserRequest(server string, uuid openapi_types.UUID, body CallRoundsAddUserJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewCallRoundsAddUserRequestWithBody(server, uuid, "application/json", bodyReader)
+}
+
+// NewCallRoundsAddUserRequestWithBody constructs an http.Request for the CallRoundsAddUser method, with any body, and a specified content type
+func NewCallRoundsAddUserRequestWithBody(server string, uuid openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/call-rounds/%s/add_user/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewCallRoundsCopyTeamRequest calls the generic CallRoundsCopyTeam builder with application/json body
+func NewCallRoundsCopyTeamRequest(server string, uuid openapi_types.UUID, body CallRoundsCopyTeamJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewCallRoundsCopyTeamRequestWithBody(server, uuid, "application/json", bodyReader)
+}
+
+// NewCallRoundsCopyTeamRequestWithBody constructs an http.Request for the CallRoundsCopyTeam method, with any body, and a specified content type
+func NewCallRoundsCopyTeamRequestWithBody(server string, uuid openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/call-rounds/%s/copy_team/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewCallRoundsDeleteUserRequest calls the generic CallRoundsDeleteUser builder with application/json body
+func NewCallRoundsDeleteUserRequest(server string, uuid openapi_types.UUID, body CallRoundsDeleteUserJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewCallRoundsDeleteUserRequestWithBody(server, uuid, "application/json", bodyReader)
+}
+
+// NewCallRoundsDeleteUserRequestWithBody constructs an http.Request for the CallRoundsDeleteUser method, with any body, and a specified content type
+func NewCallRoundsDeleteUserRequestWithBody(server string, uuid openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/call-rounds/%s/delete_user/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewCallRoundsListUsersListRequest constructs an http.Request for the CallRoundsListUsersList method
+func NewCallRoundsListUsersListRequest(server string, uuid openapi_types.UUID, params *CallRoundsListUsersListParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/call-rounds/%s/list_users/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Field != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "field", *params.Field, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.FullName != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "full_name", *params.FullName, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.NativeName != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "native_name", *params.NativeName, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.O != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "o", *params.O, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Page != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page", *params.Page, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PageSize != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page_size", *params.PageSize, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Role != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "role", *params.Role, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.RoleTemplate != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "role_template", *params.RoleTemplate, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.SearchString != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "search_string", *params.SearchString, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.User != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "user", *params.User, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.UserSlug != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "user_slug", *params.UserSlug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.UserUrl != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "user_url", *params.UserUrl, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Username != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "username", *params.Username, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewCallRoundsListUsersCountRequest constructs an http.Request for the CallRoundsListUsersCount method
+func NewCallRoundsListUsersCountRequest(server string, uuid openapi_types.UUID, params *CallRoundsListUsersCountParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/call-rounds/%s/list_users/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Field != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "field", *params.Field, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.FullName != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "full_name", *params.FullName, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.NativeName != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "native_name", *params.NativeName, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.O != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "o", *params.O, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Page != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page", *params.Page, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PageSize != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page_size", *params.PageSize, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Role != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "role", *params.Role, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.RoleTemplate != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "role_template", *params.RoleTemplate, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.SearchString != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "search_string", *params.SearchString, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.User != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "user", *params.User, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.UserSlug != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "user_slug", *params.UserSlug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.UserUrl != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "user_url", *params.UserUrl, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Username != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "username", *params.Username, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodHead, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewCallRoundsReviewersListRequest constructs an http.Request for the CallRoundsReviewersList method
 func NewCallRoundsReviewersListRequest(server string, uuid openapi_types.UUID, params *CallRoundsReviewersListParams) (*http.Request, error) {
 	var err error
@@ -252429,6 +253743,100 @@ func NewCallRoundsReviewersListRequest(server string, uuid openapi_types.UUID, p
 	if err != nil {
 		return nil, err
 	}
+
+	return req, nil
+}
+
+// NewCallRoundsSetPanelChairsRequest calls the generic CallRoundsSetPanelChairs builder with application/json body
+func NewCallRoundsSetPanelChairsRequest(server string, uuid openapi_types.UUID, body CallRoundsSetPanelChairsJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewCallRoundsSetPanelChairsRequestWithBody(server, uuid, "application/json", bodyReader)
+}
+
+// NewCallRoundsSetPanelChairsRequestWithBody constructs an http.Request for the CallRoundsSetPanelChairs method, with any body, and a specified content type
+func NewCallRoundsSetPanelChairsRequestWithBody(server string, uuid openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/call-rounds/%s/set_panel_chairs/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewCallRoundsUpdateUserRequest calls the generic CallRoundsUpdateUser builder with application/json body
+func NewCallRoundsUpdateUserRequest(server string, uuid openapi_types.UUID, body CallRoundsUpdateUserJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewCallRoundsUpdateUserRequestWithBody(server, uuid, "application/json", bodyReader)
+}
+
+// NewCallRoundsUpdateUserRequestWithBody constructs an http.Request for the CallRoundsUpdateUser method, with any body, and a specified content type
+func NewCallRoundsUpdateUserRequestWithBody(server string, uuid openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/call-rounds/%s/update_user/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
 
 	return req, nil
 }
@@ -307729,8 +309137,8 @@ func NewMarketplaceOfferingUsersRequestDeletionRequest(server string, uuid opena
 	return req, nil
 }
 
-// NewMarketplaceOfferingUsersRevealInitialPasswordRetrieveRequest constructs an http.Request for the MarketplaceOfferingUsersRevealInitialPasswordRetrieve method
-func NewMarketplaceOfferingUsersRevealInitialPasswordRetrieveRequest(server string, uuid openapi_types.UUID) (*http.Request, error) {
+// NewMarketplaceOfferingUsersRevealInitialPasswordRequest constructs an http.Request for the MarketplaceOfferingUsersRevealInitialPassword method
+func NewMarketplaceOfferingUsersRevealInitialPasswordRequest(server string, uuid openapi_types.UUID, params *MarketplaceOfferingUsersRevealInitialPasswordParams) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -307755,9 +309163,24 @@ func NewMarketplaceOfferingUsersRevealInitialPasswordRetrieveRequest(server stri
 		return nil, err
 	}
 
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
 	if err != nil {
 		return nil, err
+	}
+
+	if params != nil {
+
+		if params.XReauthenticationGrant != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-Reauthentication-Grant", *params.XReauthenticationGrant, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Reauthentication-Grant", headerParam0)
+		}
+
 	}
 
 	return req, nil
@@ -323745,6 +325168,40 @@ func NewMarketplaceProviderOfferingsImportableResourcesListRequest(server string
 	return req, nil
 }
 
+// NewMarketplaceProviderOfferingsLintRetrieveRequest constructs an http.Request for the MarketplaceProviderOfferingsLintRetrieve method
+func NewMarketplaceProviderOfferingsLintRetrieveRequest(server string, uuid openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/marketplace-provider-offerings/%s/lint/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewMarketplaceProviderOfferingsListCourseAccountsListRequest constructs an http.Request for the MarketplaceProviderOfferingsListCourseAccountsList method
 func NewMarketplaceProviderOfferingsListCourseAccountsListRequest(server string, uuid openapi_types.UUID, params *MarketplaceProviderOfferingsListCourseAccountsListParams) (*http.Request, error) {
 	var err error
@@ -338883,7 +340340,7 @@ func NewMarketplaceResourceApiKeysRetryRequest(server string, uuid openapi_types
 }
 
 // NewMarketplaceResourceApiKeysRevealRetrieveRequest constructs an http.Request for the MarketplaceResourceApiKeysRevealRetrieve method
-func NewMarketplaceResourceApiKeysRevealRetrieveRequest(server string, uuid openapi_types.UUID) (*http.Request, error) {
+func NewMarketplaceResourceApiKeysRevealRetrieveRequest(server string, uuid openapi_types.UUID, params *MarketplaceResourceApiKeysRevealRetrieveParams) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -338913,11 +340370,26 @@ func NewMarketplaceResourceApiKeysRevealRetrieveRequest(server string, uuid open
 		return nil, err
 	}
 
+	if params != nil {
+
+		if params.XReauthenticationGrant != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-Reauthentication-Grant", *params.XReauthenticationGrant, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Reauthentication-Grant", headerParam0)
+		}
+
+	}
+
 	return req, nil
 }
 
 // NewMarketplaceResourceApiKeysRevealRequest constructs an http.Request for the MarketplaceResourceApiKeysReveal method
-func NewMarketplaceResourceApiKeysRevealRequest(server string, uuid openapi_types.UUID) (*http.Request, error) {
+func NewMarketplaceResourceApiKeysRevealRequest(server string, uuid openapi_types.UUID, params *MarketplaceResourceApiKeysRevealParams) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -338945,6 +340417,21 @@ func NewMarketplaceResourceApiKeysRevealRequest(server string, uuid openapi_type
 	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
 	if err != nil {
 		return nil, err
+	}
+
+	if params != nil {
+
+		if params.XReauthenticationGrant != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-Reauthentication-Grant", *params.XReauthenticationGrant, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Reauthentication-Grant", headerParam0)
+		}
+
 	}
 
 	return req, nil
@@ -379172,30 +380659,6 @@ func NewNotificationMessagesListRequest(server string, params *NotificationMessa
 
 		}
 
-		if params.Name != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "name", *params.Name, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.NameExact != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "name_exact", *params.NameExact, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
 		if params.Page != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page", *params.Page, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
@@ -379301,30 +380764,6 @@ func NewNotificationMessagesCountRequest(server string, params *NotificationMess
 		if params.Key != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "key", *params.Key, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.Name != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "name", *params.Name, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.NameExact != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "name_exact", *params.NameExact, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -443731,8 +445170,19 @@ func NewProposalProtectedCallsSendAllAssignmentsRequestWithBody(server string, u
 	return req, nil
 }
 
-// NewProposalProtectedCallsSendInvitationsRequest constructs an http.Request for the ProposalProtectedCallsSendInvitations method
-func NewProposalProtectedCallsSendInvitationsRequest(server string, uuid openapi_types.UUID) (*http.Request, error) {
+// NewProposalProtectedCallsSendInvitationsRequest calls the generic ProposalProtectedCallsSendInvitations builder with application/json body
+func NewProposalProtectedCallsSendInvitationsRequest(server string, uuid openapi_types.UUID, body ProposalProtectedCallsSendInvitationsJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewProposalProtectedCallsSendInvitationsRequestWithBody(server, uuid, "application/json", bodyReader)
+}
+
+// NewProposalProtectedCallsSendInvitationsRequestWithBody constructs an http.Request for the ProposalProtectedCallsSendInvitations method, with any body, and a specified content type
+func NewProposalProtectedCallsSendInvitationsRequestWithBody(server string, uuid openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -443757,10 +445207,12 @@ func NewProposalProtectedCallsSendInvitationsRequest(server string, uuid openapi
 		return nil, err
 	}
 
-	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
 	if err != nil {
 		return nil, err
 	}
+
+	req.Header.Add("Content-Type", contentType)
 
 	return req, nil
 }
@@ -495779,12 +497231,120 @@ type ClientWithResponsesInterface interface {
 	// Returns a wrapper object for the known response body format(s).
 	CallRoundsRetrieveWithResponse(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*CallRoundsRetrieveResponse, error)
 
+	// CallRoundsAddUserWithBodyWithResponse Grant a role to a user
+	//
+	// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/call-rounds/{uuid}/add_user/ (the `CallRoundsAddUser` operationId).
+	CallRoundsAddUserWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CallRoundsAddUserResponse, error)
+
+	// CallRoundsAddUserWithResponse Grant a role to a user
+	//
+	// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/call-rounds/{uuid}/add_user/ (the `CallRoundsAddUser` operationId).
+	CallRoundsAddUserWithResponse(ctx context.Context, uuid openapi_types.UUID, body CallRoundsAddUserJSONRequestBody, reqEditors ...RequestEditorFn) (*CallRoundsAddUserResponse, error)
+
+	// CallRoundsCopyTeamWithBodyWithResponse Copy another round's team to the round
+	//
+	// On a call whose team is per round: grant the round the panel members and reviewers of another round of the call, keeping those it has, and that round's panel chair and vice-chair where the round names none.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/call-rounds/{uuid}/copy_team/ (the `CallRoundsCopyTeam` operationId).
+	CallRoundsCopyTeamWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CallRoundsCopyTeamResponse, error)
+
+	// CallRoundsCopyTeamWithResponse Copy another round's team to the round
+	//
+	// On a call whose team is per round: grant the round the panel members and reviewers of another round of the call, keeping those it has, and that round's panel chair and vice-chair where the round names none.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/call-rounds/{uuid}/copy_team/ (the `CallRoundsCopyTeam` operationId).
+	CallRoundsCopyTeamWithResponse(ctx context.Context, uuid openapi_types.UUID, body CallRoundsCopyTeamJSONRequestBody, reqEditors ...RequestEditorFn) (*CallRoundsCopyTeamResponse, error)
+
+	// CallRoundsDeleteUserWithBodyWithResponse Revoke a role from a user
+	//
+	// Removes a specific role from a user within the current scope. This effectively revokes their permissions associated with that role.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/call-rounds/{uuid}/delete_user/ (the `CallRoundsDeleteUser` operationId).
+	CallRoundsDeleteUserWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CallRoundsDeleteUserResponse, error)
+
+	// CallRoundsDeleteUserWithResponse Revoke a role from a user
+	//
+	// Removes a specific role from a user within the current scope. This effectively revokes their permissions associated with that role.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/call-rounds/{uuid}/delete_user/ (the `CallRoundsDeleteUser` operationId).
+	CallRoundsDeleteUserWithResponse(ctx context.Context, uuid openapi_types.UUID, body CallRoundsDeleteUserJSONRequestBody, reqEditors ...RequestEditorFn) (*CallRoundsDeleteUserResponse, error)
+
+	// CallRoundsListUsersListWithResponse List users and their roles in a scope
+	//
+	// Retrieves a list of users who have a role within a specific scope (e.g., a project or an organization). The list can be filtered by user details or role.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/call-rounds/{uuid}/list_users/ (the `CallRoundsListUsersList` operationId).
+	CallRoundsListUsersListWithResponse(ctx context.Context, uuid openapi_types.UUID, params *CallRoundsListUsersListParams, reqEditors ...RequestEditorFn) (*CallRoundsListUsersListResponse, error)
+
+	// CallRoundsListUsersCountWithResponse List users and their roles in a scope
+	//
+	// Get number of items in the collection matching the request parameters.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with HEAD /api/call-rounds/{uuid}/list_users/ (the `CallRoundsListUsersCount` operationId).
+	CallRoundsListUsersCountWithResponse(ctx context.Context, uuid openapi_types.UUID, params *CallRoundsListUsersCountParams, reqEditors ...RequestEditorFn) (*CallRoundsListUsersCountResponse, error)
+
 	// CallRoundsReviewersListWithResponse performs a GET /api/call-rounds/{uuid}/reviewers/ (the `CallRoundsReviewersList` operationId) request.
 	//
 	// Return list of reviewers for round.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	CallRoundsReviewersListWithResponse(ctx context.Context, uuid openapi_types.UUID, params *CallRoundsReviewersListParams, reqEditors ...RequestEditorFn) (*CallRoundsReviewersListResponse, error)
+
+	// CallRoundsSetPanelChairsWithBodyWithResponse Set the round's panel chair and vice-chair
+	//
+	// On a call whose team is per round: who of the round's panel members chairs its panel, and who deputises. A field left out keeps its seat; null empties it.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/call-rounds/{uuid}/set_panel_chairs/ (the `CallRoundsSetPanelChairs` operationId).
+	CallRoundsSetPanelChairsWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CallRoundsSetPanelChairsResponse, error)
+
+	// CallRoundsSetPanelChairsWithResponse Set the round's panel chair and vice-chair
+	//
+	// On a call whose team is per round: who of the round's panel members chairs its panel, and who deputises. A field left out keeps its seat; null empties it.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/call-rounds/{uuid}/set_panel_chairs/ (the `CallRoundsSetPanelChairs` operationId).
+	CallRoundsSetPanelChairsWithResponse(ctx context.Context, uuid openapi_types.UUID, body CallRoundsSetPanelChairsJSONRequestBody, reqEditors ...RequestEditorFn) (*CallRoundsSetPanelChairsResponse, error)
+
+	// CallRoundsUpdateUserWithBodyWithResponse Update a user's role expiration
+	//
+	// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/call-rounds/{uuid}/update_user/ (the `CallRoundsUpdateUser` operationId).
+	CallRoundsUpdateUserWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CallRoundsUpdateUserResponse, error)
+
+	// CallRoundsUpdateUserWithResponse Update a user's role expiration
+	//
+	// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/call-rounds/{uuid}/update_user/ (the `CallRoundsUpdateUser` operationId).
+	CallRoundsUpdateUserWithResponse(ctx context.Context, uuid openapi_types.UUID, body CallRoundsUpdateUserJSONRequestBody, reqEditors ...RequestEditorFn) (*CallRoundsUpdateUserResponse, error)
 
 	// CallTemplatesListWithResponse performs a GET /api/call-templates/ (the `CallTemplatesList` operationId) request.
 	//
@@ -503085,14 +504645,14 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /api/marketplace-offering-users/{uuid}/request_deletion/ (the `MarketplaceOfferingUsersRequestDeletion` operationId).
 	MarketplaceOfferingUsersRequestDeletionWithResponse(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*MarketplaceOfferingUsersRequestDeletionResponse, error)
 
-	// MarketplaceOfferingUsersRevealInitialPasswordRetrieveWithResponse Reveal the user's initial password
+	// MarketplaceOfferingUsersRevealInitialPasswordWithResponse Reveal the user's initial password
 	//
-	// Returns the password the site agent created the user's account with at the backend. Revealed only to the user it belongs to, signed in as themselves: refused with 403 to anyone else, to staff impersonating the user, and to a personal access token. Audit-logged. It is the initial password: once the user changes it at the backend, it no longer works.
+	// Returns the password the site agent created the user's account with at the backend. Revealed only to the user it belongs to, signed in as themselves: refused with 403 to anyone else, to staff impersonating the user, and to a personal access token. Signed in with the API token or a session, the request needs a re-authentication grant for reveal_initial_password in X-Reauthentication-Grant, or gets a 401 challenge; a user who signs in only through an identity provider, with no method to re-authenticate with, reveals without one, as does an OIDC access token. Audit-logged. It is the initial password: once the user changes it at the backend, it no longer works.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
-	// Corresponds with GET /api/marketplace-offering-users/{uuid}/reveal_initial_password/ (the `MarketplaceOfferingUsersRevealInitialPasswordRetrieve` operationId).
-	MarketplaceOfferingUsersRevealInitialPasswordRetrieveWithResponse(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*MarketplaceOfferingUsersRevealInitialPasswordRetrieveResponse, error)
+	// Corresponds with POST /api/marketplace-offering-users/{uuid}/reveal_initial_password/ (the `MarketplaceOfferingUsersRevealInitialPassword` operationId).
+	MarketplaceOfferingUsersRevealInitialPasswordWithResponse(ctx context.Context, uuid openapi_types.UUID, params *MarketplaceOfferingUsersRevealInitialPasswordParams, reqEditors ...RequestEditorFn) (*MarketplaceOfferingUsersRevealInitialPasswordResponse, error)
 
 	// MarketplaceOfferingUsersSetDeletedWithResponse Set state to Deleted
 	//
@@ -504953,6 +506513,15 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with GET /api/marketplace-provider-offerings/{uuid}/importable_resources/ (the `MarketplaceProviderOfferingsImportableResourcesList` operationId).
 	MarketplaceProviderOfferingsImportableResourcesListWithResponse(ctx context.Context, uuid openapi_types.UUID, params *MarketplaceProviderOfferingsImportableResourcesListParams, reqEditors ...RequestEditorFn) (*MarketplaceProviderOfferingsImportableResourcesListResponse, error)
+
+	// MarketplaceProviderOfferingsLintRetrieveWithResponse Check the offering's data for what breaks cost estimates
+	//
+	// Findings on the offering's prices, units, billing types and site that make it bill something other than intended. Plans of the provider's other offerings that the caller may list are compared too.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/marketplace-provider-offerings/{uuid}/lint/ (the `MarketplaceProviderOfferingsLintRetrieve` operationId).
+	MarketplaceProviderOfferingsLintRetrieveWithResponse(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*MarketplaceProviderOfferingsLintRetrieveResponse, error)
 
 	// MarketplaceProviderOfferingsListCourseAccountsListWithResponse List course accounts for an offering
 	//
@@ -507057,23 +508626,23 @@ type ClientWithResponsesInterface interface {
 
 	// MarketplaceResourceApiKeysRevealRetrieveWithResponse Reveal an API key (deprecated: use POST)
 	//
-	// Returns the decrypted key value. A key with an assignee is revealed only to the assignee. Any other key is revealed to whoever holds RESOURCE.REVEAL_API_KEY on the resource's project or organization. Staff and support are no exception: staff reveal a key by impersonating a user who may. A personal access token reveals a key only when it carries RESOURCE.REVEAL_API_KEY and is unbound or bound to the key's resource, project or organization; otherwise it is refused with 403. Audit-logged; under impersonation the event names the impersonator. Deprecated: reveal with POST; GET will be removed.
+	// Returns the decrypted key value. A key with an assignee is revealed only to the assignee. Any other key is revealed to whoever holds RESOURCE.REVEAL_API_KEY on the resource's project or organization. Staff and support are no exception, and a reveal while impersonating a user is refused with 403. Signed in with the API token or a session, the request needs a re-authentication grant for reveal_api_key in X-Reauthentication-Grant, or gets a 401 challenge; a user who signs in only through an identity provider, with no method to re-authenticate with, reveals without one. A personal access token needs no grant: it reveals a key only when it carries RESOURCE.REVEAL_API_KEY and is unbound or bound to the key's resource, project or organization; otherwise it is refused with 403. An OIDC access token needs no grant either. Audit-logged. Deprecated: reveal with POST; GET will be removed.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /api/marketplace-resource-api-keys/{uuid}/reveal/ (the `MarketplaceResourceApiKeysRevealRetrieve` operationId).
 	//
 	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
-	MarketplaceResourceApiKeysRevealRetrieveWithResponse(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*MarketplaceResourceApiKeysRevealRetrieveResponse, error)
+	MarketplaceResourceApiKeysRevealRetrieveWithResponse(ctx context.Context, uuid openapi_types.UUID, params *MarketplaceResourceApiKeysRevealRetrieveParams, reqEditors ...RequestEditorFn) (*MarketplaceResourceApiKeysRevealRetrieveResponse, error)
 
 	// MarketplaceResourceApiKeysRevealWithResponse Reveal an API key
 	//
-	// Returns the decrypted key value. A key with an assignee is revealed only to the assignee. Any other key is revealed to whoever holds RESOURCE.REVEAL_API_KEY on the resource's project or organization. Staff and support are no exception: staff reveal a key by impersonating a user who may. A personal access token reveals a key only when it carries RESOURCE.REVEAL_API_KEY and is unbound or bound to the key's resource, project or organization; otherwise it is refused with 403. Audit-logged; under impersonation the event names the impersonator.
+	// Returns the decrypted key value. A key with an assignee is revealed only to the assignee. Any other key is revealed to whoever holds RESOURCE.REVEAL_API_KEY on the resource's project or organization. Staff and support are no exception, and a reveal while impersonating a user is refused with 403. Signed in with the API token or a session, the request needs a re-authentication grant for reveal_api_key in X-Reauthentication-Grant, or gets a 401 challenge; a user who signs in only through an identity provider, with no method to re-authenticate with, reveals without one. A personal access token needs no grant: it reveals a key only when it carries RESOURCE.REVEAL_API_KEY and is unbound or bound to the key's resource, project or organization; otherwise it is refused with 403. An OIDC access token needs no grant either. Audit-logged.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /api/marketplace-resource-api-keys/{uuid}/reveal/ (the `MarketplaceResourceApiKeysReveal` operationId).
-	MarketplaceResourceApiKeysRevealWithResponse(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*MarketplaceResourceApiKeysRevealResponse, error)
+	MarketplaceResourceApiKeysRevealWithResponse(ctx context.Context, uuid openapi_types.UUID, params *MarketplaceResourceApiKeysRevealParams, reqEditors ...RequestEditorFn) (*MarketplaceResourceApiKeysRevealResponse, error)
 
 	// MarketplaceResourceApiKeysRotateWithResponse Rotate an API key
 	//
@@ -519939,12 +521508,19 @@ type ClientWithResponsesInterface interface {
 	// Send all draft assignment batches for this call.
 	ProposalProtectedCallsSendAllAssignmentsWithResponse(ctx context.Context, uuid openapi_types.UUID, body ProposalProtectedCallsSendAllAssignmentsJSONRequestBody, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsSendAllAssignmentsResponse, error)
 
-	// ProposalProtectedCallsSendInvitationsWithResponse performs a POST /api/proposal-protected-calls/{uuid}/send-invitations/ (the `ProposalProtectedCallsSendInvitations` operationId) request.
+	// ProposalProtectedCallsSendInvitationsWithBodyWithResponse performs a POST /api/proposal-protected-calls/{uuid}/send-invitations/ (the `ProposalProtectedCallsSendInvitations` operationId) request,
+	// with any type of body and a specified content type.
 	//
-	// Send invitations to all confirmed suggestions.
+	// Send invitations to all confirmed suggestions: to the round named, on a call whose team is per round.
 	//
 	// Returns a wrapper object for the known response body format(s).
-	ProposalProtectedCallsSendInvitationsWithResponse(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsSendInvitationsResponse, error)
+	ProposalProtectedCallsSendInvitationsWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsSendInvitationsResponse, error)
+
+	// ProposalProtectedCallsSendInvitationsWithResponse performs a POST /api/proposal-protected-calls/{uuid}/send-invitations/ (the `ProposalProtectedCallsSendInvitations` operationId) request.
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Send invitations to all confirmed suggestions: to the round named, on a call whose team is per round.
+	ProposalProtectedCallsSendInvitationsWithResponse(ctx context.Context, uuid openapi_types.UUID, body ProposalProtectedCallsSendInvitationsJSONRequestBody, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsSendInvitationsResponse, error)
 
 	// ProposalProtectedCallsStatsRetrieveWithResponse performs a GET /api/proposal-protected-calls/{uuid}/stats/ (the `ProposalProtectedCallsStatsRetrieve` operationId) request.
 	//
@@ -537349,6 +538925,204 @@ func (r CallRoundsRetrieveResponse) ContentType() string {
 	return ""
 }
 
+type CallRoundsAddUserResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *UserRoleExpirationTime
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r CallRoundsAddUserResponse) GetJSON201() *UserRoleExpirationTime {
+	return r.JSON201
+}
+
+// GetBody returns the raw response body bytes
+func (r CallRoundsAddUserResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r CallRoundsAddUserResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CallRoundsAddUserResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CallRoundsAddUserResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type CallRoundsCopyTeamResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *RoundTeamCopyResult
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r CallRoundsCopyTeamResponse) GetJSON200() *RoundTeamCopyResult {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r CallRoundsCopyTeamResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r CallRoundsCopyTeamResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CallRoundsCopyTeamResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CallRoundsCopyTeamResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type CallRoundsDeleteUserResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// GetBody returns the raw response body bytes
+func (r CallRoundsDeleteUserResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r CallRoundsDeleteUserResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CallRoundsDeleteUserResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CallRoundsDeleteUserResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+// CallRoundsListUsersListResponse200Headers the declared response headers of an HTTP 200 response for CallRoundsListUsersList
+type CallRoundsListUsersListResponse200Headers struct {
+	XResultCount *int
+}
+
+type CallRoundsListUsersListResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *[]UserRoleDetails
+	// Headers200 the parsed response headers for an HTTP 200 response
+	Headers200 *CallRoundsListUsersListResponse200Headers
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r CallRoundsListUsersListResponse) GetJSON200() *[]UserRoleDetails {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r CallRoundsListUsersListResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r CallRoundsListUsersListResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CallRoundsListUsersListResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CallRoundsListUsersListResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type CallRoundsListUsersCountResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// GetBody returns the raw response body bytes
+func (r CallRoundsListUsersCountResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r CallRoundsListUsersCountResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CallRoundsListUsersCountResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CallRoundsListUsersCountResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 // CallRoundsReviewersListResponse200Headers the declared response headers of an HTTP 200 response for CallRoundsReviewersList
 type CallRoundsReviewersListResponse200Headers struct {
 	XResultCount *int
@@ -537391,6 +539165,88 @@ func (r CallRoundsReviewersListResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r CallRoundsReviewersListResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type CallRoundsSetPanelChairsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ProtectedRound
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r CallRoundsSetPanelChairsResponse) GetJSON200() *ProtectedRound {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r CallRoundsSetPanelChairsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r CallRoundsSetPanelChairsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CallRoundsSetPanelChairsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CallRoundsSetPanelChairsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type CallRoundsUpdateUserResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *UserRoleExpirationTime
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r CallRoundsUpdateUserResponse) GetJSON200() *UserRoleExpirationTime {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r CallRoundsUpdateUserResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r CallRoundsUpdateUserResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CallRoundsUpdateUserResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CallRoundsUpdateUserResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -568053,25 +569909,32 @@ func (r MarketplaceOfferingUsersRequestDeletionResponse) ContentType() string {
 	return ""
 }
 
-type MarketplaceOfferingUsersRevealInitialPasswordRetrieveResponse struct {
+type MarketplaceOfferingUsersRevealInitialPasswordResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *OfferingUserInitialPassword
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *ReauthenticationChallenge
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r MarketplaceOfferingUsersRevealInitialPasswordRetrieveResponse) GetJSON200() *OfferingUserInitialPassword {
+func (r MarketplaceOfferingUsersRevealInitialPasswordResponse) GetJSON200() *OfferingUserInitialPassword {
 	return r.JSON200
 }
 
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r MarketplaceOfferingUsersRevealInitialPasswordResponse) GetJSON401() *ReauthenticationChallenge {
+	return r.JSON401
+}
+
 // GetBody returns the raw response body bytes
-func (r MarketplaceOfferingUsersRevealInitialPasswordRetrieveResponse) GetBody() []byte {
+func (r MarketplaceOfferingUsersRevealInitialPasswordResponse) GetBody() []byte {
 	return r.Body
 }
 
 // Status returns HTTPResponse.Status
-func (r MarketplaceOfferingUsersRevealInitialPasswordRetrieveResponse) Status() string {
+func (r MarketplaceOfferingUsersRevealInitialPasswordResponse) Status() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Status
 	}
@@ -568079,7 +569942,7 @@ func (r MarketplaceOfferingUsersRevealInitialPasswordRetrieveResponse) Status() 
 }
 
 // StatusCode returns HTTPResponse.StatusCode
-func (r MarketplaceOfferingUsersRevealInitialPasswordRetrieveResponse) StatusCode() int {
+func (r MarketplaceOfferingUsersRevealInitialPasswordResponse) StatusCode() int {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.StatusCode
 	}
@@ -568087,7 +569950,7 @@ func (r MarketplaceOfferingUsersRevealInitialPasswordRetrieveResponse) StatusCod
 }
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r MarketplaceOfferingUsersRevealInitialPasswordRetrieveResponse) ContentType() string {
+func (r MarketplaceOfferingUsersRevealInitialPasswordResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -574514,6 +576377,47 @@ func (r MarketplaceProviderOfferingsImportableResourcesListResponse) StatusCode(
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r MarketplaceProviderOfferingsImportableResourcesListResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type MarketplaceProviderOfferingsLintRetrieveResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *OfferingLint
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r MarketplaceProviderOfferingsLintRetrieveResponse) GetJSON200() *OfferingLint {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r MarketplaceProviderOfferingsLintRetrieveResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r MarketplaceProviderOfferingsLintRetrieveResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r MarketplaceProviderOfferingsLintRetrieveResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r MarketplaceProviderOfferingsLintRetrieveResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -580949,11 +582853,18 @@ type MarketplaceResourceApiKeysRevealRetrieveResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *ResourceApiKey
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *ReauthenticationChallenge
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r MarketplaceResourceApiKeysRevealRetrieveResponse) GetJSON200() *ResourceApiKey {
 	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r MarketplaceResourceApiKeysRevealRetrieveResponse) GetJSON401() *ReauthenticationChallenge {
+	return r.JSON401
 }
 
 // GetBody returns the raw response body bytes
@@ -580990,11 +582901,18 @@ type MarketplaceResourceApiKeysRevealResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *ResourceApiKey
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *ReauthenticationChallenge
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r MarketplaceResourceApiKeysRevealResponse) GetJSON200() *ResourceApiKey {
 	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r MarketplaceResourceApiKeysRevealResponse) GetJSON401() *ReauthenticationChallenge {
+	return r.JSON401
 }
 
 // GetBody returns the raw response body bytes
@@ -663886,6 +665804,126 @@ func (c *ClientWithResponses) CallRoundsRetrieveWithResponse(ctx context.Context
 	return ParseCallRoundsRetrieveResponse(rsp)
 }
 
+// CallRoundsAddUserWithBodyWithResponse Grant a role to a user
+//
+// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/call-rounds/{uuid}/add_user/ (the `CallRoundsAddUser` operationId).
+func (c *ClientWithResponses) CallRoundsAddUserWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CallRoundsAddUserResponse, error) {
+	rsp, err := c.CallRoundsAddUserWithBody(ctx, uuid, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCallRoundsAddUserResponse(rsp)
+}
+
+// CallRoundsAddUserWithResponse Grant a role to a user
+//
+// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/call-rounds/{uuid}/add_user/ (the `CallRoundsAddUser` operationId).
+func (c *ClientWithResponses) CallRoundsAddUserWithResponse(ctx context.Context, uuid openapi_types.UUID, body CallRoundsAddUserJSONRequestBody, reqEditors ...RequestEditorFn) (*CallRoundsAddUserResponse, error) {
+	rsp, err := c.CallRoundsAddUser(ctx, uuid, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCallRoundsAddUserResponse(rsp)
+}
+
+// CallRoundsCopyTeamWithBodyWithResponse Copy another round's team to the round
+//
+// On a call whose team is per round: grant the round the panel members and reviewers of another round of the call, keeping those it has, and that round's panel chair and vice-chair where the round names none.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/call-rounds/{uuid}/copy_team/ (the `CallRoundsCopyTeam` operationId).
+func (c *ClientWithResponses) CallRoundsCopyTeamWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CallRoundsCopyTeamResponse, error) {
+	rsp, err := c.CallRoundsCopyTeamWithBody(ctx, uuid, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCallRoundsCopyTeamResponse(rsp)
+}
+
+// CallRoundsCopyTeamWithResponse Copy another round's team to the round
+//
+// On a call whose team is per round: grant the round the panel members and reviewers of another round of the call, keeping those it has, and that round's panel chair and vice-chair where the round names none.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/call-rounds/{uuid}/copy_team/ (the `CallRoundsCopyTeam` operationId).
+func (c *ClientWithResponses) CallRoundsCopyTeamWithResponse(ctx context.Context, uuid openapi_types.UUID, body CallRoundsCopyTeamJSONRequestBody, reqEditors ...RequestEditorFn) (*CallRoundsCopyTeamResponse, error) {
+	rsp, err := c.CallRoundsCopyTeam(ctx, uuid, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCallRoundsCopyTeamResponse(rsp)
+}
+
+// CallRoundsDeleteUserWithBodyWithResponse Revoke a role from a user
+//
+// Removes a specific role from a user within the current scope. This effectively revokes their permissions associated with that role.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/call-rounds/{uuid}/delete_user/ (the `CallRoundsDeleteUser` operationId).
+func (c *ClientWithResponses) CallRoundsDeleteUserWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CallRoundsDeleteUserResponse, error) {
+	rsp, err := c.CallRoundsDeleteUserWithBody(ctx, uuid, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCallRoundsDeleteUserResponse(rsp)
+}
+
+// CallRoundsDeleteUserWithResponse Revoke a role from a user
+//
+// Removes a specific role from a user within the current scope. This effectively revokes their permissions associated with that role.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/call-rounds/{uuid}/delete_user/ (the `CallRoundsDeleteUser` operationId).
+func (c *ClientWithResponses) CallRoundsDeleteUserWithResponse(ctx context.Context, uuid openapi_types.UUID, body CallRoundsDeleteUserJSONRequestBody, reqEditors ...RequestEditorFn) (*CallRoundsDeleteUserResponse, error) {
+	rsp, err := c.CallRoundsDeleteUser(ctx, uuid, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCallRoundsDeleteUserResponse(rsp)
+}
+
+// CallRoundsListUsersListWithResponse List users and their roles in a scope
+//
+// Retrieves a list of users who have a role within a specific scope (e.g., a project or an organization). The list can be filtered by user details or role.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/call-rounds/{uuid}/list_users/ (the `CallRoundsListUsersList` operationId).
+func (c *ClientWithResponses) CallRoundsListUsersListWithResponse(ctx context.Context, uuid openapi_types.UUID, params *CallRoundsListUsersListParams, reqEditors ...RequestEditorFn) (*CallRoundsListUsersListResponse, error) {
+	rsp, err := c.CallRoundsListUsersList(ctx, uuid, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCallRoundsListUsersListResponse(rsp)
+}
+
+// CallRoundsListUsersCountWithResponse List users and their roles in a scope
+//
+// Get number of items in the collection matching the request parameters.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with HEAD /api/call-rounds/{uuid}/list_users/ (the `CallRoundsListUsersCount` operationId).
+func (c *ClientWithResponses) CallRoundsListUsersCountWithResponse(ctx context.Context, uuid openapi_types.UUID, params *CallRoundsListUsersCountParams, reqEditors ...RequestEditorFn) (*CallRoundsListUsersCountResponse, error) {
+	rsp, err := c.CallRoundsListUsersCount(ctx, uuid, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCallRoundsListUsersCountResponse(rsp)
+}
+
 // CallRoundsReviewersListWithResponse performs a GET /api/call-rounds/{uuid}/reviewers/ (the `CallRoundsReviewersList` operationId) request.
 //
 // Return list of reviewers for round.
@@ -663897,6 +665935,66 @@ func (c *ClientWithResponses) CallRoundsReviewersListWithResponse(ctx context.Co
 		return nil, err
 	}
 	return ParseCallRoundsReviewersListResponse(rsp)
+}
+
+// CallRoundsSetPanelChairsWithBodyWithResponse Set the round's panel chair and vice-chair
+//
+// On a call whose team is per round: who of the round's panel members chairs its panel, and who deputises. A field left out keeps its seat; null empties it.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/call-rounds/{uuid}/set_panel_chairs/ (the `CallRoundsSetPanelChairs` operationId).
+func (c *ClientWithResponses) CallRoundsSetPanelChairsWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CallRoundsSetPanelChairsResponse, error) {
+	rsp, err := c.CallRoundsSetPanelChairsWithBody(ctx, uuid, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCallRoundsSetPanelChairsResponse(rsp)
+}
+
+// CallRoundsSetPanelChairsWithResponse Set the round's panel chair and vice-chair
+//
+// On a call whose team is per round: who of the round's panel members chairs its panel, and who deputises. A field left out keeps its seat; null empties it.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/call-rounds/{uuid}/set_panel_chairs/ (the `CallRoundsSetPanelChairs` operationId).
+func (c *ClientWithResponses) CallRoundsSetPanelChairsWithResponse(ctx context.Context, uuid openapi_types.UUID, body CallRoundsSetPanelChairsJSONRequestBody, reqEditors ...RequestEditorFn) (*CallRoundsSetPanelChairsResponse, error) {
+	rsp, err := c.CallRoundsSetPanelChairs(ctx, uuid, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCallRoundsSetPanelChairsResponse(rsp)
+}
+
+// CallRoundsUpdateUserWithBodyWithResponse Update a user's role expiration
+//
+// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/call-rounds/{uuid}/update_user/ (the `CallRoundsUpdateUser` operationId).
+func (c *ClientWithResponses) CallRoundsUpdateUserWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CallRoundsUpdateUserResponse, error) {
+	rsp, err := c.CallRoundsUpdateUserWithBody(ctx, uuid, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCallRoundsUpdateUserResponse(rsp)
+}
+
+// CallRoundsUpdateUserWithResponse Update a user's role expiration
+//
+// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/call-rounds/{uuid}/update_user/ (the `CallRoundsUpdateUser` operationId).
+func (c *ClientWithResponses) CallRoundsUpdateUserWithResponse(ctx context.Context, uuid openapi_types.UUID, body CallRoundsUpdateUserJSONRequestBody, reqEditors ...RequestEditorFn) (*CallRoundsUpdateUserResponse, error) {
+	rsp, err := c.CallRoundsUpdateUser(ctx, uuid, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCallRoundsUpdateUserResponse(rsp)
 }
 
 // CallTemplatesListWithResponse performs a GET /api/call-templates/ (the `CallTemplatesList` operationId) request.
@@ -677206,19 +679304,19 @@ func (c *ClientWithResponses) MarketplaceOfferingUsersRequestDeletionWithRespons
 	return ParseMarketplaceOfferingUsersRequestDeletionResponse(rsp)
 }
 
-// MarketplaceOfferingUsersRevealInitialPasswordRetrieveWithResponse Reveal the user's initial password
+// MarketplaceOfferingUsersRevealInitialPasswordWithResponse Reveal the user's initial password
 //
-// Returns the password the site agent created the user's account with at the backend. Revealed only to the user it belongs to, signed in as themselves: refused with 403 to anyone else, to staff impersonating the user, and to a personal access token. Audit-logged. It is the initial password: once the user changes it at the backend, it no longer works.
+// Returns the password the site agent created the user's account with at the backend. Revealed only to the user it belongs to, signed in as themselves: refused with 403 to anyone else, to staff impersonating the user, and to a personal access token. Signed in with the API token or a session, the request needs a re-authentication grant for reveal_initial_password in X-Reauthentication-Grant, or gets a 401 challenge; a user who signs in only through an identity provider, with no method to re-authenticate with, reveals without one, as does an OIDC access token. Audit-logged. It is the initial password: once the user changes it at the backend, it no longer works.
 //
 // Returns a wrapper object for the known response body format(s).
 //
-// Corresponds with GET /api/marketplace-offering-users/{uuid}/reveal_initial_password/ (the `MarketplaceOfferingUsersRevealInitialPasswordRetrieve` operationId).
-func (c *ClientWithResponses) MarketplaceOfferingUsersRevealInitialPasswordRetrieveWithResponse(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*MarketplaceOfferingUsersRevealInitialPasswordRetrieveResponse, error) {
-	rsp, err := c.MarketplaceOfferingUsersRevealInitialPasswordRetrieve(ctx, uuid, reqEditors...)
+// Corresponds with POST /api/marketplace-offering-users/{uuid}/reveal_initial_password/ (the `MarketplaceOfferingUsersRevealInitialPassword` operationId).
+func (c *ClientWithResponses) MarketplaceOfferingUsersRevealInitialPasswordWithResponse(ctx context.Context, uuid openapi_types.UUID, params *MarketplaceOfferingUsersRevealInitialPasswordParams, reqEditors ...RequestEditorFn) (*MarketplaceOfferingUsersRevealInitialPasswordResponse, error) {
+	rsp, err := c.MarketplaceOfferingUsersRevealInitialPassword(ctx, uuid, params, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
-	return ParseMarketplaceOfferingUsersRevealInitialPasswordRetrieveResponse(rsp)
+	return ParseMarketplaceOfferingUsersRevealInitialPasswordResponse(rsp)
 }
 
 // MarketplaceOfferingUsersSetDeletedWithResponse Set state to Deleted
@@ -680403,6 +682501,21 @@ func (c *ClientWithResponses) MarketplaceProviderOfferingsImportableResourcesLis
 		return nil, err
 	}
 	return ParseMarketplaceProviderOfferingsImportableResourcesListResponse(rsp)
+}
+
+// MarketplaceProviderOfferingsLintRetrieveWithResponse Check the offering's data for what breaks cost estimates
+//
+// Findings on the offering's prices, units, billing types and site that make it bill something other than intended. Plans of the provider's other offerings that the caller may list are compared too.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/marketplace-provider-offerings/{uuid}/lint/ (the `MarketplaceProviderOfferingsLintRetrieve` operationId).
+func (c *ClientWithResponses) MarketplaceProviderOfferingsLintRetrieveWithResponse(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*MarketplaceProviderOfferingsLintRetrieveResponse, error) {
+	rsp, err := c.MarketplaceProviderOfferingsLintRetrieve(ctx, uuid, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseMarketplaceProviderOfferingsLintRetrieveResponse(rsp)
 }
 
 // MarketplaceProviderOfferingsListCourseAccountsListWithResponse List course accounts for an offering
@@ -683948,15 +686061,15 @@ func (c *ClientWithResponses) MarketplaceResourceApiKeysRetryWithResponse(ctx co
 
 // MarketplaceResourceApiKeysRevealRetrieveWithResponse Reveal an API key (deprecated: use POST)
 //
-// Returns the decrypted key value. A key with an assignee is revealed only to the assignee. Any other key is revealed to whoever holds RESOURCE.REVEAL_API_KEY on the resource's project or organization. Staff and support are no exception: staff reveal a key by impersonating a user who may. A personal access token reveals a key only when it carries RESOURCE.REVEAL_API_KEY and is unbound or bound to the key's resource, project or organization; otherwise it is refused with 403. Audit-logged; under impersonation the event names the impersonator. Deprecated: reveal with POST; GET will be removed.
+// Returns the decrypted key value. A key with an assignee is revealed only to the assignee. Any other key is revealed to whoever holds RESOURCE.REVEAL_API_KEY on the resource's project or organization. Staff and support are no exception, and a reveal while impersonating a user is refused with 403. Signed in with the API token or a session, the request needs a re-authentication grant for reveal_api_key in X-Reauthentication-Grant, or gets a 401 challenge; a user who signs in only through an identity provider, with no method to re-authenticate with, reveals without one. A personal access token needs no grant: it reveals a key only when it carries RESOURCE.REVEAL_API_KEY and is unbound or bound to the key's resource, project or organization; otherwise it is refused with 403. An OIDC access token needs no grant either. Audit-logged. Deprecated: reveal with POST; GET will be removed.
 //
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /api/marketplace-resource-api-keys/{uuid}/reveal/ (the `MarketplaceResourceApiKeysRevealRetrieve` operationId).
 //
 // Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
-func (c *ClientWithResponses) MarketplaceResourceApiKeysRevealRetrieveWithResponse(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*MarketplaceResourceApiKeysRevealRetrieveResponse, error) {
-	rsp, err := c.MarketplaceResourceApiKeysRevealRetrieve(ctx, uuid, reqEditors...)
+func (c *ClientWithResponses) MarketplaceResourceApiKeysRevealRetrieveWithResponse(ctx context.Context, uuid openapi_types.UUID, params *MarketplaceResourceApiKeysRevealRetrieveParams, reqEditors ...RequestEditorFn) (*MarketplaceResourceApiKeysRevealRetrieveResponse, error) {
+	rsp, err := c.MarketplaceResourceApiKeysRevealRetrieve(ctx, uuid, params, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -683965,13 +686078,13 @@ func (c *ClientWithResponses) MarketplaceResourceApiKeysRevealRetrieveWithRespon
 
 // MarketplaceResourceApiKeysRevealWithResponse Reveal an API key
 //
-// Returns the decrypted key value. A key with an assignee is revealed only to the assignee. Any other key is revealed to whoever holds RESOURCE.REVEAL_API_KEY on the resource's project or organization. Staff and support are no exception: staff reveal a key by impersonating a user who may. A personal access token reveals a key only when it carries RESOURCE.REVEAL_API_KEY and is unbound or bound to the key's resource, project or organization; otherwise it is refused with 403. Audit-logged; under impersonation the event names the impersonator.
+// Returns the decrypted key value. A key with an assignee is revealed only to the assignee. Any other key is revealed to whoever holds RESOURCE.REVEAL_API_KEY on the resource's project or organization. Staff and support are no exception, and a reveal while impersonating a user is refused with 403. Signed in with the API token or a session, the request needs a re-authentication grant for reveal_api_key in X-Reauthentication-Grant, or gets a 401 challenge; a user who signs in only through an identity provider, with no method to re-authenticate with, reveals without one. A personal access token needs no grant: it reveals a key only when it carries RESOURCE.REVEAL_API_KEY and is unbound or bound to the key's resource, project or organization; otherwise it is refused with 403. An OIDC access token needs no grant either. Audit-logged.
 //
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /api/marketplace-resource-api-keys/{uuid}/reveal/ (the `MarketplaceResourceApiKeysReveal` operationId).
-func (c *ClientWithResponses) MarketplaceResourceApiKeysRevealWithResponse(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*MarketplaceResourceApiKeysRevealResponse, error) {
-	rsp, err := c.MarketplaceResourceApiKeysReveal(ctx, uuid, reqEditors...)
+func (c *ClientWithResponses) MarketplaceResourceApiKeysRevealWithResponse(ctx context.Context, uuid openapi_types.UUID, params *MarketplaceResourceApiKeysRevealParams, reqEditors ...RequestEditorFn) (*MarketplaceResourceApiKeysRevealResponse, error) {
+	rsp, err := c.MarketplaceResourceApiKeysReveal(ctx, uuid, params, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -706979,13 +709092,26 @@ func (c *ClientWithResponses) ProposalProtectedCallsSendAllAssignmentsWithRespon
 	return ParseProposalProtectedCallsSendAllAssignmentsResponse(rsp)
 }
 
-// ProposalProtectedCallsSendInvitationsWithResponse performs a POST /api/proposal-protected-calls/{uuid}/send-invitations/ (the `ProposalProtectedCallsSendInvitations` operationId) request.
+// ProposalProtectedCallsSendInvitationsWithBodyWithResponse performs a POST /api/proposal-protected-calls/{uuid}/send-invitations/ (the `ProposalProtectedCallsSendInvitations` operationId) request,
+// with any type of body and a specified content type.
 //
-// Send invitations to all confirmed suggestions.
+// Send invitations to all confirmed suggestions: to the round named, on a call whose team is per round.
 //
 // Returns a wrapper object for the known response body format(s).
-func (c *ClientWithResponses) ProposalProtectedCallsSendInvitationsWithResponse(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsSendInvitationsResponse, error) {
-	rsp, err := c.ProposalProtectedCallsSendInvitations(ctx, uuid, reqEditors...)
+func (c *ClientWithResponses) ProposalProtectedCallsSendInvitationsWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsSendInvitationsResponse, error) {
+	rsp, err := c.ProposalProtectedCallsSendInvitationsWithBody(ctx, uuid, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseProposalProtectedCallsSendInvitationsResponse(rsp)
+}
+
+// ProposalProtectedCallsSendInvitationsWithResponse performs a POST /api/proposal-protected-calls/{uuid}/send-invitations/ (the `ProposalProtectedCallsSendInvitations` operationId) request.
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Send invitations to all confirmed suggestions: to the round named, on a call whose team is per round.
+func (c *ClientWithResponses) ProposalProtectedCallsSendInvitationsWithResponse(ctx context.Context, uuid openapi_types.UUID, body ProposalProtectedCallsSendInvitationsJSONRequestBody, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsSendInvitationsResponse, error) {
+	rsp, err := c.ProposalProtectedCallsSendInvitations(ctx, uuid, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -725517,6 +727643,132 @@ func ParseCallRoundsRetrieveResponse(rsp *http.Response) (*CallRoundsRetrieveRes
 	return response, nil
 }
 
+// ParseCallRoundsAddUserResponse parses an HTTP response from a CallRoundsAddUserWithResponse call
+func ParseCallRoundsAddUserResponse(rsp *http.Response) (*CallRoundsAddUserResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CallRoundsAddUserResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest UserRoleExpirationTime
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case rsp.StatusCode == 400:
+		break // No content-type
+
+	}
+
+	return response, nil
+}
+
+// ParseCallRoundsCopyTeamResponse parses an HTTP response from a CallRoundsCopyTeamWithResponse call
+func ParseCallRoundsCopyTeamResponse(rsp *http.Response) (*CallRoundsCopyTeamResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CallRoundsCopyTeamResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest RoundTeamCopyResult
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseCallRoundsDeleteUserResponse parses an HTTP response from a CallRoundsDeleteUserWithResponse call
+func ParseCallRoundsDeleteUserResponse(rsp *http.Response) (*CallRoundsDeleteUserResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CallRoundsDeleteUserResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParseCallRoundsListUsersListResponse parses an HTTP response from a CallRoundsListUsersListWithResponse call
+func ParseCallRoundsListUsersListResponse(rsp *http.Response) (*CallRoundsListUsersListResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CallRoundsListUsersListResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest []UserRoleDetails
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 200:
+		var headers CallRoundsListUsersListResponse200Headers
+		if values := rsp.Header.Values("x-result-count"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "x-result-count", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XResultCount = &value
+		}
+		response.Headers200 = &headers
+	}
+
+	return response, nil
+}
+
+// ParseCallRoundsListUsersCountResponse parses an HTTP response from a CallRoundsListUsersCountWithResponse call
+func ParseCallRoundsListUsersCountResponse(rsp *http.Response) (*CallRoundsListUsersCountResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CallRoundsListUsersCountResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
 // ParseCallRoundsReviewersListResponse parses an HTTP response from a CallRoundsReviewersListWithResponse call
 func ParseCallRoundsReviewersListResponse(rsp *http.Response) (*CallRoundsReviewersListResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -725551,6 +727803,58 @@ func ParseCallRoundsReviewersListResponse(rsp *http.Response) (*CallRoundsReview
 			headers.XResultCount = &value
 		}
 		response.Headers200 = &headers
+	}
+
+	return response, nil
+}
+
+// ParseCallRoundsSetPanelChairsResponse parses an HTTP response from a CallRoundsSetPanelChairsWithResponse call
+func ParseCallRoundsSetPanelChairsResponse(rsp *http.Response) (*CallRoundsSetPanelChairsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CallRoundsSetPanelChairsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ProtectedRound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseCallRoundsUpdateUserResponse parses an HTTP response from a CallRoundsUpdateUserWithResponse call
+func ParseCallRoundsUpdateUserResponse(rsp *http.Response) (*CallRoundsUpdateUserResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CallRoundsUpdateUserResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest UserRoleExpirationTime
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
 	}
 
 	return response, nil
@@ -745004,15 +747308,15 @@ func ParseMarketplaceOfferingUsersRequestDeletionResponse(rsp *http.Response) (*
 	return response, nil
 }
 
-// ParseMarketplaceOfferingUsersRevealInitialPasswordRetrieveResponse parses an HTTP response from a MarketplaceOfferingUsersRevealInitialPasswordRetrieveWithResponse call
-func ParseMarketplaceOfferingUsersRevealInitialPasswordRetrieveResponse(rsp *http.Response) (*MarketplaceOfferingUsersRevealInitialPasswordRetrieveResponse, error) {
+// ParseMarketplaceOfferingUsersRevealInitialPasswordResponse parses an HTTP response from a MarketplaceOfferingUsersRevealInitialPasswordWithResponse call
+func ParseMarketplaceOfferingUsersRevealInitialPasswordResponse(rsp *http.Response) (*MarketplaceOfferingUsersRevealInitialPasswordResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
 	defer func() { _ = rsp.Body.Close() }()
 	if err != nil {
 		return nil, err
 	}
 
-	response := &MarketplaceOfferingUsersRevealInitialPasswordRetrieveResponse{
+	response := &MarketplaceOfferingUsersRevealInitialPasswordResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
 	}
@@ -745024,6 +747328,13 @@ func ParseMarketplaceOfferingUsersRevealInitialPasswordRetrieveResponse(rsp *htt
 			return nil, err
 		}
 		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ReauthenticationChallenge
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
 
 	}
 
@@ -749033,6 +751344,32 @@ func ParseMarketplaceProviderOfferingsImportableResourcesListResponse(rsp *http.
 			headers.XResultCount = &value
 		}
 		response.Headers200 = &headers
+	}
+
+	return response, nil
+}
+
+// ParseMarketplaceProviderOfferingsLintRetrieveResponse parses an HTTP response from a MarketplaceProviderOfferingsLintRetrieveWithResponse call
+func ParseMarketplaceProviderOfferingsLintRetrieveResponse(rsp *http.Response) (*MarketplaceProviderOfferingsLintRetrieveResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &MarketplaceProviderOfferingsLintRetrieveResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest OfferingLint
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
 	}
 
 	return response, nil
@@ -753120,6 +755457,13 @@ func ParseMarketplaceResourceApiKeysRevealRetrieveResponse(rsp *http.Response) (
 		}
 		response.JSON200 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ReauthenticationChallenge
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
 	}
 
 	return response, nil
@@ -753145,6 +755489,13 @@ func ParseMarketplaceResourceApiKeysRevealResponse(rsp *http.Response) (*Marketp
 			return nil, err
 		}
 		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ReauthenticationChallenge
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
 
 	}
 
