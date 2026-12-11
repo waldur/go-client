@@ -18925,6 +18925,24 @@ func (e OutcomeSetEnum) Valid() bool {
 	}
 }
 
+// Defines values for PanelReadsEnum.
+const (
+	PanelReadsEnumAll      PanelReadsEnum = "all"
+	PanelReadsEnumOwnPanel PanelReadsEnum = "own_panel"
+)
+
+// Valid indicates whether the value is a known member of the PanelReadsEnum enum.
+func (e PanelReadsEnum) Valid() bool {
+	switch e {
+	case PanelReadsEnumAll:
+		return true
+	case PanelReadsEnumOwnPanel:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for PaymentProfileOEnum.
 const (
 	PaymentProfileOEnumIsActive         PaymentProfileOEnum = "is_active"
@@ -21235,6 +21253,7 @@ const (
 	ProtectedCallFieldEnumPanelChair                          ProtectedCallFieldEnum = "panel_chair"
 	ProtectedCallFieldEnumPanelChairName                      ProtectedCallFieldEnum = "panel_chair_name"
 	ProtectedCallFieldEnumPanelChairUuid                      ProtectedCallFieldEnum = "panel_chair_uuid"
+	ProtectedCallFieldEnumPanelReads                          ProtectedCallFieldEnum = "panel_reads"
 	ProtectedCallFieldEnumPanelViceChair                      ProtectedCallFieldEnum = "panel_vice_chair"
 	ProtectedCallFieldEnumPanelViceChairName                  ProtectedCallFieldEnum = "panel_vice_chair_name"
 	ProtectedCallFieldEnumPanelViceChairUuid                  ProtectedCallFieldEnum = "panel_vice_chair_uuid"
@@ -21245,6 +21264,7 @@ const (
 	ProtectedCallFieldEnumProposalSlugTemplate                ProtectedCallFieldEnum = "proposal_slug_template"
 	ProtectedCallFieldEnumPublishResults                      ProtectedCallFieldEnum = "publish_results"
 	ProtectedCallFieldEnumReferenceCode                       ProtectedCallFieldEnum = "reference_code"
+	ProtectedCallFieldEnumRequiresExpertContract              ProtectedCallFieldEnum = "requires_expert_contract"
 	ProtectedCallFieldEnumResourceTemplateSelectionMode       ProtectedCallFieldEnum = "resource_template_selection_mode"
 	ProtectedCallFieldEnumResourceTemplates                   ProtectedCallFieldEnum = "resource_templates"
 	ProtectedCallFieldEnumReviewScoreMax                      ProtectedCallFieldEnum = "review_score_max"
@@ -21352,6 +21372,8 @@ func (e ProtectedCallFieldEnum) Valid() bool {
 		return true
 	case ProtectedCallFieldEnumPanelChairUuid:
 		return true
+	case ProtectedCallFieldEnumPanelReads:
+		return true
 	case ProtectedCallFieldEnumPanelViceChair:
 		return true
 	case ProtectedCallFieldEnumPanelViceChairName:
@@ -21371,6 +21393,8 @@ func (e ProtectedCallFieldEnum) Valid() bool {
 	case ProtectedCallFieldEnumPublishResults:
 		return true
 	case ProtectedCallFieldEnumReferenceCode:
+		return true
+	case ProtectedCallFieldEnumRequiresExpertContract:
 		return true
 	case ProtectedCallFieldEnumResourceTemplateSelectionMode:
 		return true
@@ -43383,6 +43407,46 @@ type ExecutionModeEnum string
 // ExecutionStateEnum defines model for ExecutionStateEnum.
 type ExecutionStateEnum string
 
+// ExpertContract defines model for ExpertContract.
+type ExpertContract struct {
+	Call              openapi_types.UUID `json:"call"`
+	CallName          *string            `json:"call_name,omitempty"`
+	Created           *time.Time         `json:"created,omitempty"`
+	CreatedByFullName *string            `json:"created_by_full_name,omitempty"`
+
+	// HasAccess The expert holds a panel member's or a reviewer's role where the contract covers.
+	HasAccess *bool      `json:"has_access,omitempty"`
+	IsSigned  *bool      `json:"is_signed,omitempty"`
+	Modified  *time.Time `json:"modified,omitempty"`
+	Notes     *string    `json:"notes,omitempty"`
+	Reference *string    `json:"reference,omitempty"`
+
+	// Round The round it covers; null for every round of the call.
+	Round     *openapi_types.UUID `json:"round,omitempty"`
+	RoundName *string             `json:"round_name,omitempty"`
+
+	// SignedOn When the contract was fully signed; empty while it is not.
+	SignedOn     *openapi_types.Date  `json:"signed_on,omitempty"`
+	User         openapi_types.UUID   `json:"user"`
+	UserEmail    *openapi_types.Email `json:"user_email,omitempty"`
+	UserFullName *string              `json:"user_full_name,omitempty"`
+	Uuid         *openapi_types.UUID  `json:"uuid,omitempty"`
+}
+
+// ExpertContractRequest defines model for ExpertContractRequest.
+type ExpertContractRequest struct {
+	Call      openapi_types.UUID `json:"call"`
+	Notes     *string            `json:"notes,omitempty"`
+	Reference *string            `json:"reference,omitempty"`
+
+	// Round The round it covers; null for every round of the call.
+	Round *openapi_types.UUID `json:"round,omitempty"`
+
+	// SignedOn When the contract was fully signed; empty while it is not.
+	SignedOn *openapi_types.Date `json:"signed_on,omitempty"`
+	User     openapi_types.UUID  `json:"user"`
+}
+
 // ExpertiseCategory defines model for ExpertiseCategory.
 type ExpertiseCategory struct {
 	Code        string  `json:"code"`
@@ -57486,6 +57550,9 @@ type PaidRequestMultipart struct {
 	Proof *openapi_types.File `json:"proof,omitempty"`
 }
 
+// PanelReadsEnum defines model for PanelReadsEnum.
+type PanelReadsEnum string
+
 // PartitionQoSItemRequest defines model for PartitionQoSItemRequest.
 type PartitionQoSItemRequest struct {
 	IsDefault *bool              `json:"is_default,omitempty"`
@@ -58630,6 +58697,20 @@ type PatchedEmailHookRequest struct {
 	EventGroups *[]EventGroupsEnum   `json:"event_groups,omitempty"`
 	EventTypes  *[]EventTypesEnum    `json:"event_types,omitempty"`
 	IsActive    *bool                `json:"is_active,omitempty"`
+}
+
+// PatchedExpertContractRequest defines model for PatchedExpertContractRequest.
+type PatchedExpertContractRequest struct {
+	Call      *openapi_types.UUID `json:"call,omitempty"`
+	Notes     *string             `json:"notes,omitempty"`
+	Reference *string             `json:"reference,omitempty"`
+
+	// Round The round it covers; null for every round of the call.
+	Round *openapi_types.UUID `json:"round,omitempty"`
+
+	// SignedOn When the contract was fully signed; empty while it is not.
+	SignedOn *openapi_types.Date `json:"signed_on,omitempty"`
+	User     *openapi_types.UUID `json:"user,omitempty"`
 }
 
 // PatchedExternalLinkRequest defines model for PatchedExternalLinkRequest.
@@ -59944,7 +60025,10 @@ type PatchedProtectedCallRequest struct {
 	// OrderAuthorUser The person orders are attributed to when the author is a named contact. Must hold a role on this call or on the organization managing it.
 	OrderAuthorUser *openapi_types.UUID `json:"order_author_user,omitempty"`
 	PanelChair      *openapi_types.UUID `json:"panel_chair,omitempty"`
-	PanelViceChair  *openapi_types.UUID `json:"panel_vice_chair,omitempty"`
+
+	// PanelReads Which proposals a panel member reads as the panel: every submitted proposal of the rounds they sit for, or only those routed to a panel they sit on. The panel chair and vice-chair seats read every proposal of their round either way.
+	PanelReads     *PanelReadsEnum     `json:"panel_reads,omitempty"`
+	PanelViceChair *openapi_types.UUID `json:"panel_vice_chair,omitempty"`
 
 	// ProjectDescriptionTemplate Description given to the project an accepted proposal creates. Placeholders: {proposal_name}, {proposal_slug}, {call_prefix}, {call_slug}, {call_name}, {round_start}, {round_slug}, {org_slug}, {year}, {proposal_summary}, {proposal_description}. Empty means no description. The project description is not as private as the proposal: project members, organization owners and the service providers of the project's resources see it, and it is shared with external portals the project is connected to. {proposal_description} copies the full proposal text there; use {proposal_summary} unless that is intended.
 	ProjectDescriptionTemplate *string `json:"project_description_template,omitempty"`
@@ -59959,6 +60043,9 @@ type PatchedProtectedCallRequest struct {
 	// PublishResults When applicants learn the allocation decision: immediately, or for every proposal of a round together when a call manager publishes the round's results. Cannot be changed while decisions are held.
 	PublishResults *PublishResultsEnum `json:"publish_results,omitempty"`
 	ReferenceCode  *string             `json:"reference_code,omitempty"`
+
+	// RequiresExpertContract A panel member or reviewer role, or an evaluator role on a proposal, is granted only to someone whose expert contract for the round -- or for the whole call -- is recorded as signed.
+	RequiresExpertContract *bool `json:"requires_expert_contract,omitempty"`
 
 	// ResourceTemplateSelectionMode Whether a proposal may request several of the call's resource templates or at most one of them. Cannot be set to single while a draft proposal holds several resource requests.
 	ResourceTemplateSelectionMode *ResourceTemplateSelectionModeEnum `json:"resource_template_selection_mode,omitempty"`
@@ -60057,7 +60144,10 @@ type PatchedProtectedCallRequestForm struct {
 	// OrderAuthorUser The person orders are attributed to when the author is a named contact. Must hold a role on this call or on the organization managing it.
 	OrderAuthorUser *openapi_types.UUID `json:"order_author_user,omitempty"`
 	PanelChair      *openapi_types.UUID `json:"panel_chair,omitempty"`
-	PanelViceChair  *openapi_types.UUID `json:"panel_vice_chair,omitempty"`
+
+	// PanelReads Which proposals a panel member reads as the panel: every submitted proposal of the rounds they sit for, or only those routed to a panel they sit on. The panel chair and vice-chair seats read every proposal of their round either way.
+	PanelReads     *PanelReadsEnum     `json:"panel_reads,omitempty"`
+	PanelViceChair *openapi_types.UUID `json:"panel_vice_chair,omitempty"`
 
 	// ProjectDescriptionTemplate Description given to the project an accepted proposal creates. Placeholders: {proposal_name}, {proposal_slug}, {call_prefix}, {call_slug}, {call_name}, {round_start}, {round_slug}, {org_slug}, {year}, {proposal_summary}, {proposal_description}. Empty means no description. The project description is not as private as the proposal: project members, organization owners and the service providers of the project's resources see it, and it is shared with external portals the project is connected to. {proposal_description} copies the full proposal text there; use {proposal_summary} unless that is intended.
 	ProjectDescriptionTemplate *string `json:"project_description_template,omitempty"`
@@ -60072,6 +60162,9 @@ type PatchedProtectedCallRequestForm struct {
 	// PublishResults When applicants learn the allocation decision: immediately, or for every proposal of a round together when a call manager publishes the round's results. Cannot be changed while decisions are held.
 	PublishResults *PublishResultsEnum `json:"publish_results,omitempty"`
 	ReferenceCode  *string             `json:"reference_code,omitempty"`
+
+	// RequiresExpertContract A panel member or reviewer role, or an evaluator role on a proposal, is granted only to someone whose expert contract for the round -- or for the whole call -- is recorded as signed.
+	RequiresExpertContract *bool `json:"requires_expert_contract,omitempty"`
 
 	// ResourceTemplateSelectionMode Whether a proposal may request several of the call's resource templates or at most one of them. Cannot be set to single while a draft proposal holds several resource requests.
 	ResourceTemplateSelectionMode *ResourceTemplateSelectionModeEnum `json:"resource_template_selection_mode,omitempty"`
@@ -60170,7 +60263,10 @@ type PatchedProtectedCallRequestMultipart struct {
 	// OrderAuthorUser The person orders are attributed to when the author is a named contact. Must hold a role on this call or on the organization managing it.
 	OrderAuthorUser *openapi_types.UUID `json:"order_author_user,omitempty"`
 	PanelChair      *openapi_types.UUID `json:"panel_chair,omitempty"`
-	PanelViceChair  *openapi_types.UUID `json:"panel_vice_chair,omitempty"`
+
+	// PanelReads Which proposals a panel member reads as the panel: every submitted proposal of the rounds they sit for, or only those routed to a panel they sit on. The panel chair and vice-chair seats read every proposal of their round either way.
+	PanelReads     *PanelReadsEnum     `json:"panel_reads,omitempty"`
+	PanelViceChair *openapi_types.UUID `json:"panel_vice_chair,omitempty"`
 
 	// ProjectDescriptionTemplate Description given to the project an accepted proposal creates. Placeholders: {proposal_name}, {proposal_slug}, {call_prefix}, {call_slug}, {call_name}, {round_start}, {round_slug}, {org_slug}, {year}, {proposal_summary}, {proposal_description}. Empty means no description. The project description is not as private as the proposal: project members, organization owners and the service providers of the project's resources see it, and it is shared with external portals the project is connected to. {proposal_description} copies the full proposal text there; use {proposal_summary} unless that is intended.
 	ProjectDescriptionTemplate *string `json:"project_description_template,omitempty"`
@@ -60185,6 +60281,9 @@ type PatchedProtectedCallRequestMultipart struct {
 	// PublishResults When applicants learn the allocation decision: immediately, or for every proposal of a round together when a call manager publishes the round's results. Cannot be changed while decisions are held.
 	PublishResults *PublishResultsEnum `json:"publish_results,omitempty"`
 	ReferenceCode  *string             `json:"reference_code,omitempty"`
+
+	// RequiresExpertContract A panel member or reviewer role, or an evaluator role on a proposal, is granted only to someone whose expert contract for the round -- or for the whole call -- is recorded as signed.
+	RequiresExpertContract *bool `json:"requires_expert_contract,omitempty"`
 
 	// ResourceTemplateSelectionMode Whether a proposal may request several of the call's resource templates or at most one of them. Cannot be set to single while a draft proposal holds several resource requests.
 	ResourceTemplateSelectionMode *ResourceTemplateSelectionModeEnum `json:"resource_template_selection_mode,omitempty"`
@@ -64156,9 +64255,12 @@ type ProtectedCall struct {
 	PanelChair          *openapi_types.UUID `json:"panel_chair,omitempty"`
 	PanelChairName      *string             `json:"panel_chair_name,omitempty"`
 	PanelChairUuid      *openapi_types.UUID `json:"panel_chair_uuid,omitempty"`
-	PanelViceChair      *openapi_types.UUID `json:"panel_vice_chair,omitempty"`
-	PanelViceChairName  *string             `json:"panel_vice_chair_name,omitempty"`
-	PanelViceChairUuid  *openapi_types.UUID `json:"panel_vice_chair_uuid,omitempty"`
+
+	// PanelReads Which proposals a panel member reads as the panel: every submitted proposal of the rounds they sit for, or only those routed to a panel they sit on. The panel chair and vice-chair seats read every proposal of their round either way.
+	PanelReads         *PanelReadsEnum     `json:"panel_reads,omitempty"`
+	PanelViceChair     *openapi_types.UUID `json:"panel_vice_chair,omitempty"`
+	PanelViceChairName *string             `json:"panel_vice_chair_name,omitempty"`
+	PanelViceChairUuid *openapi_types.UUID `json:"panel_vice_chair_uuid,omitempty"`
 
 	// ProjectDescriptionTemplate Description given to the project an accepted proposal creates. Placeholders: {proposal_name}, {proposal_slug}, {call_prefix}, {call_slug}, {call_name}, {round_start}, {round_slug}, {org_slug}, {year}, {proposal_summary}, {proposal_description}. Empty means no description. The project description is not as private as the proposal: project members, organization owners and the service providers of the project's resources see it, and it is shared with external portals the project is connected to. {proposal_description} copies the full proposal text there; use {proposal_summary} unless that is intended.
 	ProjectDescriptionTemplate *string `json:"project_description_template,omitempty"`
@@ -64176,6 +64278,9 @@ type ProtectedCall struct {
 	// PublishResults When applicants learn the allocation decision: immediately, or for every proposal of a round together when a call manager publishes the round's results. Cannot be changed while decisions are held.
 	PublishResults *PublishResultsEnum `json:"publish_results,omitempty"`
 	ReferenceCode  *string             `json:"reference_code,omitempty"`
+
+	// RequiresExpertContract A panel member or reviewer role, or an evaluator role on a proposal, is granted only to someone whose expert contract for the round -- or for the whole call -- is recorded as signed.
+	RequiresExpertContract *bool `json:"requires_expert_contract,omitempty"`
 
 	// ResourceTemplateSelectionMode Whether a proposal may request several of the call's resource templates or at most one of them. Cannot be set to single while a draft proposal holds several resource requests.
 	ResourceTemplateSelectionMode *ResourceTemplateSelectionModeEnum `json:"resource_template_selection_mode,omitempty"`
@@ -64292,7 +64397,10 @@ type ProtectedCallRequest struct {
 	// OrderAuthorUser The person orders are attributed to when the author is a named contact. Must hold a role on this call or on the organization managing it.
 	OrderAuthorUser *openapi_types.UUID `json:"order_author_user,omitempty"`
 	PanelChair      *openapi_types.UUID `json:"panel_chair,omitempty"`
-	PanelViceChair  *openapi_types.UUID `json:"panel_vice_chair,omitempty"`
+
+	// PanelReads Which proposals a panel member reads as the panel: every submitted proposal of the rounds they sit for, or only those routed to a panel they sit on. The panel chair and vice-chair seats read every proposal of their round either way.
+	PanelReads     *PanelReadsEnum     `json:"panel_reads,omitempty"`
+	PanelViceChair *openapi_types.UUID `json:"panel_vice_chair,omitempty"`
 
 	// ProjectDescriptionTemplate Description given to the project an accepted proposal creates. Placeholders: {proposal_name}, {proposal_slug}, {call_prefix}, {call_slug}, {call_name}, {round_start}, {round_slug}, {org_slug}, {year}, {proposal_summary}, {proposal_description}. Empty means no description. The project description is not as private as the proposal: project members, organization owners and the service providers of the project's resources see it, and it is shared with external portals the project is connected to. {proposal_description} copies the full proposal text there; use {proposal_summary} unless that is intended.
 	ProjectDescriptionTemplate *string `json:"project_description_template,omitempty"`
@@ -64307,6 +64415,9 @@ type ProtectedCallRequest struct {
 	// PublishResults When applicants learn the allocation decision: immediately, or for every proposal of a round together when a call manager publishes the round's results. Cannot be changed while decisions are held.
 	PublishResults *PublishResultsEnum `json:"publish_results,omitempty"`
 	ReferenceCode  *string             `json:"reference_code,omitempty"`
+
+	// RequiresExpertContract A panel member or reviewer role, or an evaluator role on a proposal, is granted only to someone whose expert contract for the round -- or for the whole call -- is recorded as signed.
+	RequiresExpertContract *bool `json:"requires_expert_contract,omitempty"`
 
 	// ResourceTemplateSelectionMode Whether a proposal may request several of the call's resource templates or at most one of them. Cannot be set to single while a draft proposal holds several resource requests.
 	ResourceTemplateSelectionMode *ResourceTemplateSelectionModeEnum `json:"resource_template_selection_mode,omitempty"`
@@ -64406,7 +64517,10 @@ type ProtectedCallRequestForm struct {
 	// OrderAuthorUser The person orders are attributed to when the author is a named contact. Must hold a role on this call or on the organization managing it.
 	OrderAuthorUser *openapi_types.UUID `json:"order_author_user,omitempty"`
 	PanelChair      *openapi_types.UUID `json:"panel_chair,omitempty"`
-	PanelViceChair  *openapi_types.UUID `json:"panel_vice_chair,omitempty"`
+
+	// PanelReads Which proposals a panel member reads as the panel: every submitted proposal of the rounds they sit for, or only those routed to a panel they sit on. The panel chair and vice-chair seats read every proposal of their round either way.
+	PanelReads     *PanelReadsEnum     `json:"panel_reads,omitempty"`
+	PanelViceChair *openapi_types.UUID `json:"panel_vice_chair,omitempty"`
 
 	// ProjectDescriptionTemplate Description given to the project an accepted proposal creates. Placeholders: {proposal_name}, {proposal_slug}, {call_prefix}, {call_slug}, {call_name}, {round_start}, {round_slug}, {org_slug}, {year}, {proposal_summary}, {proposal_description}. Empty means no description. The project description is not as private as the proposal: project members, organization owners and the service providers of the project's resources see it, and it is shared with external portals the project is connected to. {proposal_description} copies the full proposal text there; use {proposal_summary} unless that is intended.
 	ProjectDescriptionTemplate *string `json:"project_description_template,omitempty"`
@@ -64421,6 +64535,9 @@ type ProtectedCallRequestForm struct {
 	// PublishResults When applicants learn the allocation decision: immediately, or for every proposal of a round together when a call manager publishes the round's results. Cannot be changed while decisions are held.
 	PublishResults *PublishResultsEnum `json:"publish_results,omitempty"`
 	ReferenceCode  *string             `json:"reference_code,omitempty"`
+
+	// RequiresExpertContract A panel member or reviewer role, or an evaluator role on a proposal, is granted only to someone whose expert contract for the round -- or for the whole call -- is recorded as signed.
+	RequiresExpertContract *bool `json:"requires_expert_contract,omitempty"`
 
 	// ResourceTemplateSelectionMode Whether a proposal may request several of the call's resource templates or at most one of them. Cannot be set to single while a draft proposal holds several resource requests.
 	ResourceTemplateSelectionMode *ResourceTemplateSelectionModeEnum `json:"resource_template_selection_mode,omitempty"`
@@ -64520,7 +64637,10 @@ type ProtectedCallRequestMultipart struct {
 	// OrderAuthorUser The person orders are attributed to when the author is a named contact. Must hold a role on this call or on the organization managing it.
 	OrderAuthorUser *openapi_types.UUID `json:"order_author_user,omitempty"`
 	PanelChair      *openapi_types.UUID `json:"panel_chair,omitempty"`
-	PanelViceChair  *openapi_types.UUID `json:"panel_vice_chair,omitempty"`
+
+	// PanelReads Which proposals a panel member reads as the panel: every submitted proposal of the rounds they sit for, or only those routed to a panel they sit on. The panel chair and vice-chair seats read every proposal of their round either way.
+	PanelReads     *PanelReadsEnum     `json:"panel_reads,omitempty"`
+	PanelViceChair *openapi_types.UUID `json:"panel_vice_chair,omitempty"`
 
 	// ProjectDescriptionTemplate Description given to the project an accepted proposal creates. Placeholders: {proposal_name}, {proposal_slug}, {call_prefix}, {call_slug}, {call_name}, {round_start}, {round_slug}, {org_slug}, {year}, {proposal_summary}, {proposal_description}. Empty means no description. The project description is not as private as the proposal: project members, organization owners and the service providers of the project's resources see it, and it is shared with external portals the project is connected to. {proposal_description} copies the full proposal text there; use {proposal_summary} unless that is intended.
 	ProjectDescriptionTemplate *string `json:"project_description_template,omitempty"`
@@ -64535,6 +64655,9 @@ type ProtectedCallRequestMultipart struct {
 	// PublishResults When applicants learn the allocation decision: immediately, or for every proposal of a round together when a call manager publishes the round's results. Cannot be changed while decisions are held.
 	PublishResults *PublishResultsEnum `json:"publish_results,omitempty"`
 	ReferenceCode  *string             `json:"reference_code,omitempty"`
+
+	// RequiresExpertContract A panel member or reviewer role, or an evaluator role on a proposal, is granted only to someone whose expert contract for the round -- or for the whole call -- is recorded as signed.
+	RequiresExpertContract *bool `json:"requires_expert_contract,omitempty"`
 
 	// ResourceTemplateSelectionMode Whether a proposal may request several of the call's resource templates or at most one of them. Cannot be set to single while a draft proposal holds several resource requests.
 	ResourceTemplateSelectionMode *ResourceTemplateSelectionModeEnum `json:"resource_template_selection_mode,omitempty"`
@@ -74846,6 +74969,16 @@ type TriggerSyncRequestRequest struct {
 type UnansweredComplianceQuestion struct {
 	Description string             `json:"description"`
 	Uuid        openapi_types.UUID `json:"uuid"`
+}
+
+// UncontractedGrant defines model for UncontractedGrant.
+type UncontractedGrant struct {
+	RoleName     string              `json:"role_name"`
+	RoundName    *string             `json:"round_name,omitempty"`
+	RoundUuid    *openapi_types.UUID `json:"round_uuid,omitempty"`
+	UserEmail    string              `json:"user_email"`
+	UserFullName string              `json:"user_full_name"`
+	UserUuid     openapi_types.UUID  `json:"user_uuid"`
 }
 
 // UndecidedAtRoundCompletionEnum defines model for UndecidedAtRoundCompletionEnum.
@@ -101828,6 +101961,74 @@ type ProposalBulkStepDecisionsCountParams struct {
 	Uuid     *openapi_types.UUID          `form:"uuid,omitempty" json:"uuid,omitempty"`
 }
 
+// ProposalExpertContractsListParams defines parameters for ProposalExpertContractsList.
+type ProposalExpertContractsListParams struct {
+	CallUuid     *openapi_types.UUID `form:"call_uuid,omitempty" json:"call_uuid,omitempty"`
+	ForWholeCall *bool               `form:"for_whole_call,omitempty" json:"for_whole_call,omitempty"`
+	HasAccess    *bool               `form:"has_access,omitempty" json:"has_access,omitempty"`
+	IsSigned     *bool               `form:"is_signed,omitempty" json:"is_signed,omitempty"`
+
+	// Page A page number within the paginated result set.
+	Page *Page `form:"page,omitempty" json:"page,omitempty"`
+
+	// PageSize Number of results to return per page.
+	PageSize  *PageSize           `form:"page_size,omitempty" json:"page_size,omitempty"`
+	Query     *string             `form:"query,omitempty" json:"query,omitempty"`
+	RoundUuid *openapi_types.UUID `form:"round_uuid,omitempty" json:"round_uuid,omitempty"`
+	UserUuid  *openapi_types.UUID `form:"user_uuid,omitempty" json:"user_uuid,omitempty"`
+}
+
+// ProposalExpertContractsCountParams defines parameters for ProposalExpertContractsCount.
+type ProposalExpertContractsCountParams struct {
+	CallUuid     *openapi_types.UUID `form:"call_uuid,omitempty" json:"call_uuid,omitempty"`
+	ForWholeCall *bool               `form:"for_whole_call,omitempty" json:"for_whole_call,omitempty"`
+	HasAccess    *bool               `form:"has_access,omitempty" json:"has_access,omitempty"`
+	IsSigned     *bool               `form:"is_signed,omitempty" json:"is_signed,omitempty"`
+
+	// Page A page number within the paginated result set.
+	Page *Page `form:"page,omitempty" json:"page,omitempty"`
+
+	// PageSize Number of results to return per page.
+	PageSize  *PageSize           `form:"page_size,omitempty" json:"page_size,omitempty"`
+	Query     *string             `form:"query,omitempty" json:"query,omitempty"`
+	RoundUuid *openapi_types.UUID `form:"round_uuid,omitempty" json:"round_uuid,omitempty"`
+	UserUuid  *openapi_types.UUID `form:"user_uuid,omitempty" json:"user_uuid,omitempty"`
+}
+
+// ProposalExpertContractsUncontractedListParams defines parameters for ProposalExpertContractsUncontractedList.
+type ProposalExpertContractsUncontractedListParams struct {
+	CallUuid     openapi_types.UUID `form:"call_uuid" json:"call_uuid"`
+	ForWholeCall *bool              `form:"for_whole_call,omitempty" json:"for_whole_call,omitempty"`
+	HasAccess    *bool              `form:"has_access,omitempty" json:"has_access,omitempty"`
+	IsSigned     *bool              `form:"is_signed,omitempty" json:"is_signed,omitempty"`
+
+	// Page A page number within the paginated result set.
+	Page *Page `form:"page,omitempty" json:"page,omitempty"`
+
+	// PageSize Number of results to return per page.
+	PageSize  *PageSize           `form:"page_size,omitempty" json:"page_size,omitempty"`
+	Query     *string             `form:"query,omitempty" json:"query,omitempty"`
+	RoundUuid *openapi_types.UUID `form:"round_uuid,omitempty" json:"round_uuid,omitempty"`
+	UserUuid  *openapi_types.UUID `form:"user_uuid,omitempty" json:"user_uuid,omitempty"`
+}
+
+// ProposalExpertContractsUncontractedCountParams defines parameters for ProposalExpertContractsUncontractedCount.
+type ProposalExpertContractsUncontractedCountParams struct {
+	CallUuid     openapi_types.UUID `form:"call_uuid" json:"call_uuid"`
+	ForWholeCall *bool              `form:"for_whole_call,omitempty" json:"for_whole_call,omitempty"`
+	HasAccess    *bool              `form:"has_access,omitempty" json:"has_access,omitempty"`
+	IsSigned     *bool              `form:"is_signed,omitempty" json:"is_signed,omitempty"`
+
+	// Page A page number within the paginated result set.
+	Page *Page `form:"page,omitempty" json:"page,omitempty"`
+
+	// PageSize Number of results to return per page.
+	PageSize  *PageSize           `form:"page_size,omitempty" json:"page_size,omitempty"`
+	Query     *string             `form:"query,omitempty" json:"query,omitempty"`
+	RoundUuid *openapi_types.UUID `form:"round_uuid,omitempty" json:"round_uuid,omitempty"`
+	UserUuid  *openapi_types.UUID `form:"user_uuid,omitempty" json:"user_uuid,omitempty"`
+}
+
 // ProposalMyRequestedResourcesListParams defines parameters for ProposalMyRequestedResourcesList.
 type ProposalMyRequestedResourcesListParams struct {
 	CallUuid *openapi_types.UUID `form:"call_uuid,omitempty" json:"call_uuid,omitempty"`
@@ -111677,6 +111878,15 @@ type PromotionsCampaignsCreateJSONRequestBody = CampaignRequest
 
 // PromotionsCampaignsUpdateJSONRequestBody defines body for PromotionsCampaignsUpdate for application/json ContentType.
 type PromotionsCampaignsUpdateJSONRequestBody = CampaignRequest
+
+// ProposalExpertContractsCreateJSONRequestBody defines body for ProposalExpertContractsCreate for application/json ContentType.
+type ProposalExpertContractsCreateJSONRequestBody = ExpertContractRequest
+
+// ProposalExpertContractsPartialUpdateJSONRequestBody defines body for ProposalExpertContractsPartialUpdate for application/json ContentType.
+type ProposalExpertContractsPartialUpdateJSONRequestBody = PatchedExpertContractRequest
+
+// ProposalExpertContractsUpdateJSONRequestBody defines body for ProposalExpertContractsUpdate for application/json ContentType.
+type ProposalExpertContractsUpdateJSONRequestBody = ExpertContractRequest
 
 // ProposalProposalsCreateJSONRequestBody defines body for ProposalProposalsCreate for application/json ContentType.
 type ProposalProposalsCreateJSONRequestBody = ProposalRequest
@@ -154581,6 +154791,58 @@ type ClientInterface interface {
 
 	// ProposalBulkStepDecisionsRetrieve performs a GET /api/proposal-bulk-step-decisions/{uuid}/ (the `ProposalBulkStepDecisionsRetrieve` operationId) request.
 	ProposalBulkStepDecisionsRetrieve(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ProposalExpertContractsList performs a GET /api/proposal-expert-contracts/ (the `ProposalExpertContractsList` operationId) request.
+	ProposalExpertContractsList(ctx context.Context, params *ProposalExpertContractsListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ProposalExpertContractsCount performs a HEAD /api/proposal-expert-contracts/ (the `ProposalExpertContractsCount` operationId) request.
+	//
+	// Get number of items in the collection matching the request parameters.
+	ProposalExpertContractsCount(ctx context.Context, params *ProposalExpertContractsCountParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ProposalExpertContractsCreateWithBody performs a POST /api/proposal-expert-contracts/ (the `ProposalExpertContractsCreate` operationId) request,
+	// with any type of body and a specified content type.
+	ProposalExpertContractsCreateWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ProposalExpertContractsCreate performs a POST /api/proposal-expert-contracts/ (the `ProposalExpertContractsCreate` operationId) request.
+	// Takes a body of the `application/json` content type.
+	ProposalExpertContractsCreate(ctx context.Context, body ProposalExpertContractsCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ProposalExpertContractsUncontractedList Roles held without a signed expert contract
+	//
+	// The panel members' and reviewers' roles of a call -- or of one of its rounds -- whose holder has no signed contract covering where they hold it: granted before the call required contracts, or whose contract was unsigned or removed since.
+	//
+	// Corresponds with GET /api/proposal-expert-contracts/uncontracted/ (the `ProposalExpertContractsUncontractedList` operationId).
+	ProposalExpertContractsUncontractedList(ctx context.Context, params *ProposalExpertContractsUncontractedListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ProposalExpertContractsUncontractedCount Roles held without a signed expert contract
+	//
+	// Get number of items in the collection matching the request parameters.
+	//
+	// Corresponds with HEAD /api/proposal-expert-contracts/uncontracted/ (the `ProposalExpertContractsUncontractedCount` operationId).
+	ProposalExpertContractsUncontractedCount(ctx context.Context, params *ProposalExpertContractsUncontractedCountParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ProposalExpertContractsDestroy performs a DELETE /api/proposal-expert-contracts/{uuid}/ (the `ProposalExpertContractsDestroy` operationId) request.
+	ProposalExpertContractsDestroy(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ProposalExpertContractsRetrieve performs a GET /api/proposal-expert-contracts/{uuid}/ (the `ProposalExpertContractsRetrieve` operationId) request.
+	ProposalExpertContractsRetrieve(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ProposalExpertContractsPartialUpdateWithBody performs a PATCH /api/proposal-expert-contracts/{uuid}/ (the `ProposalExpertContractsPartialUpdate` operationId) request,
+	// with any type of body and a specified content type.
+	ProposalExpertContractsPartialUpdateWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ProposalExpertContractsPartialUpdate performs a PATCH /api/proposal-expert-contracts/{uuid}/ (the `ProposalExpertContractsPartialUpdate` operationId) request.
+	// Takes a body of the `application/json` content type.
+	ProposalExpertContractsPartialUpdate(ctx context.Context, uuid openapi_types.UUID, body ProposalExpertContractsPartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ProposalExpertContractsUpdateWithBody performs a PUT /api/proposal-expert-contracts/{uuid}/ (the `ProposalExpertContractsUpdate` operationId) request,
+	// with any type of body and a specified content type.
+	ProposalExpertContractsUpdateWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ProposalExpertContractsUpdate performs a PUT /api/proposal-expert-contracts/{uuid}/ (the `ProposalExpertContractsUpdate` operationId) request.
+	// Takes a body of the `application/json` content type.
+	ProposalExpertContractsUpdate(ctx context.Context, uuid openapi_types.UUID, body ProposalExpertContractsUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ProposalMyRequestedResourcesList performs a GET /api/proposal-my-requested-resources/ (the `ProposalMyRequestedResourcesList` operationId) request.
 	ProposalMyRequestedResourcesList(ctx context.Context, params *ProposalMyRequestedResourcesListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -213902,6 +214164,178 @@ func (c *Client) ProposalBulkStepDecisionsCount(ctx context.Context, params *Pro
 // ProposalBulkStepDecisionsRetrieve performs a GET /api/proposal-bulk-step-decisions/{uuid}/ (the `ProposalBulkStepDecisionsRetrieve` operationId) request.
 func (c *Client) ProposalBulkStepDecisionsRetrieve(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewProposalBulkStepDecisionsRetrieveRequest(c.Server, uuid)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ProposalExpertContractsList performs a GET /api/proposal-expert-contracts/ (the `ProposalExpertContractsList` operationId) request.
+func (c *Client) ProposalExpertContractsList(ctx context.Context, params *ProposalExpertContractsListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewProposalExpertContractsListRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ProposalExpertContractsCount performs a HEAD /api/proposal-expert-contracts/ (the `ProposalExpertContractsCount` operationId) request.
+//
+// Get number of items in the collection matching the request parameters.
+func (c *Client) ProposalExpertContractsCount(ctx context.Context, params *ProposalExpertContractsCountParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewProposalExpertContractsCountRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ProposalExpertContractsCreateWithBody performs a POST /api/proposal-expert-contracts/ (the `ProposalExpertContractsCreate` operationId) request,
+// with any type of body and a specified content type.
+func (c *Client) ProposalExpertContractsCreateWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewProposalExpertContractsCreateRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ProposalExpertContractsCreate performs a POST /api/proposal-expert-contracts/ (the `ProposalExpertContractsCreate` operationId) request.
+// Takes a body of the `application/json` content type.
+func (c *Client) ProposalExpertContractsCreate(ctx context.Context, body ProposalExpertContractsCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewProposalExpertContractsCreateRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ProposalExpertContractsUncontractedList Roles held without a signed expert contract
+//
+// The panel members' and reviewers' roles of a call -- or of one of its rounds -- whose holder has no signed contract covering where they hold it: granted before the call required contracts, or whose contract was unsigned or removed since.
+//
+// Corresponds with GET /api/proposal-expert-contracts/uncontracted/ (the `ProposalExpertContractsUncontractedList` operationId).
+func (c *Client) ProposalExpertContractsUncontractedList(ctx context.Context, params *ProposalExpertContractsUncontractedListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewProposalExpertContractsUncontractedListRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ProposalExpertContractsUncontractedCount Roles held without a signed expert contract
+//
+// Get number of items in the collection matching the request parameters.
+//
+// Corresponds with HEAD /api/proposal-expert-contracts/uncontracted/ (the `ProposalExpertContractsUncontractedCount` operationId).
+func (c *Client) ProposalExpertContractsUncontractedCount(ctx context.Context, params *ProposalExpertContractsUncontractedCountParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewProposalExpertContractsUncontractedCountRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ProposalExpertContractsDestroy performs a DELETE /api/proposal-expert-contracts/{uuid}/ (the `ProposalExpertContractsDestroy` operationId) request.
+func (c *Client) ProposalExpertContractsDestroy(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewProposalExpertContractsDestroyRequest(c.Server, uuid)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ProposalExpertContractsRetrieve performs a GET /api/proposal-expert-contracts/{uuid}/ (the `ProposalExpertContractsRetrieve` operationId) request.
+func (c *Client) ProposalExpertContractsRetrieve(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewProposalExpertContractsRetrieveRequest(c.Server, uuid)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ProposalExpertContractsPartialUpdateWithBody performs a PATCH /api/proposal-expert-contracts/{uuid}/ (the `ProposalExpertContractsPartialUpdate` operationId) request,
+// with any type of body and a specified content type.
+func (c *Client) ProposalExpertContractsPartialUpdateWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewProposalExpertContractsPartialUpdateRequestWithBody(c.Server, uuid, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ProposalExpertContractsPartialUpdate performs a PATCH /api/proposal-expert-contracts/{uuid}/ (the `ProposalExpertContractsPartialUpdate` operationId) request.
+// Takes a body of the `application/json` content type.
+func (c *Client) ProposalExpertContractsPartialUpdate(ctx context.Context, uuid openapi_types.UUID, body ProposalExpertContractsPartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewProposalExpertContractsPartialUpdateRequest(c.Server, uuid, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ProposalExpertContractsUpdateWithBody performs a PUT /api/proposal-expert-contracts/{uuid}/ (the `ProposalExpertContractsUpdate` operationId) request,
+// with any type of body and a specified content type.
+func (c *Client) ProposalExpertContractsUpdateWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewProposalExpertContractsUpdateRequestWithBody(c.Server, uuid, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ProposalExpertContractsUpdate performs a PUT /api/proposal-expert-contracts/{uuid}/ (the `ProposalExpertContractsUpdate` operationId) request.
+// Takes a body of the `application/json` content type.
+func (c *Client) ProposalExpertContractsUpdate(ctx context.Context, uuid openapi_types.UUID, body ProposalExpertContractsUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewProposalExpertContractsUpdateRequest(c.Server, uuid, body)
 	if err != nil {
 		return nil, err
 	}
@@ -426674,6 +427108,800 @@ func NewProposalBulkStepDecisionsRetrieveRequest(server string, uuid openapi_typ
 	return req, nil
 }
 
+// NewProposalExpertContractsListRequest constructs an http.Request for the ProposalExpertContractsList method
+func NewProposalExpertContractsListRequest(server string, params *ProposalExpertContractsListParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/proposal-expert-contracts/")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.CallUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "call_uuid", *params.CallUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ForWholeCall != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "for_whole_call", *params.ForWholeCall, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.HasAccess != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "has_access", *params.HasAccess, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.IsSigned != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "is_signed", *params.IsSigned, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Page != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page", *params.Page, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PageSize != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page_size", *params.PageSize, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Query != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "query", *params.Query, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.RoundUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "round_uuid", *params.RoundUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.UserUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "user_uuid", *params.UserUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewProposalExpertContractsCountRequest constructs an http.Request for the ProposalExpertContractsCount method
+func NewProposalExpertContractsCountRequest(server string, params *ProposalExpertContractsCountParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/proposal-expert-contracts/")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.CallUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "call_uuid", *params.CallUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ForWholeCall != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "for_whole_call", *params.ForWholeCall, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.HasAccess != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "has_access", *params.HasAccess, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.IsSigned != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "is_signed", *params.IsSigned, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Page != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page", *params.Page, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PageSize != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page_size", *params.PageSize, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Query != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "query", *params.Query, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.RoundUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "round_uuid", *params.RoundUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.UserUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "user_uuid", *params.UserUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodHead, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewProposalExpertContractsCreateRequest calls the generic ProposalExpertContractsCreate builder with application/json body
+func NewProposalExpertContractsCreateRequest(server string, body ProposalExpertContractsCreateJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewProposalExpertContractsCreateRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewProposalExpertContractsCreateRequestWithBody constructs an http.Request for the ProposalExpertContractsCreate method, with any body, and a specified content type
+func NewProposalExpertContractsCreateRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/proposal-expert-contracts/")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewProposalExpertContractsUncontractedListRequest constructs an http.Request for the ProposalExpertContractsUncontractedList method
+func NewProposalExpertContractsUncontractedListRequest(server string, params *ProposalExpertContractsUncontractedListParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/proposal-expert-contracts/uncontracted/")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "call_uuid", params.CallUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
+		}
+
+		if params.ForWholeCall != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "for_whole_call", *params.ForWholeCall, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.HasAccess != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "has_access", *params.HasAccess, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.IsSigned != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "is_signed", *params.IsSigned, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Page != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page", *params.Page, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PageSize != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page_size", *params.PageSize, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Query != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "query", *params.Query, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.RoundUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "round_uuid", *params.RoundUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.UserUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "user_uuid", *params.UserUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewProposalExpertContractsUncontractedCountRequest constructs an http.Request for the ProposalExpertContractsUncontractedCount method
+func NewProposalExpertContractsUncontractedCountRequest(server string, params *ProposalExpertContractsUncontractedCountParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/proposal-expert-contracts/uncontracted/")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "call_uuid", params.CallUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
+		}
+
+		if params.ForWholeCall != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "for_whole_call", *params.ForWholeCall, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.HasAccess != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "has_access", *params.HasAccess, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.IsSigned != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "is_signed", *params.IsSigned, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Page != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page", *params.Page, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PageSize != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page_size", *params.PageSize, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Query != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "query", *params.Query, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.RoundUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "round_uuid", *params.RoundUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.UserUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "user_uuid", *params.UserUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodHead, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewProposalExpertContractsDestroyRequest constructs an http.Request for the ProposalExpertContractsDestroy method
+func NewProposalExpertContractsDestroyRequest(server string, uuid openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/proposal-expert-contracts/%s/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewProposalExpertContractsRetrieveRequest constructs an http.Request for the ProposalExpertContractsRetrieve method
+func NewProposalExpertContractsRetrieveRequest(server string, uuid openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/proposal-expert-contracts/%s/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewProposalExpertContractsPartialUpdateRequest calls the generic ProposalExpertContractsPartialUpdate builder with application/json body
+func NewProposalExpertContractsPartialUpdateRequest(server string, uuid openapi_types.UUID, body ProposalExpertContractsPartialUpdateJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewProposalExpertContractsPartialUpdateRequestWithBody(server, uuid, "application/json", bodyReader)
+}
+
+// NewProposalExpertContractsPartialUpdateRequestWithBody constructs an http.Request for the ProposalExpertContractsPartialUpdate method, with any body, and a specified content type
+func NewProposalExpertContractsPartialUpdateRequestWithBody(server string, uuid openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/proposal-expert-contracts/%s/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewProposalExpertContractsUpdateRequest calls the generic ProposalExpertContractsUpdate builder with application/json body
+func NewProposalExpertContractsUpdateRequest(server string, uuid openapi_types.UUID, body ProposalExpertContractsUpdateJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewProposalExpertContractsUpdateRequestWithBody(server, uuid, "application/json", bodyReader)
+}
+
+// NewProposalExpertContractsUpdateRequestWithBody constructs an http.Request for the ProposalExpertContractsUpdate method, with any body, and a specified content type
+func NewProposalExpertContractsUpdateRequestWithBody(server string, uuid openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/proposal-expert-contracts/%s/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewProposalMyRequestedResourcesListRequest constructs an http.Request for the ProposalMyRequestedResourcesList method
 func NewProposalMyRequestedResourcesListRequest(server string, params *ProposalMyRequestedResourcesListParams) (*http.Request, error) {
 	var err error
@@ -519291,6 +520519,76 @@ type ClientWithResponsesInterface interface {
 	//
 	// Returns a wrapper object for the known response body format(s).
 	ProposalBulkStepDecisionsRetrieveWithResponse(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*ProposalBulkStepDecisionsRetrieveResponse, error)
+
+	// ProposalExpertContractsListWithResponse performs a GET /api/proposal-expert-contracts/ (the `ProposalExpertContractsList` operationId) request.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	ProposalExpertContractsListWithResponse(ctx context.Context, params *ProposalExpertContractsListParams, reqEditors ...RequestEditorFn) (*ProposalExpertContractsListResponse, error)
+
+	// ProposalExpertContractsCountWithResponse performs a HEAD /api/proposal-expert-contracts/ (the `ProposalExpertContractsCount` operationId) request.
+	//
+	// Get number of items in the collection matching the request parameters.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	ProposalExpertContractsCountWithResponse(ctx context.Context, params *ProposalExpertContractsCountParams, reqEditors ...RequestEditorFn) (*ProposalExpertContractsCountResponse, error)
+
+	// ProposalExpertContractsCreateWithBodyWithResponse performs a POST /api/proposal-expert-contracts/ (the `ProposalExpertContractsCreate` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	ProposalExpertContractsCreateWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ProposalExpertContractsCreateResponse, error)
+
+	// ProposalExpertContractsCreateWithResponse performs a POST /api/proposal-expert-contracts/ (the `ProposalExpertContractsCreate` operationId) request.
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	ProposalExpertContractsCreateWithResponse(ctx context.Context, body ProposalExpertContractsCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*ProposalExpertContractsCreateResponse, error)
+
+	// ProposalExpertContractsUncontractedListWithResponse Roles held without a signed expert contract
+	//
+	// The panel members' and reviewers' roles of a call -- or of one of its rounds -- whose holder has no signed contract covering where they hold it: granted before the call required contracts, or whose contract was unsigned or removed since.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/proposal-expert-contracts/uncontracted/ (the `ProposalExpertContractsUncontractedList` operationId).
+	ProposalExpertContractsUncontractedListWithResponse(ctx context.Context, params *ProposalExpertContractsUncontractedListParams, reqEditors ...RequestEditorFn) (*ProposalExpertContractsUncontractedListResponse, error)
+
+	// ProposalExpertContractsUncontractedCountWithResponse Roles held without a signed expert contract
+	//
+	// Get number of items in the collection matching the request parameters.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with HEAD /api/proposal-expert-contracts/uncontracted/ (the `ProposalExpertContractsUncontractedCount` operationId).
+	ProposalExpertContractsUncontractedCountWithResponse(ctx context.Context, params *ProposalExpertContractsUncontractedCountParams, reqEditors ...RequestEditorFn) (*ProposalExpertContractsUncontractedCountResponse, error)
+
+	// ProposalExpertContractsDestroyWithResponse performs a DELETE /api/proposal-expert-contracts/{uuid}/ (the `ProposalExpertContractsDestroy` operationId) request.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	ProposalExpertContractsDestroyWithResponse(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*ProposalExpertContractsDestroyResponse, error)
+
+	// ProposalExpertContractsRetrieveWithResponse performs a GET /api/proposal-expert-contracts/{uuid}/ (the `ProposalExpertContractsRetrieve` operationId) request.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	ProposalExpertContractsRetrieveWithResponse(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*ProposalExpertContractsRetrieveResponse, error)
+
+	// ProposalExpertContractsPartialUpdateWithBodyWithResponse performs a PATCH /api/proposal-expert-contracts/{uuid}/ (the `ProposalExpertContractsPartialUpdate` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	ProposalExpertContractsPartialUpdateWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ProposalExpertContractsPartialUpdateResponse, error)
+
+	// ProposalExpertContractsPartialUpdateWithResponse performs a PATCH /api/proposal-expert-contracts/{uuid}/ (the `ProposalExpertContractsPartialUpdate` operationId) request.
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	ProposalExpertContractsPartialUpdateWithResponse(ctx context.Context, uuid openapi_types.UUID, body ProposalExpertContractsPartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*ProposalExpertContractsPartialUpdateResponse, error)
+
+	// ProposalExpertContractsUpdateWithBodyWithResponse performs a PUT /api/proposal-expert-contracts/{uuid}/ (the `ProposalExpertContractsUpdate` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	ProposalExpertContractsUpdateWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ProposalExpertContractsUpdateResponse, error)
+
+	// ProposalExpertContractsUpdateWithResponse performs a PUT /api/proposal-expert-contracts/{uuid}/ (the `ProposalExpertContractsUpdate` operationId) request.
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	ProposalExpertContractsUpdateWithResponse(ctx context.Context, uuid openapi_types.UUID, body ProposalExpertContractsUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*ProposalExpertContractsUpdateResponse, error)
 
 	// ProposalMyRequestedResourcesListWithResponse performs a GET /api/proposal-my-requested-resources/ (the `ProposalMyRequestedResourcesList` operationId) request.
 	//
@@ -624469,6 +625767,368 @@ func (r ProposalBulkStepDecisionsRetrieveResponse) ContentType() string {
 	return ""
 }
 
+// ProposalExpertContractsListResponse200Headers the declared response headers of an HTTP 200 response for ProposalExpertContractsList
+type ProposalExpertContractsListResponse200Headers struct {
+	XResultCount *int
+}
+
+type ProposalExpertContractsListResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *[]ExpertContract
+	// Headers200 the parsed response headers for an HTTP 200 response
+	Headers200 *ProposalExpertContractsListResponse200Headers
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ProposalExpertContractsListResponse) GetJSON200() *[]ExpertContract {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r ProposalExpertContractsListResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ProposalExpertContractsListResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ProposalExpertContractsListResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ProposalExpertContractsListResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ProposalExpertContractsCountResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// GetBody returns the raw response body bytes
+func (r ProposalExpertContractsCountResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ProposalExpertContractsCountResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ProposalExpertContractsCountResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ProposalExpertContractsCountResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ProposalExpertContractsCreateResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *ExpertContract
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r ProposalExpertContractsCreateResponse) GetJSON201() *ExpertContract {
+	return r.JSON201
+}
+
+// GetBody returns the raw response body bytes
+func (r ProposalExpertContractsCreateResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ProposalExpertContractsCreateResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ProposalExpertContractsCreateResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ProposalExpertContractsCreateResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+// ProposalExpertContractsUncontractedListResponse200Headers the declared response headers of an HTTP 200 response for ProposalExpertContractsUncontractedList
+type ProposalExpertContractsUncontractedListResponse200Headers struct {
+	XResultCount *int
+}
+
+type ProposalExpertContractsUncontractedListResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *[]UncontractedGrant
+	// Headers200 the parsed response headers for an HTTP 200 response
+	Headers200 *ProposalExpertContractsUncontractedListResponse200Headers
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ProposalExpertContractsUncontractedListResponse) GetJSON200() *[]UncontractedGrant {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r ProposalExpertContractsUncontractedListResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ProposalExpertContractsUncontractedListResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ProposalExpertContractsUncontractedListResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ProposalExpertContractsUncontractedListResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ProposalExpertContractsUncontractedCountResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// GetBody returns the raw response body bytes
+func (r ProposalExpertContractsUncontractedCountResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ProposalExpertContractsUncontractedCountResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ProposalExpertContractsUncontractedCountResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ProposalExpertContractsUncontractedCountResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ProposalExpertContractsDestroyResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// GetBody returns the raw response body bytes
+func (r ProposalExpertContractsDestroyResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ProposalExpertContractsDestroyResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ProposalExpertContractsDestroyResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ProposalExpertContractsDestroyResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ProposalExpertContractsRetrieveResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ExpertContract
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ProposalExpertContractsRetrieveResponse) GetJSON200() *ExpertContract {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r ProposalExpertContractsRetrieveResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ProposalExpertContractsRetrieveResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ProposalExpertContractsRetrieveResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ProposalExpertContractsRetrieveResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ProposalExpertContractsPartialUpdateResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ExpertContract
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ProposalExpertContractsPartialUpdateResponse) GetJSON200() *ExpertContract {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r ProposalExpertContractsPartialUpdateResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ProposalExpertContractsPartialUpdateResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ProposalExpertContractsPartialUpdateResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ProposalExpertContractsPartialUpdateResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ProposalExpertContractsUpdateResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ExpertContract
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ProposalExpertContractsUpdateResponse) GetJSON200() *ExpertContract {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r ProposalExpertContractsUpdateResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ProposalExpertContractsUpdateResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ProposalExpertContractsUpdateResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ProposalExpertContractsUpdateResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 // ProposalMyRequestedResourcesListResponse200Headers the declared response headers of an HTTP 200 response for ProposalMyRequestedResourcesList
 type ProposalMyRequestedResourcesListResponse200Headers struct {
 	XResultCount *int
@@ -704902,6 +706562,148 @@ func (c *ClientWithResponses) ProposalBulkStepDecisionsRetrieveWithResponse(ctx 
 	return ParseProposalBulkStepDecisionsRetrieveResponse(rsp)
 }
 
+// ProposalExpertContractsListWithResponse performs a GET /api/proposal-expert-contracts/ (the `ProposalExpertContractsList` operationId) request.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) ProposalExpertContractsListWithResponse(ctx context.Context, params *ProposalExpertContractsListParams, reqEditors ...RequestEditorFn) (*ProposalExpertContractsListResponse, error) {
+	rsp, err := c.ProposalExpertContractsList(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseProposalExpertContractsListResponse(rsp)
+}
+
+// ProposalExpertContractsCountWithResponse performs a HEAD /api/proposal-expert-contracts/ (the `ProposalExpertContractsCount` operationId) request.
+//
+// Get number of items in the collection matching the request parameters.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) ProposalExpertContractsCountWithResponse(ctx context.Context, params *ProposalExpertContractsCountParams, reqEditors ...RequestEditorFn) (*ProposalExpertContractsCountResponse, error) {
+	rsp, err := c.ProposalExpertContractsCount(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseProposalExpertContractsCountResponse(rsp)
+}
+
+// ProposalExpertContractsCreateWithBodyWithResponse performs a POST /api/proposal-expert-contracts/ (the `ProposalExpertContractsCreate` operationId) request,
+// with any type of body and a specified content type.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) ProposalExpertContractsCreateWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ProposalExpertContractsCreateResponse, error) {
+	rsp, err := c.ProposalExpertContractsCreateWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseProposalExpertContractsCreateResponse(rsp)
+}
+
+// ProposalExpertContractsCreateWithResponse performs a POST /api/proposal-expert-contracts/ (the `ProposalExpertContractsCreate` operationId) request.
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) ProposalExpertContractsCreateWithResponse(ctx context.Context, body ProposalExpertContractsCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*ProposalExpertContractsCreateResponse, error) {
+	rsp, err := c.ProposalExpertContractsCreate(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseProposalExpertContractsCreateResponse(rsp)
+}
+
+// ProposalExpertContractsUncontractedListWithResponse Roles held without a signed expert contract
+//
+// The panel members' and reviewers' roles of a call -- or of one of its rounds -- whose holder has no signed contract covering where they hold it: granted before the call required contracts, or whose contract was unsigned or removed since.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/proposal-expert-contracts/uncontracted/ (the `ProposalExpertContractsUncontractedList` operationId).
+func (c *ClientWithResponses) ProposalExpertContractsUncontractedListWithResponse(ctx context.Context, params *ProposalExpertContractsUncontractedListParams, reqEditors ...RequestEditorFn) (*ProposalExpertContractsUncontractedListResponse, error) {
+	rsp, err := c.ProposalExpertContractsUncontractedList(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseProposalExpertContractsUncontractedListResponse(rsp)
+}
+
+// ProposalExpertContractsUncontractedCountWithResponse Roles held without a signed expert contract
+//
+// Get number of items in the collection matching the request parameters.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with HEAD /api/proposal-expert-contracts/uncontracted/ (the `ProposalExpertContractsUncontractedCount` operationId).
+func (c *ClientWithResponses) ProposalExpertContractsUncontractedCountWithResponse(ctx context.Context, params *ProposalExpertContractsUncontractedCountParams, reqEditors ...RequestEditorFn) (*ProposalExpertContractsUncontractedCountResponse, error) {
+	rsp, err := c.ProposalExpertContractsUncontractedCount(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseProposalExpertContractsUncontractedCountResponse(rsp)
+}
+
+// ProposalExpertContractsDestroyWithResponse performs a DELETE /api/proposal-expert-contracts/{uuid}/ (the `ProposalExpertContractsDestroy` operationId) request.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) ProposalExpertContractsDestroyWithResponse(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*ProposalExpertContractsDestroyResponse, error) {
+	rsp, err := c.ProposalExpertContractsDestroy(ctx, uuid, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseProposalExpertContractsDestroyResponse(rsp)
+}
+
+// ProposalExpertContractsRetrieveWithResponse performs a GET /api/proposal-expert-contracts/{uuid}/ (the `ProposalExpertContractsRetrieve` operationId) request.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) ProposalExpertContractsRetrieveWithResponse(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*ProposalExpertContractsRetrieveResponse, error) {
+	rsp, err := c.ProposalExpertContractsRetrieve(ctx, uuid, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseProposalExpertContractsRetrieveResponse(rsp)
+}
+
+// ProposalExpertContractsPartialUpdateWithBodyWithResponse performs a PATCH /api/proposal-expert-contracts/{uuid}/ (the `ProposalExpertContractsPartialUpdate` operationId) request,
+// with any type of body and a specified content type.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) ProposalExpertContractsPartialUpdateWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ProposalExpertContractsPartialUpdateResponse, error) {
+	rsp, err := c.ProposalExpertContractsPartialUpdateWithBody(ctx, uuid, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseProposalExpertContractsPartialUpdateResponse(rsp)
+}
+
+// ProposalExpertContractsPartialUpdateWithResponse performs a PATCH /api/proposal-expert-contracts/{uuid}/ (the `ProposalExpertContractsPartialUpdate` operationId) request.
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) ProposalExpertContractsPartialUpdateWithResponse(ctx context.Context, uuid openapi_types.UUID, body ProposalExpertContractsPartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*ProposalExpertContractsPartialUpdateResponse, error) {
+	rsp, err := c.ProposalExpertContractsPartialUpdate(ctx, uuid, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseProposalExpertContractsPartialUpdateResponse(rsp)
+}
+
+// ProposalExpertContractsUpdateWithBodyWithResponse performs a PUT /api/proposal-expert-contracts/{uuid}/ (the `ProposalExpertContractsUpdate` operationId) request,
+// with any type of body and a specified content type.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) ProposalExpertContractsUpdateWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ProposalExpertContractsUpdateResponse, error) {
+	rsp, err := c.ProposalExpertContractsUpdateWithBody(ctx, uuid, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseProposalExpertContractsUpdateResponse(rsp)
+}
+
+// ProposalExpertContractsUpdateWithResponse performs a PUT /api/proposal-expert-contracts/{uuid}/ (the `ProposalExpertContractsUpdate` operationId) request.
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) ProposalExpertContractsUpdateWithResponse(ctx context.Context, uuid openapi_types.UUID, body ProposalExpertContractsUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*ProposalExpertContractsUpdateResponse, error) {
+	rsp, err := c.ProposalExpertContractsUpdate(ctx, uuid, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseProposalExpertContractsUpdateResponse(rsp)
+}
+
 // ProposalMyRequestedResourcesListWithResponse performs a GET /api/proposal-my-requested-resources/ (the `ProposalMyRequestedResourcesList` operationId) request.
 //
 // Returns a wrapper object for the known response body format(s).
@@ -781998,6 +783800,236 @@ func ParseProposalBulkStepDecisionsRetrieveResponse(rsp *http.Response) (*Propos
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest BulkStepDecision
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseProposalExpertContractsListResponse parses an HTTP response from a ProposalExpertContractsListWithResponse call
+func ParseProposalExpertContractsListResponse(rsp *http.Response) (*ProposalExpertContractsListResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ProposalExpertContractsListResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest []ExpertContract
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 200:
+		var headers ProposalExpertContractsListResponse200Headers
+		if values := rsp.Header.Values("x-result-count"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "x-result-count", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XResultCount = &value
+		}
+		response.Headers200 = &headers
+	}
+
+	return response, nil
+}
+
+// ParseProposalExpertContractsCountResponse parses an HTTP response from a ProposalExpertContractsCountWithResponse call
+func ParseProposalExpertContractsCountResponse(rsp *http.Response) (*ProposalExpertContractsCountResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ProposalExpertContractsCountResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParseProposalExpertContractsCreateResponse parses an HTTP response from a ProposalExpertContractsCreateWithResponse call
+func ParseProposalExpertContractsCreateResponse(rsp *http.Response) (*ProposalExpertContractsCreateResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ProposalExpertContractsCreateResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest ExpertContract
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseProposalExpertContractsUncontractedListResponse parses an HTTP response from a ProposalExpertContractsUncontractedListWithResponse call
+func ParseProposalExpertContractsUncontractedListResponse(rsp *http.Response) (*ProposalExpertContractsUncontractedListResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ProposalExpertContractsUncontractedListResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest []UncontractedGrant
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 200:
+		var headers ProposalExpertContractsUncontractedListResponse200Headers
+		if values := rsp.Header.Values("x-result-count"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "x-result-count", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XResultCount = &value
+		}
+		response.Headers200 = &headers
+	}
+
+	return response, nil
+}
+
+// ParseProposalExpertContractsUncontractedCountResponse parses an HTTP response from a ProposalExpertContractsUncontractedCountWithResponse call
+func ParseProposalExpertContractsUncontractedCountResponse(rsp *http.Response) (*ProposalExpertContractsUncontractedCountResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ProposalExpertContractsUncontractedCountResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParseProposalExpertContractsDestroyResponse parses an HTTP response from a ProposalExpertContractsDestroyWithResponse call
+func ParseProposalExpertContractsDestroyResponse(rsp *http.Response) (*ProposalExpertContractsDestroyResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ProposalExpertContractsDestroyResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParseProposalExpertContractsRetrieveResponse parses an HTTP response from a ProposalExpertContractsRetrieveWithResponse call
+func ParseProposalExpertContractsRetrieveResponse(rsp *http.Response) (*ProposalExpertContractsRetrieveResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ProposalExpertContractsRetrieveResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ExpertContract
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseProposalExpertContractsPartialUpdateResponse parses an HTTP response from a ProposalExpertContractsPartialUpdateWithResponse call
+func ParseProposalExpertContractsPartialUpdateResponse(rsp *http.Response) (*ProposalExpertContractsPartialUpdateResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ProposalExpertContractsPartialUpdateResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ExpertContract
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseProposalExpertContractsUpdateResponse parses an HTTP response from a ProposalExpertContractsUpdateWithResponse call
+func ParseProposalExpertContractsUpdateResponse(rsp *http.Response) (*ProposalExpertContractsUpdateResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ProposalExpertContractsUpdateResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ExpertContract
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
