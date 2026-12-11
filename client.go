@@ -5276,6 +5276,7 @@ const (
 	CustomerFieldEnumPaymentProfiles                    CustomerFieldEnum = "payment_profiles"
 	CustomerFieldEnumPhoneNumber                        CustomerFieldEnum = "phone_number"
 	CustomerFieldEnumPostal                             CustomerFieldEnum = "postal"
+	CustomerFieldEnumProjectBillingVisibility           CustomerFieldEnum = "project_billing_visibility"
 	CustomerFieldEnumProjectMetadataChecklist           CustomerFieldEnum = "project_metadata_checklist"
 	CustomerFieldEnumProjectSlugTemplate                CustomerFieldEnum = "project_slug_template"
 	CustomerFieldEnumProjectsCount                      CustomerFieldEnum = "projects_count"
@@ -5403,6 +5404,8 @@ func (e CustomerFieldEnum) Valid() bool {
 	case CustomerFieldEnumPhoneNumber:
 		return true
 	case CustomerFieldEnumPostal:
+		return true
+	case CustomerFieldEnumProjectBillingVisibility:
 		return true
 	case CustomerFieldEnumProjectMetadataChecklist:
 		return true
@@ -20503,6 +20506,27 @@ func (e ProjectAggregationEnum) Valid() bool {
 	}
 }
 
+// Defines values for ProjectBillingVisibilityEnum.
+const (
+	ProjectBillingVisibilityEnumAll      ProjectBillingVisibilityEnum = "all"
+	ProjectBillingVisibilityEnumManagers ProjectBillingVisibilityEnum = "managers"
+	ProjectBillingVisibilityEnumNone     ProjectBillingVisibilityEnum = "none"
+)
+
+// Valid indicates whether the value is a known member of the ProjectBillingVisibilityEnum enum.
+func (e ProjectBillingVisibilityEnum) Valid() bool {
+	switch e {
+	case ProjectBillingVisibilityEnumAll:
+		return true
+	case ProjectBillingVisibilityEnumManagers:
+		return true
+	case ProjectBillingVisibilityEnumNone:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for ProjectCreditOEnum.
 const (
 	ProjectCreditOEnumEndDate                  ProjectCreditOEnum = "end_date"
@@ -20648,6 +20672,7 @@ const (
 	ProjectFieldEnumCustomerGracePeriodDays              ProjectFieldEnum = "customer_grace_period_days"
 	ProjectFieldEnumCustomerName                         ProjectFieldEnum = "customer_name"
 	ProjectFieldEnumCustomerNativeName                   ProjectFieldEnum = "customer_native_name"
+	ProjectFieldEnumCustomerProjectBillingVisibility     ProjectFieldEnum = "customer_project_billing_visibility"
 	ProjectFieldEnumCustomerSlug                         ProjectFieldEnum = "customer_slug"
 	ProjectFieldEnumCustomerUuid                         ProjectFieldEnum = "customer_uuid"
 	ProjectFieldEnumDescription                          ProjectFieldEnum = "description"
@@ -20723,6 +20748,8 @@ func (e ProjectFieldEnum) Valid() bool {
 	case ProjectFieldEnumCustomerName:
 		return true
 	case ProjectFieldEnumCustomerNativeName:
+		return true
+	case ProjectFieldEnumCustomerProjectBillingVisibility:
 		return true
 	case ProjectFieldEnumCustomerSlug:
 		return true
@@ -21280,6 +21307,7 @@ const (
 	ProtectedCallFieldEnumTargetDecisionDays                  ProtectedCallFieldEnum = "target_decision_days"
 	ProtectedCallFieldEnumTeamRounds                          ProtectedCallFieldEnum = "team_rounds"
 	ProtectedCallFieldEnumTeamScope                           ProtectedCallFieldEnum = "team_scope"
+	ProtectedCallFieldEnumTeamScopeLocked                     ProtectedCallFieldEnum = "team_scope_locked"
 	ProtectedCallFieldEnumTemplateLatestVersion               ProtectedCallFieldEnum = "template_latest_version"
 	ProtectedCallFieldEnumTemplateName                        ProtectedCallFieldEnum = "template_name"
 	ProtectedCallFieldEnumTemplateUuid                        ProtectedCallFieldEnum = "template_uuid"
@@ -21425,6 +21453,8 @@ func (e ProtectedCallFieldEnum) Valid() bool {
 	case ProtectedCallFieldEnumTeamRounds:
 		return true
 	case ProtectedCallFieldEnumTeamScope:
+		return true
+	case ProtectedCallFieldEnumTeamScopeLocked:
 		return true
 	case ProtectedCallFieldEnumTemplateLatestVersion:
 		return true
@@ -37220,6 +37250,30 @@ type CodesEnum string
 // CoiTypeEnum defines model for CoiTypeEnum.
 type CoiTypeEnum string
 
+// ColumnTotal defines model for ColumnTotal.
+type ColumnTotal struct {
+	// Exact The rows must add up to max exactly for the group to count as answered; a draft may fall short.
+	Exact *bool `json:"exact,omitempty"`
+
+	// Max Most the rows may add up to in the column.
+	Max float64 `json:"max"`
+
+	// Question UUID of a NUMBER question of the repeating group.
+	Question string `json:"question"`
+}
+
+// ColumnTotalRequest defines model for ColumnTotalRequest.
+type ColumnTotalRequest struct {
+	// Exact The rows must add up to max exactly for the group to count as answered; a draft may fall short.
+	Exact *bool `json:"exact,omitempty"`
+
+	// Max Most the rows may add up to in the column.
+	Max float64 `json:"max"`
+
+	// Question UUID of a NUMBER question of the repeating group.
+	Question string `json:"question"`
+}
+
 // Comment defines model for Comment.
 type Comment struct {
 	AuthorEmail        *openapi_types.Email `json:"author_email,omitempty"`
@@ -38101,6 +38155,7 @@ type ConstanceSettings struct {
 	INVITATIONREMINDERHOURSBEFOREEXPIRATION          *int                                                             `json:"INVITATION_REMINDER_HOURS_BEFORE_EXPIRATION,omitempty"`
 	JIRAWEBHOOKSHAREDSECRET                          *string                                                          `json:"JIRA_WEBHOOK_SHARED_SECRET,omitempty"`
 	K8SCONFIGPATH                                    *string                                                          `json:"K8S_CONFIG_PATH,omitempty"`
+	K8SJOBEPHEMERALSTORAGELIMIT                      *string                                                          `json:"K8S_JOB_EPHEMERAL_STORAGE_LIMIT,omitempty"`
 	K8SJOBTIMEOUT                                    *int                                                             `json:"K8S_JOB_TIMEOUT,omitempty"`
 	K8SNAMESPACE                                     *string                                                          `json:"K8S_NAMESPACE,omitempty"`
 	KEYCLOAKICON                                     *string                                                          `json:"KEYCLOAK_ICON,omitempty"`
@@ -38570,6 +38625,7 @@ type ConstanceSettingsRequest struct {
 	INVITATIONREMINDERHOURSBEFOREEXPIRATION          *int                                                                    `json:"INVITATION_REMINDER_HOURS_BEFORE_EXPIRATION,omitempty"`
 	JIRAWEBHOOKSHAREDSECRET                          *string                                                                 `json:"JIRA_WEBHOOK_SHARED_SECRET,omitempty"`
 	K8SCONFIGPATH                                    *string                                                                 `json:"K8S_CONFIG_PATH,omitempty"`
+	K8SJOBEPHEMERALSTORAGELIMIT                      *string                                                                 `json:"K8S_JOB_EPHEMERAL_STORAGE_LIMIT,omitempty"`
 	K8SJOBTIMEOUT                                    *int                                                                    `json:"K8S_JOB_TIMEOUT,omitempty"`
 	K8SNAMESPACE                                     *string                                                                 `json:"K8S_NAMESPACE,omitempty"`
 	KEYCLOAKICON                                     *openapi_types.File                                                     `json:"KEYCLOAK_ICON,omitempty"`
@@ -39039,6 +39095,7 @@ type ConstanceSettingsRequestForm struct {
 	INVITATIONREMINDERHOURSBEFOREEXPIRATION          *int                                                                        `json:"INVITATION_REMINDER_HOURS_BEFORE_EXPIRATION,omitempty"`
 	JIRAWEBHOOKSHAREDSECRET                          *string                                                                     `json:"JIRA_WEBHOOK_SHARED_SECRET,omitempty"`
 	K8SCONFIGPATH                                    *string                                                                     `json:"K8S_CONFIG_PATH,omitempty"`
+	K8SJOBEPHEMERALSTORAGELIMIT                      *string                                                                     `json:"K8S_JOB_EPHEMERAL_STORAGE_LIMIT,omitempty"`
 	K8SJOBTIMEOUT                                    *int                                                                        `json:"K8S_JOB_TIMEOUT,omitempty"`
 	K8SNAMESPACE                                     *string                                                                     `json:"K8S_NAMESPACE,omitempty"`
 	KEYCLOAKICON                                     *openapi_types.File                                                         `json:"KEYCLOAK_ICON,omitempty"`
@@ -39508,6 +39565,7 @@ type ConstanceSettingsRequestMultipart struct {
 	INVITATIONREMINDERHOURSBEFOREEXPIRATION          *int                                                                             `json:"INVITATION_REMINDER_HOURS_BEFORE_EXPIRATION,omitempty"`
 	JIRAWEBHOOKSHAREDSECRET                          *string                                                                          `json:"JIRA_WEBHOOK_SHARED_SECRET,omitempty"`
 	K8SCONFIGPATH                                    *string                                                                          `json:"K8S_CONFIG_PATH,omitempty"`
+	K8SJOBEPHEMERALSTORAGELIMIT                      *string                                                                          `json:"K8S_JOB_EPHEMERAL_STORAGE_LIMIT,omitempty"`
 	K8SJOBTIMEOUT                                    *int                                                                             `json:"K8S_JOB_TIMEOUT,omitempty"`
 	K8SNAMESPACE                                     *string                                                                          `json:"K8S_NAMESPACE,omitempty"`
 	KEYCLOAKICON                                     *openapi_types.File                                                              `json:"KEYCLOAK_ICON,omitempty"`
@@ -40477,10 +40535,12 @@ type Customer struct {
 	CustomerUnallocatedCredit *string    `json:"customer_unallocated_credit,omitempty"`
 
 	// DefaultAffiliations Affiliations offered to project creators of this organization.
-	DefaultAffiliations          *[]AffiliatedOrganization `json:"default_affiliations,omitempty"`
-	DefaultTaxPercent            *string                   `json:"default_tax_percent,omitempty"`
-	Description                  *string                   `json:"description,omitempty"`
-	DisplayBillingInfoInProjects *bool                     `json:"display_billing_info_in_projects,omitempty"`
+	DefaultAffiliations *[]AffiliatedOrganization `json:"default_affiliations,omitempty"`
+	DefaultTaxPercent   *string                   `json:"default_tax_percent,omitempty"`
+	Description         *string                   `json:"description,omitempty"`
+
+	// DisplayBillingInfoInProjects Deprecated: use project_billing_visibility. True when some of a project's own users see its costs. Writing false hides them from everyone in the project; writing true shows them to everyone unless they are already shown to managers.
+	DisplayBillingInfoInProjects *bool `json:"display_billing_info_in_projects,omitempty"`
 
 	// DisplayName Display name of the organization (includes native name if available)
 	DisplayName *string              `json:"display_name,omitempty"`
@@ -40522,6 +40582,9 @@ type Customer struct {
 	PaymentProfiles    *[]PaymentProfile    `json:"payment_profiles,omitempty"`
 	PhoneNumber        *string              `json:"phone_number,omitempty"`
 	Postal             *string              `json:"postal,omitempty"`
+
+	// ProjectBillingVisibility Who among a project's own users sees its costs and credit. Organization roles are not affected.
+	ProjectBillingVisibility *ProjectBillingVisibilityEnum `json:"project_billing_visibility,omitempty"`
 
 	// ProjectMetadataChecklist Checklist to be used for project metadata validation in this organization
 	ProjectMetadataChecklist *openapi_types.UUID `json:"project_metadata_checklist,omitempty"`
@@ -40992,12 +41055,14 @@ type CustomerRequest struct {
 	ContactDetails *string `json:"contact_details,omitempty"`
 
 	// Country Country code (ISO 3166-1 alpha-2)
-	Country                      *CustomerRequest_Country `json:"country,omitempty"`
-	DefaultTaxPercent            *string                  `json:"default_tax_percent,omitempty"`
-	Description                  *string                  `json:"description,omitempty"`
-	DisplayBillingInfoInProjects *bool                    `json:"display_billing_info_in_projects,omitempty"`
-	Domain                       *string                  `json:"domain,omitempty"`
-	Email                        *openapi_types.Email     `json:"email,omitempty"`
+	Country           *CustomerRequest_Country `json:"country,omitempty"`
+	DefaultTaxPercent *string                  `json:"default_tax_percent,omitempty"`
+	Description       *string                  `json:"description,omitempty"`
+
+	// DisplayBillingInfoInProjects Deprecated: use project_billing_visibility. True when some of a project's own users see its costs. Writing false hides them from everyone in the project; writing true shows them to everyone unless they are already shown to managers.
+	DisplayBillingInfoInProjects *bool                `json:"display_billing_info_in_projects,omitempty"`
+	Domain                       *string              `json:"domain,omitempty"`
+	Email                        *openapi_types.Email `json:"email,omitempty"`
 
 	// GracePeriodDays Number of extra days after project end date before resources are terminated
 	GracePeriodDays *int                `json:"grace_period_days,omitempty"`
@@ -41024,6 +41089,9 @@ type CustomerRequest struct {
 	Parish             *string `json:"parish,omitempty"`
 	PhoneNumber        *string `json:"phone_number,omitempty"`
 	Postal             *string `json:"postal,omitempty"`
+
+	// ProjectBillingVisibility Who among a project's own users sees its costs and credit. Organization roles are not affected.
+	ProjectBillingVisibility *ProjectBillingVisibilityEnum `json:"project_billing_visibility,omitempty"`
 
 	// ProjectMetadataChecklist Checklist to be used for project metadata validation in this organization
 	ProjectMetadataChecklist *openapi_types.UUID `json:"project_metadata_checklist,omitempty"`
@@ -41085,12 +41153,14 @@ type CustomerRequestForm struct {
 	ContactDetails *string `json:"contact_details,omitempty"`
 
 	// Country Country code (ISO 3166-1 alpha-2)
-	Country                      *CustomerRequestForm_Country `json:"country,omitempty"`
-	DefaultTaxPercent            *string                      `json:"default_tax_percent,omitempty"`
-	Description                  *string                      `json:"description,omitempty"`
-	DisplayBillingInfoInProjects *bool                        `json:"display_billing_info_in_projects,omitempty"`
-	Domain                       *string                      `json:"domain,omitempty"`
-	Email                        *openapi_types.Email         `json:"email,omitempty"`
+	Country           *CustomerRequestForm_Country `json:"country,omitempty"`
+	DefaultTaxPercent *string                      `json:"default_tax_percent,omitempty"`
+	Description       *string                      `json:"description,omitempty"`
+
+	// DisplayBillingInfoInProjects Deprecated: use project_billing_visibility. True when some of a project's own users see its costs. Writing false hides them from everyone in the project; writing true shows them to everyone unless they are already shown to managers.
+	DisplayBillingInfoInProjects *bool                `json:"display_billing_info_in_projects,omitempty"`
+	Domain                       *string              `json:"domain,omitempty"`
+	Email                        *openapi_types.Email `json:"email,omitempty"`
 
 	// GracePeriodDays Number of extra days after project end date before resources are terminated
 	GracePeriodDays *int                `json:"grace_period_days,omitempty"`
@@ -41117,6 +41187,9 @@ type CustomerRequestForm struct {
 	Parish             *string `json:"parish,omitempty"`
 	PhoneNumber        *string `json:"phone_number,omitempty"`
 	Postal             *string `json:"postal,omitempty"`
+
+	// ProjectBillingVisibility Who among a project's own users sees its costs and credit. Organization roles are not affected.
+	ProjectBillingVisibility *ProjectBillingVisibilityEnum `json:"project_billing_visibility,omitempty"`
 
 	// ProjectMetadataChecklist Checklist to be used for project metadata validation in this organization
 	ProjectMetadataChecklist *openapi_types.UUID `json:"project_metadata_checklist,omitempty"`
@@ -41178,12 +41251,14 @@ type CustomerRequestMultipart struct {
 	ContactDetails *string `json:"contact_details,omitempty"`
 
 	// Country Country code (ISO 3166-1 alpha-2)
-	Country                      *CustomerRequestMultipart_Country `json:"country,omitempty"`
-	DefaultTaxPercent            *string                           `json:"default_tax_percent,omitempty"`
-	Description                  *string                           `json:"description,omitempty"`
-	DisplayBillingInfoInProjects *bool                             `json:"display_billing_info_in_projects,omitempty"`
-	Domain                       *string                           `json:"domain,omitempty"`
-	Email                        *openapi_types.Email              `json:"email,omitempty"`
+	Country           *CustomerRequestMultipart_Country `json:"country,omitempty"`
+	DefaultTaxPercent *string                           `json:"default_tax_percent,omitempty"`
+	Description       *string                           `json:"description,omitempty"`
+
+	// DisplayBillingInfoInProjects Deprecated: use project_billing_visibility. True when some of a project's own users see its costs. Writing false hides them from everyone in the project; writing true shows them to everyone unless they are already shown to managers.
+	DisplayBillingInfoInProjects *bool                `json:"display_billing_info_in_projects,omitempty"`
+	Domain                       *string              `json:"domain,omitempty"`
+	Email                        *openapi_types.Email `json:"email,omitempty"`
 
 	// GracePeriodDays Number of extra days after project end date before resources are terminated
 	GracePeriodDays *int                `json:"grace_period_days,omitempty"`
@@ -41210,6 +41285,9 @@ type CustomerRequestMultipart struct {
 	Parish             *string `json:"parish,omitempty"`
 	PhoneNumber        *string `json:"phone_number,omitempty"`
 	Postal             *string `json:"postal,omitempty"`
+
+	// ProjectBillingVisibility Who among a project's own users sees its costs and credit. Organization roles are not affected.
+	ProjectBillingVisibility *ProjectBillingVisibilityEnum `json:"project_billing_visibility,omitempty"`
 
 	// ProjectMetadataChecklist Checklist to be used for project metadata validation in this organization
 	ProjectMetadataChecklist *openapi_types.UUID `json:"project_metadata_checklist,omitempty"`
@@ -58422,12 +58500,14 @@ type PatchedCustomerRequest struct {
 	ContactDetails *string `json:"contact_details,omitempty"`
 
 	// Country Country code (ISO 3166-1 alpha-2)
-	Country                      *PatchedCustomerRequest_Country `json:"country,omitempty"`
-	DefaultTaxPercent            *string                         `json:"default_tax_percent,omitempty"`
-	Description                  *string                         `json:"description,omitempty"`
-	DisplayBillingInfoInProjects *bool                           `json:"display_billing_info_in_projects,omitempty"`
-	Domain                       *string                         `json:"domain,omitempty"`
-	Email                        *openapi_types.Email            `json:"email,omitempty"`
+	Country           *PatchedCustomerRequest_Country `json:"country,omitempty"`
+	DefaultTaxPercent *string                         `json:"default_tax_percent,omitempty"`
+	Description       *string                         `json:"description,omitempty"`
+
+	// DisplayBillingInfoInProjects Deprecated: use project_billing_visibility. True when some of a project's own users see its costs. Writing false hides them from everyone in the project; writing true shows them to everyone unless they are already shown to managers.
+	DisplayBillingInfoInProjects *bool                `json:"display_billing_info_in_projects,omitempty"`
+	Domain                       *string              `json:"domain,omitempty"`
+	Email                        *openapi_types.Email `json:"email,omitempty"`
 
 	// GracePeriodDays Number of extra days after project end date before resources are terminated
 	GracePeriodDays *int                `json:"grace_period_days,omitempty"`
@@ -58454,6 +58534,9 @@ type PatchedCustomerRequest struct {
 	Parish             *string `json:"parish,omitempty"`
 	PhoneNumber        *string `json:"phone_number,omitempty"`
 	Postal             *string `json:"postal,omitempty"`
+
+	// ProjectBillingVisibility Who among a project's own users sees its costs and credit. Organization roles are not affected.
+	ProjectBillingVisibility *ProjectBillingVisibilityEnum `json:"project_billing_visibility,omitempty"`
 
 	// ProjectMetadataChecklist Checklist to be used for project metadata validation in this organization
 	ProjectMetadataChecklist *openapi_types.UUID `json:"project_metadata_checklist,omitempty"`
@@ -58515,12 +58598,14 @@ type PatchedCustomerRequestForm struct {
 	ContactDetails *string `json:"contact_details,omitempty"`
 
 	// Country Country code (ISO 3166-1 alpha-2)
-	Country                      *PatchedCustomerRequestForm_Country `json:"country,omitempty"`
-	DefaultTaxPercent            *string                             `json:"default_tax_percent,omitempty"`
-	Description                  *string                             `json:"description,omitempty"`
-	DisplayBillingInfoInProjects *bool                               `json:"display_billing_info_in_projects,omitempty"`
-	Domain                       *string                             `json:"domain,omitempty"`
-	Email                        *openapi_types.Email                `json:"email,omitempty"`
+	Country           *PatchedCustomerRequestForm_Country `json:"country,omitempty"`
+	DefaultTaxPercent *string                             `json:"default_tax_percent,omitempty"`
+	Description       *string                             `json:"description,omitempty"`
+
+	// DisplayBillingInfoInProjects Deprecated: use project_billing_visibility. True when some of a project's own users see its costs. Writing false hides them from everyone in the project; writing true shows them to everyone unless they are already shown to managers.
+	DisplayBillingInfoInProjects *bool                `json:"display_billing_info_in_projects,omitempty"`
+	Domain                       *string              `json:"domain,omitempty"`
+	Email                        *openapi_types.Email `json:"email,omitempty"`
 
 	// GracePeriodDays Number of extra days after project end date before resources are terminated
 	GracePeriodDays *int                `json:"grace_period_days,omitempty"`
@@ -58547,6 +58632,9 @@ type PatchedCustomerRequestForm struct {
 	Parish             *string `json:"parish,omitempty"`
 	PhoneNumber        *string `json:"phone_number,omitempty"`
 	Postal             *string `json:"postal,omitempty"`
+
+	// ProjectBillingVisibility Who among a project's own users sees its costs and credit. Organization roles are not affected.
+	ProjectBillingVisibility *ProjectBillingVisibilityEnum `json:"project_billing_visibility,omitempty"`
 
 	// ProjectMetadataChecklist Checklist to be used for project metadata validation in this organization
 	ProjectMetadataChecklist *openapi_types.UUID `json:"project_metadata_checklist,omitempty"`
@@ -58608,12 +58696,14 @@ type PatchedCustomerRequestMultipart struct {
 	ContactDetails *string `json:"contact_details,omitempty"`
 
 	// Country Country code (ISO 3166-1 alpha-2)
-	Country                      *PatchedCustomerRequestMultipart_Country `json:"country,omitempty"`
-	DefaultTaxPercent            *string                                  `json:"default_tax_percent,omitempty"`
-	Description                  *string                                  `json:"description,omitempty"`
-	DisplayBillingInfoInProjects *bool                                    `json:"display_billing_info_in_projects,omitempty"`
-	Domain                       *string                                  `json:"domain,omitempty"`
-	Email                        *openapi_types.Email                     `json:"email,omitempty"`
+	Country           *PatchedCustomerRequestMultipart_Country `json:"country,omitempty"`
+	DefaultTaxPercent *string                                  `json:"default_tax_percent,omitempty"`
+	Description       *string                                  `json:"description,omitempty"`
+
+	// DisplayBillingInfoInProjects Deprecated: use project_billing_visibility. True when some of a project's own users see its costs. Writing false hides them from everyone in the project; writing true shows them to everyone unless they are already shown to managers.
+	DisplayBillingInfoInProjects *bool                `json:"display_billing_info_in_projects,omitempty"`
+	Domain                       *string              `json:"domain,omitempty"`
+	Email                        *openapi_types.Email `json:"email,omitempty"`
 
 	// GracePeriodDays Number of extra days after project end date before resources are terminated
 	GracePeriodDays *int                `json:"grace_period_days,omitempty"`
@@ -58640,6 +58730,9 @@ type PatchedCustomerRequestMultipart struct {
 	Parish             *string `json:"parish,omitempty"`
 	PhoneNumber        *string `json:"phone_number,omitempty"`
 	Postal             *string `json:"postal,omitempty"`
+
+	// ProjectBillingVisibility Who among a project's own users sees its costs and credit. Organization roles are not affected.
+	ProjectBillingVisibility *ProjectBillingVisibilityEnum `json:"project_billing_visibility,omitempty"`
 
 	// ProjectMetadataChecklist Checklist to be used for project metadata validation in this organization
 	ProjectMetadataChecklist *openapi_types.UUID `json:"project_metadata_checklist,omitempty"`
@@ -60439,6 +60532,9 @@ type PatchedQuestionAdminRequest struct {
 	AlwaysShowGuidance *bool   `json:"always_show_guidance,omitempty"`
 	Checklist          *string `json:"checklist,omitempty"`
 
+	// ColumnTotals Limits on the sum of a number column of a REPEATING_GROUP.
+	ColumnTotals *[]ColumnTotalRequest `json:"column_totals,omitempty"`
+
 	// DependencyLogicOperator Defines how multiple dependencies are evaluated. AND: All dependencies must be satisfied. OR: At least one dependency must be satisfied.
 	DependencyLogicOperator *DependencyLogicOperatorEnum `json:"dependency_logic_operator,omitempty"`
 	Description             *string                      `json:"description,omitempty"`
@@ -60497,6 +60593,9 @@ type PatchedQuestionAdminRequest struct {
 
 	// Section SECTION type question the question is shown under. Hiding the section hides it.
 	Section *openapi_types.UUID `json:"section,omitempty"`
+
+	// UniqueColumns UUIDs of questions of a REPEATING_GROUP whose answers must differ from row to row.
+	UniqueColumns *[]string `json:"unique_columns,omitempty"`
 
 	// UserGuidance Additional guidance text visible to users when answering and reviewing
 	UserGuidance *string `json:"user_guidance,omitempty"`
@@ -62252,23 +62351,28 @@ type Project struct {
 	Affiliation *AffiliatedOrganization `json:"affiliation,omitempty"`
 
 	// AffiliationCode Unique short identifier, e.g. CERN, EMBL.
-	AffiliationCode                      *string              `json:"affiliation_code,omitempty"`
-	AffiliationName                      *string              `json:"affiliation_name,omitempty"`
-	AffiliationUuid                      *openapi_types.UUID  `json:"affiliation_uuid,omitempty"`
-	AwardedProposal                      *AwardedProposal     `json:"awarded_proposal,omitempty"`
-	BackendId                            *string              `json:"backend_id,omitempty"`
-	BillingPriceEstimate                 *NestedPriceEstimate `json:"billing_price_estimate,omitempty"`
-	Created                              *time.Time           `json:"created,omitempty"`
-	Customer                             *string              `json:"customer,omitempty"`
-	CustomerAbbreviation                 *string              `json:"customer_abbreviation,omitempty"`
-	CustomerDisplayBillingInfoInProjects *bool                `json:"customer_display_billing_info_in_projects,omitempty"`
+	AffiliationCode      *string              `json:"affiliation_code,omitempty"`
+	AffiliationName      *string              `json:"affiliation_name,omitempty"`
+	AffiliationUuid      *openapi_types.UUID  `json:"affiliation_uuid,omitempty"`
+	AwardedProposal      *AwardedProposal     `json:"awarded_proposal,omitempty"`
+	BackendId            *string              `json:"backend_id,omitempty"`
+	BillingPriceEstimate *NestedPriceEstimate `json:"billing_price_estimate,omitempty"`
+	Created              *time.Time           `json:"created,omitempty"`
+	Customer             *string              `json:"customer,omitempty"`
+	CustomerAbbreviation *string              `json:"customer_abbreviation,omitempty"`
+
+	// CustomerDisplayBillingInfoInProjects Deprecated: use customer_project_billing_visibility. True when some of the project's own users see its costs.
+	CustomerDisplayBillingInfoInProjects *bool `json:"customer_display_billing_info_in_projects,omitempty"`
 
 	// CustomerGracePeriodDays Grace period days set at the customer (organization) level. Used as default when project-level is not set.
-	CustomerGracePeriodDays *int                `json:"customer_grace_period_days,omitempty"`
-	CustomerName            *string             `json:"customer_name,omitempty"`
-	CustomerNativeName      *string             `json:"customer_native_name,omitempty"`
-	CustomerSlug            *string             `json:"customer_slug,omitempty"`
-	CustomerUuid            *openapi_types.UUID `json:"customer_uuid,omitempty"`
+	CustomerGracePeriodDays *int    `json:"customer_grace_period_days,omitempty"`
+	CustomerName            *string `json:"customer_name,omitempty"`
+	CustomerNativeName      *string `json:"customer_native_name,omitempty"`
+
+	// CustomerProjectBillingVisibility Who among a project's own users sees its costs and credit. Organization roles are not affected.
+	CustomerProjectBillingVisibility *ProjectBillingVisibilityEnum `json:"customer_project_billing_visibility,omitempty"`
+	CustomerSlug                     *string                       `json:"customer_slug,omitempty"`
+	CustomerUuid                     *openapi_types.UUID           `json:"customer_uuid,omitempty"`
 
 	// Description Project description (HTML content will be sanitized)
 	Description *string `json:"description,omitempty"`
@@ -62420,6 +62524,9 @@ type ProjectAttachRequest struct {
 	// ProjectUuid UUID of the project to attach to this managed project
 	ProjectUuid openapi_types.UUID `json:"project_uuid"`
 }
+
+// ProjectBillingVisibilityEnum defines model for ProjectBillingVisibilityEnum.
+type ProjectBillingVisibilityEnum string
 
 // ProjectClassificationSummary defines model for ProjectClassificationSummary.
 type ProjectClassificationSummary struct {
@@ -64316,6 +64423,9 @@ type ProtectedCall struct {
 	// TeamScope Where the call's panel members and reviewers are named: on the call, the same for every round, or on each round, its own. Changing it to per round moves them to the rounds named in team_rounds only, and to no round when none is named: access to a round's proposals is given round by round. Changing it back to the call gathers every round's team on the call. Cannot be changed once a round has begun evaluation, nor set to per round while the call has no round.
 	TeamScope *TeamScopeEnum `json:"team_scope,omitempty"`
 
+	// TeamScopeLocked Whether a round of the call has begun evaluation: past its cut-off, or with a proposal whose workflow has started. team_scope can no longer be changed.
+	TeamScopeLocked *bool `json:"team_scope_locked,omitempty"`
+
 	// TemplateLatestVersion The template's current version.
 	TemplateLatestVersion *int                `json:"template_latest_version,omitempty"`
 	TemplateName          *string             `json:"template_name,omitempty"`
@@ -66123,6 +66233,9 @@ type Question struct {
 	// AlwaysShowGuidance Show user guidance always, regardless of answer. If False, guidance is conditional on answer matching guidance_answer_value with guidance_operator
 	AlwaysShowGuidance *bool `json:"always_show_guidance,omitempty"`
 
+	// ColumnTotals Limits on the sum of a number column of a REPEATING_GROUP.
+	ColumnTotals *[]ColumnTotal `json:"column_totals,omitempty"`
+
 	// DependencyLogicOperator Defines how multiple dependencies are evaluated. AND: All dependencies must be satisfied. OR: At least one dependency must be satisfied.
 	DependencyLogicOperator *DependencyLogicOperatorEnum `json:"dependency_logic_operator,omitempty"`
 	Description             *string                      `json:"description,omitempty"`
@@ -66183,6 +66296,9 @@ type Question struct {
 	// Section SECTION type question the question is shown under. Hiding the section hides it.
 	Section *openapi_types.UUID `json:"section,omitempty"`
 
+	// UniqueColumns UUIDs of questions of a REPEATING_GROUP whose answers must differ from row to row.
+	UniqueColumns *[]string `json:"unique_columns,omitempty"`
+
 	// UserGuidance Additional guidance text visible to users when answering and reviewing
 	UserGuidance *string             `json:"user_guidance,omitempty"`
 	Uuid         *openapi_types.UUID `json:"uuid,omitempty"`
@@ -66222,6 +66338,9 @@ type QuestionAdmin struct {
 	ChecklistName      *string             `json:"checklist_name,omitempty"`
 	ChecklistType      *string             `json:"checklist_type,omitempty"`
 	ChecklistUuid      *openapi_types.UUID `json:"checklist_uuid,omitempty"`
+
+	// ColumnTotals Limits on the sum of a number column of a REPEATING_GROUP.
+	ColumnTotals *[]ColumnTotal `json:"column_totals,omitempty"`
 
 	// DependencyLogicOperator Defines how multiple dependencies are evaluated. AND: All dependencies must be satisfied. OR: At least one dependency must be satisfied.
 	DependencyLogicOperator *DependencyLogicOperatorEnum `json:"dependency_logic_operator,omitempty"`
@@ -66282,7 +66401,10 @@ type QuestionAdmin struct {
 
 	// Section SECTION type question the question is shown under. Hiding the section hides it.
 	Section *openapi_types.UUID `json:"section,omitempty"`
-	Url     *string             `json:"url,omitempty"`
+
+	// UniqueColumns UUIDs of questions of a REPEATING_GROUP whose answers must differ from row to row.
+	UniqueColumns *[]string `json:"unique_columns,omitempty"`
+	Url           *string   `json:"url,omitempty"`
 
 	// UserGuidance Additional guidance text visible to users when answering and reviewing
 	UserGuidance *string             `json:"user_guidance,omitempty"`
@@ -66320,6 +66442,9 @@ type QuestionAdminRequest struct {
 	// AlwaysShowGuidance Show user guidance always, regardless of answer. If False, guidance is conditional on answer matching guidance_answer_value with guidance_operator
 	AlwaysShowGuidance *bool  `json:"always_show_guidance,omitempty"`
 	Checklist          string `json:"checklist"`
+
+	// ColumnTotals Limits on the sum of a number column of a REPEATING_GROUP.
+	ColumnTotals *[]ColumnTotalRequest `json:"column_totals,omitempty"`
 
 	// DependencyLogicOperator Defines how multiple dependencies are evaluated. AND: All dependencies must be satisfied. OR: At least one dependency must be satisfied.
 	DependencyLogicOperator *DependencyLogicOperatorEnum `json:"dependency_logic_operator,omitempty"`
@@ -66379,6 +66504,9 @@ type QuestionAdminRequest struct {
 
 	// Section SECTION type question the question is shown under. Hiding the section hides it.
 	Section *openapi_types.UUID `json:"section,omitempty"`
+
+	// UniqueColumns UUIDs of questions of a REPEATING_GROUP whose answers must differ from row to row.
+	UniqueColumns *[]string `json:"unique_columns,omitempty"`
 
 	// UserGuidance Additional guidance text visible to users when answering and reviewing
 	UserGuidance *string `json:"user_guidance,omitempty"`
@@ -66498,7 +66626,10 @@ type QuestionWithAnswer struct {
 	AllowedMimeTypes *map[string]interface{} `json:"allowed_mime_types,omitempty"`
 
 	// Children The questions of a repeating group, one column each. Empty for any other question.
-	Children         *[]RepeatingGroupChild  `json:"children,omitempty"`
+	Children *[]RepeatingGroupChild `json:"children,omitempty"`
+
+	// ColumnTotals Limits on the sum of a number column of a REPEATING_GROUP.
+	ColumnTotals     *[]ColumnTotal          `json:"column_totals,omitempty"`
 	DependenciesInfo *QuestionDependencyInfo `json:"dependencies_info,omitempty"`
 	Description      *string                 `json:"description,omitempty"`
 	ExistingAnswer   *Answer                 `json:"existing_answer,omitempty"`
@@ -66546,9 +66677,12 @@ type QuestionWithAnswer struct {
 	RichTextToolbarLevel *RichTextToolbarLevelEnum `json:"rich_text_toolbar_level,omitempty"`
 
 	// Section SECTION type question the question is shown under.
-	Section      *openapi_types.UUID `json:"section,omitempty"`
-	UserGuidance *string             `json:"user_guidance,omitempty"`
-	Uuid         *openapi_types.UUID `json:"uuid,omitempty"`
+	Section *openapi_types.UUID `json:"section,omitempty"`
+
+	// UniqueColumns UUIDs of questions of a REPEATING_GROUP whose answers must differ from row to row.
+	UniqueColumns *[]string           `json:"unique_columns,omitempty"`
+	UserGuidance  *string             `json:"user_guidance,omitempty"`
+	Uuid          *openapi_types.UUID `json:"uuid,omitempty"`
 }
 
 // QuestionWithAnswer_LikertScaleLength Number of points on the Likert scale (3, 5, or 7). Required for LIKERT type questions.
@@ -66568,7 +66702,10 @@ type QuestionWithAnswerReviewer struct {
 	AlwaysRequiresReview *bool `json:"always_requires_review,omitempty"`
 
 	// Children The questions of a repeating group, one column each. Empty for any other question.
-	Children         *[]RepeatingGroupChild  `json:"children,omitempty"`
+	Children *[]RepeatingGroupChild `json:"children,omitempty"`
+
+	// ColumnTotals Limits on the sum of a number column of a REPEATING_GROUP.
+	ColumnTotals     *[]ColumnTotal          `json:"column_totals,omitempty"`
 	DependenciesInfo *QuestionDependencyInfo `json:"dependencies_info,omitempty"`
 	Description      *string                 `json:"description,omitempty"`
 	ExistingAnswer   *Answer                 `json:"existing_answer,omitempty"`
@@ -66618,9 +66755,12 @@ type QuestionWithAnswerReviewer struct {
 	RichTextToolbarLevel *RichTextToolbarLevelEnum `json:"rich_text_toolbar_level,omitempty"`
 
 	// Section SECTION type question the question is shown under.
-	Section      *openapi_types.UUID `json:"section,omitempty"`
-	UserGuidance *string             `json:"user_guidance,omitempty"`
-	Uuid         *openapi_types.UUID `json:"uuid,omitempty"`
+	Section *openapi_types.UUID `json:"section,omitempty"`
+
+	// UniqueColumns UUIDs of questions of a REPEATING_GROUP whose answers must differ from row to row.
+	UniqueColumns *[]string           `json:"unique_columns,omitempty"`
+	UserGuidance  *string             `json:"user_guidance,omitempty"`
+	Uuid          *openapi_types.UUID `json:"uuid,omitempty"`
 }
 
 // QuestionWithAnswerReviewer_LikertScaleLength Number of points on the Likert scale (3, 5, or 7). Required for LIKERT type questions.
@@ -80253,7 +80393,8 @@ type ChecklistsAdminListParams struct {
 	CustomerUuid *openapi_types.UUID `form:"customer_uuid,omitempty" json:"customer_uuid,omitempty"`
 
 	// IsShared Checklists the whole portal shares (no organization)
-	IsShared *bool `form:"is_shared,omitempty" json:"is_shared,omitempty"`
+	IsShared *bool   `form:"is_shared,omitempty" json:"is_shared,omitempty"`
+	Name     *string `form:"name,omitempty" json:"name,omitempty"`
 
 	// Page A page number within the paginated result set.
 	Page *Page `form:"page,omitempty" json:"page,omitempty"`
@@ -80276,7 +80417,8 @@ type ChecklistsAdminCountParams struct {
 	CustomerUuid *openapi_types.UUID `form:"customer_uuid,omitempty" json:"customer_uuid,omitempty"`
 
 	// IsShared Checklists the whole portal shares (no organization)
-	IsShared *bool `form:"is_shared,omitempty" json:"is_shared,omitempty"`
+	IsShared *bool   `form:"is_shared,omitempty" json:"is_shared,omitempty"`
+	Name     *string `form:"name,omitempty" json:"name,omitempty"`
 
 	// Page A page number within the paginated result set.
 	Page *Page `form:"page,omitempty" json:"page,omitempty"`
@@ -80299,7 +80441,8 @@ type ChecklistsAdminChecklistQuestionsParams struct {
 	CustomerUuid *openapi_types.UUID `form:"customer_uuid,omitempty" json:"customer_uuid,omitempty"`
 
 	// IsShared Checklists the whole portal shares (no organization)
-	IsShared *bool `form:"is_shared,omitempty" json:"is_shared,omitempty"`
+	IsShared *bool   `form:"is_shared,omitempty" json:"is_shared,omitempty"`
+	Name     *string `form:"name,omitempty" json:"name,omitempty"`
 
 	// Page A page number within the paginated result set.
 	Page *Page `form:"page,omitempty" json:"page,omitempty"`
@@ -258832,6 +258975,18 @@ func NewChecklistsAdminListRequest(server string, params *ChecklistsAdminListPar
 
 		}
 
+		if params.Name != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "name", *params.Name, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.Page != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page", *params.Page, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
@@ -258937,6 +259092,18 @@ func NewChecklistsAdminCountRequest(server string, params *ChecklistsAdminCountP
 		if params.IsShared != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "is_shared", *params.IsShared, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Name != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "name", *params.Name, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -259260,6 +259427,18 @@ func NewChecklistsAdminChecklistQuestionsRequest(server string, uuid openapi_typ
 		if params.IsShared != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "is_shared", *params.IsShared, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Name != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "name", *params.Name, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
