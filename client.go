@@ -20980,6 +20980,237 @@ func (e ProposalConfigurableFieldEnum) Valid() bool {
 	}
 }
 
+// Defines values for ProposalFieldEnum.
+const (
+	ProposalFieldEnumAllocationComment                 ProposalFieldEnum = "allocation_comment"
+	ProposalFieldEnumApplicantActiveIsds               ProposalFieldEnum = "applicant_active_isds"
+	ProposalFieldEnumApplicantAddress                  ProposalFieldEnum = "applicant_address"
+	ProposalFieldEnumApplicantAffiliations             ProposalFieldEnum = "applicant_affiliations"
+	ProposalFieldEnumApplicantBirthDate                ProposalFieldEnum = "applicant_birth_date"
+	ProposalFieldEnumApplicantCivilNumber              ProposalFieldEnum = "applicant_civil_number"
+	ProposalFieldEnumApplicantCountryOfResidence       ProposalFieldEnum = "applicant_country_of_residence"
+	ProposalFieldEnumApplicantEdupersonAssurance       ProposalFieldEnum = "applicant_eduperson_assurance"
+	ProposalFieldEnumApplicantEmail                    ProposalFieldEnum = "applicant_email"
+	ProposalFieldEnumApplicantFirstName                ProposalFieldEnum = "applicant_first_name"
+	ProposalFieldEnumApplicantFullName                 ProposalFieldEnum = "applicant_full_name"
+	ProposalFieldEnumApplicantGender                   ProposalFieldEnum = "applicant_gender"
+	ProposalFieldEnumApplicantIdentitySource           ProposalFieldEnum = "applicant_identity_source"
+	ProposalFieldEnumApplicantJobTitle                 ProposalFieldEnum = "applicant_job_title"
+	ProposalFieldEnumApplicantLastName                 ProposalFieldEnum = "applicant_last_name"
+	ProposalFieldEnumApplicantNationalities            ProposalFieldEnum = "applicant_nationalities"
+	ProposalFieldEnumApplicantNationality              ProposalFieldEnum = "applicant_nationality"
+	ProposalFieldEnumApplicantOrganization             ProposalFieldEnum = "applicant_organization"
+	ProposalFieldEnumApplicantOrganizationAddress      ProposalFieldEnum = "applicant_organization_address"
+	ProposalFieldEnumApplicantOrganizationCountry      ProposalFieldEnum = "applicant_organization_country"
+	ProposalFieldEnumApplicantOrganizationRegistryCode ProposalFieldEnum = "applicant_organization_registry_code"
+	ProposalFieldEnumApplicantOrganizationType         ProposalFieldEnum = "applicant_organization_type"
+	ProposalFieldEnumApplicantOrganizationVatCode      ProposalFieldEnum = "applicant_organization_vat_code"
+	ProposalFieldEnumApplicantPersonalTitle            ProposalFieldEnum = "applicant_personal_title"
+	ProposalFieldEnumApplicantPhoneNumber              ProposalFieldEnum = "applicant_phone_number"
+	ProposalFieldEnumApplicantPlaceOfBirth             ProposalFieldEnum = "applicant_place_of_birth"
+	ProposalFieldEnumApplicantRegistrationMethod       ProposalFieldEnum = "applicant_registration_method"
+	ProposalFieldEnumApplicantUsername                 ProposalFieldEnum = "applicant_username"
+	ProposalFieldEnumApprovedBy                        ProposalFieldEnum = "approved_by"
+	ProposalFieldEnumAwaitingManualAdvance             ProposalFieldEnum = "awaiting_manual_advance"
+	ProposalFieldEnumAwardedDurationMonths             ProposalFieldEnum = "awarded_duration_months"
+	ProposalFieldEnumCallAdoptionRequired              ProposalFieldEnum = "call_adoption_required"
+	ProposalFieldEnumCallManagingOrganisationUuid      ProposalFieldEnum = "call_managing_organisation_uuid"
+	ProposalFieldEnumCallName                          ProposalFieldEnum = "call_name"
+	ProposalFieldEnumCallState                         ProposalFieldEnum = "call_state"
+	ProposalFieldEnumCallUuid                          ProposalFieldEnum = "call_uuid"
+	ProposalFieldEnumCanSubmit                         ProposalFieldEnum = "can_submit"
+	ProposalFieldEnumCompletedAt                       ProposalFieldEnum = "completed_at"
+	ProposalFieldEnumComplianceStatus                  ProposalFieldEnum = "compliance_status"
+	ProposalFieldEnumCreated                           ProposalFieldEnum = "created"
+	ProposalFieldEnumCreatedBy                         ProposalFieldEnum = "created_by"
+	ProposalFieldEnumCreatedByName                     ProposalFieldEnum = "created_by_name"
+	ProposalFieldEnumCreatedByUuid                     ProposalFieldEnum = "created_by_uuid"
+	ProposalFieldEnumDecisionHeld                      ProposalFieldEnum = "decision_held"
+	ProposalFieldEnumDescription                       ProposalFieldEnum = "description"
+	ProposalFieldEnumExtensionRequestableUntil         ProposalFieldEnum = "extension_requestable_until"
+	ProposalFieldEnumFinalReportOpenable               ProposalFieldEnum = "final_report_openable"
+	ProposalFieldEnumName                              ProposalFieldEnum = "name"
+	ProposalFieldEnumOecdFos2007Code                   ProposalFieldEnum = "oecd_fos_2007_code"
+	ProposalFieldEnumOecdFos2007Label                  ProposalFieldEnum = "oecd_fos_2007_label"
+	ProposalFieldEnumOfferingTeamProviders             ProposalFieldEnum = "offering_team_providers"
+	ProposalFieldEnumOpenChangeRequests                ProposalFieldEnum = "open_change_requests"
+	ProposalFieldEnumOpenRunPhase                      ProposalFieldEnum = "open_run_phase"
+	ProposalFieldEnumOpenRunUuid                       ProposalFieldEnum = "open_run_uuid"
+	ProposalFieldEnumPanelName                         ProposalFieldEnum = "panel_name"
+	ProposalFieldEnumPanelUuid                         ProposalFieldEnum = "panel_uuid"
+	ProposalFieldEnumPostAwardStatus                   ProposalFieldEnum = "post_award_status"
+	ProposalFieldEnumProject                           ProposalFieldEnum = "project"
+	ProposalFieldEnumProjectName                       ProposalFieldEnum = "project_name"
+	ProposalFieldEnumProjectSummary                    ProposalFieldEnum = "project_summary"
+	ProposalFieldEnumReadsOwnOfferingsOnly             ProposalFieldEnum = "reads_own_offerings_only"
+	ProposalFieldEnumRequestedDurationMonths           ProposalFieldEnum = "requested_duration_months"
+	ProposalFieldEnumRound                             ProposalFieldEnum = "round"
+	ProposalFieldEnumRoundUuid                         ProposalFieldEnum = "round_uuid"
+	ProposalFieldEnumScienceFields                     ProposalFieldEnum = "science_fields"
+	ProposalFieldEnumSlug                              ProposalFieldEnum = "slug"
+	ProposalFieldEnumState                             ProposalFieldEnum = "state"
+	ProposalFieldEnumStatusLabels                      ProposalFieldEnum = "status_labels"
+	ProposalFieldEnumSubmittedAt                       ProposalFieldEnum = "submitted_at"
+	ProposalFieldEnumSupportingDocumentation           ProposalFieldEnum = "supporting_documentation"
+	ProposalFieldEnumUrl                               ProposalFieldEnum = "url"
+	ProposalFieldEnumUuid                              ProposalFieldEnum = "uuid"
+	ProposalFieldEnumWorkflowStep                      ProposalFieldEnum = "workflow_step"
+)
+
+// Valid indicates whether the value is a known member of the ProposalFieldEnum enum.
+func (e ProposalFieldEnum) Valid() bool {
+	switch e {
+	case ProposalFieldEnumAllocationComment:
+		return true
+	case ProposalFieldEnumApplicantActiveIsds:
+		return true
+	case ProposalFieldEnumApplicantAddress:
+		return true
+	case ProposalFieldEnumApplicantAffiliations:
+		return true
+	case ProposalFieldEnumApplicantBirthDate:
+		return true
+	case ProposalFieldEnumApplicantCivilNumber:
+		return true
+	case ProposalFieldEnumApplicantCountryOfResidence:
+		return true
+	case ProposalFieldEnumApplicantEdupersonAssurance:
+		return true
+	case ProposalFieldEnumApplicantEmail:
+		return true
+	case ProposalFieldEnumApplicantFirstName:
+		return true
+	case ProposalFieldEnumApplicantFullName:
+		return true
+	case ProposalFieldEnumApplicantGender:
+		return true
+	case ProposalFieldEnumApplicantIdentitySource:
+		return true
+	case ProposalFieldEnumApplicantJobTitle:
+		return true
+	case ProposalFieldEnumApplicantLastName:
+		return true
+	case ProposalFieldEnumApplicantNationalities:
+		return true
+	case ProposalFieldEnumApplicantNationality:
+		return true
+	case ProposalFieldEnumApplicantOrganization:
+		return true
+	case ProposalFieldEnumApplicantOrganizationAddress:
+		return true
+	case ProposalFieldEnumApplicantOrganizationCountry:
+		return true
+	case ProposalFieldEnumApplicantOrganizationRegistryCode:
+		return true
+	case ProposalFieldEnumApplicantOrganizationType:
+		return true
+	case ProposalFieldEnumApplicantOrganizationVatCode:
+		return true
+	case ProposalFieldEnumApplicantPersonalTitle:
+		return true
+	case ProposalFieldEnumApplicantPhoneNumber:
+		return true
+	case ProposalFieldEnumApplicantPlaceOfBirth:
+		return true
+	case ProposalFieldEnumApplicantRegistrationMethod:
+		return true
+	case ProposalFieldEnumApplicantUsername:
+		return true
+	case ProposalFieldEnumApprovedBy:
+		return true
+	case ProposalFieldEnumAwaitingManualAdvance:
+		return true
+	case ProposalFieldEnumAwardedDurationMonths:
+		return true
+	case ProposalFieldEnumCallAdoptionRequired:
+		return true
+	case ProposalFieldEnumCallManagingOrganisationUuid:
+		return true
+	case ProposalFieldEnumCallName:
+		return true
+	case ProposalFieldEnumCallState:
+		return true
+	case ProposalFieldEnumCallUuid:
+		return true
+	case ProposalFieldEnumCanSubmit:
+		return true
+	case ProposalFieldEnumCompletedAt:
+		return true
+	case ProposalFieldEnumComplianceStatus:
+		return true
+	case ProposalFieldEnumCreated:
+		return true
+	case ProposalFieldEnumCreatedBy:
+		return true
+	case ProposalFieldEnumCreatedByName:
+		return true
+	case ProposalFieldEnumCreatedByUuid:
+		return true
+	case ProposalFieldEnumDecisionHeld:
+		return true
+	case ProposalFieldEnumDescription:
+		return true
+	case ProposalFieldEnumExtensionRequestableUntil:
+		return true
+	case ProposalFieldEnumFinalReportOpenable:
+		return true
+	case ProposalFieldEnumName:
+		return true
+	case ProposalFieldEnumOecdFos2007Code:
+		return true
+	case ProposalFieldEnumOecdFos2007Label:
+		return true
+	case ProposalFieldEnumOfferingTeamProviders:
+		return true
+	case ProposalFieldEnumOpenChangeRequests:
+		return true
+	case ProposalFieldEnumOpenRunPhase:
+		return true
+	case ProposalFieldEnumOpenRunUuid:
+		return true
+	case ProposalFieldEnumPanelName:
+		return true
+	case ProposalFieldEnumPanelUuid:
+		return true
+	case ProposalFieldEnumPostAwardStatus:
+		return true
+	case ProposalFieldEnumProject:
+		return true
+	case ProposalFieldEnumProjectName:
+		return true
+	case ProposalFieldEnumProjectSummary:
+		return true
+	case ProposalFieldEnumReadsOwnOfferingsOnly:
+		return true
+	case ProposalFieldEnumRequestedDurationMonths:
+		return true
+	case ProposalFieldEnumRound:
+		return true
+	case ProposalFieldEnumRoundUuid:
+		return true
+	case ProposalFieldEnumScienceFields:
+		return true
+	case ProposalFieldEnumSlug:
+		return true
+	case ProposalFieldEnumState:
+		return true
+	case ProposalFieldEnumStatusLabels:
+		return true
+	case ProposalFieldEnumSubmittedAt:
+		return true
+	case ProposalFieldEnumSupportingDocumentation:
+		return true
+	case ProposalFieldEnumUrl:
+		return true
+	case ProposalFieldEnumUuid:
+		return true
+	case ProposalFieldEnumWorkflowStep:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for ProposalFieldStateEnum.
 const (
 	ProposalFieldStateEnumHidden   ProposalFieldStateEnum = "hidden"
@@ -21079,6 +21310,159 @@ func (e ProposalRankingOEnum) Valid() bool {
 	case ProposalRankingOEnumProposalName:
 		return true
 	case ProposalRankingOEnumRank:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ProposalReviewFieldEnum.
+const (
+	ProposalReviewFieldEnumAnonymousReviewerName                 ProposalReviewFieldEnum = "anonymous_reviewer_name"
+	ProposalReviewFieldEnumCallManagingOrganisationUuid          ProposalReviewFieldEnum = "call_managing_organisation_uuid"
+	ProposalReviewFieldEnumCallName                              ProposalReviewFieldEnum = "call_name"
+	ProposalReviewFieldEnumCallSlug                              ProposalReviewFieldEnum = "call_slug"
+	ProposalReviewFieldEnumCallState                             ProposalReviewFieldEnum = "call_state"
+	ProposalReviewFieldEnumCallUuid                              ProposalReviewFieldEnum = "call_uuid"
+	ProposalReviewFieldEnumCoiConfirmationRequired               ProposalReviewFieldEnum = "coi_confirmation_required"
+	ProposalReviewFieldEnumCoiConfirmed                          ProposalReviewFieldEnum = "coi_confirmed"
+	ProposalReviewFieldEnumCoiConfirmedAt                        ProposalReviewFieldEnum = "coi_confirmed_at"
+	ProposalReviewFieldEnumCoiDeclarationText                    ProposalReviewFieldEnum = "coi_declaration_text"
+	ProposalReviewFieldEnumCommentProjectDescription             ProposalReviewFieldEnum = "comment_project_description"
+	ProposalReviewFieldEnumCommentProjectSummary                 ProposalReviewFieldEnum = "comment_project_summary"
+	ProposalReviewFieldEnumCommentProjectSupportingDocumentation ProposalReviewFieldEnum = "comment_project_supporting_documentation"
+	ProposalReviewFieldEnumCommentProjectTitle                   ProposalReviewFieldEnum = "comment_project_title"
+	ProposalReviewFieldEnumCommentResourceRequests               ProposalReviewFieldEnum = "comment_resource_requests"
+	ProposalReviewFieldEnumCommentTeam                           ProposalReviewFieldEnum = "comment_team"
+	ProposalReviewFieldEnumCreated                               ProposalReviewFieldEnum = "created"
+	ProposalReviewFieldEnumCriteria                              ProposalReviewFieldEnum = "criteria"
+	ProposalReviewFieldEnumCriteriaScores                        ProposalReviewFieldEnum = "criteria_scores"
+	ProposalReviewFieldEnumDeclineReason                         ProposalReviewFieldEnum = "decline_reason"
+	ProposalReviewFieldEnumModified                              ProposalReviewFieldEnum = "modified"
+	ProposalReviewFieldEnumOverrideWorkloadLimit                 ProposalReviewFieldEnum = "override_workload_limit"
+	ProposalReviewFieldEnumProposal                              ProposalReviewFieldEnum = "proposal"
+	ProposalReviewFieldEnumProposalName                          ProposalReviewFieldEnum = "proposal_name"
+	ProposalReviewFieldEnumProposalSlug                          ProposalReviewFieldEnum = "proposal_slug"
+	ProposalReviewFieldEnumProposalUuid                          ProposalReviewFieldEnum = "proposal_uuid"
+	ProposalReviewFieldEnumRejectionCause                        ProposalReviewFieldEnum = "rejection_cause"
+	ProposalReviewFieldEnumReviewEndDate                         ProposalReviewFieldEnum = "review_end_date"
+	ProposalReviewFieldEnumReviewer                              ProposalReviewFieldEnum = "reviewer"
+	ProposalReviewFieldEnumReviewerEmail                         ProposalReviewFieldEnum = "reviewer_email"
+	ProposalReviewFieldEnumReviewerFullName                      ProposalReviewFieldEnum = "reviewer_full_name"
+	ProposalReviewFieldEnumReviewerImage                         ProposalReviewFieldEnum = "reviewer_image"
+	ProposalReviewFieldEnumReviewerOrganization                  ProposalReviewFieldEnum = "reviewer_organization"
+	ProposalReviewFieldEnumReviewerUuid                          ProposalReviewFieldEnum = "reviewer_uuid"
+	ProposalReviewFieldEnumRoundCutoffTime                       ProposalReviewFieldEnum = "round_cutoff_time"
+	ProposalReviewFieldEnumRoundName                             ProposalReviewFieldEnum = "round_name"
+	ProposalReviewFieldEnumRoundSlug                             ProposalReviewFieldEnum = "round_slug"
+	ProposalReviewFieldEnumRoundStartTime                        ProposalReviewFieldEnum = "round_start_time"
+	ProposalReviewFieldEnumRoundUuid                             ProposalReviewFieldEnum = "round_uuid"
+	ProposalReviewFieldEnumScoreScale                            ProposalReviewFieldEnum = "score_scale"
+	ProposalReviewFieldEnumState                                 ProposalReviewFieldEnum = "state"
+	ProposalReviewFieldEnumSubmittedAt                           ProposalReviewFieldEnum = "submitted_at"
+	ProposalReviewFieldEnumSummaryPrivateComment                 ProposalReviewFieldEnum = "summary_private_comment"
+	ProposalReviewFieldEnumSummaryPublicComment                  ProposalReviewFieldEnum = "summary_public_comment"
+	ProposalReviewFieldEnumSummaryScore                          ProposalReviewFieldEnum = "summary_score"
+	ProposalReviewFieldEnumUrl                                   ProposalReviewFieldEnum = "url"
+	ProposalReviewFieldEnumUuid                                  ProposalReviewFieldEnum = "uuid"
+)
+
+// Valid indicates whether the value is a known member of the ProposalReviewFieldEnum enum.
+func (e ProposalReviewFieldEnum) Valid() bool {
+	switch e {
+	case ProposalReviewFieldEnumAnonymousReviewerName:
+		return true
+	case ProposalReviewFieldEnumCallManagingOrganisationUuid:
+		return true
+	case ProposalReviewFieldEnumCallName:
+		return true
+	case ProposalReviewFieldEnumCallSlug:
+		return true
+	case ProposalReviewFieldEnumCallState:
+		return true
+	case ProposalReviewFieldEnumCallUuid:
+		return true
+	case ProposalReviewFieldEnumCoiConfirmationRequired:
+		return true
+	case ProposalReviewFieldEnumCoiConfirmed:
+		return true
+	case ProposalReviewFieldEnumCoiConfirmedAt:
+		return true
+	case ProposalReviewFieldEnumCoiDeclarationText:
+		return true
+	case ProposalReviewFieldEnumCommentProjectDescription:
+		return true
+	case ProposalReviewFieldEnumCommentProjectSummary:
+		return true
+	case ProposalReviewFieldEnumCommentProjectSupportingDocumentation:
+		return true
+	case ProposalReviewFieldEnumCommentProjectTitle:
+		return true
+	case ProposalReviewFieldEnumCommentResourceRequests:
+		return true
+	case ProposalReviewFieldEnumCommentTeam:
+		return true
+	case ProposalReviewFieldEnumCreated:
+		return true
+	case ProposalReviewFieldEnumCriteria:
+		return true
+	case ProposalReviewFieldEnumCriteriaScores:
+		return true
+	case ProposalReviewFieldEnumDeclineReason:
+		return true
+	case ProposalReviewFieldEnumModified:
+		return true
+	case ProposalReviewFieldEnumOverrideWorkloadLimit:
+		return true
+	case ProposalReviewFieldEnumProposal:
+		return true
+	case ProposalReviewFieldEnumProposalName:
+		return true
+	case ProposalReviewFieldEnumProposalSlug:
+		return true
+	case ProposalReviewFieldEnumProposalUuid:
+		return true
+	case ProposalReviewFieldEnumRejectionCause:
+		return true
+	case ProposalReviewFieldEnumReviewEndDate:
+		return true
+	case ProposalReviewFieldEnumReviewer:
+		return true
+	case ProposalReviewFieldEnumReviewerEmail:
+		return true
+	case ProposalReviewFieldEnumReviewerFullName:
+		return true
+	case ProposalReviewFieldEnumReviewerImage:
+		return true
+	case ProposalReviewFieldEnumReviewerOrganization:
+		return true
+	case ProposalReviewFieldEnumReviewerUuid:
+		return true
+	case ProposalReviewFieldEnumRoundCutoffTime:
+		return true
+	case ProposalReviewFieldEnumRoundName:
+		return true
+	case ProposalReviewFieldEnumRoundSlug:
+		return true
+	case ProposalReviewFieldEnumRoundStartTime:
+		return true
+	case ProposalReviewFieldEnumRoundUuid:
+		return true
+	case ProposalReviewFieldEnumScoreScale:
+		return true
+	case ProposalReviewFieldEnumState:
+		return true
+	case ProposalReviewFieldEnumSubmittedAt:
+		return true
+	case ProposalReviewFieldEnumSummaryPrivateComment:
+		return true
+	case ProposalReviewFieldEnumSummaryPublicComment:
+		return true
+	case ProposalReviewFieldEnumSummaryScore:
+		return true
+	case ProposalReviewFieldEnumUrl:
+		return true
+	case ProposalReviewFieldEnumUuid:
 		return true
 	default:
 		return false
@@ -52871,8 +53255,8 @@ type OfferingTeamPerson struct {
 
 // OfferingTeamProvider defines model for OfferingTeamProvider.
 type OfferingTeamProvider struct {
-	Name string             `json:"name"`
-	Uuid openapi_types.UUID `json:"uuid"`
+	Name *string             `json:"name,omitempty"`
+	Uuid *openapi_types.UUID `json:"uuid,omitempty"`
 }
 
 // OfferingTeamSlot defines model for OfferingTeamSlot.
@@ -63475,7 +63859,7 @@ type Proposal struct {
 
 	// FinalReportOpenable Whether the final report can be opened now: the proposal is accepted with a project, not completed, has no open extension request or final report, and its call has final report steps. Who may open it is decided by the action itself.
 	FinalReportOpenable *bool                     `json:"final_report_openable,omitempty"`
-	Name                string                    `json:"name"`
+	Name                *string                   `json:"name,omitempty"`
 	OecdFos2007Code     *Proposal_OecdFos2007Code `json:"oecd_fos_2007_code,omitempty"`
 	OecdFos2007Label    *string                   `json:"oecd_fos_2007_label,omitempty"`
 
@@ -63584,14 +63968,14 @@ type ProposalBudgetEntry struct {
 
 // ProposalCanSubmitResponse defines model for ProposalCanSubmitResponse.
 type ProposalCanSubmitResponse struct {
-	CanSubmit bool `json:"can_submit"`
+	CanSubmit *bool `json:"can_submit,omitempty"`
 
 	// Code What holds the submission back, for a client to tell the refusals apart: 'unanswered_compliance_questions', or null where the refusal has no code yet.
-	Code  *string `json:"code"`
-	Error *string `json:"error"`
+	Code  *string `json:"code,omitempty"`
+	Error *string `json:"error,omitempty"`
 
 	// UnansweredQuestions With the code 'unanswered_compliance_questions', the required compliance questions left unanswered, in the form's order. Null otherwise, and for a viewer who may not read the proposal's checklist: which questions show depends on the answers.
-	UnansweredQuestions *[]UnansweredComplianceQuestion `json:"unanswered_questions"`
+	UnansweredQuestions *[]UnansweredComplianceQuestion `json:"unanswered_questions,omitempty"`
 }
 
 // ProposalChangeRequest defines model for ProposalChangeRequest.
@@ -63633,13 +64017,13 @@ type ProposalChecklistAnswerSubmitResponse struct {
 // ProposalComplianceStatus defines model for ProposalComplianceStatus.
 type ProposalComplianceStatus struct {
 	ChecklistName           *string    `json:"checklist_name,omitempty"`
-	CompletionPercentage    int        `json:"completion_percentage"`
+	CompletionPercentage    *int       `json:"completion_percentage,omitempty"`
 	Error                   *string    `json:"error,omitempty"`
-	HasChecklist            bool       `json:"has_checklist"`
-	IsCompleted             bool       `json:"is_completed"`
-	RequiresReview          bool       `json:"requires_review"`
-	ReviewedAt              *time.Time `json:"reviewed_at"`
-	ReviewedBy              *string    `json:"reviewed_by"`
+	HasChecklist            *bool      `json:"has_checklist,omitempty"`
+	IsCompleted             *bool      `json:"is_completed,omitempty"`
+	RequiresReview          *bool      `json:"requires_review,omitempty"`
+	ReviewedAt              *time.Time `json:"reviewed_at,omitempty"`
+	ReviewedBy              *string    `json:"reviewed_by,omitempty"`
 	UnansweredRequiredCount *int       `json:"unanswered_required_count,omitempty"`
 }
 
@@ -63656,7 +64040,7 @@ type ProposalDocumentation struct {
 	Created *time.Time `json:"created,omitempty"`
 
 	// File Upload supporting documentation in PDF format.
-	File string `json:"file"`
+	File *string `json:"file,omitempty"`
 
 	// FileHash SHA-256 of the file's content, as the duplicate check compares it: a client can tell a file is already attached before uploading it.
 	FileHash *string             `json:"file_hash,omitempty"`
@@ -63688,6 +64072,9 @@ type ProposalFeedbackRequest struct {
 	Feedback     string             `json:"feedback"`
 	ProposalUuid openapi_types.UUID `json:"proposal_uuid"`
 }
+
+// ProposalFieldEnum defines model for ProposalFieldEnum.
+type ProposalFieldEnum string
 
 // ProposalFieldMetadata defines model for ProposalFieldMetadata.
 type ProposalFieldMetadata struct {
@@ -63848,7 +64235,7 @@ type ProposalReview struct {
 	// DeclineReason Why the reviewer sent the review back, as they gave it. For the call team only; empty when no reason was given, and on reviews that expired or were withdrawn.
 	DeclineReason *string             `json:"decline_reason,omitempty"`
 	Modified      *time.Time          `json:"modified,omitempty"`
-	Proposal      string              `json:"proposal"`
+	Proposal      *string             `json:"proposal,omitempty"`
 	ProposalName  *string             `json:"proposal_name,omitempty"`
 	ProposalSlug  *string             `json:"proposal_slug,omitempty"`
 	ProposalUuid  *openapi_types.UUID `json:"proposal_uuid,omitempty"`
@@ -63898,6 +64285,9 @@ type ProposalReview struct {
 type ProposalReview_RejectionCause struct {
 	union json.RawMessage
 }
+
+// ProposalReviewFieldEnum defines model for ProposalReviewFieldEnum.
+type ProposalReviewFieldEnum string
 
 // ProposalReviewRequest defines model for ProposalReviewRequest.
 type ProposalReviewRequest struct {
@@ -64101,8 +64491,8 @@ type ProposalScienceField struct {
 	IsPrimary *bool `json:"is_primary,omitempty"`
 
 	// Share Share of the proposal in this field, in whole percent. The shares of a submitted proposal total 100.
-	Share     int                `json:"share"`
-	SubDomain openapi_types.UUID `json:"sub_domain"`
+	Share     *int                `json:"share,omitempty"`
+	SubDomain *openapi_types.UUID `json:"sub_domain,omitempty"`
 
 	// SubDomainCode Sub-domain code (e.g. '1.1'). Auto-derived from domain code if left blank.
 	SubDomainCode *string `json:"sub_domain_code,omitempty"`
@@ -64127,10 +64517,10 @@ type ProposalStates string
 
 // ProposalStatusLabel defines model for ProposalStatusLabel.
 type ProposalStatusLabel struct {
-	Label string `json:"label"`
+	Label *string `json:"label,omitempty"`
 
 	// Step Key of the step the label is for.
-	Step string `json:"step"`
+	Step *string `json:"step,omitempty"`
 }
 
 // ProposalUpdateProjectDetailsRequest defines model for ProposalUpdateProjectDetailsRequest.
@@ -70021,14 +70411,14 @@ type ReviewCommentRequest struct {
 
 // ReviewCriterion defines model for ReviewCriterion.
 type ReviewCriterion struct {
-	Name  string `json:"name"`
-	Order int    `json:"order"`
+	Name  *string `json:"name,omitempty"`
+	Order *int    `json:"order,omitempty"`
 
 	// Uuid Key of the criterion in criteria_scores.
-	Uuid string `json:"uuid"`
+	Uuid *string `json:"uuid,omitempty"`
 
 	// Weight Weight in the overall score, relative to the step's other criteria.
-	Weight int `json:"weight"`
+	Weight *int `json:"weight,omitempty"`
 }
 
 // ReviewRejectRequest defines model for ReviewRejectRequest.
@@ -70040,13 +70430,13 @@ type ReviewRejectRequest struct {
 // ReviewScale defines model for ReviewScale.
 type ReviewScale struct {
 	// Max The highest score.
-	Max float64 `json:"max"`
+	Max *float64 `json:"max,omitempty"`
 
 	// Min The lowest score.
-	Min float64 `json:"min"`
+	Min *float64 `json:"min,omitempty"`
 
 	// Step The step between two scores: 1 for whole points, 0.5 for half points.
-	Step float64 `json:"step"`
+	Step *float64 `json:"step,omitempty"`
 }
 
 // ReviewSubmitRequest defines model for ReviewSubmitRequest.
@@ -75189,8 +75579,8 @@ type TriggerSyncRequestRequest struct {
 
 // UnansweredComplianceQuestion defines model for UnansweredComplianceQuestion.
 type UnansweredComplianceQuestion struct {
-	Description string             `json:"description"`
-	Uuid        openapi_types.UUID `json:"uuid"`
+	Description *string             `json:"description,omitempty"`
+	Uuid        *openapi_types.UUID `json:"uuid,omitempty"`
 }
 
 // UncontractedGrant defines model for UncontractedGrant.
@@ -81252,6 +81642,9 @@ type CustomersProjectMetadataComplianceDetailsListParams struct {
 
 	// PageSize Number of results to return per page.
 	PageSize *PageSize `form:"page_size,omitempty" json:"page_size,omitempty"`
+
+	// Query Filter projects by name (case-insensitive substring).
+	Query *string `form:"query,omitempty" json:"query,omitempty"`
 }
 
 // CustomersProjectMetadataComplianceDetailsCountParams defines parameters for CustomersProjectMetadataComplianceDetailsCount.
@@ -81261,6 +81654,9 @@ type CustomersProjectMetadataComplianceDetailsCountParams struct {
 
 	// PageSize Number of results to return per page.
 	PageSize *PageSize `form:"page_size,omitempty" json:"page_size,omitempty"`
+
+	// Query Filter projects by name (case-insensitive substring).
+	Query *string `form:"query,omitempty" json:"query,omitempty"`
 }
 
 // CustomersProjectMetadataComplianceOverviewListParams defines parameters for CustomersProjectMetadataComplianceOverviewList.
@@ -102434,8 +102830,9 @@ type ProposalProposalsListParams struct {
 	CallUuid *openapi_types.UUID  `form:"call_uuid,omitempty" json:"call_uuid,omitempty"`
 
 	// ChangesRequested Only proposals waiting on changes asked of their applicant
-	ChangesRequested *bool               `form:"changes_requested,omitempty" json:"changes_requested,omitempty"`
-	CreatedByUuid    *openapi_types.UUID `form:"created_by_uuid,omitempty" json:"created_by_uuid,omitempty"`
+	ChangesRequested *bool                `form:"changes_requested,omitempty" json:"changes_requested,omitempty"`
+	CreatedByUuid    *openapi_types.UUID  `form:"created_by_uuid,omitempty" json:"created_by_uuid,omitempty"`
+	Field            *[]ProposalFieldEnum `form:"field,omitempty" json:"field,omitempty"`
 
 	// FinalReportOverdue Only proposals whose final report is past its due date
 	FinalReportOverdue *bool `form:"final_report_overdue,omitempty" json:"final_report_overdue,omitempty"`
@@ -102462,8 +102859,11 @@ type ProposalProposalsListParams struct {
 	// PostAwardStatus Where an accepted proposal's extension or final report stands
 	//
 	PostAwardStatus *[]PostAwardStatusEnum `form:"post_award_status,omitempty" json:"post_award_status,omitempty"`
-	Round           *openapi_types.UUID    `form:"round,omitempty" json:"round,omitempty"`
-	RoundUuid       *openapi_types.UUID    `form:"round_uuid,omitempty" json:"round_uuid,omitempty"`
+
+	// Query Part of the proposal's name or of its ID
+	Query     *string             `form:"query,omitempty" json:"query,omitempty"`
+	Round     *openapi_types.UUID `form:"round,omitempty" json:"round,omitempty"`
+	RoundUuid *openapi_types.UUID `form:"round_uuid,omitempty" json:"round_uuid,omitempty"`
 
 	// RunPhase Only proposals with a run of this phase
 	//
@@ -102523,8 +102923,11 @@ type ProposalProposalsCountParams struct {
 	// PostAwardStatus Where an accepted proposal's extension or final report stands
 	//
 	PostAwardStatus *[]PostAwardStatusEnum `form:"post_award_status,omitempty" json:"post_award_status,omitempty"`
-	Round           *openapi_types.UUID    `form:"round,omitempty" json:"round,omitempty"`
-	RoundUuid       *openapi_types.UUID    `form:"round_uuid,omitempty" json:"round_uuid,omitempty"`
+
+	// Query Part of the proposal's name or of its ID
+	Query     *string             `form:"query,omitempty" json:"query,omitempty"`
+	Round     *openapi_types.UUID `form:"round,omitempty" json:"round,omitempty"`
+	RoundUuid *openapi_types.UUID `form:"round_uuid,omitempty" json:"round_uuid,omitempty"`
 
 	// RunPhase Only proposals with a run of this phase
 	//
@@ -102587,8 +102990,11 @@ type ProposalProposalsFacetsListParams struct {
 	// PostAwardStatus Where an accepted proposal's extension or final report stands
 	//
 	PostAwardStatus *[]PostAwardStatusEnum `form:"post_award_status,omitempty" json:"post_award_status,omitempty"`
-	Round           *openapi_types.UUID    `form:"round,omitempty" json:"round,omitempty"`
-	RoundUuid       *openapi_types.UUID    `form:"round_uuid,omitempty" json:"round_uuid,omitempty"`
+
+	// Query Part of the proposal's name or of its ID
+	Query     *string             `form:"query,omitempty" json:"query,omitempty"`
+	Round     *openapi_types.UUID `form:"round,omitempty" json:"round,omitempty"`
+	RoundUuid *openapi_types.UUID `form:"round_uuid,omitempty" json:"round_uuid,omitempty"`
 
 	// RunPhase Only proposals with a run of this phase
 	//
@@ -102610,6 +103016,11 @@ type ProposalProposalsFacetsListParams struct {
 
 	// WorkflowStep Multiple values may be separated by commas.
 	WorkflowStep *[]string `form:"workflow_step,omitempty" json:"workflow_step,omitempty"`
+}
+
+// ProposalProposalsRetrieveParams defines parameters for ProposalProposalsRetrieve.
+type ProposalProposalsRetrieveParams struct {
+	Field *[]ProposalFieldEnum `form:"field,omitempty" json:"field,omitempty"`
 }
 
 // ProposalProposalsAwardedResourcesListParams defines parameters for ProposalProposalsAwardedResourcesList.
@@ -102657,8 +103068,11 @@ type ProposalProposalsChangeRequestsListParams struct {
 	// PostAwardStatus Where an accepted proposal's extension or final report stands
 	//
 	PostAwardStatus *[]PostAwardStatusEnum `form:"post_award_status,omitempty" json:"post_award_status,omitempty"`
-	Round           *openapi_types.UUID    `form:"round,omitempty" json:"round,omitempty"`
-	RoundUuid       *openapi_types.UUID    `form:"round_uuid,omitempty" json:"round_uuid,omitempty"`
+
+	// Query Part of the proposal's name or of its ID
+	Query     *string             `form:"query,omitempty" json:"query,omitempty"`
+	Round     *openapi_types.UUID `form:"round,omitempty" json:"round,omitempty"`
+	RoundUuid *openapi_types.UUID `form:"round_uuid,omitempty" json:"round_uuid,omitempty"`
 
 	// RunPhase Only proposals with a run of this phase
 	//
@@ -102724,8 +103138,11 @@ type ProposalProposalsContributionsListParams struct {
 	// PostAwardStatus Where an accepted proposal's extension or final report stands
 	//
 	PostAwardStatus *[]PostAwardStatusEnum `form:"post_award_status,omitempty" json:"post_award_status,omitempty"`
-	Round           *openapi_types.UUID    `form:"round,omitempty" json:"round,omitempty"`
-	RoundUuid       *openapi_types.UUID    `form:"round_uuid,omitempty" json:"round_uuid,omitempty"`
+
+	// Query Part of the proposal's name or of its ID
+	Query     *string             `form:"query,omitempty" json:"query,omitempty"`
+	Round     *openapi_types.UUID `form:"round,omitempty" json:"round,omitempty"`
+	RoundUuid *openapi_types.UUID `form:"round_uuid,omitempty" json:"round_uuid,omitempty"`
 
 	// RunPhase Only proposals with a run of this phase
 	//
@@ -102788,8 +103205,11 @@ type ProposalProposalsDiscardSuggestedReviewersParams struct {
 	// PostAwardStatus Where an accepted proposal's extension or final report stands
 	//
 	PostAwardStatus *[]PostAwardStatusEnum `form:"post_award_status,omitempty" json:"post_award_status,omitempty"`
-	Round           *openapi_types.UUID    `form:"round,omitempty" json:"round,omitempty"`
-	RoundUuid       *openapi_types.UUID    `form:"round_uuid,omitempty" json:"round_uuid,omitempty"`
+
+	// Query Part of the proposal's name or of its ID
+	Query     *string             `form:"query,omitempty" json:"query,omitempty"`
+	Round     *openapi_types.UUID `form:"round,omitempty" json:"round,omitempty"`
+	RoundUuid *openapi_types.UUID `form:"round_uuid,omitempty" json:"round_uuid,omitempty"`
 
 	// RunPhase Only proposals with a run of this phase
 	//
@@ -102942,8 +103362,11 @@ type ProposalProposalsOfferingAssessmentsListParams struct {
 	// PostAwardStatus Where an accepted proposal's extension or final report stands
 	//
 	PostAwardStatus *[]PostAwardStatusEnum `form:"post_award_status,omitempty" json:"post_award_status,omitempty"`
-	Round           *openapi_types.UUID    `form:"round,omitempty" json:"round,omitempty"`
-	RoundUuid       *openapi_types.UUID    `form:"round_uuid,omitempty" json:"round_uuid,omitempty"`
+
+	// Query Part of the proposal's name or of its ID
+	Query     *string             `form:"query,omitempty" json:"query,omitempty"`
+	Round     *openapi_types.UUID `form:"round,omitempty" json:"round,omitempty"`
+	RoundUuid *openapi_types.UUID `form:"round_uuid,omitempty" json:"round_uuid,omitempty"`
 
 	// RunPhase Only proposals with a run of this phase
 	//
@@ -103012,8 +103435,11 @@ type ProposalProposalsReleasedReportsListParams struct {
 	// PostAwardStatus Where an accepted proposal's extension or final report stands
 	//
 	PostAwardStatus *[]PostAwardStatusEnum `form:"post_award_status,omitempty" json:"post_award_status,omitempty"`
-	Round           *openapi_types.UUID    `form:"round,omitempty" json:"round,omitempty"`
-	RoundUuid       *openapi_types.UUID    `form:"round_uuid,omitempty" json:"round_uuid,omitempty"`
+
+	// Query Part of the proposal's name or of its ID
+	Query     *string             `form:"query,omitempty" json:"query,omitempty"`
+	Round     *openapi_types.UUID `form:"round,omitempty" json:"round,omitempty"`
+	RoundUuid *openapi_types.UUID `form:"round_uuid,omitempty" json:"round_uuid,omitempty"`
 
 	// RunPhase Only proposals with a run of this phase
 	//
@@ -103130,8 +103556,11 @@ type ProposalProposalsStepChecklistResponsesListParams struct {
 	// PostAwardStatus Where an accepted proposal's extension or final report stands
 	//
 	PostAwardStatus *[]PostAwardStatusEnum `form:"post_award_status,omitempty" json:"post_award_status,omitempty"`
-	Round           *openapi_types.UUID    `form:"round,omitempty" json:"round,omitempty"`
-	RoundUuid       *openapi_types.UUID    `form:"round_uuid,omitempty" json:"round_uuid,omitempty"`
+
+	// Query Part of the proposal's name or of its ID
+	Query     *string             `form:"query,omitempty" json:"query,omitempty"`
+	Round     *openapi_types.UUID `form:"round,omitempty" json:"round,omitempty"`
+	RoundUuid *openapi_types.UUID `form:"round_uuid,omitempty" json:"round_uuid,omitempty"`
 
 	// RunPhase Only proposals with a run of this phase
 	//
@@ -103212,8 +103641,11 @@ type ProposalProposalsStepInputsListParams struct {
 	// PostAwardStatus Where an accepted proposal's extension or final report stands
 	//
 	PostAwardStatus *[]PostAwardStatusEnum `form:"post_award_status,omitempty" json:"post_award_status,omitempty"`
-	Round           *openapi_types.UUID    `form:"round,omitempty" json:"round,omitempty"`
-	RoundUuid       *openapi_types.UUID    `form:"round_uuid,omitempty" json:"round_uuid,omitempty"`
+
+	// Query Part of the proposal's name or of its ID
+	Query     *string             `form:"query,omitempty" json:"query,omitempty"`
+	Round     *openapi_types.UUID `form:"round,omitempty" json:"round,omitempty"`
+	RoundUuid *openapi_types.UUID `form:"round_uuid,omitempty" json:"round_uuid,omitempty"`
 
 	// RunPhase Only proposals with a run of this phase
 	//
@@ -103294,8 +103726,11 @@ type ProposalProposalsSubmitChangesParams struct {
 	// PostAwardStatus Where an accepted proposal's extension or final report stands
 	//
 	PostAwardStatus *[]PostAwardStatusEnum `form:"post_award_status,omitempty" json:"post_award_status,omitempty"`
-	Round           *openapi_types.UUID    `form:"round,omitempty" json:"round,omitempty"`
-	RoundUuid       *openapi_types.UUID    `form:"round_uuid,omitempty" json:"round_uuid,omitempty"`
+
+	// Query Part of the proposal's name or of its ID
+	Query     *string             `form:"query,omitempty" json:"query,omitempty"`
+	Round     *openapi_types.UUID `form:"round,omitempty" json:"round,omitempty"`
+	RoundUuid *openapi_types.UUID `form:"round_uuid,omitempty" json:"round_uuid,omitempty"`
 
 	// RunPhase Only proposals with a run of this phase
 	//
@@ -103380,8 +103815,11 @@ type ProposalProposalsWorkflowStatesListParams struct {
 	// PostAwardStatus Where an accepted proposal's extension or final report stands
 	//
 	PostAwardStatus *[]PostAwardStatusEnum `form:"post_award_status,omitempty" json:"post_award_status,omitempty"`
-	Round           *openapi_types.UUID    `form:"round,omitempty" json:"round,omitempty"`
-	RoundUuid       *openapi_types.UUID    `form:"round_uuid,omitempty" json:"round_uuid,omitempty"`
+
+	// Query Part of the proposal's name or of its ID
+	Query     *string             `form:"query,omitempty" json:"query,omitempty"`
+	Round     *openapi_types.UUID `form:"round,omitempty" json:"round,omitempty"`
+	RoundUuid *openapi_types.UUID `form:"round_uuid,omitempty" json:"round_uuid,omitempty"`
 
 	// RunPhase Only proposals with a run of this phase
 	//
@@ -103429,6 +103867,9 @@ type ProposalProtectedCallsListParams struct {
 	// PageSize Number of results to return per page.
 	PageSize *PageSize `form:"page_size,omitempty" json:"page_size,omitempty"`
 
+	// Query Part of the call's name, its slug or one of its rounds' slugs
+	Query *string `form:"query,omitempty" json:"query,omitempty"`
+
 	// Slug Slug
 	Slug  *string       `form:"slug,omitempty" json:"slug,omitempty"`
 	State *[]CallStates `form:"state,omitempty" json:"state,omitempty"`
@@ -103456,6 +103897,9 @@ type ProposalProtectedCallsCountParams struct {
 
 	// PageSize Number of results to return per page.
 	PageSize *PageSize `form:"page_size,omitempty" json:"page_size,omitempty"`
+
+	// Query Part of the call's name, its slug or one of its rounds' slugs
+	Query *string `form:"query,omitempty" json:"query,omitempty"`
 
 	// Slug Slug
 	Slug  *string       `form:"slug,omitempty" json:"slug,omitempty"`
@@ -103489,6 +103933,9 @@ type ProposalProtectedCallsAvailableComplianceChecklistsListParams struct {
 	// PageSize Number of results to return per page.
 	PageSize *PageSize `form:"page_size,omitempty" json:"page_size,omitempty"`
 
+	// Query Part of the call's name, its slug or one of its rounds' slugs
+	Query *string `form:"query,omitempty" json:"query,omitempty"`
+
 	// Slug Slug
 	Slug  *string       `form:"slug,omitempty" json:"slug,omitempty"`
 	State *[]CallStates `form:"state,omitempty" json:"state,omitempty"`
@@ -103521,6 +103968,9 @@ type ProposalProtectedCallsAvailableComplianceChecklistsCountParams struct {
 	// PageSize Number of results to return per page.
 	PageSize *PageSize `form:"page_size,omitempty" json:"page_size,omitempty"`
 
+	// Query Part of the call's name, its slug or one of its rounds' slugs
+	Query *string `form:"query,omitempty" json:"query,omitempty"`
+
 	// Slug Slug
 	Slug  *string       `form:"slug,omitempty" json:"slug,omitempty"`
 	State *[]CallStates `form:"state,omitempty" json:"state,omitempty"`
@@ -103550,6 +104000,9 @@ type ProposalProtectedCallsStepChecklistsListParams struct {
 
 	// PageSize Number of results to return per page.
 	PageSize *PageSize `form:"page_size,omitempty" json:"page_size,omitempty"`
+
+	// Query Part of the call's name, its slug or one of its rounds' slugs
+	Query *string `form:"query,omitempty" json:"query,omitempty"`
 
 	// Slug Slug
 	Slug  *string       `form:"slug,omitempty" json:"slug,omitempty"`
@@ -103581,6 +104034,9 @@ type ProposalProtectedCallsStepChecklistsCountParams struct {
 	// PageSize Number of results to return per page.
 	PageSize *PageSize `form:"page_size,omitempty" json:"page_size,omitempty"`
 
+	// Query Part of the call's name, its slug or one of its rounds' slugs
+	Query *string `form:"query,omitempty" json:"query,omitempty"`
+
 	// Slug Slug
 	Slug  *string       `form:"slug,omitempty" json:"slug,omitempty"`
 	State *[]CallStates `form:"state,omitempty" json:"state,omitempty"`
@@ -103609,6 +104065,9 @@ type ProposalProtectedCallsWorkflowStepKindsListParams struct {
 	// PageSize Number of results to return per page.
 	PageSize *PageSize `form:"page_size,omitempty" json:"page_size,omitempty"`
 
+	// Query Part of the call's name, its slug or one of its rounds' slugs
+	Query *string `form:"query,omitempty" json:"query,omitempty"`
+
 	// Slug Slug
 	Slug  *string       `form:"slug,omitempty" json:"slug,omitempty"`
 	State *[]CallStates `form:"state,omitempty" json:"state,omitempty"`
@@ -103636,6 +104095,9 @@ type ProposalProtectedCallsWorkflowStepKindsCountParams struct {
 
 	// PageSize Number of results to return per page.
 	PageSize *PageSize `form:"page_size,omitempty" json:"page_size,omitempty"`
+
+	// Query Part of the call's name, its slug or one of its rounds' slugs
+	Query *string `form:"query,omitempty" json:"query,omitempty"`
 
 	// Slug Slug
 	Slug  *string       `form:"slug,omitempty" json:"slug,omitempty"`
@@ -103676,6 +104138,9 @@ type ProposalProtectedCallsConflictsListParams struct {
 	// PageSize Number of results to return per page.
 	PageSize *PageSize `form:"page_size,omitempty" json:"page_size,omitempty"`
 
+	// Query Part of the call's name, its slug or one of its rounds' slugs
+	Query *string `form:"query,omitempty" json:"query,omitempty"`
+
 	// Slug Slug
 	Slug  *string       `form:"slug,omitempty" json:"slug,omitempty"`
 	State *[]CallStates `form:"state,omitempty" json:"state,omitempty"`
@@ -103703,6 +104168,9 @@ type ProposalProtectedCallsDecidableWorkflowStepsParams struct {
 
 	// PageSize Number of results to return per page.
 	PageSize *PageSize `form:"page_size,omitempty" json:"page_size,omitempty"`
+
+	// Query Part of the call's name, its slug or one of its rounds' slugs
+	Query *string `form:"query,omitempty" json:"query,omitempty"`
 
 	// Slug Slug
 	Slug  *string       `form:"slug,omitempty" json:"slug,omitempty"`
@@ -103970,6 +104438,9 @@ type ProposalProtectedCallsProposalsComplianceAnswersListParams struct {
 	// PageSize Number of results to return per page.
 	PageSize *PageSize `form:"page_size,omitempty" json:"page_size,omitempty"`
 
+	// Query Part of the call's name, its slug or one of its rounds' slugs
+	Query *string `form:"query,omitempty" json:"query,omitempty"`
+
 	// Slug Slug
 	Slug  *string       `form:"slug,omitempty" json:"slug,omitempty"`
 	State *[]CallStates `form:"state,omitempty" json:"state,omitempty"`
@@ -103997,6 +104468,9 @@ type ProposalProtectedCallsProposedAssignmentsListParams struct {
 
 	// PageSize Number of results to return per page.
 	PageSize *PageSize `form:"page_size,omitempty" json:"page_size,omitempty"`
+
+	// Query Part of the call's name, its slug or one of its rounds' slugs
+	Query *string `form:"query,omitempty" json:"query,omitempty"`
 
 	// Slug Slug
 	Slug  *string       `form:"slug,omitempty" json:"slug,omitempty"`
@@ -104122,6 +104596,9 @@ type ProposalProtectedCallsInviteReviewersParams struct {
 	// PageSize Number of results to return per page.
 	PageSize *PageSize `form:"page_size,omitempty" json:"page_size,omitempty"`
 
+	// Query Part of the call's name, its slug or one of its rounds' slugs
+	Query *string `form:"query,omitempty" json:"query,omitempty"`
+
 	// Slug Slug
 	Slug  *string       `form:"slug,omitempty" json:"slug,omitempty"`
 	State *[]CallStates `form:"state,omitempty" json:"state,omitempty"`
@@ -104149,6 +104626,9 @@ type ProposalProtectedCallsRoundsBulkSetParams struct {
 
 	// PageSize Number of results to return per page.
 	PageSize *PageSize `form:"page_size,omitempty" json:"page_size,omitempty"`
+
+	// Query Part of the call's name, its slug or one of its rounds' slugs
+	Query *string `form:"query,omitempty" json:"query,omitempty"`
 
 	// Slug Slug
 	Slug  *string       `form:"slug,omitempty" json:"slug,omitempty"`
@@ -104187,6 +104667,9 @@ type ProposalProtectedCallsRoundsSetWorkflowStepDueDateParams struct {
 	// PageSize Number of results to return per page.
 	PageSize *PageSize `form:"page_size,omitempty" json:"page_size,omitempty"`
 
+	// Query Part of the call's name, its slug or one of its rounds' slugs
+	Query *string `form:"query,omitempty" json:"query,omitempty"`
+
 	// Slug Slug
 	Slug  *string       `form:"slug,omitempty" json:"slug,omitempty"`
 	State *[]CallStates `form:"state,omitempty" json:"state,omitempty"`
@@ -104214,6 +104697,9 @@ type ProposalProtectedCallsSuggestionsListParams struct {
 
 	// PageSize Number of results to return per page.
 	PageSize *PageSize `form:"page_size,omitempty" json:"page_size,omitempty"`
+
+	// Query Part of the call's name, its slug or one of its rounds' slugs
+	Query *string `form:"query,omitempty" json:"query,omitempty"`
 
 	// Slug Slug
 	Slug  *string       `form:"slug,omitempty" json:"slug,omitempty"`
@@ -104264,6 +104750,9 @@ type ProposalProtectedCallsWorkflowVersionsListParams struct {
 	// PageSize Number of results to return per page.
 	PageSize *PageSize `form:"page_size,omitempty" json:"page_size,omitempty"`
 
+	// Query Part of the call's name, its slug or one of its rounds' slugs
+	Query *string `form:"query,omitempty" json:"query,omitempty"`
+
 	// Slug Slug
 	Slug  *string       `form:"slug,omitempty" json:"slug,omitempty"`
 	State *[]CallStates `form:"state,omitempty" json:"state,omitempty"`
@@ -104302,6 +104791,9 @@ type ProposalPublicCallsListParams struct {
 	// PageSize Number of results to return per page.
 	PageSize *PageSize `form:"page_size,omitempty" json:"page_size,omitempty"`
 
+	// Query Part of the call's name, its slug or one of its rounds' slugs
+	Query *string `form:"query,omitempty" json:"query,omitempty"`
+
 	// Slug Slug
 	Slug  *string                `form:"slug,omitempty" json:"slug,omitempty"`
 	State *[]PublicCallStateEnum `form:"state,omitempty" json:"state,omitempty"`
@@ -104329,6 +104821,9 @@ type ProposalPublicCallsCountParams struct {
 
 	// PageSize Number of results to return per page.
 	PageSize *PageSize `form:"page_size,omitempty" json:"page_size,omitempty"`
+
+	// Query Part of the call's name, its slug or one of its rounds' slugs
+	Query *string `form:"query,omitempty" json:"query,omitempty"`
 
 	// Slug Slug
 	Slug  *string                `form:"slug,omitempty" json:"slug,omitempty"`
@@ -104649,7 +105144,8 @@ type ProposalReviewsListParams struct {
 	CallUuid *openapi_types.UUID `form:"call_uuid,omitempty" json:"call_uuid,omitempty"`
 
 	// DueWithinDays Only reviews in progress whose deadline is at most this many days away, including ones already past it. Implies state=in_review.
-	DueWithinDays *float32 `form:"due_within_days,omitempty" json:"due_within_days,omitempty"`
+	DueWithinDays *float32                   `form:"due_within_days,omitempty" json:"due_within_days,omitempty"`
+	Field         *[]ProposalReviewFieldEnum `form:"field,omitempty" json:"field,omitempty"`
 
 	// ManagedCallsOnly Only reviews on calls where the current user is call manager, the same scope as the call manager dashboard.
 	ManagedCallsOnly *bool `form:"managed_calls_only,omitempty" json:"managed_calls_only,omitempty"`
@@ -104663,10 +105159,13 @@ type ProposalReviewsListParams struct {
 	Page *Page `form:"page,omitempty" json:"page,omitempty"`
 
 	// PageSize Number of results to return per page.
-	PageSize     *PageSize                  `form:"page_size,omitempty" json:"page_size,omitempty"`
-	Proposal     *string                    `form:"proposal,omitempty" json:"proposal,omitempty"`
-	ProposalName *string                    `form:"proposal_name,omitempty" json:"proposal_name,omitempty"`
-	ProposalUuid *openapi_types.UUID        `form:"proposal_uuid,omitempty" json:"proposal_uuid,omitempty"`
+	PageSize     *PageSize           `form:"page_size,omitempty" json:"page_size,omitempty"`
+	Proposal     *string             `form:"proposal,omitempty" json:"proposal,omitempty"`
+	ProposalName *string             `form:"proposal_name,omitempty" json:"proposal_name,omitempty"`
+	ProposalUuid *openapi_types.UUID `form:"proposal_uuid,omitempty" json:"proposal_uuid,omitempty"`
+
+	// Query Part of the proposal's name or ID, or, from three characters, of the reviewer's name where the user may know who wrote the review
+	Query        *string                    `form:"query,omitempty" json:"query,omitempty"`
 	ReviewerUuid *openapi_types.UUID        `form:"reviewer_uuid,omitempty" json:"reviewer_uuid,omitempty"`
 	RoundUuid    *openapi_types.UUID        `form:"round_uuid,omitempty" json:"round_uuid,omitempty"`
 	State        *[]ProposalReviewStateEnum `form:"state,omitempty" json:"state,omitempty"`
@@ -104691,10 +105190,13 @@ type ProposalReviewsCountParams struct {
 	Page *Page `form:"page,omitempty" json:"page,omitempty"`
 
 	// PageSize Number of results to return per page.
-	PageSize     *PageSize                  `form:"page_size,omitempty" json:"page_size,omitempty"`
-	Proposal     *string                    `form:"proposal,omitempty" json:"proposal,omitempty"`
-	ProposalName *string                    `form:"proposal_name,omitempty" json:"proposal_name,omitempty"`
-	ProposalUuid *openapi_types.UUID        `form:"proposal_uuid,omitempty" json:"proposal_uuid,omitempty"`
+	PageSize     *PageSize           `form:"page_size,omitempty" json:"page_size,omitempty"`
+	Proposal     *string             `form:"proposal,omitempty" json:"proposal,omitempty"`
+	ProposalName *string             `form:"proposal_name,omitempty" json:"proposal_name,omitempty"`
+	ProposalUuid *openapi_types.UUID `form:"proposal_uuid,omitempty" json:"proposal_uuid,omitempty"`
+
+	// Query Part of the proposal's name or ID, or, from three characters, of the reviewer's name where the user may know who wrote the review
+	Query        *string                    `form:"query,omitempty" json:"query,omitempty"`
 	ReviewerUuid *openapi_types.UUID        `form:"reviewer_uuid,omitempty" json:"reviewer_uuid,omitempty"`
 	RoundUuid    *openapi_types.UUID        `form:"round_uuid,omitempty" json:"round_uuid,omitempty"`
 	State        *[]ProposalReviewStateEnum `form:"state,omitempty" json:"state,omitempty"`
@@ -104726,9 +105228,17 @@ type ProposalReviewsFacetsListParams struct {
 	Proposal         *string                     `form:"proposal,omitempty" json:"proposal,omitempty"`
 	ProposalName     *string                     `form:"proposal_name,omitempty" json:"proposal_name,omitempty"`
 	ProposalUuid     *openapi_types.UUID         `form:"proposal_uuid,omitempty" json:"proposal_uuid,omitempty"`
-	ReviewerUuid     *openapi_types.UUID         `form:"reviewer_uuid,omitempty" json:"reviewer_uuid,omitempty"`
-	RoundUuid        *openapi_types.UUID         `form:"round_uuid,omitempty" json:"round_uuid,omitempty"`
-	State            *[]ProposalReviewStateEnum  `form:"state,omitempty" json:"state,omitempty"`
+
+	// Query Part of the proposal's name or ID, or, from three characters, of the reviewer's name where the user may know who wrote the review
+	Query        *string                    `form:"query,omitempty" json:"query,omitempty"`
+	ReviewerUuid *openapi_types.UUID        `form:"reviewer_uuid,omitempty" json:"reviewer_uuid,omitempty"`
+	RoundUuid    *openapi_types.UUID        `form:"round_uuid,omitempty" json:"round_uuid,omitempty"`
+	State        *[]ProposalReviewStateEnum `form:"state,omitempty" json:"state,omitempty"`
+}
+
+// ProposalReviewsRetrieveParams defines parameters for ProposalReviewsRetrieve.
+type ProposalReviewsRetrieveParams struct {
+	Field *[]ProposalReviewFieldEnum `form:"field,omitempty" json:"field,omitempty"`
 }
 
 // ProposalRoleAssignmentsListParams defines parameters for ProposalRoleAssignmentsList.
@@ -155140,7 +155650,7 @@ type ClientInterface interface {
 	ProposalProposalsDestroy(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ProposalProposalsRetrieve performs a GET /api/proposal-proposals/{uuid}/ (the `ProposalProposalsRetrieve` operationId) request.
-	ProposalProposalsRetrieve(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+	ProposalProposalsRetrieve(ctx context.Context, uuid openapi_types.UUID, params *ProposalProposalsRetrieveParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ProposalProposalsAcceptContributionWithBody performs a POST /api/proposal-proposals/{uuid}/accept_contribution/ (the `ProposalProposalsAcceptContribution` operationId) request,
 	// with any type of body and a specified content type.
@@ -157214,7 +157724,7 @@ type ClientInterface interface {
 	ProposalReviewsDestroy(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ProposalReviewsRetrieve performs a GET /api/proposal-reviews/{uuid}/ (the `ProposalReviewsRetrieve` operationId) request.
-	ProposalReviewsRetrieve(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+	ProposalReviewsRetrieve(ctx context.Context, uuid openapi_types.UUID, params *ProposalReviewsRetrieveParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ProposalReviewsPartialUpdateWithBody performs a PATCH /api/proposal-reviews/{uuid}/ (the `ProposalReviewsPartialUpdate` operationId) request,
 	// with any type of body and a specified content type.
@@ -214792,8 +215302,8 @@ func (c *Client) ProposalProposalsDestroy(ctx context.Context, uuid openapi_type
 }
 
 // ProposalProposalsRetrieve performs a GET /api/proposal-proposals/{uuid}/ (the `ProposalProposalsRetrieve` operationId) request.
-func (c *Client) ProposalProposalsRetrieve(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewProposalProposalsRetrieveRequest(c.Server, uuid)
+func (c *Client) ProposalProposalsRetrieve(ctx context.Context, uuid openapi_types.UUID, params *ProposalProposalsRetrieveParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewProposalProposalsRetrieveRequest(c.Server, uuid, params)
 	if err != nil {
 		return nil, err
 	}
@@ -220666,8 +221176,8 @@ func (c *Client) ProposalReviewsDestroy(ctx context.Context, uuid openapi_types.
 }
 
 // ProposalReviewsRetrieve performs a GET /api/proposal-reviews/{uuid}/ (the `ProposalReviewsRetrieve` operationId) request.
-func (c *Client) ProposalReviewsRetrieve(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewProposalReviewsRetrieveRequest(c.Server, uuid)
+func (c *Client) ProposalReviewsRetrieve(ctx context.Context, uuid openapi_types.UUID, params *ProposalReviewsRetrieveParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewProposalReviewsRetrieveRequest(c.Server, uuid, params)
 	if err != nil {
 		return nil, err
 	}
@@ -265442,6 +265952,18 @@ func NewCustomersProjectMetadataComplianceDetailsListRequest(server string, cust
 
 		}
 
+		if params.Query != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "query", *params.Query, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if encoded := queryValues.Encode(); encoded != "" {
 			rawQueryFragments = append(rawQueryFragments, encoded)
 		}
@@ -265506,6 +266028,18 @@ func NewCustomersProjectMetadataComplianceDetailsCountRequest(server string, cus
 		if params.PageSize != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page_size", *params.PageSize, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Query != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "query", *params.Query, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -429230,6 +429764,18 @@ func NewProposalProposalsListRequest(server string, params *ProposalProposalsLis
 
 		}
 
+		if params.Field != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "field", *params.Field, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.FinalReportOverdue != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "final_report_overdue", *params.FinalReportOverdue, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
@@ -429341,6 +429887,18 @@ func NewProposalProposalsListRequest(server string, params *ProposalProposalsLis
 		if params.PostAwardStatus != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "post_award_status", *params.PostAwardStatus, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Query != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "query", *params.Query, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -429659,6 +430217,18 @@ func NewProposalProposalsCountRequest(server string, params *ProposalProposalsCo
 		if params.PostAwardStatus != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "post_award_status", *params.PostAwardStatus, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Query != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "query", *params.Query, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -430065,6 +430635,18 @@ func NewProposalProposalsFacetsListRequest(server string, params *ProposalPropos
 
 		}
 
+		if params.Query != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "query", *params.Query, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.Round != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "round", *params.Round, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
@@ -430222,7 +430804,7 @@ func NewProposalProposalsDestroyRequest(server string, uuid openapi_types.UUID) 
 }
 
 // NewProposalProposalsRetrieveRequest constructs an http.Request for the ProposalProposalsRetrieve method
-func NewProposalProposalsRetrieveRequest(server string, uuid openapi_types.UUID) (*http.Request, error) {
+func NewProposalProposalsRetrieveRequest(server string, uuid openapi_types.UUID, params *ProposalProposalsRetrieveParams) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -430245,6 +430827,33 @@ func NewProposalProposalsRetrieveRequest(server string, uuid openapi_types.UUID)
 	queryURL, err := serverURL.Parse(operationPath)
 	if err != nil {
 		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Field != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "field", *params.Field, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
 	}
 
 	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
@@ -431035,6 +431644,18 @@ func NewProposalProposalsChangeRequestsListRequest(server string, uuid openapi_t
 
 		}
 
+		if params.Query != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "query", *params.Query, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.Round != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "round", *params.Round, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
@@ -431561,6 +432182,18 @@ func NewProposalProposalsContributionsListRequest(server string, uuid openapi_ty
 		if params.PostAwardStatus != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "post_award_status", *params.PostAwardStatus, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Query != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "query", *params.Query, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -432097,6 +432730,18 @@ func NewProposalProposalsDiscardSuggestedReviewersRequestWithBody(server string,
 		if params.PostAwardStatus != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "post_award_status", *params.PostAwardStatus, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Query != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "query", *params.Query, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -433010,6 +433655,18 @@ func NewProposalProposalsOfferingAssessmentsListRequest(server string, uuid open
 
 		}
 
+		if params.Query != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "query", *params.Query, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.Round != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "round", *params.Round, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
@@ -433655,6 +434312,18 @@ func NewProposalProposalsReleasedReportsListRequest(server string, uuid openapi_
 		if params.PostAwardStatus != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "post_award_status", *params.PostAwardStatus, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Query != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "query", *params.Query, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -435255,6 +435924,18 @@ func NewProposalProposalsStepChecklistResponsesListRequest(server string, uuid o
 
 		}
 
+		if params.Query != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "query", *params.Query, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.Round != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "round", *params.Round, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
@@ -435692,6 +436373,18 @@ func NewProposalProposalsStepInputsListRequest(server string, uuid openapi_types
 		if params.PostAwardStatus != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "post_award_status", *params.PostAwardStatus, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Query != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "query", *params.Query, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -436204,6 +436897,18 @@ func NewProposalProposalsSubmitChangesRequest(server string, uuid openapi_types.
 		if params.PostAwardStatus != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "post_award_status", *params.PostAwardStatus, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Query != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "query", *params.Query, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -437073,6 +437778,18 @@ func NewProposalProposalsWorkflowStatesListRequest(server string, uuid openapi_t
 
 		}
 
+		if params.Query != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "query", *params.Query, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.Round != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "round", *params.Round, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
@@ -437367,6 +438084,18 @@ func NewProposalProtectedCallsListRequest(server string, params *ProposalProtect
 
 		}
 
+		if params.Query != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "query", *params.Query, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.Slug != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "slug", *params.Slug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
@@ -437556,6 +438285,18 @@ func NewProposalProtectedCallsCountRequest(server string, params *ProposalProtec
 		if params.PageSize != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page_size", *params.PageSize, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Query != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "query", *params.Query, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -437822,6 +438563,18 @@ func NewProposalProtectedCallsAvailableComplianceChecklistsListRequest(server st
 
 		}
 
+		if params.Query != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "query", *params.Query, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.Slug != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "slug", *params.Slug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
@@ -438019,6 +438772,18 @@ func NewProposalProtectedCallsAvailableComplianceChecklistsCountRequest(server s
 		if params.PageSize != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page_size", *params.PageSize, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Query != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "query", *params.Query, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -438293,6 +439058,18 @@ func NewProposalProtectedCallsStepChecklistsListRequest(server string, params *P
 
 		}
 
+		if params.Query != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "query", *params.Query, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.Slug != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "slug", *params.Slug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
@@ -438482,6 +439259,18 @@ func NewProposalProtectedCallsStepChecklistsCountRequest(server string, params *
 		if params.PageSize != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page_size", *params.PageSize, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Query != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "query", *params.Query, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -438689,6 +439478,18 @@ func NewProposalProtectedCallsWorkflowStepKindsListRequest(server string, params
 
 		}
 
+		if params.Query != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "query", *params.Query, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.Slug != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "slug", *params.Slug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
@@ -438878,6 +439679,18 @@ func NewProposalProtectedCallsWorkflowStepKindsCountRequest(server string, param
 		if params.PageSize != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page_size", *params.PageSize, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Query != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "query", *params.Query, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -439814,6 +440627,18 @@ func NewProposalProtectedCallsConflictsListRequest(server string, uuid openapi_t
 
 		}
 
+		if params.Query != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "query", *params.Query, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.Slug != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "slug", *params.Slug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
@@ -440068,6 +440893,18 @@ func NewProposalProtectedCallsDecidableWorkflowStepsRequestWithBody(server strin
 		if params.PageSize != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page_size", *params.PageSize, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Query != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "query", *params.Query, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -443634,6 +444471,18 @@ func NewProposalProtectedCallsProposalsComplianceAnswersListRequest(server strin
 
 		}
 
+		if params.Query != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "query", *params.Query, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.Slug != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "slug", *params.Slug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
@@ -443830,6 +444679,18 @@ func NewProposalProtectedCallsProposedAssignmentsListRequest(server string, uuid
 		if params.PageSize != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page_size", *params.PageSize, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Query != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "query", *params.Query, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -445293,6 +446154,18 @@ func NewProposalProtectedCallsInviteReviewersRequestWithBody(server string, uuid
 
 		}
 
+		if params.Query != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "query", *params.Query, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.Slug != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "slug", *params.Slug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
@@ -445502,6 +446375,18 @@ func NewProposalProtectedCallsRoundsBulkSetRequestWithBody(server string, uuid o
 		if params.PageSize != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page_size", *params.PageSize, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Query != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "query", *params.Query, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -446465,6 +447350,18 @@ func NewProposalProtectedCallsRoundsSetWorkflowStepDueDateRequestWithBody(server
 
 		}
 
+		if params.Query != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "query", *params.Query, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.Slug != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "slug", *params.Slug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
@@ -446913,6 +447810,18 @@ func NewProposalProtectedCallsSuggestionsListRequest(server string, uuid openapi
 		if params.PageSize != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page_size", *params.PageSize, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Query != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "query", *params.Query, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -447552,6 +448461,18 @@ func NewProposalProtectedCallsWorkflowVersionsListRequest(server string, uuid op
 
 		}
 
+		if params.Query != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "query", *params.Query, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.Slug != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "slug", *params.Slug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
@@ -448113,6 +449034,18 @@ func NewProposalPublicCallsListRequest(server string, params *ProposalPublicCall
 
 		}
 
+		if params.Query != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "query", *params.Query, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.Slug != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "slug", *params.Slug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
@@ -448302,6 +449235,18 @@ func NewProposalPublicCallsCountRequest(server string, params *ProposalPublicCal
 		if params.PageSize != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page_size", *params.PageSize, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Query != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "query", *params.Query, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -450767,6 +451712,18 @@ func NewProposalReviewsListRequest(server string, params *ProposalReviewsListPar
 
 		}
 
+		if params.Field != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "field", *params.Field, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.ManagedCallsOnly != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "managed_calls_only", *params.ManagedCallsOnly, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
@@ -450854,6 +451811,18 @@ func NewProposalReviewsListRequest(server string, params *ProposalReviewsListPar
 		if params.ProposalUuid != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "proposal_uuid", *params.ProposalUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Query != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "query", *params.Query, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -451052,6 +452021,18 @@ func NewProposalReviewsCountRequest(server string, params *ProposalReviewsCountP
 		if params.ProposalUuid != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "proposal_uuid", *params.ProposalUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Query != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "query", *params.Query, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -451338,6 +452319,18 @@ func NewProposalReviewsFacetsListRequest(server string, params *ProposalReviewsF
 
 		}
 
+		if params.Query != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "query", *params.Query, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.ReviewerUuid != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "reviewer_uuid", *params.ReviewerUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
@@ -451423,7 +452416,7 @@ func NewProposalReviewsDestroyRequest(server string, uuid openapi_types.UUID) (*
 }
 
 // NewProposalReviewsRetrieveRequest constructs an http.Request for the ProposalReviewsRetrieve method
-func NewProposalReviewsRetrieveRequest(server string, uuid openapi_types.UUID) (*http.Request, error) {
+func NewProposalReviewsRetrieveRequest(server string, uuid openapi_types.UUID, params *ProposalReviewsRetrieveParams) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -451446,6 +452439,33 @@ func NewProposalReviewsRetrieveRequest(server string, uuid openapi_types.UUID) (
 	queryURL, err := serverURL.Parse(operationPath)
 	if err != nil {
 		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Field != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "field", *params.Field, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
 	}
 
 	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
@@ -520964,7 +521984,7 @@ type ClientWithResponsesInterface interface {
 	// ProposalProposalsRetrieveWithResponse performs a GET /api/proposal-proposals/{uuid}/ (the `ProposalProposalsRetrieve` operationId) request.
 	//
 	// Returns a wrapper object for the known response body format(s).
-	ProposalProposalsRetrieveWithResponse(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*ProposalProposalsRetrieveResponse, error)
+	ProposalProposalsRetrieveWithResponse(ctx context.Context, uuid openapi_types.UUID, params *ProposalProposalsRetrieveParams, reqEditors ...RequestEditorFn) (*ProposalProposalsRetrieveResponse, error)
 
 	// ProposalProposalsAcceptContributionWithBodyWithResponse performs a POST /api/proposal-proposals/{uuid}/accept_contribution/ (the `ProposalProposalsAcceptContribution` operationId) request,
 	// with any type of body and a specified content type.
@@ -523532,7 +524552,7 @@ type ClientWithResponsesInterface interface {
 	// ProposalReviewsRetrieveWithResponse performs a GET /api/proposal-reviews/{uuid}/ (the `ProposalReviewsRetrieve` operationId) request.
 	//
 	// Returns a wrapper object for the known response body format(s).
-	ProposalReviewsRetrieveWithResponse(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*ProposalReviewsRetrieveResponse, error)
+	ProposalReviewsRetrieveWithResponse(ctx context.Context, uuid openapi_types.UUID, params *ProposalReviewsRetrieveParams, reqEditors ...RequestEditorFn) (*ProposalReviewsRetrieveResponse, error)
 
 	// ProposalReviewsPartialUpdateWithBodyWithResponse performs a PATCH /api/proposal-reviews/{uuid}/ (the `ProposalReviewsPartialUpdate` operationId) request,
 	// with any type of body and a specified content type.
@@ -707168,8 +708188,8 @@ func (c *ClientWithResponses) ProposalProposalsDestroyWithResponse(ctx context.C
 // ProposalProposalsRetrieveWithResponse performs a GET /api/proposal-proposals/{uuid}/ (the `ProposalProposalsRetrieve` operationId) request.
 //
 // Returns a wrapper object for the known response body format(s).
-func (c *ClientWithResponses) ProposalProposalsRetrieveWithResponse(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*ProposalProposalsRetrieveResponse, error) {
-	rsp, err := c.ProposalProposalsRetrieve(ctx, uuid, reqEditors...)
+func (c *ClientWithResponses) ProposalProposalsRetrieveWithResponse(ctx context.Context, uuid openapi_types.UUID, params *ProposalProposalsRetrieveParams, reqEditors ...RequestEditorFn) (*ProposalProposalsRetrieveResponse, error) {
+	rsp, err := c.ProposalProposalsRetrieve(ctx, uuid, params, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -712016,8 +713036,8 @@ func (c *ClientWithResponses) ProposalReviewsDestroyWithResponse(ctx context.Con
 // ProposalReviewsRetrieveWithResponse performs a GET /api/proposal-reviews/{uuid}/ (the `ProposalReviewsRetrieve` operationId) request.
 //
 // Returns a wrapper object for the known response body format(s).
-func (c *ClientWithResponses) ProposalReviewsRetrieveWithResponse(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*ProposalReviewsRetrieveResponse, error) {
-	rsp, err := c.ProposalReviewsRetrieve(ctx, uuid, reqEditors...)
+func (c *ClientWithResponses) ProposalReviewsRetrieveWithResponse(ctx context.Context, uuid openapi_types.UUID, params *ProposalReviewsRetrieveParams, reqEditors ...RequestEditorFn) (*ProposalReviewsRetrieveResponse, error) {
+	rsp, err := c.ProposalReviewsRetrieve(ctx, uuid, params, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
