@@ -38299,6 +38299,7 @@ type ConstanceSettings struct {
 	SCIMURNNAMESPACE                                 *string                                                          `json:"SCIM_URN_NAMESPACE,omitempty"`
 	SCIMUSERMATCHSCIMATTRIBUTE                       *string                                                          `json:"SCIM_USER_MATCH_SCIM_ATTRIBUTE,omitempty"`
 	SCIMUSERMATCHWALDURATTRIBUTE                     *SCIMUSERMATCHWALDURATTRIBUTEEnum                                `json:"SCIM_USER_MATCH_WALDUR_ATTRIBUTE,omitempty"`
+	SCRIPTPULLMININTERVAL                            *int                                                             `json:"SCRIPT_PULL_MIN_INTERVAL,omitempty"`
 	SCRIPTRUNMODE                                    *SCRIPTRUNMODEEnum                                               `json:"SCRIPT_RUN_MODE,omitempty"`
 	SEMANTICSCHOLARAPIKEY                            *string                                                          `json:"SEMANTIC_SCHOLAR_API_KEY,omitempty"`
 	SENDINVOICESONFINALIZATION                       *bool                                                            `json:"SEND_INVOICES_ON_FINALIZATION,omitempty"`
@@ -38769,6 +38770,7 @@ type ConstanceSettingsRequest struct {
 	SCIMURNNAMESPACE                                 *string                                                                 `json:"SCIM_URN_NAMESPACE,omitempty"`
 	SCIMUSERMATCHSCIMATTRIBUTE                       *string                                                                 `json:"SCIM_USER_MATCH_SCIM_ATTRIBUTE,omitempty"`
 	SCIMUSERMATCHWALDURATTRIBUTE                     *SCIMUSERMATCHWALDURATTRIBUTEEnum                                       `json:"SCIM_USER_MATCH_WALDUR_ATTRIBUTE,omitempty"`
+	SCRIPTPULLMININTERVAL                            *int                                                                    `json:"SCRIPT_PULL_MIN_INTERVAL,omitempty"`
 	SCRIPTRUNMODE                                    *SCRIPTRUNMODEEnum                                                      `json:"SCRIPT_RUN_MODE,omitempty"`
 	SEMANTICSCHOLARAPIKEY                            *string                                                                 `json:"SEMANTIC_SCHOLAR_API_KEY,omitempty"`
 	SENDINVOICESONFINALIZATION                       *bool                                                                   `json:"SEND_INVOICES_ON_FINALIZATION,omitempty"`
@@ -39239,6 +39241,7 @@ type ConstanceSettingsRequestForm struct {
 	SCIMURNNAMESPACE                                 *string                                                                     `json:"SCIM_URN_NAMESPACE,omitempty"`
 	SCIMUSERMATCHSCIMATTRIBUTE                       *string                                                                     `json:"SCIM_USER_MATCH_SCIM_ATTRIBUTE,omitempty"`
 	SCIMUSERMATCHWALDURATTRIBUTE                     *SCIMUSERMATCHWALDURATTRIBUTEEnum                                           `json:"SCIM_USER_MATCH_WALDUR_ATTRIBUTE,omitempty"`
+	SCRIPTPULLMININTERVAL                            *int                                                                        `json:"SCRIPT_PULL_MIN_INTERVAL,omitempty"`
 	SCRIPTRUNMODE                                    *SCRIPTRUNMODEEnum                                                          `json:"SCRIPT_RUN_MODE,omitempty"`
 	SEMANTICSCHOLARAPIKEY                            *string                                                                     `json:"SEMANTIC_SCHOLAR_API_KEY,omitempty"`
 	SENDINVOICESONFINALIZATION                       *bool                                                                       `json:"SEND_INVOICES_ON_FINALIZATION,omitempty"`
@@ -39709,6 +39712,7 @@ type ConstanceSettingsRequestMultipart struct {
 	SCIMURNNAMESPACE                                 *string                                                                          `json:"SCIM_URN_NAMESPACE,omitempty"`
 	SCIMUSERMATCHSCIMATTRIBUTE                       *string                                                                          `json:"SCIM_USER_MATCH_SCIM_ATTRIBUTE,omitempty"`
 	SCIMUSERMATCHWALDURATTRIBUTE                     *SCIMUSERMATCHWALDURATTRIBUTEEnum                                                `json:"SCIM_USER_MATCH_WALDUR_ATTRIBUTE,omitempty"`
+	SCRIPTPULLMININTERVAL                            *int                                                                             `json:"SCRIPT_PULL_MIN_INTERVAL,omitempty"`
 	SCRIPTRUNMODE                                    *SCRIPTRUNMODEEnum                                                               `json:"SCRIPT_RUN_MODE,omitempty"`
 	SEMANTICSCHOLARAPIKEY                            *string                                                                          `json:"SEMANTIC_SCHOLAR_API_KEY,omitempty"`
 	SENDINVOICESONFINALIZATION                       *bool                                                                            `json:"SEND_INVOICES_ON_FINALIZATION,omitempty"`
@@ -60566,11 +60570,23 @@ type PatchedQuestionAdminRequest struct {
 	// MaxItems Most rows a REPEATING_GROUP answer may have.
 	MaxItems *int `json:"max_items,omitempty"`
 
+	// MaxPdfPages Most pages a PDF uploaded to a FILE or MULTIPLE_FILES question may have. Only for questions that accept PDF files alone.
+	MaxPdfPages *int `json:"max_pdf_pages,omitempty"`
+
+	// MaxSelections Most options a MULTI_SELECT answer may choose.
+	MaxSelections *int `json:"max_selections,omitempty"`
+
 	// MaxValue Maximum value allowed for NUMBER, YEAR, and RATING type questions
 	MaxValue *string `json:"max_value,omitempty"`
 
+	// MinFilesCount Fewest files a required MULTIPLE_FILES question needs to count as answered. Fewer may be saved while the form is a draft.
+	MinFilesCount *int `json:"min_files_count,omitempty"`
+
 	// MinItems Fewest rows a REPEATING_GROUP answer may have. A required group needs at least one row either way.
 	MinItems *int `json:"min_items,omitempty"`
+
+	// MinSelections Fewest options a required MULTI_SELECT question needs to count as answered. Fewer may be saved while the form is a draft.
+	MinSelections *int `json:"min_selections,omitempty"`
 
 	// MinValue Minimum value allowed for NUMBER, YEAR, and RATING type questions
 	MinValue *string                               `json:"min_value,omitempty"`
@@ -66267,11 +66283,23 @@ type Question struct {
 	// MaxItems Most rows a REPEATING_GROUP answer may have.
 	MaxItems *int `json:"max_items,omitempty"`
 
+	// MaxPdfPages Most pages a PDF uploaded to a FILE or MULTIPLE_FILES question may have. Only for questions that accept PDF files alone.
+	MaxPdfPages *int `json:"max_pdf_pages,omitempty"`
+
+	// MaxSelections Most options a MULTI_SELECT answer may choose.
+	MaxSelections *int `json:"max_selections,omitempty"`
+
 	// MaxValue Maximum value allowed for NUMBER, YEAR, and RATING type questions
 	MaxValue *string `json:"max_value,omitempty"`
 
+	// MinFilesCount Fewest files a required MULTIPLE_FILES question needs to count as answered. Fewer may be saved while the form is a draft.
+	MinFilesCount *int `json:"min_files_count,omitempty"`
+
 	// MinItems Fewest rows a REPEATING_GROUP answer may have. A required group needs at least one row either way.
 	MinItems *int `json:"min_items,omitempty"`
+
+	// MinSelections Fewest options a required MULTI_SELECT question needs to count as answered. Fewer may be saved while the form is a draft.
+	MinSelections *int `json:"min_selections,omitempty"`
 
 	// MinValue Minimum value allowed for NUMBER, YEAR, and RATING type questions
 	MinValue *string            `json:"min_value,omitempty"`
@@ -66373,11 +66401,23 @@ type QuestionAdmin struct {
 	// MaxItems Most rows a REPEATING_GROUP answer may have.
 	MaxItems *int `json:"max_items,omitempty"`
 
+	// MaxPdfPages Most pages a PDF uploaded to a FILE or MULTIPLE_FILES question may have. Only for questions that accept PDF files alone.
+	MaxPdfPages *int `json:"max_pdf_pages,omitempty"`
+
+	// MaxSelections Most options a MULTI_SELECT answer may choose.
+	MaxSelections *int `json:"max_selections,omitempty"`
+
 	// MaxValue Maximum value allowed for NUMBER, YEAR, and RATING type questions
 	MaxValue *string `json:"max_value,omitempty"`
 
+	// MinFilesCount Fewest files a required MULTIPLE_FILES question needs to count as answered. Fewer may be saved while the form is a draft.
+	MinFilesCount *int `json:"min_files_count,omitempty"`
+
 	// MinItems Fewest rows a REPEATING_GROUP answer may have. A required group needs at least one row either way.
 	MinItems *int `json:"min_items,omitempty"`
+
+	// MinSelections Fewest options a required MULTI_SELECT question needs to count as answered. Fewer may be saved while the form is a draft.
+	MinSelections *int `json:"min_selections,omitempty"`
 
 	// MinValue Minimum value allowed for NUMBER, YEAR, and RATING type questions
 	MinValue *string                 `json:"min_value,omitempty"`
@@ -66477,11 +66517,23 @@ type QuestionAdminRequest struct {
 	// MaxItems Most rows a REPEATING_GROUP answer may have.
 	MaxItems *int `json:"max_items,omitempty"`
 
+	// MaxPdfPages Most pages a PDF uploaded to a FILE or MULTIPLE_FILES question may have. Only for questions that accept PDF files alone.
+	MaxPdfPages *int `json:"max_pdf_pages,omitempty"`
+
+	// MaxSelections Most options a MULTI_SELECT answer may choose.
+	MaxSelections *int `json:"max_selections,omitempty"`
+
 	// MaxValue Maximum value allowed for NUMBER, YEAR, and RATING type questions
 	MaxValue *string `json:"max_value,omitempty"`
 
+	// MinFilesCount Fewest files a required MULTIPLE_FILES question needs to count as answered. Fewer may be saved while the form is a draft.
+	MinFilesCount *int `json:"min_files_count,omitempty"`
+
 	// MinItems Fewest rows a REPEATING_GROUP answer may have. A required group needs at least one row either way.
 	MinItems *int `json:"min_items,omitempty"`
+
+	// MinSelections Fewest options a required MULTI_SELECT question needs to count as answered. Fewer may be saved while the form is a draft.
+	MinSelections *int `json:"min_selections,omitempty"`
 
 	// MinValue Minimum value allowed for NUMBER, YEAR, and RATING type questions
 	MinValue *string                        `json:"min_value,omitempty"`
@@ -66655,11 +66707,23 @@ type QuestionWithAnswer struct {
 	// MaxItems Most rows a REPEATING_GROUP answer may have.
 	MaxItems *int `json:"max_items,omitempty"`
 
+	// MaxPdfPages Most pages a PDF uploaded to a FILE or MULTIPLE_FILES question may have. Only for questions that accept PDF files alone.
+	MaxPdfPages *int `json:"max_pdf_pages,omitempty"`
+
+	// MaxSelections Most options a MULTI_SELECT answer may choose.
+	MaxSelections *int `json:"max_selections,omitempty"`
+
 	// MaxValue Maximum value allowed for NUMBER, YEAR, and RATING type questions
 	MaxValue *string `json:"max_value,omitempty"`
 
+	// MinFilesCount Fewest files a required MULTIPLE_FILES question needs to count as answered. Fewer may be saved while the form is a draft.
+	MinFilesCount *int `json:"min_files_count,omitempty"`
+
 	// MinItems Fewest rows a REPEATING_GROUP answer may have. A required group needs at least one row either way.
 	MinItems *int `json:"min_items,omitempty"`
+
+	// MinSelections Fewest options a required MULTI_SELECT question needs to count as answered. Fewer may be saved while the form is a draft.
+	MinSelections *int `json:"min_selections,omitempty"`
 
 	// MinValue Minimum value allowed for NUMBER, YEAR, and RATING type questions
 	MinValue        *string        `json:"min_value,omitempty"`
@@ -66731,11 +66795,23 @@ type QuestionWithAnswerReviewer struct {
 	// MaxItems Most rows a REPEATING_GROUP answer may have.
 	MaxItems *int `json:"max_items,omitempty"`
 
+	// MaxPdfPages Most pages a PDF uploaded to a FILE or MULTIPLE_FILES question may have. Only for questions that accept PDF files alone.
+	MaxPdfPages *int `json:"max_pdf_pages,omitempty"`
+
+	// MaxSelections Most options a MULTI_SELECT answer may choose.
+	MaxSelections *int `json:"max_selections,omitempty"`
+
 	// MaxValue Maximum value allowed for NUMBER, YEAR, and RATING type questions
 	MaxValue *string `json:"max_value,omitempty"`
 
+	// MinFilesCount Fewest files a required MULTIPLE_FILES question needs to count as answered. Fewer may be saved while the form is a draft.
+	MinFilesCount *int `json:"min_files_count,omitempty"`
+
 	// MinItems Fewest rows a REPEATING_GROUP answer may have. A required group needs at least one row either way.
 	MinItems *int `json:"min_items,omitempty"`
+
+	// MinSelections Fewest options a required MULTI_SELECT question needs to count as answered. Fewer may be saved while the form is a draft.
+	MinSelections *int `json:"min_selections,omitempty"`
 
 	// MinValue Minimum value allowed for NUMBER, YEAR, and RATING type questions
 	MinValue        *string                              `json:"min_value,omitempty"`
@@ -68410,8 +68486,14 @@ type RepeatingGroupChild struct {
 	DependenciesInfo *QuestionDependencyInfo `json:"dependencies_info,omitempty"`
 	Description      *string                 `json:"description,omitempty"`
 
+	// MaxSelections Most options a MULTI_SELECT answer may choose.
+	MaxSelections *int `json:"max_selections,omitempty"`
+
 	// MaxValue Maximum value allowed for NUMBER, YEAR, and RATING type questions
 	MaxValue *string `json:"max_value,omitempty"`
+
+	// MinSelections Fewest options a required MULTI_SELECT question needs to count as answered. Fewer may be saved while the form is a draft.
+	MinSelections *int `json:"min_selections,omitempty"`
 
 	// MinValue Minimum value allowed for NUMBER, YEAR, and RATING type questions
 	MinValue        *string            `json:"min_value,omitempty"`
@@ -92297,6 +92379,9 @@ type ServiceProviderChecklistsSummaryParams struct {
 
 // ServiceProviderComplianceOverviewParams defines parameters for ServiceProviderComplianceOverview.
 type ServiceProviderComplianceOverviewParams struct {
+	// Name Filter by offering name or compliance checklist name (case-insensitive substring).
+	Name *string `form:"name,omitempty" json:"name,omitempty"`
+
 	// Page A page number within the paginated result set.
 	Page *Page `form:"page,omitempty" json:"page,omitempty"`
 
@@ -353712,6 +353797,18 @@ func NewServiceProviderComplianceOverviewRequest(server string, serviceProviderU
 		// styled parameters, preserving literal commas as delimiters
 		// per the OpenAPI spec (e.g. "color=blue,black,brown").
 		var rawQueryFragments []string
+
+		if params.Name != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "name", *params.Name, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
 
 		if params.Page != nil {
 
