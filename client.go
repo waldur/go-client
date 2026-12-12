@@ -751,6 +751,27 @@ func (e AmountRangeEnum) Valid() bool {
 	}
 }
 
+// Defines values for AnchorSourceEnum.
+const (
+	Cutoff            AnchorSourceEnum = "cutoff"
+	EvaluationStarted AnchorSourceEnum = "evaluation_started"
+	Start             AnchorSourceEnum = "start"
+)
+
+// Valid indicates whether the value is a known member of the AnchorSourceEnum enum.
+func (e AnchorSourceEnum) Valid() bool {
+	switch e {
+	case Cutoff:
+		return true
+	case EvaluationStarted:
+		return true
+	case Start:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for AnnouncementTypeEnum.
 const (
 	AnnouncementTypeEnumInformation AnnouncementTypeEnum = "information"
@@ -5620,6 +5641,24 @@ func (e DashboardMyOrderTypeEnum) Valid() bool {
 	case DashboardMyOrderTypeEnumTerminate:
 		return true
 	case DashboardMyOrderTypeEnumUpdate:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for DecisionDateSourceEnum.
+const (
+	DecisionDateSourceEnumAllocationDate     DecisionDateSourceEnum = "allocation_date"
+	DecisionDateSourceEnumTargetDecisionDays DecisionDateSourceEnum = "target_decision_days"
+)
+
+// Valid indicates whether the value is a known member of the DecisionDateSourceEnum enum.
+func (e DecisionDateSourceEnum) Valid() bool {
+	switch e {
+	case DecisionDateSourceEnumAllocationDate:
+		return true
+	case DecisionDateSourceEnumTargetDecisionDays:
 		return true
 	default:
 		return false
@@ -13339,6 +13378,30 @@ func (e NodeDiskDriverEnum) Valid() bool {
 	case Sd:
 		return true
 	case Vd:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for NonWorkingDayKindEnum.
+const (
+	NonWorkingDayKindEnumCall          NonWorkingDayKindEnum = "call"
+	NonWorkingDayKindEnumClosure       NonWorkingDayKindEnum = "closure"
+	NonWorkingDayKindEnumPublicHoliday NonWorkingDayKindEnum = "public_holiday"
+	NonWorkingDayKindEnumWeekend       NonWorkingDayKindEnum = "weekend"
+)
+
+// Valid indicates whether the value is a known member of the NonWorkingDayKindEnum enum.
+func (e NonWorkingDayKindEnum) Valid() bool {
+	switch e {
+	case NonWorkingDayKindEnumCall:
+		return true
+	case NonWorkingDayKindEnumClosure:
+		return true
+	case NonWorkingDayKindEnumPublicHoliday:
+		return true
+	case NonWorkingDayKindEnumWeekend:
 		return true
 	default:
 		return false
@@ -21647,6 +21710,7 @@ const (
 	ProtectedCallFieldEnumEndDate                             ProtectedCallFieldEnum = "end_date"
 	ProtectedCallFieldEnumEvaluationStart                     ProtectedCallFieldEnum = "evaluation_start"
 	ProtectedCallFieldEnumExternalUrl                         ProtectedCallFieldEnum = "external_url"
+	ProtectedCallFieldEnumExtraNonWorkingDays                 ProtectedCallFieldEnum = "extra_non_working_days"
 	ProtectedCallFieldEnumFixedDurationInDays                 ProtectedCallFieldEnum = "fixed_duration_in_days"
 	ProtectedCallFieldEnumHasEligibilityRestrictions          ProtectedCallFieldEnum = "has_eligibility_restrictions"
 	ProtectedCallFieldEnumHasProposals                        ProtectedCallFieldEnum = "has_proposals"
@@ -21749,6 +21813,8 @@ func (e ProtectedCallFieldEnum) Valid() bool {
 	case ProtectedCallFieldEnumEvaluationStart:
 		return true
 	case ProtectedCallFieldEnumExternalUrl:
+		return true
+	case ProtectedCallFieldEnumExtraNonWorkingDays:
 		return true
 	case ProtectedCallFieldEnumFixedDurationInDays:
 		return true
@@ -25801,6 +25867,51 @@ func (e RoundReportRowStatusEnum) Valid() bool {
 	case RoundReportRowStatusEnumOpen:
 		return true
 	case RoundReportRowStatusEnumScheduled:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for RoundScheduleSourceEnum.
+const (
+	RoundScheduleSourceEnumCall          RoundScheduleSourceEnum = "call"
+	RoundScheduleSourceEnumFixed         RoundScheduleSourceEnum = "fixed"
+	RoundScheduleSourceEnumRoundDuration RoundScheduleSourceEnum = "round_duration"
+)
+
+// Valid indicates whether the value is a known member of the RoundScheduleSourceEnum enum.
+func (e RoundScheduleSourceEnum) Valid() bool {
+	switch e {
+	case RoundScheduleSourceEnumCall:
+		return true
+	case RoundScheduleSourceEnumFixed:
+		return true
+	case RoundScheduleSourceEnumRoundDuration:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for RoundScheduleWarningEnum.
+const (
+	BeforeStart      RoundScheduleWarningEnum = "before_start"
+	NoDuration       RoundScheduleWarningEnum = "no_duration"
+	NonWorkingDay    RoundScheduleWarningEnum = "non_working_day"
+	PastDecisionDate RoundScheduleWarningEnum = "past_decision_date"
+)
+
+// Valid indicates whether the value is a known member of the RoundScheduleWarningEnum enum.
+func (e RoundScheduleWarningEnum) Valid() bool {
+	switch e {
+	case BeforeStart:
+		return true
+	case NoDuration:
+		return true
+	case NonWorkingDay:
+		return true
+	case PastDecisionDate:
 		return true
 	default:
 		return false
@@ -32157,6 +32268,9 @@ type AllowedScopeOutput struct {
 // AmountRangeEnum defines model for AmountRangeEnum.
 type AmountRangeEnum string
 
+// AnchorSourceEnum defines model for AnchorSourceEnum.
+type AnchorSourceEnum string
+
 // AnnouncementTypeEnum defines model for AnnouncementTypeEnum.
 type AnnouncementTypeEnum string
 
@@ -32453,6 +32567,13 @@ type AnswerSubmitResponse struct {
 type ApplyComponentRequest struct {
 	Component string                  `json:"component"`
 	Field     AgentComponentFieldEnum `json:"field"`
+}
+
+// ApplyRoundScheduleResponse defines model for ApplyRoundScheduleResponse.
+type ApplyRoundScheduleResponse struct {
+	// Moved Deadlines moved.
+	Moved    int           `json:"moved"`
+	Schedule RoundSchedule `json:"schedule"`
 }
 
 // ArchiveCallRequest defines model for ArchiveCallRequest.
@@ -35250,6 +35371,14 @@ type CallImportResponse struct {
 
 // CallManagingOrganisation defines model for CallManagingOrganisation.
 type CallManagingOrganisation struct {
+	// CalendarTimezone IANA timezone of the organization, e.g. Europe/Luxembourg. A deadline counted in working days is the end of the day there.
+	CalendarTimezone *string `json:"calendar_timezone,omitempty"`
+
+	// Closures Days the organization does not work besides weekends and public holidays.
+	Closures *[]NonWorkingPeriod `json:"closures,omitempty"`
+
+	// CountWorkingDays Count step durations in working days, skipping weekends, public holidays and closures, and end deadlines at the end of a working day. Off: durations are calendar days from the exact start.
+	CountWorkingDays     *bool               `json:"count_working_days,omitempty"`
 	Created              *time.Time          `json:"created,omitempty"`
 	Customer             string              `json:"customer"`
 	CustomerAbbreviation *string             `json:"customer_abbreviation,omitempty"`
@@ -35259,12 +35388,24 @@ type CallManagingOrganisation struct {
 	CustomerNativeName   *string             `json:"customer_native_name,omitempty"`
 	CustomerUuid         *openapi_types.UUID `json:"customer_uuid,omitempty"`
 	Description          *string             `json:"description,omitempty"`
-	Image                *string             `json:"image,omitempty"`
+
+	// HolidayCountry Country (ISO 3166-1 alpha-2) whose public holidays are not worked. Empty: no public holidays.
+	HolidayCountry *string `json:"holiday_country,omitempty"`
+
+	// HolidaySubdivision Region of the country whose own public holidays count too.
+	HolidaySubdivision *string `json:"holiday_subdivision,omitempty"`
+	Image              *string `json:"image,omitempty"`
 
 	// MaxActiveProposalsPerApplicant How many proposals an applicant may have under evaluation or running as a project, across all of this organization's calls, before they may submit another. Empty sets no limit.
 	MaxActiveProposalsPerApplicant *int                `json:"max_active_proposals_per_applicant,omitempty"`
 	Url                            *string             `json:"url,omitempty"`
 	Uuid                           *openapi_types.UUID `json:"uuid,omitempty"`
+
+	// WeekendDays Weekdays not worked, 0 (Monday) to 6 (Sunday).
+	WeekendDays *[]int `json:"weekend_days,omitempty"`
+
+	// WorkingHolidays Public holidays the organization works anyway.
+	WorkingHolidays *[]openapi_types.Date `json:"working_holidays,omitempty"`
 }
 
 // CallManagingOrganisationOEnum defines model for CallManagingOrganisationOEnum.
@@ -35272,32 +35413,92 @@ type CallManagingOrganisationOEnum string
 
 // CallManagingOrganisationRequest defines model for CallManagingOrganisationRequest.
 type CallManagingOrganisationRequest struct {
-	Customer    string              `json:"customer"`
-	Description *string             `json:"description,omitempty"`
-	Image       *openapi_types.File `json:"image,omitempty"`
+	// CalendarTimezone IANA timezone of the organization, e.g. Europe/Luxembourg. A deadline counted in working days is the end of the day there.
+	CalendarTimezone *string `json:"calendar_timezone,omitempty"`
+
+	// Closures Days the organization does not work besides weekends and public holidays.
+	Closures *[]NonWorkingPeriodRequest `json:"closures,omitempty"`
+
+	// CountWorkingDays Count step durations in working days, skipping weekends, public holidays and closures, and end deadlines at the end of a working day. Off: durations are calendar days from the exact start.
+	CountWorkingDays *bool   `json:"count_working_days,omitempty"`
+	Customer         string  `json:"customer"`
+	Description      *string `json:"description,omitempty"`
+
+	// HolidayCountry Country (ISO 3166-1 alpha-2) whose public holidays are not worked. Empty: no public holidays.
+	HolidayCountry *string `json:"holiday_country,omitempty"`
+
+	// HolidaySubdivision Region of the country whose own public holidays count too.
+	HolidaySubdivision *string             `json:"holiday_subdivision,omitempty"`
+	Image              *openapi_types.File `json:"image,omitempty"`
 
 	// MaxActiveProposalsPerApplicant How many proposals an applicant may have under evaluation or running as a project, across all of this organization's calls, before they may submit another. Empty sets no limit.
 	MaxActiveProposalsPerApplicant *int `json:"max_active_proposals_per_applicant,omitempty"`
+
+	// WeekendDays Weekdays not worked, 0 (Monday) to 6 (Sunday).
+	WeekendDays *[]int `json:"weekend_days,omitempty"`
+
+	// WorkingHolidays Public holidays the organization works anyway.
+	WorkingHolidays *[]openapi_types.Date `json:"working_holidays,omitempty"`
 }
 
 // CallManagingOrganisationRequestForm defines model for CallManagingOrganisationRequestForm.
 type CallManagingOrganisationRequestForm struct {
-	Customer    string              `json:"customer"`
-	Description *string             `json:"description,omitempty"`
-	Image       *openapi_types.File `json:"image,omitempty"`
+	// CalendarTimezone IANA timezone of the organization, e.g. Europe/Luxembourg. A deadline counted in working days is the end of the day there.
+	CalendarTimezone *string `json:"calendar_timezone,omitempty"`
+
+	// Closures Days the organization does not work besides weekends and public holidays.
+	Closures *[]NonWorkingPeriodRequest `json:"closures,omitempty"`
+
+	// CountWorkingDays Count step durations in working days, skipping weekends, public holidays and closures, and end deadlines at the end of a working day. Off: durations are calendar days from the exact start.
+	CountWorkingDays *bool   `json:"count_working_days,omitempty"`
+	Customer         string  `json:"customer"`
+	Description      *string `json:"description,omitempty"`
+
+	// HolidayCountry Country (ISO 3166-1 alpha-2) whose public holidays are not worked. Empty: no public holidays.
+	HolidayCountry *string `json:"holiday_country,omitempty"`
+
+	// HolidaySubdivision Region of the country whose own public holidays count too.
+	HolidaySubdivision *string             `json:"holiday_subdivision,omitempty"`
+	Image              *openapi_types.File `json:"image,omitempty"`
 
 	// MaxActiveProposalsPerApplicant How many proposals an applicant may have under evaluation or running as a project, across all of this organization's calls, before they may submit another. Empty sets no limit.
 	MaxActiveProposalsPerApplicant *int `json:"max_active_proposals_per_applicant,omitempty"`
+
+	// WeekendDays Weekdays not worked, 0 (Monday) to 6 (Sunday).
+	WeekendDays *[]int `json:"weekend_days,omitempty"`
+
+	// WorkingHolidays Public holidays the organization works anyway.
+	WorkingHolidays *[]openapi_types.Date `json:"working_holidays,omitempty"`
 }
 
 // CallManagingOrganisationRequestMultipart defines model for CallManagingOrganisationRequestMultipart.
 type CallManagingOrganisationRequestMultipart struct {
-	Customer    string              `json:"customer"`
-	Description *string             `json:"description,omitempty"`
-	Image       *openapi_types.File `json:"image,omitempty"`
+	// CalendarTimezone IANA timezone of the organization, e.g. Europe/Luxembourg. A deadline counted in working days is the end of the day there.
+	CalendarTimezone *string `json:"calendar_timezone,omitempty"`
+
+	// Closures Days the organization does not work besides weekends and public holidays.
+	Closures *[]NonWorkingPeriodRequest `json:"closures,omitempty"`
+
+	// CountWorkingDays Count step durations in working days, skipping weekends, public holidays and closures, and end deadlines at the end of a working day. Off: durations are calendar days from the exact start.
+	CountWorkingDays *bool   `json:"count_working_days,omitempty"`
+	Customer         string  `json:"customer"`
+	Description      *string `json:"description,omitempty"`
+
+	// HolidayCountry Country (ISO 3166-1 alpha-2) whose public holidays are not worked. Empty: no public holidays.
+	HolidayCountry *string `json:"holiday_country,omitempty"`
+
+	// HolidaySubdivision Region of the country whose own public holidays count too.
+	HolidaySubdivision *string             `json:"holiday_subdivision,omitempty"`
+	Image              *openapi_types.File `json:"image,omitempty"`
 
 	// MaxActiveProposalsPerApplicant How many proposals an applicant may have under evaluation or running as a project, across all of this organization's calls, before they may submit another. Empty sets no limit.
 	MaxActiveProposalsPerApplicant *int `json:"max_active_proposals_per_applicant,omitempty"`
+
+	// WeekendDays Weekdays not worked, 0 (Monday) to 6 (Sunday).
+	WeekendDays *[]int `json:"weekend_days,omitempty"`
+
+	// WorkingHolidays Public holidays the organization works anyway.
+	WorkingHolidays *[]openapi_types.Date `json:"working_holidays,omitempty"`
 }
 
 // CallManagingOrganisationStat defines model for CallManagingOrganisationStat.
@@ -42022,6 +42223,13 @@ type DatabaseStatsResponse struct {
 	Transactions *TransactionStats `json:"transactions,omitempty"`
 }
 
+// DayOff defines model for DayOff.
+type DayOff struct {
+	Date openapi_types.Date    `json:"date"`
+	Kind NonWorkingDayKindEnum `json:"kind"`
+	Name string                `json:"name"`
+}
+
 // DeadLetterQueue defines model for DeadLetterQueue.
 type DeadLetterQueue struct {
 	// DlqCount Number of DLQ queues found
@@ -42070,6 +42278,9 @@ type DecideWorkflowStepsRequest struct {
 	// ProposalUuids The proposals of the call to decide the step for.
 	ProposalUuids []openapi_types.UUID `json:"proposal_uuids"`
 }
+
+// DecisionDateSourceEnum defines model for DecisionDateSourceEnum.
+type DecisionDateSourceEnum string
 
 // DeclineStepContributionRequest defines model for DeclineStepContributionRequest.
 type DeclineStepContributionRequest struct {
@@ -51130,6 +51341,23 @@ type NodeConfigurationModeEnum string
 // NodeDiskDriverEnum defines model for NodeDiskDriverEnum.
 type NodeDiskDriverEnum string
 
+// NonWorkingDayKindEnum defines model for NonWorkingDayKindEnum.
+type NonWorkingDayKindEnum string
+
+// NonWorkingPeriod defines model for NonWorkingPeriod.
+type NonWorkingPeriod struct {
+	End   *openapi_types.Date `json:"end,omitempty"`
+	Name  *string             `json:"name,omitempty"`
+	Start *openapi_types.Date `json:"start,omitempty"`
+}
+
+// NonWorkingPeriodRequest defines model for NonWorkingPeriodRequest.
+type NonWorkingPeriodRequest struct {
+	End   *openapi_types.Date `json:"end,omitempty"`
+	Name  *string             `json:"name,omitempty"`
+	Start openapi_types.Date  `json:"start"`
+}
+
 // Note defines model for Note.
 type Note struct {
 	// Author Name of the person who created the note
@@ -57941,6 +58169,16 @@ type OrderUpdateRequest struct {
 	StartDate *openapi_types.Date `json:"start_date,omitempty"`
 }
 
+// OrganisationDaysOff defines model for OrganisationDaysOff.
+type OrganisationDaysOff struct {
+	// CountWorkingDays Whether deadlines skip these days; when off they are listed all the same.
+	CountWorkingDays bool               `json:"count_working_days"`
+	DaysOff          []DayOff           `json:"days_off"`
+	End              openapi_types.Date `json:"end"`
+	Start            openapi_types.Date `json:"start"`
+	Timezone         string             `json:"timezone"`
+}
+
 // OrganizationAccessSubnetRow defines model for OrganizationAccessSubnetRow.
 type OrganizationAccessSubnetRow struct {
 	CustomerName string `json:"customer_name"`
@@ -58404,29 +58642,89 @@ type PatchedCallCOIConfigurationRequest struct {
 
 // PatchedCallManagingOrganisationRequest defines model for PatchedCallManagingOrganisationRequest.
 type PatchedCallManagingOrganisationRequest struct {
-	Description *string             `json:"description,omitempty"`
-	Image       *openapi_types.File `json:"image,omitempty"`
+	// CalendarTimezone IANA timezone of the organization, e.g. Europe/Luxembourg. A deadline counted in working days is the end of the day there.
+	CalendarTimezone *string `json:"calendar_timezone,omitempty"`
+
+	// Closures Days the organization does not work besides weekends and public holidays.
+	Closures *[]NonWorkingPeriodRequest `json:"closures,omitempty"`
+
+	// CountWorkingDays Count step durations in working days, skipping weekends, public holidays and closures, and end deadlines at the end of a working day. Off: durations are calendar days from the exact start.
+	CountWorkingDays *bool   `json:"count_working_days,omitempty"`
+	Description      *string `json:"description,omitempty"`
+
+	// HolidayCountry Country (ISO 3166-1 alpha-2) whose public holidays are not worked. Empty: no public holidays.
+	HolidayCountry *string `json:"holiday_country,omitempty"`
+
+	// HolidaySubdivision Region of the country whose own public holidays count too.
+	HolidaySubdivision *string             `json:"holiday_subdivision,omitempty"`
+	Image              *openapi_types.File `json:"image,omitempty"`
 
 	// MaxActiveProposalsPerApplicant How many proposals an applicant may have under evaluation or running as a project, across all of this organization's calls, before they may submit another. Empty sets no limit.
 	MaxActiveProposalsPerApplicant *int `json:"max_active_proposals_per_applicant,omitempty"`
+
+	// WeekendDays Weekdays not worked, 0 (Monday) to 6 (Sunday).
+	WeekendDays *[]int `json:"weekend_days,omitempty"`
+
+	// WorkingHolidays Public holidays the organization works anyway.
+	WorkingHolidays *[]openapi_types.Date `json:"working_holidays,omitempty"`
 }
 
 // PatchedCallManagingOrganisationRequestForm defines model for PatchedCallManagingOrganisationRequestForm.
 type PatchedCallManagingOrganisationRequestForm struct {
-	Description *string             `json:"description,omitempty"`
-	Image       *openapi_types.File `json:"image,omitempty"`
+	// CalendarTimezone IANA timezone of the organization, e.g. Europe/Luxembourg. A deadline counted in working days is the end of the day there.
+	CalendarTimezone *string `json:"calendar_timezone,omitempty"`
+
+	// Closures Days the organization does not work besides weekends and public holidays.
+	Closures *[]NonWorkingPeriodRequest `json:"closures,omitempty"`
+
+	// CountWorkingDays Count step durations in working days, skipping weekends, public holidays and closures, and end deadlines at the end of a working day. Off: durations are calendar days from the exact start.
+	CountWorkingDays *bool   `json:"count_working_days,omitempty"`
+	Description      *string `json:"description,omitempty"`
+
+	// HolidayCountry Country (ISO 3166-1 alpha-2) whose public holidays are not worked. Empty: no public holidays.
+	HolidayCountry *string `json:"holiday_country,omitempty"`
+
+	// HolidaySubdivision Region of the country whose own public holidays count too.
+	HolidaySubdivision *string             `json:"holiday_subdivision,omitempty"`
+	Image              *openapi_types.File `json:"image,omitempty"`
 
 	// MaxActiveProposalsPerApplicant How many proposals an applicant may have under evaluation or running as a project, across all of this organization's calls, before they may submit another. Empty sets no limit.
 	MaxActiveProposalsPerApplicant *int `json:"max_active_proposals_per_applicant,omitempty"`
+
+	// WeekendDays Weekdays not worked, 0 (Monday) to 6 (Sunday).
+	WeekendDays *[]int `json:"weekend_days,omitempty"`
+
+	// WorkingHolidays Public holidays the organization works anyway.
+	WorkingHolidays *[]openapi_types.Date `json:"working_holidays,omitempty"`
 }
 
 // PatchedCallManagingOrganisationRequestMultipart defines model for PatchedCallManagingOrganisationRequestMultipart.
 type PatchedCallManagingOrganisationRequestMultipart struct {
-	Description *string             `json:"description,omitempty"`
-	Image       *openapi_types.File `json:"image,omitempty"`
+	// CalendarTimezone IANA timezone of the organization, e.g. Europe/Luxembourg. A deadline counted in working days is the end of the day there.
+	CalendarTimezone *string `json:"calendar_timezone,omitempty"`
+
+	// Closures Days the organization does not work besides weekends and public holidays.
+	Closures *[]NonWorkingPeriodRequest `json:"closures,omitempty"`
+
+	// CountWorkingDays Count step durations in working days, skipping weekends, public holidays and closures, and end deadlines at the end of a working day. Off: durations are calendar days from the exact start.
+	CountWorkingDays *bool   `json:"count_working_days,omitempty"`
+	Description      *string `json:"description,omitempty"`
+
+	// HolidayCountry Country (ISO 3166-1 alpha-2) whose public holidays are not worked. Empty: no public holidays.
+	HolidayCountry *string `json:"holiday_country,omitempty"`
+
+	// HolidaySubdivision Region of the country whose own public holidays count too.
+	HolidaySubdivision *string             `json:"holiday_subdivision,omitempty"`
+	Image              *openapi_types.File `json:"image,omitempty"`
 
 	// MaxActiveProposalsPerApplicant How many proposals an applicant may have under evaluation or running as a project, across all of this organization's calls, before they may submit another. Empty sets no limit.
 	MaxActiveProposalsPerApplicant *int `json:"max_active_proposals_per_applicant,omitempty"`
+
+	// WeekendDays Weekdays not worked, 0 (Monday) to 6 (Sunday).
+	WeekendDays *[]int `json:"weekend_days,omitempty"`
+
+	// WorkingHolidays Public holidays the organization works anyway.
+	WorkingHolidays *[]openapi_types.Date `json:"working_holidays,omitempty"`
 }
 
 // PatchedCallNotificationOverrideRequest defines model for PatchedCallNotificationOverrideRequest.
@@ -60492,9 +60790,12 @@ type PatchedProtectedCallRequest struct {
 	Description         *string             `json:"description,omitempty"`
 
 	// EvaluationStart When a submitted proposal's evaluation starts: on submission, or for all proposals of a round together at its cut-off. Cannot be changed while the call has proposals submitted or in review.
-	EvaluationStart     *EvaluationStartEnum `json:"evaluation_start,omitempty"`
-	ExternalUrl         *string              `json:"external_url,omitempty"`
-	FixedDurationInDays *int                 `json:"fixed_duration_in_days,omitempty"`
+	EvaluationStart *EvaluationStartEnum `json:"evaluation_start,omitempty"`
+	ExternalUrl     *string              `json:"external_url,omitempty"`
+
+	// ExtraNonWorkingDays Days not worked in this call besides its managing organization's. Counted when the organization counts working days.
+	ExtraNonWorkingDays *[]NonWorkingPeriodRequest `json:"extra_non_working_days,omitempty"`
+	FixedDurationInDays *int                       `json:"fixed_duration_in_days,omitempty"`
 
 	// Image Logo shown on the call's card in place of its initials. A PNG, JPEG or GIF of at most 2 MB; null or an empty value removes it.
 	Image *openapi_types.File `json:"image,omitempty"`
@@ -60611,9 +60912,12 @@ type PatchedProtectedCallRequestForm struct {
 	Description         *string             `json:"description,omitempty"`
 
 	// EvaluationStart When a submitted proposal's evaluation starts: on submission, or for all proposals of a round together at its cut-off. Cannot be changed while the call has proposals submitted or in review.
-	EvaluationStart     *EvaluationStartEnum `json:"evaluation_start,omitempty"`
-	ExternalUrl         *string              `json:"external_url,omitempty"`
-	FixedDurationInDays *int                 `json:"fixed_duration_in_days,omitempty"`
+	EvaluationStart *EvaluationStartEnum `json:"evaluation_start,omitempty"`
+	ExternalUrl     *string              `json:"external_url,omitempty"`
+
+	// ExtraNonWorkingDays Days not worked in this call besides its managing organization's. Counted when the organization counts working days.
+	ExtraNonWorkingDays *[]NonWorkingPeriodRequest `json:"extra_non_working_days,omitempty"`
+	FixedDurationInDays *int                       `json:"fixed_duration_in_days,omitempty"`
 
 	// Image Logo shown on the call's card in place of its initials. A PNG, JPEG or GIF of at most 2 MB; null or an empty value removes it.
 	Image *openapi_types.File `json:"image,omitempty"`
@@ -60730,9 +61034,12 @@ type PatchedProtectedCallRequestMultipart struct {
 	Description         *string             `json:"description,omitempty"`
 
 	// EvaluationStart When a submitted proposal's evaluation starts: on submission, or for all proposals of a round together at its cut-off. Cannot be changed while the call has proposals submitted or in review.
-	EvaluationStart     *EvaluationStartEnum `json:"evaluation_start,omitempty"`
-	ExternalUrl         *string              `json:"external_url,omitempty"`
-	FixedDurationInDays *int                 `json:"fixed_duration_in_days,omitempty"`
+	EvaluationStart *EvaluationStartEnum `json:"evaluation_start,omitempty"`
+	ExternalUrl     *string              `json:"external_url,omitempty"`
+
+	// ExtraNonWorkingDays Days not worked in this call besides its managing organization's. Counted when the organization counts working days.
+	ExtraNonWorkingDays *[]NonWorkingPeriodRequest `json:"extra_non_working_days,omitempty"`
+	FixedDurationInDays *int                       `json:"fixed_duration_in_days,omitempty"`
 
 	// Image Logo shown on the call's card in place of its initials. A PNG, JPEG or GIF of at most 2 MB; null or an empty value removes it.
 	Image *openapi_types.File `json:"image,omitempty"`
@@ -61336,6 +61643,21 @@ type PatchedRoundMeetingNoteRequest struct {
 	RemovedDocuments *[]openapi_types.UUID `json:"removed_documents,omitempty"`
 	Round            *openapi_types.UUID   `json:"round,omitempty"`
 	Title            *string               `json:"title,omitempty"`
+}
+
+// PatchedRoundStepScheduleUpdateRequest defines model for PatchedRoundStepScheduleUpdateRequest.
+type PatchedRoundStepScheduleUpdateRequest struct {
+	// DueAt A fixed due date for the step in this round; null to clear it. On a non-working day it moves to the next working day.
+	DueAt *time.Time `json:"due_at,omitempty"`
+
+	// DurationInDays The step's duration in this round, in working days when the calendar counts them; null for the call's duration.
+	DurationInDays *int `json:"duration_in_days,omitempty"`
+
+	// Step Key of the step. Either this or step_uuid.
+	Step *string `json:"step,omitempty"`
+
+	// StepUuid UUID of the step. Either this or step.
+	StepUuid *openapi_types.UUID `json:"step_uuid,omitempty"`
 }
 
 // PatchedRuleRequest defines model for PatchedRuleRequest.
@@ -62028,6 +62350,14 @@ type PendingRecord struct {
 	ResourceName     string             `json:"resource_name"`
 	ResourceUuid     openapi_types.UUID `json:"resource_uuid"`
 	Uuid             openapi_types.UUID `json:"uuid"`
+}
+
+// PendingScheduleChange defines model for PendingScheduleChange.
+type PendingScheduleChange struct {
+	// Count Proposals at the step affected.
+	Count        int        `json:"count"`
+	CurrentDueAt *time.Time `json:"current_due_at"`
+	PlannedDueAt *time.Time `json:"planned_due_at"`
 }
 
 // PeriodBreakdown defines model for PeriodBreakdown.
@@ -64583,7 +64913,7 @@ type ProposalWorkflowStepInstance struct {
 	// ContributorsLeadOnly Whether only the lead of the evaluator role contributes.
 	ContributorsLeadOnly *bool `json:"contributors_lead_only,omitempty"`
 
-	// Deadline Computed from started_at + step duration_in_days.
+	// Deadline When the step is due: its round's due date for it, or its duration counted on the call's working calendar.
 	Deadline *time.Time `json:"deadline,omitempty"`
 
 	// DecidedAutomatically Whether the system took this allocation decision itself, on a call whose decision decides automatically.
@@ -64735,9 +65065,12 @@ type ProtectedCall struct {
 	EndDate        *time.Time                     `json:"end_date,omitempty"`
 
 	// EvaluationStart When a submitted proposal's evaluation starts: on submission, or for all proposals of a round together at its cut-off. Cannot be changed while the call has proposals submitted or in review.
-	EvaluationStart     *EvaluationStartEnum `json:"evaluation_start,omitempty"`
-	ExternalUrl         *string              `json:"external_url,omitempty"`
-	FixedDurationInDays *int                 `json:"fixed_duration_in_days,omitempty"`
+	EvaluationStart *EvaluationStartEnum `json:"evaluation_start,omitempty"`
+	ExternalUrl     *string              `json:"external_url,omitempty"`
+
+	// ExtraNonWorkingDays Days not worked in this call besides its managing organization's. Counted when the organization counts working days.
+	ExtraNonWorkingDays *[]NonWorkingPeriod `json:"extra_non_working_days,omitempty"`
+	FixedDurationInDays *int                `json:"fixed_duration_in_days,omitempty"`
 
 	// HasEligibilityRestrictions Check if call has any eligibility restrictions configured.
 	HasEligibilityRestrictions *bool `json:"has_eligibility_restrictions,omitempty"`
@@ -64898,9 +65231,12 @@ type ProtectedCallRequest struct {
 	Description         *string             `json:"description,omitempty"`
 
 	// EvaluationStart When a submitted proposal's evaluation starts: on submission, or for all proposals of a round together at its cut-off. Cannot be changed while the call has proposals submitted or in review.
-	EvaluationStart     *EvaluationStartEnum `json:"evaluation_start,omitempty"`
-	ExternalUrl         *string              `json:"external_url,omitempty"`
-	FixedDurationInDays *int                 `json:"fixed_duration_in_days,omitempty"`
+	EvaluationStart *EvaluationStartEnum `json:"evaluation_start,omitempty"`
+	ExternalUrl     *string              `json:"external_url,omitempty"`
+
+	// ExtraNonWorkingDays Days not worked in this call besides its managing organization's. Counted when the organization counts working days.
+	ExtraNonWorkingDays *[]NonWorkingPeriodRequest `json:"extra_non_working_days,omitempty"`
+	FixedDurationInDays *int                       `json:"fixed_duration_in_days,omitempty"`
 
 	// Image Logo shown on the call's card in place of its initials. A PNG, JPEG or GIF of at most 2 MB; null or an empty value removes it.
 	Image   *openapi_types.File `json:"image,omitempty"`
@@ -65018,9 +65354,12 @@ type ProtectedCallRequestForm struct {
 	Description         *string             `json:"description,omitempty"`
 
 	// EvaluationStart When a submitted proposal's evaluation starts: on submission, or for all proposals of a round together at its cut-off. Cannot be changed while the call has proposals submitted or in review.
-	EvaluationStart     *EvaluationStartEnum `json:"evaluation_start,omitempty"`
-	ExternalUrl         *string              `json:"external_url,omitempty"`
-	FixedDurationInDays *int                 `json:"fixed_duration_in_days,omitempty"`
+	EvaluationStart *EvaluationStartEnum `json:"evaluation_start,omitempty"`
+	ExternalUrl     *string              `json:"external_url,omitempty"`
+
+	// ExtraNonWorkingDays Days not worked in this call besides its managing organization's. Counted when the organization counts working days.
+	ExtraNonWorkingDays *[]NonWorkingPeriodRequest `json:"extra_non_working_days,omitempty"`
+	FixedDurationInDays *int                       `json:"fixed_duration_in_days,omitempty"`
 
 	// Image Logo shown on the call's card in place of its initials. A PNG, JPEG or GIF of at most 2 MB; null or an empty value removes it.
 	Image   *openapi_types.File `json:"image,omitempty"`
@@ -65138,9 +65477,12 @@ type ProtectedCallRequestMultipart struct {
 	Description         *string             `json:"description,omitempty"`
 
 	// EvaluationStart When a submitted proposal's evaluation starts: on submission, or for all proposals of a round together at its cut-off. Cannot be changed while the call has proposals submitted or in review.
-	EvaluationStart     *EvaluationStartEnum `json:"evaluation_start,omitempty"`
-	ExternalUrl         *string              `json:"external_url,omitempty"`
-	FixedDurationInDays *int                 `json:"fixed_duration_in_days,omitempty"`
+	EvaluationStart *EvaluationStartEnum `json:"evaluation_start,omitempty"`
+	ExternalUrl     *string              `json:"external_url,omitempty"`
+
+	// ExtraNonWorkingDays Days not worked in this call besides its managing organization's. Counted when the organization counts working days.
+	ExtraNonWorkingDays *[]NonWorkingPeriodRequest `json:"extra_non_working_days,omitempty"`
+	FixedDurationInDays *int                       `json:"fixed_duration_in_days,omitempty"`
 
 	// Image Logo shown on the call's card in place of its initials. A PNG, JPEG or GIF of at most 2 MB; null or an empty value removes it.
 	Image   *openapi_types.File `json:"image,omitempty"`
@@ -71802,6 +72144,90 @@ type RoundReviewer struct {
 	RejectedProposals int                 `json:"rejected_proposals"`
 }
 
+// RoundSchedule defines model for RoundSchedule.
+type RoundSchedule struct {
+	// Anchor When the plan starts.
+	Anchor       time.Time        `json:"anchor"`
+	AnchorSource AnchorSourceEnum `json:"anchor_source"`
+	Calendar     WorkingCalendar  `json:"calendar"`
+	CriticalPath []string         `json:"critical_path"`
+
+	// DaysOff Non-working days from the anchor to the end of the plan or the decision date; empty when the calendar does not count them.
+	DaysOff            []DayOff                          `json:"days_off"`
+	DecisionDate       *time.Time                        `json:"decision_date"`
+	DecisionDateSource *RoundSchedule_DecisionDateSource `json:"decision_date_source"`
+
+	// End When the last stage ends.
+	End                 time.Time            `json:"end"`
+	PendingChangesCount int                  `json:"pending_changes_count"`
+	RoundName           string               `json:"round_name"`
+	RoundUuid           openapi_types.UUID   `json:"round_uuid"`
+	Stages              []RoundScheduleStage `json:"stages"`
+	Steps               []RoundScheduleStep  `json:"steps"`
+}
+
+// RoundSchedule_DecisionDateSource defines model for RoundSchedule.DecisionDateSource.
+type RoundSchedule_DecisionDateSource struct {
+	union json.RawMessage
+}
+
+// RoundScheduleSourceEnum defines model for RoundScheduleSourceEnum.
+type RoundScheduleSourceEnum string
+
+// RoundScheduleStage defines model for RoundScheduleStage.
+type RoundScheduleStage struct {
+	End   time.Time `json:"end"`
+	Stage int       `json:"stage"`
+	Start time.Time `json:"start"`
+	Steps []string  `json:"steps"`
+}
+
+// RoundScheduleStep defines model for RoundScheduleStep.
+type RoundScheduleStep struct {
+	CallDurationInDays *int `json:"call_duration_in_days"`
+
+	// Conditional The step runs only on some proposals; planned as if taken.
+	Conditional bool `json:"conditional"`
+
+	// Critical The longest step of its stage, which ends the stage.
+	Critical bool `json:"critical"`
+
+	// DueAt Planned due date; null without a duration.
+	DueAt *time.Time `json:"due_at"`
+
+	// DurationInDays The duration that applies in this round.
+	DurationInDays *int `json:"duration_in_days"`
+
+	// FixedDueAt The round's fixed due date as set, before any move off a non-working day.
+	FixedDueAt *time.Time `json:"fixed_due_at"`
+	Key        string     `json:"key"`
+	Kind       string     `json:"kind"`
+	Name       *string    `json:"name,omitempty"`
+
+	// PendingChanges Deadlines of proposals at the step the schedule would now set differently; moved by apply_schedule.
+	PendingChanges      []PendingScheduleChange `json:"pending_changes"`
+	ProposalsAtStep     int                     `json:"proposals_at_step"`
+	RoundDurationInDays *int                    `json:"round_duration_in_days"`
+	RoundScoped         bool                    `json:"round_scoped"`
+
+	// Source Where the due date comes from.
+	Source *RoundScheduleStep_Source `json:"source"`
+	Stage  int                       `json:"stage"`
+
+	// Start Planned start of the step.
+	Start    time.Time                  `json:"start"`
+	StepUuid openapi_types.UUID         `json:"step_uuid"`
+	Warnings []RoundScheduleWarningEnum `json:"warnings"`
+}
+
+// RoundScheduleStep_Source Where the due date comes from.
+type RoundScheduleStep_Source struct {
+	union json.RawMessage
+}
+
+// RoundScheduleWarningEnum defines model for RoundScheduleWarningEnum.
+type RoundScheduleWarningEnum string
+
 // RoundStatus defines model for RoundStatus.
 type RoundStatus string
 
@@ -77755,9 +78181,12 @@ type WorkflowDescriptionRound struct {
 	Name                 *string    `json:"name,omitempty"`
 	OpenEnded            bool       `json:"open_ended"`
 	ReviewDurationInDays *int       `json:"review_duration_in_days"`
-	StartTime            *time.Time `json:"start_time"`
-	TimeToDecisionDays   *int       `json:"time_to_decision_days"`
-	TimeToDecisionSource *string    `json:"time_to_decision_source"`
+
+	// Schedule The round's step schedule (calls only), as the round's schedule endpoint gives it.
+	Schedule             *RoundSchedule `json:"schedule,omitempty"`
+	StartTime            *time.Time     `json:"start_time"`
+	TimeToDecisionDays   *int           `json:"time_to_decision_days"`
+	TimeToDecisionSource *string        `json:"time_to_decision_source"`
 
 	// Uuid The call's round; calls only.
 	Uuid *string `json:"uuid,omitempty"`
@@ -78278,6 +78707,15 @@ type WorkflowVersionSummary struct {
 	StepsChanged *int `json:"steps_changed,omitempty"`
 	StepsMoved   *int `json:"steps_moved,omitempty"`
 	StepsRemoved *int `json:"steps_removed,omitempty"`
+}
+
+// WorkingCalendar defines model for WorkingCalendar.
+type WorkingCalendar struct {
+	CountWorkingDays   bool    `json:"count_working_days"`
+	HolidayCountry     string  `json:"holiday_country"`
+	HolidaySubdivision string  `json:"holiday_subdivision"`
+	Timezone           *string `json:"timezone,omitempty"`
+	WeekendDays        *[]int  `json:"weekend_days,omitempty"`
 }
 
 // YAxisEnum defines model for YAxisEnum.
@@ -80175,6 +80613,18 @@ type CallManagingOrganisationsReportsWorkflowGlobalRetrieveParams struct {
 
 	// SubmittedTo Count only proposals submitted on or before this day.
 	SubmittedTo *openapi_types.Date `form:"submitted_to,omitempty" json:"submitted_to,omitempty"`
+}
+
+// CallManagingOrganisationsDaysOffRetrieveParams defines parameters for CallManagingOrganisationsDaysOffRetrieve.
+type CallManagingOrganisationsDaysOffRetrieveParams struct {
+	// End Last day; a year after the start by default, at most 366 days.
+	End *openapi_types.Date `form:"end,omitempty" json:"end,omitempty"`
+
+	// IncludeWeekends List the weekend days too.
+	IncludeWeekends *bool `form:"include_weekends,omitempty" json:"include_weekends,omitempty"`
+
+	// Start First day; today in the organization's time zone by default.
+	Start *openapi_types.Date `form:"start,omitempty" json:"start,omitempty"`
 }
 
 // CallManagingOrganisationsListUsersListParams defines parameters for CallManagingOrganisationsListUsersList.
@@ -112971,6 +113421,9 @@ type ProposalProtectedCallsRoundsPublishResultsJSONRequestBody = PublishRoundRes
 // ProposalProtectedCallsRoundsRecordAdoptionMultipartRequestBody defines body for ProposalProtectedCallsRoundsRecordAdoption for multipart/form-data ContentType.
 type ProposalProtectedCallsRoundsRecordAdoptionMultipartRequestBody = RoundAdoptionRequest
 
+// ProposalProtectedCallsRoundsSchedulePartialUpdateJSONRequestBody defines body for ProposalProtectedCallsRoundsSchedulePartialUpdate for application/json ContentType.
+type ProposalProtectedCallsRoundsSchedulePartialUpdateJSONRequestBody = PatchedRoundStepScheduleUpdateRequest
+
 // ProposalProtectedCallsRoundsSetWorkflowStepDueDateJSONRequestBody defines body for ProposalProtectedCallsRoundsSetWorkflowStepDueDate for application/json ContentType.
 type ProposalProtectedCallsRoundsSetWorkflowStepDueDateJSONRequestBody = RoundWorkflowStepDueDateRequest
 
@@ -133097,6 +133550,130 @@ func (t *RoundReportRow_CurrentStage) UnmarshalJSON(b []byte) error {
 	return err
 }
 
+// AsDecisionDateSourceEnum returns the union data inside the RoundSchedule_DecisionDateSource as a DecisionDateSourceEnum
+func (t RoundSchedule_DecisionDateSource) AsDecisionDateSourceEnum() (DecisionDateSourceEnum, error) {
+	var body DecisionDateSourceEnum
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromDecisionDateSourceEnum overwrites any union data inside the RoundSchedule_DecisionDateSource as the provided DecisionDateSourceEnum
+func (t *RoundSchedule_DecisionDateSource) FromDecisionDateSourceEnum(v DecisionDateSourceEnum) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeDecisionDateSourceEnum performs a merge with any union data inside the RoundSchedule_DecisionDateSource, using the provided DecisionDateSourceEnum
+func (t *RoundSchedule_DecisionDateSource) MergeDecisionDateSourceEnum(v DecisionDateSourceEnum) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsNullEnum returns the union data inside the RoundSchedule_DecisionDateSource as a NullEnum
+func (t RoundSchedule_DecisionDateSource) AsNullEnum() (NullEnum, error) {
+	var body NullEnum
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromNullEnum overwrites any union data inside the RoundSchedule_DecisionDateSource as the provided NullEnum
+func (t *RoundSchedule_DecisionDateSource) FromNullEnum(v NullEnum) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeNullEnum performs a merge with any union data inside the RoundSchedule_DecisionDateSource, using the provided NullEnum
+func (t *RoundSchedule_DecisionDateSource) MergeNullEnum(v NullEnum) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t RoundSchedule_DecisionDateSource) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *RoundSchedule_DecisionDateSource) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsRoundScheduleSourceEnum returns the union data inside the RoundScheduleStep_Source as a RoundScheduleSourceEnum
+func (t RoundScheduleStep_Source) AsRoundScheduleSourceEnum() (RoundScheduleSourceEnum, error) {
+	var body RoundScheduleSourceEnum
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromRoundScheduleSourceEnum overwrites any union data inside the RoundScheduleStep_Source as the provided RoundScheduleSourceEnum
+func (t *RoundScheduleStep_Source) FromRoundScheduleSourceEnum(v RoundScheduleSourceEnum) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeRoundScheduleSourceEnum performs a merge with any union data inside the RoundScheduleStep_Source, using the provided RoundScheduleSourceEnum
+func (t *RoundScheduleStep_Source) MergeRoundScheduleSourceEnum(v RoundScheduleSourceEnum) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsNullEnum returns the union data inside the RoundScheduleStep_Source as a NullEnum
+func (t RoundScheduleStep_Source) AsNullEnum() (NullEnum, error) {
+	var body NullEnum
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromNullEnum overwrites any union data inside the RoundScheduleStep_Source as the provided NullEnum
+func (t *RoundScheduleStep_Source) FromNullEnum(v NullEnum) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeNullEnum performs a merge with any union data inside the RoundScheduleStep_Source, using the provided NullEnum
+func (t *RoundScheduleStep_Source) MergeNullEnum(v NullEnum) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t RoundScheduleStep_Source) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *RoundScheduleStep_Source) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
 // AsProjectActionEnum returns the union data inside the RuleTestMatchResponse_ProjectAction as a ProjectActionEnum
 func (t RuleTestMatchResponse_ProjectAction) AsProjectActionEnum() (ProjectActionEnum, error) {
 	var body ProjectActionEnum
@@ -136663,6 +137240,13 @@ type ClientInterface interface {
 	//
 	// Corresponds with POST /api/call-managing-organisations/{uuid}/add_user/ (the `CallManagingOrganisationsAddUser` operationId).
 	CallManagingOrganisationsAddUser(ctx context.Context, uuid openapi_types.UUID, body CallManagingOrganisationsAddUserJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CallManagingOrganisationsDaysOffRetrieve List the organization's days off
+	//
+	// The days the organization's working calendar does not work from start to end: its closures, the public holidays of its country and region less those it works, and, if asked, its weekend days. A call can add days of its own, which this list leaves out. For anyone who can see the organization.
+	//
+	// Corresponds with GET /api/call-managing-organisations/{uuid}/days-off/ (the `CallManagingOrganisationsDaysOffRetrieve` operationId).
+	CallManagingOrganisationsDaysOffRetrieve(ctx context.Context, uuid openapi_types.UUID, params *CallManagingOrganisationsDaysOffRetrieveParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CallManagingOrganisationsDeleteUserWithBody Revoke a role from a user
 	//
@@ -157267,6 +157851,11 @@ type ClientInterface interface {
 	// Take the allocation decision of every proposal of an ended round at it, first come first served: in submission order, approve each while its award fits what remains of every budget it draws on; decline those below the decision's quality threshold, and those that no longer fit (or leave them, on_depleted=leave) -- a later, smaller proposal still gets its chance. With preview (the default) only the plan is returned. Refused while a proposal of the round has not reached the decision, unless forced with a reason (the refusal carries waiting_count). Proposals the caller applies with or has a conflict of interest with are skipped. Each decision is taken on its own as if taken on the proposal; one that fails is listed in failed.
 	ProposalProtectedCallsRoundsAllocateInSubmissionOrder(ctx context.Context, uuid string, objUuid string, body ProposalProtectedCallsRoundsAllocateInSubmissionOrderJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// ProposalProtectedCallsRoundsApplySchedule performs a POST /api/proposal-protected-calls/{uuid}/rounds/{obj_uuid}/apply_schedule/ (the `ProposalProtectedCallsRoundsApplySchedule` operationId) request.
+	//
+	// Move the deadlines of proposals at the round's steps that the round's schedule would now set differently, after the working calendar changed; their reminders are sent again. Deadlines set by hand stay. Returns how many moved and the round's schedule.
+	ProposalProtectedCallsRoundsApplySchedule(ctx context.Context, uuid string, objUuid string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// ProposalProtectedCallsRoundsCloseWithBody performs a POST /api/proposal-protected-calls/{uuid}/rounds/{obj_uuid}/close/ (the `ProposalProtectedCallsRoundsClose` operationId) request,
 	// with any type of body and a specified content type.
 	ProposalProtectedCallsRoundsCloseWithBody(ctx context.Context, uuid string, objUuid string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -157325,6 +157914,23 @@ type ClientInterface interface {
 	//
 	// Record that the round's results were adopted: the date, a note and optionally the adopting document. A call with adoption_required takes it only while the round is deciding, and publishes the round's results only once it is recorded. While the round withholds its results, only those who may read the adoption record may write it.
 	ProposalProtectedCallsRoundsRecordAdoptionWithBody(ctx context.Context, uuid string, objUuid string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ProposalProtectedCallsRoundsScheduleRetrieve performs a GET /api/proposal-protected-calls/{uuid}/rounds/{obj_uuid}/schedule/ (the `ProposalProtectedCallsRoundsScheduleRetrieve` operationId) request.
+	//
+	// The round's step schedule: for every evaluation step its planned start and due date, where the date comes from (the round's fixed due date, the round's duration, or the call's duration), warnings, and the deadlines of proposals at the step the schedule would now set differently. Durations count on the working calendar of the call's managing organization. For those who configure the call, staff and support.
+	ProposalProtectedCallsRoundsScheduleRetrieve(ctx context.Context, uuid string, objUuid string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ProposalProtectedCallsRoundsSchedulePartialUpdateWithBody performs a PATCH /api/proposal-protected-calls/{uuid}/rounds/{obj_uuid}/schedule/ (the `ProposalProtectedCallsRoundsSchedulePartialUpdate` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Set a step's fixed due date or its duration in this round, or clear either (null) to fall back to the next source. Proposals at the step get the new deadline at once and their reminders are sent again; later steps take it into account when they start. Returns the round's schedule.
+	ProposalProtectedCallsRoundsSchedulePartialUpdateWithBody(ctx context.Context, uuid string, objUuid string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ProposalProtectedCallsRoundsSchedulePartialUpdate performs a PATCH /api/proposal-protected-calls/{uuid}/rounds/{obj_uuid}/schedule/ (the `ProposalProtectedCallsRoundsSchedulePartialUpdate` operationId) request.
+	// Takes a body of the `application/json` content type.
+	//
+	// Set a step's fixed due date or its duration in this round, or clear either (null) to fall back to the next source. Proposals at the step get the new deadline at once and their reminders are sent again; later steps take it into account when they start. Returns the round's schedule.
+	ProposalProtectedCallsRoundsSchedulePartialUpdate(ctx context.Context, uuid string, objUuid string, body ProposalProtectedCallsRoundsSchedulePartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ProposalProtectedCallsRoundsSetWorkflowStepDueDateWithBody performs a POST /api/proposal-protected-calls/{uuid}/rounds/{obj_uuid}/set_workflow_step_due_date/ (the `ProposalProtectedCallsRoundsSetWorkflowStepDueDate` operationId) request,
 	// with any type of body and a specified content type.
@@ -167245,6 +167851,23 @@ func (c *Client) CallManagingOrganisationsAddUserWithBody(ctx context.Context, u
 // Corresponds with POST /api/call-managing-organisations/{uuid}/add_user/ (the `CallManagingOrganisationsAddUser` operationId).
 func (c *Client) CallManagingOrganisationsAddUser(ctx context.Context, uuid openapi_types.UUID, body CallManagingOrganisationsAddUserJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCallManagingOrganisationsAddUserRequest(c.Server, uuid, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CallManagingOrganisationsDaysOffRetrieve List the organization's days off
+//
+// The days the organization's working calendar does not work from start to end: its closures, the public holidays of its country and region less those it works, and, if asked, its weekend days. A call can add days of its own, which this list leaves out. For anyone who can see the organization.
+//
+// Corresponds with GET /api/call-managing-organisations/{uuid}/days-off/ (the `CallManagingOrganisationsDaysOffRetrieve` operationId).
+func (c *Client) CallManagingOrganisationsDaysOffRetrieve(ctx context.Context, uuid openapi_types.UUID, params *CallManagingOrganisationsDaysOffRetrieveParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCallManagingOrganisationsDaysOffRetrieveRequest(c.Server, uuid, params)
 	if err != nil {
 		return nil, err
 	}
@@ -219869,6 +220492,21 @@ func (c *Client) ProposalProtectedCallsRoundsAllocateInSubmissionOrder(ctx conte
 	return c.Client.Do(req)
 }
 
+// ProposalProtectedCallsRoundsApplySchedule performs a POST /api/proposal-protected-calls/{uuid}/rounds/{obj_uuid}/apply_schedule/ (the `ProposalProtectedCallsRoundsApplySchedule` operationId) request.
+//
+// Move the deadlines of proposals at the round's steps that the round's schedule would now set differently, after the working calendar changed; their reminders are sent again. Deadlines set by hand stay. Returns how many moved and the round's schedule.
+func (c *Client) ProposalProtectedCallsRoundsApplySchedule(ctx context.Context, uuid string, objUuid string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewProposalProtectedCallsRoundsApplyScheduleRequest(c.Server, uuid, objUuid)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // ProposalProtectedCallsRoundsCloseWithBody performs a POST /api/proposal-protected-calls/{uuid}/rounds/{obj_uuid}/close/ (the `ProposalProtectedCallsRoundsClose` operationId) request,
 // with any type of body and a specified content type.
 func (c *Client) ProposalProtectedCallsRoundsCloseWithBody(ctx context.Context, uuid string, objUuid string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -220028,6 +220666,53 @@ func (c *Client) ProposalProtectedCallsRoundsPublishResults(ctx context.Context,
 // Record that the round's results were adopted: the date, a note and optionally the adopting document. A call with adoption_required takes it only while the round is deciding, and publishes the round's results only once it is recorded. While the round withholds its results, only those who may read the adoption record may write it.
 func (c *Client) ProposalProtectedCallsRoundsRecordAdoptionWithBody(ctx context.Context, uuid string, objUuid string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewProposalProtectedCallsRoundsRecordAdoptionRequestWithBody(c.Server, uuid, objUuid, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ProposalProtectedCallsRoundsScheduleRetrieve performs a GET /api/proposal-protected-calls/{uuid}/rounds/{obj_uuid}/schedule/ (the `ProposalProtectedCallsRoundsScheduleRetrieve` operationId) request.
+//
+// The round's step schedule: for every evaluation step its planned start and due date, where the date comes from (the round's fixed due date, the round's duration, or the call's duration), warnings, and the deadlines of proposals at the step the schedule would now set differently. Durations count on the working calendar of the call's managing organization. For those who configure the call, staff and support.
+func (c *Client) ProposalProtectedCallsRoundsScheduleRetrieve(ctx context.Context, uuid string, objUuid string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewProposalProtectedCallsRoundsScheduleRetrieveRequest(c.Server, uuid, objUuid)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ProposalProtectedCallsRoundsSchedulePartialUpdateWithBody performs a PATCH /api/proposal-protected-calls/{uuid}/rounds/{obj_uuid}/schedule/ (the `ProposalProtectedCallsRoundsSchedulePartialUpdate` operationId) request,
+// with any type of body and a specified content type.
+//
+// Set a step's fixed due date or its duration in this round, or clear either (null) to fall back to the next source. Proposals at the step get the new deadline at once and their reminders are sent again; later steps take it into account when they start. Returns the round's schedule.
+func (c *Client) ProposalProtectedCallsRoundsSchedulePartialUpdateWithBody(ctx context.Context, uuid string, objUuid string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewProposalProtectedCallsRoundsSchedulePartialUpdateRequestWithBody(c.Server, uuid, objUuid, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ProposalProtectedCallsRoundsSchedulePartialUpdate performs a PATCH /api/proposal-protected-calls/{uuid}/rounds/{obj_uuid}/schedule/ (the `ProposalProtectedCallsRoundsSchedulePartialUpdate` operationId) request.
+// Takes a body of the `application/json` content type.
+//
+// Set a step's fixed due date or its duration in this round, or clear either (null) to fall back to the next source. Proposals at the step get the new deadline at once and their reminders are sent again; later steps take it into account when they start. Returns the round's schedule.
+func (c *Client) ProposalProtectedCallsRoundsSchedulePartialUpdate(ctx context.Context, uuid string, objUuid string, body ProposalProtectedCallsRoundsSchedulePartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewProposalProtectedCallsRoundsSchedulePartialUpdateRequest(c.Server, uuid, objUuid, body)
 	if err != nil {
 		return nil, err
 	}
@@ -252080,6 +252765,91 @@ func NewCallManagingOrganisationsAddUserRequestWithBody(server string, uuid open
 	}
 
 	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewCallManagingOrganisationsDaysOffRetrieveRequest constructs an http.Request for the CallManagingOrganisationsDaysOffRetrieve method
+func NewCallManagingOrganisationsDaysOffRetrieveRequest(server string, uuid openapi_types.UUID, params *CallManagingOrganisationsDaysOffRetrieveParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/call-managing-organisations/%s/days-off/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.End != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "end", *params.End, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.IncludeWeekends != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "include_weekends", *params.IncludeWeekends, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Start != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "start", *params.Start, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
 
 	return req, nil
 }
@@ -446854,6 +447624,47 @@ func NewProposalProtectedCallsRoundsAllocateInSubmissionOrderRequestWithBody(ser
 	return req, nil
 }
 
+// NewProposalProtectedCallsRoundsApplyScheduleRequest constructs an http.Request for the ProposalProtectedCallsRoundsApplySchedule method
+func NewProposalProtectedCallsRoundsApplyScheduleRequest(server string, uuid string, objUuid string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "obj_uuid", objUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/proposal-protected-calls/%s/rounds/%s/apply_schedule/", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewProposalProtectedCallsRoundsCloseRequest calls the generic ProposalProtectedCallsRoundsClose builder with application/json body
 func NewProposalProtectedCallsRoundsCloseRequest(server string, uuid string, objUuid string, body ProposalProtectedCallsRoundsCloseJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
@@ -447156,6 +447967,101 @@ func NewProposalProtectedCallsRoundsRecordAdoptionRequestWithBody(server string,
 	}
 
 	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewProposalProtectedCallsRoundsScheduleRetrieveRequest constructs an http.Request for the ProposalProtectedCallsRoundsScheduleRetrieve method
+func NewProposalProtectedCallsRoundsScheduleRetrieveRequest(server string, uuid string, objUuid string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "obj_uuid", objUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/proposal-protected-calls/%s/rounds/%s/schedule/", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewProposalProtectedCallsRoundsSchedulePartialUpdateRequest calls the generic ProposalProtectedCallsRoundsSchedulePartialUpdate builder with application/json body
+func NewProposalProtectedCallsRoundsSchedulePartialUpdateRequest(server string, uuid string, objUuid string, body ProposalProtectedCallsRoundsSchedulePartialUpdateJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewProposalProtectedCallsRoundsSchedulePartialUpdateRequestWithBody(server, uuid, objUuid, "application/json", bodyReader)
+}
+
+// NewProposalProtectedCallsRoundsSchedulePartialUpdateRequestWithBody constructs an http.Request for the ProposalProtectedCallsRoundsSchedulePartialUpdate method, with any body, and a specified content type
+func NewProposalProtectedCallsRoundsSchedulePartialUpdateRequestWithBody(server string, uuid string, objUuid string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "obj_uuid", objUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/proposal-protected-calls/%s/rounds/%s/schedule/", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
 	if err != nil {
 		return nil, err
 	}
@@ -499496,6 +500402,15 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /api/call-managing-organisations/{uuid}/add_user/ (the `CallManagingOrganisationsAddUser` operationId).
 	CallManagingOrganisationsAddUserWithResponse(ctx context.Context, uuid openapi_types.UUID, body CallManagingOrganisationsAddUserJSONRequestBody, reqEditors ...RequestEditorFn) (*CallManagingOrganisationsAddUserResponse, error)
 
+	// CallManagingOrganisationsDaysOffRetrieveWithResponse List the organization's days off
+	//
+	// The days the organization's working calendar does not work from start to end: its closures, the public holidays of its country and region less those it works, and, if asked, its weekend days. A call can add days of its own, which this list leaves out. For anyone who can see the organization.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/call-managing-organisations/{uuid}/days-off/ (the `CallManagingOrganisationsDaysOffRetrieve` operationId).
+	CallManagingOrganisationsDaysOffRetrieveWithResponse(ctx context.Context, uuid openapi_types.UUID, params *CallManagingOrganisationsDaysOffRetrieveParams, reqEditors ...RequestEditorFn) (*CallManagingOrganisationsDaysOffRetrieveResponse, error)
+
 	// CallManagingOrganisationsDeleteUserWithBodyWithResponse Revoke a role from a user
 	//
 	// Removes a specific role from a user within the current scope. This effectively revokes their permissions associated with that role.
@@ -523969,6 +524884,13 @@ type ClientWithResponsesInterface interface {
 	// Take the allocation decision of every proposal of an ended round at it, first come first served: in submission order, approve each while its award fits what remains of every budget it draws on; decline those below the decision's quality threshold, and those that no longer fit (or leave them, on_depleted=leave) -- a later, smaller proposal still gets its chance. With preview (the default) only the plan is returned. Refused while a proposal of the round has not reached the decision, unless forced with a reason (the refusal carries waiting_count). Proposals the caller applies with or has a conflict of interest with are skipped. Each decision is taken on its own as if taken on the proposal; one that fails is listed in failed.
 	ProposalProtectedCallsRoundsAllocateInSubmissionOrderWithResponse(ctx context.Context, uuid string, objUuid string, body ProposalProtectedCallsRoundsAllocateInSubmissionOrderJSONRequestBody, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsRoundsAllocateInSubmissionOrderResponse, error)
 
+	// ProposalProtectedCallsRoundsApplyScheduleWithResponse performs a POST /api/proposal-protected-calls/{uuid}/rounds/{obj_uuid}/apply_schedule/ (the `ProposalProtectedCallsRoundsApplySchedule` operationId) request.
+	//
+	// Move the deadlines of proposals at the round's steps that the round's schedule would now set differently, after the working calendar changed; their reminders are sent again. Deadlines set by hand stay. Returns how many moved and the round's schedule.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	ProposalProtectedCallsRoundsApplyScheduleWithResponse(ctx context.Context, uuid string, objUuid string, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsRoundsApplyScheduleResponse, error)
+
 	// ProposalProtectedCallsRoundsCloseWithBodyWithResponse performs a POST /api/proposal-protected-calls/{uuid}/rounds/{obj_uuid}/close/ (the `ProposalProtectedCallsRoundsClose` operationId) request,
 	// with any type of body and a specified content type.
 	//
@@ -524039,6 +524961,27 @@ type ClientWithResponsesInterface interface {
 	//
 	// Returns a wrapper object for the known response body format(s).
 	ProposalProtectedCallsRoundsRecordAdoptionWithBodyWithResponse(ctx context.Context, uuid string, objUuid string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsRoundsRecordAdoptionResponse, error)
+
+	// ProposalProtectedCallsRoundsScheduleRetrieveWithResponse performs a GET /api/proposal-protected-calls/{uuid}/rounds/{obj_uuid}/schedule/ (the `ProposalProtectedCallsRoundsScheduleRetrieve` operationId) request.
+	//
+	// The round's step schedule: for every evaluation step its planned start and due date, where the date comes from (the round's fixed due date, the round's duration, or the call's duration), warnings, and the deadlines of proposals at the step the schedule would now set differently. Durations count on the working calendar of the call's managing organization. For those who configure the call, staff and support.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	ProposalProtectedCallsRoundsScheduleRetrieveWithResponse(ctx context.Context, uuid string, objUuid string, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsRoundsScheduleRetrieveResponse, error)
+
+	// ProposalProtectedCallsRoundsSchedulePartialUpdateWithBodyWithResponse performs a PATCH /api/proposal-protected-calls/{uuid}/rounds/{obj_uuid}/schedule/ (the `ProposalProtectedCallsRoundsSchedulePartialUpdate` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Set a step's fixed due date or its duration in this round, or clear either (null) to fall back to the next source. Proposals at the step get the new deadline at once and their reminders are sent again; later steps take it into account when they start. Returns the round's schedule.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	ProposalProtectedCallsRoundsSchedulePartialUpdateWithBodyWithResponse(ctx context.Context, uuid string, objUuid string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsRoundsSchedulePartialUpdateResponse, error)
+
+	// ProposalProtectedCallsRoundsSchedulePartialUpdateWithResponse performs a PATCH /api/proposal-protected-calls/{uuid}/rounds/{obj_uuid}/schedule/ (the `ProposalProtectedCallsRoundsSchedulePartialUpdate` operationId) request.
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Set a step's fixed due date or its duration in this round, or clear either (null) to fall back to the next source. Proposals at the step get the new deadline at once and their reminders are sent again; later steps take it into account when they start. Returns the round's schedule.
+	ProposalProtectedCallsRoundsSchedulePartialUpdateWithResponse(ctx context.Context, uuid string, objUuid string, body ProposalProtectedCallsRoundsSchedulePartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsRoundsSchedulePartialUpdateResponse, error)
 
 	// ProposalProtectedCallsRoundsSetWorkflowStepDueDateWithBodyWithResponse performs a POST /api/proposal-protected-calls/{uuid}/rounds/{obj_uuid}/set_workflow_step_due_date/ (the `ProposalProtectedCallsRoundsSetWorkflowStepDueDate` operationId) request,
 	// with any type of body and a specified content type.
@@ -540290,6 +541233,47 @@ func (r CallManagingOrganisationsAddUserResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r CallManagingOrganisationsAddUserResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type CallManagingOrganisationsDaysOffRetrieveResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *OrganisationDaysOff
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r CallManagingOrganisationsDaysOffRetrieveResponse) GetJSON200() *OrganisationDaysOff {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r CallManagingOrganisationsDaysOffRetrieveResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r CallManagingOrganisationsDaysOffRetrieveResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CallManagingOrganisationsDaysOffRetrieveResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CallManagingOrganisationsDaysOffRetrieveResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -636197,6 +637181,47 @@ func (r ProposalProtectedCallsRoundsAllocateInSubmissionOrderResponse) ContentTy
 	return ""
 }
 
+type ProposalProtectedCallsRoundsApplyScheduleResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ApplyRoundScheduleResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ProposalProtectedCallsRoundsApplyScheduleResponse) GetJSON200() *ApplyRoundScheduleResponse {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r ProposalProtectedCallsRoundsApplyScheduleResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ProposalProtectedCallsRoundsApplyScheduleResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ProposalProtectedCallsRoundsApplyScheduleResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ProposalProtectedCallsRoundsApplyScheduleResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type ProposalProtectedCallsRoundsCloseResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -636458,6 +637483,88 @@ func (r ProposalProtectedCallsRoundsRecordAdoptionResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r ProposalProtectedCallsRoundsRecordAdoptionResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ProposalProtectedCallsRoundsScheduleRetrieveResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *RoundSchedule
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ProposalProtectedCallsRoundsScheduleRetrieveResponse) GetJSON200() *RoundSchedule {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r ProposalProtectedCallsRoundsScheduleRetrieveResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ProposalProtectedCallsRoundsScheduleRetrieveResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ProposalProtectedCallsRoundsScheduleRetrieveResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ProposalProtectedCallsRoundsScheduleRetrieveResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ProposalProtectedCallsRoundsSchedulePartialUpdateResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *RoundSchedule
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ProposalProtectedCallsRoundsSchedulePartialUpdateResponse) GetJSON200() *RoundSchedule {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r ProposalProtectedCallsRoundsSchedulePartialUpdateResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ProposalProtectedCallsRoundsSchedulePartialUpdateResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ProposalProtectedCallsRoundsSchedulePartialUpdateResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ProposalProtectedCallsRoundsSchedulePartialUpdateResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -668265,6 +669372,21 @@ func (c *ClientWithResponses) CallManagingOrganisationsAddUserWithResponse(ctx c
 		return nil, err
 	}
 	return ParseCallManagingOrganisationsAddUserResponse(rsp)
+}
+
+// CallManagingOrganisationsDaysOffRetrieveWithResponse List the organization's days off
+//
+// The days the organization's working calendar does not work from start to end: its closures, the public holidays of its country and region less those it works, and, if asked, its weekend days. A call can add days of its own, which this list leaves out. For anyone who can see the organization.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/call-managing-organisations/{uuid}/days-off/ (the `CallManagingOrganisationsDaysOffRetrieve` operationId).
+func (c *ClientWithResponses) CallManagingOrganisationsDaysOffRetrieveWithResponse(ctx context.Context, uuid openapi_types.UUID, params *CallManagingOrganisationsDaysOffRetrieveParams, reqEditors ...RequestEditorFn) (*CallManagingOrganisationsDaysOffRetrieveResponse, error) {
+	rsp, err := c.CallManagingOrganisationsDaysOffRetrieve(ctx, uuid, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCallManagingOrganisationsDaysOffRetrieveResponse(rsp)
 }
 
 // CallManagingOrganisationsDeleteUserWithBodyWithResponse Revoke a role from a user
@@ -711943,6 +713065,19 @@ func (c *ClientWithResponses) ProposalProtectedCallsRoundsAllocateInSubmissionOr
 	return ParseProposalProtectedCallsRoundsAllocateInSubmissionOrderResponse(rsp)
 }
 
+// ProposalProtectedCallsRoundsApplyScheduleWithResponse performs a POST /api/proposal-protected-calls/{uuid}/rounds/{obj_uuid}/apply_schedule/ (the `ProposalProtectedCallsRoundsApplySchedule` operationId) request.
+//
+// Move the deadlines of proposals at the round's steps that the round's schedule would now set differently, after the working calendar changed; their reminders are sent again. Deadlines set by hand stay. Returns how many moved and the round's schedule.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) ProposalProtectedCallsRoundsApplyScheduleWithResponse(ctx context.Context, uuid string, objUuid string, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsRoundsApplyScheduleResponse, error) {
+	rsp, err := c.ProposalProtectedCallsRoundsApplySchedule(ctx, uuid, objUuid, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseProposalProtectedCallsRoundsApplyScheduleResponse(rsp)
+}
+
 // ProposalProtectedCallsRoundsCloseWithBodyWithResponse performs a POST /api/proposal-protected-calls/{uuid}/rounds/{obj_uuid}/close/ (the `ProposalProtectedCallsRoundsClose` operationId) request,
 // with any type of body and a specified content type.
 //
@@ -712078,6 +713213,45 @@ func (c *ClientWithResponses) ProposalProtectedCallsRoundsRecordAdoptionWithBody
 		return nil, err
 	}
 	return ParseProposalProtectedCallsRoundsRecordAdoptionResponse(rsp)
+}
+
+// ProposalProtectedCallsRoundsScheduleRetrieveWithResponse performs a GET /api/proposal-protected-calls/{uuid}/rounds/{obj_uuid}/schedule/ (the `ProposalProtectedCallsRoundsScheduleRetrieve` operationId) request.
+//
+// The round's step schedule: for every evaluation step its planned start and due date, where the date comes from (the round's fixed due date, the round's duration, or the call's duration), warnings, and the deadlines of proposals at the step the schedule would now set differently. Durations count on the working calendar of the call's managing organization. For those who configure the call, staff and support.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) ProposalProtectedCallsRoundsScheduleRetrieveWithResponse(ctx context.Context, uuid string, objUuid string, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsRoundsScheduleRetrieveResponse, error) {
+	rsp, err := c.ProposalProtectedCallsRoundsScheduleRetrieve(ctx, uuid, objUuid, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseProposalProtectedCallsRoundsScheduleRetrieveResponse(rsp)
+}
+
+// ProposalProtectedCallsRoundsSchedulePartialUpdateWithBodyWithResponse performs a PATCH /api/proposal-protected-calls/{uuid}/rounds/{obj_uuid}/schedule/ (the `ProposalProtectedCallsRoundsSchedulePartialUpdate` operationId) request,
+// with any type of body and a specified content type.
+//
+// Set a step's fixed due date or its duration in this round, or clear either (null) to fall back to the next source. Proposals at the step get the new deadline at once and their reminders are sent again; later steps take it into account when they start. Returns the round's schedule.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) ProposalProtectedCallsRoundsSchedulePartialUpdateWithBodyWithResponse(ctx context.Context, uuid string, objUuid string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsRoundsSchedulePartialUpdateResponse, error) {
+	rsp, err := c.ProposalProtectedCallsRoundsSchedulePartialUpdateWithBody(ctx, uuid, objUuid, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseProposalProtectedCallsRoundsSchedulePartialUpdateResponse(rsp)
+}
+
+// ProposalProtectedCallsRoundsSchedulePartialUpdateWithResponse performs a PATCH /api/proposal-protected-calls/{uuid}/rounds/{obj_uuid}/schedule/ (the `ProposalProtectedCallsRoundsSchedulePartialUpdate` operationId) request.
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Set a step's fixed due date or its duration in this round, or clear either (null) to fall back to the next source. Proposals at the step get the new deadline at once and their reminders are sent again; later steps take it into account when they start. Returns the round's schedule.
+func (c *ClientWithResponses) ProposalProtectedCallsRoundsSchedulePartialUpdateWithResponse(ctx context.Context, uuid string, objUuid string, body ProposalProtectedCallsRoundsSchedulePartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsRoundsSchedulePartialUpdateResponse, error) {
+	rsp, err := c.ProposalProtectedCallsRoundsSchedulePartialUpdate(ctx, uuid, objUuid, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseProposalProtectedCallsRoundsSchedulePartialUpdateResponse(rsp)
 }
 
 // ProposalProtectedCallsRoundsSetWorkflowStepDueDateWithBodyWithResponse performs a POST /api/proposal-protected-calls/{uuid}/rounds/{obj_uuid}/set_workflow_step_due_date/ (the `ProposalProtectedCallsRoundsSetWorkflowStepDueDate` operationId) request,
@@ -729953,6 +731127,32 @@ func ParseCallManagingOrganisationsAddUserResponse(rsp *http.Response) (*CallMan
 
 	case rsp.StatusCode == 400:
 		break // No content-type
+
+	}
+
+	return response, nil
+}
+
+// ParseCallManagingOrganisationsDaysOffRetrieveResponse parses an HTTP response from a CallManagingOrganisationsDaysOffRetrieveWithResponse call
+func ParseCallManagingOrganisationsDaysOffRetrieveResponse(rsp *http.Response) (*CallManagingOrganisationsDaysOffRetrieveResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CallManagingOrganisationsDaysOffRetrieveResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest OrganisationDaysOff
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
 
 	}
 
@@ -791147,6 +792347,32 @@ func ParseProposalProtectedCallsRoundsAllocateInSubmissionOrderResponse(rsp *htt
 	return response, nil
 }
 
+// ParseProposalProtectedCallsRoundsApplyScheduleResponse parses an HTTP response from a ProposalProtectedCallsRoundsApplyScheduleWithResponse call
+func ParseProposalProtectedCallsRoundsApplyScheduleResponse(rsp *http.Response) (*ProposalProtectedCallsRoundsApplyScheduleResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ProposalProtectedCallsRoundsApplyScheduleResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ApplyRoundScheduleResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseProposalProtectedCallsRoundsCloseResponse parses an HTTP response from a ProposalProtectedCallsRoundsCloseWithResponse call
 func ParseProposalProtectedCallsRoundsCloseResponse(rsp *http.Response) (*ProposalProtectedCallsRoundsCloseResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -791314,6 +792540,58 @@ func ParseProposalProtectedCallsRoundsRecordAdoptionResponse(rsp *http.Response)
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest ProtectedRound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseProposalProtectedCallsRoundsScheduleRetrieveResponse parses an HTTP response from a ProposalProtectedCallsRoundsScheduleRetrieveWithResponse call
+func ParseProposalProtectedCallsRoundsScheduleRetrieveResponse(rsp *http.Response) (*ProposalProtectedCallsRoundsScheduleRetrieveResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ProposalProtectedCallsRoundsScheduleRetrieveResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest RoundSchedule
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseProposalProtectedCallsRoundsSchedulePartialUpdateResponse parses an HTTP response from a ProposalProtectedCallsRoundsSchedulePartialUpdateWithResponse call
+func ParseProposalProtectedCallsRoundsSchedulePartialUpdateResponse(rsp *http.Response) (*ProposalProtectedCallsRoundsSchedulePartialUpdateResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ProposalProtectedCallsRoundsSchedulePartialUpdateResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest RoundSchedule
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
