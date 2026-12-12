@@ -21748,6 +21748,7 @@ const (
 	ProtectedCallFieldEnumCoiDeclarationText                  ProtectedCallFieldEnum = "coi_declaration_text"
 	ProtectedCallFieldEnumComplianceChecklist                 ProtectedCallFieldEnum = "compliance_checklist"
 	ProtectedCallFieldEnumComplianceChecklistName             ProtectedCallFieldEnum = "compliance_checklist_name"
+	ProtectedCallFieldEnumComplianceChecklistShared           ProtectedCallFieldEnum = "compliance_checklist_shared"
 	ProtectedCallFieldEnumComponentRules                      ProtectedCallFieldEnum = "component_rules"
 	ProtectedCallFieldEnumCreated                             ProtectedCallFieldEnum = "created"
 	ProtectedCallFieldEnumCreatedBy                           ProtectedCallFieldEnum = "created_by"
@@ -21841,6 +21842,8 @@ func (e ProtectedCallFieldEnum) Valid() bool {
 	case ProtectedCallFieldEnumComplianceChecklist:
 		return true
 	case ProtectedCallFieldEnumComplianceChecklistName:
+		return true
+	case ProtectedCallFieldEnumComplianceChecklistShared:
 		return true
 	case ProtectedCallFieldEnumComponentRules:
 		return true
@@ -38559,6 +38562,22 @@ type ConfirmEmailRequestRequest struct {
 	Code string `json:"code"`
 }
 
+// ConflictCheck defines model for ConflictCheck.
+type ConflictCheck struct {
+	// Applicants The applicant team, with only the attributes the call shows its evaluators.
+	Applicants         []ConflictCheckApplicant `json:"applicants"`
+	ProjectSummary     string                   `json:"project_summary"`
+	ProposalName       string                   `json:"proposal_name"`
+	RequestedOfferings []string                 `json:"requested_offerings"`
+}
+
+// ConflictCheckApplicant defines model for ConflictCheckApplicant.
+type ConflictCheckApplicant struct {
+	Affiliations *map[string]interface{} `json:"affiliations,omitempty"`
+	FullName     *string                 `json:"full_name,omitempty"`
+	Organization *string                 `json:"organization,omitempty"`
+}
+
 // ConflictOfInterest defines model for ConflictOfInterest.
 type ConflictOfInterest struct {
 	Call                        *string             `json:"call,omitempty"`
@@ -38600,6 +38619,7 @@ type ConflictOfInterest struct {
 	Status          *ConflictOfInterestStatusEnum `json:"status,omitempty"`
 	StatusDisplay   *string                       `json:"status_display,omitempty"`
 	Url             *string                       `json:"url,omitempty"`
+	UserUuid        *openapi_types.UUID           `json:"user_uuid,omitempty"`
 	Uuid            *openapi_types.UUID           `json:"uuid,omitempty"`
 }
 
@@ -64839,8 +64859,11 @@ type ProposalRoleAssignment struct {
 	CoiDeclarationOnly      *bool               `json:"coi_declaration_only,omitempty"`
 
 	// CoiDeclarationText The conflict-of-interest declaration the holder confirms: as confirmed once they did, else as worded now. Empty for the platform's standard declaration, or when none is asked for.
-	CoiDeclarationText *string    `json:"coi_declaration_text,omitempty"`
-	Created            *time.Time `json:"created,omitempty"`
+	CoiDeclarationText *string `json:"coi_declaration_text,omitempty"`
+
+	// ConflictCheck While the holder is yet to confirm having no conflict of interest: what they read to decide, before the proposal opens to them. Null otherwise.
+	ConflictCheck *ConflictCheck `json:"conflict_check,omitempty"`
+	Created       *time.Time     `json:"created,omitempty"`
 
 	// HasStandingConflict A conflict of interest is recorded between the holder and the proposal and not dismissed or waived: the role gives no access meanwhile.
 	HasStandingConflict *bool               `json:"has_standing_conflict,omitempty"`
@@ -65178,6 +65201,9 @@ type ProtectedCall struct {
 	// ComplianceChecklist Compliance checklist that proposals must complete before submission
 	ComplianceChecklist     *openapi_types.UUID `json:"compliance_checklist,omitempty"`
 	ComplianceChecklistName *string             `json:"compliance_checklist_name,omitempty"`
+
+	// ComplianceChecklistShared Whether the application form is shared: not the call's own, or used by another call too. Only staff edit a shared form. Null without a form.
+	ComplianceChecklistShared *bool `json:"compliance_checklist_shared,omitempty"`
 
 	// ComponentRules What a proposal may request of each component of the call's accepted offerings, in the component's unit and per its limit period.
 	ComponentRules *[]CallOfferingComponentBounds `json:"component_rules,omitempty"`
@@ -69382,6 +69408,17 @@ type ReplicationStats struct {
 
 	// WalBytes Write-ahead log size in bytes
 	WalBytes *int `json:"wal_bytes,omitempty"`
+}
+
+// ReportConflictRequest defines model for ReportConflictRequest.
+type ReportConflictRequest struct {
+	CoiType CoiTypeEnum `json:"coi_type"`
+
+	// Description What the conflict is, for the call's managers.
+	Description string `json:"description"`
+
+	// Severity If omitted, the call's COI type handling decides it.
+	Severity *COISeverityLevel `json:"severity,omitempty"`
 }
 
 // ReportSection defines model for ReportSection.
@@ -104508,6 +104545,9 @@ type ProposalProtectedCallsCountParams struct {
 
 // ProposalProtectedCallsAvailableComplianceChecklistsListParams defines parameters for ProposalProtectedCallsAvailableComplianceChecklistsList.
 type ProposalProtectedCallsAvailableComplianceChecklistsListParams struct {
+	// CallUuid The call the form is picked for: its own forms are listed, other calls' own forms are not. Without it, the own forms of the calls the caller configures are listed.
+	CallUuid *openapi_types.UUID `form:"call_uuid,omitempty" json:"call_uuid,omitempty"`
+
 	// ChecklistType Filter by checklist type (default: proposal_compliance)
 	ChecklistType   *string `form:"checklist_type,omitempty" json:"checklist_type,omitempty"`
 	Customer        *string `form:"customer,omitempty" json:"customer,omitempty"`
@@ -104543,6 +104583,9 @@ type ProposalProtectedCallsAvailableComplianceChecklistsListParams struct {
 
 // ProposalProtectedCallsAvailableComplianceChecklistsCountParams defines parameters for ProposalProtectedCallsAvailableComplianceChecklistsCount.
 type ProposalProtectedCallsAvailableComplianceChecklistsCountParams struct {
+	// CallUuid The call the form is picked for: its own forms are listed, other calls' own forms are not. Without it, the own forms of the calls the caller configures are listed.
+	CallUuid *openapi_types.UUID `form:"call_uuid,omitempty" json:"call_uuid,omitempty"`
+
 	// ChecklistType Filter by checklist type (default: proposal_compliance)
 	ChecklistType   *string `form:"checklist_type,omitempty" json:"checklist_type,omitempty"`
 	Customer        *string `form:"customer,omitempty" json:"customer,omitempty"`
@@ -104578,8 +104621,10 @@ type ProposalProtectedCallsAvailableComplianceChecklistsCountParams struct {
 
 // ProposalProtectedCallsStepChecklistsListParams defines parameters for ProposalProtectedCallsStepChecklistsList.
 type ProposalProtectedCallsStepChecklistsListParams struct {
-	Customer        *string `form:"customer,omitempty" json:"customer,omitempty"`
-	CustomerKeyword *string `form:"customer_keyword,omitempty" json:"customer_keyword,omitempty"`
+	// CallUuid The call the form is picked for: its own forms are listed, other calls' own forms are not. Without it, the own forms of the calls the caller configures are listed.
+	CallUuid        *openapi_types.UUID `form:"call_uuid,omitempty" json:"call_uuid,omitempty"`
+	Customer        *string             `form:"customer,omitempty" json:"customer,omitempty"`
+	CustomerKeyword *string             `form:"customer_keyword,omitempty" json:"customer_keyword,omitempty"`
 
 	// CustomerUuid Only the forms a call of this organization can use: the shared ones and the organization's own.
 	CustomerUuid   *openapi_types.UUID `form:"customer_uuid,omitempty" json:"customer_uuid,omitempty"`
@@ -104611,8 +104656,10 @@ type ProposalProtectedCallsStepChecklistsListParams struct {
 
 // ProposalProtectedCallsStepChecklistsCountParams defines parameters for ProposalProtectedCallsStepChecklistsCount.
 type ProposalProtectedCallsStepChecklistsCountParams struct {
-	Customer        *string `form:"customer,omitempty" json:"customer,omitempty"`
-	CustomerKeyword *string `form:"customer_keyword,omitempty" json:"customer_keyword,omitempty"`
+	// CallUuid The call the form is picked for: its own forms are listed, other calls' own forms are not. Without it, the own forms of the calls the caller configures are listed.
+	CallUuid        *openapi_types.UUID `form:"call_uuid,omitempty" json:"call_uuid,omitempty"`
+	Customer        *string             `form:"customer,omitempty" json:"customer,omitempty"`
+	CustomerKeyword *string             `form:"customer_keyword,omitempty" json:"customer_keyword,omitempty"`
 
 	// CustomerUuid Only the forms a call of this organization can use: the shared ones and the organization's own.
 	CustomerUuid   *openapi_types.UUID `form:"customer_uuid,omitempty" json:"customer_uuid,omitempty"`
@@ -113645,6 +113692,9 @@ type ProposalReviewsRejectJSONRequestBody = ReviewRejectRequest
 
 // ProposalReviewsSubmitJSONRequestBody defines body for ProposalReviewsSubmit for application/json ContentType.
 type ProposalReviewsSubmitJSONRequestBody = ReviewSubmitRequest
+
+// ProposalRoleAssignmentsReportConflictJSONRequestBody defines body for ProposalRoleAssignmentsReportConflict for application/json ContentType.
+type ProposalRoleAssignmentsReportConflictJSONRequestBody = ReportConflictRequest
 
 // ProposalStepDiscussionsOpenJSONRequestBody defines body for ProposalStepDiscussionsOpen for application/json ContentType.
 type ProposalStepDiscussionsOpenJSONRequestBody = OpenStepDiscussionRequest
@@ -158666,6 +158716,18 @@ type ClientInterface interface {
 	//
 	// Confirm having no conflict of interest with the proposal, as the holder of the role. Required by some calls before the proposal opens to its evaluators; refused while a conflict is on record.
 	ProposalRoleAssignmentsConfirmNoConflict(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ProposalRoleAssignmentsReportConflictWithBody performs a POST /api/proposal-role-assignments/{uuid}/report_conflict/ (the `ProposalRoleAssignmentsReportConflict` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Report a conflict of interest with the proposal, as the holder of the role, before or after confirming having none. The role gives no access from then on, and the call's managers are told: recusing the holder revokes it, dismissing or waiving the conflict gives it back.
+	ProposalRoleAssignmentsReportConflictWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ProposalRoleAssignmentsReportConflict performs a POST /api/proposal-role-assignments/{uuid}/report_conflict/ (the `ProposalRoleAssignmentsReportConflict` operationId) request.
+	// Takes a body of the `application/json` content type.
+	//
+	// Report a conflict of interest with the proposal, as the holder of the role, before or after confirming having none. The role gives no access from then on, and the call's managers are told: recusing the holder revokes it, dismissing or waiving the conflict gives it back.
+	ProposalRoleAssignmentsReportConflict(ctx context.Context, uuid openapi_types.UUID, body ProposalRoleAssignmentsReportConflictJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ProposalStepDiscussionsList performs a GET /api/proposal-step-discussions/ (the `ProposalStepDiscussionsList` operationId) request.
 	ProposalStepDiscussionsList(ctx context.Context, params *ProposalStepDiscussionsListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -222463,6 +222525,38 @@ func (c *Client) ProposalRoleAssignmentsRetrieve(ctx context.Context, uuid opena
 // Confirm having no conflict of interest with the proposal, as the holder of the role. Required by some calls before the proposal opens to its evaluators; refused while a conflict is on record.
 func (c *Client) ProposalRoleAssignmentsConfirmNoConflict(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewProposalRoleAssignmentsConfirmNoConflictRequest(c.Server, uuid)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ProposalRoleAssignmentsReportConflictWithBody performs a POST /api/proposal-role-assignments/{uuid}/report_conflict/ (the `ProposalRoleAssignmentsReportConflict` operationId) request,
+// with any type of body and a specified content type.
+//
+// Report a conflict of interest with the proposal, as the holder of the role, before or after confirming having none. The role gives no access from then on, and the call's managers are told: recusing the holder revokes it, dismissing or waiving the conflict gives it back.
+func (c *Client) ProposalRoleAssignmentsReportConflictWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewProposalRoleAssignmentsReportConflictRequestWithBody(c.Server, uuid, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ProposalRoleAssignmentsReportConflict performs a POST /api/proposal-role-assignments/{uuid}/report_conflict/ (the `ProposalRoleAssignmentsReportConflict` operationId) request.
+// Takes a body of the `application/json` content type.
+//
+// Report a conflict of interest with the proposal, as the holder of the role, before or after confirming having none. The role gives no access from then on, and the call's managers are told: recusing the holder revokes it, dismissing or waiving the conflict gives it back.
+func (c *Client) ProposalRoleAssignmentsReportConflict(ctx context.Context, uuid openapi_types.UUID, body ProposalRoleAssignmentsReportConflictJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewProposalRoleAssignmentsReportConflictRequest(c.Server, uuid, body)
 	if err != nil {
 		return nil, err
 	}
@@ -439932,6 +440026,18 @@ func NewProposalProtectedCallsAvailableComplianceChecklistsListRequest(server st
 		// per the OpenAPI spec (e.g. "color=blue,black,brown").
 		var rawQueryFragments []string
 
+		if params.CallUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "call_uuid", *params.CallUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.ChecklistType != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "checklist_type", *params.ChecklistType, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
@@ -440149,6 +440255,18 @@ func NewProposalProtectedCallsAvailableComplianceChecklistsCountRequest(server s
 		// styled parameters, preserving literal commas as delimiters
 		// per the OpenAPI spec (e.g. "color=blue,black,brown").
 		var rawQueryFragments []string
+
+		if params.CallUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "call_uuid", *params.CallUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
 
 		if params.ChecklistType != nil {
 
@@ -440435,6 +440553,18 @@ func NewProposalProtectedCallsStepChecklistsListRequest(server string, params *P
 		// per the OpenAPI spec (e.g. "color=blue,black,brown").
 		var rawQueryFragments []string
 
+		if params.CallUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "call_uuid", *params.CallUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.Customer != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "customer", *params.Customer, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uri"}); err != nil {
@@ -440644,6 +440774,18 @@ func NewProposalProtectedCallsStepChecklistsCountRequest(server string, params *
 		// styled parameters, preserving literal commas as delimiters
 		// per the OpenAPI spec (e.g. "color=blue,black,brown").
 		var rawQueryFragments []string
+
+		if params.CallUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "call_uuid", *params.CallUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
 
 		if params.Customer != nil {
 
@@ -454686,6 +454828,53 @@ func NewProposalRoleAssignmentsConfirmNoConflictRequest(server string, uuid open
 	if err != nil {
 		return nil, err
 	}
+
+	return req, nil
+}
+
+// NewProposalRoleAssignmentsReportConflictRequest calls the generic ProposalRoleAssignmentsReportConflict builder with application/json body
+func NewProposalRoleAssignmentsReportConflictRequest(server string, uuid openapi_types.UUID, body ProposalRoleAssignmentsReportConflictJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewProposalRoleAssignmentsReportConflictRequestWithBody(server, uuid, "application/json", bodyReader)
+}
+
+// NewProposalRoleAssignmentsReportConflictRequestWithBody constructs an http.Request for the ProposalRoleAssignmentsReportConflict method, with any body, and a specified content type
+func NewProposalRoleAssignmentsReportConflictRequestWithBody(server string, uuid openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/proposal-role-assignments/%s/report_conflict/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
 
 	return req, nil
 }
@@ -526465,6 +526654,20 @@ type ClientWithResponsesInterface interface {
 	//
 	// Returns a wrapper object for the known response body format(s).
 	ProposalRoleAssignmentsConfirmNoConflictWithResponse(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*ProposalRoleAssignmentsConfirmNoConflictResponse, error)
+
+	// ProposalRoleAssignmentsReportConflictWithBodyWithResponse performs a POST /api/proposal-role-assignments/{uuid}/report_conflict/ (the `ProposalRoleAssignmentsReportConflict` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Report a conflict of interest with the proposal, as the holder of the role, before or after confirming having none. The role gives no access from then on, and the call's managers are told: recusing the holder revokes it, dismissing or waiving the conflict gives it back.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	ProposalRoleAssignmentsReportConflictWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ProposalRoleAssignmentsReportConflictResponse, error)
+
+	// ProposalRoleAssignmentsReportConflictWithResponse performs a POST /api/proposal-role-assignments/{uuid}/report_conflict/ (the `ProposalRoleAssignmentsReportConflict` operationId) request.
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Report a conflict of interest with the proposal, as the holder of the role, before or after confirming having none. The role gives no access from then on, and the call's managers are told: recusing the holder revokes it, dismissing or waiving the conflict gives it back.
+	ProposalRoleAssignmentsReportConflictWithResponse(ctx context.Context, uuid openapi_types.UUID, body ProposalRoleAssignmentsReportConflictJSONRequestBody, reqEditors ...RequestEditorFn) (*ProposalRoleAssignmentsReportConflictResponse, error)
 
 	// ProposalStepDiscussionsListWithResponse performs a GET /api/proposal-step-discussions/ (the `ProposalStepDiscussionsList` operationId) request.
 	//
@@ -641604,6 +641807,47 @@ func (r ProposalRoleAssignmentsConfirmNoConflictResponse) ContentType() string {
 	return ""
 }
 
+type ProposalRoleAssignmentsReportConflictResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ProposalRoleAssignment
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ProposalRoleAssignmentsReportConflictResponse) GetJSON200() *ProposalRoleAssignment {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r ProposalRoleAssignmentsReportConflictResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ProposalRoleAssignmentsReportConflictResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ProposalRoleAssignmentsReportConflictResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ProposalRoleAssignmentsReportConflictResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 // ProposalStepDiscussionsListResponse200Headers the declared response headers of an HTTP 200 response for ProposalStepDiscussionsList
 type ProposalStepDiscussionsListResponse200Headers struct {
 	XResultCount *int
@@ -715739,6 +715983,32 @@ func (c *ClientWithResponses) ProposalRoleAssignmentsConfirmNoConflictWithRespon
 		return nil, err
 	}
 	return ParseProposalRoleAssignmentsConfirmNoConflictResponse(rsp)
+}
+
+// ProposalRoleAssignmentsReportConflictWithBodyWithResponse performs a POST /api/proposal-role-assignments/{uuid}/report_conflict/ (the `ProposalRoleAssignmentsReportConflict` operationId) request,
+// with any type of body and a specified content type.
+//
+// Report a conflict of interest with the proposal, as the holder of the role, before or after confirming having none. The role gives no access from then on, and the call's managers are told: recusing the holder revokes it, dismissing or waiving the conflict gives it back.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) ProposalRoleAssignmentsReportConflictWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ProposalRoleAssignmentsReportConflictResponse, error) {
+	rsp, err := c.ProposalRoleAssignmentsReportConflictWithBody(ctx, uuid, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseProposalRoleAssignmentsReportConflictResponse(rsp)
+}
+
+// ProposalRoleAssignmentsReportConflictWithResponse performs a POST /api/proposal-role-assignments/{uuid}/report_conflict/ (the `ProposalRoleAssignmentsReportConflict` operationId) request.
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Report a conflict of interest with the proposal, as the holder of the role, before or after confirming having none. The role gives no access from then on, and the call's managers are told: recusing the holder revokes it, dismissing or waiving the conflict gives it back.
+func (c *ClientWithResponses) ProposalRoleAssignmentsReportConflictWithResponse(ctx context.Context, uuid openapi_types.UUID, body ProposalRoleAssignmentsReportConflictJSONRequestBody, reqEditors ...RequestEditorFn) (*ProposalRoleAssignmentsReportConflictResponse, error) {
+	rsp, err := c.ProposalRoleAssignmentsReportConflict(ctx, uuid, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseProposalRoleAssignmentsReportConflictResponse(rsp)
 }
 
 // ProposalStepDiscussionsListWithResponse performs a GET /api/proposal-step-discussions/ (the `ProposalStepDiscussionsList` operationId) request.
@@ -795981,6 +796251,32 @@ func ParseProposalRoleAssignmentsConfirmNoConflictResponse(rsp *http.Response) (
 	}
 
 	response := &ProposalRoleAssignmentsConfirmNoConflictResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ProposalRoleAssignment
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseProposalRoleAssignmentsReportConflictResponse parses an HTTP response from a ProposalRoleAssignmentsReportConflictWithResponse call
+func ParseProposalRoleAssignmentsReportConflictResponse(rsp *http.Response) (*ProposalRoleAssignmentsReportConflictResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ProposalRoleAssignmentsReportConflictResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
 	}
