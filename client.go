@@ -43464,9 +43464,12 @@ type DuplicateCallRequestRequest struct {
 	CopyAssignmentConfiguration   *bool `json:"copy_assignment_configuration,omitempty"`
 
 	// CopyBudgets Copy the resource pools. Needs copy_offerings, which copies the component rules they are set on; a round's pool is copied only with copy_rounds, onto the copied round.
-	CopyBudgets               *bool  `json:"copy_budgets,omitempty"`
-	CopyCoiConfiguration      *bool  `json:"copy_coi_configuration,omitempty"`
-	CopyDocuments             *bool  `json:"copy_documents,omitempty"`
+	CopyBudgets          *bool `json:"copy_budgets,omitempty"`
+	CopyCoiConfiguration *bool `json:"copy_coi_configuration,omitempty"`
+	CopyDocuments        *bool `json:"copy_documents,omitempty"`
+
+	// CopyForms Give the new call its own copies of its forms instead of sharing the source call's: the application form, and the workflow step forms when copy_workflow_steps is set. A form used by several steps is copied once. Answers are not copied.
+	CopyForms                 *bool  `json:"copy_forms,omitempty"`
 	CopyMatchingConfiguration *bool  `json:"copy_matching_configuration,omitempty"`
 	CopyOfferings             *bool  `json:"copy_offerings,omitempty"`
 	CopyProposalFieldConfig   *bool  `json:"copy_proposal_field_config,omitempty"`
@@ -138291,6 +138294,11 @@ type ClientInterface interface {
 	// Takes a body of the `application/json` content type.
 	ChecklistsAdminQuestionsUpdate(ctx context.Context, uuid openapi_types.UUID, body ChecklistsAdminQuestionsUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// ChecklistsAdminQuestionsDuplicate performs a POST /api/checklists-admin-questions/{uuid}/duplicate/ (the `ChecklistsAdminQuestionsDuplicate` operationId) request.
+	//
+	// Copy the question right after it in its checklist, as '<text> (copy)', with its options and its own conditions; a repeating group is copied with its questions. Conditions of other questions on it are not copied.
+	ChecklistsAdminQuestionsDuplicate(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// ChecklistsAdminList performs a GET /api/checklists-admin/ (the `ChecklistsAdminList` operationId) request.
 	ChecklistsAdminList(ctx context.Context, params *ChecklistsAdminListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -138328,6 +138336,11 @@ type ClientInterface interface {
 	// ChecklistsAdminUpdate performs a PUT /api/checklists-admin/{uuid}/ (the `ChecklistsAdminUpdate` operationId) request.
 	// Takes a body of the `application/json` content type.
 	ChecklistsAdminUpdate(ctx context.Context, uuid openapi_types.UUID, body ChecklistsAdminUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ChecklistsAdminDuplicate performs a POST /api/checklists-admin/{uuid}/duplicate/ (the `ChecklistsAdminDuplicate` operationId) request.
+	//
+	// Copy the checklist, with its questions, their options and their conditions, as '<name> (copy)'. Answers are not copied.
+	ChecklistsAdminDuplicate(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ChecklistsAdminChecklistQuestions performs a GET /api/checklists-admin/{uuid}/questions/ (the `ChecklistsAdminChecklistQuestions` operationId) request.
 	//
@@ -157485,13 +157498,13 @@ type ClientInterface interface {
 	// ProposalProtectedCallsDuplicateWithBody performs a POST /api/proposal-protected-calls/{uuid}/duplicate/ (the `ProposalProtectedCallsDuplicate` operationId) request,
 	// with any type of body and a specified content type.
 	//
-	// Duplicate a call. The new call inherits the source call's configuration (offerings, rounds, workflow steps, resource templates, role mappings, documents, and COI/matching/assignment/applicant-visibility settings) and starts in draft state. Proposals, reviews, team permissions, and reviewer-pool memberships are not copied.
+	// Duplicate a call. The new call inherits the source call's configuration (offerings, rounds, workflow steps, resource templates, role mappings, documents, and COI/matching/assignment/applicant-visibility settings) and starts in draft state. Proposals, reviews, team permissions, and reviewer-pool memberships are not copied. The new call uses the source call's forms, or its own copies of them with copy_forms.
 	ProposalProtectedCallsDuplicateWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ProposalProtectedCallsDuplicate performs a POST /api/proposal-protected-calls/{uuid}/duplicate/ (the `ProposalProtectedCallsDuplicate` operationId) request.
 	// Takes a body of the `application/json` content type.
 	//
-	// Duplicate a call. The new call inherits the source call's configuration (offerings, rounds, workflow steps, resource templates, role mappings, documents, and COI/matching/assignment/applicant-visibility settings) and starts in draft state. Proposals, reviews, team permissions, and reviewer-pool memberships are not copied.
+	// Duplicate a call. The new call inherits the source call's configuration (offerings, rounds, workflow steps, resource templates, role mappings, documents, and COI/matching/assignment/applicant-visibility settings) and starts in draft state. Proposals, reviews, team permissions, and reviewer-pool memberships are not copied. The new call uses the source call's forms, or its own copies of them with copy_forms.
 	ProposalProtectedCallsDuplicate(ctx context.Context, uuid openapi_types.UUID, body ProposalProtectedCallsDuplicateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ProposalProtectedCallsExportEvaluations performs a GET /api/proposal-protected-calls/{uuid}/export-evaluations/ (the `ProposalProtectedCallsExportEvaluations` operationId) request.
@@ -170504,6 +170517,21 @@ func (c *Client) ChecklistsAdminQuestionsUpdate(ctx context.Context, uuid openap
 	return c.Client.Do(req)
 }
 
+// ChecklistsAdminQuestionsDuplicate performs a POST /api/checklists-admin-questions/{uuid}/duplicate/ (the `ChecklistsAdminQuestionsDuplicate` operationId) request.
+//
+// Copy the question right after it in its checklist, as '<text> (copy)', with its options and its own conditions; a repeating group is copied with its questions. Conditions of other questions on it are not copied.
+func (c *Client) ChecklistsAdminQuestionsDuplicate(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewChecklistsAdminQuestionsDuplicateRequest(c.Server, uuid)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // ChecklistsAdminList performs a GET /api/checklists-admin/ (the `ChecklistsAdminList` operationId) request.
 func (c *Client) ChecklistsAdminList(ctx context.Context, params *ChecklistsAdminListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewChecklistsAdminListRequest(c.Server, params)
@@ -170632,6 +170660,21 @@ func (c *Client) ChecklistsAdminUpdateWithBody(ctx context.Context, uuid openapi
 // Takes a body of the `application/json` content type.
 func (c *Client) ChecklistsAdminUpdate(ctx context.Context, uuid openapi_types.UUID, body ChecklistsAdminUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewChecklistsAdminUpdateRequest(c.Server, uuid, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ChecklistsAdminDuplicate performs a POST /api/checklists-admin/{uuid}/duplicate/ (the `ChecklistsAdminDuplicate` operationId) request.
+//
+// Copy the checklist, with its questions, their options and their conditions, as '<name> (copy)'. Answers are not copied.
+func (c *Client) ChecklistsAdminDuplicate(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewChecklistsAdminDuplicateRequest(c.Server, uuid)
 	if err != nil {
 		return nil, err
 	}
@@ -219051,7 +219094,7 @@ func (c *Client) ProposalProtectedCallsDetectConflicts(ctx context.Context, uuid
 // ProposalProtectedCallsDuplicateWithBody performs a POST /api/proposal-protected-calls/{uuid}/duplicate/ (the `ProposalProtectedCallsDuplicate` operationId) request,
 // with any type of body and a specified content type.
 //
-// Duplicate a call. The new call inherits the source call's configuration (offerings, rounds, workflow steps, resource templates, role mappings, documents, and COI/matching/assignment/applicant-visibility settings) and starts in draft state. Proposals, reviews, team permissions, and reviewer-pool memberships are not copied.
+// Duplicate a call. The new call inherits the source call's configuration (offerings, rounds, workflow steps, resource templates, role mappings, documents, and COI/matching/assignment/applicant-visibility settings) and starts in draft state. Proposals, reviews, team permissions, and reviewer-pool memberships are not copied. The new call uses the source call's forms, or its own copies of them with copy_forms.
 func (c *Client) ProposalProtectedCallsDuplicateWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewProposalProtectedCallsDuplicateRequestWithBody(c.Server, uuid, contentType, body)
 	if err != nil {
@@ -219067,7 +219110,7 @@ func (c *Client) ProposalProtectedCallsDuplicateWithBody(ctx context.Context, uu
 // ProposalProtectedCallsDuplicate performs a POST /api/proposal-protected-calls/{uuid}/duplicate/ (the `ProposalProtectedCallsDuplicate` operationId) request.
 // Takes a body of the `application/json` content type.
 //
-// Duplicate a call. The new call inherits the source call's configuration (offerings, rounds, workflow steps, resource templates, role mappings, documents, and COI/matching/assignment/applicant-visibility settings) and starts in draft state. Proposals, reviews, team permissions, and reviewer-pool memberships are not copied.
+// Duplicate a call. The new call inherits the source call's configuration (offerings, rounds, workflow steps, resource templates, role mappings, documents, and COI/matching/assignment/applicant-visibility settings) and starts in draft state. Proposals, reviews, team permissions, and reviewer-pool memberships are not copied. The new call uses the source call's forms, or its own copies of them with copy_forms.
 func (c *Client) ProposalProtectedCallsDuplicate(ctx context.Context, uuid openapi_types.UUID, body ProposalProtectedCallsDuplicateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewProposalProtectedCallsDuplicateRequest(c.Server, uuid, body)
 	if err != nil {
@@ -260612,6 +260655,40 @@ func NewChecklistsAdminQuestionsUpdateRequestWithBody(server string, uuid openap
 	return req, nil
 }
 
+// NewChecklistsAdminQuestionsDuplicateRequest constructs an http.Request for the ChecklistsAdminQuestionsDuplicate method
+func NewChecklistsAdminQuestionsDuplicateRequest(server string, uuid openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/checklists-admin-questions/%s/duplicate/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewChecklistsAdminListRequest constructs an http.Request for the ChecklistsAdminList method
 func NewChecklistsAdminListRequest(server string, params *ChecklistsAdminListParams) (*http.Request, error) {
 	var err error
@@ -261062,6 +261139,40 @@ func NewChecklistsAdminUpdateRequestWithBody(server string, uuid openapi_types.U
 	}
 
 	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewChecklistsAdminDuplicateRequest constructs an http.Request for the ChecklistsAdminDuplicate method
+func NewChecklistsAdminDuplicateRequest(server string, uuid openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/checklists-admin/%s/duplicate/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
 
 	return req, nil
 }
@@ -502148,6 +502259,13 @@ type ClientWithResponsesInterface interface {
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	ChecklistsAdminQuestionsUpdateWithResponse(ctx context.Context, uuid openapi_types.UUID, body ChecklistsAdminQuestionsUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*ChecklistsAdminQuestionsUpdateResponse, error)
 
+	// ChecklistsAdminQuestionsDuplicateWithResponse performs a POST /api/checklists-admin-questions/{uuid}/duplicate/ (the `ChecklistsAdminQuestionsDuplicate` operationId) request.
+	//
+	// Copy the question right after it in its checklist, as '<text> (copy)', with its options and its own conditions; a repeating group is copied with its questions. Conditions of other questions on it are not copied.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	ChecklistsAdminQuestionsDuplicateWithResponse(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*ChecklistsAdminQuestionsDuplicateResponse, error)
+
 	// ChecklistsAdminListWithResponse performs a GET /api/checklists-admin/ (the `ChecklistsAdminList` operationId) request.
 	//
 	// Returns a wrapper object for the known response body format(s).
@@ -502199,6 +502317,13 @@ type ClientWithResponsesInterface interface {
 	// ChecklistsAdminUpdateWithResponse performs a PUT /api/checklists-admin/{uuid}/ (the `ChecklistsAdminUpdate` operationId) request.
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	ChecklistsAdminUpdateWithResponse(ctx context.Context, uuid openapi_types.UUID, body ChecklistsAdminUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*ChecklistsAdminUpdateResponse, error)
+
+	// ChecklistsAdminDuplicateWithResponse performs a POST /api/checklists-admin/{uuid}/duplicate/ (the `ChecklistsAdminDuplicate` operationId) request.
+	//
+	// Copy the checklist, with its questions, their options and their conditions, as '<name> (copy)'. Answers are not copied.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	ChecklistsAdminDuplicateWithResponse(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*ChecklistsAdminDuplicateResponse, error)
 
 	// ChecklistsAdminChecklistQuestionsWithResponse performs a GET /api/checklists-admin/{uuid}/questions/ (the `ChecklistsAdminChecklistQuestions` operationId) request.
 	//
@@ -524868,7 +524993,7 @@ type ClientWithResponsesInterface interface {
 	// ProposalProtectedCallsDuplicateWithBodyWithResponse performs a POST /api/proposal-protected-calls/{uuid}/duplicate/ (the `ProposalProtectedCallsDuplicate` operationId) request,
 	// with any type of body and a specified content type.
 	//
-	// Duplicate a call. The new call inherits the source call's configuration (offerings, rounds, workflow steps, resource templates, role mappings, documents, and COI/matching/assignment/applicant-visibility settings) and starts in draft state. Proposals, reviews, team permissions, and reviewer-pool memberships are not copied.
+	// Duplicate a call. The new call inherits the source call's configuration (offerings, rounds, workflow steps, resource templates, role mappings, documents, and COI/matching/assignment/applicant-visibility settings) and starts in draft state. Proposals, reviews, team permissions, and reviewer-pool memberships are not copied. The new call uses the source call's forms, or its own copies of them with copy_forms.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	ProposalProtectedCallsDuplicateWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsDuplicateResponse, error)
@@ -524876,7 +525001,7 @@ type ClientWithResponsesInterface interface {
 	// ProposalProtectedCallsDuplicateWithResponse performs a POST /api/proposal-protected-calls/{uuid}/duplicate/ (the `ProposalProtectedCallsDuplicate` operationId) request.
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
-	// Duplicate a call. The new call inherits the source call's configuration (offerings, rounds, workflow steps, resource templates, role mappings, documents, and COI/matching/assignment/applicant-visibility settings) and starts in draft state. Proposals, reviews, team permissions, and reviewer-pool memberships are not copied.
+	// Duplicate a call. The new call inherits the source call's configuration (offerings, rounds, workflow steps, resource templates, role mappings, documents, and COI/matching/assignment/applicant-visibility settings) and starts in draft state. Proposals, reviews, team permissions, and reviewer-pool memberships are not copied. The new call uses the source call's forms, or its own copies of them with copy_forms.
 	ProposalProtectedCallsDuplicateWithResponse(ctx context.Context, uuid openapi_types.UUID, body ProposalProtectedCallsDuplicateJSONRequestBody, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsDuplicateResponse, error)
 
 	// ProposalProtectedCallsExportEvaluationsWithResponse performs a GET /api/proposal-protected-calls/{uuid}/export-evaluations/ (the `ProposalProtectedCallsExportEvaluations` operationId) request.
@@ -546637,6 +546762,47 @@ func (r ChecklistsAdminQuestionsUpdateResponse) ContentType() string {
 	return ""
 }
 
+type ChecklistsAdminQuestionsDuplicateResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *QuestionAdmin
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r ChecklistsAdminQuestionsDuplicateResponse) GetJSON201() *QuestionAdmin {
+	return r.JSON201
+}
+
+// GetBody returns the raw response body bytes
+func (r ChecklistsAdminQuestionsDuplicateResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ChecklistsAdminQuestionsDuplicateResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ChecklistsAdminQuestionsDuplicateResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ChecklistsAdminQuestionsDuplicateResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 // ChecklistsAdminListResponse200Headers the declared response headers of an HTTP 200 response for ChecklistsAdminList
 type ChecklistsAdminListResponse200Headers struct {
 	XResultCount *int
@@ -546911,6 +547077,47 @@ func (r ChecklistsAdminUpdateResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r ChecklistsAdminUpdateResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ChecklistsAdminDuplicateResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *Checklist
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r ChecklistsAdminDuplicateResponse) GetJSON201() *Checklist {
+	return r.JSON201
+}
+
+// GetBody returns the raw response body bytes
+func (r ChecklistsAdminDuplicateResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ChecklistsAdminDuplicateResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ChecklistsAdminDuplicateResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ChecklistsAdminDuplicateResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -672380,6 +672587,19 @@ func (c *ClientWithResponses) ChecklistsAdminQuestionsUpdateWithResponse(ctx con
 	return ParseChecklistsAdminQuestionsUpdateResponse(rsp)
 }
 
+// ChecklistsAdminQuestionsDuplicateWithResponse performs a POST /api/checklists-admin-questions/{uuid}/duplicate/ (the `ChecklistsAdminQuestionsDuplicate` operationId) request.
+//
+// Copy the question right after it in its checklist, as '<text> (copy)', with its options and its own conditions; a repeating group is copied with its questions. Conditions of other questions on it are not copied.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) ChecklistsAdminQuestionsDuplicateWithResponse(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*ChecklistsAdminQuestionsDuplicateResponse, error) {
+	rsp, err := c.ChecklistsAdminQuestionsDuplicate(ctx, uuid, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseChecklistsAdminQuestionsDuplicateResponse(rsp)
+}
+
 // ChecklistsAdminListWithResponse performs a GET /api/checklists-admin/ (the `ChecklistsAdminList` operationId) request.
 //
 // Returns a wrapper object for the known response body format(s).
@@ -672490,6 +672710,19 @@ func (c *ClientWithResponses) ChecklistsAdminUpdateWithResponse(ctx context.Cont
 		return nil, err
 	}
 	return ParseChecklistsAdminUpdateResponse(rsp)
+}
+
+// ChecklistsAdminDuplicateWithResponse performs a POST /api/checklists-admin/{uuid}/duplicate/ (the `ChecklistsAdminDuplicate` operationId) request.
+//
+// Copy the checklist, with its questions, their options and their conditions, as '<name> (copy)'. Answers are not copied.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) ChecklistsAdminDuplicateWithResponse(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*ChecklistsAdminDuplicateResponse, error) {
+	rsp, err := c.ChecklistsAdminDuplicate(ctx, uuid, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseChecklistsAdminDuplicateResponse(rsp)
 }
 
 // ChecklistsAdminChecklistQuestionsWithResponse performs a GET /api/checklists-admin/{uuid}/questions/ (the `ChecklistsAdminChecklistQuestions` operationId) request.
@@ -712709,7 +712942,7 @@ func (c *ClientWithResponses) ProposalProtectedCallsDetectConflictsWithResponse(
 // ProposalProtectedCallsDuplicateWithBodyWithResponse performs a POST /api/proposal-protected-calls/{uuid}/duplicate/ (the `ProposalProtectedCallsDuplicate` operationId) request,
 // with any type of body and a specified content type.
 //
-// Duplicate a call. The new call inherits the source call's configuration (offerings, rounds, workflow steps, resource templates, role mappings, documents, and COI/matching/assignment/applicant-visibility settings) and starts in draft state. Proposals, reviews, team permissions, and reviewer-pool memberships are not copied.
+// Duplicate a call. The new call inherits the source call's configuration (offerings, rounds, workflow steps, resource templates, role mappings, documents, and COI/matching/assignment/applicant-visibility settings) and starts in draft state. Proposals, reviews, team permissions, and reviewer-pool memberships are not copied. The new call uses the source call's forms, or its own copies of them with copy_forms.
 //
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) ProposalProtectedCallsDuplicateWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsDuplicateResponse, error) {
@@ -712723,7 +712956,7 @@ func (c *ClientWithResponses) ProposalProtectedCallsDuplicateWithBodyWithRespons
 // ProposalProtectedCallsDuplicateWithResponse performs a POST /api/proposal-protected-calls/{uuid}/duplicate/ (the `ProposalProtectedCallsDuplicate` operationId) request.
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
-// Duplicate a call. The new call inherits the source call's configuration (offerings, rounds, workflow steps, resource templates, role mappings, documents, and COI/matching/assignment/applicant-visibility settings) and starts in draft state. Proposals, reviews, team permissions, and reviewer-pool memberships are not copied.
+// Duplicate a call. The new call inherits the source call's configuration (offerings, rounds, workflow steps, resource templates, role mappings, documents, and COI/matching/assignment/applicant-visibility settings) and starts in draft state. Proposals, reviews, team permissions, and reviewer-pool memberships are not copied. The new call uses the source call's forms, or its own copies of them with copy_forms.
 func (c *ClientWithResponses) ProposalProtectedCallsDuplicateWithResponse(ctx context.Context, uuid openapi_types.UUID, body ProposalProtectedCallsDuplicateJSONRequestBody, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsDuplicateResponse, error) {
 	rsp, err := c.ProposalProtectedCallsDuplicate(ctx, uuid, body, reqEditors...)
 	if err != nil {
@@ -735210,6 +735443,32 @@ func ParseChecklistsAdminQuestionsUpdateResponse(rsp *http.Response) (*Checklist
 	return response, nil
 }
 
+// ParseChecklistsAdminQuestionsDuplicateResponse parses an HTTP response from a ChecklistsAdminQuestionsDuplicateWithResponse call
+func ParseChecklistsAdminQuestionsDuplicateResponse(rsp *http.Response) (*ChecklistsAdminQuestionsDuplicateResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ChecklistsAdminQuestionsDuplicateResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest QuestionAdmin
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseChecklistsAdminListResponse parses an HTTP response from a ChecklistsAdminListWithResponse call
 func ParseChecklistsAdminListResponse(rsp *http.Response) (*ChecklistsAdminListResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -735379,6 +735638,32 @@ func ParseChecklistsAdminUpdateResponse(rsp *http.Response) (*ChecklistsAdminUpd
 			return nil, err
 		}
 		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseChecklistsAdminDuplicateResponse parses an HTTP response from a ChecklistsAdminDuplicateWithResponse call
+func ParseChecklistsAdminDuplicateResponse(rsp *http.Response) (*ChecklistsAdminDuplicateResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ChecklistsAdminDuplicateResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest Checklist
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
 
 	}
 
