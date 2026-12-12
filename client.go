@@ -43648,6 +43648,12 @@ type EligibilityReason struct {
 // EligibilityReasonCodeEnum defines model for EligibilityReasonCodeEnum.
 type EligibilityReasonCodeEnum string
 
+// EligibleCustomer defines model for EligibleCustomer.
+type EligibleCustomer struct {
+	Name string `json:"name"`
+	Uuid string `json:"uuid"`
+}
+
 // EligibleFromEnum defines model for EligibleFromEnum.
 type EligibleFromEnum string
 
@@ -97276,48 +97282,70 @@ type MatrixRoomsCountParams struct {
 	State     *MatrixRoomStateEnum `form:"state,omitempty" json:"state,omitempty"`
 }
 
-// MatrixRoomsEligibleProjectsListParams defines parameters for MatrixRoomsEligibleProjectsList.
-type MatrixRoomsEligibleProjectsListParams struct {
-	// CustomerUuid Limit results to projects under this customer.
-	CustomerUuid *string `form:"customer_uuid,omitempty" json:"customer_uuid,omitempty"`
+// MatrixRoomsEligibleCustomersListParams defines parameters for MatrixRoomsEligibleCustomersList.
+type MatrixRoomsEligibleCustomersListParams struct {
+	// Name Name
+	Name *string `form:"name,omitempty" json:"name,omitempty"`
 
-	// Member Only rooms the current user is a member of
-	Member *bool `form:"member,omitempty" json:"member,omitempty"`
+	// NameExact Name (exact)
+	NameExact *string `form:"name_exact,omitempty" json:"name_exact,omitempty"`
 
 	// Page A page number within the paginated result set.
 	Page *Page `form:"page,omitempty" json:"page,omitempty"`
 
 	// PageSize Number of results to return per page.
 	PageSize *PageSize `form:"page_size,omitempty" json:"page_size,omitempty"`
+}
 
-	// ProjectUuid Project UUID
-	ProjectUuid *openapi_types.UUID `form:"project_uuid,omitempty" json:"project_uuid,omitempty"`
+// MatrixRoomsEligibleCustomersCountParams defines parameters for MatrixRoomsEligibleCustomersCount.
+type MatrixRoomsEligibleCustomersCountParams struct {
+	// Name Name
+	Name *string `form:"name,omitempty" json:"name,omitempty"`
 
-	// ScopeType Kind of room, such as project or step_discussion
-	ScopeType *string              `form:"scope_type,omitempty" json:"scope_type,omitempty"`
-	State     *MatrixRoomStateEnum `form:"state,omitempty" json:"state,omitempty"`
+	// NameExact Name (exact)
+	NameExact *string `form:"name_exact,omitempty" json:"name_exact,omitempty"`
+
+	// Page A page number within the paginated result set.
+	Page *Page `form:"page,omitempty" json:"page,omitempty"`
+
+	// PageSize Number of results to return per page.
+	PageSize *PageSize `form:"page_size,omitempty" json:"page_size,omitempty"`
+}
+
+// MatrixRoomsEligibleProjectsListParams defines parameters for MatrixRoomsEligibleProjectsList.
+type MatrixRoomsEligibleProjectsListParams struct {
+	// CustomerUuid Customer UUID
+	CustomerUuid *openapi_types.UUID `form:"customer_uuid,omitempty" json:"customer_uuid,omitempty"`
+
+	// Name Name
+	Name *string `form:"name,omitempty" json:"name,omitempty"`
+
+	// NameExact Name (exact)
+	NameExact *string `form:"name_exact,omitempty" json:"name_exact,omitempty"`
+
+	// Page A page number within the paginated result set.
+	Page *Page `form:"page,omitempty" json:"page,omitempty"`
+
+	// PageSize Number of results to return per page.
+	PageSize *PageSize `form:"page_size,omitempty" json:"page_size,omitempty"`
 }
 
 // MatrixRoomsEligibleProjectsCountParams defines parameters for MatrixRoomsEligibleProjectsCount.
 type MatrixRoomsEligibleProjectsCountParams struct {
-	// CustomerUuid Limit results to projects under this customer.
-	CustomerUuid *string `form:"customer_uuid,omitempty" json:"customer_uuid,omitempty"`
+	// CustomerUuid Customer UUID
+	CustomerUuid *openapi_types.UUID `form:"customer_uuid,omitempty" json:"customer_uuid,omitempty"`
 
-	// Member Only rooms the current user is a member of
-	Member *bool `form:"member,omitempty" json:"member,omitempty"`
+	// Name Name
+	Name *string `form:"name,omitempty" json:"name,omitempty"`
+
+	// NameExact Name (exact)
+	NameExact *string `form:"name_exact,omitempty" json:"name_exact,omitempty"`
 
 	// Page A page number within the paginated result set.
 	Page *Page `form:"page,omitempty" json:"page,omitempty"`
 
 	// PageSize Number of results to return per page.
 	PageSize *PageSize `form:"page_size,omitempty" json:"page_size,omitempty"`
-
-	// ProjectUuid Project UUID
-	ProjectUuid *openapi_types.UUID `form:"project_uuid,omitempty" json:"project_uuid,omitempty"`
-
-	// ScopeType Kind of room, such as project or step_discussion
-	ScopeType *string              `form:"scope_type,omitempty" json:"scope_type,omitempty"`
-	State     *MatrixRoomStateEnum `form:"state,omitempty" json:"state,omitempty"`
 }
 
 // MatrixRoomsCommandsListParams defines parameters for MatrixRoomsCommandsList.
@@ -150732,6 +150760,20 @@ type ClientInterface interface {
 	// Corresponds with POST /api/matrix/rooms/ (the `MatrixRoomsCreate` operationId).
 	MatrixRoomsCreate(ctx context.Context, body MatrixRoomsCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// MatrixRoomsEligibleCustomersList List organizations with projects the caller can create a Matrix room for
+	//
+	// Returns organizations with at least one project listed by eligible_projects.
+	//
+	// Corresponds with GET /api/matrix/rooms/eligible_customers/ (the `MatrixRoomsEligibleCustomersList` operationId).
+	MatrixRoomsEligibleCustomersList(ctx context.Context, params *MatrixRoomsEligibleCustomersListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// MatrixRoomsEligibleCustomersCount List organizations with projects the caller can create a Matrix room for
+	//
+	// Get number of items in the collection matching the request parameters.
+	//
+	// Corresponds with HEAD /api/matrix/rooms/eligible_customers/ (the `MatrixRoomsEligibleCustomersCount` operationId).
+	MatrixRoomsEligibleCustomersCount(ctx context.Context, params *MatrixRoomsEligibleCustomersCountParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// MatrixRoomsEligibleProjectsList List projects the caller can create a Matrix room for
 	//
 	// Returns projects where the caller holds MATRIX_ROOM.CREATE on the project or its organization (staff and support see all) and no MatrixRoom row exists yet. Existing archived rooms still block creation, so projects with any room are excluded.
@@ -201770,6 +201812,40 @@ func (c *Client) MatrixRoomsCreateWithBody(ctx context.Context, contentType stri
 // Corresponds with POST /api/matrix/rooms/ (the `MatrixRoomsCreate` operationId).
 func (c *Client) MatrixRoomsCreate(ctx context.Context, body MatrixRoomsCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewMatrixRoomsCreateRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// MatrixRoomsEligibleCustomersList List organizations with projects the caller can create a Matrix room for
+//
+// Returns organizations with at least one project listed by eligible_projects.
+//
+// Corresponds with GET /api/matrix/rooms/eligible_customers/ (the `MatrixRoomsEligibleCustomersList` operationId).
+func (c *Client) MatrixRoomsEligibleCustomersList(ctx context.Context, params *MatrixRoomsEligibleCustomersListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewMatrixRoomsEligibleCustomersListRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// MatrixRoomsEligibleCustomersCount List organizations with projects the caller can create a Matrix room for
+//
+// Get number of items in the collection matching the request parameters.
+//
+// Corresponds with HEAD /api/matrix/rooms/eligible_customers/ (the `MatrixRoomsEligibleCustomersCount` operationId).
+func (c *Client) MatrixRoomsEligibleCustomersCount(ctx context.Context, params *MatrixRoomsEligibleCustomersCountParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewMatrixRoomsEligibleCustomersCountRequest(c.Server, params)
 	if err != nil {
 		return nil, err
 	}
@@ -380797,8 +380873,8 @@ func NewMatrixRoomsCreateRequestWithBody(server string, contentType string, body
 	return req, nil
 }
 
-// NewMatrixRoomsEligibleProjectsListRequest constructs an http.Request for the MatrixRoomsEligibleProjectsList method
-func NewMatrixRoomsEligibleProjectsListRequest(server string, params *MatrixRoomsEligibleProjectsListParams) (*http.Request, error) {
+// NewMatrixRoomsEligibleCustomersListRequest constructs an http.Request for the MatrixRoomsEligibleCustomersList method
+func NewMatrixRoomsEligibleCustomersListRequest(server string, params *MatrixRoomsEligibleCustomersListParams) (*http.Request, error) {
 	var err error
 
 	serverURL, err := url.Parse(server)
@@ -380806,7 +380882,7 @@ func NewMatrixRoomsEligibleProjectsListRequest(server string, params *MatrixRoom
 		return nil, err
 	}
 
-	operationPath := fmt.Sprintf("/api/matrix/rooms/eligible_projects/")
+	operationPath := fmt.Sprintf("/api/matrix/rooms/eligible_customers/")
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -380825,9 +380901,9 @@ func NewMatrixRoomsEligibleProjectsListRequest(server string, params *MatrixRoom
 		// per the OpenAPI spec (e.g. "color=blue,black,brown").
 		var rawQueryFragments []string
 
-		if params.CustomerUuid != nil {
+		if params.Name != nil {
 
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "customer_uuid", *params.CustomerUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "name", *params.Name, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -380837,9 +380913,9 @@ func NewMatrixRoomsEligibleProjectsListRequest(server string, params *MatrixRoom
 
 		}
 
-		if params.Member != nil {
+		if params.NameExact != nil {
 
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "member", *params.Member, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "name_exact", *params.NameExact, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -380873,9 +380949,51 @@ func NewMatrixRoomsEligibleProjectsListRequest(server string, params *MatrixRoom
 
 		}
 
-		if params.ProjectUuid != nil {
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
 
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "project_uuid", *params.ProjectUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewMatrixRoomsEligibleCustomersCountRequest constructs an http.Request for the MatrixRoomsEligibleCustomersCount method
+func NewMatrixRoomsEligibleCustomersCountRequest(server string, params *MatrixRoomsEligibleCustomersCountParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/matrix/rooms/eligible_customers/")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Name != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "name", *params.Name, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -380885,9 +381003,9 @@ func NewMatrixRoomsEligibleProjectsListRequest(server string, params *MatrixRoom
 
 		}
 
-		if params.ScopeType != nil {
+		if params.NameExact != nil {
 
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "scope_type", *params.ScopeType, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "name_exact", *params.NameExact, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -380897,9 +381015,123 @@ func NewMatrixRoomsEligibleProjectsListRequest(server string, params *MatrixRoom
 
 		}
 
-		if params.State != nil {
+		if params.Page != nil {
 
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "state", *params.State, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page", *params.Page, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PageSize != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page_size", *params.PageSize, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodHead, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewMatrixRoomsEligibleProjectsListRequest constructs an http.Request for the MatrixRoomsEligibleProjectsList method
+func NewMatrixRoomsEligibleProjectsListRequest(server string, params *MatrixRoomsEligibleProjectsListParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/matrix/rooms/eligible_projects/")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.CustomerUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "customer_uuid", *params.CustomerUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Name != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "name", *params.Name, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.NameExact != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "name_exact", *params.NameExact, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Page != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page", *params.Page, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PageSize != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page_size", *params.PageSize, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -380953,7 +381185,7 @@ func NewMatrixRoomsEligibleProjectsCountRequest(server string, params *MatrixRoo
 
 		if params.CustomerUuid != nil {
 
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "customer_uuid", *params.CustomerUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "customer_uuid", *params.CustomerUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -380963,9 +381195,21 @@ func NewMatrixRoomsEligibleProjectsCountRequest(server string, params *MatrixRoo
 
 		}
 
-		if params.Member != nil {
+		if params.Name != nil {
 
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "member", *params.Member, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "name", *params.Name, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.NameExact != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "name_exact", *params.NameExact, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -380990,42 +381234,6 @@ func NewMatrixRoomsEligibleProjectsCountRequest(server string, params *MatrixRoo
 		if params.PageSize != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page_size", *params.PageSize, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.ProjectUuid != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "project_uuid", *params.ProjectUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.ScopeType != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "scope_type", *params.ScopeType, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.State != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "state", *params.State, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -516661,6 +516869,24 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /api/matrix/rooms/ (the `MatrixRoomsCreate` operationId).
 	MatrixRoomsCreateWithResponse(ctx context.Context, body MatrixRoomsCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*MatrixRoomsCreateResponse, error)
 
+	// MatrixRoomsEligibleCustomersListWithResponse List organizations with projects the caller can create a Matrix room for
+	//
+	// Returns organizations with at least one project listed by eligible_projects.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/matrix/rooms/eligible_customers/ (the `MatrixRoomsEligibleCustomersList` operationId).
+	MatrixRoomsEligibleCustomersListWithResponse(ctx context.Context, params *MatrixRoomsEligibleCustomersListParams, reqEditors ...RequestEditorFn) (*MatrixRoomsEligibleCustomersListResponse, error)
+
+	// MatrixRoomsEligibleCustomersCountWithResponse List organizations with projects the caller can create a Matrix room for
+	//
+	// Get number of items in the collection matching the request parameters.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with HEAD /api/matrix/rooms/eligible_customers/ (the `MatrixRoomsEligibleCustomersCount` operationId).
+	MatrixRoomsEligibleCustomersCountWithResponse(ctx context.Context, params *MatrixRoomsEligibleCustomersCountParams, reqEditors ...RequestEditorFn) (*MatrixRoomsEligibleCustomersCountResponse, error)
+
 	// MatrixRoomsEligibleProjectsListWithResponse List projects the caller can create a Matrix room for
 	//
 	// Returns projects where the caller holds MATRIX_ROOM.CREATE on the project or its organization (staff and support see all) and no MatrixRoom row exists yet. Existing archived rooms still block creation, so projects with any room are excluded.
@@ -603394,6 +603620,88 @@ func (r MatrixRoomsCreateResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r MatrixRoomsCreateResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+// MatrixRoomsEligibleCustomersListResponse200Headers the declared response headers of an HTTP 200 response for MatrixRoomsEligibleCustomersList
+type MatrixRoomsEligibleCustomersListResponse200Headers struct {
+	XResultCount *int
+}
+
+type MatrixRoomsEligibleCustomersListResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *[]EligibleCustomer
+	// Headers200 the parsed response headers for an HTTP 200 response
+	Headers200 *MatrixRoomsEligibleCustomersListResponse200Headers
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r MatrixRoomsEligibleCustomersListResponse) GetJSON200() *[]EligibleCustomer {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r MatrixRoomsEligibleCustomersListResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r MatrixRoomsEligibleCustomersListResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r MatrixRoomsEligibleCustomersListResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r MatrixRoomsEligibleCustomersListResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type MatrixRoomsEligibleCustomersCountResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// GetBody returns the raw response body bytes
+func (r MatrixRoomsEligibleCustomersCountResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r MatrixRoomsEligibleCustomersCountResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r MatrixRoomsEligibleCustomersCountResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r MatrixRoomsEligibleCustomersCountResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -698092,6 +698400,36 @@ func (c *ClientWithResponses) MatrixRoomsCreateWithResponse(ctx context.Context,
 	return ParseMatrixRoomsCreateResponse(rsp)
 }
 
+// MatrixRoomsEligibleCustomersListWithResponse List organizations with projects the caller can create a Matrix room for
+//
+// Returns organizations with at least one project listed by eligible_projects.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/matrix/rooms/eligible_customers/ (the `MatrixRoomsEligibleCustomersList` operationId).
+func (c *ClientWithResponses) MatrixRoomsEligibleCustomersListWithResponse(ctx context.Context, params *MatrixRoomsEligibleCustomersListParams, reqEditors ...RequestEditorFn) (*MatrixRoomsEligibleCustomersListResponse, error) {
+	rsp, err := c.MatrixRoomsEligibleCustomersList(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseMatrixRoomsEligibleCustomersListResponse(rsp)
+}
+
+// MatrixRoomsEligibleCustomersCountWithResponse List organizations with projects the caller can create a Matrix room for
+//
+// Get number of items in the collection matching the request parameters.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with HEAD /api/matrix/rooms/eligible_customers/ (the `MatrixRoomsEligibleCustomersCount` operationId).
+func (c *ClientWithResponses) MatrixRoomsEligibleCustomersCountWithResponse(ctx context.Context, params *MatrixRoomsEligibleCustomersCountParams, reqEditors ...RequestEditorFn) (*MatrixRoomsEligibleCustomersCountResponse, error) {
+	rsp, err := c.MatrixRoomsEligibleCustomersCount(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseMatrixRoomsEligibleCustomersCountResponse(rsp)
+}
+
 // MatrixRoomsEligibleProjectsListWithResponse List projects the caller can create a Matrix room for
 //
 // Returns projects where the caller holds MATRIX_ROOM.CREATE on the project or its organization (staff and support see all) and no MatrixRoom row exists yet. Existing archived rooms still block creation, so projects with any room are excluded.
@@ -771192,6 +771530,61 @@ func ParseMatrixRoomsCreateResponse(rsp *http.Response) (*MatrixRoomsCreateRespo
 		}
 		response.JSON201 = &dest
 
+	}
+
+	return response, nil
+}
+
+// ParseMatrixRoomsEligibleCustomersListResponse parses an HTTP response from a MatrixRoomsEligibleCustomersListWithResponse call
+func ParseMatrixRoomsEligibleCustomersListResponse(rsp *http.Response) (*MatrixRoomsEligibleCustomersListResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &MatrixRoomsEligibleCustomersListResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest []EligibleCustomer
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 200:
+		var headers MatrixRoomsEligibleCustomersListResponse200Headers
+		if values := rsp.Header.Values("x-result-count"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "x-result-count", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XResultCount = &value
+		}
+		response.Headers200 = &headers
+	}
+
+	return response, nil
+}
+
+// ParseMatrixRoomsEligibleCustomersCountResponse parses an HTTP response from a MatrixRoomsEligibleCustomersCountWithResponse call
+func ParseMatrixRoomsEligibleCustomersCountResponse(rsp *http.Response) (*MatrixRoomsEligibleCustomersCountResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &MatrixRoomsEligibleCustomersCountResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
 	}
 
 	return response, nil
