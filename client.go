@@ -2722,6 +2722,30 @@ func (e CallManagingOrganisationOEnum) Valid() bool {
 	}
 }
 
+// Defines values for CallPositionsEnum.
+const (
+	CallPositionsEnumEvaluatorRole  CallPositionsEnum = "evaluator_role"
+	CallPositionsEnumExpertContract CallPositionsEnum = "expert_contract"
+	CallPositionsEnumPanelChair     CallPositionsEnum = "panel_chair"
+	CallPositionsEnumReviewerPool   CallPositionsEnum = "reviewer_pool"
+)
+
+// Valid indicates whether the value is a known member of the CallPositionsEnum enum.
+func (e CallPositionsEnum) Valid() bool {
+	switch e {
+	case CallPositionsEnumEvaluatorRole:
+		return true
+	case CallPositionsEnumExpertContract:
+		return true
+	case CallPositionsEnumPanelChair:
+		return true
+	case CallPositionsEnumReviewerPool:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for CallReviewerPoolOEnum.
 const (
 	CallReviewerPoolOEnumCreated                  CallReviewerPoolOEnum = "created"
@@ -28510,6 +28534,7 @@ const (
 	UserMeFieldEnumAgreementDate                 UserMeFieldEnum = "agreement_date"
 	UserMeFieldEnumAttributeSources              UserMeFieldEnum = "attribute_sources"
 	UserMeFieldEnumBirthDate                     UserMeFieldEnum = "birth_date"
+	UserMeFieldEnumCallPositions                 UserMeFieldEnum = "call_positions"
 	UserMeFieldEnumCanUsePersonalAccessTokens    UserMeFieldEnum = "can_use_personal_access_tokens"
 	UserMeFieldEnumCivilNumber                   UserMeFieldEnum = "civil_number"
 	UserMeFieldEnumCountryOfResidence            UserMeFieldEnum = "country_of_residence"
@@ -28592,6 +28617,8 @@ func (e UserMeFieldEnum) Valid() bool {
 	case UserMeFieldEnumAttributeSources:
 		return true
 	case UserMeFieldEnumBirthDate:
+		return true
+	case UserMeFieldEnumCallPositions:
 		return true
 	case UserMeFieldEnumCanUsePersonalAccessTokens:
 		return true
@@ -35786,6 +35813,9 @@ type CallPoolSummary struct {
 	OfferedTotal  *float64 `json:"offered_total,omitempty"`
 	RoundName     *string  `json:"round_name,omitempty"`
 }
+
+// CallPositionsEnum defines model for CallPositionsEnum.
+type CallPositionsEnum string
 
 // CallProposalFieldConfig defines model for CallProposalFieldConfig.
 type CallProposalFieldConfig struct {
@@ -76783,6 +76813,9 @@ type UserMe struct {
 	// AttributeSources Per-attribute source and freshness tracking. Format: {'field_name': {'source': 'isd:<name>', 'timestamp': 'ISO8601'}}.
 	AttributeSources *map[string]interface{} `json:"attribute_sources,omitempty"`
 	BirthDate        *openapi_types.Date     `json:"birth_date,omitempty"`
+
+	// CallPositions The kinds of expert position the user holds on a call that is not archived: evaluator_role (an evaluator role on a proposal), panel_chair (a call's or round's chair or vice-chair, or a panel's chair), expert_contract (an expert contract, signed or not) and reviewer_pool (an accepted place in a reviewer pool).
+	CallPositions *[]CallPositionsEnum `json:"call_positions,omitempty"`
 
 	// CanUsePersonalAccessTokens Designates whether the user is allowed to create and use personal access tokens while they are not enabled for every user (PAT_ENABLED).
 	CanUsePersonalAccessTokens *bool      `json:"can_use_personal_access_tokens,omitempty"`
