@@ -753,19 +753,19 @@ func (e AmountRangeEnum) Valid() bool {
 
 // Defines values for AnchorSourceEnum.
 const (
-	Cutoff            AnchorSourceEnum = "cutoff"
-	EvaluationStarted AnchorSourceEnum = "evaluation_started"
-	Start             AnchorSourceEnum = "start"
+	AnchorSourceEnumCutoff            AnchorSourceEnum = "cutoff"
+	AnchorSourceEnumEvaluationStarted AnchorSourceEnum = "evaluation_started"
+	AnchorSourceEnumStart             AnchorSourceEnum = "start"
 )
 
 // Valid indicates whether the value is a known member of the AnchorSourceEnum enum.
 func (e AnchorSourceEnum) Valid() bool {
 	switch e {
-	case Cutoff:
+	case AnchorSourceEnumCutoff:
 		return true
-	case EvaluationStarted:
+	case AnchorSourceEnumEvaluationStarted:
 		return true
-	case Start:
+	case AnchorSourceEnumStart:
 		return true
 	default:
 		return false
@@ -2674,6 +2674,30 @@ func (e CadenceEnum) Valid() bool {
 	case CadenceEnumQuarterly:
 		return true
 	case CadenceEnumYearly:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CallCalendarEventKindEnum.
+const (
+	CallCalendarEventKindEnumCutoff     CallCalendarEventKindEnum = "cutoff"
+	CallCalendarEventKindEnumDecision   CallCalendarEventKindEnum = "decision"
+	CallCalendarEventKindEnumRoundStart CallCalendarEventKindEnum = "round_start"
+	CallCalendarEventKindEnumStep       CallCalendarEventKindEnum = "step"
+)
+
+// Valid indicates whether the value is a known member of the CallCalendarEventKindEnum enum.
+func (e CallCalendarEventKindEnum) Valid() bool {
+	switch e {
+	case CallCalendarEventKindEnumCutoff:
+		return true
+	case CallCalendarEventKindEnumDecision:
+		return true
+	case CallCalendarEventKindEnumRoundStart:
+		return true
+	case CallCalendarEventKindEnumStep:
 		return true
 	default:
 		return false
@@ -35064,6 +35088,23 @@ type CachedProjectUsageReport struct {
 // CadenceEnum defines model for CadenceEnum.
 type CadenceEnum string
 
+// CalendarFeed defines model for CalendarFeed.
+type CalendarFeed struct {
+	Active  bool       `json:"active"`
+	Created *time.Time `json:"created"`
+
+	// LastUsedAt When a calendar client last read the feed.
+	LastUsedAt *time.Time `json:"last_used_at"`
+}
+
+// CalendarFeedCreated defines model for CalendarFeedCreated.
+type CalendarFeedCreated struct {
+	Created time.Time `json:"created"`
+
+	// Url The feed's address, shown this once: only its hash is kept. Subscribe to it from a calendar client.
+	Url string `json:"url"`
+}
+
 // CallActivationRefused defines model for CallActivationRefused.
 type CallActivationRefused struct {
 	// Detail Every error, in one message.
@@ -35238,6 +35279,51 @@ type CallCOIConfiguration struct {
 	RecusalRequiredTypes *[]CoiTypeEnum      `json:"recusal_required_types,omitempty"`
 	Uuid                 *openapi_types.UUID `json:"uuid,omitempty"`
 }
+
+// CallCalendar defines model for CallCalendar.
+type CallCalendar struct {
+	Calendar WorkingCalendar `json:"calendar"`
+
+	// DaysOff Non-working days in the range; empty when the calendar does not count them.
+	DaysOff []DayOff            `json:"days_off"`
+	End     openapi_types.Date  `json:"end"`
+	Events  []CallCalendarEvent `json:"events"`
+	Start   openapi_types.Date  `json:"start"`
+}
+
+// CallCalendarEvent defines model for CallCalendarEvent.
+type CallCalendarEvent struct {
+	AllDay   bool               `json:"all_day"`
+	CallName string             `json:"call_name"`
+	CallUuid openapi_types.UUID `json:"call_uuid"`
+
+	// End For a step, its due date; for a round's date, its start.
+	End  time.Time                 `json:"end"`
+	Kind CallCalendarEventKindEnum `json:"kind"`
+
+	// Meeting A step run once per round for the whole round, such as a panel meeting.
+	Meeting   bool                      `json:"meeting"`
+	RoundName string                    `json:"round_name"`
+	RoundUuid openapi_types.UUID        `json:"round_uuid"`
+	Source    *CallCalendarEvent_Source `json:"source"`
+	Start     time.Time                 `json:"start"`
+	StepKey   string                    `json:"step_key"`
+	StepName  string                    `json:"step_name"`
+	StepUuid  *openapi_types.UUID       `json:"step_uuid"`
+	Title     string                    `json:"title"`
+
+	// Uid Stable identifier of the event.
+	Uid      string                     `json:"uid"`
+	Warnings []RoundScheduleWarningEnum `json:"warnings"`
+}
+
+// CallCalendarEvent_Source defines model for CallCalendarEvent.Source.
+type CallCalendarEvent_Source struct {
+	union json.RawMessage
+}
+
+// CallCalendarEventKindEnum defines model for CallCalendarEventKindEnum.
+type CallCalendarEventKindEnum string
 
 // CallComplianceChecklistInfo defines model for CallComplianceChecklistInfo.
 type CallComplianceChecklistInfo struct {
@@ -104565,6 +104651,18 @@ type ProposalProtectedCallsAffinityMatrixRetrieveParams struct {
 	Scope *AffinityMatrixResponseScopeEnum `form:"scope,omitempty" json:"scope,omitempty"`
 }
 
+// ProposalProtectedCallsCalendarRetrieveParams defines parameters for ProposalProtectedCallsCalendarRetrieve.
+type ProposalProtectedCallsCalendarRetrieveParams struct {
+	// End Last day; the end of the start's month by default.
+	End *openapi_types.Date `form:"end,omitempty" json:"end,omitempty"`
+
+	// RoundUuid Only this round of the call.
+	RoundUuid *openapi_types.UUID `form:"round_uuid,omitempty" json:"round_uuid,omitempty"`
+
+	// Start First day; the first of this month by default.
+	Start *openapi_types.Date `form:"start,omitempty" json:"start,omitempty"`
+}
+
 // ProposalProtectedCallsConflictsListParams defines parameters for ProposalProtectedCallsConflictsList.
 type ProposalProtectedCallsConflictsListParams struct {
 	Customer        *string             `form:"customer,omitempty" json:"customer,omitempty"`
@@ -115287,6 +115385,68 @@ func (t BookingResource_UsageLimitRestriction) MarshalJSON() ([]byte, error) {
 }
 
 func (t *BookingResource_UsageLimitRestriction) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsRoundScheduleSourceEnum returns the union data inside the CallCalendarEvent_Source as a RoundScheduleSourceEnum
+func (t CallCalendarEvent_Source) AsRoundScheduleSourceEnum() (RoundScheduleSourceEnum, error) {
+	var body RoundScheduleSourceEnum
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromRoundScheduleSourceEnum overwrites any union data inside the CallCalendarEvent_Source as the provided RoundScheduleSourceEnum
+func (t *CallCalendarEvent_Source) FromRoundScheduleSourceEnum(v RoundScheduleSourceEnum) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeRoundScheduleSourceEnum performs a merge with any union data inside the CallCalendarEvent_Source, using the provided RoundScheduleSourceEnum
+func (t *CallCalendarEvent_Source) MergeRoundScheduleSourceEnum(v RoundScheduleSourceEnum) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsNullEnum returns the union data inside the CallCalendarEvent_Source as a NullEnum
+func (t CallCalendarEvent_Source) AsNullEnum() (NullEnum, error) {
+	var body NullEnum
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromNullEnum overwrites any union data inside the CallCalendarEvent_Source as the provided NullEnum
+func (t *CallCalendarEvent_Source) FromNullEnum(v NullEnum) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeNullEnum performs a merge with any union data inside the CallCalendarEvent_Source, using the provided NullEnum
+func (t *CallCalendarEvent_Source) MergeNullEnum(v NullEnum) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t CallCalendarEvent_Source) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *CallCalendarEvent_Source) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
@@ -156114,6 +156274,30 @@ type ClientInterface interface {
 	// ProposalBulkStepDecisionsRetrieve performs a GET /api/proposal-bulk-step-decisions/{uuid}/ (the `ProposalBulkStepDecisionsRetrieve` operationId) request.
 	ProposalBulkStepDecisionsRetrieve(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// ProposalCalendarFeedRetrieve Whether the caller has a calendar feed
+	//
+	// Corresponds with GET /api/proposal-calendar-feed/ (the `ProposalCalendarFeedRetrieve` operationId).
+	ProposalCalendarFeedRetrieve(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ProposalCalendarFeedCreate Make the caller's calendar feed
+	//
+	// Make the caller's iCal feed and return its address, this once: only a hash of its token is kept. An earlier feed's address stops working. The feed lists the deadlines and meetings of the calls the caller manages or takes part in, as panel member, reviewer, panel chair or holder of a proposal role; nothing of any proposal.
+	//
+	// Corresponds with POST /api/proposal-calendar-feed/ (the `ProposalCalendarFeedCreate` operationId).
+	ProposalCalendarFeedCreate(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ProposalCalendarFeedRevoke Revoke the caller's calendar feed
+	//
+	// Its address answers 404 from now on.
+	//
+	// Corresponds with POST /api/proposal-calendar-feed/revoke/ (the `ProposalCalendarFeedRevoke` operationId).
+	ProposalCalendarFeedRevoke(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ProposalCalendarFeedIcsRetrieve A calendar feed as iCalendar
+	//
+	// Corresponds with GET /api/proposal-calendar-feed/{token}.ics (the `ProposalCalendarFeedIcsRetrieve` operationId).
+	ProposalCalendarFeedIcsRetrieve(ctx context.Context, token string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// ProposalExpertContractsList performs a GET /api/proposal-expert-contracts/ (the `ProposalExpertContractsList` operationId) request.
 	ProposalExpertContractsList(ctx context.Context, params *ProposalExpertContractsListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -157133,6 +157317,13 @@ type ClientInterface interface {
 	//
 	// Attach documents to call.
 	ProposalProtectedCallsAttachDocumentsWithFormdataBody(ctx context.Context, uuid openapi_types.UUID, body ProposalProtectedCallsAttachDocumentsFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ProposalProtectedCallsCalendarRetrieve The call's calendar
+	//
+	// The call's dates in a range of days, of all its rounds or one: each round's opening, cut-off and decision date, and each evaluation step's planned window up to its due date, read off the rounds' schedules; plus the non-working days of the call's calendar in the range. A month by default; at most 400 days. For those who configure the call, staff and support.
+	//
+	// Corresponds with GET /api/proposal-protected-calls/{uuid}/calendar/ (the `ProposalProtectedCallsCalendarRetrieve` operationId).
+	ProposalProtectedCallsCalendarRetrieve(ctx context.Context, uuid openapi_types.UUID, params *ProposalProtectedCallsCalendarRetrieveParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ProposalProtectedCallsCoiConfigurationRetrieve performs a GET /api/proposal-protected-calls/{uuid}/coi-configuration/ (the `ProposalProtectedCallsCoiConfigurationRetrieve` operationId) request.
 	//
@@ -215535,6 +215726,70 @@ func (c *Client) ProposalBulkStepDecisionsRetrieve(ctx context.Context, uuid ope
 	return c.Client.Do(req)
 }
 
+// ProposalCalendarFeedRetrieve Whether the caller has a calendar feed
+//
+// Corresponds with GET /api/proposal-calendar-feed/ (the `ProposalCalendarFeedRetrieve` operationId).
+func (c *Client) ProposalCalendarFeedRetrieve(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewProposalCalendarFeedRetrieveRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ProposalCalendarFeedCreate Make the caller's calendar feed
+//
+// Make the caller's iCal feed and return its address, this once: only a hash of its token is kept. An earlier feed's address stops working. The feed lists the deadlines and meetings of the calls the caller manages or takes part in, as panel member, reviewer, panel chair or holder of a proposal role; nothing of any proposal.
+//
+// Corresponds with POST /api/proposal-calendar-feed/ (the `ProposalCalendarFeedCreate` operationId).
+func (c *Client) ProposalCalendarFeedCreate(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewProposalCalendarFeedCreateRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ProposalCalendarFeedRevoke Revoke the caller's calendar feed
+//
+// Its address answers 404 from now on.
+//
+// Corresponds with POST /api/proposal-calendar-feed/revoke/ (the `ProposalCalendarFeedRevoke` operationId).
+func (c *Client) ProposalCalendarFeedRevoke(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewProposalCalendarFeedRevokeRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ProposalCalendarFeedIcsRetrieve A calendar feed as iCalendar
+//
+// Corresponds with GET /api/proposal-calendar-feed/{token}.ics (the `ProposalCalendarFeedIcsRetrieve` operationId).
+func (c *Client) ProposalCalendarFeedIcsRetrieve(ctx context.Context, token string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewProposalCalendarFeedIcsRetrieveRequest(c.Server, token)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // ProposalExpertContractsList performs a GET /api/proposal-expert-contracts/ (the `ProposalExpertContractsList` operationId) request.
 func (c *Client) ProposalExpertContractsList(ctx context.Context, params *ProposalExpertContractsListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewProposalExpertContractsListRequest(c.Server, params)
@@ -218385,6 +218640,23 @@ func (c *Client) ProposalProtectedCallsAttachDocuments(ctx context.Context, uuid
 // Attach documents to call.
 func (c *Client) ProposalProtectedCallsAttachDocumentsWithFormdataBody(ctx context.Context, uuid openapi_types.UUID, body ProposalProtectedCallsAttachDocumentsFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewProposalProtectedCallsAttachDocumentsRequestWithFormdataBody(c.Server, uuid, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ProposalProtectedCallsCalendarRetrieve The call's calendar
+//
+// The call's dates in a range of days, of all its rounds or one: each round's opening, cut-off and decision date, and each evaluation step's planned window up to its due date, read off the rounds' schedules; plus the non-working days of the call's calendar in the range. A month by default; at most 400 days. For those who configure the call, staff and support.
+//
+// Corresponds with GET /api/proposal-protected-calls/{uuid}/calendar/ (the `ProposalProtectedCallsCalendarRetrieve` operationId).
+func (c *Client) ProposalProtectedCallsCalendarRetrieve(ctx context.Context, uuid openapi_types.UUID, params *ProposalProtectedCallsCalendarRetrieveParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewProposalProtectedCallsCalendarRetrieveRequest(c.Server, uuid, params)
 	if err != nil {
 		return nil, err
 	}
@@ -428688,6 +428960,121 @@ func NewProposalBulkStepDecisionsRetrieveRequest(server string, uuid openapi_typ
 	return req, nil
 }
 
+// NewProposalCalendarFeedRetrieveRequest constructs an http.Request for the ProposalCalendarFeedRetrieve method
+func NewProposalCalendarFeedRetrieveRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/proposal-calendar-feed/")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewProposalCalendarFeedCreateRequest constructs an http.Request for the ProposalCalendarFeedCreate method
+func NewProposalCalendarFeedCreateRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/proposal-calendar-feed/")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewProposalCalendarFeedRevokeRequest constructs an http.Request for the ProposalCalendarFeedRevoke method
+func NewProposalCalendarFeedRevokeRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/proposal-calendar-feed/revoke/")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewProposalCalendarFeedIcsRetrieveRequest constructs an http.Request for the ProposalCalendarFeedIcsRetrieve method
+func NewProposalCalendarFeedIcsRetrieveRequest(server string, token string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "token", token, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/proposal-calendar-feed/%s.ics", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewProposalExpertContractsListRequest constructs an http.Request for the ProposalExpertContractsList method
 func NewProposalExpertContractsListRequest(server string, params *ProposalExpertContractsListParams) (*http.Request, error) {
 	var err error
@@ -441043,6 +441430,91 @@ func NewProposalProtectedCallsAttachDocumentsRequestWithBody(server string, uuid
 	}
 
 	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewProposalProtectedCallsCalendarRetrieveRequest constructs an http.Request for the ProposalProtectedCallsCalendarRetrieve method
+func NewProposalProtectedCallsCalendarRetrieveRequest(server string, uuid openapi_types.UUID, params *ProposalProtectedCallsCalendarRetrieveParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/proposal-protected-calls/%s/calendar/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.End != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "end", *params.End, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.RoundUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "round_uuid", *params.RoundUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Start != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "start", *params.Start, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
 
 	return req, nil
 }
@@ -522731,6 +523203,38 @@ type ClientWithResponsesInterface interface {
 	// Returns a wrapper object for the known response body format(s).
 	ProposalBulkStepDecisionsRetrieveWithResponse(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*ProposalBulkStepDecisionsRetrieveResponse, error)
 
+	// ProposalCalendarFeedRetrieveWithResponse Whether the caller has a calendar feed
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/proposal-calendar-feed/ (the `ProposalCalendarFeedRetrieve` operationId).
+	ProposalCalendarFeedRetrieveWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ProposalCalendarFeedRetrieveResponse, error)
+
+	// ProposalCalendarFeedCreateWithResponse Make the caller's calendar feed
+	//
+	// Make the caller's iCal feed and return its address, this once: only a hash of its token is kept. An earlier feed's address stops working. The feed lists the deadlines and meetings of the calls the caller manages or takes part in, as panel member, reviewer, panel chair or holder of a proposal role; nothing of any proposal.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/proposal-calendar-feed/ (the `ProposalCalendarFeedCreate` operationId).
+	ProposalCalendarFeedCreateWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ProposalCalendarFeedCreateResponse, error)
+
+	// ProposalCalendarFeedRevokeWithResponse Revoke the caller's calendar feed
+	//
+	// Its address answers 404 from now on.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/proposal-calendar-feed/revoke/ (the `ProposalCalendarFeedRevoke` operationId).
+	ProposalCalendarFeedRevokeWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ProposalCalendarFeedRevokeResponse, error)
+
+	// ProposalCalendarFeedIcsRetrieveWithResponse A calendar feed as iCalendar
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/proposal-calendar-feed/{token}.ics (the `ProposalCalendarFeedIcsRetrieve` operationId).
+	ProposalCalendarFeedIcsRetrieveWithResponse(ctx context.Context, token string, reqEditors ...RequestEditorFn) (*ProposalCalendarFeedIcsRetrieveResponse, error)
+
 	// ProposalExpertContractsListWithResponse performs a GET /api/proposal-expert-contracts/ (the `ProposalExpertContractsList` operationId) request.
 	//
 	// Returns a wrapper object for the known response body format(s).
@@ -523988,6 +524492,15 @@ type ClientWithResponsesInterface interface {
 	//
 	// Attach documents to call.
 	ProposalProtectedCallsAttachDocumentsWithFormdataBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, body ProposalProtectedCallsAttachDocumentsFormdataRequestBody, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsAttachDocumentsResponse, error)
+
+	// ProposalProtectedCallsCalendarRetrieveWithResponse The call's calendar
+	//
+	// The call's dates in a range of days, of all its rounds or one: each round's opening, cut-off and decision date, and each evaluation step's planned window up to its due date, read off the rounds' schedules; plus the non-working days of the call's calendar in the range. A month by default; at most 400 days. For those who configure the call, staff and support.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/proposal-protected-calls/{uuid}/calendar/ (the `ProposalProtectedCallsCalendarRetrieve` operationId).
+	ProposalProtectedCallsCalendarRetrieveWithResponse(ctx context.Context, uuid openapi_types.UUID, params *ProposalProtectedCallsCalendarRetrieveParams, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsCalendarRetrieveResponse, error)
 
 	// ProposalProtectedCallsCoiConfigurationRetrieveWithResponse performs a GET /api/proposal-protected-calls/{uuid}/coi-configuration/ (the `ProposalProtectedCallsCoiConfigurationRetrieve` operationId) request.
 	//
@@ -628047,6 +628560,156 @@ func (r ProposalBulkStepDecisionsRetrieveResponse) ContentType() string {
 	return ""
 }
 
+type ProposalCalendarFeedRetrieveResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *CalendarFeed
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ProposalCalendarFeedRetrieveResponse) GetJSON200() *CalendarFeed {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r ProposalCalendarFeedRetrieveResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ProposalCalendarFeedRetrieveResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ProposalCalendarFeedRetrieveResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ProposalCalendarFeedRetrieveResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ProposalCalendarFeedCreateResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *CalendarFeedCreated
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r ProposalCalendarFeedCreateResponse) GetJSON201() *CalendarFeedCreated {
+	return r.JSON201
+}
+
+// GetBody returns the raw response body bytes
+func (r ProposalCalendarFeedCreateResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ProposalCalendarFeedCreateResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ProposalCalendarFeedCreateResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ProposalCalendarFeedCreateResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ProposalCalendarFeedRevokeResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// GetBody returns the raw response body bytes
+func (r ProposalCalendarFeedRevokeResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ProposalCalendarFeedRevokeResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ProposalCalendarFeedRevokeResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ProposalCalendarFeedRevokeResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ProposalCalendarFeedIcsRetrieveResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// GetBody returns the raw response body bytes
+func (r ProposalCalendarFeedIcsRetrieveResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ProposalCalendarFeedIcsRetrieveResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ProposalCalendarFeedIcsRetrieveResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ProposalCalendarFeedIcsRetrieveResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 // ProposalExpertContractsListResponse200Headers the declared response headers of an HTTP 200 response for ProposalExpertContractsList
 type ProposalExpertContractsListResponse200Headers struct {
 	XResultCount *int
@@ -633299,6 +633962,47 @@ func (r ProposalProtectedCallsAttachDocumentsResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r ProposalProtectedCallsAttachDocumentsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ProposalProtectedCallsCalendarRetrieveResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *CallCalendar
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ProposalProtectedCallsCalendarRetrieveResponse) GetJSON200() *CallCalendar {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r ProposalProtectedCallsCalendarRetrieveResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ProposalProtectedCallsCalendarRetrieveResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ProposalProtectedCallsCalendarRetrieveResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ProposalProtectedCallsCalendarRetrieveResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -708980,6 +709684,62 @@ func (c *ClientWithResponses) ProposalBulkStepDecisionsRetrieveWithResponse(ctx 
 	return ParseProposalBulkStepDecisionsRetrieveResponse(rsp)
 }
 
+// ProposalCalendarFeedRetrieveWithResponse Whether the caller has a calendar feed
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/proposal-calendar-feed/ (the `ProposalCalendarFeedRetrieve` operationId).
+func (c *ClientWithResponses) ProposalCalendarFeedRetrieveWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ProposalCalendarFeedRetrieveResponse, error) {
+	rsp, err := c.ProposalCalendarFeedRetrieve(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseProposalCalendarFeedRetrieveResponse(rsp)
+}
+
+// ProposalCalendarFeedCreateWithResponse Make the caller's calendar feed
+//
+// Make the caller's iCal feed and return its address, this once: only a hash of its token is kept. An earlier feed's address stops working. The feed lists the deadlines and meetings of the calls the caller manages or takes part in, as panel member, reviewer, panel chair or holder of a proposal role; nothing of any proposal.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/proposal-calendar-feed/ (the `ProposalCalendarFeedCreate` operationId).
+func (c *ClientWithResponses) ProposalCalendarFeedCreateWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ProposalCalendarFeedCreateResponse, error) {
+	rsp, err := c.ProposalCalendarFeedCreate(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseProposalCalendarFeedCreateResponse(rsp)
+}
+
+// ProposalCalendarFeedRevokeWithResponse Revoke the caller's calendar feed
+//
+// Its address answers 404 from now on.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/proposal-calendar-feed/revoke/ (the `ProposalCalendarFeedRevoke` operationId).
+func (c *ClientWithResponses) ProposalCalendarFeedRevokeWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ProposalCalendarFeedRevokeResponse, error) {
+	rsp, err := c.ProposalCalendarFeedRevoke(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseProposalCalendarFeedRevokeResponse(rsp)
+}
+
+// ProposalCalendarFeedIcsRetrieveWithResponse A calendar feed as iCalendar
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/proposal-calendar-feed/{token}.ics (the `ProposalCalendarFeedIcsRetrieve` operationId).
+func (c *ClientWithResponses) ProposalCalendarFeedIcsRetrieveWithResponse(ctx context.Context, token string, reqEditors ...RequestEditorFn) (*ProposalCalendarFeedIcsRetrieveResponse, error) {
+	rsp, err := c.ProposalCalendarFeedIcsRetrieve(ctx, token, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseProposalCalendarFeedIcsRetrieveResponse(rsp)
+}
+
 // ProposalExpertContractsListWithResponse performs a GET /api/proposal-expert-contracts/ (the `ProposalExpertContractsList` operationId) request.
 //
 // Returns a wrapper object for the known response body format(s).
@@ -711340,6 +712100,21 @@ func (c *ClientWithResponses) ProposalProtectedCallsAttachDocumentsWithFormdataB
 		return nil, err
 	}
 	return ParseProposalProtectedCallsAttachDocumentsResponse(rsp)
+}
+
+// ProposalProtectedCallsCalendarRetrieveWithResponse The call's calendar
+//
+// The call's dates in a range of days, of all its rounds or one: each round's opening, cut-off and decision date, and each evaluation step's planned window up to its due date, read off the rounds' schedules; plus the non-working days of the call's calendar in the range. A month by default; at most 400 days. For those who configure the call, staff and support.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/proposal-protected-calls/{uuid}/calendar/ (the `ProposalProtectedCallsCalendarRetrieve` operationId).
+func (c *ClientWithResponses) ProposalProtectedCallsCalendarRetrieveWithResponse(ctx context.Context, uuid openapi_types.UUID, params *ProposalProtectedCallsCalendarRetrieveParams, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsCalendarRetrieveResponse, error) {
+	rsp, err := c.ProposalProtectedCallsCalendarRetrieve(ctx, uuid, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseProposalProtectedCallsCalendarRetrieveResponse(rsp)
 }
 
 // ProposalProtectedCallsCoiConfigurationRetrieveWithResponse performs a GET /api/proposal-protected-calls/{uuid}/coi-configuration/ (the `ProposalProtectedCallsCoiConfigurationRetrieve` operationId) request.
@@ -786306,6 +787081,90 @@ func ParseProposalBulkStepDecisionsRetrieveResponse(rsp *http.Response) (*Propos
 	return response, nil
 }
 
+// ParseProposalCalendarFeedRetrieveResponse parses an HTTP response from a ProposalCalendarFeedRetrieveWithResponse call
+func ParseProposalCalendarFeedRetrieveResponse(rsp *http.Response) (*ProposalCalendarFeedRetrieveResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ProposalCalendarFeedRetrieveResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest CalendarFeed
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseProposalCalendarFeedCreateResponse parses an HTTP response from a ProposalCalendarFeedCreateWithResponse call
+func ParseProposalCalendarFeedCreateResponse(rsp *http.Response) (*ProposalCalendarFeedCreateResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ProposalCalendarFeedCreateResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest CalendarFeedCreated
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseProposalCalendarFeedRevokeResponse parses an HTTP response from a ProposalCalendarFeedRevokeWithResponse call
+func ParseProposalCalendarFeedRevokeResponse(rsp *http.Response) (*ProposalCalendarFeedRevokeResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ProposalCalendarFeedRevokeResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParseProposalCalendarFeedIcsRetrieveResponse parses an HTTP response from a ProposalCalendarFeedIcsRetrieveWithResponse call
+func ParseProposalCalendarFeedIcsRetrieveResponse(rsp *http.Response) (*ProposalCalendarFeedIcsRetrieveResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ProposalCalendarFeedIcsRetrieveResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
 // ParseProposalExpertContractsListResponse parses an HTTP response from a ProposalExpertContractsListWithResponse call
 func ParseProposalExpertContractsListResponse(rsp *http.Response) (*ProposalExpertContractsListResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -789792,6 +790651,32 @@ func ParseProposalProtectedCallsAttachDocumentsResponse(rsp *http.Response) (*Pr
 	response := &ProposalProtectedCallsAttachDocumentsResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParseProposalProtectedCallsCalendarRetrieveResponse parses an HTTP response from a ProposalProtectedCallsCalendarRetrieveWithResponse call
+func ParseProposalProtectedCallsCalendarRetrieveResponse(rsp *http.Response) (*ProposalProtectedCallsCalendarRetrieveResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ProposalProtectedCallsCalendarRetrieveResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest CallCalendar
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
 	}
 
 	return response, nil
