@@ -3535,6 +3535,7 @@ const (
 	ChecklistTypeEnumProjectCompliance  ChecklistTypeEnum = "project_compliance"
 	ChecklistTypeEnumProjectMetadata    ChecklistTypeEnum = "project_metadata"
 	ChecklistTypeEnumProposalCompliance ChecklistTypeEnum = "proposal_compliance"
+	ChecklistTypeEnumResourceRequest    ChecklistTypeEnum = "resource_request"
 	ChecklistTypeEnumWorkflowStep       ChecklistTypeEnum = "workflow_step"
 )
 
@@ -3554,6 +3555,8 @@ func (e ChecklistTypeEnum) Valid() bool {
 	case ChecklistTypeEnumProjectMetadata:
 		return true
 	case ChecklistTypeEnumProposalCompliance:
+		return true
+	case ChecklistTypeEnumResourceRequest:
 		return true
 	case ChecklistTypeEnumWorkflowStep:
 		return true
@@ -51657,6 +51660,10 @@ type NestedRequestedOffering struct {
 	PlanDetails              *BasePublicPlan         `json:"plan_details,omitempty"`
 	ProviderName             *string                 `json:"provider_name,omitempty"`
 
+	// RequestChecklist The form asked on each resource request for this offering; null when the offering asks no questions of a request.
+	RequestChecklist     *openapi_types.UUID `json:"request_checklist,omitempty"`
+	RequestChecklistName *string             `json:"request_checklist_name,omitempty"`
+
 	// RequirePurchaseOrder Whether a purchase order must accompany a resource request for this offering before the proposal can be submitted. Defaults to the offering's require_purchase_order_upload, and stays under the call manager's control afterwards.
 	RequirePurchaseOrder *bool                    `json:"require_purchase_order,omitempty"`
 	State                *RequestedOfferingStates `json:"state,omitempty"`
@@ -62015,6 +62022,9 @@ type PatchedRequestedOfferingRequest struct {
 	Attributes  *map[string]interface{} `json:"attributes,omitempty"`
 	Description *string                 `json:"description,omitempty"`
 	Plan        *string                 `json:"plan,omitempty"`
+
+	// RequestChecklist The form asked on each resource request for this offering, a resource_request checklist; null asks nothing. Set or changed only while no proposal has a request on the offering.
+	RequestChecklist *openapi_types.UUID `json:"request_checklist,omitempty"`
 }
 
 // PatchedRequestedResourceRequest defines model for PatchedRequestedResourceRequest.
@@ -66769,6 +66779,10 @@ type ProviderRequestedOffering struct {
 	// RejectionReason Why the provider declined to take part in the call.
 	RejectionReason *string `json:"rejection_reason,omitempty"`
 
+	// RequestChecklist The form asked on each resource request for this offering; null when the offering asks no questions of a request.
+	RequestChecklist     *openapi_types.UUID `json:"request_checklist,omitempty"`
+	RequestChecklistName *string             `json:"request_checklist_name,omitempty"`
+
 	// RequirePurchaseOrder Whether a purchase order must accompany a resource request for this offering before the proposal can be submitted. Defaults to the offering's require_purchase_order_upload, and stays under the call manager's control afterwards.
 	RequirePurchaseOrder *bool                    `json:"require_purchase_order,omitempty"`
 	State                *RequestedOfferingStates `json:"state,omitempty"`
@@ -69888,6 +69902,21 @@ type RequestChangesRequest struct {
 	StepUuid openapi_types.UUID `json:"step_uuid"`
 }
 
+// RequestChecklistForm defines model for RequestChecklistForm.
+type RequestChecklistForm struct {
+	Checklist *ChecklistShort `json:"checklist,omitempty"`
+
+	// Completion Always null: no request, and so no answers, yet.
+	Completion *ChecklistCompletion `json:"completion,omitempty"`
+	Questions  []QuestionWithAnswer `json:"questions"`
+}
+
+// RequestChecklistRequest defines model for RequestChecklistRequest.
+type RequestChecklistRequest struct {
+	// RequestChecklist A resource_request checklist asked on each resource request for the offering; null asks nothing.
+	RequestChecklist *openapi_types.UUID `json:"request_checklist"`
+}
+
 // RequestExtensionRequest defines model for RequestExtensionRequest.
 type RequestExtensionRequest struct {
 	RequestedEndDate *openapi_types.Date     `json:"requested_end_date,omitempty"`
@@ -69987,6 +70016,10 @@ type RequestedOffering struct {
 	PlanDetails    *BasePublicPlan          `json:"plan_details,omitempty"`
 	ProviderName   *string                  `json:"provider_name,omitempty"`
 
+	// RequestChecklist The form asked on each resource request for this offering, a resource_request checklist; null asks nothing. Set or changed only while no proposal has a request on the offering.
+	RequestChecklist     *openapi_types.UUID `json:"request_checklist,omitempty"`
+	RequestChecklistName *string             `json:"request_checklist_name,omitempty"`
+
 	// RequestableComponents The components a rule can be set for: billed by their limit and priced by the call's plan.
 	RequestableComponents *[]RequestableComponent `json:"requestable_components,omitempty"`
 
@@ -70006,6 +70039,9 @@ type RequestedOfferingRequest struct {
 	Description *string                 `json:"description,omitempty"`
 	Offering    string                  `json:"offering"`
 	Plan        *string                 `json:"plan,omitempty"`
+
+	// RequestChecklist The form asked on each resource request for this offering, a resource_request checklist; null asks nothing. Set or changed only while no proposal has a request on the offering.
+	RequestChecklist *openapi_types.UUID `json:"request_checklist,omitempty"`
 }
 
 // RequestedOfferingStates defines model for RequestedOfferingStates.
@@ -95671,6 +95707,12 @@ type MarketplaceServiceProvidersUsersListParams struct {
 	Query              *string `form:"query,omitempty" json:"query,omitempty"`
 	RegistrationMethod *string `form:"registration_method,omitempty" json:"registration_method,omitempty"`
 
+	// Role Holds an active, unexpired grant of any of these roles. With role_scope_uuid, on that scope.
+	Role *[]openapi_types.UUID `form:"role,omitempty" json:"role,omitempty"`
+
+	// RoleScopeUuid Holds an active, unexpired grant on this scope: a call, organization, project, proposal, offering or other role scope. With role, the same grant must be of one of those roles.
+	RoleScopeUuid *openapi_types.UUID `form:"role_scope_uuid,omitempty" json:"role_scope_uuid,omitempty"`
+
 	// UserKeyword User keyword
 	UserKeyword *string `form:"user_keyword,omitempty" json:"user_keyword,omitempty"`
 
@@ -95744,6 +95786,12 @@ type MarketplaceServiceProvidersUsersCountParams struct {
 	// Query Filter by first name, last name, civil number, username or email
 	Query              *string `form:"query,omitempty" json:"query,omitempty"`
 	RegistrationMethod *string `form:"registration_method,omitempty" json:"registration_method,omitempty"`
+
+	// Role Holds an active, unexpired grant of any of these roles. With role_scope_uuid, on that scope.
+	Role *[]openapi_types.UUID `form:"role,omitempty" json:"role,omitempty"`
+
+	// RoleScopeUuid Holds an active, unexpired grant on this scope: a call, organization, project, proposal, offering or other role scope. With role, the same grant must be of one of those roles.
+	RoleScopeUuid *openapi_types.UUID `form:"role_scope_uuid,omitempty" json:"role_scope_uuid,omitempty"`
 
 	// UserKeyword User keyword
 	UserKeyword *string `form:"user_keyword,omitempty" json:"user_keyword,omitempty"`
@@ -104709,6 +104757,15 @@ type ProposalProposalsResourcesListParams struct {
 	PageSize *PageSize `form:"page_size,omitempty" json:"page_size,omitempty"`
 }
 
+// ProposalProposalsResourceChecklistRetrieveParams defines parameters for ProposalProposalsResourceChecklistRetrieve.
+type ProposalProposalsResourceChecklistRetrieveParams struct {
+	// IncludeAll If true, returns all questions including hidden ones (for dynamic form visibility). Default: false.
+	IncludeAll *bool `form:"include_all,omitempty" json:"include_all,omitempty"`
+}
+
+// ProposalProposalsResourceSubmitAnswersJSONBody defines parameters for ProposalProposalsResourceSubmitAnswers.
+type ProposalProposalsResourceSubmitAnswersJSONBody = []AnswerSubmitRequest
+
 // ProposalProposalsReviewerSuggestionCandidatesListParams defines parameters for ProposalProposalsReviewerSuggestionCandidatesList.
 type ProposalProposalsReviewerSuggestionCandidatesListParams struct {
 	// Page A page number within the paginated result set.
@@ -106095,6 +106152,12 @@ type ProposalPublicCallsCountParams struct {
 // ProposalPublicCallsRetrieveParams defines parameters for ProposalPublicCallsRetrieve.
 type ProposalPublicCallsRetrieveParams struct {
 	Field *[]PublicCallFieldEnum `form:"field,omitempty" json:"field,omitempty"`
+}
+
+// ProposalPublicCallsOfferingRequestChecklistRetrieveParams defines parameters for ProposalPublicCallsOfferingRequestChecklistRetrieve.
+type ProposalPublicCallsOfferingRequestChecklistRetrieveParams struct {
+	// IncludeAll If true, returns all questions including those hidden until another is answered (for dynamic form visibility). Default: false, the questions shown before any answer.
+	IncludeAll *bool `form:"include_all,omitempty" json:"include_all,omitempty"`
 }
 
 // ProposalRankingsListParams defines parameters for ProposalRankingsList.
@@ -109793,6 +109856,12 @@ type UsersListParams struct {
 	Query              *string `form:"query,omitempty" json:"query,omitempty"`
 	RegistrationMethod *string `form:"registration_method,omitempty" json:"registration_method,omitempty"`
 
+	// Role Holds an active, unexpired grant of any of these roles. With role_scope_uuid, on that scope.
+	Role *[]openapi_types.UUID `form:"role,omitempty" json:"role,omitempty"`
+
+	// RoleScopeUuid Holds an active, unexpired grant on this scope: a call, organization, project, proposal, offering or other role scope. With role, the same grant must be of one of those roles.
+	RoleScopeUuid *openapi_types.UUID `form:"role_scope_uuid,omitempty" json:"role_scope_uuid,omitempty"`
+
 	// UserKeyword User keyword
 	UserKeyword *string `form:"user_keyword,omitempty" json:"user_keyword,omitempty"`
 
@@ -109867,6 +109936,12 @@ type UsersCountParams struct {
 	Query              *string `form:"query,omitempty" json:"query,omitempty"`
 	RegistrationMethod *string `form:"registration_method,omitempty" json:"registration_method,omitempty"`
 
+	// Role Holds an active, unexpired grant of any of these roles. With role_scope_uuid, on that scope.
+	Role *[]openapi_types.UUID `form:"role,omitempty" json:"role,omitempty"`
+
+	// RoleScopeUuid Holds an active, unexpired grant on this scope: a call, organization, project, proposal, offering or other role scope. With role, the same grant must be of one of those roles.
+	RoleScopeUuid *openapi_types.UUID `form:"role_scope_uuid,omitempty" json:"role_scope_uuid,omitempty"`
+
 	// UserKeyword User keyword
 	UserKeyword *string `form:"user_keyword,omitempty" json:"user_keyword,omitempty"`
 
@@ -109940,6 +110015,12 @@ type UsersDashboardPendingActionsListParams struct {
 	// Query Filter by first name, last name, civil number, username or email
 	Query              *string `form:"query,omitempty" json:"query,omitempty"`
 	RegistrationMethod *string `form:"registration_method,omitempty" json:"registration_method,omitempty"`
+
+	// Role Holds an active, unexpired grant of any of these roles. With role_scope_uuid, on that scope.
+	Role *[]openapi_types.UUID `form:"role,omitempty" json:"role,omitempty"`
+
+	// RoleScopeUuid Holds an active, unexpired grant on this scope: a call, organization, project, proposal, offering or other role scope. With role, the same grant must be of one of those roles.
+	RoleScopeUuid *openapi_types.UUID `form:"role_scope_uuid,omitempty" json:"role_scope_uuid,omitempty"`
 
 	// UserKeyword User keyword
 	UserKeyword *string `form:"user_keyword,omitempty" json:"user_keyword,omitempty"`
@@ -110020,6 +110101,12 @@ type UsersUserActiveStatusCountListParams struct {
 	Query              *string `form:"query,omitempty" json:"query,omitempty"`
 	RegistrationMethod *string `form:"registration_method,omitempty" json:"registration_method,omitempty"`
 
+	// Role Holds an active, unexpired grant of any of these roles. With role_scope_uuid, on that scope.
+	Role *[]openapi_types.UUID `form:"role,omitempty" json:"role,omitempty"`
+
+	// RoleScopeUuid Holds an active, unexpired grant on this scope: a call, organization, project, proposal, offering or other role scope. With role, the same grant must be of one of those roles.
+	RoleScopeUuid *openapi_types.UUID `form:"role_scope_uuid,omitempty" json:"role_scope_uuid,omitempty"`
+
 	// UserKeyword User keyword
 	UserKeyword *string `form:"user_keyword,omitempty" json:"user_keyword,omitempty"`
 
@@ -110093,6 +110180,12 @@ type UsersUserActiveStatusCountCountParams struct {
 	// Query Filter by first name, last name, civil number, username or email
 	Query              *string `form:"query,omitempty" json:"query,omitempty"`
 	RegistrationMethod *string `form:"registration_method,omitempty" json:"registration_method,omitempty"`
+
+	// Role Holds an active, unexpired grant of any of these roles. With role_scope_uuid, on that scope.
+	Role *[]openapi_types.UUID `form:"role,omitempty" json:"role,omitempty"`
+
+	// RoleScopeUuid Holds an active, unexpired grant on this scope: a call, organization, project, proposal, offering or other role scope. With role, the same grant must be of one of those roles.
+	RoleScopeUuid *openapi_types.UUID `form:"role_scope_uuid,omitempty" json:"role_scope_uuid,omitempty"`
 
 	// UserKeyword User keyword
 	UserKeyword *string `form:"user_keyword,omitempty" json:"user_keyword,omitempty"`
@@ -110168,6 +110261,12 @@ type UsersUserLanguageCountListParams struct {
 	Query              *string `form:"query,omitempty" json:"query,omitempty"`
 	RegistrationMethod *string `form:"registration_method,omitempty" json:"registration_method,omitempty"`
 
+	// Role Holds an active, unexpired grant of any of these roles. With role_scope_uuid, on that scope.
+	Role *[]openapi_types.UUID `form:"role,omitempty" json:"role,omitempty"`
+
+	// RoleScopeUuid Holds an active, unexpired grant on this scope: a call, organization, project, proposal, offering or other role scope. With role, the same grant must be of one of those roles.
+	RoleScopeUuid *openapi_types.UUID `form:"role_scope_uuid,omitempty" json:"role_scope_uuid,omitempty"`
+
 	// UserKeyword User keyword
 	UserKeyword *string `form:"user_keyword,omitempty" json:"user_keyword,omitempty"`
 
@@ -110241,6 +110340,12 @@ type UsersUserLanguageCountCountParams struct {
 	// Query Filter by first name, last name, civil number, username or email
 	Query              *string `form:"query,omitempty" json:"query,omitempty"`
 	RegistrationMethod *string `form:"registration_method,omitempty" json:"registration_method,omitempty"`
+
+	// Role Holds an active, unexpired grant of any of these roles. With role_scope_uuid, on that scope.
+	Role *[]openapi_types.UUID `form:"role,omitempty" json:"role,omitempty"`
+
+	// RoleScopeUuid Holds an active, unexpired grant on this scope: a call, organization, project, proposal, offering or other role scope. With role, the same grant must be of one of those roles.
+	RoleScopeUuid *openapi_types.UUID `form:"role_scope_uuid,omitempty" json:"role_scope_uuid,omitempty"`
 
 	// UserKeyword User keyword
 	UserKeyword *string `form:"user_keyword,omitempty" json:"user_keyword,omitempty"`
@@ -110316,6 +110421,12 @@ type UsersUserRegistrationTrendListParams struct {
 	Query              *string `form:"query,omitempty" json:"query,omitempty"`
 	RegistrationMethod *string `form:"registration_method,omitempty" json:"registration_method,omitempty"`
 
+	// Role Holds an active, unexpired grant of any of these roles. With role_scope_uuid, on that scope.
+	Role *[]openapi_types.UUID `form:"role,omitempty" json:"role,omitempty"`
+
+	// RoleScopeUuid Holds an active, unexpired grant on this scope: a call, organization, project, proposal, offering or other role scope. With role, the same grant must be of one of those roles.
+	RoleScopeUuid *openapi_types.UUID `form:"role_scope_uuid,omitempty" json:"role_scope_uuid,omitempty"`
+
 	// UserKeyword User keyword
 	UserKeyword *string `form:"user_keyword,omitempty" json:"user_keyword,omitempty"`
 
@@ -110389,6 +110500,12 @@ type UsersUserRegistrationTrendCountParams struct {
 	// Query Filter by first name, last name, civil number, username or email
 	Query              *string `form:"query,omitempty" json:"query,omitempty"`
 	RegistrationMethod *string `form:"registration_method,omitempty" json:"registration_method,omitempty"`
+
+	// Role Holds an active, unexpired grant of any of these roles. With role_scope_uuid, on that scope.
+	Role *[]openapi_types.UUID `form:"role,omitempty" json:"role,omitempty"`
+
+	// RoleScopeUuid Holds an active, unexpired grant on this scope: a call, organization, project, proposal, offering or other role scope. With role, the same grant must be of one of those roles.
+	RoleScopeUuid *openapi_types.UUID `form:"role_scope_uuid,omitempty" json:"role_scope_uuid,omitempty"`
 
 	// UserKeyword User keyword
 	UserKeyword *string `form:"user_keyword,omitempty" json:"user_keyword,omitempty"`
@@ -110499,6 +110616,12 @@ type UsersDataAccessHistoryListParams struct {
 	Query              *string `form:"query,omitempty" json:"query,omitempty"`
 	RegistrationMethod *string `form:"registration_method,omitempty" json:"registration_method,omitempty"`
 
+	// Role Holds an active, unexpired grant of any of these roles. With role_scope_uuid, on that scope.
+	Role *[]openapi_types.UUID `form:"role,omitempty" json:"role,omitempty"`
+
+	// RoleScopeUuid Holds an active, unexpired grant on this scope: a call, organization, project, proposal, offering or other role scope. With role, the same grant must be of one of those roles.
+	RoleScopeUuid *openapi_types.UUID `form:"role_scope_uuid,omitempty" json:"role_scope_uuid,omitempty"`
+
 	// StartDate Filter logs from this date (inclusive)
 	StartDate *openapi_types.Date `form:"start_date,omitempty" json:"start_date,omitempty"`
 
@@ -110581,6 +110704,12 @@ type UsersHistoryListParams struct {
 	// Query Filter by first name, last name, civil number, username or email
 	Query              *string `form:"query,omitempty" json:"query,omitempty"`
 	RegistrationMethod *string `form:"registration_method,omitempty" json:"registration_method,omitempty"`
+
+	// Role Holds an active, unexpired grant of any of these roles. With role_scope_uuid, on that scope.
+	Role *[]openapi_types.UUID `form:"role,omitempty" json:"role,omitempty"`
+
+	// RoleScopeUuid Holds an active, unexpired grant on this scope: a call, organization, project, proposal, offering or other role scope. With role, the same grant must be of one of those roles.
+	RoleScopeUuid *openapi_types.UUID `form:"role_scope_uuid,omitempty" json:"role_scope_uuid,omitempty"`
 
 	// UserKeyword User keyword
 	UserKeyword *string `form:"user_keyword,omitempty" json:"user_keyword,omitempty"`
@@ -113987,6 +114116,9 @@ type ProposalProposalsResourcePurchaseOrderSetFormdataRequestBody = RequestedRes
 // ProposalProposalsResourcePurchaseOrderSetMultipartRequestBody defines body for ProposalProposalsResourcePurchaseOrderSet for multipart/form-data ContentType.
 type ProposalProposalsResourcePurchaseOrderSetMultipartRequestBody = RequestedResourcePurchaseOrderRequestMultipart
 
+// ProposalProposalsResourceSubmitAnswersJSONRequestBody defines body for ProposalProposalsResourceSubmitAnswers for application/json ContentType.
+type ProposalProposalsResourceSubmitAnswersJSONRequestBody = ProposalProposalsResourceSubmitAnswersJSONBody
+
 // ProposalProposalsRevokeRoleAssignmentJSONRequestBody defines body for ProposalProposalsRevokeRoleAssignment for application/json ContentType.
 type ProposalProposalsRevokeRoleAssignmentJSONRequestBody = ProposalRoleAssignmentActionRequest
 
@@ -114154,6 +114286,9 @@ type ProposalProtectedCallsOfferingsPartialUpdateJSONRequestBody = PatchedReques
 
 // ProposalProtectedCallsOfferingsUpdateJSONRequestBody defines body for ProposalProtectedCallsOfferingsUpdate for application/json ContentType.
 type ProposalProtectedCallsOfferingsUpdateJSONRequestBody = RequestedOfferingRequest
+
+// ProposalProtectedCallsOfferingRequestChecklistJSONRequestBody defines body for ProposalProtectedCallsOfferingRequestChecklist for application/json ContentType.
+type ProposalProtectedCallsOfferingRequestChecklistJSONRequestBody = RequestChecklistRequest
 
 // ProposalProtectedCallsPanelsSetJSONRequestBody defines body for ProposalProtectedCallsPanelsSet for application/json ContentType.
 type ProposalProtectedCallsPanelsSetJSONRequestBody = CallPanelRequest
@@ -157816,6 +157951,16 @@ type ClientInterface interface {
 	// Takes a body of the `application/json` content type.
 	ProposalProposalsResourcesUpdate(ctx context.Context, uuid string, objUuid string, body ProposalProposalsResourcesUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// ProposalProposalsResourceChecklistRetrieve performs a GET /api/proposal-proposals/{uuid}/resources/{obj_uuid}/checklist/ (the `ProposalProposalsResourceChecklistRetrieve` operationId) request.
+	//
+	// The questions the call offering asks of this resource request, with the request's answers. The answers are created on first read for a request made before the offering had a form. 400 when the offering asks no questions.
+	ProposalProposalsResourceChecklistRetrieve(ctx context.Context, uuid string, objUuid string, params *ProposalProposalsResourceChecklistRetrieveParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ProposalProposalsResourceCompletionStatusRetrieve performs a GET /api/proposal-proposals/{uuid}/resources/{obj_uuid}/completion_status/ (the `ProposalProposalsResourceCompletionStatusRetrieve` operationId) request.
+	//
+	// How far this resource request's answers to its call offering's questions are: completed, percentage, unanswered required questions. 400 when the offering asks no questions.
+	ProposalProposalsResourceCompletionStatusRetrieve(ctx context.Context, uuid string, objUuid string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// ProposalProposalsResourcePurchaseOrderDelete performs a DELETE /api/proposal-proposals/{uuid}/resources/{obj_uuid}/purchase_order/ (the `ProposalProposalsResourcePurchaseOrderDelete` operationId) request.
 	//
 	// Remove the purchase order of a requested resource.
@@ -157838,6 +157983,18 @@ type ClientInterface interface {
 	//
 	// Upload or replace the purchase order of a requested resource.
 	ProposalProposalsResourcePurchaseOrderSetWithFormdataBody(ctx context.Context, uuid string, objUuid string, body ProposalProposalsResourcePurchaseOrderSetFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ProposalProposalsResourceSubmitAnswersWithBody performs a POST /api/proposal-proposals/{uuid}/resources/{obj_uuid}/submit_answers/ (the `ProposalProposalsResourceSubmitAnswers` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Answer the questions the call offering asks of this resource request. Open to whoever may change the proposal's requested resources: the applicant team while the proposal is a draft or a request for changes unlocks its resources, and the call team.
+	ProposalProposalsResourceSubmitAnswersWithBody(ctx context.Context, uuid string, objUuid string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ProposalProposalsResourceSubmitAnswers performs a POST /api/proposal-proposals/{uuid}/resources/{obj_uuid}/submit_answers/ (the `ProposalProposalsResourceSubmitAnswers` operationId) request.
+	// Takes a body of the `application/json` content type.
+	//
+	// Answer the questions the call offering asks of this resource request. Open to whoever may change the proposal's requested resources: the applicant team while the proposal is a draft or a request for changes unlocks its resources, and the call team.
+	ProposalProposalsResourceSubmitAnswers(ctx context.Context, uuid string, objUuid string, body ProposalProposalsResourceSubmitAnswersJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ProposalProposalsReviewerSuggestionCandidatesList performs a GET /api/proposal-proposals/{uuid}/reviewer_suggestion_candidates/ (the `ProposalProposalsReviewerSuggestionCandidatesList` operationId) request.
 	//
@@ -158418,7 +158575,7 @@ type ClientInterface interface {
 
 	// ProposalProtectedCallsExportProposals performs a GET /api/proposal-protected-calls/{uuid}/export-proposals/ (the `ProposalProtectedCallsExportProposals` operationId) request.
 	//
-	// Download the call's proposals as CSV or as an Excel workbook, one row per proposal, with one column per requested offering component. The column set is derived from the call, so it is the same for every row and between exports of the same call.
+	// Download the call's proposals as CSV or as an Excel workbook, one row per proposal, with one column per requested offering component. The column set is derived from the call, so it is the same for every row and between exports of the same call. When the call's offerings ask questions of each resource request, the Excel workbook has a second sheet, Resource requests: one row per request with its proposal, offering, plan, limits and a column per question.
 	ProposalProtectedCallsExportProposals(ctx context.Context, uuid openapi_types.UUID, params *ProposalProtectedCallsExportProposalsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ProposalProtectedCallsExportReviews performs a GET /api/proposal-protected-calls/{uuid}/export-reviews/ (the `ProposalProtectedCallsExportReviews` operationId) request.
@@ -158695,6 +158852,18 @@ type ClientInterface interface {
 	// ProposalProtectedCallsOfferingsUpdate performs a PUT /api/proposal-protected-calls/{uuid}/offerings/{obj_uuid}/ (the `ProposalProtectedCallsOfferingsUpdate` operationId) request.
 	// Takes a body of the `application/json` content type.
 	ProposalProtectedCallsOfferingsUpdate(ctx context.Context, uuid string, objUuid string, body ProposalProtectedCallsOfferingsUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ProposalProtectedCallsOfferingRequestChecklistWithBody performs a POST /api/proposal-protected-calls/{uuid}/offerings/{obj_uuid}/request_checklist/ (the `ProposalProtectedCallsOfferingRequestChecklist` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Choose the form asked on each resource request for a call offering, in any state of the offering -- a resource_request checklist, or null to ask nothing. Refused once a proposal has a request on the offering.
+	ProposalProtectedCallsOfferingRequestChecklistWithBody(ctx context.Context, uuid string, objUuid string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ProposalProtectedCallsOfferingRequestChecklist performs a POST /api/proposal-protected-calls/{uuid}/offerings/{obj_uuid}/request_checklist/ (the `ProposalProtectedCallsOfferingRequestChecklist` operationId) request.
+	// Takes a body of the `application/json` content type.
+	//
+	// Choose the form asked on each resource request for a call offering, in any state of the offering -- a resource_request checklist, or null to ask nothing. Refused once a proposal has a request on the offering.
+	ProposalProtectedCallsOfferingRequestChecklist(ctx context.Context, uuid string, objUuid string, body ProposalProtectedCallsOfferingRequestChecklistJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ProposalProtectedCallsPanelsList performs a GET /api/proposal-protected-calls/{uuid}/panels/ (the `ProposalProtectedCallsPanelsList` operationId) request.
 	//
@@ -159328,6 +159497,11 @@ type ClientInterface interface {
 	//
 	// Check if the current user is eligible to submit proposals to this call.
 	ProposalPublicCallsCheckEligibilityRetrieve(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ProposalPublicCallsOfferingRequestChecklistRetrieve performs a GET /api/proposal-public-calls/{uuid}/offerings/{obj_uuid}/request_checklist/ (the `ProposalPublicCallsOfferingRequestChecklistRetrieve` operationId) request.
+	//
+	// The questions an accepted offering of the call asks of each resource request, before any request exists: the shape of a request's checklist answer, with completion null and no existing answers. Open to whoever sees the call. 400 when the offering asks no questions; 404 for an offering that is not an accepted offering of an active or archived call.
+	ProposalPublicCallsOfferingRequestChecklistRetrieve(ctx context.Context, uuid string, objUuid string, params *ProposalPublicCallsOfferingRequestChecklistRetrieveParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ProposalRankingsList performs a GET /api/proposal-rankings/ (the `ProposalRankingsList` operationId) request.
 	ProposalRankingsList(ctx context.Context, params *ProposalRankingsListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -218648,6 +218822,36 @@ func (c *Client) ProposalProposalsResourcesUpdate(ctx context.Context, uuid stri
 	return c.Client.Do(req)
 }
 
+// ProposalProposalsResourceChecklistRetrieve performs a GET /api/proposal-proposals/{uuid}/resources/{obj_uuid}/checklist/ (the `ProposalProposalsResourceChecklistRetrieve` operationId) request.
+//
+// The questions the call offering asks of this resource request, with the request's answers. The answers are created on first read for a request made before the offering had a form. 400 when the offering asks no questions.
+func (c *Client) ProposalProposalsResourceChecklistRetrieve(ctx context.Context, uuid string, objUuid string, params *ProposalProposalsResourceChecklistRetrieveParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewProposalProposalsResourceChecklistRetrieveRequest(c.Server, uuid, objUuid, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ProposalProposalsResourceCompletionStatusRetrieve performs a GET /api/proposal-proposals/{uuid}/resources/{obj_uuid}/completion_status/ (the `ProposalProposalsResourceCompletionStatusRetrieve` operationId) request.
+//
+// How far this resource request's answers to its call offering's questions are: completed, percentage, unanswered required questions. 400 when the offering asks no questions.
+func (c *Client) ProposalProposalsResourceCompletionStatusRetrieve(ctx context.Context, uuid string, objUuid string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewProposalProposalsResourceCompletionStatusRetrieveRequest(c.Server, uuid, objUuid)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // ProposalProposalsResourcePurchaseOrderDelete performs a DELETE /api/proposal-proposals/{uuid}/resources/{obj_uuid}/purchase_order/ (the `ProposalProposalsResourcePurchaseOrderDelete` operationId) request.
 //
 // Remove the purchase order of a requested resource.
@@ -218701,6 +218905,38 @@ func (c *Client) ProposalProposalsResourcePurchaseOrderSet(ctx context.Context, 
 // Upload or replace the purchase order of a requested resource.
 func (c *Client) ProposalProposalsResourcePurchaseOrderSetWithFormdataBody(ctx context.Context, uuid string, objUuid string, body ProposalProposalsResourcePurchaseOrderSetFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewProposalProposalsResourcePurchaseOrderSetRequestWithFormdataBody(c.Server, uuid, objUuid, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ProposalProposalsResourceSubmitAnswersWithBody performs a POST /api/proposal-proposals/{uuid}/resources/{obj_uuid}/submit_answers/ (the `ProposalProposalsResourceSubmitAnswers` operationId) request,
+// with any type of body and a specified content type.
+//
+// Answer the questions the call offering asks of this resource request. Open to whoever may change the proposal's requested resources: the applicant team while the proposal is a draft or a request for changes unlocks its resources, and the call team.
+func (c *Client) ProposalProposalsResourceSubmitAnswersWithBody(ctx context.Context, uuid string, objUuid string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewProposalProposalsResourceSubmitAnswersRequestWithBody(c.Server, uuid, objUuid, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ProposalProposalsResourceSubmitAnswers performs a POST /api/proposal-proposals/{uuid}/resources/{obj_uuid}/submit_answers/ (the `ProposalProposalsResourceSubmitAnswers` operationId) request.
+// Takes a body of the `application/json` content type.
+//
+// Answer the questions the call offering asks of this resource request. Open to whoever may change the proposal's requested resources: the applicant team while the proposal is a draft or a request for changes unlocks its resources, and the call team.
+func (c *Client) ProposalProposalsResourceSubmitAnswers(ctx context.Context, uuid string, objUuid string, body ProposalProposalsResourceSubmitAnswersJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewProposalProposalsResourceSubmitAnswersRequest(c.Server, uuid, objUuid, body)
 	if err != nil {
 		return nil, err
 	}
@@ -220300,7 +220536,7 @@ func (c *Client) ProposalProtectedCallsExportPanelSheet(ctx context.Context, uui
 
 // ProposalProtectedCallsExportProposals performs a GET /api/proposal-protected-calls/{uuid}/export-proposals/ (the `ProposalProtectedCallsExportProposals` operationId) request.
 //
-// Download the call's proposals as CSV or as an Excel workbook, one row per proposal, with one column per requested offering component. The column set is derived from the call, so it is the same for every row and between exports of the same call.
+// Download the call's proposals as CSV or as an Excel workbook, one row per proposal, with one column per requested offering component. The column set is derived from the call, so it is the same for every row and between exports of the same call. When the call's offerings ask questions of each resource request, the Excel workbook has a second sheet, Resource requests: one row per request with its proposal, offering, plan, limits and a column per question.
 func (c *Client) ProposalProtectedCallsExportProposals(ctx context.Context, uuid openapi_types.UUID, params *ProposalProtectedCallsExportProposalsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewProposalProtectedCallsExportProposalsRequest(c.Server, uuid, params)
 	if err != nil {
@@ -221078,6 +221314,38 @@ func (c *Client) ProposalProtectedCallsOfferingsUpdateWithBody(ctx context.Conte
 // Takes a body of the `application/json` content type.
 func (c *Client) ProposalProtectedCallsOfferingsUpdate(ctx context.Context, uuid string, objUuid string, body ProposalProtectedCallsOfferingsUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewProposalProtectedCallsOfferingsUpdateRequest(c.Server, uuid, objUuid, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ProposalProtectedCallsOfferingRequestChecklistWithBody performs a POST /api/proposal-protected-calls/{uuid}/offerings/{obj_uuid}/request_checklist/ (the `ProposalProtectedCallsOfferingRequestChecklist` operationId) request,
+// with any type of body and a specified content type.
+//
+// Choose the form asked on each resource request for a call offering, in any state of the offering -- a resource_request checklist, or null to ask nothing. Refused once a proposal has a request on the offering.
+func (c *Client) ProposalProtectedCallsOfferingRequestChecklistWithBody(ctx context.Context, uuid string, objUuid string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewProposalProtectedCallsOfferingRequestChecklistRequestWithBody(c.Server, uuid, objUuid, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ProposalProtectedCallsOfferingRequestChecklist performs a POST /api/proposal-protected-calls/{uuid}/offerings/{obj_uuid}/request_checklist/ (the `ProposalProtectedCallsOfferingRequestChecklist` operationId) request.
+// Takes a body of the `application/json` content type.
+//
+// Choose the form asked on each resource request for a call offering, in any state of the offering -- a resource_request checklist, or null to ask nothing. Refused once a proposal has a request on the offering.
+func (c *Client) ProposalProtectedCallsOfferingRequestChecklist(ctx context.Context, uuid string, objUuid string, body ProposalProtectedCallsOfferingRequestChecklistJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewProposalProtectedCallsOfferingRequestChecklistRequest(c.Server, uuid, objUuid, body)
 	if err != nil {
 		return nil, err
 	}
@@ -222921,6 +223189,21 @@ func (c *Client) ProposalPublicCallsRetrieve(ctx context.Context, uuid openapi_t
 // Check if the current user is eligible to submit proposals to this call.
 func (c *Client) ProposalPublicCallsCheckEligibilityRetrieve(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewProposalPublicCallsCheckEligibilityRetrieveRequest(c.Server, uuid)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ProposalPublicCallsOfferingRequestChecklistRetrieve performs a GET /api/proposal-public-calls/{uuid}/offerings/{obj_uuid}/request_checklist/ (the `ProposalPublicCallsOfferingRequestChecklistRetrieve` operationId) request.
+//
+// The questions an accepted offering of the call asks of each resource request, before any request exists: the shape of a request's checklist answer, with completion null and no existing answers. Open to whoever sees the call. 400 when the offering asks no questions; 404 for an offering that is not an accepted offering of an active or archived call.
+func (c *Client) ProposalPublicCallsOfferingRequestChecklistRetrieve(ctx context.Context, uuid string, objUuid string, params *ProposalPublicCallsOfferingRequestChecklistRetrieveParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewProposalPublicCallsOfferingRequestChecklistRetrieveRequest(c.Server, uuid, objUuid, params)
 	if err != nil {
 		return nil, err
 	}
@@ -365169,6 +365452,30 @@ func NewMarketplaceServiceProvidersUsersListRequest(server string, serviceProvid
 
 		}
 
+		if params.Role != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "role", *params.Role, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.RoleScopeUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "role_scope_uuid", *params.RoleScopeUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.UserKeyword != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "user_keyword", *params.UserKeyword, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
@@ -365521,6 +365828,30 @@ func NewMarketplaceServiceProvidersUsersCountRequest(server string, serviceProvi
 		if params.RegistrationMethod != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "registration_method", *params.RegistrationMethod, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Role != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "role", *params.Role, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.RoleScopeUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "role_scope_uuid", *params.RoleScopeUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -438534,6 +438865,115 @@ func NewProposalProposalsResourcesUpdateRequestWithBody(server string, uuid stri
 	return req, nil
 }
 
+// NewProposalProposalsResourceChecklistRetrieveRequest constructs an http.Request for the ProposalProposalsResourceChecklistRetrieve method
+func NewProposalProposalsResourceChecklistRetrieveRequest(server string, uuid string, objUuid string, params *ProposalProposalsResourceChecklistRetrieveParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "obj_uuid", objUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/proposal-proposals/%s/resources/%s/checklist/", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.IncludeAll != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "include_all", *params.IncludeAll, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewProposalProposalsResourceCompletionStatusRetrieveRequest constructs an http.Request for the ProposalProposalsResourceCompletionStatusRetrieve method
+func NewProposalProposalsResourceCompletionStatusRetrieveRequest(server string, uuid string, objUuid string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "obj_uuid", objUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/proposal-proposals/%s/resources/%s/completion_status/", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewProposalProposalsResourcePurchaseOrderDeleteRequest constructs an http.Request for the ProposalProposalsResourcePurchaseOrderDelete method
 func NewProposalProposalsResourcePurchaseOrderDeleteRequest(server string, uuid string, objUuid string) (*http.Request, error) {
 	var err error
@@ -438621,6 +439061,60 @@ func NewProposalProposalsResourcePurchaseOrderSetRequestWithBody(server string, 
 	}
 
 	operationPath := fmt.Sprintf("/api/proposal-proposals/%s/resources/%s/purchase_order/", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewProposalProposalsResourceSubmitAnswersRequest calls the generic ProposalProposalsResourceSubmitAnswers builder with application/json body
+func NewProposalProposalsResourceSubmitAnswersRequest(server string, uuid string, objUuid string, body ProposalProposalsResourceSubmitAnswersJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewProposalProposalsResourceSubmitAnswersRequestWithBody(server, uuid, objUuid, "application/json", bodyReader)
+}
+
+// NewProposalProposalsResourceSubmitAnswersRequestWithBody constructs an http.Request for the ProposalProposalsResourceSubmitAnswers method, with any body, and a specified content type
+func NewProposalProposalsResourceSubmitAnswersRequestWithBody(server string, uuid string, objUuid string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "obj_uuid", objUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/proposal-proposals/%s/resources/%s/submit_answers/", pathParam0, pathParam1)
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -447403,6 +447897,60 @@ func NewProposalProtectedCallsOfferingsUpdateRequestWithBody(server string, uuid
 	return req, nil
 }
 
+// NewProposalProtectedCallsOfferingRequestChecklistRequest calls the generic ProposalProtectedCallsOfferingRequestChecklist builder with application/json body
+func NewProposalProtectedCallsOfferingRequestChecklistRequest(server string, uuid string, objUuid string, body ProposalProtectedCallsOfferingRequestChecklistJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewProposalProtectedCallsOfferingRequestChecklistRequestWithBody(server, uuid, objUuid, "application/json", bodyReader)
+}
+
+// NewProposalProtectedCallsOfferingRequestChecklistRequestWithBody constructs an http.Request for the ProposalProtectedCallsOfferingRequestChecklist method, with any body, and a specified content type
+func NewProposalProtectedCallsOfferingRequestChecklistRequestWithBody(server string, uuid string, objUuid string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "obj_uuid", objUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/proposal-protected-calls/%s/offerings/%s/request_checklist/", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewProposalProtectedCallsPanelsListRequest constructs an http.Request for the ProposalProtectedCallsPanelsList method
 func NewProposalProtectedCallsPanelsListRequest(server string, uuid openapi_types.UUID, params *ProposalProtectedCallsPanelsListParams) (*http.Request, error) {
 	var err error
@@ -453342,6 +453890,74 @@ func NewProposalPublicCallsCheckEligibilityRetrieveRequest(server string, uuid o
 	queryURL, err := serverURL.Parse(operationPath)
 	if err != nil {
 		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewProposalPublicCallsOfferingRequestChecklistRetrieveRequest constructs an http.Request for the ProposalPublicCallsOfferingRequestChecklistRetrieve method
+func NewProposalPublicCallsOfferingRequestChecklistRetrieveRequest(server string, uuid string, objUuid string, params *ProposalPublicCallsOfferingRequestChecklistRetrieveParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "obj_uuid", objUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/proposal-public-calls/%s/offerings/%s/request_checklist/", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.IncludeAll != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "include_all", *params.IncludeAll, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
 	}
 
 	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
@@ -491855,6 +492471,30 @@ func NewUsersListRequest(server string, params *UsersListParams) (*http.Request,
 
 		}
 
+		if params.Role != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "role", *params.Role, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.RoleScopeUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "role_scope_uuid", *params.RoleScopeUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.UserKeyword != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "user_keyword", *params.UserKeyword, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
@@ -492200,6 +492840,30 @@ func NewUsersCountRequest(server string, params *UsersCountParams) (*http.Reques
 		if params.RegistrationMethod != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "registration_method", *params.RegistrationMethod, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Role != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "role", *params.Role, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.RoleScopeUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "role_scope_uuid", *params.RoleScopeUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -492672,6 +493336,30 @@ func NewUsersDashboardPendingActionsListRequest(server string, params *UsersDash
 		if params.RegistrationMethod != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "registration_method", *params.RegistrationMethod, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Role != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "role", *params.Role, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.RoleScopeUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "role_scope_uuid", *params.RoleScopeUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -493197,6 +493885,30 @@ func NewUsersUserActiveStatusCountListRequest(server string, params *UsersUserAc
 
 		}
 
+		if params.Role != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "role", *params.Role, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.RoleScopeUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "role_scope_uuid", *params.RoleScopeUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.UserKeyword != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "user_keyword", *params.UserKeyword, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
@@ -493542,6 +494254,30 @@ func NewUsersUserActiveStatusCountCountRequest(server string, params *UsersUserA
 		if params.RegistrationMethod != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "registration_method", *params.RegistrationMethod, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Role != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "role", *params.Role, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.RoleScopeUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "role_scope_uuid", *params.RoleScopeUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -493905,6 +494641,30 @@ func NewUsersUserLanguageCountListRequest(server string, params *UsersUserLangua
 
 		}
 
+		if params.Role != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "role", *params.Role, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.RoleScopeUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "role_scope_uuid", *params.RoleScopeUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.UserKeyword != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "user_keyword", *params.UserKeyword, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
@@ -494250,6 +495010,30 @@ func NewUsersUserLanguageCountCountRequest(server string, params *UsersUserLangu
 		if params.RegistrationMethod != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "registration_method", *params.RegistrationMethod, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Role != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "role", *params.Role, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.RoleScopeUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "role_scope_uuid", *params.RoleScopeUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -494613,6 +495397,30 @@ func NewUsersUserRegistrationTrendListRequest(server string, params *UsersUserRe
 
 		}
 
+		if params.Role != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "role", *params.Role, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.RoleScopeUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "role_scope_uuid", *params.RoleScopeUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.UserKeyword != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "user_keyword", *params.UserKeyword, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
@@ -494958,6 +495766,30 @@ func NewUsersUserRegistrationTrendCountRequest(server string, params *UsersUserR
 		if params.RegistrationMethod != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "registration_method", *params.RegistrationMethod, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Role != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "role", *params.Role, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.RoleScopeUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "role_scope_uuid", *params.RoleScopeUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -495785,6 +496617,30 @@ func NewUsersDataAccessHistoryListRequest(server string, uuid openapi_types.UUID
 
 		}
 
+		if params.Role != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "role", *params.Role, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.RoleScopeUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "role_scope_uuid", *params.RoleScopeUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.StartDate != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "start_date", *params.StartDate, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date"}); err != nil {
@@ -496207,6 +497063,30 @@ func NewUsersHistoryListRequest(server string, uuid openapi_types.UUID, params *
 		if params.RegistrationMethod != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "registration_method", *params.RegistrationMethod, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Role != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "role", *params.Role, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.RoleScopeUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "role_scope_uuid", *params.RoleScopeUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -526703,6 +527583,20 @@ type ClientWithResponsesInterface interface {
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	ProposalProposalsResourcesUpdateWithResponse(ctx context.Context, uuid string, objUuid string, body ProposalProposalsResourcesUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*ProposalProposalsResourcesUpdateResponse, error)
 
+	// ProposalProposalsResourceChecklistRetrieveWithResponse performs a GET /api/proposal-proposals/{uuid}/resources/{obj_uuid}/checklist/ (the `ProposalProposalsResourceChecklistRetrieve` operationId) request.
+	//
+	// The questions the call offering asks of this resource request, with the request's answers. The answers are created on first read for a request made before the offering had a form. 400 when the offering asks no questions.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	ProposalProposalsResourceChecklistRetrieveWithResponse(ctx context.Context, uuid string, objUuid string, params *ProposalProposalsResourceChecklistRetrieveParams, reqEditors ...RequestEditorFn) (*ProposalProposalsResourceChecklistRetrieveResponse, error)
+
+	// ProposalProposalsResourceCompletionStatusRetrieveWithResponse performs a GET /api/proposal-proposals/{uuid}/resources/{obj_uuid}/completion_status/ (the `ProposalProposalsResourceCompletionStatusRetrieve` operationId) request.
+	//
+	// How far this resource request's answers to its call offering's questions are: completed, percentage, unanswered required questions. 400 when the offering asks no questions.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	ProposalProposalsResourceCompletionStatusRetrieveWithResponse(ctx context.Context, uuid string, objUuid string, reqEditors ...RequestEditorFn) (*ProposalProposalsResourceCompletionStatusRetrieveResponse, error)
+
 	// ProposalProposalsResourcePurchaseOrderDeleteWithResponse performs a DELETE /api/proposal-proposals/{uuid}/resources/{obj_uuid}/purchase_order/ (the `ProposalProposalsResourcePurchaseOrderDelete` operationId) request.
 	//
 	// Remove the purchase order of a requested resource.
@@ -526729,6 +527623,20 @@ type ClientWithResponsesInterface interface {
 	//
 	// Upload or replace the purchase order of a requested resource.
 	ProposalProposalsResourcePurchaseOrderSetWithFormdataBodyWithResponse(ctx context.Context, uuid string, objUuid string, body ProposalProposalsResourcePurchaseOrderSetFormdataRequestBody, reqEditors ...RequestEditorFn) (*ProposalProposalsResourcePurchaseOrderSetResponse, error)
+
+	// ProposalProposalsResourceSubmitAnswersWithBodyWithResponse performs a POST /api/proposal-proposals/{uuid}/resources/{obj_uuid}/submit_answers/ (the `ProposalProposalsResourceSubmitAnswers` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Answer the questions the call offering asks of this resource request. Open to whoever may change the proposal's requested resources: the applicant team while the proposal is a draft or a request for changes unlocks its resources, and the call team.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	ProposalProposalsResourceSubmitAnswersWithBodyWithResponse(ctx context.Context, uuid string, objUuid string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ProposalProposalsResourceSubmitAnswersResponse, error)
+
+	// ProposalProposalsResourceSubmitAnswersWithResponse performs a POST /api/proposal-proposals/{uuid}/resources/{obj_uuid}/submit_answers/ (the `ProposalProposalsResourceSubmitAnswers` operationId) request.
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Answer the questions the call offering asks of this resource request. Open to whoever may change the proposal's requested resources: the applicant team while the proposal is a draft or a request for changes unlocks its resources, and the call team.
+	ProposalProposalsResourceSubmitAnswersWithResponse(ctx context.Context, uuid string, objUuid string, body ProposalProposalsResourceSubmitAnswersJSONRequestBody, reqEditors ...RequestEditorFn) (*ProposalProposalsResourceSubmitAnswersResponse, error)
 
 	// ProposalProposalsReviewerSuggestionCandidatesListWithResponse performs a GET /api/proposal-proposals/{uuid}/reviewer_suggestion_candidates/ (the `ProposalProposalsReviewerSuggestionCandidatesList` operationId) request.
 	//
@@ -527435,7 +528343,7 @@ type ClientWithResponsesInterface interface {
 
 	// ProposalProtectedCallsExportProposalsWithResponse performs a GET /api/proposal-protected-calls/{uuid}/export-proposals/ (the `ProposalProtectedCallsExportProposals` operationId) request.
 	//
-	// Download the call's proposals as CSV or as an Excel workbook, one row per proposal, with one column per requested offering component. The column set is derived from the call, so it is the same for every row and between exports of the same call.
+	// Download the call's proposals as CSV or as an Excel workbook, one row per proposal, with one column per requested offering component. The column set is derived from the call, so it is the same for every row and between exports of the same call. When the call's offerings ask questions of each resource request, the Excel workbook has a second sheet, Resource requests: one row per request with its proposal, offering, plan, limits and a column per question.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	ProposalProtectedCallsExportProposalsWithResponse(ctx context.Context, uuid openapi_types.UUID, params *ProposalProtectedCallsExportProposalsParams, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsExportProposalsResponse, error)
@@ -527774,6 +528682,20 @@ type ClientWithResponsesInterface interface {
 	// ProposalProtectedCallsOfferingsUpdateWithResponse performs a PUT /api/proposal-protected-calls/{uuid}/offerings/{obj_uuid}/ (the `ProposalProtectedCallsOfferingsUpdate` operationId) request.
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	ProposalProtectedCallsOfferingsUpdateWithResponse(ctx context.Context, uuid string, objUuid string, body ProposalProtectedCallsOfferingsUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsOfferingsUpdateResponse, error)
+
+	// ProposalProtectedCallsOfferingRequestChecklistWithBodyWithResponse performs a POST /api/proposal-protected-calls/{uuid}/offerings/{obj_uuid}/request_checklist/ (the `ProposalProtectedCallsOfferingRequestChecklist` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Choose the form asked on each resource request for a call offering, in any state of the offering -- a resource_request checklist, or null to ask nothing. Refused once a proposal has a request on the offering.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	ProposalProtectedCallsOfferingRequestChecklistWithBodyWithResponse(ctx context.Context, uuid string, objUuid string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsOfferingRequestChecklistResponse, error)
+
+	// ProposalProtectedCallsOfferingRequestChecklistWithResponse performs a POST /api/proposal-protected-calls/{uuid}/offerings/{obj_uuid}/request_checklist/ (the `ProposalProtectedCallsOfferingRequestChecklist` operationId) request.
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Choose the form asked on each resource request for a call offering, in any state of the offering -- a resource_request checklist, or null to ask nothing. Refused once a proposal has a request on the offering.
+	ProposalProtectedCallsOfferingRequestChecklistWithResponse(ctx context.Context, uuid string, objUuid string, body ProposalProtectedCallsOfferingRequestChecklistJSONRequestBody, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsOfferingRequestChecklistResponse, error)
 
 	// ProposalProtectedCallsPanelsListWithResponse performs a GET /api/proposal-protected-calls/{uuid}/panels/ (the `ProposalProtectedCallsPanelsList` operationId) request.
 	//
@@ -528569,6 +529491,13 @@ type ClientWithResponsesInterface interface {
 	//
 	// Returns a wrapper object for the known response body format(s).
 	ProposalPublicCallsCheckEligibilityRetrieveWithResponse(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*ProposalPublicCallsCheckEligibilityRetrieveResponse, error)
+
+	// ProposalPublicCallsOfferingRequestChecklistRetrieveWithResponse performs a GET /api/proposal-public-calls/{uuid}/offerings/{obj_uuid}/request_checklist/ (the `ProposalPublicCallsOfferingRequestChecklistRetrieve` operationId) request.
+	//
+	// The questions an accepted offering of the call asks of each resource request, before any request exists: the shape of a request's checklist answer, with completion null and no existing answers. Open to whoever sees the call. 400 when the offering asks no questions; 404 for an offering that is not an accepted offering of an active or archived call.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	ProposalPublicCallsOfferingRequestChecklistRetrieveWithResponse(ctx context.Context, uuid string, objUuid string, params *ProposalPublicCallsOfferingRequestChecklistRetrieveParams, reqEditors ...RequestEditorFn) (*ProposalPublicCallsOfferingRequestChecklistRetrieveResponse, error)
 
 	// ProposalRankingsListWithResponse performs a GET /api/proposal-rankings/ (the `ProposalRankingsList` operationId) request.
 	//
@@ -635210,6 +636139,116 @@ func (r ProposalProposalsResourcesUpdateResponse) ContentType() string {
 	return ""
 }
 
+type ProposalProposalsResourceChecklistRetrieveResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ChecklistResponse
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *interface{}
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *interface{}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ProposalProposalsResourceChecklistRetrieveResponse) GetJSON200() *ChecklistResponse {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r ProposalProposalsResourceChecklistRetrieveResponse) GetJSON400() *interface{} {
+	return r.JSON400
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r ProposalProposalsResourceChecklistRetrieveResponse) GetJSON404() *interface{} {
+	return r.JSON404
+}
+
+// GetBody returns the raw response body bytes
+func (r ProposalProposalsResourceChecklistRetrieveResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ProposalProposalsResourceChecklistRetrieveResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ProposalProposalsResourceChecklistRetrieveResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ProposalProposalsResourceChecklistRetrieveResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ProposalProposalsResourceCompletionStatusRetrieveResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ChecklistCompletion
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *interface{}
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *interface{}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ProposalProposalsResourceCompletionStatusRetrieveResponse) GetJSON200() *ChecklistCompletion {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r ProposalProposalsResourceCompletionStatusRetrieveResponse) GetJSON400() *interface{} {
+	return r.JSON400
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r ProposalProposalsResourceCompletionStatusRetrieveResponse) GetJSON404() *interface{} {
+	return r.JSON404
+}
+
+// GetBody returns the raw response body bytes
+func (r ProposalProposalsResourceCompletionStatusRetrieveResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ProposalProposalsResourceCompletionStatusRetrieveResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ProposalProposalsResourceCompletionStatusRetrieveResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ProposalProposalsResourceCompletionStatusRetrieveResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type ProposalProposalsResourcePurchaseOrderDeleteResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -635279,6 +636318,61 @@ func (r ProposalProposalsResourcePurchaseOrderSetResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r ProposalProposalsResourcePurchaseOrderSetResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ProposalProposalsResourceSubmitAnswersResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *AnswerSubmitResponse
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *interface{}
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *interface{}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ProposalProposalsResourceSubmitAnswersResponse) GetJSON200() *AnswerSubmitResponse {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r ProposalProposalsResourceSubmitAnswersResponse) GetJSON400() *interface{} {
+	return r.JSON400
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r ProposalProposalsResourceSubmitAnswersResponse) GetJSON404() *interface{} {
+	return r.JSON404
+}
+
+// GetBody returns the raw response body bytes
+func (r ProposalProposalsResourceSubmitAnswersResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ProposalProposalsResourceSubmitAnswersResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ProposalProposalsResourceSubmitAnswersResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ProposalProposalsResourceSubmitAnswersResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -639489,6 +640583,47 @@ func (r ProposalProtectedCallsOfferingsUpdateResponse) ContentType() string {
 	return ""
 }
 
+type ProposalProtectedCallsOfferingRequestChecklistResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *RequestedOffering
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ProposalProtectedCallsOfferingRequestChecklistResponse) GetJSON200() *RequestedOffering {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r ProposalProtectedCallsOfferingRequestChecklistResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ProposalProtectedCallsOfferingRequestChecklistResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ProposalProtectedCallsOfferingRequestChecklistResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ProposalProtectedCallsOfferingRequestChecklistResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 // ProposalProtectedCallsPanelsListResponse200Headers the declared response headers of an HTTP 200 response for ProposalProtectedCallsPanelsList
 type ProposalProtectedCallsPanelsListResponse200Headers struct {
 	XResultCount *int
@@ -643025,6 +644160,61 @@ func (r ProposalPublicCallsCheckEligibilityRetrieveResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r ProposalPublicCallsCheckEligibilityRetrieveResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ProposalPublicCallsOfferingRequestChecklistRetrieveResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *RequestChecklistForm
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *interface{}
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *interface{}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ProposalPublicCallsOfferingRequestChecklistRetrieveResponse) GetJSON200() *RequestChecklistForm {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r ProposalPublicCallsOfferingRequestChecklistRetrieveResponse) GetJSON400() *interface{} {
+	return r.JSON400
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r ProposalPublicCallsOfferingRequestChecklistRetrieveResponse) GetJSON404() *interface{} {
+	return r.JSON404
+}
+
+// GetBody returns the raw response body bytes
+func (r ProposalPublicCallsOfferingRequestChecklistRetrieveResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ProposalPublicCallsOfferingRequestChecklistRetrieveResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ProposalPublicCallsOfferingRequestChecklistRetrieveResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ProposalPublicCallsOfferingRequestChecklistRetrieveResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -714890,6 +716080,32 @@ func (c *ClientWithResponses) ProposalProposalsResourcesUpdateWithResponse(ctx c
 	return ParseProposalProposalsResourcesUpdateResponse(rsp)
 }
 
+// ProposalProposalsResourceChecklistRetrieveWithResponse performs a GET /api/proposal-proposals/{uuid}/resources/{obj_uuid}/checklist/ (the `ProposalProposalsResourceChecklistRetrieve` operationId) request.
+//
+// The questions the call offering asks of this resource request, with the request's answers. The answers are created on first read for a request made before the offering had a form. 400 when the offering asks no questions.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) ProposalProposalsResourceChecklistRetrieveWithResponse(ctx context.Context, uuid string, objUuid string, params *ProposalProposalsResourceChecklistRetrieveParams, reqEditors ...RequestEditorFn) (*ProposalProposalsResourceChecklistRetrieveResponse, error) {
+	rsp, err := c.ProposalProposalsResourceChecklistRetrieve(ctx, uuid, objUuid, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseProposalProposalsResourceChecklistRetrieveResponse(rsp)
+}
+
+// ProposalProposalsResourceCompletionStatusRetrieveWithResponse performs a GET /api/proposal-proposals/{uuid}/resources/{obj_uuid}/completion_status/ (the `ProposalProposalsResourceCompletionStatusRetrieve` operationId) request.
+//
+// How far this resource request's answers to its call offering's questions are: completed, percentage, unanswered required questions. 400 when the offering asks no questions.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) ProposalProposalsResourceCompletionStatusRetrieveWithResponse(ctx context.Context, uuid string, objUuid string, reqEditors ...RequestEditorFn) (*ProposalProposalsResourceCompletionStatusRetrieveResponse, error) {
+	rsp, err := c.ProposalProposalsResourceCompletionStatusRetrieve(ctx, uuid, objUuid, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseProposalProposalsResourceCompletionStatusRetrieveResponse(rsp)
+}
+
 // ProposalProposalsResourcePurchaseOrderDeleteWithResponse performs a DELETE /api/proposal-proposals/{uuid}/resources/{obj_uuid}/purchase_order/ (the `ProposalProposalsResourcePurchaseOrderDelete` operationId) request.
 //
 // Remove the purchase order of a requested resource.
@@ -714939,6 +716155,32 @@ func (c *ClientWithResponses) ProposalProposalsResourcePurchaseOrderSetWithFormd
 		return nil, err
 	}
 	return ParseProposalProposalsResourcePurchaseOrderSetResponse(rsp)
+}
+
+// ProposalProposalsResourceSubmitAnswersWithBodyWithResponse performs a POST /api/proposal-proposals/{uuid}/resources/{obj_uuid}/submit_answers/ (the `ProposalProposalsResourceSubmitAnswers` operationId) request,
+// with any type of body and a specified content type.
+//
+// Answer the questions the call offering asks of this resource request. Open to whoever may change the proposal's requested resources: the applicant team while the proposal is a draft or a request for changes unlocks its resources, and the call team.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) ProposalProposalsResourceSubmitAnswersWithBodyWithResponse(ctx context.Context, uuid string, objUuid string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ProposalProposalsResourceSubmitAnswersResponse, error) {
+	rsp, err := c.ProposalProposalsResourceSubmitAnswersWithBody(ctx, uuid, objUuid, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseProposalProposalsResourceSubmitAnswersResponse(rsp)
+}
+
+// ProposalProposalsResourceSubmitAnswersWithResponse performs a POST /api/proposal-proposals/{uuid}/resources/{obj_uuid}/submit_answers/ (the `ProposalProposalsResourceSubmitAnswers` operationId) request.
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Answer the questions the call offering asks of this resource request. Open to whoever may change the proposal's requested resources: the applicant team while the proposal is a draft or a request for changes unlocks its resources, and the call team.
+func (c *ClientWithResponses) ProposalProposalsResourceSubmitAnswersWithResponse(ctx context.Context, uuid string, objUuid string, body ProposalProposalsResourceSubmitAnswersJSONRequestBody, reqEditors ...RequestEditorFn) (*ProposalProposalsResourceSubmitAnswersResponse, error) {
+	rsp, err := c.ProposalProposalsResourceSubmitAnswers(ctx, uuid, objUuid, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseProposalProposalsResourceSubmitAnswersResponse(rsp)
 }
 
 // ProposalProposalsReviewerSuggestionCandidatesListWithResponse performs a GET /api/proposal-proposals/{uuid}/reviewer_suggestion_candidates/ (the `ProposalProposalsReviewerSuggestionCandidatesList` operationId) request.
@@ -716252,7 +717494,7 @@ func (c *ClientWithResponses) ProposalProtectedCallsExportPanelSheetWithResponse
 
 // ProposalProtectedCallsExportProposalsWithResponse performs a GET /api/proposal-protected-calls/{uuid}/export-proposals/ (the `ProposalProtectedCallsExportProposals` operationId) request.
 //
-// Download the call's proposals as CSV or as an Excel workbook, one row per proposal, with one column per requested offering component. The column set is derived from the call, so it is the same for every row and between exports of the same call.
+// Download the call's proposals as CSV or as an Excel workbook, one row per proposal, with one column per requested offering component. The column set is derived from the call, so it is the same for every row and between exports of the same call. When the call's offerings ask questions of each resource request, the Excel workbook has a second sheet, Resource requests: one row per request with its proposal, offering, plan, limits and a column per question.
 //
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) ProposalProtectedCallsExportProposalsWithResponse(ctx context.Context, uuid openapi_types.UUID, params *ProposalProtectedCallsExportProposalsParams, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsExportProposalsResponse, error) {
@@ -716896,6 +718138,32 @@ func (c *ClientWithResponses) ProposalProtectedCallsOfferingsUpdateWithResponse(
 		return nil, err
 	}
 	return ParseProposalProtectedCallsOfferingsUpdateResponse(rsp)
+}
+
+// ProposalProtectedCallsOfferingRequestChecklistWithBodyWithResponse performs a POST /api/proposal-protected-calls/{uuid}/offerings/{obj_uuid}/request_checklist/ (the `ProposalProtectedCallsOfferingRequestChecklist` operationId) request,
+// with any type of body and a specified content type.
+//
+// Choose the form asked on each resource request for a call offering, in any state of the offering -- a resource_request checklist, or null to ask nothing. Refused once a proposal has a request on the offering.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) ProposalProtectedCallsOfferingRequestChecklistWithBodyWithResponse(ctx context.Context, uuid string, objUuid string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsOfferingRequestChecklistResponse, error) {
+	rsp, err := c.ProposalProtectedCallsOfferingRequestChecklistWithBody(ctx, uuid, objUuid, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseProposalProtectedCallsOfferingRequestChecklistResponse(rsp)
+}
+
+// ProposalProtectedCallsOfferingRequestChecklistWithResponse performs a POST /api/proposal-protected-calls/{uuid}/offerings/{obj_uuid}/request_checklist/ (the `ProposalProtectedCallsOfferingRequestChecklist` operationId) request.
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Choose the form asked on each resource request for a call offering, in any state of the offering -- a resource_request checklist, or null to ask nothing. Refused once a proposal has a request on the offering.
+func (c *ClientWithResponses) ProposalProtectedCallsOfferingRequestChecklistWithResponse(ctx context.Context, uuid string, objUuid string, body ProposalProtectedCallsOfferingRequestChecklistJSONRequestBody, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsOfferingRequestChecklistResponse, error) {
+	rsp, err := c.ProposalProtectedCallsOfferingRequestChecklist(ctx, uuid, objUuid, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseProposalProtectedCallsOfferingRequestChecklistResponse(rsp)
 }
 
 // ProposalProtectedCallsPanelsListWithResponse performs a GET /api/proposal-protected-calls/{uuid}/panels/ (the `ProposalProtectedCallsPanelsList` operationId) request.
@@ -718417,6 +719685,19 @@ func (c *ClientWithResponses) ProposalPublicCallsCheckEligibilityRetrieveWithRes
 		return nil, err
 	}
 	return ParseProposalPublicCallsCheckEligibilityRetrieveResponse(rsp)
+}
+
+// ProposalPublicCallsOfferingRequestChecklistRetrieveWithResponse performs a GET /api/proposal-public-calls/{uuid}/offerings/{obj_uuid}/request_checklist/ (the `ProposalPublicCallsOfferingRequestChecklistRetrieve` operationId) request.
+//
+// The questions an accepted offering of the call asks of each resource request, before any request exists: the shape of a request's checklist answer, with completion null and no existing answers. Open to whoever sees the call. 400 when the offering asks no questions; 404 for an offering that is not an accepted offering of an active or archived call.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) ProposalPublicCallsOfferingRequestChecklistRetrieveWithResponse(ctx context.Context, uuid string, objUuid string, params *ProposalPublicCallsOfferingRequestChecklistRetrieveParams, reqEditors ...RequestEditorFn) (*ProposalPublicCallsOfferingRequestChecklistRetrieveResponse, error) {
+	rsp, err := c.ProposalPublicCallsOfferingRequestChecklistRetrieve(ctx, uuid, objUuid, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseProposalPublicCallsOfferingRequestChecklistRetrieveResponse(rsp)
 }
 
 // ProposalRankingsListWithResponse performs a GET /api/proposal-rankings/ (the `ProposalRankingsList` operationId) request.
@@ -793520,6 +794801,86 @@ func ParseProposalProposalsResourcesUpdateResponse(rsp *http.Response) (*Proposa
 	return response, nil
 }
 
+// ParseProposalProposalsResourceChecklistRetrieveResponse parses an HTTP response from a ProposalProposalsResourceChecklistRetrieveWithResponse call
+func ParseProposalProposalsResourceChecklistRetrieveResponse(rsp *http.Response) (*ProposalProposalsResourceChecklistRetrieveResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ProposalProposalsResourceChecklistRetrieveResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ChecklistResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest interface{}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest interface{}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseProposalProposalsResourceCompletionStatusRetrieveResponse parses an HTTP response from a ProposalProposalsResourceCompletionStatusRetrieveWithResponse call
+func ParseProposalProposalsResourceCompletionStatusRetrieveResponse(rsp *http.Response) (*ProposalProposalsResourceCompletionStatusRetrieveResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ProposalProposalsResourceCompletionStatusRetrieveResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ChecklistCompletion
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest interface{}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest interface{}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseProposalProposalsResourcePurchaseOrderDeleteResponse parses an HTTP response from a ProposalProposalsResourcePurchaseOrderDeleteWithResponse call
 func ParseProposalProposalsResourcePurchaseOrderDeleteResponse(rsp *http.Response) (*ProposalProposalsResourcePurchaseOrderDeleteResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -793556,6 +794917,46 @@ func ParseProposalProposalsResourcePurchaseOrderSetResponse(rsp *http.Response) 
 			return nil, err
 		}
 		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseProposalProposalsResourceSubmitAnswersResponse parses an HTTP response from a ProposalProposalsResourceSubmitAnswersWithResponse call
+func ParseProposalProposalsResourceSubmitAnswersResponse(rsp *http.Response) (*ProposalProposalsResourceSubmitAnswersResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ProposalProposalsResourceSubmitAnswersResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AnswerSubmitResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest interface{}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest interface{}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
 
 	}
 
@@ -796317,6 +797718,32 @@ func ParseProposalProtectedCallsOfferingsUpdateResponse(rsp *http.Response) (*Pr
 	return response, nil
 }
 
+// ParseProposalProtectedCallsOfferingRequestChecklistResponse parses an HTTP response from a ProposalProtectedCallsOfferingRequestChecklistWithResponse call
+func ParseProposalProtectedCallsOfferingRequestChecklistResponse(rsp *http.Response) (*ProposalProtectedCallsOfferingRequestChecklistResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ProposalProtectedCallsOfferingRequestChecklistResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest RequestedOffering
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseProposalProtectedCallsPanelsListResponse parses an HTTP response from a ProposalProtectedCallsPanelsListWithResponse call
 func ParseProposalProtectedCallsPanelsListResponse(rsp *http.Response) (*ProposalProtectedCallsPanelsListResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -798665,6 +800092,46 @@ func ParseProposalPublicCallsCheckEligibilityRetrieveResponse(rsp *http.Response
 			return nil, err
 		}
 		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseProposalPublicCallsOfferingRequestChecklistRetrieveResponse parses an HTTP response from a ProposalPublicCallsOfferingRequestChecklistRetrieveWithResponse call
+func ParseProposalPublicCallsOfferingRequestChecklistRetrieveResponse(rsp *http.Response) (*ProposalPublicCallsOfferingRequestChecklistRetrieveResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ProposalPublicCallsOfferingRequestChecklistRetrieveResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest RequestChecklistForm
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest interface{}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest interface{}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
 
 	}
 
