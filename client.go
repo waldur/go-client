@@ -13582,6 +13582,30 @@ func (e NotificationDeliveryStatusEnum) Valid() bool {
 	}
 }
 
+// Defines values for NotificationPreviewDeadlineSourceEnum.
+const (
+	NotificationPreviewDeadlineSourceEnumCall          NotificationPreviewDeadlineSourceEnum = "call"
+	NotificationPreviewDeadlineSourceEnumExample       NotificationPreviewDeadlineSourceEnum = "example"
+	NotificationPreviewDeadlineSourceEnumFixed         NotificationPreviewDeadlineSourceEnum = "fixed"
+	NotificationPreviewDeadlineSourceEnumRoundDuration NotificationPreviewDeadlineSourceEnum = "round_duration"
+)
+
+// Valid indicates whether the value is a known member of the NotificationPreviewDeadlineSourceEnum enum.
+func (e NotificationPreviewDeadlineSourceEnum) Valid() bool {
+	switch e {
+	case NotificationPreviewDeadlineSourceEnumCall:
+		return true
+	case NotificationPreviewDeadlineSourceEnumExample:
+		return true
+	case NotificationPreviewDeadlineSourceEnumFixed:
+		return true
+	case NotificationPreviewDeadlineSourceEnumRoundDuration:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for NotificationPreviewSourceEnum.
 const (
 	NotificationPreviewSourceEnumCall    NotificationPreviewSourceEnum = "call"
@@ -27349,6 +27373,27 @@ func (e StageEnum) Valid() bool {
 	case Execute:
 		return true
 	case Undo:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for StartApplicationFormSourceEnum.
+const (
+	StartApplicationFormSourceEnumBlank    StartApplicationFormSourceEnum = "blank"
+	StartApplicationFormSourceEnumCall     StartApplicationFormSourceEnum = "call"
+	StartApplicationFormSourceEnumTemplate StartApplicationFormSourceEnum = "template"
+)
+
+// Valid indicates whether the value is a known member of the StartApplicationFormSourceEnum enum.
+func (e StartApplicationFormSourceEnum) Valid() bool {
+	switch e {
+	case StartApplicationFormSourceEnumBlank:
+		return true
+	case StartApplicationFormSourceEnumCall:
+		return true
+	case StartApplicationFormSourceEnumTemplate:
 		return true
 	default:
 		return false
@@ -43675,6 +43720,12 @@ type DryRunRequestedOffering struct {
 	Uuid  openapi_types.UUID `json:"uuid"`
 }
 
+// DryRunRound defines model for DryRunRound.
+type DryRunRound struct {
+	Name string             `json:"name"`
+	Uuid openapi_types.UUID `json:"uuid"`
+}
+
 // DryRunSlotRequest defines model for DryRunSlotRequest.
 type DryRunSlotRequest struct {
 	Offering *int `json:"offering,omitempty"`
@@ -43691,19 +43742,26 @@ type DryRunStepState struct {
 	Condition            *map[string]interface{}   `json:"condition"`
 	ContributionOutcomes []string                  `json:"contribution_outcomes"`
 	Contributions        []DryRunContributionState `json:"contributions"`
-	DeadlineDay          *int                      `json:"deadline_day"`
-	DecidesAutomatically bool                      `json:"decides_automatically"`
-	EndedDay             *int                      `json:"ended_day"`
-	Extra                map[string]interface{}    `json:"extra"`
-	IsAllocationDecision bool                      `json:"is_allocation_decision"`
-	Key                  string                    `json:"key"`
-	Name                 string                    `json:"name"`
-	Order                int                       `json:"order"`
-	Outcome              *string                   `json:"outcome"`
-	Outcomes             []string                  `json:"outcomes"`
-	Phase                WorkflowPhaseEnum         `json:"phase"`
-	Released             bool                      `json:"released"`
-	RoundScoped          bool                      `json:"round_scoped"`
+
+	// Deadline The step's deadline in the run, as the call would set it on the day the step starts: on its working calendar, from the round's fixed date or duration, else the call's.
+	Deadline             *time.Time                      `json:"deadline"`
+	DeadlineDay          *int                            `json:"deadline_day"`
+	DeadlineSource       *DryRunStepState_DeadlineSource `json:"deadline_source"`
+	DecidesAutomatically bool                            `json:"decides_automatically"`
+
+	// DurationInDays The duration counted to the deadline: working days when the call's organization counts them.
+	DurationInDays       *int                   `json:"duration_in_days"`
+	EndedDay             *int                   `json:"ended_day"`
+	Extra                map[string]interface{} `json:"extra"`
+	IsAllocationDecision bool                   `json:"is_allocation_decision"`
+	Key                  string                 `json:"key"`
+	Name                 string                 `json:"name"`
+	Order                int                    `json:"order"`
+	Outcome              *string                `json:"outcome"`
+	Outcomes             []string               `json:"outcomes"`
+	Phase                WorkflowPhaseEnum      `json:"phase"`
+	Released             bool                   `json:"released"`
+	RoundScoped          bool                   `json:"round_scoped"`
 
 	// Run Which extension request or final report, counted from 1.
 	Run           *int    `json:"run"`
@@ -43711,6 +43769,11 @@ type DryRunStepState struct {
 	Stage         int     `json:"stage"`
 	StartedDay    *int    `json:"started_day"`
 	Status        string  `json:"status"`
+}
+
+// DryRunStepState_DeadlineSource defines model for DryRunStepState.DeadlineSource.
+type DryRunStepState_DeadlineSource struct {
+	union json.RawMessage
 }
 
 // DryRunTypeEnum defines model for DryRunTypeEnum.
@@ -51845,6 +51908,10 @@ type NotificationDeliveryStatusEnum string
 type NotificationPreview struct {
 	Audience string `json:"audience"`
 
+	// Deadline The step's deadline the mail names: its due date in the round's schedule, on the call's working calendar.
+	Deadline       *time.Time                          `json:"deadline"`
+	DeadlineSource *NotificationPreview_DeadlineSource `json:"deadline_source"`
+
 	// Enabled Whether the portal sends this notification at all.
 	Enabled      bool    `json:"enabled"`
 	Html         string  `json:"html"`
@@ -51863,6 +51930,14 @@ type NotificationPreview struct {
 	Variant string                        `json:"variant"`
 }
 
+// NotificationPreview_DeadlineSource defines model for NotificationPreview.DeadlineSource.
+type NotificationPreview_DeadlineSource struct {
+	union json.RawMessage
+}
+
+// NotificationPreviewDeadlineSourceEnum defines model for NotificationPreviewDeadlineSourceEnum.
+type NotificationPreviewDeadlineSourceEnum string
+
 // NotificationPreviewDraftRequest defines model for NotificationPreviewDraftRequest.
 type NotificationPreviewDraftRequest struct {
 	BodyHtml   *string `json:"body_html,omitempty"`
@@ -51873,10 +51948,13 @@ type NotificationPreviewDraftRequest struct {
 	ForStep   *bool          `json:"for_step,omitempty"`
 	MailType  *string        `json:"mail_type,omitempty"`
 	Recipient *RecipientEnum `json:"recipient,omitempty"`
-	Step      *string        `json:"step,omitempty"`
-	Subject   string         `json:"subject"`
-	Trigger   *TriggerEnum   `json:"trigger,omitempty"`
-	Variant   *string        `json:"variant,omitempty"`
+
+	// Round A round of the call whose schedule gives the example deadline; the latest round by default.
+	Round   *openapi_types.UUID `json:"round,omitempty"`
+	Step    *string             `json:"step,omitempty"`
+	Subject string              `json:"subject"`
+	Trigger *TriggerEnum        `json:"trigger,omitempty"`
+	Variant *string             `json:"variant,omitempty"`
 }
 
 // NotificationPreviewSendRequest defines model for NotificationPreviewSendRequest.
@@ -51889,10 +51967,13 @@ type NotificationPreviewSendRequest struct {
 	ForStep   *bool          `json:"for_step,omitempty"`
 	MailType  *string        `json:"mail_type,omitempty"`
 	Recipient *RecipientEnum `json:"recipient,omitempty"`
-	Step      *string        `json:"step,omitempty"`
-	Subject   *string        `json:"subject,omitempty"`
-	Trigger   *TriggerEnum   `json:"trigger,omitempty"`
-	Variant   *string        `json:"variant,omitempty"`
+
+	// Round A round of the call whose schedule gives the example deadline; the latest round by default.
+	Round   *openapi_types.UUID `json:"round,omitempty"`
+	Step    *string             `json:"step,omitempty"`
+	Subject *string             `json:"subject,omitempty"`
+	Trigger *TriggerEnum        `json:"trigger,omitempty"`
+	Variant *string             `json:"variant,omitempty"`
 }
 
 // NotificationPreviewSendResult defines model for NotificationPreviewSendResult.
@@ -75095,6 +75176,25 @@ type SshKeyRequest struct {
 // StageEnum defines model for StageEnum.
 type StageEnum string
 
+// StartApplicationFormRequest defines model for StartApplicationFormRequest.
+type StartApplicationFormRequest struct {
+	// Call The call whose application form is copied, with source=call: one the user may update.
+	Call *openapi_types.UUID `json:"call,omitempty"`
+
+	// Checklist The template, with source=template: a form the portal shares or one of the call's organization, which no other call owns. The call's current form is accepted too.
+	Checklist *openapi_types.UUID `json:"checklist,omitempty"`
+	Name      string              `json:"name"`
+
+	// Replace Confirms replacing the form the call uses now. The replaced form is deleted when it was the call's own and nothing else uses it, and only detached otherwise.
+	Replace *bool `json:"replace,omitempty"`
+
+	// Source What the form starts from: a template (a form the call may use), the application form of another call, or nothing.
+	Source StartApplicationFormSourceEnum `json:"source"`
+}
+
+// StartApplicationFormSourceEnum defines model for StartApplicationFormSourceEnum.
+type StartApplicationFormSourceEnum string
+
 // StartableStepDiscussion defines model for StartableStepDiscussion.
 type StartableStepDiscussion struct {
 	CallName     string             `json:"call_name"`
@@ -78854,10 +78954,22 @@ type WorkflowDryRun struct {
 	ProposalState      string                    `json:"proposal_state"`
 	RequestedOfferings []DryRunRequestedOffering `json:"requested_offerings"`
 
+	// Round The round whose step schedule the run follows.
+	Round *DryRunRound `json:"round"`
+
 	// ScenarioDraft The path as a scenario: its request and assertions on where it ended, to name and save on the call's template.
 	ScenarioDraft *map[string]interface{} `json:"scenario_draft,omitempty"`
-	Steps         []DryRunStepState       `json:"steps"`
-	ViewAs        *DryRunViewAsResult     `json:"view_as"`
+
+	// StartedAt Day 0 of the run: the round's cut-off, when evaluation starts.
+	StartedAt time.Time         `json:"started_at"`
+	Steps     []DryRunStepState `json:"steps"`
+
+	// Timezone The time zone the calendar reads days in.
+	Timezone string              `json:"timezone"`
+	ViewAs   *DryRunViewAsResult `json:"view_as"`
+
+	// WorkingDays Whether deadlines count working days on the call's calendar.
+	WorkingDays bool `json:"working_days"`
 }
 
 // WorkflowDryRunParametersRequest defines model for WorkflowDryRunParametersRequest.
@@ -78866,7 +78978,10 @@ type WorkflowDryRunParametersRequest struct {
 
 	// RequestedOfferings Requested offerings of the call, accepted ones, in the order actions name them; the call's first accepted ones by default.
 	RequestedOfferings *[]openapi_types.UUID `json:"requested_offerings,omitempty"`
-	ViewAs             *DryRunViewAsRequest  `json:"view_as,omitempty"`
+
+	// Round A round of the call whose settings and step schedule -- its durations and fixed due dates -- the run follows; the latest round by default.
+	Round  *openapi_types.UUID  `json:"round,omitempty"`
+	ViewAs *DryRunViewAsRequest `json:"view_as,omitempty"`
 }
 
 // WorkflowEntityChange defines model for WorkflowEntityChange.
@@ -105469,9 +105584,12 @@ type ProposalProtectedCallsNotificationPreviewRetrieveParams struct {
 	DaysBefore *int           `form:"days_before,omitempty" json:"days_before,omitempty"`
 	MailType   *string        `form:"mail_type,omitempty" json:"mail_type,omitempty"`
 	Recipient  *RecipientEnum `form:"recipient,omitempty" json:"recipient,omitempty"`
-	Step       *string        `form:"step,omitempty" json:"step,omitempty"`
-	Trigger    *TriggerEnum   `form:"trigger,omitempty" json:"trigger,omitempty"`
-	Variant    *string        `form:"variant,omitempty" json:"variant,omitempty"`
+
+	// Round A round of the call whose schedule gives the example deadline; the latest round by default.
+	Round   *openapi_types.UUID `form:"round,omitempty" json:"round,omitempty"`
+	Step    *string             `form:"step,omitempty" json:"step,omitempty"`
+	Trigger *TriggerEnum        `form:"trigger,omitempty" json:"trigger,omitempty"`
+	Variant *string             `form:"variant,omitempty" json:"variant,omitempty"`
 }
 
 // ProposalProtectedCallsOfferingComponentsListParams defines parameters for ProposalProtectedCallsOfferingComponentsList.
@@ -114087,6 +114205,9 @@ type ProposalProtectedCallsSendAllAssignmentsJSONRequestBody = SendAllAssignment
 // ProposalProtectedCallsSendInvitationsJSONRequestBody defines body for ProposalProtectedCallsSendInvitations for application/json ContentType.
 type ProposalProtectedCallsSendInvitationsJSONRequestBody = PoolRoundRequest
 
+// ProposalProtectedCallsStartApplicationFormJSONRequestBody defines body for ProposalProtectedCallsStartApplicationForm for application/json ContentType.
+type ProposalProtectedCallsStartApplicationFormJSONRequestBody = StartApplicationFormRequest
+
 // ProposalProtectedCallsUpdateUserJSONRequestBody defines body for ProposalProtectedCallsUpdateUser for application/json ContentType.
 type ProposalProtectedCallsUpdateUserJSONRequestBody = UserRoleUpdateRequest
 
@@ -121407,6 +121528,68 @@ func (t *DigitalOceanDroplet_AccessUrl) UnmarshalJSON(b []byte) error {
 	return err
 }
 
+// AsRoundScheduleSourceEnum returns the union data inside the DryRunStepState_DeadlineSource as a RoundScheduleSourceEnum
+func (t DryRunStepState_DeadlineSource) AsRoundScheduleSourceEnum() (RoundScheduleSourceEnum, error) {
+	var body RoundScheduleSourceEnum
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromRoundScheduleSourceEnum overwrites any union data inside the DryRunStepState_DeadlineSource as the provided RoundScheduleSourceEnum
+func (t *DryRunStepState_DeadlineSource) FromRoundScheduleSourceEnum(v RoundScheduleSourceEnum) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeRoundScheduleSourceEnum performs a merge with any union data inside the DryRunStepState_DeadlineSource, using the provided RoundScheduleSourceEnum
+func (t *DryRunStepState_DeadlineSource) MergeRoundScheduleSourceEnum(v RoundScheduleSourceEnum) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsNullEnum returns the union data inside the DryRunStepState_DeadlineSource as a NullEnum
+func (t DryRunStepState_DeadlineSource) AsNullEnum() (NullEnum, error) {
+	var body NullEnum
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromNullEnum overwrites any union data inside the DryRunStepState_DeadlineSource as the provided NullEnum
+func (t *DryRunStepState_DeadlineSource) FromNullEnum(v NullEnum) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeNullEnum performs a merge with any union data inside the DryRunStepState_DeadlineSource, using the provided NullEnum
+func (t *DryRunStepState_DeadlineSource) MergeNullEnum(v NullEnum) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t DryRunStepState_DeadlineSource) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *DryRunStepState_DeadlineSource) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
 // AsEffectiveRouteGatewayIpOnRouter0 returns the union data inside the EffectiveRoute_GatewayIpOnRouter as a EffectiveRouteGatewayIpOnRouter0
 func (t EffectiveRoute_GatewayIpOnRouter) AsEffectiveRouteGatewayIpOnRouter0() (EffectiveRouteGatewayIpOnRouter0, error) {
 	var body EffectiveRouteGatewayIpOnRouter0
@@ -124270,6 +124453,68 @@ func (t NestedRound_LifecycleState) MarshalJSON() ([]byte, error) {
 }
 
 func (t *NestedRound_LifecycleState) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsNotificationPreviewDeadlineSourceEnum returns the union data inside the NotificationPreview_DeadlineSource as a NotificationPreviewDeadlineSourceEnum
+func (t NotificationPreview_DeadlineSource) AsNotificationPreviewDeadlineSourceEnum() (NotificationPreviewDeadlineSourceEnum, error) {
+	var body NotificationPreviewDeadlineSourceEnum
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromNotificationPreviewDeadlineSourceEnum overwrites any union data inside the NotificationPreview_DeadlineSource as the provided NotificationPreviewDeadlineSourceEnum
+func (t *NotificationPreview_DeadlineSource) FromNotificationPreviewDeadlineSourceEnum(v NotificationPreviewDeadlineSourceEnum) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeNotificationPreviewDeadlineSourceEnum performs a merge with any union data inside the NotificationPreview_DeadlineSource, using the provided NotificationPreviewDeadlineSourceEnum
+func (t *NotificationPreview_DeadlineSource) MergeNotificationPreviewDeadlineSourceEnum(v NotificationPreviewDeadlineSourceEnum) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsNullEnum returns the union data inside the NotificationPreview_DeadlineSource as a NullEnum
+func (t NotificationPreview_DeadlineSource) AsNullEnum() (NullEnum, error) {
+	var body NullEnum
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromNullEnum overwrites any union data inside the NotificationPreview_DeadlineSource as the provided NullEnum
+func (t *NotificationPreview_DeadlineSource) FromNullEnum(v NullEnum) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeNullEnum performs a merge with any union data inside the NotificationPreview_DeadlineSource, using the provided NullEnum
+func (t *NotificationPreview_DeadlineSource) MergeNullEnum(v NullEnum) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t NotificationPreview_DeadlineSource) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *NotificationPreview_DeadlineSource) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
@@ -158848,6 +159093,18 @@ type ClientInterface interface {
 	//
 	// Send invitations to all confirmed suggestions: to the round named, on a call whose team is per round.
 	ProposalProtectedCallsSendInvitations(ctx context.Context, uuid openapi_types.UUID, body ProposalProtectedCallsSendInvitationsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ProposalProtectedCallsStartApplicationFormWithBody performs a POST /api/proposal-protected-calls/{uuid}/start_application_form/ (the `ProposalProtectedCallsStartApplicationForm` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Give the call an application form of its own: a copy of a template, a copy of another call's application form, or a blank form. Questions, options, sections and conditions are copied; answers never are. A call that already has a form needs replace=true: the replaced form is deleted when it was the call's own and nothing else uses it, and only detached otherwise. A name another form the call can use has already gets the call's name appended. Refused once the call has proposals, or when its form changed since the request was checked.
+	ProposalProtectedCallsStartApplicationFormWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ProposalProtectedCallsStartApplicationForm performs a POST /api/proposal-protected-calls/{uuid}/start_application_form/ (the `ProposalProtectedCallsStartApplicationForm` operationId) request.
+	// Takes a body of the `application/json` content type.
+	//
+	// Give the call an application form of its own: a copy of a template, a copy of another call's application form, or a blank form. Questions, options, sections and conditions are copied; answers never are. A call that already has a form needs replace=true: the replaced form is deleted when it was the call's own and nothing else uses it, and only detached otherwise. A name another form the call can use has already gets the call's name appended. Refused once the call has proposals, or when its form changed since the request was checked.
+	ProposalProtectedCallsStartApplicationForm(ctx context.Context, uuid openapi_types.UUID, body ProposalProtectedCallsStartApplicationFormJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ProposalProtectedCallsStatsRetrieve performs a GET /api/proposal-protected-calls/{uuid}/stats/ (the `ProposalProtectedCallsStatsRetrieve` operationId) request.
 	//
@@ -222097,6 +222354,38 @@ func (c *Client) ProposalProtectedCallsSendInvitationsWithBody(ctx context.Conte
 // Send invitations to all confirmed suggestions: to the round named, on a call whose team is per round.
 func (c *Client) ProposalProtectedCallsSendInvitations(ctx context.Context, uuid openapi_types.UUID, body ProposalProtectedCallsSendInvitationsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewProposalProtectedCallsSendInvitationsRequest(c.Server, uuid, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ProposalProtectedCallsStartApplicationFormWithBody performs a POST /api/proposal-protected-calls/{uuid}/start_application_form/ (the `ProposalProtectedCallsStartApplicationForm` operationId) request,
+// with any type of body and a specified content type.
+//
+// Give the call an application form of its own: a copy of a template, a copy of another call's application form, or a blank form. Questions, options, sections and conditions are copied; answers never are. A call that already has a form needs replace=true: the replaced form is deleted when it was the call's own and nothing else uses it, and only detached otherwise. A name another form the call can use has already gets the call's name appended. Refused once the call has proposals, or when its form changed since the request was checked.
+func (c *Client) ProposalProtectedCallsStartApplicationFormWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewProposalProtectedCallsStartApplicationFormRequestWithBody(c.Server, uuid, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ProposalProtectedCallsStartApplicationForm performs a POST /api/proposal-protected-calls/{uuid}/start_application_form/ (the `ProposalProtectedCallsStartApplicationForm` operationId) request.
+// Takes a body of the `application/json` content type.
+//
+// Give the call an application form of its own: a copy of a template, a copy of another call's application form, or a blank form. Questions, options, sections and conditions are copied; answers never are. A call that already has a form needs replace=true: the replaced form is deleted when it was the call's own and nothing else uses it, and only detached otherwise. A name another form the call can use has already gets the call's name appended. Refused once the call has proposals, or when its form changed since the request was checked.
+func (c *Client) ProposalProtectedCallsStartApplicationForm(ctx context.Context, uuid openapi_types.UUID, body ProposalProtectedCallsStartApplicationFormJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewProposalProtectedCallsStartApplicationFormRequest(c.Server, uuid, body)
 	if err != nil {
 		return nil, err
 	}
@@ -446186,6 +446475,18 @@ func NewProposalProtectedCallsNotificationPreviewRetrieveRequest(server string, 
 
 		}
 
+		if params.Round != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "round", *params.Round, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.Step != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "step", *params.Step, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
@@ -451067,6 +451368,53 @@ func NewProposalProtectedCallsSendInvitationsRequestWithBody(server string, uuid
 	}
 
 	operationPath := fmt.Sprintf("/api/proposal-protected-calls/%s/send-invitations/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewProposalProtectedCallsStartApplicationFormRequest calls the generic ProposalProtectedCallsStartApplicationForm builder with application/json body
+func NewProposalProtectedCallsStartApplicationFormRequest(server string, uuid openapi_types.UUID, body ProposalProtectedCallsStartApplicationFormJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewProposalProtectedCallsStartApplicationFormRequestWithBody(server, uuid, "application/json", bodyReader)
+}
+
+// NewProposalProtectedCallsStartApplicationFormRequestWithBody constructs an http.Request for the ProposalProtectedCallsStartApplicationForm method, with any body, and a specified content type
+func NewProposalProtectedCallsStartApplicationFormRequestWithBody(server string, uuid openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/proposal-protected-calls/%s/start_application_form/", pathParam0)
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -527842,6 +528190,20 @@ type ClientWithResponsesInterface interface {
 	//
 	// Send invitations to all confirmed suggestions: to the round named, on a call whose team is per round.
 	ProposalProtectedCallsSendInvitationsWithResponse(ctx context.Context, uuid openapi_types.UUID, body ProposalProtectedCallsSendInvitationsJSONRequestBody, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsSendInvitationsResponse, error)
+
+	// ProposalProtectedCallsStartApplicationFormWithBodyWithResponse performs a POST /api/proposal-protected-calls/{uuid}/start_application_form/ (the `ProposalProtectedCallsStartApplicationForm` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Give the call an application form of its own: a copy of a template, a copy of another call's application form, or a blank form. Questions, options, sections and conditions are copied; answers never are. A call that already has a form needs replace=true: the replaced form is deleted when it was the call's own and nothing else uses it, and only detached otherwise. A name another form the call can use has already gets the call's name appended. Refused once the call has proposals, or when its form changed since the request was checked.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	ProposalProtectedCallsStartApplicationFormWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsStartApplicationFormResponse, error)
+
+	// ProposalProtectedCallsStartApplicationFormWithResponse performs a POST /api/proposal-protected-calls/{uuid}/start_application_form/ (the `ProposalProtectedCallsStartApplicationForm` operationId) request.
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Give the call an application form of its own: a copy of a template, a copy of another call's application form, or a blank form. Questions, options, sections and conditions are copied; answers never are. A call that already has a form needs replace=true: the replaced form is deleted when it was the call's own and nothing else uses it, and only detached otherwise. A name another form the call can use has already gets the call's name appended. Refused once the call has proposals, or when its form changed since the request was checked.
+	ProposalProtectedCallsStartApplicationFormWithResponse(ctx context.Context, uuid openapi_types.UUID, body ProposalProtectedCallsStartApplicationFormJSONRequestBody, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsStartApplicationFormResponse, error)
 
 	// ProposalProtectedCallsStatsRetrieveWithResponse performs a GET /api/proposal-protected-calls/{uuid}/stats/ (the `ProposalProtectedCallsStatsRetrieve` operationId) request.
 	//
@@ -641469,6 +641831,47 @@ func (r ProposalProtectedCallsSendInvitationsResponse) ContentType() string {
 	return ""
 }
 
+type ProposalProtectedCallsStartApplicationFormResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ProtectedCall
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ProposalProtectedCallsStartApplicationFormResponse) GetJSON200() *ProtectedCall {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r ProposalProtectedCallsStartApplicationFormResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ProposalProtectedCallsStartApplicationFormResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ProposalProtectedCallsStartApplicationFormResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ProposalProtectedCallsStartApplicationFormResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type ProposalProtectedCallsStatsRetrieveResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -717388,6 +717791,32 @@ func (c *ClientWithResponses) ProposalProtectedCallsSendInvitationsWithResponse(
 		return nil, err
 	}
 	return ParseProposalProtectedCallsSendInvitationsResponse(rsp)
+}
+
+// ProposalProtectedCallsStartApplicationFormWithBodyWithResponse performs a POST /api/proposal-protected-calls/{uuid}/start_application_form/ (the `ProposalProtectedCallsStartApplicationForm` operationId) request,
+// with any type of body and a specified content type.
+//
+// Give the call an application form of its own: a copy of a template, a copy of another call's application form, or a blank form. Questions, options, sections and conditions are copied; answers never are. A call that already has a form needs replace=true: the replaced form is deleted when it was the call's own and nothing else uses it, and only detached otherwise. A name another form the call can use has already gets the call's name appended. Refused once the call has proposals, or when its form changed since the request was checked.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) ProposalProtectedCallsStartApplicationFormWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsStartApplicationFormResponse, error) {
+	rsp, err := c.ProposalProtectedCallsStartApplicationFormWithBody(ctx, uuid, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseProposalProtectedCallsStartApplicationFormResponse(rsp)
+}
+
+// ProposalProtectedCallsStartApplicationFormWithResponse performs a POST /api/proposal-protected-calls/{uuid}/start_application_form/ (the `ProposalProtectedCallsStartApplicationForm` operationId) request.
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Give the call an application form of its own: a copy of a template, a copy of another call's application form, or a blank form. Questions, options, sections and conditions are copied; answers never are. A call that already has a form needs replace=true: the replaced form is deleted when it was the call's own and nothing else uses it, and only detached otherwise. A name another form the call can use has already gets the call's name appended. Refused once the call has proposals, or when its form changed since the request was checked.
+func (c *ClientWithResponses) ProposalProtectedCallsStartApplicationFormWithResponse(ctx context.Context, uuid openapi_types.UUID, body ProposalProtectedCallsStartApplicationFormJSONRequestBody, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsStartApplicationFormResponse, error) {
+	rsp, err := c.ProposalProtectedCallsStartApplicationForm(ctx, uuid, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseProposalProtectedCallsStartApplicationFormResponse(rsp)
 }
 
 // ProposalProtectedCallsStatsRetrieveWithResponse performs a GET /api/proposal-protected-calls/{uuid}/stats/ (the `ProposalProtectedCallsStatsRetrieve` operationId) request.
@@ -797322,6 +797751,32 @@ func ParseProposalProtectedCallsSendInvitationsResponse(rsp *http.Response) (*Pr
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest SendInvitationsResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseProposalProtectedCallsStartApplicationFormResponse parses an HTTP response from a ProposalProtectedCallsStartApplicationFormWithResponse call
+func ParseProposalProtectedCallsStartApplicationFormResponse(rsp *http.Response) (*ProposalProtectedCallsStartApplicationFormResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ProposalProtectedCallsStartApplicationFormResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ProtectedCall
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
