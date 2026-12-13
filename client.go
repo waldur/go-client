@@ -484,6 +484,51 @@ func (e AgentComponentFieldEnum) Valid() bool {
 	}
 }
 
+// Defines values for AgentConfigurationDriftItemChangeEnum.
+const (
+	AgentConfigurationDriftItemChangeEnumAdded   AgentConfigurationDriftItemChangeEnum = "added"
+	AgentConfigurationDriftItemChangeEnumChanged AgentConfigurationDriftItemChangeEnum = "changed"
+	AgentConfigurationDriftItemChangeEnumRemoved AgentConfigurationDriftItemChangeEnum = "removed"
+)
+
+// Valid indicates whether the value is a known member of the AgentConfigurationDriftItemChangeEnum enum.
+func (e AgentConfigurationDriftItemChangeEnum) Valid() bool {
+	switch e {
+	case AgentConfigurationDriftItemChangeEnumAdded:
+		return true
+	case AgentConfigurationDriftItemChangeEnumChanged:
+		return true
+	case AgentConfigurationDriftItemChangeEnumRemoved:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AgentModeEnum.
+const (
+	AgentModeEnumEventProcess   AgentModeEnum = "event_process"
+	AgentModeEnumMembershipSync AgentModeEnum = "membership_sync"
+	AgentModeEnumOrderProcess   AgentModeEnum = "order_process"
+	AgentModeEnumReport         AgentModeEnum = "report"
+)
+
+// Valid indicates whether the value is a known member of the AgentModeEnum enum.
+func (e AgentModeEnum) Valid() bool {
+	switch e {
+	case AgentModeEnumEventProcess:
+		return true
+	case AgentModeEnumMembershipSync:
+		return true
+	case AgentModeEnumOrderProcess:
+		return true
+	case AgentModeEnumReport:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for AgentServiceState.
 const (
 	AgentServiceStateActive AgentServiceState = "Active"
@@ -13456,6 +13501,30 @@ func (e NonWorkingDayKindEnum) Valid() bool {
 	}
 }
 
+// Defines values for NotificationDeliveryStatusEnum.
+const (
+	NotificationDeliveryStatusEnumDisabled NotificationDeliveryStatusEnum = "disabled"
+	NotificationDeliveryStatusEnumFailed   NotificationDeliveryStatusEnum = "failed"
+	NotificationDeliveryStatusEnumOptedOut NotificationDeliveryStatusEnum = "opted_out"
+	NotificationDeliveryStatusEnumSent     NotificationDeliveryStatusEnum = "sent"
+)
+
+// Valid indicates whether the value is a known member of the NotificationDeliveryStatusEnum enum.
+func (e NotificationDeliveryStatusEnum) Valid() bool {
+	switch e {
+	case NotificationDeliveryStatusEnumDisabled:
+		return true
+	case NotificationDeliveryStatusEnumFailed:
+		return true
+	case NotificationDeliveryStatusEnumOptedOut:
+		return true
+	case NotificationDeliveryStatusEnumSent:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for NotificationPreviewSourceEnum.
 const (
 	NotificationPreviewSourceEnumCall    NotificationPreviewSourceEnum = "call"
@@ -13474,6 +13543,24 @@ func (e NotificationPreviewSourceEnum) Valid() bool {
 	case NotificationPreviewSourceEnumPortal:
 		return true
 	case NotificationPreviewSourceEnumStep:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for NotificationSourceEnum.
+const (
+	NotificationSourceEnumEmailLog NotificationSourceEnum = "email_log"
+	NotificationSourceEnumRecord   NotificationSourceEnum = "record"
+)
+
+// Valid indicates whether the value is a known member of the NotificationSourceEnum enum.
+func (e NotificationSourceEnum) Valid() bool {
+	switch e {
+	case NotificationSourceEnumEmailLog:
+		return true
+	case NotificationSourceEnumRecord:
 		return true
 	default:
 		return false
@@ -26347,6 +26434,36 @@ func (e SecretFormatEnum) Valid() bool {
 	}
 }
 
+// Defines values for SectionEnum.
+const (
+	SectionEnumBackendSetting SectionEnum = "backend_setting"
+	SectionEnumComponent      SectionEnum = "component"
+	SectionEnumOffering       SectionEnum = "offering"
+	SectionEnumPolicy         SectionEnum = "policy"
+	SectionEnumRole           SectionEnum = "role"
+	SectionEnumSetting        SectionEnum = "setting"
+)
+
+// Valid indicates whether the value is a known member of the SectionEnum enum.
+func (e SectionEnum) Valid() bool {
+	switch e {
+	case SectionEnumBackendSetting:
+		return true
+	case SectionEnumComponent:
+		return true
+	case SectionEnumOffering:
+		return true
+	case SectionEnumPolicy:
+		return true
+	case SectionEnumRole:
+		return true
+	case SectionEnumSetting:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for SecurityGroupRuleDirectionEnum.
 const (
 	Egress  SecurityGroupRuleDirectionEnum = "egress"
@@ -28852,6 +28969,7 @@ const (
 	UserRoleDetailsFieldEnumCreatedByFullName    UserRoleDetailsFieldEnum = "created_by_full_name"
 	UserRoleDetailsFieldEnumCreatedByUuid        UserRoleDetailsFieldEnum = "created_by_uuid"
 	UserRoleDetailsFieldEnumExpirationTime       UserRoleDetailsFieldEnum = "expiration_time"
+	UserRoleDetailsFieldEnumGrantReason          UserRoleDetailsFieldEnum = "grant_reason"
 	UserRoleDetailsFieldEnumRoleName             UserRoleDetailsFieldEnum = "role_name"
 	UserRoleDetailsFieldEnumRoleUuid             UserRoleDetailsFieldEnum = "role_uuid"
 	UserRoleDetailsFieldEnumSource               UserRoleDetailsFieldEnum = "source"
@@ -28874,6 +28992,8 @@ func (e UserRoleDetailsFieldEnum) Valid() bool {
 	case UserRoleDetailsFieldEnumCreatedByUuid:
 		return true
 	case UserRoleDetailsFieldEnumExpirationTime:
+		return true
+	case UserRoleDetailsFieldEnumGrantReason:
 		return true
 	case UserRoleDetailsFieldEnumRoleName:
 		return true
@@ -31621,6 +31741,27 @@ type AgentConfigurationChange struct {
 	Path     string      `json:"path"`
 }
 
+// AgentConfigurationDriftItem defines model for AgentConfigurationDriftItem.
+type AgentConfigurationDriftItem struct {
+	Change AgentConfigurationDriftItemChangeEnum `json:"change"`
+
+	// Fields Of a changed component, the fields that changed.
+	Fields []string `json:"fields"`
+	Key    string   `json:"key"`
+
+	// NewBackend Of a role, the backend Waldur serves now.
+	NewBackend *string `json:"new_backend"`
+
+	// OldBackend Of a role, the backend the agent runs.
+	OldBackend *string `json:"old_backend"`
+
+	// Section offering: the offering's own fields (name). role: an agent role's backend. setting: an event or agent setting. backend_setting: a backend setting, nested keys dotted. component: a component, with the fields that changed. policy: the periodic usage policy.
+	Section SectionEnum `json:"section"`
+}
+
+// AgentConfigurationDriftItemChangeEnum defines model for AgentConfigurationDriftItemChangeEnum.
+type AgentConfigurationDriftItemChangeEnum string
+
 // AgentConfigurationImportRequest defines model for AgentConfigurationImportRequest.
 type AgentConfigurationImportRequest struct {
 	// ApplyComponents Component differences to apply to the offering's components; each must be applicable.
@@ -31665,6 +31806,15 @@ type AgentConfigurationImportResult struct {
 	Unresolved    []UnresolvedSetting `json:"unresolved"`
 }
 
+// AgentConfigurationReportRequestRequest defines model for AgentConfigurationReportRequestRequest.
+type AgentConfigurationReportRequestRequest struct {
+	// AgentMode The agent process that loaded it. Each is kept on its own, as each is restarted on its own.
+	AgentMode AgentModeEnum `json:"agent_mode"`
+
+	// ConfigurationVersion The version site_agent_config served when the agent loaded it.
+	ConfigurationVersion string `json:"configuration_version"`
+}
+
 // AgentConfigurationRequest defines model for AgentConfigurationRequest.
 type AgentConfigurationRequest struct {
 	AgentSettings     *AgentSettingsRequest              `json:"agent_settings,omitempty"`
@@ -31678,6 +31828,27 @@ type AgentConfigurationRequest struct {
 	OrderProcessingBackend    *string               `json:"order_processing_backend,omitempty"`
 	ReportingBackend          *string               `json:"reporting_backend,omitempty"`
 	UsernameManagementBackend *string               `json:"username_management_backend,omitempty"`
+}
+
+// AgentConfigurationStatus defines model for AgentConfigurationStatus.
+type AgentConfigurationStatus struct {
+	AgentMode string                        `json:"agent_mode"`
+	Changes   []AgentConfigurationDriftItem `json:"changes"`
+
+	// ChangesKnown Whether Waldur still holds the loaded version, so that changes lists what changed; false for a version it no longer keeps.
+	ChangesKnown bool `json:"changes_known"`
+
+	// CurrentVersion The version site_agent_config serves now.
+	CurrentVersion string `json:"current_version"`
+
+	// LoadedVersion The version the agent process loaded at start.
+	LoadedVersion string `json:"loaded_version"`
+
+	// ReportedAt When the agent process last reported; one that stopped running stops reporting.
+	ReportedAt time.Time `json:"reported_at"`
+
+	// RestartNeeded The agent runs another version than Waldur serves. It keeps it until restarted.
+	RestartNeeded bool `json:"restart_needed"`
 }
 
 // AgentConnectionInfo defines model for AgentConnectionInfo.
@@ -31849,6 +32020,9 @@ type AgentIdentityRequest struct {
 	Offering openapi_types.UUID `json:"offering"`
 	Version  *string            `json:"version,omitempty"`
 }
+
+// AgentModeEnum defines model for AgentModeEnum.
+type AgentModeEnum string
 
 // AgentPlugin defines model for AgentPlugin.
 type AgentPlugin struct {
@@ -38930,6 +39104,7 @@ type ConstanceSettings struct {
 	METRICSMAXOTLPBODYBYTES                          *int                                                             `json:"METRICS_MAX_OTLP_BODY_BYTES,omitempty"`
 	METRICSMAXPOINTSPERREQUEST                       *int                                                             `json:"METRICS_MAX_POINTS_PER_REQUEST,omitempty"`
 	METRICSMAXSERIESPERRESOURCEMETRIC                *int                                                             `json:"METRICS_MAX_SERIES_PER_RESOURCE_METRIC,omitempty"`
+	NOTIFICATIONSMATCHBYADDRESS                      *bool                                                            `json:"NOTIFICATIONS_MATCH_BY_ADDRESS,omitempty"`
 	NOTIFYABOUTRESOURCECHANGE                        *bool                                                            `json:"NOTIFY_ABOUT_RESOURCE_CHANGE,omitempty"`
 	NOTIFYSTAFFABOUTAPPROVALS                        *bool                                                            `json:"NOTIFY_STAFF_ABOUT_APPROVALS,omitempty"`
 	OFFERINGLOGOPLACEHOLDER                          *string                                                          `json:"OFFERING_LOGO_PLACEHOLDER,omitempty"`
@@ -39401,6 +39576,7 @@ type ConstanceSettingsRequest struct {
 	METRICSMAXOTLPBODYBYTES                          *int                                                                    `json:"METRICS_MAX_OTLP_BODY_BYTES,omitempty"`
 	METRICSMAXPOINTSPERREQUEST                       *int                                                                    `json:"METRICS_MAX_POINTS_PER_REQUEST,omitempty"`
 	METRICSMAXSERIESPERRESOURCEMETRIC                *int                                                                    `json:"METRICS_MAX_SERIES_PER_RESOURCE_METRIC,omitempty"`
+	NOTIFICATIONSMATCHBYADDRESS                      *bool                                                                   `json:"NOTIFICATIONS_MATCH_BY_ADDRESS,omitempty"`
 	NOTIFYABOUTRESOURCECHANGE                        *bool                                                                   `json:"NOTIFY_ABOUT_RESOURCE_CHANGE,omitempty"`
 	NOTIFYSTAFFABOUTAPPROVALS                        *bool                                                                   `json:"NOTIFY_STAFF_ABOUT_APPROVALS,omitempty"`
 	OFFERINGLOGOPLACEHOLDER                          *openapi_types.File                                                     `json:"OFFERING_LOGO_PLACEHOLDER,omitempty"`
@@ -39872,6 +40048,7 @@ type ConstanceSettingsRequestForm struct {
 	METRICSMAXOTLPBODYBYTES                          *int                                                                        `json:"METRICS_MAX_OTLP_BODY_BYTES,omitempty"`
 	METRICSMAXPOINTSPERREQUEST                       *int                                                                        `json:"METRICS_MAX_POINTS_PER_REQUEST,omitempty"`
 	METRICSMAXSERIESPERRESOURCEMETRIC                *int                                                                        `json:"METRICS_MAX_SERIES_PER_RESOURCE_METRIC,omitempty"`
+	NOTIFICATIONSMATCHBYADDRESS                      *bool                                                                       `json:"NOTIFICATIONS_MATCH_BY_ADDRESS,omitempty"`
 	NOTIFYABOUTRESOURCECHANGE                        *bool                                                                       `json:"NOTIFY_ABOUT_RESOURCE_CHANGE,omitempty"`
 	NOTIFYSTAFFABOUTAPPROVALS                        *bool                                                                       `json:"NOTIFY_STAFF_ABOUT_APPROVALS,omitempty"`
 	OFFERINGLOGOPLACEHOLDER                          *openapi_types.File                                                         `json:"OFFERING_LOGO_PLACEHOLDER,omitempty"`
@@ -40343,6 +40520,7 @@ type ConstanceSettingsRequestMultipart struct {
 	METRICSMAXOTLPBODYBYTES                          *int                                                                             `json:"METRICS_MAX_OTLP_BODY_BYTES,omitempty"`
 	METRICSMAXPOINTSPERREQUEST                       *int                                                                             `json:"METRICS_MAX_POINTS_PER_REQUEST,omitempty"`
 	METRICSMAXSERIESPERRESOURCEMETRIC                *int                                                                             `json:"METRICS_MAX_SERIES_PER_RESOURCE_METRIC,omitempty"`
+	NOTIFICATIONSMATCHBYADDRESS                      *bool                                                                            `json:"NOTIFICATIONS_MATCH_BY_ADDRESS,omitempty"`
 	NOTIFYABOUTRESOURCECHANGE                        *bool                                                                            `json:"NOTIFY_ABOUT_RESOURCE_CHANGE,omitempty"`
 	NOTIFYSTAFFABOUTAPPROVALS                        *bool                                                                            `json:"NOTIFY_STAFF_ABOUT_APPROVALS,omitempty"`
 	OFFERINGLOGOPLACEHOLDER                          *openapi_types.File                                                              `json:"OFFERING_LOGO_PLACEHOLDER,omitempty"`
@@ -45542,9 +45720,12 @@ type GlobalUserDataAccessLogOEnum string
 
 // GlobalUserRoleCreateRequest defines model for GlobalUserRoleCreateRequest.
 type GlobalUserRoleCreateRequest struct {
-	ExpirationTime *time.Time         `json:"expiration_time,omitempty"`
-	Role           string             `json:"role"`
-	User           openapi_types.UUID `json:"user"`
+	ExpirationTime *time.Time `json:"expiration_time,omitempty"`
+
+	// Reason Why the role is granted. Stored on the grant and recorded in the audit event.
+	Reason *string            `json:"reason,omitempty"`
+	Role   string             `json:"role"`
+	User   openapi_types.UUID `json:"user"`
 }
 
 // GoodDirectionEnum defines model for GoodDirectionEnum.
@@ -50777,6 +50958,34 @@ type MyAssignmentItem struct {
 	Uuid          openapi_types.UUID `json:"uuid"`
 }
 
+// MyNotification defines model for MyNotification.
+type MyNotification struct {
+	BodyHtml *string    `json:"body_html,omitempty"`
+	BodyText *string    `json:"body_text,omitempty"`
+	Created  *time.Time `json:"created,omitempty"`
+	Email    *string    `json:"email,omitempty"`
+
+	// MatchedByAddress Shown because it was sent to the user's address, not recorded for the user: read-only, and its email is the user's own address, whoever else received it.
+	MatchedByAddress *bool   `json:"matched_by_address,omitempty"`
+	NotificationKey  *string `json:"notification_key,omitempty"`
+
+	// ScopeType The type of the object the notification is about, as
+	// ``app_label.model``; null unless the caller may see the object.
+	ScopeType *string `json:"scope_type,omitempty"`
+
+	// ScopeUuid The uuid of the object the notification is about; null unless the
+	// caller may see the object.
+	ScopeUuid *openapi_types.UUID `json:"scope_uuid,omitempty"`
+	SeenAt    *time.Time          `json:"seen_at,omitempty"`
+
+	// Source The per-recipient record, or the email log for mail sent before the records were kept or without one.
+	Source  *NotificationSourceEnum         `json:"source,omitempty"`
+	Status  *NotificationDeliveryStatusEnum `json:"status,omitempty"`
+	Subject *string                         `json:"subject,omitempty"`
+	Url     *string                         `json:"url,omitempty"`
+	Uuid    *openapi_types.UUID             `json:"uuid,omitempty"`
+}
+
 // MyTask defines model for MyTask.
 type MyTask struct {
 	CallName     *string             `json:"call_name,omitempty"`
@@ -51531,6 +51740,35 @@ type Notification struct {
 	Uuid      *openapi_types.UUID                      `json:"uuid,omitempty"`
 }
 
+// NotificationDelivery defines model for NotificationDelivery.
+type NotificationDelivery struct {
+	BodyHtml        *string             `json:"body_html,omitempty"`
+	BodyText        *string             `json:"body_text,omitempty"`
+	Created         *time.Time          `json:"created,omitempty"`
+	Email           *string             `json:"email,omitempty"`
+	EmailLogUuid    *openapi_types.UUID `json:"email_log_uuid,omitempty"`
+	MessageId       *string             `json:"message_id,omitempty"`
+	NotificationKey *string             `json:"notification_key,omitempty"`
+
+	// ScopeType The type of the object the notification is about, as
+	// ``app_label.model``; null unless the caller may see the object.
+	ScopeType *string `json:"scope_type,omitempty"`
+
+	// ScopeUuid The uuid of the object the notification is about; null unless the
+	// caller may see the object.
+	ScopeUuid    *openapi_types.UUID             `json:"scope_uuid,omitempty"`
+	SeenAt       *time.Time                      `json:"seen_at,omitempty"`
+	Status       *NotificationDeliveryStatusEnum `json:"status,omitempty"`
+	Subject      *string                         `json:"subject,omitempty"`
+	Url          *string                         `json:"url,omitempty"`
+	UserUsername *string                         `json:"user_username,omitempty"`
+	UserUuid     *openapi_types.UUID             `json:"user_uuid,omitempty"`
+	Uuid         *openapi_types.UUID             `json:"uuid,omitempty"`
+}
+
+// NotificationDeliveryStatusEnum defines model for NotificationDeliveryStatusEnum.
+type NotificationDeliveryStatusEnum string
+
 // NotificationPreview defines model for NotificationPreview.
 type NotificationPreview struct {
 	Audience string `json:"audience"`
@@ -51621,6 +51859,18 @@ type NotificationRecipientOffering struct {
 type NotificationRequest struct {
 	Description *string `json:"description,omitempty"`
 	Key         string  `json:"key"`
+}
+
+// NotificationSourceEnum defines model for NotificationSourceEnum.
+type NotificationSourceEnum string
+
+// NotificationSummary defines model for NotificationSummary.
+type NotificationSummary struct {
+	// NewSinceLastVisit Notifications created since the user last opened the list.
+	NewSinceLastVisit *int `json:"new_since_last_visit,omitempty"`
+
+	// Unseen Notifications the user has not opened.
+	Unseen *int `json:"unseen,omitempty"`
 }
 
 // NotificationTemplateDetailSerializers defines model for NotificationTemplateDetailSerializers.
@@ -66562,6 +66812,7 @@ type ProviderUserRoleDetails struct {
 	CreatedByFullName *string             `json:"created_by_full_name,omitempty"`
 	CreatedByUuid     *openapi_types.UUID `json:"created_by_uuid,omitempty"`
 	ExpirationTime    *time.Time          `json:"expiration_time,omitempty"`
+	GrantReason       *string             `json:"grant_reason,omitempty"`
 	RoleName          *string             `json:"role_name,omitempty"`
 	RoleUuid          *openapi_types.UUID `json:"role_uuid,omitempty"`
 	Source            *string             `json:"source,omitempty"`
@@ -73237,6 +73488,9 @@ type SectionCreateRequest struct {
 	Title        string  `json:"title"`
 }
 
+// SectionEnum defines model for SectionEnum.
+type SectionEnum string
+
 // SectionRequest defines model for SectionRequest.
 type SectionRequest struct {
 	Category string `json:"category"`
@@ -77371,9 +77625,12 @@ type UserResourceRole struct {
 
 // UserRoleCreateRequest defines model for UserRoleCreateRequest.
 type UserRoleCreateRequest struct {
-	ExpirationTime *time.Time         `json:"expiration_time,omitempty"`
-	Role           string             `json:"role"`
-	User           openapi_types.UUID `json:"user"`
+	ExpirationTime *time.Time `json:"expiration_time,omitempty"`
+
+	// Reason Why the role is granted, e.g. 'Contract EHPC-2026-123 signed on 2026-12-01'. Stored on the grant and recorded in the audit event.
+	Reason *string            `json:"reason,omitempty"`
+	Role   string             `json:"role"`
+	User   openapi_types.UUID `json:"user"`
 }
 
 // UserRoleDeleteRequest defines model for UserRoleDeleteRequest.
@@ -77389,6 +77646,7 @@ type UserRoleDetails struct {
 	CreatedByFullName    *string              `json:"created_by_full_name,omitempty"`
 	CreatedByUuid        *openapi_types.UUID  `json:"created_by_uuid,omitempty"`
 	ExpirationTime       *time.Time           `json:"expiration_time,omitempty"`
+	GrantReason          *string              `json:"grant_reason,omitempty"`
 	RoleName             *string              `json:"role_name,omitempty"`
 	RoleUuid             *openapi_types.UUID  `json:"role_uuid,omitempty"`
 	Source               *string              `json:"source,omitempty"`
@@ -77419,11 +77677,21 @@ type UserRolePermissionActionRequest struct {
 	Reason *string `json:"reason,omitempty"`
 }
 
+// UserRoleRestoreRequest defines model for UserRoleRestoreRequest.
+type UserRoleRestoreRequest struct {
+	// GrantReason Replaces the reason stored on the grant, e.g. the contract it now rests on. Left out or blank, the grant keeps its reason.
+	GrantReason *string `json:"grant_reason,omitempty"`
+	Reason      *string `json:"reason,omitempty"`
+}
+
 // UserRoleUpdateRequest defines model for UserRoleUpdateRequest.
 type UserRoleUpdateRequest struct {
-	ExpirationTime *time.Time         `json:"expiration_time,omitempty"`
-	Role           string             `json:"role"`
-	User           openapi_types.UUID `json:"user"`
+	ExpirationTime *time.Time `json:"expiration_time,omitempty"`
+
+	// Reason New reason for the grant, e.g. the contract it now rests on. Replaces the stored reason and is recorded in the audit event; left out or blank, the stored reason is kept. expiration_time is set as sent, so send it along to keep it.
+	Reason *string            `json:"reason,omitempty"`
+	Role   string             `json:"role"`
+	User   openapi_types.UUID `json:"user"`
 }
 
 // UsernameGenerationPolicyEnum defines model for UsernameGenerationPolicyEnum.
@@ -97483,6 +97751,86 @@ type MyAssignmentBatchesCountParams struct {
 	Status *[]MyAssignmentBatchStatusEnum `form:"status,omitempty" json:"status,omitempty"`
 }
 
+// MyNotificationsListParams defines parameters for MyNotificationsList.
+type MyNotificationsListParams struct {
+	CreatedFrom *float32 `form:"created_from,omitempty" json:"created_from,omitempty"`
+	CreatedTo   *float32 `form:"created_to,omitempty" json:"created_to,omitempty"`
+
+	// NotificationKey Notification key, as app.event_type.
+	NotificationKey *string `form:"notification_key,omitempty" json:"notification_key,omitempty"`
+
+	// Page A page number within the paginated result set.
+	Page *Page `form:"page,omitempty" json:"page,omitempty"`
+
+	// PageSize Number of results to return per page.
+	PageSize *PageSize                         `form:"page_size,omitempty" json:"page_size,omitempty"`
+	Status   *[]NotificationDeliveryStatusEnum `form:"status,omitempty" json:"status,omitempty"`
+
+	// Unseen Only notifications not yet opened (true), or only opened ones (false).
+	Unseen *bool `form:"unseen,omitempty" json:"unseen,omitempty"`
+}
+
+// MyNotificationsCountParams defines parameters for MyNotificationsCount.
+type MyNotificationsCountParams struct {
+	CreatedFrom *float32 `form:"created_from,omitempty" json:"created_from,omitempty"`
+	CreatedTo   *float32 `form:"created_to,omitempty" json:"created_to,omitempty"`
+
+	// NotificationKey Notification key, as app.event_type.
+	NotificationKey *string `form:"notification_key,omitempty" json:"notification_key,omitempty"`
+
+	// Page A page number within the paginated result set.
+	Page *Page `form:"page,omitempty" json:"page,omitempty"`
+
+	// PageSize Number of results to return per page.
+	PageSize *PageSize                         `form:"page_size,omitempty" json:"page_size,omitempty"`
+	Status   *[]NotificationDeliveryStatusEnum `form:"status,omitempty" json:"status,omitempty"`
+
+	// Unseen Only notifications not yet opened (true), or only opened ones (false).
+	Unseen *bool `form:"unseen,omitempty" json:"unseen,omitempty"`
+}
+
+// NotificationDeliveriesListParams defines parameters for NotificationDeliveriesList.
+type NotificationDeliveriesListParams struct {
+	CreatedFrom *float32 `form:"created_from,omitempty" json:"created_from,omitempty"`
+	CreatedTo   *float32 `form:"created_to,omitempty" json:"created_to,omitempty"`
+	Email       *string  `form:"email,omitempty" json:"email,omitempty"`
+
+	// NotificationKey Notification key, as app.event_type.
+	NotificationKey *string `form:"notification_key,omitempty" json:"notification_key,omitempty"`
+
+	// Page A page number within the paginated result set.
+	Page *Page `form:"page,omitempty" json:"page,omitempty"`
+
+	// PageSize Number of results to return per page.
+	PageSize *PageSize                         `form:"page_size,omitempty" json:"page_size,omitempty"`
+	Status   *[]NotificationDeliveryStatusEnum `form:"status,omitempty" json:"status,omitempty"`
+
+	// Unseen Only notifications not yet opened (true), or only opened ones (false).
+	Unseen   *bool               `form:"unseen,omitempty" json:"unseen,omitempty"`
+	UserUuid *openapi_types.UUID `form:"user_uuid,omitempty" json:"user_uuid,omitempty"`
+}
+
+// NotificationDeliveriesCountParams defines parameters for NotificationDeliveriesCount.
+type NotificationDeliveriesCountParams struct {
+	CreatedFrom *float32 `form:"created_from,omitempty" json:"created_from,omitempty"`
+	CreatedTo   *float32 `form:"created_to,omitempty" json:"created_to,omitempty"`
+	Email       *string  `form:"email,omitempty" json:"email,omitempty"`
+
+	// NotificationKey Notification key, as app.event_type.
+	NotificationKey *string `form:"notification_key,omitempty" json:"notification_key,omitempty"`
+
+	// Page A page number within the paginated result set.
+	Page *Page `form:"page,omitempty" json:"page,omitempty"`
+
+	// PageSize Number of results to return per page.
+	PageSize *PageSize                         `form:"page_size,omitempty" json:"page_size,omitempty"`
+	Status   *[]NotificationDeliveryStatusEnum `form:"status,omitempty" json:"status,omitempty"`
+
+	// Unseen Only notifications not yet opened (true), or only opened ones (false).
+	Unseen   *bool               `form:"unseen,omitempty" json:"unseen,omitempty"`
+	UserUuid *openapi_types.UUID `form:"user_uuid,omitempty" json:"user_uuid,omitempty"`
+}
+
 // NotificationMessagesTemplatesListParams defines parameters for NotificationMessagesTemplatesList.
 type NotificationMessagesTemplatesListParams struct {
 	// IsOverridden Is overridden
@@ -112497,6 +112845,9 @@ type MarketplaceSiteAgentIdentitiesRegisterQueueJSONRequestBody = AgentQueueRegi
 // MarketplaceSiteAgentIdentitiesRegisterServiceJSONRequestBody defines body for MarketplaceSiteAgentIdentitiesRegisterService for application/json ContentType.
 type MarketplaceSiteAgentIdentitiesRegisterServiceJSONRequestBody = AgentServiceCreateRequest
 
+// MarketplaceSiteAgentIdentitiesReportConfigurationJSONRequestBody defines body for MarketplaceSiteAgentIdentitiesReportConfiguration for application/json ContentType.
+type MarketplaceSiteAgentIdentitiesReportConfigurationJSONRequestBody = AgentConfigurationReportRequestRequest
+
 // MarketplaceSiteAgentLogsCreateJSONRequestBody defines body for MarketplaceSiteAgentLogsCreate for application/json ContentType.
 type MarketplaceSiteAgentLogsCreateJSONRequestBody = MarketplaceSiteAgentLogsCreateJSONBody
 
@@ -114264,7 +114615,7 @@ type UserPermissionRequestsApproveJSONRequestBody = ReviewCommentRequest
 type UserPermissionRequestsRejectJSONRequestBody = ReviewCommentRequest
 
 // UserPermissionsRestoreJSONRequestBody defines body for UserPermissionsRestore for application/json ContentType.
-type UserPermissionsRestoreJSONRequestBody = UserRolePermissionActionRequest
+type UserPermissionsRestoreJSONRequestBody = UserRoleRestoreRequest
 
 // UserPermissionsRevokeJSONRequestBody defines body for UserPermissionsRevoke for application/json ContentType.
 type UserPermissionsRevokeJSONRequestBody = UserRolePermissionActionRequest
@@ -137499,7 +137850,7 @@ type ClientInterface interface {
 
 	// CallManagingOrganisationsAddUserWithBody Grant a role to a user
 	//
-	// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set.
+	// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set, and an optional reason recording why it is granted (e.g. the signed contract it rests on), which is kept on the grant and in the audit event.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -137508,7 +137859,7 @@ type ClientInterface interface {
 
 	// CallManagingOrganisationsAddUser Grant a role to a user
 	//
-	// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set.
+	// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set, and an optional reason recording why it is granted (e.g. the signed contract it rests on), which is kept on the grant and in the audit event.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -137586,7 +137937,7 @@ type ClientInterface interface {
 
 	// CallManagingOrganisationsUpdateUserWithBody Update a user's role expiration
 	//
-	// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null.
+	// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null. An optional reason replaces the one stored on the grant (e.g. a renewed contract); without one the grant keeps its reason.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -137595,7 +137946,7 @@ type ClientInterface interface {
 
 	// CallManagingOrganisationsUpdateUser Update a user's role expiration
 	//
-	// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null.
+	// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null. An optional reason replaces the one stored on the grant (e.g. a renewed contract); without one the grant keeps its reason.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -137727,7 +138078,7 @@ type ClientInterface interface {
 
 	// CallRoundsAddUserWithBody Grant a role to a user
 	//
-	// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set.
+	// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set, and an optional reason recording why it is granted (e.g. the signed contract it rests on), which is kept on the grant and in the audit event.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -137736,7 +138087,7 @@ type ClientInterface interface {
 
 	// CallRoundsAddUser Grant a role to a user
 	//
-	// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set.
+	// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set, and an optional reason recording why it is granted (e.g. the signed contract it rests on), which is kept on the grant and in the audit event.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -137818,7 +138169,7 @@ type ClientInterface interface {
 
 	// CallRoundsUpdateUserWithBody Update a user's role expiration
 	//
-	// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null.
+	// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null. An optional reason replaces the one stored on the grant (e.g. a renewed contract); without one the grant keeps its reason.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -137827,7 +138178,7 @@ type ClientInterface interface {
 
 	// CallRoundsUpdateUser Update a user's role expiration
 	//
-	// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null.
+	// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null. An optional reason replaces the one stored on the grant (e.g. a renewed contract); without one the grant keeps its reason.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -138999,7 +139350,7 @@ type ClientInterface interface {
 
 	// CustomersAddUserWithBody Grant a role to a user
 	//
-	// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set.
+	// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set, and an optional reason recording why it is granted (e.g. the signed contract it rests on), which is kept on the grant and in the audit event.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -139008,7 +139359,7 @@ type ClientInterface interface {
 
 	// CustomersAddUser Grant a role to a user
 	//
-	// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set.
+	// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set, and an optional reason recording why it is granted (e.g. the signed contract it rests on), which is kept on the grant and in the audit event.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -139199,7 +139550,7 @@ type ClientInterface interface {
 
 	// CustomersUpdateUserWithBody Update a user's role expiration
 	//
-	// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null.
+	// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null. An optional reason replaces the one stored on the grant (e.g. a renewed contract); without one the grant keeps its reason.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -139208,7 +139559,7 @@ type ClientInterface interface {
 
 	// CustomersUpdateUser Update a user's role expiration
 	//
-	// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null.
+	// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null. An optional reason replaces the one stored on the grant (e.g. a renewed contract); without one the grant keeps its reason.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -140313,7 +140664,7 @@ type ClientInterface interface {
 
 	// GlobalUserRolesCreateWithBody Grant a site-wide role
 	//
-	// Staff assigns a global role to a user. The role's content type must be global. An optional expiration time can be set.
+	// Staff assigns a global role to a user. The role's content type must be global. An optional expiration time can be set, and an optional reason, which is stored on the grant.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -140322,7 +140673,7 @@ type ClientInterface interface {
 
 	// GlobalUserRolesCreate Grant a site-wide role
 	//
-	// Staff assigns a global role to a user. The role's content type must be global. An optional expiration time can be set.
+	// Staff assigns a global role to a user. The role's content type must be global. An optional expiration time can be set, and an optional reason, which is stored on the grant.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -145144,7 +145495,7 @@ type ClientInterface interface {
 
 	// MarketplaceProviderOfferingsAddUserWithBody Grant a role to a user
 	//
-	// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set.
+	// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set, and an optional reason recording why it is granted (e.g. the signed contract it rests on), which is kept on the grant and in the audit event.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -145153,7 +145504,7 @@ type ClientInterface interface {
 
 	// MarketplaceProviderOfferingsAddUser Grant a role to a user
 	//
-	// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set.
+	// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set, and an optional reason recording why it is granted (e.g. the signed contract it rests on), which is kept on the grant and in the audit event.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -145668,7 +146019,7 @@ type ClientInterface interface {
 
 	// MarketplaceProviderOfferingsSaveAsTemplateWithBody Save the offering as an offering template
 	//
-	// Save the offering's setup -- options, plugin options, agent configuration, components, plans, endpoints and terms of service -- as a new, unpublished offering template. Secrets, organization groups, screenshots and files are left out. The values that tie the offering to its site (its backend ID, access and endpoint URLs, the cluster name, account prefixes and service URLs in the agent configuration) are removed and declared as required parameters. Staff only.
+	// Save the offering's setup -- options, plugin options, agent configuration, components, plans, endpoints and terms of service -- and its SLURM periodic usage policy, as a new, unpublished offering template. Secrets, organization groups, screenshots, files and the policy's action options are left out. The values that tie the offering to its site (its backend ID, access and endpoint URLs, the cluster name, account prefixes and service URLs in the agent configuration) are removed and declared as required parameters. Staff only.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -145677,7 +146028,7 @@ type ClientInterface interface {
 
 	// MarketplaceProviderOfferingsSaveAsTemplate Save the offering as an offering template
 	//
-	// Save the offering's setup -- options, plugin options, agent configuration, components, plans, endpoints and terms of service -- as a new, unpublished offering template. Secrets, organization groups, screenshots and files are left out. The values that tie the offering to its site (its backend ID, access and endpoint URLs, the cluster name, account prefixes and service URLs in the agent configuration) are removed and declared as required parameters. Staff only.
+	// Save the offering's setup -- options, plugin options, agent configuration, components, plans, endpoints and terms of service -- and its SLURM periodic usage policy, as a new, unpublished offering template. Secrets, organization groups, screenshots, files and the policy's action options are left out. The values that tie the offering to its site (its backend ID, access and endpoint URLs, the cluster name, account prefixes and service URLs in the agent configuration) are removed and declared as required parameters. Staff only.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -146246,7 +146597,7 @@ type ClientInterface interface {
 
 	// MarketplaceProviderOfferingsUpdateUserWithBody Update a user's role expiration
 	//
-	// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null.
+	// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null. An optional reason replaces the one stored on the grant (e.g. a renewed contract); without one the grant keeps its reason.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -146255,7 +146606,7 @@ type ClientInterface interface {
 
 	// MarketplaceProviderOfferingsUpdateUser Update a user's role expiration
 	//
-	// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null.
+	// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null. An optional reason replaces the one stored on the grant (e.g. a renewed contract); without one the grant keeps its reason.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -146339,7 +146690,7 @@ type ClientInterface interface {
 
 	// MarketplaceProviderResourceProjectsAddUserWithBody Grant a role to a user
 	//
-	// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set.
+	// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set, and an optional reason recording why it is granted (e.g. the signed contract it rests on), which is kept on the grant and in the audit event.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -146348,7 +146699,7 @@ type ClientInterface interface {
 
 	// MarketplaceProviderResourceProjectsAddUser Grant a role to a user
 	//
-	// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set.
+	// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set, and an optional reason recording why it is granted (e.g. the signed contract it rests on), which is kept on the grant and in the audit event.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -146408,7 +146759,7 @@ type ClientInterface interface {
 
 	// MarketplaceProviderResourceProjectsUpdateUserWithBody Update a user's role expiration
 	//
-	// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null.
+	// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null. An optional reason replaces the one stored on the grant (e.g. a renewed contract); without one the grant keeps its reason.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -146417,7 +146768,7 @@ type ClientInterface interface {
 
 	// MarketplaceProviderResourceProjectsUpdateUser Update a user's role expiration
 	//
-	// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null.
+	// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null. An optional reason replaces the one stored on the grant (e.g. a renewed contract); without one the grant keeps its reason.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -146490,7 +146841,7 @@ type ClientInterface interface {
 
 	// MarketplaceProviderResourcesAddUserWithBody Grant a role to a user
 	//
-	// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set.
+	// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set, and an optional reason recording why it is granted (e.g. the signed contract it rests on), which is kept on the grant and in the audit event.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -146499,7 +146850,7 @@ type ClientInterface interface {
 
 	// MarketplaceProviderResourcesAddUser Grant a role to a user
 	//
-	// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set.
+	// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set, and an optional reason recording why it is granted (e.g. the signed contract it rests on), which is kept on the grant and in the audit event.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -147072,7 +147423,7 @@ type ClientInterface interface {
 
 	// MarketplaceProviderResourcesUpdateUserWithBody Update a user's role expiration
 	//
-	// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null.
+	// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null. An optional reason replaces the one stored on the grant (e.g. a renewed contract); without one the grant keeps its reason.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -147081,7 +147432,7 @@ type ClientInterface interface {
 
 	// MarketplaceProviderResourcesUpdateUser Update a user's role expiration
 	//
-	// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null.
+	// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null. An optional reason replaces the one stored on the grant (e.g. a renewed contract); without one the grant keeps its reason.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -147736,7 +148087,7 @@ type ClientInterface interface {
 
 	// MarketplaceResourceProjectsAddUserWithBody Grant a role to a user
 	//
-	// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set.
+	// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set, and an optional reason recording why it is granted (e.g. the signed contract it rests on), which is kept on the grant and in the audit event.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -147745,7 +148096,7 @@ type ClientInterface interface {
 
 	// MarketplaceResourceProjectsAddUser Grant a role to a user
 	//
-	// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set.
+	// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set, and an optional reason recording why it is granted (e.g. the signed contract it rests on), which is kept on the grant and in the audit event.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -147804,7 +148155,7 @@ type ClientInterface interface {
 
 	// MarketplaceResourceProjectsUpdateUserWithBody Update a user's role expiration
 	//
-	// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null.
+	// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null. An optional reason replaces the one stored on the grant (e.g. a renewed contract); without one the grant keeps its reason.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -147813,7 +148164,7 @@ type ClientInterface interface {
 
 	// MarketplaceResourceProjectsUpdateUser Update a user's role expiration
 	//
-	// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null.
+	// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null. An optional reason replaces the one stored on the grant (e.g. a renewed contract); without one the grant keeps its reason.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -147904,7 +148255,7 @@ type ClientInterface interface {
 
 	// MarketplaceResourcesAddUserWithBody Grant a role to a user
 	//
-	// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set.
+	// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set, and an optional reason recording why it is granted (e.g. the signed contract it rests on), which is kept on the grant and in the audit event.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -147913,7 +148264,7 @@ type ClientInterface interface {
 
 	// MarketplaceResourcesAddUser Grant a role to a user
 	//
-	// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set.
+	// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set, and an optional reason recording why it is granted (e.g. the signed contract it rests on), which is kept on the grant and in the audit event.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -148424,7 +148775,7 @@ type ClientInterface interface {
 
 	// MarketplaceResourcesUpdateUserWithBody Update a user's role expiration
 	//
-	// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null.
+	// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null. An optional reason replaces the one stored on the grant (e.g. a renewed contract); without one the grant keeps its reason.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -148433,7 +148784,7 @@ type ClientInterface interface {
 
 	// MarketplaceResourcesUpdateUser Update a user's role expiration
 	//
-	// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null.
+	// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null. An optional reason replaces the one stored on the grant (e.g. a renewed contract); without one the grant keeps its reason.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -149238,7 +149589,7 @@ type ClientInterface interface {
 
 	// MarketplaceServiceProvidersAddUserWithBody Grant a role to a user
 	//
-	// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set.
+	// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set, and an optional reason recording why it is granted (e.g. the signed contract it rests on), which is kept on the grant and in the audit event.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -149247,7 +149598,7 @@ type ClientInterface interface {
 
 	// MarketplaceServiceProvidersAddUser Grant a role to a user
 	//
-	// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set.
+	// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set, and an optional reason recording why it is granted (e.g. the signed contract it rests on), which is kept on the grant and in the audit event.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -149427,7 +149778,7 @@ type ClientInterface interface {
 
 	// MarketplaceServiceProvidersUpdateUserWithBody Update a user's role expiration
 	//
-	// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null.
+	// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null. An optional reason replaces the one stored on the grant (e.g. a renewed contract); without one the grant keeps its reason.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -149436,7 +149787,7 @@ type ClientInterface interface {
 
 	// MarketplaceServiceProvidersUpdateUser Update a user's role expiration
 	//
-	// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null.
+	// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null. An optional reason replaces the one stored on the grant (e.g. a renewed contract); without one the grant keeps its reason.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -149512,6 +149863,13 @@ type ClientInterface interface {
 	// Takes a body of the `application/json` content type.
 	MarketplaceSiteAgentIdentitiesUpdate(ctx context.Context, uuid openapi_types.UUID, body MarketplaceSiteAgentIdentitiesUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// MarketplaceSiteAgentIdentitiesConfigurationStatusList Configuration versions the agent's processes run
+	//
+	// For each agent process of this identity that reported the configuration version it loaded: that version, the one Waldur serves now, whether a restart is needed, and what changed since, by key only: role backends by name, settings, component fields and the periodic usage policy without their values.
+	//
+	// Corresponds with GET /api/marketplace-site-agent-identities/{uuid}/configuration_status/ (the `MarketplaceSiteAgentIdentitiesConfigurationStatusList` operationId).
+	MarketplaceSiteAgentIdentitiesConfigurationStatusList(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// MarketplaceSiteAgentIdentitiesRegisterEventSubscriptionWithBody performs a POST /api/marketplace-site-agent-identities/{uuid}/register_event_subscription/ (the `MarketplaceSiteAgentIdentitiesRegisterEventSubscription` operationId) request,
 	// with any type of body and a specified content type.
 	//
@@ -149551,6 +149909,24 @@ type ClientInterface interface {
 	//
 	// Register a new processor or get the existing one for the agent service.
 	MarketplaceSiteAgentIdentitiesRegisterService(ctx context.Context, uuid openapi_types.UUID, body MarketplaceSiteAgentIdentitiesRegisterServiceJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// MarketplaceSiteAgentIdentitiesReportConfigurationWithBody Report the configuration version an agent process loaded
+	//
+	// Called by a site agent that takes its configuration from Waldur (configuration_source: waldur), at start and then periodically: records the version of site_agent_config the agent process loaded, and answers whether Waldur now serves another one and what changed since, by key only. The agent keeps what it loaded until restarted. Site agent offerings only.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/marketplace-site-agent-identities/{uuid}/report_configuration/ (the `MarketplaceSiteAgentIdentitiesReportConfiguration` operationId).
+	MarketplaceSiteAgentIdentitiesReportConfigurationWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// MarketplaceSiteAgentIdentitiesReportConfiguration Report the configuration version an agent process loaded
+	//
+	// Called by a site agent that takes its configuration from Waldur (configuration_source: waldur), at start and then periodically: records the version of site_agent_config the agent process loaded, and answers whether Waldur now serves another one and what changed since, by key only. The agent keeps what it loaded until restarted. Site agent offerings only.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/marketplace-site-agent-identities/{uuid}/report_configuration/ (the `MarketplaceSiteAgentIdentitiesReportConfiguration` operationId).
+	MarketplaceSiteAgentIdentitiesReportConfiguration(ctx context.Context, uuid openapi_types.UUID, body MarketplaceSiteAgentIdentitiesReportConfigurationJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// MarketplaceSiteAgentLogsList performs a GET /api/marketplace-site-agent-logs/ (the `MarketplaceSiteAgentLogsList` operationId) request.
 	MarketplaceSiteAgentLogsList(ctx context.Context, params *MarketplaceSiteAgentLogsListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -151094,6 +151470,61 @@ type ClientInterface interface {
 	// Get details of a specific assignment batch with items.
 	MyAssignmentBatchesRetrieve(ctx context.Context, uuid string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// MyNotificationsList performs a GET /api/my-notifications/ (the `MyNotificationsList` operationId) request.
+	MyNotificationsList(ctx context.Context, params *MyNotificationsListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// MyNotificationsCount performs a HEAD /api/my-notifications/ (the `MyNotificationsCount` operationId) request.
+	//
+	// Get number of items in the collection matching the request parameters.
+	MyNotificationsCount(ctx context.Context, params *MyNotificationsCountParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// MyNotificationsMarkAllSeen Mark every notification as seen
+	//
+	// Mark every unopened notification of the user as seen, and the list
+	// as visited now.
+	//
+	// Corresponds with POST /api/my-notifications/mark_all_seen/ (the `MyNotificationsMarkAllSeen` operationId).
+	MyNotificationsMarkAllSeen(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// MyNotificationsSummaryRetrieve Count unseen and new notifications
+	//
+	// How many notifications the user has not opened, and how many
+	// arrived since they last opened the list.
+	//
+	// Corresponds with GET /api/my-notifications/summary/ (the `MyNotificationsSummaryRetrieve` operationId).
+	MyNotificationsSummaryRetrieve(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// MyNotificationsVisit Record a visit to the notification list
+	//
+	// Record that the user opened their notification list now: the
+	// notifications before it are no longer new, and stay unseen until
+	// opened.
+	//
+	// Corresponds with POST /api/my-notifications/visit/ (the `MyNotificationsVisit` operationId).
+	MyNotificationsVisit(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// MyNotificationsRetrieve performs a GET /api/my-notifications/{uuid}/ (the `MyNotificationsRetrieve` operationId) request.
+	MyNotificationsRetrieve(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// MyNotificationsMarkSeen Mark a notification as seen
+	//
+	// Record that the user opened the notification. The first opening
+	// is kept.
+	//
+	// Corresponds with POST /api/my-notifications/{uuid}/mark_seen/ (the `MyNotificationsMarkSeen` operationId).
+	MyNotificationsMarkSeen(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// NotificationDeliveriesList performs a GET /api/notification-deliveries/ (the `NotificationDeliveriesList` operationId) request.
+	NotificationDeliveriesList(ctx context.Context, params *NotificationDeliveriesListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// NotificationDeliveriesCount performs a HEAD /api/notification-deliveries/ (the `NotificationDeliveriesCount` operationId) request.
+	//
+	// Get number of items in the collection matching the request parameters.
+	NotificationDeliveriesCount(ctx context.Context, params *NotificationDeliveriesCountParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// NotificationDeliveriesRetrieve performs a GET /api/notification-deliveries/{uuid}/ (the `NotificationDeliveriesRetrieve` operationId) request.
+	NotificationDeliveriesRetrieve(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// NotificationMessagesTemplatesList performs a GET /api/notification-messages-templates/ (the `NotificationMessagesTemplatesList` operationId) request.
 	NotificationMessagesTemplatesList(ctx context.Context, params *NotificationMessagesTemplatesListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -152155,7 +152586,7 @@ type ClientInterface interface {
 
 	// OpenportalUnmanagedProjectsAddUserWithBody Grant a role to a user
 	//
-	// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set.
+	// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set, and an optional reason recording why it is granted (e.g. the signed contract it rests on), which is kept on the grant and in the audit event.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -152164,7 +152595,7 @@ type ClientInterface interface {
 
 	// OpenportalUnmanagedProjectsAddUser Grant a role to a user
 	//
-	// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set.
+	// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set, and an optional reason recording why it is granted (e.g. the signed contract it rests on), which is kept on the grant and in the audit event.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -152320,7 +152751,7 @@ type ClientInterface interface {
 
 	// OpenportalUnmanagedProjectsUpdateUserWithBody Update a user's role expiration
 	//
-	// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null.
+	// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null. An optional reason replaces the one stored on the grant (e.g. a renewed contract); without one the grant keeps its reason.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -152329,7 +152760,7 @@ type ClientInterface interface {
 
 	// OpenportalUnmanagedProjectsUpdateUser Update a user's role expiration
 	//
-	// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null.
+	// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null. An optional reason replaces the one stored on the grant (e.g. a renewed contract); without one the grant keeps its reason.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -156165,7 +156596,7 @@ type ClientInterface interface {
 
 	// ProjectsAddUserWithBody Grant a role to a user
 	//
-	// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set.
+	// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set, and an optional reason recording why it is granted (e.g. the signed contract it rests on), which is kept on the grant and in the audit event.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -156174,7 +156605,7 @@ type ClientInterface interface {
 
 	// ProjectsAddUser Grant a role to a user
 	//
-	// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set.
+	// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set, and an optional reason recording why it is granted (e.g. the signed contract it rests on), which is kept on the grant and in the audit event.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -156335,7 +156766,7 @@ type ClientInterface interface {
 
 	// ProjectsUpdateUserWithBody Update a user's role expiration
 	//
-	// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null.
+	// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null. An optional reason replaces the one stored on the grant (e.g. a renewed contract); without one the grant keeps its reason.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -156344,7 +156775,7 @@ type ClientInterface interface {
 
 	// ProjectsUpdateUser Update a user's role expiration
 	//
-	// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null.
+	// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null. An optional reason replaces the one stored on the grant (e.g. a renewed contract); without one the grant keeps its reason.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -156572,7 +157003,7 @@ type ClientInterface interface {
 
 	// ProposalProposalsAddUserWithBody Grant a role to a user
 	//
-	// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set.
+	// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set, and an optional reason recording why it is granted (e.g. the signed contract it rests on), which is kept on the grant and in the audit event.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -156581,7 +157012,7 @@ type ClientInterface interface {
 
 	// ProposalProposalsAddUser Grant a role to a user
 	//
-	// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set.
+	// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set, and an optional reason recording why it is granted (e.g. the signed contract it rests on), which is kept on the grant and in the audit event.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -157205,7 +157636,7 @@ type ClientInterface interface {
 
 	// ProposalProposalsUpdateUserWithBody Update a user's role expiration
 	//
-	// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null.
+	// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null. An optional reason replaces the one stored on the grant (e.g. a renewed contract); without one the grant keeps its reason.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -157214,7 +157645,7 @@ type ClientInterface interface {
 
 	// ProposalProposalsUpdateUser Update a user's role expiration
 	//
-	// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null.
+	// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null. An optional reason replaces the one stored on the grant (e.g. a renewed contract); without one the grant keeps its reason.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -157388,7 +157819,7 @@ type ClientInterface interface {
 
 	// ProposalProtectedCallsAddUserWithBody Grant a role to a user
 	//
-	// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set.
+	// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set, and an optional reason recording why it is granted (e.g. the signed contract it rests on), which is kept on the grant and in the audit event.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -157397,7 +157828,7 @@ type ClientInterface interface {
 
 	// ProposalProtectedCallsAddUser Grant a role to a user
 	//
-	// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set.
+	// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set, and an optional reason recording why it is granted (e.g. the signed contract it rests on), which is kept on the grant and in the audit event.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -158339,7 +158770,7 @@ type ClientInterface interface {
 
 	// ProposalProtectedCallsUpdateUserWithBody Update a user's role expiration
 	//
-	// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null.
+	// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null. An optional reason replaces the one stored on the grant (e.g. a renewed contract); without one the grant keeps its reason.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -158348,7 +158779,7 @@ type ClientInterface interface {
 
 	// ProposalProtectedCallsUpdateUser Update a user's role expiration
 	//
-	// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null.
+	// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null. An optional reason replaces the one stored on the grant (e.g. a renewed contract); without one the grant keeps its reason.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -162387,7 +162818,7 @@ type ClientInterface interface {
 
 	// UserPermissionsRestoreWithBody Restore a revoked user role
 	//
-	// Restores a previously revoked user role grant, reinstating the associated permissions immediately. Restoring a role whose scope (e.g. a project) has been soft-deleted is not allowed.
+	// Restores a previously revoked user role grant, reinstating the associated permissions immediately. Restoring a role whose scope (e.g. a project) has been soft-deleted is not allowed. reason says why it is restored, for the audit event; grant_reason, when given, replaces the reason stored on the grant, which otherwise keeps the one it was first made for.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -162396,7 +162827,7 @@ type ClientInterface interface {
 
 	// UserPermissionsRestore Restore a revoked user role
 	//
-	// Restores a previously revoked user role grant, reinstating the associated permissions immediately. Restoring a role whose scope (e.g. a project) has been soft-deleted is not allowed.
+	// Restores a previously revoked user role grant, reinstating the associated permissions immediately. Restoring a role whose scope (e.g. a project) has been soft-deleted is not allowed. reason says why it is restored, for the audit event; grant_reason, when given, replaces the reason stored on the grant, which otherwise keeps the one it was first made for.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -168166,7 +168597,7 @@ func (c *Client) CallManagingOrganisationsUpdateWithFormdataBody(ctx context.Con
 
 // CallManagingOrganisationsAddUserWithBody Grant a role to a user
 //
-// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set.
+// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set, and an optional reason recording why it is granted (e.g. the signed contract it rests on), which is kept on the grant and in the audit event.
 //
 // Takes any type of body and a specified content type.
 //
@@ -168185,7 +168616,7 @@ func (c *Client) CallManagingOrganisationsAddUserWithBody(ctx context.Context, u
 
 // CallManagingOrganisationsAddUser Grant a role to a user
 //
-// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set.
+// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set, and an optional reason recording why it is granted (e.g. the signed contract it rests on), which is kept on the grant and in the audit event.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -168383,7 +168814,7 @@ func (c *Client) CallManagingOrganisationsStatsRetrieve(ctx context.Context, uui
 
 // CallManagingOrganisationsUpdateUserWithBody Update a user's role expiration
 //
-// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null.
+// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null. An optional reason replaces the one stored on the grant (e.g. a renewed contract); without one the grant keeps its reason.
 //
 // Takes any type of body and a specified content type.
 //
@@ -168402,7 +168833,7 @@ func (c *Client) CallManagingOrganisationsUpdateUserWithBody(ctx context.Context
 
 // CallManagingOrganisationsUpdateUser Update a user's role expiration
 //
-// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null.
+// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null. An optional reason replaces the one stored on the grant (e.g. a renewed contract); without one the grant keeps its reason.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -168814,7 +169245,7 @@ func (c *Client) CallRoundsRetrieve(ctx context.Context, uuid openapi_types.UUID
 
 // CallRoundsAddUserWithBody Grant a role to a user
 //
-// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set.
+// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set, and an optional reason recording why it is granted (e.g. the signed contract it rests on), which is kept on the grant and in the audit event.
 //
 // Takes any type of body and a specified content type.
 //
@@ -168833,7 +169264,7 @@ func (c *Client) CallRoundsAddUserWithBody(ctx context.Context, uuid openapi_typ
 
 // CallRoundsAddUser Grant a role to a user
 //
-// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set.
+// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set, and an optional reason recording why it is granted (e.g. the signed contract it rests on), which is kept on the grant and in the audit event.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -169015,7 +169446,7 @@ func (c *Client) CallRoundsSetPanelChairs(ctx context.Context, uuid openapi_type
 
 // CallRoundsUpdateUserWithBody Update a user's role expiration
 //
-// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null.
+// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null. An optional reason replaces the one stored on the grant (e.g. a renewed contract); without one the grant keeps its reason.
 //
 // Takes any type of body and a specified content type.
 //
@@ -169034,7 +169465,7 @@ func (c *Client) CallRoundsUpdateUserWithBody(ctx context.Context, uuid openapi_
 
 // CallRoundsUpdateUser Update a user's role expiration
 //
-// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null.
+// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null. An optional reason replaces the one stored on the grant (e.g. a renewed contract); without one the grant keeps its reason.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -172394,7 +172825,7 @@ func (c *Client) CustomersUpdateWithFormdataBody(ctx context.Context, uuid opena
 
 // CustomersAddUserWithBody Grant a role to a user
 //
-// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set.
+// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set, and an optional reason recording why it is granted (e.g. the signed contract it rests on), which is kept on the grant and in the audit event.
 //
 // Takes any type of body and a specified content type.
 //
@@ -172413,7 +172844,7 @@ func (c *Client) CustomersAddUserWithBody(ctx context.Context, uuid openapi_type
 
 // CustomersAddUser Grant a role to a user
 //
-// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set.
+// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set, and an optional reason recording why it is granted (e.g. the signed contract it rests on), which is kept on the grant and in the audit event.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -172834,7 +173265,7 @@ func (c *Client) CustomersUpdateOrganizationGroups(ctx context.Context, uuid ope
 
 // CustomersUpdateUserWithBody Update a user's role expiration
 //
-// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null.
+// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null. An optional reason replaces the one stored on the grant (e.g. a renewed contract); without one the grant keeps its reason.
 //
 // Takes any type of body and a specified content type.
 //
@@ -172853,7 +173284,7 @@ func (c *Client) CustomersUpdateUserWithBody(ctx context.Context, uuid openapi_t
 
 // CustomersUpdateUser Update a user's role expiration
 //
-// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null.
+// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null. An optional reason replaces the one stored on the grant (e.g. a renewed contract); without one the grant keeps its reason.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -175839,7 +176270,7 @@ func (c *Client) GlobalUserRolesCount(ctx context.Context, params *GlobalUserRol
 
 // GlobalUserRolesCreateWithBody Grant a site-wide role
 //
-// Staff assigns a global role to a user. The role's content type must be global. An optional expiration time can be set.
+// Staff assigns a global role to a user. The role's content type must be global. An optional expiration time can be set, and an optional reason, which is stored on the grant.
 //
 // Takes any type of body and a specified content type.
 //
@@ -175858,7 +176289,7 @@ func (c *Client) GlobalUserRolesCreateWithBody(ctx context.Context, contentType 
 
 // GlobalUserRolesCreate Grant a site-wide role
 //
-// Staff assigns a global role to a user. The role's content type must be global. An optional expiration time can be set.
+// Staff assigns a global role to a user. The role's content type must be global. An optional expiration time can be set, and an optional reason, which is stored on the grant.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -188264,7 +188695,7 @@ func (c *Client) MarketplaceProviderOfferingsAddSoftwareCatalog(ctx context.Cont
 
 // MarketplaceProviderOfferingsAddUserWithBody Grant a role to a user
 //
-// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set.
+// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set, and an optional reason recording why it is granted (e.g. the signed contract it rests on), which is kept on the grant and in the audit event.
 //
 // Takes any type of body and a specified content type.
 //
@@ -188283,7 +188714,7 @@ func (c *Client) MarketplaceProviderOfferingsAddUserWithBody(ctx context.Context
 
 // MarketplaceProviderOfferingsAddUser Grant a role to a user
 //
-// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set.
+// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set, and an optional reason recording why it is granted (e.g. the signed contract it rests on), which is kept on the grant and in the audit event.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -189426,7 +189857,7 @@ func (c *Client) MarketplaceProviderOfferingsRemoveSoftwareCatalog(ctx context.C
 
 // MarketplaceProviderOfferingsSaveAsTemplateWithBody Save the offering as an offering template
 //
-// Save the offering's setup -- options, plugin options, agent configuration, components, plans, endpoints and terms of service -- as a new, unpublished offering template. Secrets, organization groups, screenshots and files are left out. The values that tie the offering to its site (its backend ID, access and endpoint URLs, the cluster name, account prefixes and service URLs in the agent configuration) are removed and declared as required parameters. Staff only.
+// Save the offering's setup -- options, plugin options, agent configuration, components, plans, endpoints and terms of service -- and its SLURM periodic usage policy, as a new, unpublished offering template. Secrets, organization groups, screenshots, files and the policy's action options are left out. The values that tie the offering to its site (its backend ID, access and endpoint URLs, the cluster name, account prefixes and service URLs in the agent configuration) are removed and declared as required parameters. Staff only.
 //
 // Takes any type of body and a specified content type.
 //
@@ -189445,7 +189876,7 @@ func (c *Client) MarketplaceProviderOfferingsSaveAsTemplateWithBody(ctx context.
 
 // MarketplaceProviderOfferingsSaveAsTemplate Save the offering as an offering template
 //
-// Save the offering's setup -- options, plugin options, agent configuration, components, plans, endpoints and terms of service -- as a new, unpublished offering template. Secrets, organization groups, screenshots and files are left out. The values that tie the offering to its site (its backend ID, access and endpoint URLs, the cluster name, account prefixes and service URLs in the agent configuration) are removed and declared as required parameters. Staff only.
+// Save the offering's setup -- options, plugin options, agent configuration, components, plans, endpoints and terms of service -- and its SLURM periodic usage policy, as a new, unpublished offering template. Secrets, organization groups, screenshots, files and the policy's action options are left out. The values that tie the offering to its site (its backend ID, access and endpoint URLs, the cluster name, account prefixes and service URLs in the agent configuration) are removed and declared as required parameters. Staff only.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -190664,7 +191095,7 @@ func (c *Client) MarketplaceProviderOfferingsUpdateType(ctx context.Context, uui
 
 // MarketplaceProviderOfferingsUpdateUserWithBody Update a user's role expiration
 //
-// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null.
+// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null. An optional reason replaces the one stored on the grant (e.g. a renewed contract); without one the grant keeps its reason.
 //
 // Takes any type of body and a specified content type.
 //
@@ -190683,7 +191114,7 @@ func (c *Client) MarketplaceProviderOfferingsUpdateUserWithBody(ctx context.Cont
 
 // MarketplaceProviderOfferingsUpdateUser Update a user's role expiration
 //
-// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null.
+// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null. An optional reason replaces the one stored on the grant (e.g. a renewed contract); without one the grant keeps its reason.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -190907,7 +191338,7 @@ func (c *Client) MarketplaceProviderResourceProjectsUpdate(ctx context.Context, 
 
 // MarketplaceProviderResourceProjectsAddUserWithBody Grant a role to a user
 //
-// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set.
+// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set, and an optional reason recording why it is granted (e.g. the signed contract it rests on), which is kept on the grant and in the audit event.
 //
 // Takes any type of body and a specified content type.
 //
@@ -190926,7 +191357,7 @@ func (c *Client) MarketplaceProviderResourceProjectsAddUserWithBody(ctx context.
 
 // MarketplaceProviderResourceProjectsAddUser Grant a role to a user
 //
-// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set.
+// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set, and an optional reason recording why it is granted (e.g. the signed contract it rests on), which is kept on the grant and in the audit event.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -191086,7 +191517,7 @@ func (c *Client) MarketplaceProviderResourceProjectsSetStateOk(ctx context.Conte
 
 // MarketplaceProviderResourceProjectsUpdateUserWithBody Update a user's role expiration
 //
-// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null.
+// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null. An optional reason replaces the one stored on the grant (e.g. a renewed contract); without one the grant keeps its reason.
 //
 // Takes any type of body and a specified content type.
 //
@@ -191105,7 +191536,7 @@ func (c *Client) MarketplaceProviderResourceProjectsUpdateUserWithBody(ctx conte
 
 // MarketplaceProviderResourceProjectsUpdateUser Update a user's role expiration
 //
-// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null.
+// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null. An optional reason replaces the one stored on the grant (e.g. a renewed contract); without one the grant keeps its reason.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -191268,7 +191699,7 @@ func (c *Client) MarketplaceProviderResourcesUpdate(ctx context.Context, uuid op
 
 // MarketplaceProviderResourcesAddUserWithBody Grant a role to a user
 //
-// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set.
+// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set, and an optional reason recording why it is granted (e.g. the signed contract it rests on), which is kept on the grant and in the audit event.
 //
 // Takes any type of body and a specified content type.
 //
@@ -191287,7 +191718,7 @@ func (c *Client) MarketplaceProviderResourcesAddUserWithBody(ctx context.Context
 
 // MarketplaceProviderResourcesAddUser Grant a role to a user
 //
-// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set.
+// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set, and an optional reason recording why it is granted (e.g. the signed contract it rests on), which is kept on the grant and in the audit event.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -192534,7 +192965,7 @@ func (c *Client) MarketplaceProviderResourcesUpdateOptionsDirect(ctx context.Con
 
 // MarketplaceProviderResourcesUpdateUserWithBody Update a user's role expiration
 //
-// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null.
+// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null. An optional reason replaces the one stored on the grant (e.g. a renewed contract); without one the grant keeps its reason.
 //
 // Takes any type of body and a specified content type.
 //
@@ -192553,7 +192984,7 @@ func (c *Client) MarketplaceProviderResourcesUpdateUserWithBody(ctx context.Cont
 
 // MarketplaceProviderResourcesUpdateUser Update a user's role expiration
 //
-// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null.
+// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null. An optional reason replaces the one stored on the grant (e.g. a renewed contract); without one the grant keeps its reason.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -194209,7 +194640,7 @@ func (c *Client) MarketplaceResourceProjectsUpdate(ctx context.Context, uuid ope
 
 // MarketplaceResourceProjectsAddUserWithBody Grant a role to a user
 //
-// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set.
+// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set, and an optional reason recording why it is granted (e.g. the signed contract it rests on), which is kept on the grant and in the audit event.
 //
 // Takes any type of body and a specified content type.
 //
@@ -194228,7 +194659,7 @@ func (c *Client) MarketplaceResourceProjectsAddUserWithBody(ctx context.Context,
 
 // MarketplaceResourceProjectsAddUser Grant a role to a user
 //
-// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set.
+// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set, and an optional reason recording why it is granted (e.g. the signed contract it rests on), which is kept on the grant and in the audit event.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -194357,7 +194788,7 @@ func (c *Client) MarketplaceResourceProjectsRecover(ctx context.Context, uuid op
 
 // MarketplaceResourceProjectsUpdateUserWithBody Update a user's role expiration
 //
-// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null.
+// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null. An optional reason replaces the one stored on the grant (e.g. a renewed contract); without one the grant keeps its reason.
 //
 // Takes any type of body and a specified content type.
 //
@@ -194376,7 +194807,7 @@ func (c *Client) MarketplaceResourceProjectsUpdateUserWithBody(ctx context.Conte
 
 // MarketplaceResourceProjectsUpdateUser Update a user's role expiration
 //
-// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null.
+// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null. An optional reason replaces the one stored on the grant (e.g. a renewed contract); without one the grant keeps its reason.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -194577,7 +195008,7 @@ func (c *Client) MarketplaceResourcesUpdate(ctx context.Context, uuid openapi_ty
 
 // MarketplaceResourcesAddUserWithBody Grant a role to a user
 //
-// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set.
+// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set, and an optional reason recording why it is granted (e.g. the signed contract it rests on), which is kept on the grant and in the audit event.
 //
 // Takes any type of body and a specified content type.
 //
@@ -194596,7 +195027,7 @@ func (c *Client) MarketplaceResourcesAddUserWithBody(ctx context.Context, uuid o
 
 // MarketplaceResourcesAddUser Grant a role to a user
 //
-// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set.
+// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set, and an optional reason recording why it is granted (e.g. the signed contract it rests on), which is kept on the grant and in the audit event.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -195715,7 +196146,7 @@ func (c *Client) MarketplaceResourcesUpdateOptions(ctx context.Context, uuid ope
 
 // MarketplaceResourcesUpdateUserWithBody Update a user's role expiration
 //
-// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null.
+// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null. An optional reason replaces the one stored on the grant (e.g. a renewed contract); without one the grant keeps its reason.
 //
 // Takes any type of body and a specified content type.
 //
@@ -195734,7 +196165,7 @@ func (c *Client) MarketplaceResourcesUpdateUserWithBody(ctx context.Context, uui
 
 // MarketplaceResourcesUpdateUser Update a user's role expiration
 //
-// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null.
+// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null. An optional reason replaces the one stored on the grant (e.g. a renewed contract); without one the grant keeps its reason.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -197654,7 +198085,7 @@ func (c *Client) MarketplaceServiceProvidersAccountOptionsPreview(ctx context.Co
 
 // MarketplaceServiceProvidersAddUserWithBody Grant a role to a user
 //
-// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set.
+// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set, and an optional reason recording why it is granted (e.g. the signed contract it rests on), which is kept on the grant and in the audit event.
 //
 // Takes any type of body and a specified content type.
 //
@@ -197673,7 +198104,7 @@ func (c *Client) MarketplaceServiceProvidersAddUserWithBody(ctx context.Context,
 
 // MarketplaceServiceProvidersAddUser Grant a role to a user
 //
-// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set.
+// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set, and an optional reason recording why it is granted (e.g. the signed contract it rests on), which is kept on the grant and in the audit event.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -198073,7 +198504,7 @@ func (c *Client) MarketplaceServiceProvidersStatRetrieve(ctx context.Context, uu
 
 // MarketplaceServiceProvidersUpdateUserWithBody Update a user's role expiration
 //
-// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null.
+// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null. An optional reason replaces the one stored on the grant (e.g. a renewed contract); without one the grant keeps its reason.
 //
 // Takes any type of body and a specified content type.
 //
@@ -198092,7 +198523,7 @@ func (c *Client) MarketplaceServiceProvidersUpdateUserWithBody(ctx context.Conte
 
 // MarketplaceServiceProvidersUpdateUser Update a user's role expiration
 //
-// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null.
+// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null. An optional reason replaces the one stored on the grant (e.g. a renewed contract); without one the grant keeps its reason.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -198298,6 +198729,23 @@ func (c *Client) MarketplaceSiteAgentIdentitiesUpdate(ctx context.Context, uuid 
 	return c.Client.Do(req)
 }
 
+// MarketplaceSiteAgentIdentitiesConfigurationStatusList Configuration versions the agent's processes run
+//
+// For each agent process of this identity that reported the configuration version it loaded: that version, the one Waldur serves now, whether a restart is needed, and what changed since, by key only: role backends by name, settings, component fields and the periodic usage policy without their values.
+//
+// Corresponds with GET /api/marketplace-site-agent-identities/{uuid}/configuration_status/ (the `MarketplaceSiteAgentIdentitiesConfigurationStatusList` operationId).
+func (c *Client) MarketplaceSiteAgentIdentitiesConfigurationStatusList(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewMarketplaceSiteAgentIdentitiesConfigurationStatusListRequest(c.Server, uuid)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // MarketplaceSiteAgentIdentitiesRegisterEventSubscriptionWithBody performs a POST /api/marketplace-site-agent-identities/{uuid}/register_event_subscription/ (the `MarketplaceSiteAgentIdentitiesRegisterEventSubscription` operationId) request,
 // with any type of body and a specified content type.
 //
@@ -198386,6 +198834,44 @@ func (c *Client) MarketplaceSiteAgentIdentitiesRegisterServiceWithBody(ctx conte
 // Register a new processor or get the existing one for the agent service.
 func (c *Client) MarketplaceSiteAgentIdentitiesRegisterService(ctx context.Context, uuid openapi_types.UUID, body MarketplaceSiteAgentIdentitiesRegisterServiceJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewMarketplaceSiteAgentIdentitiesRegisterServiceRequest(c.Server, uuid, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// MarketplaceSiteAgentIdentitiesReportConfigurationWithBody Report the configuration version an agent process loaded
+//
+// Called by a site agent that takes its configuration from Waldur (configuration_source: waldur), at start and then periodically: records the version of site_agent_config the agent process loaded, and answers whether Waldur now serves another one and what changed since, by key only. The agent keeps what it loaded until restarted. Site agent offerings only.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/marketplace-site-agent-identities/{uuid}/report_configuration/ (the `MarketplaceSiteAgentIdentitiesReportConfiguration` operationId).
+func (c *Client) MarketplaceSiteAgentIdentitiesReportConfigurationWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewMarketplaceSiteAgentIdentitiesReportConfigurationRequestWithBody(c.Server, uuid, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// MarketplaceSiteAgentIdentitiesReportConfiguration Report the configuration version an agent process loaded
+//
+// Called by a site agent that takes its configuration from Waldur (configuration_source: waldur), at start and then periodically: records the version of site_agent_config the agent process loaded, and answers whether Waldur now serves another one and what changed since, by key only. The agent keeps what it loaded until restarted. Site agent offerings only.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/marketplace-site-agent-identities/{uuid}/report_configuration/ (the `MarketplaceSiteAgentIdentitiesReportConfiguration` operationId).
+func (c *Client) MarketplaceSiteAgentIdentitiesReportConfiguration(ctx context.Context, uuid openapi_types.UUID, body MarketplaceSiteAgentIdentitiesReportConfigurationJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewMarketplaceSiteAgentIdentitiesReportConfigurationRequest(c.Server, uuid, body)
 	if err != nil {
 		return nil, err
 	}
@@ -202598,6 +203084,161 @@ func (c *Client) MyAssignmentBatchesRetrieve(ctx context.Context, uuid string, r
 	return c.Client.Do(req)
 }
 
+// MyNotificationsList performs a GET /api/my-notifications/ (the `MyNotificationsList` operationId) request.
+func (c *Client) MyNotificationsList(ctx context.Context, params *MyNotificationsListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewMyNotificationsListRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// MyNotificationsCount performs a HEAD /api/my-notifications/ (the `MyNotificationsCount` operationId) request.
+//
+// Get number of items in the collection matching the request parameters.
+func (c *Client) MyNotificationsCount(ctx context.Context, params *MyNotificationsCountParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewMyNotificationsCountRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// MyNotificationsMarkAllSeen Mark every notification as seen
+//
+// Mark every unopened notification of the user as seen, and the list
+// as visited now.
+//
+// Corresponds with POST /api/my-notifications/mark_all_seen/ (the `MyNotificationsMarkAllSeen` operationId).
+func (c *Client) MyNotificationsMarkAllSeen(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewMyNotificationsMarkAllSeenRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// MyNotificationsSummaryRetrieve Count unseen and new notifications
+//
+// How many notifications the user has not opened, and how many
+// arrived since they last opened the list.
+//
+// Corresponds with GET /api/my-notifications/summary/ (the `MyNotificationsSummaryRetrieve` operationId).
+func (c *Client) MyNotificationsSummaryRetrieve(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewMyNotificationsSummaryRetrieveRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// MyNotificationsVisit Record a visit to the notification list
+//
+// Record that the user opened their notification list now: the
+// notifications before it are no longer new, and stay unseen until
+// opened.
+//
+// Corresponds with POST /api/my-notifications/visit/ (the `MyNotificationsVisit` operationId).
+func (c *Client) MyNotificationsVisit(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewMyNotificationsVisitRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// MyNotificationsRetrieve performs a GET /api/my-notifications/{uuid}/ (the `MyNotificationsRetrieve` operationId) request.
+func (c *Client) MyNotificationsRetrieve(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewMyNotificationsRetrieveRequest(c.Server, uuid)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// MyNotificationsMarkSeen Mark a notification as seen
+//
+// Record that the user opened the notification. The first opening
+// is kept.
+//
+// Corresponds with POST /api/my-notifications/{uuid}/mark_seen/ (the `MyNotificationsMarkSeen` operationId).
+func (c *Client) MyNotificationsMarkSeen(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewMyNotificationsMarkSeenRequest(c.Server, uuid)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// NotificationDeliveriesList performs a GET /api/notification-deliveries/ (the `NotificationDeliveriesList` operationId) request.
+func (c *Client) NotificationDeliveriesList(ctx context.Context, params *NotificationDeliveriesListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewNotificationDeliveriesListRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// NotificationDeliveriesCount performs a HEAD /api/notification-deliveries/ (the `NotificationDeliveriesCount` operationId) request.
+//
+// Get number of items in the collection matching the request parameters.
+func (c *Client) NotificationDeliveriesCount(ctx context.Context, params *NotificationDeliveriesCountParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewNotificationDeliveriesCountRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// NotificationDeliveriesRetrieve performs a GET /api/notification-deliveries/{uuid}/ (the `NotificationDeliveriesRetrieve` operationId) request.
+func (c *Client) NotificationDeliveriesRetrieve(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewNotificationDeliveriesRetrieveRequest(c.Server, uuid)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // NotificationMessagesTemplatesList performs a GET /api/notification-messages-templates/ (the `NotificationMessagesTemplatesList` operationId) request.
 func (c *Client) NotificationMessagesTemplatesList(ctx context.Context, params *NotificationMessagesTemplatesListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewNotificationMessagesTemplatesListRequest(c.Server, params)
@@ -205801,7 +206442,7 @@ func (c *Client) OpenportalUnmanagedProjectsUpdateWithFormdataBody(ctx context.C
 
 // OpenportalUnmanagedProjectsAddUserWithBody Grant a role to a user
 //
-// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set.
+// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set, and an optional reason recording why it is granted (e.g. the signed contract it rests on), which is kept on the grant and in the audit event.
 //
 // Takes any type of body and a specified content type.
 //
@@ -205820,7 +206461,7 @@ func (c *Client) OpenportalUnmanagedProjectsAddUserWithBody(ctx context.Context,
 
 // OpenportalUnmanagedProjectsAddUser Grant a role to a user
 //
-// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set.
+// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set, and an optional reason recording why it is granted (e.g. the signed contract it rests on), which is kept on the grant and in the audit event.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -206176,7 +206817,7 @@ func (c *Client) OpenportalUnmanagedProjectsUpdateAffiliation(ctx context.Contex
 
 // OpenportalUnmanagedProjectsUpdateUserWithBody Update a user's role expiration
 //
-// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null.
+// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null. An optional reason replaces the one stored on the grant (e.g. a renewed contract); without one the grant keeps its reason.
 //
 // Takes any type of body and a specified content type.
 //
@@ -206195,7 +206836,7 @@ func (c *Client) OpenportalUnmanagedProjectsUpdateUserWithBody(ctx context.Conte
 
 // OpenportalUnmanagedProjectsUpdateUser Update a user's role expiration
 //
-// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null.
+// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null. An optional reason replaces the one stored on the grant (e.g. a renewed contract); without one the grant keeps its reason.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -215303,7 +215944,7 @@ func (c *Client) ProjectsUpdateWithFormdataBody(ctx context.Context, uuid openap
 
 // ProjectsAddUserWithBody Grant a role to a user
 //
-// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set.
+// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set, and an optional reason recording why it is granted (e.g. the signed contract it rests on), which is kept on the grant and in the audit event.
 //
 // Takes any type of body and a specified content type.
 //
@@ -215322,7 +215963,7 @@ func (c *Client) ProjectsAddUserWithBody(ctx context.Context, uuid openapi_types
 
 // ProjectsAddUser Grant a role to a user
 //
-// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set.
+// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set, and an optional reason recording why it is granted (e.g. the signed contract it rests on), which is kept on the grant and in the audit event.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -215693,7 +216334,7 @@ func (c *Client) ProjectsUpdateAffiliation(ctx context.Context, uuid openapi_typ
 
 // ProjectsUpdateUserWithBody Update a user's role expiration
 //
-// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null.
+// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null. An optional reason replaces the one stored on the grant (e.g. a renewed contract); without one the grant keeps its reason.
 //
 // Takes any type of body and a specified content type.
 //
@@ -215712,7 +216353,7 @@ func (c *Client) ProjectsUpdateUserWithBody(ctx context.Context, uuid openapi_ty
 
 // ProjectsUpdateUser Update a user's role expiration
 //
-// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null.
+// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null. An optional reason replaces the one stored on the grant (e.g. a renewed contract); without one the grant keeps its reason.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -216440,7 +217081,7 @@ func (c *Client) ProposalProposalsAcceptContribution(ctx context.Context, uuid o
 
 // ProposalProposalsAddUserWithBody Grant a role to a user
 //
-// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set.
+// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set, and an optional reason recording why it is granted (e.g. the signed contract it rests on), which is kept on the grant and in the audit event.
 //
 // Takes any type of body and a specified content type.
 //
@@ -216459,7 +217100,7 @@ func (c *Client) ProposalProposalsAddUserWithBody(ctx context.Context, uuid open
 
 // ProposalProposalsAddUser Grant a role to a user
 //
-// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set.
+// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set, and an optional reason recording why it is granted (e.g. the signed contract it rests on), which is kept on the grant and in the audit event.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -218163,7 +218804,7 @@ func (c *Client) ProposalProposalsUpdateProjectDetails(ctx context.Context, uuid
 
 // ProposalProposalsUpdateUserWithBody Update a user's role expiration
 //
-// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null.
+// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null. An optional reason replaces the one stored on the grant (e.g. a renewed contract); without one the grant keeps its reason.
 //
 // Takes any type of body and a specified content type.
 //
@@ -218182,7 +218823,7 @@ func (c *Client) ProposalProposalsUpdateUserWithBody(ctx context.Context, uuid o
 
 // ProposalProposalsUpdateUser Update a user's role expiration
 //
-// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null.
+// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null. An optional reason replaces the one stored on the grant (e.g. a renewed contract); without one the grant keeps its reason.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -218686,7 +219327,7 @@ func (c *Client) ProposalProtectedCallsActivate(ctx context.Context, uuid openap
 
 // ProposalProtectedCallsAddUserWithBody Grant a role to a user
 //
-// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set.
+// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set, and an optional reason recording why it is granted (e.g. the signed contract it rests on), which is kept on the grant and in the audit event.
 //
 // Takes any type of body and a specified content type.
 //
@@ -218705,7 +219346,7 @@ func (c *Client) ProposalProtectedCallsAddUserWithBody(ctx context.Context, uuid
 
 // ProposalProtectedCallsAddUser Grant a role to a user
 //
-// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set.
+// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set, and an optional reason recording why it is granted (e.g. the signed contract it rests on), which is kept on the grant and in the audit event.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -221407,7 +222048,7 @@ func (c *Client) ProposalProtectedCallsSuggestionsList(ctx context.Context, uuid
 
 // ProposalProtectedCallsUpdateUserWithBody Update a user's role expiration
 //
-// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null.
+// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null. An optional reason replaces the one stored on the grant (e.g. a renewed contract); without one the grant keeps its reason.
 //
 // Takes any type of body and a specified content type.
 //
@@ -221426,7 +222067,7 @@ func (c *Client) ProposalProtectedCallsUpdateUserWithBody(ctx context.Context, u
 
 // ProposalProtectedCallsUpdateUser Update a user's role expiration
 //
-// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null.
+// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null. An optional reason replaces the one stored on the grant (e.g. a renewed contract); without one the grant keeps its reason.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -233253,7 +233894,7 @@ func (c *Client) UserPermissionsRetrieve(ctx context.Context, uuid openapi_types
 
 // UserPermissionsRestoreWithBody Restore a revoked user role
 //
-// Restores a previously revoked user role grant, reinstating the associated permissions immediately. Restoring a role whose scope (e.g. a project) has been soft-deleted is not allowed.
+// Restores a previously revoked user role grant, reinstating the associated permissions immediately. Restoring a role whose scope (e.g. a project) has been soft-deleted is not allowed. reason says why it is restored, for the audit event; grant_reason, when given, replaces the reason stored on the grant, which otherwise keeps the one it was first made for.
 //
 // Takes any type of body and a specified content type.
 //
@@ -233272,7 +233913,7 @@ func (c *Client) UserPermissionsRestoreWithBody(ctx context.Context, uuid openap
 
 // UserPermissionsRestore Restore a revoked user role
 //
-// Restores a previously revoked user role grant, reinstating the associated permissions immediately. Restoring a role whose scope (e.g. a project) has been soft-deleted is not allowed.
+// Restores a previously revoked user role grant, reinstating the associated permissions immediately. Restoring a role whose scope (e.g. a project) has been soft-deleted is not allowed. reason says why it is restored, for the audit event; grant_reason, when given, replaces the reason stored on the grant, which otherwise keeps the one it was first made for.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -366739,6 +367380,40 @@ func NewMarketplaceSiteAgentIdentitiesUpdateRequestWithBody(server string, uuid 
 	return req, nil
 }
 
+// NewMarketplaceSiteAgentIdentitiesConfigurationStatusListRequest constructs an http.Request for the MarketplaceSiteAgentIdentitiesConfigurationStatusList method
+func NewMarketplaceSiteAgentIdentitiesConfigurationStatusListRequest(server string, uuid openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/marketplace-site-agent-identities/%s/configuration_status/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewMarketplaceSiteAgentIdentitiesRegisterEventSubscriptionRequest calls the generic MarketplaceSiteAgentIdentitiesRegisterEventSubscription builder with application/json body
 func NewMarketplaceSiteAgentIdentitiesRegisterEventSubscriptionRequest(server string, uuid openapi_types.UUID, body MarketplaceSiteAgentIdentitiesRegisterEventSubscriptionJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
@@ -366861,6 +367536,53 @@ func NewMarketplaceSiteAgentIdentitiesRegisterServiceRequestWithBody(server stri
 	}
 
 	operationPath := fmt.Sprintf("/api/marketplace-site-agent-identities/%s/register_service/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewMarketplaceSiteAgentIdentitiesReportConfigurationRequest calls the generic MarketplaceSiteAgentIdentitiesReportConfiguration builder with application/json body
+func NewMarketplaceSiteAgentIdentitiesReportConfigurationRequest(server string, uuid openapi_types.UUID, body MarketplaceSiteAgentIdentitiesReportConfigurationJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewMarketplaceSiteAgentIdentitiesReportConfigurationRequestWithBody(server, uuid, "application/json", bodyReader)
+}
+
+// NewMarketplaceSiteAgentIdentitiesReportConfigurationRequestWithBody constructs an http.Request for the MarketplaceSiteAgentIdentitiesReportConfiguration method, with any body, and a specified content type
+func NewMarketplaceSiteAgentIdentitiesReportConfigurationRequestWithBody(server string, uuid openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/marketplace-site-agent-identities/%s/report_configuration/", pathParam0)
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -382809,6 +383531,741 @@ func NewMyAssignmentBatchesRetrieveRequest(server string, uuid string) (*http.Re
 	}
 
 	operationPath := fmt.Sprintf("/api/my-assignment-batches/%s/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewMyNotificationsListRequest constructs an http.Request for the MyNotificationsList method
+func NewMyNotificationsListRequest(server string, params *MyNotificationsListParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/my-notifications/")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.CreatedFrom != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "created_from", *params.CreatedFrom, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "number", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.CreatedTo != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "created_to", *params.CreatedTo, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "number", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.NotificationKey != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "notification_key", *params.NotificationKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Page != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page", *params.Page, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PageSize != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page_size", *params.PageSize, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Status != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "status", *params.Status, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Unseen != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "unseen", *params.Unseen, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewMyNotificationsCountRequest constructs an http.Request for the MyNotificationsCount method
+func NewMyNotificationsCountRequest(server string, params *MyNotificationsCountParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/my-notifications/")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.CreatedFrom != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "created_from", *params.CreatedFrom, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "number", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.CreatedTo != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "created_to", *params.CreatedTo, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "number", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.NotificationKey != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "notification_key", *params.NotificationKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Page != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page", *params.Page, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PageSize != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page_size", *params.PageSize, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Status != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "status", *params.Status, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Unseen != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "unseen", *params.Unseen, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodHead, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewMyNotificationsMarkAllSeenRequest constructs an http.Request for the MyNotificationsMarkAllSeen method
+func NewMyNotificationsMarkAllSeenRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/my-notifications/mark_all_seen/")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewMyNotificationsSummaryRetrieveRequest constructs an http.Request for the MyNotificationsSummaryRetrieve method
+func NewMyNotificationsSummaryRetrieveRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/my-notifications/summary/")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewMyNotificationsVisitRequest constructs an http.Request for the MyNotificationsVisit method
+func NewMyNotificationsVisitRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/my-notifications/visit/")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewMyNotificationsRetrieveRequest constructs an http.Request for the MyNotificationsRetrieve method
+func NewMyNotificationsRetrieveRequest(server string, uuid openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/my-notifications/%s/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewMyNotificationsMarkSeenRequest constructs an http.Request for the MyNotificationsMarkSeen method
+func NewMyNotificationsMarkSeenRequest(server string, uuid openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/my-notifications/%s/mark_seen/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewNotificationDeliveriesListRequest constructs an http.Request for the NotificationDeliveriesList method
+func NewNotificationDeliveriesListRequest(server string, params *NotificationDeliveriesListParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/notification-deliveries/")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.CreatedFrom != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "created_from", *params.CreatedFrom, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "number", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.CreatedTo != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "created_to", *params.CreatedTo, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "number", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Email != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "email", *params.Email, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.NotificationKey != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "notification_key", *params.NotificationKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Page != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page", *params.Page, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PageSize != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page_size", *params.PageSize, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Status != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "status", *params.Status, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Unseen != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "unseen", *params.Unseen, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.UserUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "user_uuid", *params.UserUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewNotificationDeliveriesCountRequest constructs an http.Request for the NotificationDeliveriesCount method
+func NewNotificationDeliveriesCountRequest(server string, params *NotificationDeliveriesCountParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/notification-deliveries/")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.CreatedFrom != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "created_from", *params.CreatedFrom, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "number", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.CreatedTo != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "created_to", *params.CreatedTo, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "number", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Email != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "email", *params.Email, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.NotificationKey != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "notification_key", *params.NotificationKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Page != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page", *params.Page, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PageSize != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page_size", *params.PageSize, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Status != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "status", *params.Status, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Unseen != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "unseen", *params.Unseen, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.UserUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "user_uuid", *params.UserUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodHead, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewNotificationDeliveriesRetrieveRequest constructs an http.Request for the NotificationDeliveriesRetrieve method
+func NewNotificationDeliveriesRetrieveRequest(server string, uuid openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/notification-deliveries/%s/", pathParam0)
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -501399,7 +502856,7 @@ type ClientWithResponsesInterface interface {
 
 	// CallManagingOrganisationsAddUserWithBodyWithResponse Grant a role to a user
 	//
-	// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set.
+	// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set, and an optional reason recording why it is granted (e.g. the signed contract it rests on), which is kept on the grant and in the audit event.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -501408,7 +502865,7 @@ type ClientWithResponsesInterface interface {
 
 	// CallManagingOrganisationsAddUserWithResponse Grant a role to a user
 	//
-	// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set.
+	// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set, and an optional reason recording why it is granted (e.g. the signed contract it rests on), which is kept on the grant and in the audit event.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -501504,7 +502961,7 @@ type ClientWithResponsesInterface interface {
 
 	// CallManagingOrganisationsUpdateUserWithBodyWithResponse Update a user's role expiration
 	//
-	// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null.
+	// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null. An optional reason replaces the one stored on the grant (e.g. a renewed contract); without one the grant keeps its reason.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -501513,7 +502970,7 @@ type ClientWithResponsesInterface interface {
 
 	// CallManagingOrganisationsUpdateUserWithResponse Update a user's role expiration
 	//
-	// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null.
+	// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null. An optional reason replaces the one stored on the grant (e.g. a renewed contract); without one the grant keeps its reason.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -501685,7 +503142,7 @@ type ClientWithResponsesInterface interface {
 
 	// CallRoundsAddUserWithBodyWithResponse Grant a role to a user
 	//
-	// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set.
+	// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set, and an optional reason recording why it is granted (e.g. the signed contract it rests on), which is kept on the grant and in the audit event.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -501694,7 +503151,7 @@ type ClientWithResponsesInterface interface {
 
 	// CallRoundsAddUserWithResponse Grant a role to a user
 	//
-	// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set.
+	// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set, and an optional reason recording why it is granted (e.g. the signed contract it rests on), which is kept on the grant and in the audit event.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -501782,7 +503239,7 @@ type ClientWithResponsesInterface interface {
 
 	// CallRoundsUpdateUserWithBodyWithResponse Update a user's role expiration
 	//
-	// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null.
+	// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null. An optional reason replaces the one stored on the grant (e.g. a renewed contract); without one the grant keeps its reason.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -501791,7 +503248,7 @@ type ClientWithResponsesInterface interface {
 
 	// CallRoundsUpdateUserWithResponse Update a user's role expiration
 	//
-	// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null.
+	// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null. An optional reason replaces the one stored on the grant (e.g. a renewed contract); without one the grant keeps its reason.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -503267,7 +504724,7 @@ type ClientWithResponsesInterface interface {
 
 	// CustomersAddUserWithBodyWithResponse Grant a role to a user
 	//
-	// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set.
+	// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set, and an optional reason recording why it is granted (e.g. the signed contract it rests on), which is kept on the grant and in the audit event.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -503276,7 +504733,7 @@ type ClientWithResponsesInterface interface {
 
 	// CustomersAddUserWithResponse Grant a role to a user
 	//
-	// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set.
+	// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set, and an optional reason recording why it is granted (e.g. the signed contract it rests on), which is kept on the grant and in the audit event.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -503483,7 +504940,7 @@ type ClientWithResponsesInterface interface {
 
 	// CustomersUpdateUserWithBodyWithResponse Update a user's role expiration
 	//
-	// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null.
+	// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null. An optional reason replaces the one stored on the grant (e.g. a renewed contract); without one the grant keeps its reason.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -503492,7 +504949,7 @@ type ClientWithResponsesInterface interface {
 
 	// CustomersUpdateUserWithResponse Update a user's role expiration
 	//
-	// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null.
+	// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null. An optional reason replaces the one stored on the grant (e.g. a renewed contract); without one the grant keeps its reason.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -504883,7 +506340,7 @@ type ClientWithResponsesInterface interface {
 
 	// GlobalUserRolesCreateWithBodyWithResponse Grant a site-wide role
 	//
-	// Staff assigns a global role to a user. The role's content type must be global. An optional expiration time can be set.
+	// Staff assigns a global role to a user. The role's content type must be global. An optional expiration time can be set, and an optional reason, which is stored on the grant.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -504892,7 +506349,7 @@ type ClientWithResponsesInterface interface {
 
 	// GlobalUserRolesCreateWithResponse Grant a site-wide role
 	//
-	// Staff assigns a global role to a user. The role's content type must be global. An optional expiration time can be set.
+	// Staff assigns a global role to a user. The role's content type must be global. An optional expiration time can be set, and an optional reason, which is stored on the grant.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -510642,7 +512099,7 @@ type ClientWithResponsesInterface interface {
 
 	// MarketplaceProviderOfferingsAddUserWithBodyWithResponse Grant a role to a user
 	//
-	// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set.
+	// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set, and an optional reason recording why it is granted (e.g. the signed contract it rests on), which is kept on the grant and in the audit event.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -510651,7 +512108,7 @@ type ClientWithResponsesInterface interface {
 
 	// MarketplaceProviderOfferingsAddUserWithResponse Grant a role to a user
 	//
-	// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set.
+	// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set, and an optional reason recording why it is granted (e.g. the signed contract it rests on), which is kept on the grant and in the audit event.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -511234,7 +512691,7 @@ type ClientWithResponsesInterface interface {
 
 	// MarketplaceProviderOfferingsSaveAsTemplateWithBodyWithResponse Save the offering as an offering template
 	//
-	// Save the offering's setup -- options, plugin options, agent configuration, components, plans, endpoints and terms of service -- as a new, unpublished offering template. Secrets, organization groups, screenshots and files are left out. The values that tie the offering to its site (its backend ID, access and endpoint URLs, the cluster name, account prefixes and service URLs in the agent configuration) are removed and declared as required parameters. Staff only.
+	// Save the offering's setup -- options, plugin options, agent configuration, components, plans, endpoints and terms of service -- and its SLURM periodic usage policy, as a new, unpublished offering template. Secrets, organization groups, screenshots, files and the policy's action options are left out. The values that tie the offering to its site (its backend ID, access and endpoint URLs, the cluster name, account prefixes and service URLs in the agent configuration) are removed and declared as required parameters. Staff only.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -511243,7 +512700,7 @@ type ClientWithResponsesInterface interface {
 
 	// MarketplaceProviderOfferingsSaveAsTemplateWithResponse Save the offering as an offering template
 	//
-	// Save the offering's setup -- options, plugin options, agent configuration, components, plans, endpoints and terms of service -- as a new, unpublished offering template. Secrets, organization groups, screenshots and files are left out. The values that tie the offering to its site (its backend ID, access and endpoint URLs, the cluster name, account prefixes and service URLs in the agent configuration) are removed and declared as required parameters. Staff only.
+	// Save the offering's setup -- options, plugin options, agent configuration, components, plans, endpoints and terms of service -- and its SLURM periodic usage policy, as a new, unpublished offering template. Secrets, organization groups, screenshots, files and the policy's action options are left out. The values that tie the offering to its site (its backend ID, access and endpoint URLs, the cluster name, account prefixes and service URLs in the agent configuration) are removed and declared as required parameters. Staff only.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -511828,7 +513285,7 @@ type ClientWithResponsesInterface interface {
 
 	// MarketplaceProviderOfferingsUpdateUserWithBodyWithResponse Update a user's role expiration
 	//
-	// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null.
+	// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null. An optional reason replaces the one stored on the grant (e.g. a renewed contract); without one the grant keeps its reason.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -511837,7 +513294,7 @@ type ClientWithResponsesInterface interface {
 
 	// MarketplaceProviderOfferingsUpdateUserWithResponse Update a user's role expiration
 	//
-	// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null.
+	// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null. An optional reason replaces the one stored on the grant (e.g. a renewed contract); without one the grant keeps its reason.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -511937,7 +513394,7 @@ type ClientWithResponsesInterface interface {
 
 	// MarketplaceProviderResourceProjectsAddUserWithBodyWithResponse Grant a role to a user
 	//
-	// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set.
+	// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set, and an optional reason recording why it is granted (e.g. the signed contract it rests on), which is kept on the grant and in the audit event.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -511946,7 +513403,7 @@ type ClientWithResponsesInterface interface {
 
 	// MarketplaceProviderResourceProjectsAddUserWithResponse Grant a role to a user
 	//
-	// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set.
+	// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set, and an optional reason recording why it is granted (e.g. the signed contract it rests on), which is kept on the grant and in the audit event.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -512016,7 +513473,7 @@ type ClientWithResponsesInterface interface {
 
 	// MarketplaceProviderResourceProjectsUpdateUserWithBodyWithResponse Update a user's role expiration
 	//
-	// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null.
+	// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null. An optional reason replaces the one stored on the grant (e.g. a renewed contract); without one the grant keeps its reason.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -512025,7 +513482,7 @@ type ClientWithResponsesInterface interface {
 
 	// MarketplaceProviderResourceProjectsUpdateUserWithResponse Update a user's role expiration
 	//
-	// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null.
+	// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null. An optional reason replaces the one stored on the grant (e.g. a renewed contract); without one the grant keeps its reason.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -512106,7 +513563,7 @@ type ClientWithResponsesInterface interface {
 
 	// MarketplaceProviderResourcesAddUserWithBodyWithResponse Grant a role to a user
 	//
-	// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set.
+	// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set, and an optional reason recording why it is granted (e.g. the signed contract it rests on), which is kept on the grant and in the audit event.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -512115,7 +513572,7 @@ type ClientWithResponsesInterface interface {
 
 	// MarketplaceProviderResourcesAddUserWithResponse Grant a role to a user
 	//
-	// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set.
+	// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set, and an optional reason recording why it is granted (e.g. the signed contract it rests on), which is kept on the grant and in the audit event.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -512728,7 +514185,7 @@ type ClientWithResponsesInterface interface {
 
 	// MarketplaceProviderResourcesUpdateUserWithBodyWithResponse Update a user's role expiration
 	//
-	// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null.
+	// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null. An optional reason replaces the one stored on the grant (e.g. a renewed contract); without one the grant keeps its reason.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -512737,7 +514194,7 @@ type ClientWithResponsesInterface interface {
 
 	// MarketplaceProviderResourcesUpdateUserWithResponse Update a user's role expiration
 	//
-	// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null.
+	// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null. An optional reason replaces the one stored on the grant (e.g. a renewed contract); without one the grant keeps its reason.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -513514,7 +514971,7 @@ type ClientWithResponsesInterface interface {
 
 	// MarketplaceResourceProjectsAddUserWithBodyWithResponse Grant a role to a user
 	//
-	// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set.
+	// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set, and an optional reason recording why it is granted (e.g. the signed contract it rests on), which is kept on the grant and in the audit event.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -513523,7 +514980,7 @@ type ClientWithResponsesInterface interface {
 
 	// MarketplaceResourceProjectsAddUserWithResponse Grant a role to a user
 	//
-	// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set.
+	// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set, and an optional reason recording why it is granted (e.g. the signed contract it rests on), which is kept on the grant and in the audit event.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -513586,7 +515043,7 @@ type ClientWithResponsesInterface interface {
 
 	// MarketplaceResourceProjectsUpdateUserWithBodyWithResponse Update a user's role expiration
 	//
-	// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null.
+	// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null. An optional reason replaces the one stored on the grant (e.g. a renewed contract); without one the grant keeps its reason.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -513595,7 +515052,7 @@ type ClientWithResponsesInterface interface {
 
 	// MarketplaceResourceProjectsUpdateUserWithResponse Update a user's role expiration
 	//
-	// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null.
+	// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null. An optional reason replaces the one stored on the grant (e.g. a renewed contract); without one the grant keeps its reason.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -513694,7 +515151,7 @@ type ClientWithResponsesInterface interface {
 
 	// MarketplaceResourcesAddUserWithBodyWithResponse Grant a role to a user
 	//
-	// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set.
+	// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set, and an optional reason recording why it is granted (e.g. the signed contract it rests on), which is kept on the grant and in the audit event.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -513703,7 +515160,7 @@ type ClientWithResponsesInterface interface {
 
 	// MarketplaceResourcesAddUserWithResponse Grant a role to a user
 	//
-	// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set.
+	// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set, and an optional reason recording why it is granted (e.g. the signed contract it rests on), which is kept on the grant and in the audit event.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -514244,7 +515701,7 @@ type ClientWithResponsesInterface interface {
 
 	// MarketplaceResourcesUpdateUserWithBodyWithResponse Update a user's role expiration
 	//
-	// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null.
+	// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null. An optional reason replaces the one stored on the grant (e.g. a renewed contract); without one the grant keeps its reason.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -514253,7 +515710,7 @@ type ClientWithResponsesInterface interface {
 
 	// MarketplaceResourcesUpdateUserWithResponse Update a user's role expiration
 	//
-	// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null.
+	// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null. An optional reason replaces the one stored on the grant (e.g. a renewed contract); without one the grant keeps its reason.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -515192,7 +516649,7 @@ type ClientWithResponsesInterface interface {
 
 	// MarketplaceServiceProvidersAddUserWithBodyWithResponse Grant a role to a user
 	//
-	// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set.
+	// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set, and an optional reason recording why it is granted (e.g. the signed contract it rests on), which is kept on the grant and in the audit event.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -515201,7 +516658,7 @@ type ClientWithResponsesInterface interface {
 
 	// MarketplaceServiceProvidersAddUserWithResponse Grant a role to a user
 	//
-	// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set.
+	// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set, and an optional reason recording why it is granted (e.g. the signed contract it rests on), which is kept on the grant and in the audit event.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -515403,7 +516860,7 @@ type ClientWithResponsesInterface interface {
 
 	// MarketplaceServiceProvidersUpdateUserWithBodyWithResponse Update a user's role expiration
 	//
-	// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null.
+	// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null. An optional reason replaces the one stored on the grant (e.g. a renewed contract); without one the grant keeps its reason.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -515412,7 +516869,7 @@ type ClientWithResponsesInterface interface {
 
 	// MarketplaceServiceProvidersUpdateUserWithResponse Update a user's role expiration
 	//
-	// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null.
+	// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null. An optional reason replaces the one stored on the grant (e.g. a renewed contract); without one the grant keeps its reason.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -515506,6 +516963,15 @@ type ClientWithResponsesInterface interface {
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	MarketplaceSiteAgentIdentitiesUpdateWithResponse(ctx context.Context, uuid openapi_types.UUID, body MarketplaceSiteAgentIdentitiesUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*MarketplaceSiteAgentIdentitiesUpdateResponse, error)
 
+	// MarketplaceSiteAgentIdentitiesConfigurationStatusListWithResponse Configuration versions the agent's processes run
+	//
+	// For each agent process of this identity that reported the configuration version it loaded: that version, the one Waldur serves now, whether a restart is needed, and what changed since, by key only: role backends by name, settings, component fields and the periodic usage policy without their values.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/marketplace-site-agent-identities/{uuid}/configuration_status/ (the `MarketplaceSiteAgentIdentitiesConfigurationStatusList` operationId).
+	MarketplaceSiteAgentIdentitiesConfigurationStatusListWithResponse(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*MarketplaceSiteAgentIdentitiesConfigurationStatusListResponse, error)
+
 	// MarketplaceSiteAgentIdentitiesRegisterEventSubscriptionWithBodyWithResponse performs a POST /api/marketplace-site-agent-identities/{uuid}/register_event_subscription/ (the `MarketplaceSiteAgentIdentitiesRegisterEventSubscription` operationId) request,
 	// with any type of body and a specified content type.
 	//
@@ -515551,6 +517017,24 @@ type ClientWithResponsesInterface interface {
 	//
 	// Register a new processor or get the existing one for the agent service.
 	MarketplaceSiteAgentIdentitiesRegisterServiceWithResponse(ctx context.Context, uuid openapi_types.UUID, body MarketplaceSiteAgentIdentitiesRegisterServiceJSONRequestBody, reqEditors ...RequestEditorFn) (*MarketplaceSiteAgentIdentitiesRegisterServiceResponse, error)
+
+	// MarketplaceSiteAgentIdentitiesReportConfigurationWithBodyWithResponse Report the configuration version an agent process loaded
+	//
+	// Called by a site agent that takes its configuration from Waldur (configuration_source: waldur), at start and then periodically: records the version of site_agent_config the agent process loaded, and answers whether Waldur now serves another one and what changed since, by key only. The agent keeps what it loaded until restarted. Site agent offerings only.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/marketplace-site-agent-identities/{uuid}/report_configuration/ (the `MarketplaceSiteAgentIdentitiesReportConfiguration` operationId).
+	MarketplaceSiteAgentIdentitiesReportConfigurationWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*MarketplaceSiteAgentIdentitiesReportConfigurationResponse, error)
+
+	// MarketplaceSiteAgentIdentitiesReportConfigurationWithResponse Report the configuration version an agent process loaded
+	//
+	// Called by a site agent that takes its configuration from Waldur (configuration_source: waldur), at start and then periodically: records the version of site_agent_config the agent process loaded, and answers whether Waldur now serves another one and what changed since, by key only. The agent keeps what it loaded until restarted. Site agent offerings only.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/marketplace-site-agent-identities/{uuid}/report_configuration/ (the `MarketplaceSiteAgentIdentitiesReportConfiguration` operationId).
+	MarketplaceSiteAgentIdentitiesReportConfigurationWithResponse(ctx context.Context, uuid openapi_types.UUID, body MarketplaceSiteAgentIdentitiesReportConfigurationJSONRequestBody, reqEditors ...RequestEditorFn) (*MarketplaceSiteAgentIdentitiesReportConfigurationResponse, error)
 
 	// MarketplaceSiteAgentLogsListWithResponse performs a GET /api/marketplace-site-agent-logs/ (the `MarketplaceSiteAgentLogsList` operationId) request.
 	//
@@ -517520,6 +519004,81 @@ type ClientWithResponsesInterface interface {
 	// Returns a wrapper object for the known response body format(s).
 	MyAssignmentBatchesRetrieveWithResponse(ctx context.Context, uuid string, reqEditors ...RequestEditorFn) (*MyAssignmentBatchesRetrieveResponse, error)
 
+	// MyNotificationsListWithResponse performs a GET /api/my-notifications/ (the `MyNotificationsList` operationId) request.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	MyNotificationsListWithResponse(ctx context.Context, params *MyNotificationsListParams, reqEditors ...RequestEditorFn) (*MyNotificationsListResponse, error)
+
+	// MyNotificationsCountWithResponse performs a HEAD /api/my-notifications/ (the `MyNotificationsCount` operationId) request.
+	//
+	// Get number of items in the collection matching the request parameters.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	MyNotificationsCountWithResponse(ctx context.Context, params *MyNotificationsCountParams, reqEditors ...RequestEditorFn) (*MyNotificationsCountResponse, error)
+
+	// MyNotificationsMarkAllSeenWithResponse Mark every notification as seen
+	//
+	// Mark every unopened notification of the user as seen, and the list
+	// as visited now.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/my-notifications/mark_all_seen/ (the `MyNotificationsMarkAllSeen` operationId).
+	MyNotificationsMarkAllSeenWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*MyNotificationsMarkAllSeenResponse, error)
+
+	// MyNotificationsSummaryRetrieveWithResponse Count unseen and new notifications
+	//
+	// How many notifications the user has not opened, and how many
+	// arrived since they last opened the list.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/my-notifications/summary/ (the `MyNotificationsSummaryRetrieve` operationId).
+	MyNotificationsSummaryRetrieveWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*MyNotificationsSummaryRetrieveResponse, error)
+
+	// MyNotificationsVisitWithResponse Record a visit to the notification list
+	//
+	// Record that the user opened their notification list now: the
+	// notifications before it are no longer new, and stay unseen until
+	// opened.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/my-notifications/visit/ (the `MyNotificationsVisit` operationId).
+	MyNotificationsVisitWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*MyNotificationsVisitResponse, error)
+
+	// MyNotificationsRetrieveWithResponse performs a GET /api/my-notifications/{uuid}/ (the `MyNotificationsRetrieve` operationId) request.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	MyNotificationsRetrieveWithResponse(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*MyNotificationsRetrieveResponse, error)
+
+	// MyNotificationsMarkSeenWithResponse Mark a notification as seen
+	//
+	// Record that the user opened the notification. The first opening
+	// is kept.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/my-notifications/{uuid}/mark_seen/ (the `MyNotificationsMarkSeen` operationId).
+	MyNotificationsMarkSeenWithResponse(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*MyNotificationsMarkSeenResponse, error)
+
+	// NotificationDeliveriesListWithResponse performs a GET /api/notification-deliveries/ (the `NotificationDeliveriesList` operationId) request.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	NotificationDeliveriesListWithResponse(ctx context.Context, params *NotificationDeliveriesListParams, reqEditors ...RequestEditorFn) (*NotificationDeliveriesListResponse, error)
+
+	// NotificationDeliveriesCountWithResponse performs a HEAD /api/notification-deliveries/ (the `NotificationDeliveriesCount` operationId) request.
+	//
+	// Get number of items in the collection matching the request parameters.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	NotificationDeliveriesCountWithResponse(ctx context.Context, params *NotificationDeliveriesCountParams, reqEditors ...RequestEditorFn) (*NotificationDeliveriesCountResponse, error)
+
+	// NotificationDeliveriesRetrieveWithResponse performs a GET /api/notification-deliveries/{uuid}/ (the `NotificationDeliveriesRetrieve` operationId) request.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	NotificationDeliveriesRetrieveWithResponse(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*NotificationDeliveriesRetrieveResponse, error)
+
 	// NotificationMessagesTemplatesListWithResponse performs a GET /api/notification-messages-templates/ (the `NotificationMessagesTemplatesList` operationId) request.
 	//
 	// Returns a wrapper object for the known response body format(s).
@@ -518885,7 +520444,7 @@ type ClientWithResponsesInterface interface {
 
 	// OpenportalUnmanagedProjectsAddUserWithBodyWithResponse Grant a role to a user
 	//
-	// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set.
+	// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set, and an optional reason recording why it is granted (e.g. the signed contract it rests on), which is kept on the grant and in the audit event.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -518894,7 +520453,7 @@ type ClientWithResponsesInterface interface {
 
 	// OpenportalUnmanagedProjectsAddUserWithResponse Grant a role to a user
 	//
-	// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set.
+	// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set, and an optional reason recording why it is granted (e.g. the signed contract it rests on), which is kept on the grant and in the audit event.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -519066,7 +520625,7 @@ type ClientWithResponsesInterface interface {
 
 	// OpenportalUnmanagedProjectsUpdateUserWithBodyWithResponse Update a user's role expiration
 	//
-	// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null.
+	// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null. An optional reason replaces the one stored on the grant (e.g. a renewed contract); without one the grant keeps its reason.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -519075,7 +520634,7 @@ type ClientWithResponsesInterface interface {
 
 	// OpenportalUnmanagedProjectsUpdateUserWithResponse Update a user's role expiration
 	//
-	// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null.
+	// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null. An optional reason replaces the one stored on the grant (e.g. a renewed contract); without one the grant keeps its reason.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -523485,7 +525044,7 @@ type ClientWithResponsesInterface interface {
 
 	// ProjectsAddUserWithBodyWithResponse Grant a role to a user
 	//
-	// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set.
+	// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set, and an optional reason recording why it is granted (e.g. the signed contract it rests on), which is kept on the grant and in the audit event.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -523494,7 +525053,7 @@ type ClientWithResponsesInterface interface {
 
 	// ProjectsAddUserWithResponse Grant a role to a user
 	//
-	// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set.
+	// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set, and an optional reason recording why it is granted (e.g. the signed contract it rests on), which is kept on the grant and in the audit event.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -523673,7 +525232,7 @@ type ClientWithResponsesInterface interface {
 
 	// ProjectsUpdateUserWithBodyWithResponse Update a user's role expiration
 	//
-	// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null.
+	// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null. An optional reason replaces the one stored on the grant (e.g. a renewed contract); without one the grant keeps its reason.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -523682,7 +525241,7 @@ type ClientWithResponsesInterface interface {
 
 	// ProjectsUpdateUserWithResponse Update a user's role expiration
 	//
-	// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null.
+	// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null. An optional reason replaces the one stored on the grant (e.g. a renewed contract); without one the grant keeps its reason.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -523994,7 +525553,7 @@ type ClientWithResponsesInterface interface {
 
 	// ProposalProposalsAddUserWithBodyWithResponse Grant a role to a user
 	//
-	// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set.
+	// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set, and an optional reason recording why it is granted (e.g. the signed contract it rests on), which is kept on the grant and in the audit event.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -524003,7 +525562,7 @@ type ClientWithResponsesInterface interface {
 
 	// ProposalProposalsAddUserWithResponse Grant a role to a user
 	//
-	// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set.
+	// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set, and an optional reason recording why it is granted (e.g. the signed contract it rests on), which is kept on the grant and in the audit event.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -524763,7 +526322,7 @@ type ClientWithResponsesInterface interface {
 
 	// ProposalProposalsUpdateUserWithBodyWithResponse Update a user's role expiration
 	//
-	// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null.
+	// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null. An optional reason replaces the one stored on the grant (e.g. a renewed contract); without one the grant keeps its reason.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -524772,7 +526331,7 @@ type ClientWithResponsesInterface interface {
 
 	// ProposalProposalsUpdateUserWithResponse Update a user's role expiration
 	//
-	// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null.
+	// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null. An optional reason replaces the one stored on the grant (e.g. a renewed contract); without one the grant keeps its reason.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -524988,7 +526547,7 @@ type ClientWithResponsesInterface interface {
 
 	// ProposalProtectedCallsAddUserWithBodyWithResponse Grant a role to a user
 	//
-	// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set.
+	// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set, and an optional reason recording why it is granted (e.g. the signed contract it rests on), which is kept on the grant and in the audit event.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -524997,7 +526556,7 @@ type ClientWithResponsesInterface interface {
 
 	// ProposalProtectedCallsAddUserWithResponse Grant a role to a user
 	//
-	// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set.
+	// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set, and an optional reason recording why it is granted (e.g. the signed contract it rests on), which is kept on the grant and in the audit event.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -526161,7 +527720,7 @@ type ClientWithResponsesInterface interface {
 
 	// ProposalProtectedCallsUpdateUserWithBodyWithResponse Update a user's role expiration
 	//
-	// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null.
+	// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null. An optional reason replaces the one stored on the grant (e.g. a renewed contract); without one the grant keeps its reason.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -526170,7 +527729,7 @@ type ClientWithResponsesInterface interface {
 
 	// ProposalProtectedCallsUpdateUserWithResponse Update a user's role expiration
 	//
-	// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null.
+	// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null. An optional reason replaces the one stored on the grant (e.g. a renewed contract); without one the grant keeps its reason.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -531279,7 +532838,7 @@ type ClientWithResponsesInterface interface {
 
 	// UserPermissionsRestoreWithBodyWithResponse Restore a revoked user role
 	//
-	// Restores a previously revoked user role grant, reinstating the associated permissions immediately. Restoring a role whose scope (e.g. a project) has been soft-deleted is not allowed.
+	// Restores a previously revoked user role grant, reinstating the associated permissions immediately. Restoring a role whose scope (e.g. a project) has been soft-deleted is not allowed. reason says why it is restored, for the audit event; grant_reason, when given, replaces the reason stored on the grant, which otherwise keeps the one it was first made for.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -531288,7 +532847,7 @@ type ClientWithResponsesInterface interface {
 
 	// UserPermissionsRestoreWithResponse Restore a revoked user role
 	//
-	// Restores a previously revoked user role grant, reinstating the associated permissions immediately. Restoring a role whose scope (e.g. a project) has been soft-deleted is not allowed.
+	// Restores a previously revoked user role grant, reinstating the associated permissions immediately. Restoring a role whose scope (e.g. a project) has been soft-deleted is not allowed. reason says why it is restored, for the audit event; grant_reason, when given, replaces the reason stored on the grant, which otherwise keeps the one it was first made for.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -596015,6 +597574,54 @@ func (r MarketplaceSiteAgentIdentitiesUpdateResponse) ContentType() string {
 	return ""
 }
 
+// MarketplaceSiteAgentIdentitiesConfigurationStatusListResponse200Headers the declared response headers of an HTTP 200 response for MarketplaceSiteAgentIdentitiesConfigurationStatusList
+type MarketplaceSiteAgentIdentitiesConfigurationStatusListResponse200Headers struct {
+	XResultCount *int
+}
+
+type MarketplaceSiteAgentIdentitiesConfigurationStatusListResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *[]AgentConfigurationStatus
+	// Headers200 the parsed response headers for an HTTP 200 response
+	Headers200 *MarketplaceSiteAgentIdentitiesConfigurationStatusListResponse200Headers
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r MarketplaceSiteAgentIdentitiesConfigurationStatusListResponse) GetJSON200() *[]AgentConfigurationStatus {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r MarketplaceSiteAgentIdentitiesConfigurationStatusListResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r MarketplaceSiteAgentIdentitiesConfigurationStatusListResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r MarketplaceSiteAgentIdentitiesConfigurationStatusListResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r MarketplaceSiteAgentIdentitiesConfigurationStatusListResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type MarketplaceSiteAgentIdentitiesRegisterEventSubscriptionResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -596153,6 +597760,47 @@ func (r MarketplaceSiteAgentIdentitiesRegisterServiceResponse) StatusCode() int 
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r MarketplaceSiteAgentIdentitiesRegisterServiceResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type MarketplaceSiteAgentIdentitiesReportConfigurationResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *AgentConfigurationStatus
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r MarketplaceSiteAgentIdentitiesReportConfigurationResponse) GetJSON200() *AgentConfigurationStatus {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r MarketplaceSiteAgentIdentitiesReportConfigurationResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r MarketplaceSiteAgentIdentitiesReportConfigurationResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r MarketplaceSiteAgentIdentitiesReportConfigurationResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r MarketplaceSiteAgentIdentitiesReportConfigurationResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -605491,6 +607139,416 @@ func (r MyAssignmentBatchesRetrieveResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r MyAssignmentBatchesRetrieveResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+// MyNotificationsListResponse200Headers the declared response headers of an HTTP 200 response for MyNotificationsList
+type MyNotificationsListResponse200Headers struct {
+	XResultCount *int
+}
+
+type MyNotificationsListResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *[]MyNotification
+	// Headers200 the parsed response headers for an HTTP 200 response
+	Headers200 *MyNotificationsListResponse200Headers
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r MyNotificationsListResponse) GetJSON200() *[]MyNotification {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r MyNotificationsListResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r MyNotificationsListResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r MyNotificationsListResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r MyNotificationsListResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type MyNotificationsCountResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// GetBody returns the raw response body bytes
+func (r MyNotificationsCountResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r MyNotificationsCountResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r MyNotificationsCountResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r MyNotificationsCountResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type MyNotificationsMarkAllSeenResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *NotificationSummary
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r MyNotificationsMarkAllSeenResponse) GetJSON200() *NotificationSummary {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r MyNotificationsMarkAllSeenResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r MyNotificationsMarkAllSeenResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r MyNotificationsMarkAllSeenResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r MyNotificationsMarkAllSeenResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type MyNotificationsSummaryRetrieveResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *NotificationSummary
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r MyNotificationsSummaryRetrieveResponse) GetJSON200() *NotificationSummary {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r MyNotificationsSummaryRetrieveResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r MyNotificationsSummaryRetrieveResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r MyNotificationsSummaryRetrieveResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r MyNotificationsSummaryRetrieveResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type MyNotificationsVisitResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *NotificationSummary
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r MyNotificationsVisitResponse) GetJSON200() *NotificationSummary {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r MyNotificationsVisitResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r MyNotificationsVisitResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r MyNotificationsVisitResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r MyNotificationsVisitResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type MyNotificationsRetrieveResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *MyNotification
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r MyNotificationsRetrieveResponse) GetJSON200() *MyNotification {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r MyNotificationsRetrieveResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r MyNotificationsRetrieveResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r MyNotificationsRetrieveResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r MyNotificationsRetrieveResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type MyNotificationsMarkSeenResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *MyNotification
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r MyNotificationsMarkSeenResponse) GetJSON200() *MyNotification {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r MyNotificationsMarkSeenResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r MyNotificationsMarkSeenResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r MyNotificationsMarkSeenResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r MyNotificationsMarkSeenResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+// NotificationDeliveriesListResponse200Headers the declared response headers of an HTTP 200 response for NotificationDeliveriesList
+type NotificationDeliveriesListResponse200Headers struct {
+	XResultCount *int
+}
+
+type NotificationDeliveriesListResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *[]NotificationDelivery
+	// Headers200 the parsed response headers for an HTTP 200 response
+	Headers200 *NotificationDeliveriesListResponse200Headers
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r NotificationDeliveriesListResponse) GetJSON200() *[]NotificationDelivery {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r NotificationDeliveriesListResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r NotificationDeliveriesListResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r NotificationDeliveriesListResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r NotificationDeliveriesListResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type NotificationDeliveriesCountResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// GetBody returns the raw response body bytes
+func (r NotificationDeliveriesCountResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r NotificationDeliveriesCountResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r NotificationDeliveriesCountResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r NotificationDeliveriesCountResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type NotificationDeliveriesRetrieveResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *NotificationDelivery
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r NotificationDeliveriesRetrieveResponse) GetJSON200() *NotificationDelivery {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r NotificationDeliveriesRetrieveResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r NotificationDeliveriesRetrieveResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r NotificationDeliveriesRetrieveResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r NotificationDeliveriesRetrieveResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -670842,7 +672900,7 @@ func (c *ClientWithResponses) CallManagingOrganisationsUpdateWithFormdataBodyWit
 
 // CallManagingOrganisationsAddUserWithBodyWithResponse Grant a role to a user
 //
-// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set.
+// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set, and an optional reason recording why it is granted (e.g. the signed contract it rests on), which is kept on the grant and in the audit event.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -670857,7 +672915,7 @@ func (c *ClientWithResponses) CallManagingOrganisationsAddUserWithBodyWithRespon
 
 // CallManagingOrganisationsAddUserWithResponse Grant a role to a user
 //
-// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set.
+// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set, and an optional reason recording why it is granted (e.g. the signed contract it rests on), which is kept on the grant and in the audit event.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -671025,7 +673083,7 @@ func (c *ClientWithResponses) CallManagingOrganisationsStatsRetrieveWithResponse
 
 // CallManagingOrganisationsUpdateUserWithBodyWithResponse Update a user's role expiration
 //
-// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null.
+// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null. An optional reason replaces the one stored on the grant (e.g. a renewed contract); without one the grant keeps its reason.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -671040,7 +673098,7 @@ func (c *ClientWithResponses) CallManagingOrganisationsUpdateUserWithBodyWithRes
 
 // CallManagingOrganisationsUpdateUserWithResponse Update a user's role expiration
 //
-// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null.
+// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null. An optional reason replaces the one stored on the grant (e.g. a renewed contract); without one the grant keeps its reason.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -671380,7 +673438,7 @@ func (c *ClientWithResponses) CallRoundsRetrieveWithResponse(ctx context.Context
 
 // CallRoundsAddUserWithBodyWithResponse Grant a role to a user
 //
-// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set.
+// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set, and an optional reason recording why it is granted (e.g. the signed contract it rests on), which is kept on the grant and in the audit event.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -671395,7 +673453,7 @@ func (c *ClientWithResponses) CallRoundsAddUserWithBodyWithResponse(ctx context.
 
 // CallRoundsAddUserWithResponse Grant a role to a user
 //
-// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set.
+// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set, and an optional reason recording why it is granted (e.g. the signed contract it rests on), which is kept on the grant and in the audit event.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -671543,7 +673601,7 @@ func (c *ClientWithResponses) CallRoundsSetPanelChairsWithResponse(ctx context.C
 
 // CallRoundsUpdateUserWithBodyWithResponse Update a user's role expiration
 //
-// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null.
+// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null. An optional reason replaces the one stored on the grant (e.g. a renewed contract); without one the grant keeps its reason.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -671558,7 +673616,7 @@ func (c *ClientWithResponses) CallRoundsUpdateUserWithBodyWithResponse(ctx conte
 
 // CallRoundsUpdateUserWithResponse Update a user's role expiration
 //
-// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null.
+// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null. An optional reason replaces the one stored on the grant (e.g. a renewed contract); without one the grant keeps its reason.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -674346,7 +676404,7 @@ func (c *ClientWithResponses) CustomersUpdateWithFormdataBodyWithResponse(ctx co
 
 // CustomersAddUserWithBodyWithResponse Grant a role to a user
 //
-// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set.
+// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set, and an optional reason recording why it is granted (e.g. the signed contract it rests on), which is kept on the grant and in the audit event.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -674361,7 +676419,7 @@ func (c *ClientWithResponses) CustomersAddUserWithBodyWithResponse(ctx context.C
 
 // CustomersAddUserWithResponse Grant a role to a user
 //
-// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set.
+// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set, and an optional reason recording why it is granted (e.g. the signed contract it rests on), which is kept on the grant and in the audit event.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -674706,7 +676764,7 @@ func (c *ClientWithResponses) CustomersUpdateOrganizationGroupsWithResponse(ctx 
 
 // CustomersUpdateUserWithBodyWithResponse Update a user's role expiration
 //
-// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null.
+// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null. An optional reason replaces the one stored on the grant (e.g. a renewed contract); without one the grant keeps its reason.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -674721,7 +676779,7 @@ func (c *ClientWithResponses) CustomersUpdateUserWithBodyWithResponse(ctx contex
 
 // CustomersUpdateUserWithResponse Update a user's role expiration
 //
-// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null.
+// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null. An optional reason replaces the one stored on the grant (e.g. a renewed contract); without one the grant keeps its reason.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -677246,7 +679304,7 @@ func (c *ClientWithResponses) GlobalUserRolesCountWithResponse(ctx context.Conte
 
 // GlobalUserRolesCreateWithBodyWithResponse Grant a site-wide role
 //
-// Staff assigns a global role to a user. The role's content type must be global. An optional expiration time can be set.
+// Staff assigns a global role to a user. The role's content type must be global. An optional expiration time can be set, and an optional reason, which is stored on the grant.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -677261,7 +679319,7 @@ func (c *ClientWithResponses) GlobalUserRolesCreateWithBodyWithResponse(ctx cont
 
 // GlobalUserRolesCreateWithResponse Grant a site-wide role
 //
-// Staff assigns a global role to a user. The role's content type must be global. An optional expiration time can be set.
+// Staff assigns a global role to a user. The role's content type must be global. An optional expiration time can be set, and an optional reason, which is stored on the grant.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -687551,7 +689609,7 @@ func (c *ClientWithResponses) MarketplaceProviderOfferingsAddSoftwareCatalogWith
 
 // MarketplaceProviderOfferingsAddUserWithBodyWithResponse Grant a role to a user
 //
-// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set.
+// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set, and an optional reason recording why it is granted (e.g. the signed contract it rests on), which is kept on the grant and in the audit event.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -687566,7 +689624,7 @@ func (c *ClientWithResponses) MarketplaceProviderOfferingsAddUserWithBodyWithRes
 
 // MarketplaceProviderOfferingsAddUserWithResponse Grant a role to a user
 //
-// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set.
+// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set, and an optional reason recording why it is granted (e.g. the signed contract it rests on), which is kept on the grant and in the audit event.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -688525,7 +690583,7 @@ func (c *ClientWithResponses) MarketplaceProviderOfferingsRemoveSoftwareCatalogW
 
 // MarketplaceProviderOfferingsSaveAsTemplateWithBodyWithResponse Save the offering as an offering template
 //
-// Save the offering's setup -- options, plugin options, agent configuration, components, plans, endpoints and terms of service -- as a new, unpublished offering template. Secrets, organization groups, screenshots and files are left out. The values that tie the offering to its site (its backend ID, access and endpoint URLs, the cluster name, account prefixes and service URLs in the agent configuration) are removed and declared as required parameters. Staff only.
+// Save the offering's setup -- options, plugin options, agent configuration, components, plans, endpoints and terms of service -- and its SLURM periodic usage policy, as a new, unpublished offering template. Secrets, organization groups, screenshots, files and the policy's action options are left out. The values that tie the offering to its site (its backend ID, access and endpoint URLs, the cluster name, account prefixes and service URLs in the agent configuration) are removed and declared as required parameters. Staff only.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -688540,7 +690598,7 @@ func (c *ClientWithResponses) MarketplaceProviderOfferingsSaveAsTemplateWithBody
 
 // MarketplaceProviderOfferingsSaveAsTemplateWithResponse Save the offering as an offering template
 //
-// Save the offering's setup -- options, plugin options, agent configuration, components, plans, endpoints and terms of service -- as a new, unpublished offering template. Secrets, organization groups, screenshots and files are left out. The values that tie the offering to its site (its backend ID, access and endpoint URLs, the cluster name, account prefixes and service URLs in the agent configuration) are removed and declared as required parameters. Staff only.
+// Save the offering's setup -- options, plugin options, agent configuration, components, plans, endpoints and terms of service -- and its SLURM periodic usage policy, as a new, unpublished offering template. Secrets, organization groups, screenshots, files and the policy's action options are left out. The values that tie the offering to its site (its backend ID, access and endpoint URLs, the cluster name, account prefixes and service URLs in the agent configuration) are removed and declared as required parameters. Staff only.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -689515,7 +691573,7 @@ func (c *ClientWithResponses) MarketplaceProviderOfferingsUpdateTypeWithResponse
 
 // MarketplaceProviderOfferingsUpdateUserWithBodyWithResponse Update a user's role expiration
 //
-// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null.
+// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null. An optional reason replaces the one stored on the grant (e.g. a renewed contract); without one the grant keeps its reason.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -689530,7 +691588,7 @@ func (c *ClientWithResponses) MarketplaceProviderOfferingsUpdateUserWithBodyWith
 
 // MarketplaceProviderOfferingsUpdateUserWithResponse Update a user's role expiration
 //
-// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null.
+// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null. An optional reason replaces the one stored on the grant (e.g. a renewed contract); without one the grant keeps its reason.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -689714,7 +691772,7 @@ func (c *ClientWithResponses) MarketplaceProviderResourceProjectsUpdateWithRespo
 
 // MarketplaceProviderResourceProjectsAddUserWithBodyWithResponse Grant a role to a user
 //
-// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set.
+// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set, and an optional reason recording why it is granted (e.g. the signed contract it rests on), which is kept on the grant and in the audit event.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -689729,7 +691787,7 @@ func (c *ClientWithResponses) MarketplaceProviderResourceProjectsAddUserWithBody
 
 // MarketplaceProviderResourceProjectsAddUserWithResponse Grant a role to a user
 //
-// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set.
+// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set, and an optional reason recording why it is granted (e.g. the signed contract it rests on), which is kept on the grant and in the audit event.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -689859,7 +691917,7 @@ func (c *ClientWithResponses) MarketplaceProviderResourceProjectsSetStateOkWithR
 
 // MarketplaceProviderResourceProjectsUpdateUserWithBodyWithResponse Update a user's role expiration
 //
-// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null.
+// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null. An optional reason replaces the one stored on the grant (e.g. a renewed contract); without one the grant keeps its reason.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -689874,7 +691932,7 @@ func (c *ClientWithResponses) MarketplaceProviderResourceProjectsUpdateUserWithB
 
 // MarketplaceProviderResourceProjectsUpdateUserWithResponse Update a user's role expiration
 //
-// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null.
+// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null. An optional reason replaces the one stored on the grant (e.g. a renewed contract); without one the grant keeps its reason.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -690009,7 +692067,7 @@ func (c *ClientWithResponses) MarketplaceProviderResourcesUpdateWithResponse(ctx
 
 // MarketplaceProviderResourcesAddUserWithBodyWithResponse Grant a role to a user
 //
-// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set.
+// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set, and an optional reason recording why it is granted (e.g. the signed contract it rests on), which is kept on the grant and in the audit event.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -690024,7 +692082,7 @@ func (c *ClientWithResponses) MarketplaceProviderResourcesAddUserWithBodyWithRes
 
 // MarketplaceProviderResourcesAddUserWithResponse Grant a role to a user
 //
-// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set.
+// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set, and an optional reason recording why it is granted (e.g. the signed contract it rests on), which is kept on the grant and in the audit event.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -691041,7 +693099,7 @@ func (c *ClientWithResponses) MarketplaceProviderResourcesUpdateOptionsDirectWit
 
 // MarketplaceProviderResourcesUpdateUserWithBodyWithResponse Update a user's role expiration
 //
-// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null.
+// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null. An optional reason replaces the one stored on the grant (e.g. a renewed contract); without one the grant keeps its reason.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -691056,7 +693114,7 @@ func (c *ClientWithResponses) MarketplaceProviderResourcesUpdateUserWithBodyWith
 
 // MarketplaceProviderResourcesUpdateUserWithResponse Update a user's role expiration
 //
-// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null.
+// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null. An optional reason replaces the one stored on the grant (e.g. a renewed contract); without one the grant keeps its reason.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -692431,7 +694489,7 @@ func (c *ClientWithResponses) MarketplaceResourceProjectsUpdateWithResponse(ctx 
 
 // MarketplaceResourceProjectsAddUserWithBodyWithResponse Grant a role to a user
 //
-// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set.
+// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set, and an optional reason recording why it is granted (e.g. the signed contract it rests on), which is kept on the grant and in the audit event.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -692446,7 +694504,7 @@ func (c *ClientWithResponses) MarketplaceResourceProjectsAddUserWithBodyWithResp
 
 // MarketplaceResourceProjectsAddUserWithResponse Grant a role to a user
 //
-// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set.
+// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set, and an optional reason recording why it is granted (e.g. the signed contract it rests on), which is kept on the grant and in the audit event.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -692551,7 +694609,7 @@ func (c *ClientWithResponses) MarketplaceResourceProjectsRecoverWithResponse(ctx
 
 // MarketplaceResourceProjectsUpdateUserWithBodyWithResponse Update a user's role expiration
 //
-// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null.
+// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null. An optional reason replaces the one stored on the grant (e.g. a renewed contract); without one the grant keeps its reason.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -692566,7 +694624,7 @@ func (c *ClientWithResponses) MarketplaceResourceProjectsUpdateUserWithBodyWithR
 
 // MarketplaceResourceProjectsUpdateUserWithResponse Update a user's role expiration
 //
-// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null.
+// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null. An optional reason replaces the one stored on the grant (e.g. a renewed contract); without one the grant keeps its reason.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -692731,7 +694789,7 @@ func (c *ClientWithResponses) MarketplaceResourcesUpdateWithResponse(ctx context
 
 // MarketplaceResourcesAddUserWithBodyWithResponse Grant a role to a user
 //
-// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set.
+// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set, and an optional reason recording why it is granted (e.g. the signed contract it rests on), which is kept on the grant and in the audit event.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -692746,7 +694804,7 @@ func (c *ClientWithResponses) MarketplaceResourcesAddUserWithBodyWithResponse(ct
 
 // MarketplaceResourcesAddUserWithResponse Grant a role to a user
 //
-// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set.
+// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set, and an optional reason recording why it is granted (e.g. the signed contract it rests on), which is kept on the grant and in the audit event.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -693652,7 +695710,7 @@ func (c *ClientWithResponses) MarketplaceResourcesUpdateOptionsWithResponse(ctx 
 
 // MarketplaceResourcesUpdateUserWithBodyWithResponse Update a user's role expiration
 //
-// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null.
+// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null. An optional reason replaces the one stored on the grant (e.g. a renewed contract); without one the grant keeps its reason.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -693667,7 +695725,7 @@ func (c *ClientWithResponses) MarketplaceResourcesUpdateUserWithBodyWithResponse
 
 // MarketplaceResourcesUpdateUserWithResponse Update a user's role expiration
 //
-// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null.
+// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null. An optional reason replaces the one stored on the grant (e.g. a renewed contract); without one the grant keeps its reason.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -695273,7 +697331,7 @@ func (c *ClientWithResponses) MarketplaceServiceProvidersAccountOptionsPreviewWi
 
 // MarketplaceServiceProvidersAddUserWithBodyWithResponse Grant a role to a user
 //
-// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set.
+// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set, and an optional reason recording why it is granted (e.g. the signed contract it rests on), which is kept on the grant and in the audit event.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -695288,7 +697346,7 @@ func (c *ClientWithResponses) MarketplaceServiceProvidersAddUserWithBodyWithResp
 
 // MarketplaceServiceProvidersAddUserWithResponse Grant a role to a user
 //
-// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set.
+// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set, and an optional reason recording why it is granted (e.g. the signed contract it rests on), which is kept on the grant and in the audit event.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -695622,7 +697680,7 @@ func (c *ClientWithResponses) MarketplaceServiceProvidersStatRetrieveWithRespons
 
 // MarketplaceServiceProvidersUpdateUserWithBodyWithResponse Update a user's role expiration
 //
-// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null.
+// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null. An optional reason replaces the one stored on the grant (e.g. a renewed contract); without one the grant keeps its reason.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -695637,7 +697695,7 @@ func (c *ClientWithResponses) MarketplaceServiceProvidersUpdateUserWithBodyWithR
 
 // MarketplaceServiceProvidersUpdateUserWithResponse Update a user's role expiration
 //
-// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null.
+// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null. An optional reason replaces the one stored on the grant (e.g. a renewed contract); without one the grant keeps its reason.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -695809,6 +697867,21 @@ func (c *ClientWithResponses) MarketplaceSiteAgentIdentitiesUpdateWithResponse(c
 	return ParseMarketplaceSiteAgentIdentitiesUpdateResponse(rsp)
 }
 
+// MarketplaceSiteAgentIdentitiesConfigurationStatusListWithResponse Configuration versions the agent's processes run
+//
+// For each agent process of this identity that reported the configuration version it loaded: that version, the one Waldur serves now, whether a restart is needed, and what changed since, by key only: role backends by name, settings, component fields and the periodic usage policy without their values.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/marketplace-site-agent-identities/{uuid}/configuration_status/ (the `MarketplaceSiteAgentIdentitiesConfigurationStatusList` operationId).
+func (c *ClientWithResponses) MarketplaceSiteAgentIdentitiesConfigurationStatusListWithResponse(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*MarketplaceSiteAgentIdentitiesConfigurationStatusListResponse, error) {
+	rsp, err := c.MarketplaceSiteAgentIdentitiesConfigurationStatusList(ctx, uuid, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseMarketplaceSiteAgentIdentitiesConfigurationStatusListResponse(rsp)
+}
+
 // MarketplaceSiteAgentIdentitiesRegisterEventSubscriptionWithBodyWithResponse performs a POST /api/marketplace-site-agent-identities/{uuid}/register_event_subscription/ (the `MarketplaceSiteAgentIdentitiesRegisterEventSubscription` operationId) request,
 // with any type of body and a specified content type.
 //
@@ -695888,6 +697961,36 @@ func (c *ClientWithResponses) MarketplaceSiteAgentIdentitiesRegisterServiceWithR
 		return nil, err
 	}
 	return ParseMarketplaceSiteAgentIdentitiesRegisterServiceResponse(rsp)
+}
+
+// MarketplaceSiteAgentIdentitiesReportConfigurationWithBodyWithResponse Report the configuration version an agent process loaded
+//
+// Called by a site agent that takes its configuration from Waldur (configuration_source: waldur), at start and then periodically: records the version of site_agent_config the agent process loaded, and answers whether Waldur now serves another one and what changed since, by key only. The agent keeps what it loaded until restarted. Site agent offerings only.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/marketplace-site-agent-identities/{uuid}/report_configuration/ (the `MarketplaceSiteAgentIdentitiesReportConfiguration` operationId).
+func (c *ClientWithResponses) MarketplaceSiteAgentIdentitiesReportConfigurationWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*MarketplaceSiteAgentIdentitiesReportConfigurationResponse, error) {
+	rsp, err := c.MarketplaceSiteAgentIdentitiesReportConfigurationWithBody(ctx, uuid, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseMarketplaceSiteAgentIdentitiesReportConfigurationResponse(rsp)
+}
+
+// MarketplaceSiteAgentIdentitiesReportConfigurationWithResponse Report the configuration version an agent process loaded
+//
+// Called by a site agent that takes its configuration from Waldur (configuration_source: waldur), at start and then periodically: records the version of site_agent_config the agent process loaded, and answers whether Waldur now serves another one and what changed since, by key only. The agent keeps what it loaded until restarted. Site agent offerings only.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/marketplace-site-agent-identities/{uuid}/report_configuration/ (the `MarketplaceSiteAgentIdentitiesReportConfiguration` operationId).
+func (c *ClientWithResponses) MarketplaceSiteAgentIdentitiesReportConfigurationWithResponse(ctx context.Context, uuid openapi_types.UUID, body MarketplaceSiteAgentIdentitiesReportConfigurationJSONRequestBody, reqEditors ...RequestEditorFn) (*MarketplaceSiteAgentIdentitiesReportConfigurationResponse, error) {
+	rsp, err := c.MarketplaceSiteAgentIdentitiesReportConfiguration(ctx, uuid, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseMarketplaceSiteAgentIdentitiesReportConfigurationResponse(rsp)
 }
 
 // MarketplaceSiteAgentLogsListWithResponse performs a GET /api/marketplace-site-agent-logs/ (the `MarketplaceSiteAgentLogsList` operationId) request.
@@ -699454,6 +701557,141 @@ func (c *ClientWithResponses) MyAssignmentBatchesRetrieveWithResponse(ctx contex
 	return ParseMyAssignmentBatchesRetrieveResponse(rsp)
 }
 
+// MyNotificationsListWithResponse performs a GET /api/my-notifications/ (the `MyNotificationsList` operationId) request.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) MyNotificationsListWithResponse(ctx context.Context, params *MyNotificationsListParams, reqEditors ...RequestEditorFn) (*MyNotificationsListResponse, error) {
+	rsp, err := c.MyNotificationsList(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseMyNotificationsListResponse(rsp)
+}
+
+// MyNotificationsCountWithResponse performs a HEAD /api/my-notifications/ (the `MyNotificationsCount` operationId) request.
+//
+// Get number of items in the collection matching the request parameters.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) MyNotificationsCountWithResponse(ctx context.Context, params *MyNotificationsCountParams, reqEditors ...RequestEditorFn) (*MyNotificationsCountResponse, error) {
+	rsp, err := c.MyNotificationsCount(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseMyNotificationsCountResponse(rsp)
+}
+
+// MyNotificationsMarkAllSeenWithResponse Mark every notification as seen
+//
+// Mark every unopened notification of the user as seen, and the list
+// as visited now.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/my-notifications/mark_all_seen/ (the `MyNotificationsMarkAllSeen` operationId).
+func (c *ClientWithResponses) MyNotificationsMarkAllSeenWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*MyNotificationsMarkAllSeenResponse, error) {
+	rsp, err := c.MyNotificationsMarkAllSeen(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseMyNotificationsMarkAllSeenResponse(rsp)
+}
+
+// MyNotificationsSummaryRetrieveWithResponse Count unseen and new notifications
+//
+// How many notifications the user has not opened, and how many
+// arrived since they last opened the list.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/my-notifications/summary/ (the `MyNotificationsSummaryRetrieve` operationId).
+func (c *ClientWithResponses) MyNotificationsSummaryRetrieveWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*MyNotificationsSummaryRetrieveResponse, error) {
+	rsp, err := c.MyNotificationsSummaryRetrieve(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseMyNotificationsSummaryRetrieveResponse(rsp)
+}
+
+// MyNotificationsVisitWithResponse Record a visit to the notification list
+//
+// Record that the user opened their notification list now: the
+// notifications before it are no longer new, and stay unseen until
+// opened.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/my-notifications/visit/ (the `MyNotificationsVisit` operationId).
+func (c *ClientWithResponses) MyNotificationsVisitWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*MyNotificationsVisitResponse, error) {
+	rsp, err := c.MyNotificationsVisit(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseMyNotificationsVisitResponse(rsp)
+}
+
+// MyNotificationsRetrieveWithResponse performs a GET /api/my-notifications/{uuid}/ (the `MyNotificationsRetrieve` operationId) request.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) MyNotificationsRetrieveWithResponse(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*MyNotificationsRetrieveResponse, error) {
+	rsp, err := c.MyNotificationsRetrieve(ctx, uuid, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseMyNotificationsRetrieveResponse(rsp)
+}
+
+// MyNotificationsMarkSeenWithResponse Mark a notification as seen
+//
+// Record that the user opened the notification. The first opening
+// is kept.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/my-notifications/{uuid}/mark_seen/ (the `MyNotificationsMarkSeen` operationId).
+func (c *ClientWithResponses) MyNotificationsMarkSeenWithResponse(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*MyNotificationsMarkSeenResponse, error) {
+	rsp, err := c.MyNotificationsMarkSeen(ctx, uuid, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseMyNotificationsMarkSeenResponse(rsp)
+}
+
+// NotificationDeliveriesListWithResponse performs a GET /api/notification-deliveries/ (the `NotificationDeliveriesList` operationId) request.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) NotificationDeliveriesListWithResponse(ctx context.Context, params *NotificationDeliveriesListParams, reqEditors ...RequestEditorFn) (*NotificationDeliveriesListResponse, error) {
+	rsp, err := c.NotificationDeliveriesList(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseNotificationDeliveriesListResponse(rsp)
+}
+
+// NotificationDeliveriesCountWithResponse performs a HEAD /api/notification-deliveries/ (the `NotificationDeliveriesCount` operationId) request.
+//
+// Get number of items in the collection matching the request parameters.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) NotificationDeliveriesCountWithResponse(ctx context.Context, params *NotificationDeliveriesCountParams, reqEditors ...RequestEditorFn) (*NotificationDeliveriesCountResponse, error) {
+	rsp, err := c.NotificationDeliveriesCount(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseNotificationDeliveriesCountResponse(rsp)
+}
+
+// NotificationDeliveriesRetrieveWithResponse performs a GET /api/notification-deliveries/{uuid}/ (the `NotificationDeliveriesRetrieve` operationId) request.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) NotificationDeliveriesRetrieveWithResponse(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*NotificationDeliveriesRetrieveResponse, error) {
+	rsp, err := c.NotificationDeliveriesRetrieve(ctx, uuid, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseNotificationDeliveriesRetrieveResponse(rsp)
+}
+
 // NotificationMessagesTemplatesListWithResponse performs a GET /api/notification-messages-templates/ (the `NotificationMessagesTemplatesList` operationId) request.
 //
 // Returns a wrapper object for the known response body format(s).
@@ -702105,7 +704343,7 @@ func (c *ClientWithResponses) OpenportalUnmanagedProjectsUpdateWithFormdataBodyW
 
 // OpenportalUnmanagedProjectsAddUserWithBodyWithResponse Grant a role to a user
 //
-// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set.
+// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set, and an optional reason recording why it is granted (e.g. the signed contract it rests on), which is kept on the grant and in the audit event.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -702120,7 +704358,7 @@ func (c *ClientWithResponses) OpenportalUnmanagedProjectsAddUserWithBodyWithResp
 
 // OpenportalUnmanagedProjectsAddUserWithResponse Grant a role to a user
 //
-// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set.
+// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set, and an optional reason recording why it is granted (e.g. the signed contract it rests on), which is kept on the grant and in the audit event.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -702412,7 +704650,7 @@ func (c *ClientWithResponses) OpenportalUnmanagedProjectsUpdateAffiliationWithRe
 
 // OpenportalUnmanagedProjectsUpdateUserWithBodyWithResponse Update a user's role expiration
 //
-// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null.
+// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null. An optional reason replaces the one stored on the grant (e.g. a renewed contract); without one the grant keeps its reason.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -702427,7 +704665,7 @@ func (c *ClientWithResponses) OpenportalUnmanagedProjectsUpdateUserWithBodyWithR
 
 // OpenportalUnmanagedProjectsUpdateUserWithResponse Update a user's role expiration
 //
-// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null.
+// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null. An optional reason replaces the one stored on the grant (e.g. a renewed contract); without one the grant keeps its reason.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -710007,7 +712245,7 @@ func (c *ClientWithResponses) ProjectsUpdateWithFormdataBodyWithResponse(ctx con
 
 // ProjectsAddUserWithBodyWithResponse Grant a role to a user
 //
-// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set.
+// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set, and an optional reason recording why it is granted (e.g. the signed contract it rests on), which is kept on the grant and in the audit event.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -710022,7 +712260,7 @@ func (c *ClientWithResponses) ProjectsAddUserWithBodyWithResponse(ctx context.Co
 
 // ProjectsAddUserWithResponse Grant a role to a user
 //
-// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set.
+// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set, and an optional reason recording why it is granted (e.g. the signed contract it rests on), which is kept on the grant and in the audit event.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -710327,7 +712565,7 @@ func (c *ClientWithResponses) ProjectsUpdateAffiliationWithResponse(ctx context.
 
 // ProjectsUpdateUserWithBodyWithResponse Update a user's role expiration
 //
-// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null.
+// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null. An optional reason replaces the one stored on the grant (e.g. a renewed contract); without one the grant keeps its reason.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -710342,7 +712580,7 @@ func (c *ClientWithResponses) ProjectsUpdateUserWithBodyWithResponse(ctx context
 
 // ProjectsUpdateUserWithResponse Update a user's role expiration
 //
-// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null.
+// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null. An optional reason replaces the one stored on the grant (e.g. a renewed contract); without one the grant keeps its reason.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -710954,7 +713192,7 @@ func (c *ClientWithResponses) ProposalProposalsAcceptContributionWithResponse(ct
 
 // ProposalProposalsAddUserWithBodyWithResponse Grant a role to a user
 //
-// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set.
+// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set, and an optional reason recording why it is granted (e.g. the signed contract it rests on), which is kept on the grant and in the audit event.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -710969,7 +713207,7 @@ func (c *ClientWithResponses) ProposalProposalsAddUserWithBodyWithResponse(ctx c
 
 // ProposalProposalsAddUserWithResponse Grant a role to a user
 //
-// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set.
+// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set, and an optional reason recording why it is granted (e.g. the signed contract it rests on), which is kept on the grant and in the audit event.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -712377,7 +714615,7 @@ func (c *ClientWithResponses) ProposalProposalsUpdateProjectDetailsWithResponse(
 
 // ProposalProposalsUpdateUserWithBodyWithResponse Update a user's role expiration
 //
-// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null.
+// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null. An optional reason replaces the one stored on the grant (e.g. a renewed contract); without one the grant keeps its reason.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -712392,7 +714630,7 @@ func (c *ClientWithResponses) ProposalProposalsUpdateUserWithBodyWithResponse(ct
 
 // ProposalProposalsUpdateUserWithResponse Update a user's role expiration
 //
-// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null.
+// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null. An optional reason replaces the one stored on the grant (e.g. a renewed contract); without one the grant keeps its reason.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -712806,7 +715044,7 @@ func (c *ClientWithResponses) ProposalProtectedCallsActivateWithResponse(ctx con
 
 // ProposalProtectedCallsAddUserWithBodyWithResponse Grant a role to a user
 //
-// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set.
+// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set, and an optional reason recording why it is granted (e.g. the signed contract it rests on), which is kept on the grant and in the audit event.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -712821,7 +715059,7 @@ func (c *ClientWithResponses) ProposalProtectedCallsAddUserWithBodyWithResponse(
 
 // ProposalProtectedCallsAddUserWithResponse Grant a role to a user
 //
-// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set.
+// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set, and an optional reason recording why it is granted (e.g. the signed contract it rests on), which is kept on the grant and in the audit event.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -715041,7 +717279,7 @@ func (c *ClientWithResponses) ProposalProtectedCallsSuggestionsListWithResponse(
 
 // ProposalProtectedCallsUpdateUserWithBodyWithResponse Update a user's role expiration
 //
-// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null.
+// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null. An optional reason replaces the one stored on the grant (e.g. a renewed contract); without one the grant keeps its reason.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -715056,7 +717294,7 @@ func (c *ClientWithResponses) ProposalProtectedCallsUpdateUserWithBodyWithRespon
 
 // ProposalProtectedCallsUpdateUserWithResponse Update a user's role expiration
 //
-// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null.
+// Updates the expiration time for a user's existing role in the current scope. This is useful for extending or shortening the duration of a permission. To make a role permanent, set expiration_time to null. An optional reason replaces the one stored on the grant (e.g. a renewed contract); without one the grant keeps its reason.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -724837,7 +727075,7 @@ func (c *ClientWithResponses) UserPermissionsRetrieveWithResponse(ctx context.Co
 
 // UserPermissionsRestoreWithBodyWithResponse Restore a revoked user role
 //
-// Restores a previously revoked user role grant, reinstating the associated permissions immediately. Restoring a role whose scope (e.g. a project) has been soft-deleted is not allowed.
+// Restores a previously revoked user role grant, reinstating the associated permissions immediately. Restoring a role whose scope (e.g. a project) has been soft-deleted is not allowed. reason says why it is restored, for the audit event; grant_reason, when given, replaces the reason stored on the grant, which otherwise keeps the one it was first made for.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -724852,7 +727090,7 @@ func (c *ClientWithResponses) UserPermissionsRestoreWithBodyWithResponse(ctx con
 
 // UserPermissionsRestoreWithResponse Restore a revoked user role
 //
-// Restores a previously revoked user role grant, reinstating the associated permissions immediately. Restoring a role whose scope (e.g. a project) has been soft-deleted is not allowed.
+// Restores a previously revoked user role grant, reinstating the associated permissions immediately. Restoring a role whose scope (e.g. a project) has been soft-deleted is not allowed. reason says why it is restored, for the audit event; grant_reason, when given, replaces the reason stored on the grant, which otherwise keeps the one it was first made for.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -766901,6 +769139,45 @@ func ParseMarketplaceSiteAgentIdentitiesUpdateResponse(rsp *http.Response) (*Mar
 	return response, nil
 }
 
+// ParseMarketplaceSiteAgentIdentitiesConfigurationStatusListResponse parses an HTTP response from a MarketplaceSiteAgentIdentitiesConfigurationStatusListWithResponse call
+func ParseMarketplaceSiteAgentIdentitiesConfigurationStatusListResponse(rsp *http.Response) (*MarketplaceSiteAgentIdentitiesConfigurationStatusListResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &MarketplaceSiteAgentIdentitiesConfigurationStatusListResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest []AgentConfigurationStatus
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 200:
+		var headers MarketplaceSiteAgentIdentitiesConfigurationStatusListResponse200Headers
+		if values := rsp.Header.Values("x-result-count"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "x-result-count", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XResultCount = &value
+		}
+		response.Headers200 = &headers
+	}
+
+	return response, nil
+}
+
 // ParseMarketplaceSiteAgentIdentitiesRegisterEventSubscriptionResponse parses an HTTP response from a MarketplaceSiteAgentIdentitiesRegisterEventSubscriptionWithResponse call
 func ParseMarketplaceSiteAgentIdentitiesRegisterEventSubscriptionResponse(rsp *http.Response) (*MarketplaceSiteAgentIdentitiesRegisterEventSubscriptionResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -766994,6 +769271,32 @@ func ParseMarketplaceSiteAgentIdentitiesRegisterServiceResponse(rsp *http.Respon
 			return nil, err
 		}
 		response.JSON201 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseMarketplaceSiteAgentIdentitiesReportConfigurationResponse parses an HTTP response from a MarketplaceSiteAgentIdentitiesReportConfigurationWithResponse call
+func ParseMarketplaceSiteAgentIdentitiesReportConfigurationResponse(rsp *http.Response) (*MarketplaceSiteAgentIdentitiesReportConfigurationResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &MarketplaceSiteAgentIdentitiesReportConfigurationResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AgentConfigurationStatus
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
 
 	}
 
@@ -773040,6 +775343,272 @@ func ParseMyAssignmentBatchesRetrieveResponse(rsp *http.Response) (*MyAssignment
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest MyAssignmentBatchDetail
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseMyNotificationsListResponse parses an HTTP response from a MyNotificationsListWithResponse call
+func ParseMyNotificationsListResponse(rsp *http.Response) (*MyNotificationsListResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &MyNotificationsListResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest []MyNotification
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 200:
+		var headers MyNotificationsListResponse200Headers
+		if values := rsp.Header.Values("x-result-count"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "x-result-count", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XResultCount = &value
+		}
+		response.Headers200 = &headers
+	}
+
+	return response, nil
+}
+
+// ParseMyNotificationsCountResponse parses an HTTP response from a MyNotificationsCountWithResponse call
+func ParseMyNotificationsCountResponse(rsp *http.Response) (*MyNotificationsCountResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &MyNotificationsCountResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParseMyNotificationsMarkAllSeenResponse parses an HTTP response from a MyNotificationsMarkAllSeenWithResponse call
+func ParseMyNotificationsMarkAllSeenResponse(rsp *http.Response) (*MyNotificationsMarkAllSeenResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &MyNotificationsMarkAllSeenResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest NotificationSummary
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseMyNotificationsSummaryRetrieveResponse parses an HTTP response from a MyNotificationsSummaryRetrieveWithResponse call
+func ParseMyNotificationsSummaryRetrieveResponse(rsp *http.Response) (*MyNotificationsSummaryRetrieveResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &MyNotificationsSummaryRetrieveResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest NotificationSummary
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseMyNotificationsVisitResponse parses an HTTP response from a MyNotificationsVisitWithResponse call
+func ParseMyNotificationsVisitResponse(rsp *http.Response) (*MyNotificationsVisitResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &MyNotificationsVisitResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest NotificationSummary
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseMyNotificationsRetrieveResponse parses an HTTP response from a MyNotificationsRetrieveWithResponse call
+func ParseMyNotificationsRetrieveResponse(rsp *http.Response) (*MyNotificationsRetrieveResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &MyNotificationsRetrieveResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest MyNotification
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseMyNotificationsMarkSeenResponse parses an HTTP response from a MyNotificationsMarkSeenWithResponse call
+func ParseMyNotificationsMarkSeenResponse(rsp *http.Response) (*MyNotificationsMarkSeenResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &MyNotificationsMarkSeenResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest MyNotification
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseNotificationDeliveriesListResponse parses an HTTP response from a NotificationDeliveriesListWithResponse call
+func ParseNotificationDeliveriesListResponse(rsp *http.Response) (*NotificationDeliveriesListResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &NotificationDeliveriesListResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest []NotificationDelivery
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 200:
+		var headers NotificationDeliveriesListResponse200Headers
+		if values := rsp.Header.Values("x-result-count"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "x-result-count", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XResultCount = &value
+		}
+		response.Headers200 = &headers
+	}
+
+	return response, nil
+}
+
+// ParseNotificationDeliveriesCountResponse parses an HTTP response from a NotificationDeliveriesCountWithResponse call
+func ParseNotificationDeliveriesCountResponse(rsp *http.Response) (*NotificationDeliveriesCountResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &NotificationDeliveriesCountResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParseNotificationDeliveriesRetrieveResponse parses an HTTP response from a NotificationDeliveriesRetrieveWithResponse call
+func ParseNotificationDeliveriesRetrieveResponse(rsp *http.Response) (*NotificationDeliveriesRetrieveResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &NotificationDeliveriesRetrieveResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest NotificationDelivery
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
