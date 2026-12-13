@@ -27400,6 +27400,27 @@ func (e StartApplicationFormSourceEnum) Valid() bool {
 	}
 }
 
+// Defines values for StartStepFormSourceEnum.
+const (
+	StartStepFormSourceEnumBlank    StartStepFormSourceEnum = "blank"
+	StartStepFormSourceEnumStep     StartStepFormSourceEnum = "step"
+	StartStepFormSourceEnumTemplate StartStepFormSourceEnum = "template"
+)
+
+// Valid indicates whether the value is a known member of the StartStepFormSourceEnum enum.
+func (e StartStepFormSourceEnum) Valid() bool {
+	switch e {
+	case StartStepFormSourceEnumBlank:
+		return true
+	case StartStepFormSourceEnumStep:
+		return true
+	case StartStepFormSourceEnumTemplate:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for StateGroupEnum.
 const (
 	StateGroupEnumAccepted StateGroupEnum = "accepted"
@@ -36629,14 +36650,20 @@ type CallWorkflowStep struct {
 	AutomaticDecisionGuard *AutomaticDecisionGuardEnum `json:"automatic_decision_guard,omitempty"`
 
 	// BlindReview Evaluators cannot see each other's assessments.
-	BlindReview   *bool               `json:"blind_review,omitempty"`
-	CallName      *string             `json:"call_name,omitempty"`
-	CallUuid      *openapi_types.UUID `json:"call_uuid,omitempty"`
-	Checklist     *openapi_types.UUID `json:"checklist,omitempty"`
-	ChecklistName *string             `json:"checklist_name,omitempty"`
+	BlindReview *bool               `json:"blind_review,omitempty"`
+	CallName    *string             `json:"call_name,omitempty"`
+	CallUuid    *openapi_types.UUID `json:"call_uuid,omitempty"`
+	Checklist   *openapi_types.UUID `json:"checklist,omitempty"`
+
+	// ChecklistLocked Whether proposals have reached the step, so its form can no longer be replaced.
+	ChecklistLocked *bool   `json:"checklist_locked,omitempty"`
+	ChecklistName   *string `json:"checklist_name,omitempty"`
 
 	// ChecklistRequired When the step has a checklist, block completion until its required questions are answered. Set False to make the checklist advisory.
 	ChecklistRequired *bool `json:"checklist_required,omitempty"`
+
+	// ChecklistShared Whether the step's form is shared: not the call's own, or used by another call too. Only staff change it. Null without a form.
+	ChecklistShared *bool `json:"checklist_shared,omitempty"`
 
 	// CoiDeclarationText The conflict-of-interest declaration this step's evaluators confirm; empty for the call's, or the platform's standard one.
 	CoiDeclarationText *string `json:"coi_declaration_text,omitempty"`
@@ -75194,6 +75221,25 @@ type StartApplicationFormRequest struct {
 
 // StartApplicationFormSourceEnum defines model for StartApplicationFormSourceEnum.
 type StartApplicationFormSourceEnum string
+
+// StartStepFormRequest defines model for StartStepFormRequest.
+type StartStepFormRequest struct {
+	// Checklist The template, with source=template: a step form the portal shares or one of the call's organization, which no other call owns. The step's current form is accepted too.
+	Checklist *openapi_types.UUID `json:"checklist,omitempty"`
+	Name      string              `json:"name"`
+
+	// Replace Confirms replacing the form the step uses now. The replaced form is deleted when it was the call's own, nothing else uses it and it holds no answers, and only detached otherwise.
+	Replace *bool `json:"replace,omitempty"`
+
+	// Source What the form starts from: a template (a step form the call may use), the form of a workflow step, or nothing.
+	Source StartStepFormSourceEnum `json:"source"`
+
+	// Step The step whose form is copied, with source=step: a step of this call, this one included, or of another call the user may update.
+	Step *openapi_types.UUID `json:"step,omitempty"`
+}
+
+// StartStepFormSourceEnum defines model for StartStepFormSourceEnum.
+type StartStepFormSourceEnum string
 
 // StartableStepDiscussion defines model for StartableStepDiscussion.
 type StartableStepDiscussion struct {
@@ -114222,6 +114268,9 @@ type ProposalProtectedCallsWorkflowStepsPartialUpdateJSONRequestBody = PatchedCa
 
 // ProposalProtectedCallsWorkflowStepsUpdateJSONRequestBody defines body for ProposalProtectedCallsWorkflowStepsUpdate for application/json ContentType.
 type ProposalProtectedCallsWorkflowStepsUpdateJSONRequestBody = CallWorkflowStepRequest
+
+// ProposalProtectedCallsWorkflowStepsStartFormJSONRequestBody defines body for ProposalProtectedCallsWorkflowStepsStartForm for application/json ContentType.
+type ProposalProtectedCallsWorkflowStepsStartFormJSONRequestBody = StartStepFormRequest
 
 // ProposalRankingsCreateJSONRequestBody defines body for ProposalRankingsCreate for application/json ContentType.
 type ProposalRankingsCreateJSONRequestBody = ProposalRankingRequest
@@ -159251,6 +159300,18 @@ type ClientInterface interface {
 	// ProposalProtectedCallsWorkflowStepsUpdate performs a PUT /api/proposal-protected-calls/{uuid}/workflow_steps/{obj_uuid}/ (the `ProposalProtectedCallsWorkflowStepsUpdate` operationId) request.
 	// Takes a body of the `application/json` content type.
 	ProposalProtectedCallsWorkflowStepsUpdate(ctx context.Context, uuid string, objUuid string, body ProposalProtectedCallsWorkflowStepsUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ProposalProtectedCallsWorkflowStepsStartFormWithBody performs a POST /api/proposal-protected-calls/{uuid}/workflow_steps/{obj_uuid}/start_form/ (the `ProposalProtectedCallsWorkflowStepsStartForm` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Give a workflow step a form of the call's own: a copy of a template, a copy of a step's form (of this call, the step itself included, or of another call the user may update), or a blank form. Questions, options, sections and conditions are copied; answers never are. A step that has a form needs replace=true: the replaced form is deleted when it was the call's own, nothing else uses it and it holds no answers, and only detached otherwise. Refused once proposals have reached the step, or when its form changed since the request was checked.
+	ProposalProtectedCallsWorkflowStepsStartFormWithBody(ctx context.Context, uuid string, objUuid string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ProposalProtectedCallsWorkflowStepsStartForm performs a POST /api/proposal-protected-calls/{uuid}/workflow_steps/{obj_uuid}/start_form/ (the `ProposalProtectedCallsWorkflowStepsStartForm` operationId) request.
+	// Takes a body of the `application/json` content type.
+	//
+	// Give a workflow step a form of the call's own: a copy of a template, a copy of a step's form (of this call, the step itself included, or of another call the user may update), or a blank form. Questions, options, sections and conditions are copied; answers never are. A step that has a form needs replace=true: the replaced form is deleted when it was the call's own, nothing else uses it and it holds no answers, and only detached otherwise. Refused once proposals have reached the step, or when its form changed since the request was checked.
+	ProposalProtectedCallsWorkflowStepsStartForm(ctx context.Context, uuid string, objUuid string, body ProposalProtectedCallsWorkflowStepsStartFormJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ProposalPublicCallsList performs a GET /api/proposal-public-calls/ (the `ProposalPublicCallsList` operationId) request.
 	ProposalPublicCallsList(ctx context.Context, params *ProposalPublicCallsListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -222772,6 +222833,38 @@ func (c *Client) ProposalProtectedCallsWorkflowStepsUpdateWithBody(ctx context.C
 // Takes a body of the `application/json` content type.
 func (c *Client) ProposalProtectedCallsWorkflowStepsUpdate(ctx context.Context, uuid string, objUuid string, body ProposalProtectedCallsWorkflowStepsUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewProposalProtectedCallsWorkflowStepsUpdateRequest(c.Server, uuid, objUuid, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ProposalProtectedCallsWorkflowStepsStartFormWithBody performs a POST /api/proposal-protected-calls/{uuid}/workflow_steps/{obj_uuid}/start_form/ (the `ProposalProtectedCallsWorkflowStepsStartForm` operationId) request,
+// with any type of body and a specified content type.
+//
+// Give a workflow step a form of the call's own: a copy of a template, a copy of a step's form (of this call, the step itself included, or of another call the user may update), or a blank form. Questions, options, sections and conditions are copied; answers never are. A step that has a form needs replace=true: the replaced form is deleted when it was the call's own, nothing else uses it and it holds no answers, and only detached otherwise. Refused once proposals have reached the step, or when its form changed since the request was checked.
+func (c *Client) ProposalProtectedCallsWorkflowStepsStartFormWithBody(ctx context.Context, uuid string, objUuid string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewProposalProtectedCallsWorkflowStepsStartFormRequestWithBody(c.Server, uuid, objUuid, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ProposalProtectedCallsWorkflowStepsStartForm performs a POST /api/proposal-protected-calls/{uuid}/workflow_steps/{obj_uuid}/start_form/ (the `ProposalProtectedCallsWorkflowStepsStartForm` operationId) request.
+// Takes a body of the `application/json` content type.
+//
+// Give a workflow step a form of the call's own: a copy of a template, a copy of a step's form (of this call, the step itself included, or of another call the user may update), or a blank form. Questions, options, sections and conditions are copied; answers never are. A step that has a form needs replace=true: the replaced form is deleted when it was the call's own, nothing else uses it and it holds no answers, and only detached otherwise. Refused once proposals have reached the step, or when its form changed since the request was checked.
+func (c *Client) ProposalProtectedCallsWorkflowStepsStartForm(ctx context.Context, uuid string, objUuid string, body ProposalProtectedCallsWorkflowStepsStartFormJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewProposalProtectedCallsWorkflowStepsStartFormRequest(c.Server, uuid, objUuid, body)
 	if err != nil {
 		return nil, err
 	}
@@ -452678,6 +452771,60 @@ func NewProposalProtectedCallsWorkflowStepsUpdateRequestWithBody(server string, 
 	return req, nil
 }
 
+// NewProposalProtectedCallsWorkflowStepsStartFormRequest calls the generic ProposalProtectedCallsWorkflowStepsStartForm builder with application/json body
+func NewProposalProtectedCallsWorkflowStepsStartFormRequest(server string, uuid string, objUuid string, body ProposalProtectedCallsWorkflowStepsStartFormJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewProposalProtectedCallsWorkflowStepsStartFormRequestWithBody(server, uuid, objUuid, "application/json", bodyReader)
+}
+
+// NewProposalProtectedCallsWorkflowStepsStartFormRequestWithBody constructs an http.Request for the ProposalProtectedCallsWorkflowStepsStartForm method, with any body, and a specified content type
+func NewProposalProtectedCallsWorkflowStepsStartFormRequestWithBody(server string, uuid string, objUuid string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "obj_uuid", objUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/proposal-protected-calls/%s/workflow_steps/%s/start_form/", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewProposalPublicCallsListRequest constructs an http.Request for the ProposalPublicCallsList method
 func NewProposalPublicCallsListRequest(server string, params *ProposalPublicCallsListParams) (*http.Request, error) {
 	var err error
@@ -528384,6 +528531,20 @@ type ClientWithResponsesInterface interface {
 	// ProposalProtectedCallsWorkflowStepsUpdateWithResponse performs a PUT /api/proposal-protected-calls/{uuid}/workflow_steps/{obj_uuid}/ (the `ProposalProtectedCallsWorkflowStepsUpdate` operationId) request.
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	ProposalProtectedCallsWorkflowStepsUpdateWithResponse(ctx context.Context, uuid string, objUuid string, body ProposalProtectedCallsWorkflowStepsUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsWorkflowStepsUpdateResponse, error)
+
+	// ProposalProtectedCallsWorkflowStepsStartFormWithBodyWithResponse performs a POST /api/proposal-protected-calls/{uuid}/workflow_steps/{obj_uuid}/start_form/ (the `ProposalProtectedCallsWorkflowStepsStartForm` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Give a workflow step a form of the call's own: a copy of a template, a copy of a step's form (of this call, the step itself included, or of another call the user may update), or a blank form. Questions, options, sections and conditions are copied; answers never are. A step that has a form needs replace=true: the replaced form is deleted when it was the call's own, nothing else uses it and it holds no answers, and only detached otherwise. Refused once proposals have reached the step, or when its form changed since the request was checked.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	ProposalProtectedCallsWorkflowStepsStartFormWithBodyWithResponse(ctx context.Context, uuid string, objUuid string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsWorkflowStepsStartFormResponse, error)
+
+	// ProposalProtectedCallsWorkflowStepsStartFormWithResponse performs a POST /api/proposal-protected-calls/{uuid}/workflow_steps/{obj_uuid}/start_form/ (the `ProposalProtectedCallsWorkflowStepsStartForm` operationId) request.
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Give a workflow step a form of the call's own: a copy of a template, a copy of a step's form (of this call, the step itself included, or of another call the user may update), or a blank form. Questions, options, sections and conditions are copied; answers never are. A step that has a form needs replace=true: the replaced form is deleted when it was the call's own, nothing else uses it and it holds no answers, and only detached otherwise. Refused once proposals have reached the step, or when its form changed since the request was checked.
+	ProposalProtectedCallsWorkflowStepsStartFormWithResponse(ctx context.Context, uuid string, objUuid string, body ProposalProtectedCallsWorkflowStepsStartFormJSONRequestBody, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsWorkflowStepsStartFormResponse, error)
 
 	// ProposalPublicCallsListWithResponse performs a GET /api/proposal-public-calls/ (the `ProposalPublicCallsList` operationId) request.
 	//
@@ -642665,6 +642826,47 @@ func (r ProposalProtectedCallsWorkflowStepsUpdateResponse) ContentType() string 
 	return ""
 }
 
+type ProposalProtectedCallsWorkflowStepsStartFormResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *CallWorkflowStep
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ProposalProtectedCallsWorkflowStepsStartFormResponse) GetJSON200() *CallWorkflowStep {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r ProposalProtectedCallsWorkflowStepsStartFormResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ProposalProtectedCallsWorkflowStepsStartFormResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ProposalProtectedCallsWorkflowStepsStartFormResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ProposalProtectedCallsWorkflowStepsStartFormResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 // ProposalPublicCallsListResponse200Headers the declared response headers of an HTTP 200 response for ProposalPublicCallsList
 type ProposalPublicCallsListResponse200Headers struct {
 	XResultCount *int
@@ -718141,6 +718343,32 @@ func (c *ClientWithResponses) ProposalProtectedCallsWorkflowStepsUpdateWithRespo
 		return nil, err
 	}
 	return ParseProposalProtectedCallsWorkflowStepsUpdateResponse(rsp)
+}
+
+// ProposalProtectedCallsWorkflowStepsStartFormWithBodyWithResponse performs a POST /api/proposal-protected-calls/{uuid}/workflow_steps/{obj_uuid}/start_form/ (the `ProposalProtectedCallsWorkflowStepsStartForm` operationId) request,
+// with any type of body and a specified content type.
+//
+// Give a workflow step a form of the call's own: a copy of a template, a copy of a step's form (of this call, the step itself included, or of another call the user may update), or a blank form. Questions, options, sections and conditions are copied; answers never are. A step that has a form needs replace=true: the replaced form is deleted when it was the call's own, nothing else uses it and it holds no answers, and only detached otherwise. Refused once proposals have reached the step, or when its form changed since the request was checked.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) ProposalProtectedCallsWorkflowStepsStartFormWithBodyWithResponse(ctx context.Context, uuid string, objUuid string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsWorkflowStepsStartFormResponse, error) {
+	rsp, err := c.ProposalProtectedCallsWorkflowStepsStartFormWithBody(ctx, uuid, objUuid, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseProposalProtectedCallsWorkflowStepsStartFormResponse(rsp)
+}
+
+// ProposalProtectedCallsWorkflowStepsStartFormWithResponse performs a POST /api/proposal-protected-calls/{uuid}/workflow_steps/{obj_uuid}/start_form/ (the `ProposalProtectedCallsWorkflowStepsStartForm` operationId) request.
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Give a workflow step a form of the call's own: a copy of a template, a copy of a step's form (of this call, the step itself included, or of another call the user may update), or a blank form. Questions, options, sections and conditions are copied; answers never are. A step that has a form needs replace=true: the replaced form is deleted when it was the call's own, nothing else uses it and it holds no answers, and only detached otherwise. Refused once proposals have reached the step, or when its form changed since the request was checked.
+func (c *ClientWithResponses) ProposalProtectedCallsWorkflowStepsStartFormWithResponse(ctx context.Context, uuid string, objUuid string, body ProposalProtectedCallsWorkflowStepsStartFormJSONRequestBody, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsWorkflowStepsStartFormResponse, error) {
+	rsp, err := c.ProposalProtectedCallsWorkflowStepsStartForm(ctx, uuid, objUuid, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseProposalProtectedCallsWorkflowStepsStartFormResponse(rsp)
 }
 
 // ProposalPublicCallsListWithResponse performs a GET /api/proposal-public-calls/ (the `ProposalPublicCallsList` operationId) request.
@@ -798293,6 +798521,32 @@ func ParseProposalProtectedCallsWorkflowStepsUpdateResponse(rsp *http.Response) 
 	}
 
 	response := &ProposalProtectedCallsWorkflowStepsUpdateResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest CallWorkflowStep
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseProposalProtectedCallsWorkflowStepsStartFormResponse parses an HTTP response from a ProposalProtectedCallsWorkflowStepsStartFormWithResponse call
+func ParseProposalProtectedCallsWorkflowStepsStartFormResponse(rsp *http.Response) (*ProposalProtectedCallsWorkflowStepsStartFormResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ProposalProtectedCallsWorkflowStepsStartFormResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
 	}
