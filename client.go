@@ -3192,22 +3192,22 @@ func (e ChangelogEntryListRiskEnum) Valid() bool {
 
 // Defines values for ChangelogEntryListScopeEnum.
 const (
-	Core   ChangelogEntryListScopeEnum = "core"
-	Dev    ChangelogEntryListScopeEnum = "dev"
-	Infra  ChangelogEntryListScopeEnum = "infra"
-	Plugin ChangelogEntryListScopeEnum = "plugin"
+	ChangelogEntryListScopeEnumCore   ChangelogEntryListScopeEnum = "core"
+	ChangelogEntryListScopeEnumDev    ChangelogEntryListScopeEnum = "dev"
+	ChangelogEntryListScopeEnumInfra  ChangelogEntryListScopeEnum = "infra"
+	ChangelogEntryListScopeEnumPlugin ChangelogEntryListScopeEnum = "plugin"
 )
 
 // Valid indicates whether the value is a known member of the ChangelogEntryListScopeEnum enum.
 func (e ChangelogEntryListScopeEnum) Valid() bool {
 	switch e {
-	case Core:
+	case ChangelogEntryListScopeEnumCore:
 		return true
-	case Dev:
+	case ChangelogEntryListScopeEnumDev:
 		return true
-	case Infra:
+	case ChangelogEntryListScopeEnumInfra:
 		return true
-	case Plugin:
+	case ChangelogEntryListScopeEnumPlugin:
 		return true
 	default:
 		return false
@@ -13312,6 +13312,63 @@ func (e MyAssignmentBatchStatusEnum) Valid() bool {
 	case MyAssignmentBatchStatusEnumResponded:
 		return true
 	case MyAssignmentBatchStatusEnumSent:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for MyNotificationSectionEnum.
+const (
+	MyNotificationSectionEnumBooking           MyNotificationSectionEnum = "booking"
+	MyNotificationSectionEnumCore              MyNotificationSectionEnum = "core"
+	MyNotificationSectionEnumFeedback          MyNotificationSectionEnum = "feedback"
+	MyNotificationSectionEnumInvoices          MyNotificationSectionEnum = "invoices"
+	MyNotificationSectionEnumMarketplace       MyNotificationSectionEnum = "marketplace"
+	MyNotificationSectionEnumMarketplacePolicy MyNotificationSectionEnum = "marketplace_policy"
+	MyNotificationSectionEnumMarketplaceRemote MyNotificationSectionEnum = "marketplace_remote"
+	MyNotificationSectionEnumMatrixChat        MyNotificationSectionEnum = "matrix_chat"
+	MyNotificationSectionEnumOnboarding        MyNotificationSectionEnum = "onboarding"
+	MyNotificationSectionEnumOpenportal        MyNotificationSectionEnum = "openportal"
+	MyNotificationSectionEnumProposal          MyNotificationSectionEnum = "proposal"
+	MyNotificationSectionEnumStructure         MyNotificationSectionEnum = "structure"
+	MyNotificationSectionEnumSupport           MyNotificationSectionEnum = "support"
+	MyNotificationSectionEnumUserActions       MyNotificationSectionEnum = "user_actions"
+	MyNotificationSectionEnumUsers             MyNotificationSectionEnum = "users"
+)
+
+// Valid indicates whether the value is a known member of the MyNotificationSectionEnum enum.
+func (e MyNotificationSectionEnum) Valid() bool {
+	switch e {
+	case MyNotificationSectionEnumBooking:
+		return true
+	case MyNotificationSectionEnumCore:
+		return true
+	case MyNotificationSectionEnumFeedback:
+		return true
+	case MyNotificationSectionEnumInvoices:
+		return true
+	case MyNotificationSectionEnumMarketplace:
+		return true
+	case MyNotificationSectionEnumMarketplacePolicy:
+		return true
+	case MyNotificationSectionEnumMarketplaceRemote:
+		return true
+	case MyNotificationSectionEnumMatrixChat:
+		return true
+	case MyNotificationSectionEnumOnboarding:
+		return true
+	case MyNotificationSectionEnumOpenportal:
+		return true
+	case MyNotificationSectionEnumProposal:
+		return true
+	case MyNotificationSectionEnumStructure:
+		return true
+	case MyNotificationSectionEnumSupport:
+		return true
+	case MyNotificationSectionEnumUserActions:
+		return true
+	case MyNotificationSectionEnumUsers:
 		return true
 	default:
 		return false
@@ -50975,6 +51032,9 @@ type MyNotification struct {
 	MatchedByAddress *bool   `json:"matched_by_address,omitempty"`
 	NotificationKey  *string `json:"notification_key,omitempty"`
 
+	// Redacted Whether a secret the notification carried (a password, a token, a link with one) was removed from the subject or a body stored here: the mail itself has it.
+	Redacted *bool `json:"redacted,omitempty"`
+
 	// ScopeType The type of the object the notification is about, as
 	// ``app_label.model``; null unless the caller may see the object.
 	ScopeType *string `json:"scope_type,omitempty"`
@@ -50991,6 +51051,9 @@ type MyNotification struct {
 	Url     *string                         `json:"url,omitempty"`
 	Uuid    *openapi_types.UUID             `json:"uuid,omitempty"`
 }
+
+// MyNotificationSectionEnum defines model for MyNotificationSectionEnum.
+type MyNotificationSectionEnum string
 
 // MyTask defines model for MyTask.
 type MyTask struct {
@@ -51755,6 +51818,9 @@ type NotificationDelivery struct {
 	EmailLogUuid    *openapi_types.UUID `json:"email_log_uuid,omitempty"`
 	MessageId       *string             `json:"message_id,omitempty"`
 	NotificationKey *string             `json:"notification_key,omitempty"`
+
+	// Redacted Whether a secret the notification carried (a password, a token, a link with one) was removed from the subject or a body stored here: the mail itself has it.
+	Redacted *bool `json:"redacted,omitempty"`
 
 	// ScopeType The type of the object the notification is about, as
 	// ``app_label.model``; null unless the caller may see the object.
@@ -97772,8 +97838,12 @@ type MyNotificationsListParams struct {
 	Page *Page `form:"page,omitempty" json:"page,omitempty"`
 
 	// PageSize Number of results to return per page.
-	PageSize *PageSize                         `form:"page_size,omitempty" json:"page_size,omitempty"`
-	Status   *[]NotificationDeliveryStatusEnum `form:"status,omitempty" json:"status,omitempty"`
+	PageSize *PageSize `form:"page_size,omitempty" json:"page_size,omitempty"`
+
+	// Section Notification section, the part of the key before the dot. Several values match any of them.
+	//
+	Section *[]MyNotificationSectionEnum      `form:"section,omitempty" json:"section,omitempty"`
+	Status  *[]NotificationDeliveryStatusEnum `form:"status,omitempty" json:"status,omitempty"`
 
 	// Unseen Only notifications not yet opened (true), or only opened ones (false).
 	Unseen *bool `form:"unseen,omitempty" json:"unseen,omitempty"`
@@ -97791,8 +97861,12 @@ type MyNotificationsCountParams struct {
 	Page *Page `form:"page,omitempty" json:"page,omitempty"`
 
 	// PageSize Number of results to return per page.
-	PageSize *PageSize                         `form:"page_size,omitempty" json:"page_size,omitempty"`
-	Status   *[]NotificationDeliveryStatusEnum `form:"status,omitempty" json:"status,omitempty"`
+	PageSize *PageSize `form:"page_size,omitempty" json:"page_size,omitempty"`
+
+	// Section Notification section, the part of the key before the dot. Several values match any of them.
+	//
+	Section *[]MyNotificationSectionEnum      `form:"section,omitempty" json:"section,omitempty"`
+	Status  *[]NotificationDeliveryStatusEnum `form:"status,omitempty" json:"status,omitempty"`
 
 	// Unseen Only notifications not yet opened (true), or only opened ones (false).
 	Unseen *bool `form:"unseen,omitempty" json:"unseen,omitempty"`
@@ -97811,8 +97885,12 @@ type NotificationDeliveriesListParams struct {
 	Page *Page `form:"page,omitempty" json:"page,omitempty"`
 
 	// PageSize Number of results to return per page.
-	PageSize *PageSize                         `form:"page_size,omitempty" json:"page_size,omitempty"`
-	Status   *[]NotificationDeliveryStatusEnum `form:"status,omitempty" json:"status,omitempty"`
+	PageSize *PageSize `form:"page_size,omitempty" json:"page_size,omitempty"`
+
+	// Section Notification section, the part of the key before the dot. Several values match any of them.
+	//
+	Section *[]MyNotificationSectionEnum      `form:"section,omitempty" json:"section,omitempty"`
+	Status  *[]NotificationDeliveryStatusEnum `form:"status,omitempty" json:"status,omitempty"`
 
 	// Unseen Only notifications not yet opened (true), or only opened ones (false).
 	Unseen   *bool               `form:"unseen,omitempty" json:"unseen,omitempty"`
@@ -97832,8 +97910,12 @@ type NotificationDeliveriesCountParams struct {
 	Page *Page `form:"page,omitempty" json:"page,omitempty"`
 
 	// PageSize Number of results to return per page.
-	PageSize *PageSize                         `form:"page_size,omitempty" json:"page_size,omitempty"`
-	Status   *[]NotificationDeliveryStatusEnum `form:"status,omitempty" json:"status,omitempty"`
+	PageSize *PageSize `form:"page_size,omitempty" json:"page_size,omitempty"`
+
+	// Section Notification section, the part of the key before the dot. Several values match any of them.
+	//
+	Section *[]MyNotificationSectionEnum      `form:"section,omitempty" json:"section,omitempty"`
+	Status  *[]NotificationDeliveryStatusEnum `form:"status,omitempty" json:"status,omitempty"`
 
 	// Unseen Only notifications not yet opened (true), or only opened ones (false).
 	Unseen   *bool               `form:"unseen,omitempty" json:"unseen,omitempty"`
@@ -383645,6 +383727,18 @@ func NewMyNotificationsListRequest(server string, params *MyNotificationsListPar
 
 		}
 
+		if params.Section != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "section", *params.Section, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.Status != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "status", *params.Status, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
@@ -383762,6 +383856,18 @@ func NewMyNotificationsCountRequest(server string, params *MyNotificationsCountP
 		if params.PageSize != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page_size", *params.PageSize, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Section != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "section", *params.Section, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -384058,6 +384164,18 @@ func NewNotificationDeliveriesListRequest(server string, params *NotificationDel
 
 		}
 
+		if params.Section != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "section", *params.Section, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.Status != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "status", *params.Status, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
@@ -384199,6 +384317,18 @@ func NewNotificationDeliveriesCountRequest(server string, params *NotificationDe
 		if params.PageSize != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page_size", *params.PageSize, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Section != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "section", *params.Section, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
