@@ -37834,6 +37834,12 @@ type CheckUniqueBackendIDResponse struct {
 
 // Checklist defines model for Checklist.
 type Checklist struct {
+	// AnsweredCompletionsCount How many completions of the checklist have answers; null when the user may not edit it. Once it is above zero, only staff may change its questions freely.
+	AnsweredCompletionsCount *int `json:"answered_completions_count,omitempty"`
+
+	// CanEdit Whether the user may change the checklist here; false for one they may only read, such as a form other calls use too.
+	CanEdit *bool `json:"can_edit,omitempty"`
+
 	// ChecklistType Type of compliance this checklist addresses
 	ChecklistType *ChecklistTypeEnum `json:"checklist_type,omitempty"`
 
@@ -67513,6 +67519,9 @@ type QuestionAdmin struct {
 
 	// GuidanceOperator Operator to use when comparing answer with guidance_answer_value
 	GuidanceOperator *QuestionAdmin_GuidanceOperator `json:"guidance_operator,omitempty"`
+
+	// HasAnswers Whether the question, or the repeating group holding it, has answers. Its answer type, limits and conditions then stay as they are, unless staff change them.
+	HasAnswers *bool `json:"has_answers,omitempty"`
 
 	// LikertAllowNa Allow respondents to choose 'N/A' as an answer for LIKERT type questions.
 	LikertAllowNa *bool `json:"likert_allow_na,omitempty"`
