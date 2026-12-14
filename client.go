@@ -75266,6 +75266,9 @@ type StartApplicationFormRequest struct {
 	// Replace Confirms replacing the form the call uses now. The replaced form is deleted when it was the call's own and nothing else uses it, and only detached otherwise.
 	Replace *bool `json:"replace,omitempty"`
 
+	// Replacing The form the user agreed to replace: the call's application form as the user saw it, null for none. Refused when the call uses another form by now. Left out, the form the call uses when the request arrives is replaced.
+	Replacing *openapi_types.UUID `json:"replacing,omitempty"`
+
 	// Source What the form starts from: a template (a form the call may use), the application form of another call, or nothing.
 	Source StartApplicationFormSourceEnum `json:"source"`
 }
@@ -75281,6 +75284,9 @@ type StartStepFormRequest struct {
 
 	// Replace Confirms replacing the form the step uses now. The replaced form is deleted when it was the call's own, nothing else uses it and it holds no answers, and only detached otherwise.
 	Replace *bool `json:"replace,omitempty"`
+
+	// Replacing The form the user agreed to replace: the step's form as the user saw it, null for none. Refused when the step uses another form by now. Left out, the form the step uses when the request arrives is replaced.
+	Replacing *openapi_types.UUID `json:"replacing,omitempty"`
 
 	// Source What the form starts from: a template (a step form the call may use), the form of a workflow step, or nothing.
 	Source StartStepFormSourceEnum `json:"source"`
@@ -159381,13 +159387,13 @@ type ClientInterface interface {
 	// ProposalProtectedCallsStartApplicationFormWithBody performs a POST /api/proposal-protected-calls/{uuid}/start_application_form/ (the `ProposalProtectedCallsStartApplicationForm` operationId) request,
 	// with any type of body and a specified content type.
 	//
-	// Give the call an application form of its own: a copy of a template, a copy of another call's application form, or a blank form. Questions, options, sections and conditions are copied; answers never are. A call that already has a form needs replace=true: the replaced form is deleted when it was the call's own and nothing else uses it, and only detached otherwise. A name another form the call can use has already gets the call's name appended. Refused once the call has proposals, or when its form changed since the request was checked.
+	// Give the call an application form of its own: a copy of a template, a copy of another call's application form, or a blank form. Questions, options, sections and conditions are copied; answers never are. A call that already has a form needs replace=true: the replaced form is deleted when it was the call's own and nothing else uses it, and only detached otherwise. A name another form the call can use has already gets the call's name appended. Refused once the call has proposals, when its form is not the one named in replacing, or when its form changed since the request was checked.
 	ProposalProtectedCallsStartApplicationFormWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ProposalProtectedCallsStartApplicationForm performs a POST /api/proposal-protected-calls/{uuid}/start_application_form/ (the `ProposalProtectedCallsStartApplicationForm` operationId) request.
 	// Takes a body of the `application/json` content type.
 	//
-	// Give the call an application form of its own: a copy of a template, a copy of another call's application form, or a blank form. Questions, options, sections and conditions are copied; answers never are. A call that already has a form needs replace=true: the replaced form is deleted when it was the call's own and nothing else uses it, and only detached otherwise. A name another form the call can use has already gets the call's name appended. Refused once the call has proposals, or when its form changed since the request was checked.
+	// Give the call an application form of its own: a copy of a template, a copy of another call's application form, or a blank form. Questions, options, sections and conditions are copied; answers never are. A call that already has a form needs replace=true: the replaced form is deleted when it was the call's own and nothing else uses it, and only detached otherwise. A name another form the call can use has already gets the call's name appended. Refused once the call has proposals, when its form is not the one named in replacing, or when its form changed since the request was checked.
 	ProposalProtectedCallsStartApplicationForm(ctx context.Context, uuid openapi_types.UUID, body ProposalProtectedCallsStartApplicationFormJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ProposalProtectedCallsStatsRetrieve performs a GET /api/proposal-protected-calls/{uuid}/stats/ (the `ProposalProtectedCallsStatsRetrieve` operationId) request.
@@ -159539,13 +159545,13 @@ type ClientInterface interface {
 	// ProposalProtectedCallsWorkflowStepsStartFormWithBody performs a POST /api/proposal-protected-calls/{uuid}/workflow_steps/{obj_uuid}/start_form/ (the `ProposalProtectedCallsWorkflowStepsStartForm` operationId) request,
 	// with any type of body and a specified content type.
 	//
-	// Give a workflow step a form of the call's own: a copy of a template, a copy of a step's form (of this call, the step itself included, or of another call the user may update), or a blank form. Questions, options, sections and conditions are copied; answers never are. A step that has a form needs replace=true: the replaced form is deleted when it was the call's own, nothing else uses it and it holds no answers, and only detached otherwise. Refused once proposals have reached the step, or when its form changed since the request was checked.
+	// Give a workflow step a form of the call's own: a copy of a template, a copy of a step's form (of this call, the step itself included, or of another call the user may update), or a blank form. Questions, options, sections and conditions are copied; answers never are. A step that has a form needs replace=true: the replaced form is deleted when it was the call's own, nothing else uses it and it holds no answers, and only detached otherwise. Refused once proposals have reached the step, when its form is not the one named in replacing, or when its form changed since the request was checked.
 	ProposalProtectedCallsWorkflowStepsStartFormWithBody(ctx context.Context, uuid string, objUuid string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ProposalProtectedCallsWorkflowStepsStartForm performs a POST /api/proposal-protected-calls/{uuid}/workflow_steps/{obj_uuid}/start_form/ (the `ProposalProtectedCallsWorkflowStepsStartForm` operationId) request.
 	// Takes a body of the `application/json` content type.
 	//
-	// Give a workflow step a form of the call's own: a copy of a template, a copy of a step's form (of this call, the step itself included, or of another call the user may update), or a blank form. Questions, options, sections and conditions are copied; answers never are. A step that has a form needs replace=true: the replaced form is deleted when it was the call's own, nothing else uses it and it holds no answers, and only detached otherwise. Refused once proposals have reached the step, or when its form changed since the request was checked.
+	// Give a workflow step a form of the call's own: a copy of a template, a copy of a step's form (of this call, the step itself included, or of another call the user may update), or a blank form. Questions, options, sections and conditions are copied; answers never are. A step that has a form needs replace=true: the replaced form is deleted when it was the call's own, nothing else uses it and it holds no answers, and only detached otherwise. Refused once proposals have reached the step, when its form is not the one named in replacing, or when its form changed since the request was checked.
 	ProposalProtectedCallsWorkflowStepsStartForm(ctx context.Context, uuid string, objUuid string, body ProposalProtectedCallsWorkflowStepsStartFormJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ProposalPublicCallsList performs a GET /api/proposal-public-calls/ (the `ProposalPublicCallsList` operationId) request.
@@ -222794,7 +222800,7 @@ func (c *Client) ProposalProtectedCallsSendInvitations(ctx context.Context, uuid
 // ProposalProtectedCallsStartApplicationFormWithBody performs a POST /api/proposal-protected-calls/{uuid}/start_application_form/ (the `ProposalProtectedCallsStartApplicationForm` operationId) request,
 // with any type of body and a specified content type.
 //
-// Give the call an application form of its own: a copy of a template, a copy of another call's application form, or a blank form. Questions, options, sections and conditions are copied; answers never are. A call that already has a form needs replace=true: the replaced form is deleted when it was the call's own and nothing else uses it, and only detached otherwise. A name another form the call can use has already gets the call's name appended. Refused once the call has proposals, or when its form changed since the request was checked.
+// Give the call an application form of its own: a copy of a template, a copy of another call's application form, or a blank form. Questions, options, sections and conditions are copied; answers never are. A call that already has a form needs replace=true: the replaced form is deleted when it was the call's own and nothing else uses it, and only detached otherwise. A name another form the call can use has already gets the call's name appended. Refused once the call has proposals, when its form is not the one named in replacing, or when its form changed since the request was checked.
 func (c *Client) ProposalProtectedCallsStartApplicationFormWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewProposalProtectedCallsStartApplicationFormRequestWithBody(c.Server, uuid, contentType, body)
 	if err != nil {
@@ -222810,7 +222816,7 @@ func (c *Client) ProposalProtectedCallsStartApplicationFormWithBody(ctx context.
 // ProposalProtectedCallsStartApplicationForm performs a POST /api/proposal-protected-calls/{uuid}/start_application_form/ (the `ProposalProtectedCallsStartApplicationForm` operationId) request.
 // Takes a body of the `application/json` content type.
 //
-// Give the call an application form of its own: a copy of a template, a copy of another call's application form, or a blank form. Questions, options, sections and conditions are copied; answers never are. A call that already has a form needs replace=true: the replaced form is deleted when it was the call's own and nothing else uses it, and only detached otherwise. A name another form the call can use has already gets the call's name appended. Refused once the call has proposals, or when its form changed since the request was checked.
+// Give the call an application form of its own: a copy of a template, a copy of another call's application form, or a blank form. Questions, options, sections and conditions are copied; answers never are. A call that already has a form needs replace=true: the replaced form is deleted when it was the call's own and nothing else uses it, and only detached otherwise. A name another form the call can use has already gets the call's name appended. Refused once the call has proposals, when its form is not the one named in replacing, or when its form changed since the request was checked.
 func (c *Client) ProposalProtectedCallsStartApplicationForm(ctx context.Context, uuid openapi_types.UUID, body ProposalProtectedCallsStartApplicationFormJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewProposalProtectedCallsStartApplicationFormRequest(c.Server, uuid, body)
 	if err != nil {
@@ -223212,7 +223218,7 @@ func (c *Client) ProposalProtectedCallsWorkflowStepsUpdate(ctx context.Context, 
 // ProposalProtectedCallsWorkflowStepsStartFormWithBody performs a POST /api/proposal-protected-calls/{uuid}/workflow_steps/{obj_uuid}/start_form/ (the `ProposalProtectedCallsWorkflowStepsStartForm` operationId) request,
 // with any type of body and a specified content type.
 //
-// Give a workflow step a form of the call's own: a copy of a template, a copy of a step's form (of this call, the step itself included, or of another call the user may update), or a blank form. Questions, options, sections and conditions are copied; answers never are. A step that has a form needs replace=true: the replaced form is deleted when it was the call's own, nothing else uses it and it holds no answers, and only detached otherwise. Refused once proposals have reached the step, or when its form changed since the request was checked.
+// Give a workflow step a form of the call's own: a copy of a template, a copy of a step's form (of this call, the step itself included, or of another call the user may update), or a blank form. Questions, options, sections and conditions are copied; answers never are. A step that has a form needs replace=true: the replaced form is deleted when it was the call's own, nothing else uses it and it holds no answers, and only detached otherwise. Refused once proposals have reached the step, when its form is not the one named in replacing, or when its form changed since the request was checked.
 func (c *Client) ProposalProtectedCallsWorkflowStepsStartFormWithBody(ctx context.Context, uuid string, objUuid string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewProposalProtectedCallsWorkflowStepsStartFormRequestWithBody(c.Server, uuid, objUuid, contentType, body)
 	if err != nil {
@@ -223228,7 +223234,7 @@ func (c *Client) ProposalProtectedCallsWorkflowStepsStartFormWithBody(ctx contex
 // ProposalProtectedCallsWorkflowStepsStartForm performs a POST /api/proposal-protected-calls/{uuid}/workflow_steps/{obj_uuid}/start_form/ (the `ProposalProtectedCallsWorkflowStepsStartForm` operationId) request.
 // Takes a body of the `application/json` content type.
 //
-// Give a workflow step a form of the call's own: a copy of a template, a copy of a step's form (of this call, the step itself included, or of another call the user may update), or a blank form. Questions, options, sections and conditions are copied; answers never are. A step that has a form needs replace=true: the replaced form is deleted when it was the call's own, nothing else uses it and it holds no answers, and only detached otherwise. Refused once proposals have reached the step, or when its form changed since the request was checked.
+// Give a workflow step a form of the call's own: a copy of a template, a copy of a step's form (of this call, the step itself included, or of another call the user may update), or a blank form. Questions, options, sections and conditions are copied; answers never are. A step that has a form needs replace=true: the replaced form is deleted when it was the call's own, nothing else uses it and it holds no answers, and only detached otherwise. Refused once proposals have reached the step, when its form is not the one named in replacing, or when its form changed since the request was checked.
 func (c *Client) ProposalProtectedCallsWorkflowStepsStartForm(ctx context.Context, uuid string, objUuid string, body ProposalProtectedCallsWorkflowStepsStartFormJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewProposalProtectedCallsWorkflowStepsStartFormRequest(c.Server, uuid, objUuid, body)
 	if err != nil {
@@ -529521,7 +529527,7 @@ type ClientWithResponsesInterface interface {
 	// ProposalProtectedCallsStartApplicationFormWithBodyWithResponse performs a POST /api/proposal-protected-calls/{uuid}/start_application_form/ (the `ProposalProtectedCallsStartApplicationForm` operationId) request,
 	// with any type of body and a specified content type.
 	//
-	// Give the call an application form of its own: a copy of a template, a copy of another call's application form, or a blank form. Questions, options, sections and conditions are copied; answers never are. A call that already has a form needs replace=true: the replaced form is deleted when it was the call's own and nothing else uses it, and only detached otherwise. A name another form the call can use has already gets the call's name appended. Refused once the call has proposals, or when its form changed since the request was checked.
+	// Give the call an application form of its own: a copy of a template, a copy of another call's application form, or a blank form. Questions, options, sections and conditions are copied; answers never are. A call that already has a form needs replace=true: the replaced form is deleted when it was the call's own and nothing else uses it, and only detached otherwise. A name another form the call can use has already gets the call's name appended. Refused once the call has proposals, when its form is not the one named in replacing, or when its form changed since the request was checked.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	ProposalProtectedCallsStartApplicationFormWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsStartApplicationFormResponse, error)
@@ -529529,7 +529535,7 @@ type ClientWithResponsesInterface interface {
 	// ProposalProtectedCallsStartApplicationFormWithResponse performs a POST /api/proposal-protected-calls/{uuid}/start_application_form/ (the `ProposalProtectedCallsStartApplicationForm` operationId) request.
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
-	// Give the call an application form of its own: a copy of a template, a copy of another call's application form, or a blank form. Questions, options, sections and conditions are copied; answers never are. A call that already has a form needs replace=true: the replaced form is deleted when it was the call's own and nothing else uses it, and only detached otherwise. A name another form the call can use has already gets the call's name appended. Refused once the call has proposals, or when its form changed since the request was checked.
+	// Give the call an application form of its own: a copy of a template, a copy of another call's application form, or a blank form. Questions, options, sections and conditions are copied; answers never are. A call that already has a form needs replace=true: the replaced form is deleted when it was the call's own and nothing else uses it, and only detached otherwise. A name another form the call can use has already gets the call's name appended. Refused once the call has proposals, when its form is not the one named in replacing, or when its form changed since the request was checked.
 	ProposalProtectedCallsStartApplicationFormWithResponse(ctx context.Context, uuid openapi_types.UUID, body ProposalProtectedCallsStartApplicationFormJSONRequestBody, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsStartApplicationFormResponse, error)
 
 	// ProposalProtectedCallsStatsRetrieveWithResponse performs a GET /api/proposal-protected-calls/{uuid}/stats/ (the `ProposalProtectedCallsStatsRetrieve` operationId) request.
@@ -529715,7 +529721,7 @@ type ClientWithResponsesInterface interface {
 	// ProposalProtectedCallsWorkflowStepsStartFormWithBodyWithResponse performs a POST /api/proposal-protected-calls/{uuid}/workflow_steps/{obj_uuid}/start_form/ (the `ProposalProtectedCallsWorkflowStepsStartForm` operationId) request,
 	// with any type of body and a specified content type.
 	//
-	// Give a workflow step a form of the call's own: a copy of a template, a copy of a step's form (of this call, the step itself included, or of another call the user may update), or a blank form. Questions, options, sections and conditions are copied; answers never are. A step that has a form needs replace=true: the replaced form is deleted when it was the call's own, nothing else uses it and it holds no answers, and only detached otherwise. Refused once proposals have reached the step, or when its form changed since the request was checked.
+	// Give a workflow step a form of the call's own: a copy of a template, a copy of a step's form (of this call, the step itself included, or of another call the user may update), or a blank form. Questions, options, sections and conditions are copied; answers never are. A step that has a form needs replace=true: the replaced form is deleted when it was the call's own, nothing else uses it and it holds no answers, and only detached otherwise. Refused once proposals have reached the step, when its form is not the one named in replacing, or when its form changed since the request was checked.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	ProposalProtectedCallsWorkflowStepsStartFormWithBodyWithResponse(ctx context.Context, uuid string, objUuid string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsWorkflowStepsStartFormResponse, error)
@@ -529723,7 +529729,7 @@ type ClientWithResponsesInterface interface {
 	// ProposalProtectedCallsWorkflowStepsStartFormWithResponse performs a POST /api/proposal-protected-calls/{uuid}/workflow_steps/{obj_uuid}/start_form/ (the `ProposalProtectedCallsWorkflowStepsStartForm` operationId) request.
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
-	// Give a workflow step a form of the call's own: a copy of a template, a copy of a step's form (of this call, the step itself included, or of another call the user may update), or a blank form. Questions, options, sections and conditions are copied; answers never are. A step that has a form needs replace=true: the replaced form is deleted when it was the call's own, nothing else uses it and it holds no answers, and only detached otherwise. Refused once proposals have reached the step, or when its form changed since the request was checked.
+	// Give a workflow step a form of the call's own: a copy of a template, a copy of a step's form (of this call, the step itself included, or of another call the user may update), or a blank form. Questions, options, sections and conditions are copied; answers never are. A step that has a form needs replace=true: the replaced form is deleted when it was the call's own, nothing else uses it and it holds no answers, and only detached otherwise. Refused once proposals have reached the step, when its form is not the one named in replacing, or when its form changed since the request was checked.
 	ProposalProtectedCallsWorkflowStepsStartFormWithResponse(ctx context.Context, uuid string, objUuid string, body ProposalProtectedCallsWorkflowStepsStartFormJSONRequestBody, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsWorkflowStepsStartFormResponse, error)
 
 	// ProposalPublicCallsListWithResponse performs a GET /api/proposal-public-calls/ (the `ProposalPublicCallsList` operationId) request.
@@ -719591,7 +719597,7 @@ func (c *ClientWithResponses) ProposalProtectedCallsSendInvitationsWithResponse(
 // ProposalProtectedCallsStartApplicationFormWithBodyWithResponse performs a POST /api/proposal-protected-calls/{uuid}/start_application_form/ (the `ProposalProtectedCallsStartApplicationForm` operationId) request,
 // with any type of body and a specified content type.
 //
-// Give the call an application form of its own: a copy of a template, a copy of another call's application form, or a blank form. Questions, options, sections and conditions are copied; answers never are. A call that already has a form needs replace=true: the replaced form is deleted when it was the call's own and nothing else uses it, and only detached otherwise. A name another form the call can use has already gets the call's name appended. Refused once the call has proposals, or when its form changed since the request was checked.
+// Give the call an application form of its own: a copy of a template, a copy of another call's application form, or a blank form. Questions, options, sections and conditions are copied; answers never are. A call that already has a form needs replace=true: the replaced form is deleted when it was the call's own and nothing else uses it, and only detached otherwise. A name another form the call can use has already gets the call's name appended. Refused once the call has proposals, when its form is not the one named in replacing, or when its form changed since the request was checked.
 //
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) ProposalProtectedCallsStartApplicationFormWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsStartApplicationFormResponse, error) {
@@ -719605,7 +719611,7 @@ func (c *ClientWithResponses) ProposalProtectedCallsStartApplicationFormWithBody
 // ProposalProtectedCallsStartApplicationFormWithResponse performs a POST /api/proposal-protected-calls/{uuid}/start_application_form/ (the `ProposalProtectedCallsStartApplicationForm` operationId) request.
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
-// Give the call an application form of its own: a copy of a template, a copy of another call's application form, or a blank form. Questions, options, sections and conditions are copied; answers never are. A call that already has a form needs replace=true: the replaced form is deleted when it was the call's own and nothing else uses it, and only detached otherwise. A name another form the call can use has already gets the call's name appended. Refused once the call has proposals, or when its form changed since the request was checked.
+// Give the call an application form of its own: a copy of a template, a copy of another call's application form, or a blank form. Questions, options, sections and conditions are copied; answers never are. A call that already has a form needs replace=true: the replaced form is deleted when it was the call's own and nothing else uses it, and only detached otherwise. A name another form the call can use has already gets the call's name appended. Refused once the call has proposals, when its form is not the one named in replacing, or when its form changed since the request was checked.
 func (c *ClientWithResponses) ProposalProtectedCallsStartApplicationFormWithResponse(ctx context.Context, uuid openapi_types.UUID, body ProposalProtectedCallsStartApplicationFormJSONRequestBody, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsStartApplicationFormResponse, error) {
 	rsp, err := c.ProposalProtectedCallsStartApplicationForm(ctx, uuid, body, reqEditors...)
 	if err != nil {
@@ -719941,7 +719947,7 @@ func (c *ClientWithResponses) ProposalProtectedCallsWorkflowStepsUpdateWithRespo
 // ProposalProtectedCallsWorkflowStepsStartFormWithBodyWithResponse performs a POST /api/proposal-protected-calls/{uuid}/workflow_steps/{obj_uuid}/start_form/ (the `ProposalProtectedCallsWorkflowStepsStartForm` operationId) request,
 // with any type of body and a specified content type.
 //
-// Give a workflow step a form of the call's own: a copy of a template, a copy of a step's form (of this call, the step itself included, or of another call the user may update), or a blank form. Questions, options, sections and conditions are copied; answers never are. A step that has a form needs replace=true: the replaced form is deleted when it was the call's own, nothing else uses it and it holds no answers, and only detached otherwise. Refused once proposals have reached the step, or when its form changed since the request was checked.
+// Give a workflow step a form of the call's own: a copy of a template, a copy of a step's form (of this call, the step itself included, or of another call the user may update), or a blank form. Questions, options, sections and conditions are copied; answers never are. A step that has a form needs replace=true: the replaced form is deleted when it was the call's own, nothing else uses it and it holds no answers, and only detached otherwise. Refused once proposals have reached the step, when its form is not the one named in replacing, or when its form changed since the request was checked.
 //
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) ProposalProtectedCallsWorkflowStepsStartFormWithBodyWithResponse(ctx context.Context, uuid string, objUuid string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsWorkflowStepsStartFormResponse, error) {
@@ -719955,7 +719961,7 @@ func (c *ClientWithResponses) ProposalProtectedCallsWorkflowStepsStartFormWithBo
 // ProposalProtectedCallsWorkflowStepsStartFormWithResponse performs a POST /api/proposal-protected-calls/{uuid}/workflow_steps/{obj_uuid}/start_form/ (the `ProposalProtectedCallsWorkflowStepsStartForm` operationId) request.
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
-// Give a workflow step a form of the call's own: a copy of a template, a copy of a step's form (of this call, the step itself included, or of another call the user may update), or a blank form. Questions, options, sections and conditions are copied; answers never are. A step that has a form needs replace=true: the replaced form is deleted when it was the call's own, nothing else uses it and it holds no answers, and only detached otherwise. Refused once proposals have reached the step, or when its form changed since the request was checked.
+// Give a workflow step a form of the call's own: a copy of a template, a copy of a step's form (of this call, the step itself included, or of another call the user may update), or a blank form. Questions, options, sections and conditions are copied; answers never are. A step that has a form needs replace=true: the replaced form is deleted when it was the call's own, nothing else uses it and it holds no answers, and only detached otherwise. Refused once proposals have reached the step, when its form is not the one named in replacing, or when its form changed since the request was checked.
 func (c *ClientWithResponses) ProposalProtectedCallsWorkflowStepsStartFormWithResponse(ctx context.Context, uuid string, objUuid string, body ProposalProtectedCallsWorkflowStepsStartFormJSONRequestBody, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsWorkflowStepsStartFormResponse, error) {
 	rsp, err := c.ProposalProtectedCallsWorkflowStepsStartForm(ctx, uuid, objUuid, body, reqEditors...)
 	if err != nil {
