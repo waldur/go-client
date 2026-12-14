@@ -78635,9 +78635,21 @@ type WorkflowCheckFinding struct {
 	Code string `json:"code"`
 
 	// Field The setting that fixes it: a step field, or a call-level section such as rounds, offerings or panels.
-	Field    *string               `json:"field"`
-	Message  string                `json:"message"`
-	Severity WorkflowCheckSeverity `json:"severity"`
+	Field *string `json:"field"`
+
+	// Form Name of the form; null unless about a form.
+	Form *string `json:"form"`
+
+	// FormUuid UUID of the form; null unless about a form of a call.
+	FormUuid *string `json:"form_uuid"`
+	Message  string  `json:"message"`
+
+	// Question Text of the question; null unless about one question.
+	Question *string `json:"question"`
+
+	// QuestionUuid UUID of the question; null unless about one question of a call's form. A template's forms have no question UUIDs.
+	QuestionUuid *string               `json:"question_uuid"`
+	Severity     WorkflowCheckSeverity `json:"severity"`
 
 	// Step Key of the step; null for the call.
 	Step     *string `json:"step"`
@@ -138819,7 +138831,7 @@ type ClientInterface interface {
 
 	// CallTemplatesWorkflowCheckRetrieve Check the template's workflow
 	//
-	// Errors, warnings and notes on the template's workflow, each with the setting that fixes it. Only the rules that read the document run: a template has no rounds, offerings or people.
+	// Errors, warnings and notes on the template's workflow, each with the setting that fixes it. Only the rules that read the document run: a template has no rounds, offerings or people. The step forms it carries are checked; its application form, a form of the portal, is not.
 	//
 	// Corresponds with GET /api/call-templates/{uuid}/workflow-check/ (the `CallTemplatesWorkflowCheckRetrieve` operationId).
 	CallTemplatesWorkflowCheckRetrieve(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -159408,7 +159420,7 @@ type ClientInterface interface {
 
 	// ProposalProtectedCallsWorkflowCheckRetrieve Check the call's workflow
 	//
-	// Errors, warnings and notes on the call's workflow, each with the setting that fixes it. Errors stop the call's activation; warnings do not. For those who configure the call, staff and support.
+	// Errors, warnings and notes on the call's workflow, each with the setting that fixes it. Errors stop the call's activation; warnings do not. The call's forms are checked when it owns them and no other call uses them. For those who configure the call, staff and support.
 	//
 	// Corresponds with GET /api/proposal-protected-calls/{uuid}/workflow-check/ (the `ProposalProtectedCallsWorkflowCheckRetrieve` operationId).
 	ProposalProtectedCallsWorkflowCheckRetrieve(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -170331,7 +170343,7 @@ func (c *Client) CallTemplatesUpdate(ctx context.Context, uuid openapi_types.UUI
 
 // CallTemplatesWorkflowCheckRetrieve Check the template's workflow
 //
-// Errors, warnings and notes on the template's workflow, each with the setting that fixes it. Only the rules that read the document run: a template has no rounds, offerings or people.
+// Errors, warnings and notes on the template's workflow, each with the setting that fixes it. Only the rules that read the document run: a template has no rounds, offerings or people. The step forms it carries are checked; its application form, a form of the portal, is not.
 //
 // Corresponds with GET /api/call-templates/{uuid}/workflow-check/ (the `CallTemplatesWorkflowCheckRetrieve` operationId).
 func (c *Client) CallTemplatesWorkflowCheckRetrieve(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -222881,7 +222893,7 @@ func (c *Client) ProposalProtectedCallsUpdateUser(ctx context.Context, uuid open
 
 // ProposalProtectedCallsWorkflowCheckRetrieve Check the call's workflow
 //
-// Errors, warnings and notes on the call's workflow, each with the setting that fixes it. Errors stop the call's activation; warnings do not. For those who configure the call, staff and support.
+// Errors, warnings and notes on the call's workflow, each with the setting that fixes it. Errors stop the call's activation; warnings do not. The call's forms are checked when it owns them and no other call uses them. For those who configure the call, staff and support.
 //
 // Corresponds with GET /api/proposal-protected-calls/{uuid}/workflow-check/ (the `ProposalProtectedCallsWorkflowCheckRetrieve` operationId).
 func (c *Client) ProposalProtectedCallsWorkflowCheckRetrieve(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -505091,7 +505103,7 @@ type ClientWithResponsesInterface interface {
 
 	// CallTemplatesWorkflowCheckRetrieveWithResponse Check the template's workflow
 	//
-	// Errors, warnings and notes on the template's workflow, each with the setting that fixes it. Only the rules that read the document run: a template has no rounds, offerings or people.
+	// Errors, warnings and notes on the template's workflow, each with the setting that fixes it. Only the rules that read the document run: a template has no rounds, offerings or people. The step forms it carries are checked; its application form, a form of the portal, is not.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -529554,7 +529566,7 @@ type ClientWithResponsesInterface interface {
 
 	// ProposalProtectedCallsWorkflowCheckRetrieveWithResponse Check the call's workflow
 	//
-	// Errors, warnings and notes on the call's workflow, each with the setting that fixes it. Errors stop the call's activation; warnings do not. For those who configure the call, staff and support.
+	// Errors, warnings and notes on the call's workflow, each with the setting that fixes it. Errors stop the call's activation; warnings do not. The call's forms are checked when it owns them and no other call uses them. For those who configure the call, staff and support.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -676024,7 +676036,7 @@ func (c *ClientWithResponses) CallTemplatesUpdateWithResponse(ctx context.Contex
 
 // CallTemplatesWorkflowCheckRetrieveWithResponse Check the template's workflow
 //
-// Errors, warnings and notes on the template's workflow, each with the setting that fixes it. Only the rules that read the document run: a template has no rounds, offerings or people.
+// Errors, warnings and notes on the template's workflow, each with the setting that fixes it. Only the rules that read the document run: a template has no rounds, offerings or people. The step forms it carries are checked; its application form, a form of the portal, is not.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -719660,7 +719672,7 @@ func (c *ClientWithResponses) ProposalProtectedCallsUpdateUserWithResponse(ctx c
 
 // ProposalProtectedCallsWorkflowCheckRetrieveWithResponse Check the call's workflow
 //
-// Errors, warnings and notes on the call's workflow, each with the setting that fixes it. Errors stop the call's activation; warnings do not. For those who configure the call, staff and support.
+// Errors, warnings and notes on the call's workflow, each with the setting that fixes it. Errors stop the call's activation; warnings do not. The call's forms are checked when it owns them and no other call uses them. For those who configure the call, staff and support.
 //
 // Returns a wrapper object for the known response body format(s).
 //
