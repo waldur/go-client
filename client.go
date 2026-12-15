@@ -1333,6 +1333,42 @@ func (e AutoApprovedByRuleScopeEnum) Valid() bool {
 	}
 }
 
+// Defines values for AutofillSourceEnum.
+const (
+	AutofillSourceEnumEmail        AutofillSourceEnum = "email"
+	AutofillSourceEnumFirstName    AutofillSourceEnum = "first_name"
+	AutofillSourceEnumFullName     AutofillSourceEnum = "full_name"
+	AutofillSourceEnumJobTitle     AutofillSourceEnum = "job_title"
+	AutofillSourceEnumLastName     AutofillSourceEnum = "last_name"
+	AutofillSourceEnumOrcid        AutofillSourceEnum = "orcid"
+	AutofillSourceEnumOrganization AutofillSourceEnum = "organization"
+	AutofillSourceEnumPhoneNumber  AutofillSourceEnum = "phone_number"
+)
+
+// Valid indicates whether the value is a known member of the AutofillSourceEnum enum.
+func (e AutofillSourceEnum) Valid() bool {
+	switch e {
+	case AutofillSourceEnumEmail:
+		return true
+	case AutofillSourceEnumFirstName:
+		return true
+	case AutofillSourceEnumFullName:
+		return true
+	case AutofillSourceEnumJobTitle:
+		return true
+	case AutofillSourceEnumLastName:
+		return true
+	case AutofillSourceEnumOrcid:
+		return true
+	case AutofillSourceEnumOrganization:
+		return true
+	case AutofillSourceEnumPhoneNumber:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for AutomaticDecisionGuardEnum.
 const (
 	EarlierStep        AutomaticDecisionGuardEnum = "earlier_step"
@@ -11049,16 +11085,16 @@ func (e ImpactLevelEnum) Valid() bool {
 
 // Defines values for ImportPublicationsSourceEnum.
 const (
-	Doi   ImportPublicationsSourceEnum = "doi"
-	Orcid ImportPublicationsSourceEnum = "orcid"
+	ImportPublicationsSourceEnumDoi   ImportPublicationsSourceEnum = "doi"
+	ImportPublicationsSourceEnumOrcid ImportPublicationsSourceEnum = "orcid"
 )
 
 // Valid indicates whether the value is a known member of the ImportPublicationsSourceEnum enum.
 func (e ImportPublicationsSourceEnum) Valid() bool {
 	switch e {
-	case Doi:
+	case ImportPublicationsSourceEnumDoi:
 		return true
-	case Orcid:
+	case ImportPublicationsSourceEnumOrcid:
 		return true
 	default:
 		return false
@@ -32958,6 +32994,7 @@ type Answer struct {
 	Created             *time.Time              `json:"created,omitempty"`
 	Modified            *time.Time              `json:"modified,omitempty"`
 	QuestionDescription *string                 `json:"question_description,omitempty"`
+	QuestionExportAlias *string                 `json:"question_export_alias,omitempty"`
 	QuestionRequired    *bool                   `json:"question_required,omitempty"`
 	QuestionType        *string                 `json:"question_type,omitempty"`
 
@@ -34219,6 +34256,9 @@ type AuthorizedViaEnum string
 
 // AutoApprovedByRuleScopeEnum defines model for AutoApprovedByRuleScopeEnum.
 type AutoApprovedByRuleScopeEnum string
+
+// AutofillSourceEnum defines model for AutofillSourceEnum.
+type AutofillSourceEnum string
 
 // AutomaticDecisionGuardEnum defines model for AutomaticDecisionGuardEnum.
 type AutomaticDecisionGuardEnum string
@@ -61940,8 +61980,11 @@ type PatchedQuestionAdminRequest struct {
 	AlwaysRequiresReview *bool `json:"always_requires_review,omitempty"`
 
 	// AlwaysShowGuidance Show user guidance always, regardless of answer. If False, guidance is conditional on answer matching guidance_answer_value with guidance_operator
-	AlwaysShowGuidance *bool   `json:"always_show_guidance,omitempty"`
-	Checklist          *string `json:"checklist,omitempty"`
+	AlwaysShowGuidance *bool `json:"always_show_guidance,omitempty"`
+
+	// AutofillSource Profile field of the user filling in the form that is suggested as the answer while the question has none.
+	AutofillSource *PatchedQuestionAdminRequest_AutofillSource `json:"autofill_source,omitempty"`
+	Checklist      *string                                     `json:"checklist,omitempty"`
 
 	// ColumnTotals Limits on the sum of a number column of a REPEATING_GROUP.
 	ColumnTotals *[]ColumnTotalRequest `json:"column_totals,omitempty"`
@@ -61949,6 +61992,9 @@ type PatchedQuestionAdminRequest struct {
 	// DependencyLogicOperator Defines how multiple dependencies are evaluated. AND: All dependencies must be satisfied. OR: At least one dependency must be satisfied.
 	DependencyLogicOperator *DependencyLogicOperatorEnum `json:"dependency_logic_operator,omitempty"`
 	Description             *string                      `json:"description,omitempty"`
+
+	// ExportAlias Column header of the question's answers in exports, in place of its text. Unique within the checklist.
+	ExportAlias *string `json:"export_alias,omitempty"`
 
 	// GuidanceAnswerValue Answer value that triggers display of user guidance.
 	GuidanceAnswerValue *map[string]interface{} `json:"guidance_answer_value,omitempty"`
@@ -62022,6 +62068,11 @@ type PatchedQuestionAdminRequest struct {
 
 	// UserGuidance Additional guidance text visible to users when answering and reviewing
 	UserGuidance *string `json:"user_guidance,omitempty"`
+}
+
+// PatchedQuestionAdminRequest_AutofillSource Profile field of the user filling in the form that is suggested as the answer while the question has none.
+type PatchedQuestionAdminRequest_AutofillSource struct {
+	union json.RawMessage
 }
 
 // PatchedQuestionAdminRequest_GuidanceOperator Operator to use when comparing answer with guidance_answer_value
@@ -67712,12 +67763,18 @@ type Question struct {
 	// AlwaysShowGuidance Show user guidance always, regardless of answer. If False, guidance is conditional on answer matching guidance_answer_value with guidance_operator
 	AlwaysShowGuidance *bool `json:"always_show_guidance,omitempty"`
 
+	// AutofillSource Profile field of the user filling in the form that is suggested as the answer while the question has none.
+	AutofillSource *Question_AutofillSource `json:"autofill_source,omitempty"`
+
 	// ColumnTotals Limits on the sum of a number column of a REPEATING_GROUP.
 	ColumnTotals *[]ColumnTotal `json:"column_totals,omitempty"`
 
 	// DependencyLogicOperator Defines how multiple dependencies are evaluated. AND: All dependencies must be satisfied. OR: At least one dependency must be satisfied.
 	DependencyLogicOperator *DependencyLogicOperatorEnum `json:"dependency_logic_operator,omitempty"`
 	Description             *string                      `json:"description,omitempty"`
+
+	// ExportAlias Column header of the question's answers in exports, in place of its text. Unique within the checklist.
+	ExportAlias *string `json:"export_alias,omitempty"`
 
 	// GuidanceAnswerValue Answer value that triggers display of user guidance.
 	GuidanceAnswerValue *map[string]interface{} `json:"guidance_answer_value,omitempty"`
@@ -67795,6 +67852,11 @@ type Question struct {
 	Uuid         *openapi_types.UUID `json:"uuid,omitempty"`
 }
 
+// Question_AutofillSource Profile field of the user filling in the form that is suggested as the answer while the question has none.
+type Question_AutofillSource struct {
+	union json.RawMessage
+}
+
 // Question_GuidanceOperator Operator to use when comparing answer with guidance_answer_value
 type Question_GuidanceOperator struct {
 	union json.RawMessage
@@ -67824,11 +67886,14 @@ type QuestionAdmin struct {
 	AlwaysRequiresReview *bool `json:"always_requires_review,omitempty"`
 
 	// AlwaysShowGuidance Show user guidance always, regardless of answer. If False, guidance is conditional on answer matching guidance_answer_value with guidance_operator
-	AlwaysShowGuidance *bool               `json:"always_show_guidance,omitempty"`
-	Checklist          string              `json:"checklist"`
-	ChecklistName      *string             `json:"checklist_name,omitempty"`
-	ChecklistType      *string             `json:"checklist_type,omitempty"`
-	ChecklistUuid      *openapi_types.UUID `json:"checklist_uuid,omitempty"`
+	AlwaysShowGuidance *bool `json:"always_show_guidance,omitempty"`
+
+	// AutofillSource Profile field of the user filling in the form that is suggested as the answer while the question has none.
+	AutofillSource *QuestionAdmin_AutofillSource `json:"autofill_source,omitempty"`
+	Checklist      string                        `json:"checklist"`
+	ChecklistName  *string                       `json:"checklist_name,omitempty"`
+	ChecklistType  *string                       `json:"checklist_type,omitempty"`
+	ChecklistUuid  *openapi_types.UUID           `json:"checklist_uuid,omitempty"`
 
 	// ColumnTotals Limits on the sum of a number column of a REPEATING_GROUP.
 	ColumnTotals *[]ColumnTotal `json:"column_totals,omitempty"`
@@ -67836,6 +67901,9 @@ type QuestionAdmin struct {
 	// DependencyLogicOperator Defines how multiple dependencies are evaluated. AND: All dependencies must be satisfied. OR: At least one dependency must be satisfied.
 	DependencyLogicOperator *DependencyLogicOperatorEnum `json:"dependency_logic_operator,omitempty"`
 	Description             *string                      `json:"description,omitempty"`
+
+	// ExportAlias Column header of the question's answers in exports, in place of its text. Unique within the checklist.
+	ExportAlias *string `json:"export_alias,omitempty"`
 
 	// GuidanceAnswerValue Answer value that triggers display of user guidance.
 	GuidanceAnswerValue *map[string]interface{} `json:"guidance_answer_value,omitempty"`
@@ -67917,6 +67985,11 @@ type QuestionAdmin struct {
 	Uuid         *openapi_types.UUID `json:"uuid,omitempty"`
 }
 
+// QuestionAdmin_AutofillSource Profile field of the user filling in the form that is suggested as the answer while the question has none.
+type QuestionAdmin_AutofillSource struct {
+	union json.RawMessage
+}
+
 // QuestionAdmin_GuidanceOperator Operator to use when comparing answer with guidance_answer_value
 type QuestionAdmin_GuidanceOperator struct {
 	union json.RawMessage
@@ -67946,8 +68019,11 @@ type QuestionAdminRequest struct {
 	AlwaysRequiresReview *bool `json:"always_requires_review,omitempty"`
 
 	// AlwaysShowGuidance Show user guidance always, regardless of answer. If False, guidance is conditional on answer matching guidance_answer_value with guidance_operator
-	AlwaysShowGuidance *bool  `json:"always_show_guidance,omitempty"`
-	Checklist          string `json:"checklist"`
+	AlwaysShowGuidance *bool `json:"always_show_guidance,omitempty"`
+
+	// AutofillSource Profile field of the user filling in the form that is suggested as the answer while the question has none.
+	AutofillSource *QuestionAdminRequest_AutofillSource `json:"autofill_source,omitempty"`
+	Checklist      string                               `json:"checklist"`
 
 	// ColumnTotals Limits on the sum of a number column of a REPEATING_GROUP.
 	ColumnTotals *[]ColumnTotalRequest `json:"column_totals,omitempty"`
@@ -67955,6 +68031,9 @@ type QuestionAdminRequest struct {
 	// DependencyLogicOperator Defines how multiple dependencies are evaluated. AND: All dependencies must be satisfied. OR: At least one dependency must be satisfied.
 	DependencyLogicOperator *DependencyLogicOperatorEnum `json:"dependency_logic_operator,omitempty"`
 	Description             *string                      `json:"description,omitempty"`
+
+	// ExportAlias Column header of the question's answers in exports, in place of its text. Unique within the checklist.
+	ExportAlias *string `json:"export_alias,omitempty"`
 
 	// GuidanceAnswerValue Answer value that triggers display of user guidance.
 	GuidanceAnswerValue *map[string]interface{} `json:"guidance_answer_value,omitempty"`
@@ -68028,6 +68107,11 @@ type QuestionAdminRequest struct {
 
 	// UserGuidance Additional guidance text visible to users when answering and reviewing
 	UserGuidance *string `json:"user_guidance,omitempty"`
+}
+
+// QuestionAdminRequest_AutofillSource Profile field of the user filling in the form that is suggested as the answer while the question has none.
+type QuestionAdminRequest_AutofillSource struct {
+	union json.RawMessage
 }
 
 // QuestionAdminRequest_GuidanceOperator Operator to use when comparing answer with guidance_answer_value
@@ -68152,6 +68236,12 @@ type QuestionWithAnswer struct {
 	// AllowedMimeTypes List of allowed MIME types (e.g., ['application/pdf', 'application/msword']). If empty, MIME type validation is not enforced. When both extensions and MIME types are specified, files must match both criteria for security.
 	AllowedMimeTypes *map[string]interface{} `json:"allowed_mime_types,omitempty"`
 
+	// AutofillSource Profile field of the user filling in the form that is suggested as the answer while the question has none.
+	AutofillSource *AutofillSourceEnum `json:"autofill_source,omitempty"`
+
+	// AutofillValue The requesting user's profile value the question's autofill source names, to suggest as the answer. Null when the question has no autofill source or an answer, or the value is empty.
+	AutofillValue *string `json:"autofill_value,omitempty"`
+
 	// Children The questions of a repeating group, one column each. Empty for any other question.
 	Children *[]RepeatingGroupChild `json:"children,omitempty"`
 
@@ -68160,6 +68250,9 @@ type QuestionWithAnswer struct {
 	DependenciesInfo *QuestionDependencyInfo `json:"dependencies_info,omitempty"`
 	Description      *string                 `json:"description,omitempty"`
 	ExistingAnswer   *Answer                 `json:"existing_answer,omitempty"`
+
+	// ExportAlias Column header of the question's answers in exports, in place of its text. Unique within the checklist.
+	ExportAlias *string `json:"export_alias,omitempty"`
 
 	// LikertAllowNa Allow respondents to choose 'N/A' as an answer for LIKERT type questions.
 	LikertAllowNa *bool `json:"likert_allow_na,omitempty"`
@@ -68240,6 +68333,12 @@ type QuestionWithAnswerReviewer struct {
 	// AlwaysRequiresReview This question always requires review regardless of answer
 	AlwaysRequiresReview *bool `json:"always_requires_review,omitempty"`
 
+	// AutofillSource Profile field of the user filling in the form that is suggested as the answer while the question has none.
+	AutofillSource *AutofillSourceEnum `json:"autofill_source,omitempty"`
+
+	// AutofillValue The requesting user's profile value the question's autofill source names, to suggest as the answer. Null when the question has no autofill source or an answer, or the value is empty.
+	AutofillValue *string `json:"autofill_value,omitempty"`
+
 	// Children The questions of a repeating group, one column each. Empty for any other question.
 	Children *[]RepeatingGroupChild `json:"children,omitempty"`
 
@@ -68248,6 +68347,9 @@ type QuestionWithAnswerReviewer struct {
 	DependenciesInfo *QuestionDependencyInfo `json:"dependencies_info,omitempty"`
 	Description      *string                 `json:"description,omitempty"`
 	ExistingAnswer   *Answer                 `json:"existing_answer,omitempty"`
+
+	// ExportAlias Column header of the question's answers in exports, in place of its text. Unique within the checklist.
+	ExportAlias *string `json:"export_alias,omitempty"`
 
 	// LikertAllowNa Allow respondents to choose 'N/A' as an answer for LIKERT type questions.
 	LikertAllowNa *bool `json:"likert_allow_na,omitempty"`
@@ -76493,6 +76595,7 @@ type TechnicalAssessmentAnswer struct {
 	AnswerData          map[string]interface{} `json:"answer_data"`
 	AnswerDisplay       *string                `json:"answer_display,omitempty"`
 	QuestionDescription string                 `json:"question_description"`
+	QuestionExportAlias string                 `json:"question_export_alias"`
 	QuestionType        string                 `json:"question_type"`
 	QuestionUuid        openapi_types.UUID     `json:"question_uuid"`
 }
@@ -130245,6 +130348,68 @@ func (t *PatchedProtectedRoundRequest_UndecidedAtRoundCompletion) UnmarshalJSON(
 	return err
 }
 
+// AsAutofillSourceEnum returns the union data inside the PatchedQuestionAdminRequest_AutofillSource as a AutofillSourceEnum
+func (t PatchedQuestionAdminRequest_AutofillSource) AsAutofillSourceEnum() (AutofillSourceEnum, error) {
+	var body AutofillSourceEnum
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromAutofillSourceEnum overwrites any union data inside the PatchedQuestionAdminRequest_AutofillSource as the provided AutofillSourceEnum
+func (t *PatchedQuestionAdminRequest_AutofillSource) FromAutofillSourceEnum(v AutofillSourceEnum) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeAutofillSourceEnum performs a merge with any union data inside the PatchedQuestionAdminRequest_AutofillSource, using the provided AutofillSourceEnum
+func (t *PatchedQuestionAdminRequest_AutofillSource) MergeAutofillSourceEnum(v AutofillSourceEnum) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsBlankEnum returns the union data inside the PatchedQuestionAdminRequest_AutofillSource as a BlankEnum
+func (t PatchedQuestionAdminRequest_AutofillSource) AsBlankEnum() (BlankEnum, error) {
+	var body BlankEnum
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromBlankEnum overwrites any union data inside the PatchedQuestionAdminRequest_AutofillSource as the provided BlankEnum
+func (t *PatchedQuestionAdminRequest_AutofillSource) FromBlankEnum(v BlankEnum) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeBlankEnum performs a merge with any union data inside the PatchedQuestionAdminRequest_AutofillSource, using the provided BlankEnum
+func (t *PatchedQuestionAdminRequest_AutofillSource) MergeBlankEnum(v BlankEnum) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PatchedQuestionAdminRequest_AutofillSource) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PatchedQuestionAdminRequest_AutofillSource) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
 // AsChecklistOperators returns the union data inside the PatchedQuestionAdminRequest_GuidanceOperator as a ChecklistOperators
 func (t PatchedQuestionAdminRequest_GuidanceOperator) AsChecklistOperators() (ChecklistOperators, error) {
 	var body ChecklistOperators
@@ -132717,6 +132882,68 @@ func (t *PublishRoundResultsResponse_UndecidedAtRoundCompletion) UnmarshalJSON(b
 	return err
 }
 
+// AsAutofillSourceEnum returns the union data inside the Question_AutofillSource as a AutofillSourceEnum
+func (t Question_AutofillSource) AsAutofillSourceEnum() (AutofillSourceEnum, error) {
+	var body AutofillSourceEnum
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromAutofillSourceEnum overwrites any union data inside the Question_AutofillSource as the provided AutofillSourceEnum
+func (t *Question_AutofillSource) FromAutofillSourceEnum(v AutofillSourceEnum) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeAutofillSourceEnum performs a merge with any union data inside the Question_AutofillSource, using the provided AutofillSourceEnum
+func (t *Question_AutofillSource) MergeAutofillSourceEnum(v AutofillSourceEnum) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsBlankEnum returns the union data inside the Question_AutofillSource as a BlankEnum
+func (t Question_AutofillSource) AsBlankEnum() (BlankEnum, error) {
+	var body BlankEnum
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromBlankEnum overwrites any union data inside the Question_AutofillSource as the provided BlankEnum
+func (t *Question_AutofillSource) FromBlankEnum(v BlankEnum) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeBlankEnum performs a merge with any union data inside the Question_AutofillSource, using the provided BlankEnum
+func (t *Question_AutofillSource) MergeBlankEnum(v BlankEnum) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t Question_AutofillSource) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *Question_AutofillSource) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
 // AsChecklistOperators returns the union data inside the Question_GuidanceOperator as a ChecklistOperators
 func (t Question_GuidanceOperator) AsChecklistOperators() (ChecklistOperators, error) {
 	var body ChecklistOperators
@@ -132965,6 +133192,68 @@ func (t *Question_RichTextToolbarLevel) UnmarshalJSON(b []byte) error {
 	return err
 }
 
+// AsAutofillSourceEnum returns the union data inside the QuestionAdmin_AutofillSource as a AutofillSourceEnum
+func (t QuestionAdmin_AutofillSource) AsAutofillSourceEnum() (AutofillSourceEnum, error) {
+	var body AutofillSourceEnum
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromAutofillSourceEnum overwrites any union data inside the QuestionAdmin_AutofillSource as the provided AutofillSourceEnum
+func (t *QuestionAdmin_AutofillSource) FromAutofillSourceEnum(v AutofillSourceEnum) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeAutofillSourceEnum performs a merge with any union data inside the QuestionAdmin_AutofillSource, using the provided AutofillSourceEnum
+func (t *QuestionAdmin_AutofillSource) MergeAutofillSourceEnum(v AutofillSourceEnum) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsBlankEnum returns the union data inside the QuestionAdmin_AutofillSource as a BlankEnum
+func (t QuestionAdmin_AutofillSource) AsBlankEnum() (BlankEnum, error) {
+	var body BlankEnum
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromBlankEnum overwrites any union data inside the QuestionAdmin_AutofillSource as the provided BlankEnum
+func (t *QuestionAdmin_AutofillSource) FromBlankEnum(v BlankEnum) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeBlankEnum performs a merge with any union data inside the QuestionAdmin_AutofillSource, using the provided BlankEnum
+func (t *QuestionAdmin_AutofillSource) MergeBlankEnum(v BlankEnum) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t QuestionAdmin_AutofillSource) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *QuestionAdmin_AutofillSource) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
 // AsChecklistOperators returns the union data inside the QuestionAdmin_GuidanceOperator as a ChecklistOperators
 func (t QuestionAdmin_GuidanceOperator) AsChecklistOperators() (ChecklistOperators, error) {
 	var body ChecklistOperators
@@ -133209,6 +133498,68 @@ func (t QuestionAdmin_RichTextToolbarLevel) MarshalJSON() ([]byte, error) {
 }
 
 func (t *QuestionAdmin_RichTextToolbarLevel) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsAutofillSourceEnum returns the union data inside the QuestionAdminRequest_AutofillSource as a AutofillSourceEnum
+func (t QuestionAdminRequest_AutofillSource) AsAutofillSourceEnum() (AutofillSourceEnum, error) {
+	var body AutofillSourceEnum
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromAutofillSourceEnum overwrites any union data inside the QuestionAdminRequest_AutofillSource as the provided AutofillSourceEnum
+func (t *QuestionAdminRequest_AutofillSource) FromAutofillSourceEnum(v AutofillSourceEnum) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeAutofillSourceEnum performs a merge with any union data inside the QuestionAdminRequest_AutofillSource, using the provided AutofillSourceEnum
+func (t *QuestionAdminRequest_AutofillSource) MergeAutofillSourceEnum(v AutofillSourceEnum) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsBlankEnum returns the union data inside the QuestionAdminRequest_AutofillSource as a BlankEnum
+func (t QuestionAdminRequest_AutofillSource) AsBlankEnum() (BlankEnum, error) {
+	var body BlankEnum
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromBlankEnum overwrites any union data inside the QuestionAdminRequest_AutofillSource as the provided BlankEnum
+func (t *QuestionAdminRequest_AutofillSource) FromBlankEnum(v BlankEnum) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeBlankEnum performs a merge with any union data inside the QuestionAdminRequest_AutofillSource, using the provided BlankEnum
+func (t *QuestionAdminRequest_AutofillSource) MergeBlankEnum(v BlankEnum) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t QuestionAdminRequest_AutofillSource) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *QuestionAdminRequest_AutofillSource) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
