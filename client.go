@@ -2767,6 +2767,60 @@ func (e CallManagingOrganisationOEnum) Valid() bool {
 	}
 }
 
+// Defines values for CallPersonKindEnum.
+const (
+	CallPersonKindEnumCallRole       CallPersonKindEnum = "call_role"
+	CallPersonKindEnumEvaluatorRole  CallPersonKindEnum = "evaluator_role"
+	CallPersonKindEnumExpertContract CallPersonKindEnum = "expert_contract"
+	CallPersonKindEnumPanelChair     CallPersonKindEnum = "panel_chair"
+	CallPersonKindEnumPanelMember    CallPersonKindEnum = "panel_member"
+	CallPersonKindEnumPanelViceChair CallPersonKindEnum = "panel_vice_chair"
+)
+
+// Valid indicates whether the value is a known member of the CallPersonKindEnum enum.
+func (e CallPersonKindEnum) Valid() bool {
+	switch e {
+	case CallPersonKindEnumCallRole:
+		return true
+	case CallPersonKindEnumEvaluatorRole:
+		return true
+	case CallPersonKindEnumExpertContract:
+		return true
+	case CallPersonKindEnumPanelChair:
+		return true
+	case CallPersonKindEnumPanelMember:
+		return true
+	case CallPersonKindEnumPanelViceChair:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CallPersonScopeTypeEnum.
+const (
+	CallPersonScopeTypeEnumCall     CallPersonScopeTypeEnum = "call"
+	CallPersonScopeTypeEnumPanel    CallPersonScopeTypeEnum = "panel"
+	CallPersonScopeTypeEnumProposal CallPersonScopeTypeEnum = "proposal"
+	CallPersonScopeTypeEnumRound    CallPersonScopeTypeEnum = "round"
+)
+
+// Valid indicates whether the value is a known member of the CallPersonScopeTypeEnum enum.
+func (e CallPersonScopeTypeEnum) Valid() bool {
+	switch e {
+	case CallPersonScopeTypeEnumCall:
+		return true
+	case CallPersonScopeTypeEnumPanel:
+		return true
+	case CallPersonScopeTypeEnumProposal:
+		return true
+	case CallPersonScopeTypeEnumRound:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for CallPositionsEnum.
 const (
 	CallPositionsEnumEvaluatorRole  CallPositionsEnum = "evaluator_role"
@@ -19292,6 +19346,7 @@ const (
 	PermissionMetadataResponsePermissionMapCALLLIST                                     PermissionMetadataResponsePermissionMap = "CALL.LIST"
 	PermissionMetadataResponsePermissionMapCALLUPDATE                                   PermissionMetadataResponsePermissionMap = "CALL.UPDATE"
 	PermissionMetadataResponsePermissionMapCALLUPDATEPERMISSION                         PermissionMetadataResponsePermissionMap = "CALL.UPDATE_PERMISSION"
+	PermissionMetadataResponsePermissionMapCALLVIEWPEOPLE                               PermissionMetadataResponsePermissionMap = "CALL.VIEW_PEOPLE"
 	PermissionMetadataResponsePermissionMapCALLVIEWRESULTS                              PermissionMetadataResponsePermissionMap = "CALL.VIEW_RESULTS"
 	PermissionMetadataResponsePermissionMapCUSTOMERCONTACTUPDATE                        PermissionMetadataResponsePermissionMap = "CUSTOMER.CONTACT_UPDATE"
 	PermissionMetadataResponsePermissionMapCUSTOMERCREATEPERMISSION                     PermissionMetadataResponsePermissionMap = "CUSTOMER.CREATE_PERMISSION"
@@ -19466,6 +19521,8 @@ func (e PermissionMetadataResponsePermissionMap) Valid() bool {
 	case PermissionMetadataResponsePermissionMapCALLUPDATE:
 		return true
 	case PermissionMetadataResponsePermissionMapCALLUPDATEPERMISSION:
+		return true
+	case PermissionMetadataResponsePermissionMapCALLVIEWPEOPLE:
 		return true
 	case PermissionMetadataResponsePermissionMapCALLVIEWRESULTS:
 		return true
@@ -19781,6 +19838,7 @@ const (
 	PermissionMetadataResponsePermissionsCALLLIST                                     PermissionMetadataResponsePermissions = "CALL.LIST"
 	PermissionMetadataResponsePermissionsCALLUPDATE                                   PermissionMetadataResponsePermissions = "CALL.UPDATE"
 	PermissionMetadataResponsePermissionsCALLUPDATEPERMISSION                         PermissionMetadataResponsePermissions = "CALL.UPDATE_PERMISSION"
+	PermissionMetadataResponsePermissionsCALLVIEWPEOPLE                               PermissionMetadataResponsePermissions = "CALL.VIEW_PEOPLE"
 	PermissionMetadataResponsePermissionsCALLVIEWRESULTS                              PermissionMetadataResponsePermissions = "CALL.VIEW_RESULTS"
 	PermissionMetadataResponsePermissionsCUSTOMERCONTACTUPDATE                        PermissionMetadataResponsePermissions = "CUSTOMER.CONTACT_UPDATE"
 	PermissionMetadataResponsePermissionsCUSTOMERCREATEPERMISSION                     PermissionMetadataResponsePermissions = "CUSTOMER.CREATE_PERMISSION"
@@ -19955,6 +20013,8 @@ func (e PermissionMetadataResponsePermissions) Valid() bool {
 	case PermissionMetadataResponsePermissionsCALLUPDATE:
 		return true
 	case PermissionMetadataResponsePermissionsCALLUPDATEPERMISSION:
+		return true
+	case PermissionMetadataResponsePermissionsCALLVIEWPEOPLE:
 		return true
 	case PermissionMetadataResponsePermissionsCALLVIEWRESULTS:
 		return true
@@ -29738,6 +29798,7 @@ const (
 	ValueEnumCALLLIST                                     ValueEnum = "CALL.LIST"
 	ValueEnumCALLUPDATE                                   ValueEnum = "CALL.UPDATE"
 	ValueEnumCALLUPDATEPERMISSION                         ValueEnum = "CALL.UPDATE_PERMISSION"
+	ValueEnumCALLVIEWPEOPLE                               ValueEnum = "CALL.VIEW_PEOPLE"
 	ValueEnumCALLVIEWRESULTS                              ValueEnum = "CALL.VIEW_RESULTS"
 	ValueEnumCUSTOMERCONTACTUPDATE                        ValueEnum = "CUSTOMER.CONTACT_UPDATE"
 	ValueEnumCUSTOMERCREATEPERMISSION                     ValueEnum = "CUSTOMER.CREATE_PERMISSION"
@@ -29912,6 +29973,8 @@ func (e ValueEnum) Valid() bool {
 	case ValueEnumCALLUPDATE:
 		return true
 	case ValueEnumCALLUPDATEPERMISSION:
+		return true
+	case ValueEnumCALLVIEWPEOPLE:
 		return true
 	case ValueEnumCALLVIEWRESULTS:
 		return true
@@ -32903,6 +32966,27 @@ type Answer struct {
 	User           *int                `json:"user,omitempty"`
 	UserName       *string             `json:"user_name,omitempty"`
 	Uuid           *openapi_types.UUID `json:"uuid,omitempty"`
+}
+
+// AnswerFileUploadRequest defines model for AnswerFileUploadRequest.
+type AnswerFileUploadRequest struct {
+	File openapi_types.File `json:"file"`
+
+	// QuestionUuid The FILE or MULTIPLE_FILES question the file answers.
+	QuestionUuid openapi_types.UUID `json:"question_uuid"`
+}
+
+// AnswerFileUploadResponse defines model for AnswerFileUploadResponse.
+type AnswerFileUploadResponse struct {
+	// Discarded The caller's earlier uploads to the question, not yet named by a saved answer, that this upload pushed beyond the limit: their files are deleted, and submit_answers refuses their stored_file_id. Empty when none were.
+	Discarded []DiscardedAnswerFile `json:"discarded"`
+
+	// Limit How many of the caller's uploads to the question that no saved answer names are kept: the number of files one answer may hold (1 for a FILE question). Null if there is no limit.
+	Limit        *int   `json:"limit"`
+	MimeType     string `json:"mime_type"`
+	Name         string `json:"name"`
+	Size         int    `json:"size"`
+	StoredFileId string `json:"stored_file_id"`
 }
 
 // AnswerSubmitRequest defines model for AnswerSubmitRequest.
@@ -36109,6 +36193,44 @@ type CallPanelRequest struct {
 	// ScienceSubDomains Proposals of these science sub-domains go to the panel, whichever panel their domain maps to.
 	ScienceSubDomains *[]openapi_types.UUID `json:"science_sub_domains,omitempty"`
 }
+
+// CallPerson defines model for CallPerson.
+type CallPerson struct {
+	// ContractSignedOn When the expert contract was fully signed.
+	ContractSignedOn *openapi_types.Date `json:"contract_signed_on"`
+
+	// ExpirationTime When a call role's grant expires.
+	ExpirationTime *time.Time `json:"expiration_time"`
+
+	// IsLead Whether the evaluator role's holder is its lead.
+	IsLead bool `json:"is_lead"`
+
+	// Kind call_role: a role granted on the call or one of its rounds; panel_chair / panel_vice_chair: named on the call, a round or a domain panel; panel_member: a member of a domain panel; evaluator_role: an evaluator role held on a proposal; expert_contract: an expert contract, signed or not.
+	Kind CallPersonKindEnum `json:"kind"`
+
+	// PositionName The role's name, for a call role or an evaluator role.
+	PositionName *string `json:"position_name"`
+
+	// PositionUuid The role's UUID, for a call role or an evaluator role.
+	PositionUuid *openapi_types.UUID     `json:"position_uuid"`
+	ScopeName    string                  `json:"scope_name"`
+	ScopeSlug    *string                 `json:"scope_slug"`
+	ScopeType    CallPersonScopeTypeEnum `json:"scope_type"`
+	ScopeUuid    openapi_types.UUID      `json:"scope_uuid"`
+
+	// Since When the role was granted, the evaluator role assigned or the contract recorded; empty for a chair's or a panel member's seat.
+	Since        *time.Time          `json:"since"`
+	UserEmail    openapi_types.Email `json:"user_email"`
+	UserFullName string              `json:"user_full_name"`
+	UserUsername string              `json:"user_username"`
+	UserUuid     openapi_types.UUID  `json:"user_uuid"`
+}
+
+// CallPersonKindEnum defines model for CallPersonKindEnum.
+type CallPersonKindEnum string
+
+// CallPersonScopeTypeEnum defines model for CallPersonScopeTypeEnum.
+type CallPersonScopeTypeEnum string
 
 // CallPoolSummary defines model for CallPoolSummary.
 type CallPoolSummary struct {
@@ -43249,6 +43371,12 @@ type DigitalOceanSize struct {
 	Transfer int                 `json:"transfer"`
 	Url      *string             `json:"url,omitempty"`
 	Uuid     *openapi_types.UUID `json:"uuid,omitempty"`
+}
+
+// DiscardedAnswerFile defines model for DiscardedAnswerFile.
+type DiscardedAnswerFile struct {
+	Name         string `json:"name"`
+	StoredFileId string `json:"stored_file_id"`
 }
 
 // DiscountAggregationEnum defines model for DiscountAggregationEnum.
@@ -62295,8 +62423,9 @@ type PatchedSavedFilterRequest struct {
 // PatchedScienceDomainRequest defines model for PatchedScienceDomainRequest.
 type PatchedScienceDomainRequest struct {
 	// Code Domain code (e.g. '1'). Auto-derived if left blank.
-	Code *string `json:"code,omitempty"`
-	Name *string `json:"name,omitempty"`
+	Code        *string `json:"code,omitempty"`
+	Description *string `json:"description,omitempty"`
+	Name        *string `json:"name,omitempty"`
 }
 
 // PatchedScienceSubDomainRequest defines model for PatchedScienceSubDomainRequest.
@@ -73554,10 +73683,11 @@ type ScheduledAgentTask struct {
 // ScienceDomain defines model for ScienceDomain.
 type ScienceDomain struct {
 	// Code Domain code (e.g. '1'). Auto-derived if left blank.
-	Code     *string    `json:"code,omitempty"`
-	Created  *time.Time `json:"created,omitempty"`
-	Modified *time.Time `json:"modified,omitempty"`
-	Name     string     `json:"name"`
+	Code        *string    `json:"code,omitempty"`
+	Created     *time.Time `json:"created,omitempty"`
+	Description *string    `json:"description,omitempty"`
+	Modified    *time.Time `json:"modified,omitempty"`
+	Name        string     `json:"name"`
 
 	// SubdomainsCount Number of sub-domains in this domain
 	SubdomainsCount *int                `json:"subdomains_count,omitempty"`
@@ -73578,8 +73708,9 @@ type ScienceDomainPreset struct {
 // ScienceDomainRequest defines model for ScienceDomainRequest.
 type ScienceDomainRequest struct {
 	// Code Domain code (e.g. '1'). Auto-derived if left blank.
-	Code *string `json:"code,omitempty"`
-	Name string  `json:"name"`
+	Code        *string `json:"code,omitempty"`
+	Description *string `json:"description,omitempty"`
+	Name        string  `json:"name"`
 }
 
 // ScienceSubDomain defines model for ScienceSubDomain.
@@ -105120,6 +105251,18 @@ type ProposalProposalsUnlockablePartsRetrieveParams struct {
 	StepUuid *openapi_types.UUID `form:"step_uuid,omitempty" json:"step_uuid,omitempty"`
 }
 
+// ProposalProposalsUploadStepChecklistAnswerFileParams defines parameters for ProposalProposalsUploadStepChecklistAnswerFile.
+type ProposalProposalsUploadStepChecklistAnswerFileParams struct {
+	// ContributionUuid UUID of the contribution whose answers are meant. The caller's own contribution to the step when left out.
+	ContributionUuid *openapi_types.UUID `form:"contribution_uuid,omitempty" json:"contribution_uuid,omitempty"`
+
+	// Step Key of the call step (e.g. technical_assessment). Either this or step_uuid is required.
+	Step *string `form:"step,omitempty" json:"step,omitempty"`
+
+	// StepUuid UUID of the call step.
+	StepUuid *openapi_types.UUID `form:"step_uuid,omitempty" json:"step_uuid,omitempty"`
+}
+
 // ProposalProposalsWorkflowMailsListParams defines parameters for ProposalProposalsWorkflowMailsList.
 type ProposalProposalsWorkflowMailsListParams struct {
 	// Page A page number within the paginated result set.
@@ -105780,6 +105923,50 @@ type ProposalProtectedCallsPanelsListParams struct {
 
 	// PageSize Number of results to return per page.
 	PageSize *PageSize `form:"page_size,omitempty" json:"page_size,omitempty"`
+}
+
+// ProposalProtectedCallsPeopleListParams defines parameters for ProposalProtectedCallsPeopleList.
+type ProposalProtectedCallsPeopleListParams struct {
+	// EvaluatorRoleUuid An evaluator role of the call: its holders only.
+	EvaluatorRoleUuid *openapi_types.UUID `form:"evaluator_role_uuid,omitempty" json:"evaluator_role_uuid,omitempty"`
+
+	// Kind Kind of position. Repeat to list several.
+	Kind *[]CallPersonKindEnum `form:"kind,omitempty" json:"kind,omitempty"`
+
+	// Page A page number within the paginated result set.
+	Page *Page `form:"page,omitempty" json:"page,omitempty"`
+
+	// PageSize Number of results to return per page.
+	PageSize *PageSize `form:"page_size,omitempty" json:"page_size,omitempty"`
+
+	// PanelUuid A domain panel of the call: its chair and members, and the evaluator roles on the proposals routed to it.
+	PanelUuid *openapi_types.UUID `form:"panel_uuid,omitempty" json:"panel_uuid,omitempty"`
+
+	// SearchString Part of the user's first or last name, email or username.
+	SearchString *string             `form:"search_string,omitempty" json:"search_string,omitempty"`
+	UserUuid     *openapi_types.UUID `form:"user_uuid,omitempty" json:"user_uuid,omitempty"`
+}
+
+// ProposalProtectedCallsPeopleCountParams defines parameters for ProposalProtectedCallsPeopleCount.
+type ProposalProtectedCallsPeopleCountParams struct {
+	// EvaluatorRoleUuid An evaluator role of the call: its holders only.
+	EvaluatorRoleUuid *openapi_types.UUID `form:"evaluator_role_uuid,omitempty" json:"evaluator_role_uuid,omitempty"`
+
+	// Kind Kind of position. Repeat to list several.
+	Kind *[]CallPersonKindEnum `form:"kind,omitempty" json:"kind,omitempty"`
+
+	// Page A page number within the paginated result set.
+	Page *Page `form:"page,omitempty" json:"page,omitempty"`
+
+	// PageSize Number of results to return per page.
+	PageSize *PageSize `form:"page_size,omitempty" json:"page_size,omitempty"`
+
+	// PanelUuid A domain panel of the call: its chair and members, and the evaluator roles on the proposals routed to it.
+	PanelUuid *openapi_types.UUID `form:"panel_uuid,omitempty" json:"panel_uuid,omitempty"`
+
+	// SearchString Part of the user's first or last name, email or username.
+	SearchString *string             `form:"search_string,omitempty" json:"search_string,omitempty"`
+	UserUuid     *openapi_types.UUID `form:"user_uuid,omitempty" json:"user_uuid,omitempty"`
 }
 
 // ProposalProtectedCallsProposalRolesListParams defines parameters for ProposalProtectedCallsProposalRolesList.
@@ -108531,6 +108718,9 @@ type ScienceSubDomainsListParams struct {
 
 	// PageSize Number of results to return per page.
 	PageSize *PageSize `form:"page_size,omitempty" json:"page_size,omitempty"`
+
+	// Query Sub-domains matching every word, each in the code or name of the sub-domain or the code, name or description of its domain
+	Query *string `form:"query,omitempty" json:"query,omitempty"`
 }
 
 // ScienceSubDomainsCountParams defines parameters for ScienceSubDomainsCount.
@@ -108556,6 +108746,9 @@ type ScienceSubDomainsCountParams struct {
 
 	// PageSize Number of results to return per page.
 	PageSize *PageSize `form:"page_size,omitempty" json:"page_size,omitempty"`
+
+	// Query Sub-domains matching every word, each in the code or name of the sub-domain or the code, name or description of its domain
+	Query *string `form:"query,omitempty" json:"query,omitempty"`
 }
 
 // ServiceAccountTokensListParams defines parameters for ServiceAccountTokensList.
@@ -112045,6 +112238,9 @@ type FeedbackRequestsLaterJSONRequestBody = FeedbackRequestsLaterJSONBody
 // FeedbackRequestsSubmitAnswersJSONRequestBody defines body for FeedbackRequestsSubmitAnswers for application/json ContentType.
 type FeedbackRequestsSubmitAnswersJSONRequestBody = FeedbackRequestsSubmitAnswersJSONBody
 
+// FeedbackRequestsUploadAnswerFileMultipartRequestBody defines body for FeedbackRequestsUploadAnswerFile for multipart/form-data ContentType.
+type FeedbackRequestsUploadAnswerFileMultipartRequestBody = AnswerFileUploadRequest
+
 // FeedbackSurveysCreateJSONRequestBody defines body for FeedbackSurveysCreate for application/json ContentType.
 type FeedbackSurveysCreateJSONRequestBody = FeedbackSurveyDetailRequest
 
@@ -112560,6 +112756,9 @@ type MarketplaceOfferingUsersUpdateRestrictedJSONRequestBody = OfferingUserUpdat
 
 // MarketplaceOfferingUsersUpdateRuntimeStateJSONRequestBody defines body for MarketplaceOfferingUsersUpdateRuntimeState for application/json ContentType.
 type MarketplaceOfferingUsersUpdateRuntimeStateJSONRequestBody = OfferingUserUpdateRuntimeStateRequest
+
+// MarketplaceOfferingUsersUploadAnswerFileMultipartRequestBody defines body for MarketplaceOfferingUsersUploadAnswerFile for multipart/form-data ContentType.
+type MarketplaceOfferingUsersUploadAnswerFileMultipartRequestBody = AnswerFileUploadRequest
 
 // MarketplaceOpenstackInstanceMetricsFasterUpdatesJSONRequestBody defines body for MarketplaceOpenstackInstanceMetricsFasterUpdates for application/json ContentType.
 type MarketplaceOpenstackInstanceMetricsFasterUpdatesJSONRequestBody = InstanceMetricsFasterUpdatesRequest
@@ -113469,6 +113668,9 @@ type OnboardingVerificationsRunValidationJSONRequestBody = OnboardingRunValidati
 // OnboardingVerificationsSubmitAnswersJSONRequestBody defines body for OnboardingVerificationsSubmitAnswers for application/json ContentType.
 type OnboardingVerificationsSubmitAnswersJSONRequestBody = OnboardingVerificationsSubmitAnswersJSONBody
 
+// OnboardingVerificationsUploadAnswerFileMultipartRequestBody defines body for OnboardingVerificationsUploadAnswerFile for multipart/form-data ContentType.
+type OnboardingVerificationsUploadAnswerFileMultipartRequestBody = AnswerFileUploadRequest
+
 // OpenportalAllocationsCreateJSONRequestBody defines body for OpenportalAllocationsCreate for application/json ContentType.
 type OpenportalAllocationsCreateJSONRequestBody = AllocationRequest
 
@@ -113600,6 +113802,9 @@ type OpenportalUnmanagedProjectsUpdateAffiliationJSONRequestBody = ProjectAffili
 
 // OpenportalUnmanagedProjectsUpdateUserJSONRequestBody defines body for OpenportalUnmanagedProjectsUpdateUser for application/json ContentType.
 type OpenportalUnmanagedProjectsUpdateUserJSONRequestBody = UserRoleUpdateRequest
+
+// OpenportalUnmanagedProjectsUploadAnswerFileMultipartRequestBody defines body for OpenportalUnmanagedProjectsUploadAnswerFile for multipart/form-data ContentType.
+type OpenportalUnmanagedProjectsUploadAnswerFileMultipartRequestBody = AnswerFileUploadRequest
 
 // OpenportalUserinfoCreateJSONRequestBody defines body for OpenportalUserinfoCreate for application/json ContentType.
 type OpenportalUserinfoCreateJSONRequestBody = UserInfoRequest
@@ -114065,6 +114270,9 @@ type ProjectsUpdateAffiliationJSONRequestBody = ProjectAffiliationUpdateRequest
 // ProjectsUpdateUserJSONRequestBody defines body for ProjectsUpdateUser for application/json ContentType.
 type ProjectsUpdateUserJSONRequestBody = UserRoleUpdateRequest
 
+// ProjectsUploadAnswerFileMultipartRequestBody defines body for ProjectsUploadAnswerFile for multipart/form-data ContentType.
+type ProjectsUploadAnswerFileMultipartRequestBody = AnswerFileUploadRequest
+
 // PromotionsCampaignsCreateJSONRequestBody defines body for PromotionsCampaignsCreate for application/json ContentType.
 type PromotionsCampaignsCreateJSONRequestBody = CampaignRequest
 
@@ -114179,6 +114387,9 @@ type ProposalProposalsResourcePurchaseOrderSetMultipartRequestBody = RequestedRe
 // ProposalProposalsResourceSubmitAnswersJSONRequestBody defines body for ProposalProposalsResourceSubmitAnswers for application/json ContentType.
 type ProposalProposalsResourceSubmitAnswersJSONRequestBody = ProposalProposalsResourceSubmitAnswersJSONBody
 
+// ProposalProposalsResourceUploadAnswerFileMultipartRequestBody defines body for ProposalProposalsResourceUploadAnswerFile for multipart/form-data ContentType.
+type ProposalProposalsResourceUploadAnswerFileMultipartRequestBody = AnswerFileUploadRequest
+
 // ProposalProposalsRevokeRoleAssignmentJSONRequestBody defines body for ProposalProposalsRevokeRoleAssignment for application/json ContentType.
 type ProposalProposalsRevokeRoleAssignmentJSONRequestBody = ProposalRoleAssignmentActionRequest
 
@@ -114211,6 +114422,12 @@ type ProposalProposalsUpdateProjectDetailsJSONRequestBody = ProposalUpdateProjec
 
 // ProposalProposalsUpdateUserJSONRequestBody defines body for ProposalProposalsUpdateUser for application/json ContentType.
 type ProposalProposalsUpdateUserJSONRequestBody = UserRoleUpdateRequest
+
+// ProposalProposalsUploadStepChecklistAnswerFileMultipartRequestBody defines body for ProposalProposalsUploadStepChecklistAnswerFile for multipart/form-data ContentType.
+type ProposalProposalsUploadStepChecklistAnswerFileMultipartRequestBody = AnswerFileUploadRequest
+
+// ProposalProposalsUploadAnswerFileMultipartRequestBody defines body for ProposalProposalsUploadAnswerFile for multipart/form-data ContentType.
+type ProposalProposalsUploadAnswerFileMultipartRequestBody = AnswerFileUploadRequest
 
 // ProposalProposalsWithdrawJSONRequestBody defines body for ProposalProposalsWithdraw for application/json ContentType.
 type ProposalProposalsWithdrawJSONRequestBody = ProposalWithdrawRequest
@@ -114796,6 +115013,9 @@ type RoundMeetingNotesPartialUpdateMultipartRequestBody = PatchedRoundMeetingNot
 
 // RoundMeetingNotesSubmitAnswersJSONRequestBody defines body for RoundMeetingNotesSubmitAnswers for application/json ContentType.
 type RoundMeetingNotesSubmitAnswersJSONRequestBody = RoundMeetingNotesSubmitAnswersJSONBody
+
+// RoundMeetingNotesUploadAnswerFileMultipartRequestBody defines body for RoundMeetingNotesUploadAnswerFile for multipart/form-data ContentType.
+type RoundMeetingNotesUploadAnswerFileMultipartRequestBody = AnswerFileUploadRequest
 
 // ScienceDomainsCreateJSONRequestBody defines body for ScienceDomainsCreate for application/json ContentType.
 type ScienceDomainsCreateJSONRequestBody = ScienceDomainRequest
@@ -141148,6 +141368,12 @@ type ClientInterface interface {
 	// Submit answers. A complete submission marks the request answered.
 	FeedbackRequestsSubmitAnswers(ctx context.Context, uuid openapi_types.UUID, body FeedbackRequestsSubmitAnswersJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// FeedbackRequestsUploadAnswerFileWithBody performs a POST /api/feedback-requests/{uuid}/upload_answer_file/ (the `FeedbackRequestsUploadAnswerFile` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Upload one file for a FILE or MULTIPLE_FILES question, apart from the answers. The file is checked against the question's allowed types, MIME types, size and page limits. The entry returned (name, size, mime_type, stored_file_id) is sent in the answer to that question with submit_answers, by the same user, to this checklist. Of the caller's uploads to the question that no saved answer names, only as many as one answer may hold (limit) are kept, the newest: the earlier ones are deleted and listed in discarded, and submit_answers refuses them. A file no answer names is deleted after a few days.
+	FeedbackRequestsUploadAnswerFileWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// FeedbackSurveysList performs a GET /api/feedback-surveys/ (the `FeedbackSurveysList` operationId) request.
 	FeedbackSurveysList(ctx context.Context, params *FeedbackSurveysListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -144956,6 +145182,12 @@ type ClientInterface interface {
 	//
 	// Corresponds with POST /api/marketplace-offering-users/{uuid}/update_runtime_state/ (the `MarketplaceOfferingUsersUpdateRuntimeState` operationId).
 	MarketplaceOfferingUsersUpdateRuntimeState(ctx context.Context, uuid openapi_types.UUID, body MarketplaceOfferingUsersUpdateRuntimeStateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// MarketplaceOfferingUsersUploadAnswerFileWithBody performs a POST /api/marketplace-offering-users/{uuid}/upload_answer_file/ (the `MarketplaceOfferingUsersUploadAnswerFile` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Upload one file for a FILE or MULTIPLE_FILES question, apart from the answers. The file is checked against the question's allowed types, MIME types, size and page limits. The entry returned (name, size, mime_type, stored_file_id) is sent in the answer to that question with submit_answers, by the same user, to this checklist. Of the caller's uploads to the question that no saved answer names, only as many as one answer may hold (limit) are kept, the newest: the earlier ones are deleted and listed in discarded, and submit_answers refuses them. A file no answer names is deleted after a few days.
+	MarketplaceOfferingUsersUploadAnswerFileWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// MarketplaceOpenstackDuplicateOfferingsList performs a GET /api/marketplace-openstack-duplicate-offerings/ (the `MarketplaceOpenstackDuplicateOfferingsList` operationId) request.
 	MarketplaceOpenstackDuplicateOfferingsList(ctx context.Context, params *MarketplaceOpenstackDuplicateOfferingsListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -152465,6 +152697,12 @@ type ClientInterface interface {
 	// Submit answers to checklist questions. Automatically detects which checklist (customer or intent) each question belongs to.
 	OnboardingVerificationsSubmitAnswers(ctx context.Context, uuid openapi_types.UUID, body OnboardingVerificationsSubmitAnswersJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// OnboardingVerificationsUploadAnswerFileWithBody performs a POST /api/onboarding-verifications/{uuid}/upload_answer_file/ (the `OnboardingVerificationsUploadAnswerFile` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Upload one file for a FILE or MULTIPLE_FILES question, apart from the answers. The file is checked against the question's allowed types, MIME types, size and page limits. The entry returned (name, size, mime_type, stored_file_id) is sent in the answer to that question with submit_answers, by the same user, to this checklist. Of the caller's uploads to the question that no saved answer names, only as many as one answer may hold (limit) are kept, the newest: the earlier ones are deleted and listed in discarded, and submit_answers refuses them. A file no answer names is deleted after a few days.
+	OnboardingVerificationsUploadAnswerFileWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// OnboardingPersonIdentifierFieldsRetrieve performs a GET /api/onboarding/person-identifier-fields/ (the `OnboardingPersonIdentifierFieldsRetrieve` operationId) request.
 	//
 	// Return person identifier field specification for a specific validation method. The validation_method parameter should match one of the available methods (e.g., 'ariregister', 'wirtschaftscompass', 'bolagsverket', 'breg').
@@ -153358,6 +153596,12 @@ type ClientInterface interface {
 	//
 	// Corresponds with POST /api/openportal-unmanaged-projects/{uuid}/update_user/ (the `OpenportalUnmanagedProjectsUpdateUser` operationId).
 	OpenportalUnmanagedProjectsUpdateUser(ctx context.Context, uuid openapi_types.UUID, body OpenportalUnmanagedProjectsUpdateUserJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// OpenportalUnmanagedProjectsUploadAnswerFileWithBody performs a POST /api/openportal-unmanaged-projects/{uuid}/upload_answer_file/ (the `OpenportalUnmanagedProjectsUploadAnswerFile` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Upload one file for a FILE or MULTIPLE_FILES question, apart from the answers. The file is checked against the question's allowed types, MIME types, size and page limits. The entry returned (name, size, mime_type, stored_file_id) is sent in the answer to that question with submit_answers, by the same user, to this checklist. Of the caller's uploads to the question that no saved answer names, only as many as one answer may hold (limit) are kept, the newest: the earlier ones are deleted and listed in discarded, and submit_answers refuses them. A file no answer names is deleted after a few days.
+	OpenportalUnmanagedProjectsUploadAnswerFileWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// OpenportalUserinfoList performs a GET /api/openportal-userinfo/ (the `OpenportalUserinfoList` operationId) request.
 	OpenportalUserinfoList(ctx context.Context, params *OpenportalUserinfoListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -157374,6 +157618,12 @@ type ClientInterface interface {
 	// Corresponds with POST /api/projects/{uuid}/update_user/ (the `ProjectsUpdateUser` operationId).
 	ProjectsUpdateUser(ctx context.Context, uuid openapi_types.UUID, body ProjectsUpdateUserJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// ProjectsUploadAnswerFileWithBody performs a POST /api/projects/{uuid}/upload_answer_file/ (the `ProjectsUploadAnswerFile` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Upload one file for a FILE or MULTIPLE_FILES question, apart from the answers. The file is checked against the question's allowed types, MIME types, size and page limits. The entry returned (name, size, mime_type, stored_file_id) is sent in the answer to that question with submit_answers, by the same user, to this checklist. Of the caller's uploads to the question that no saved answer names, only as many as one answer may hold (limit) are kept, the newest: the earlier ones are deleted and listed in discarded, and submit_answers refuses them. A file no answer names is deleted after a few days.
+	ProjectsUploadAnswerFileWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// PromotionsCampaignsList performs a GET /api/promotions-campaigns/ (the `PromotionsCampaignsList` operationId) request.
 	PromotionsCampaignsList(ctx context.Context, params *PromotionsCampaignsListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -158068,6 +158318,12 @@ type ClientInterface interface {
 	// Answer the questions the call offering asks of this resource request. Open to whoever may change the proposal's requested resources: the applicant team while the proposal is a draft or a request for changes unlocks its resources, and the call team.
 	ProposalProposalsResourceSubmitAnswers(ctx context.Context, uuid string, objUuid string, body ProposalProposalsResourceSubmitAnswersJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// ProposalProposalsResourceUploadAnswerFileWithBody performs a POST /api/proposal-proposals/{uuid}/resources/{obj_uuid}/upload_answer_file/ (the `ProposalProposalsResourceUploadAnswerFile` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Upload one file for a file question the call offering asks of this resource request, apart from the answers, for resource_submit_answers to name by the stored_file_id returned. Open to whoever may answer the questions.
+	ProposalProposalsResourceUploadAnswerFileWithBody(ctx context.Context, uuid string, objUuid string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// ProposalProposalsReviewerSuggestionCandidatesList performs a GET /api/proposal-proposals/{uuid}/reviewer_suggestion_candidates/ (the `ProposalProposalsReviewerSuggestionCandidatesList` operationId) request.
 	//
 	// Registered users the caller may suggest as reviewers: those with a published reviewer profile and those in the call's reviewer pool, at most 20, never with their e-mail address. The applicant team, the caller and the proposal's evaluator role holders are left out; a standing conflict of interest is flagged. For the holders of the evaluator role of the active step collecting reviewer suggestions.
@@ -158265,6 +158521,18 @@ type ClientInterface interface {
 	//
 	// Corresponds with POST /api/proposal-proposals/{uuid}/update_user/ (the `ProposalProposalsUpdateUser` operationId).
 	ProposalProposalsUpdateUser(ctx context.Context, uuid openapi_types.UUID, body ProposalProposalsUpdateUserJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ProposalProposalsUploadStepChecklistAnswerFileWithBody performs a POST /api/proposal-proposals/{uuid}/upload-step-checklist-answer-file/ (the `ProposalProposalsUploadStepChecklistAnswerFile` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Upload one file for a file question of a workflow step's checklist, apart from the answers, for submit-step-checklist-answers to name by the stored_file_id returned. The same caller, step and contribution as the answers.
+	ProposalProposalsUploadStepChecklistAnswerFileWithBody(ctx context.Context, uuid openapi_types.UUID, params *ProposalProposalsUploadStepChecklistAnswerFileParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ProposalProposalsUploadAnswerFileWithBody performs a POST /api/proposal-proposals/{uuid}/upload_answer_file/ (the `ProposalProposalsUploadAnswerFile` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Upload one file for a FILE or MULTIPLE_FILES question, apart from the answers. The file is checked against the question's allowed types, MIME types, size and page limits. The entry returned (name, size, mime_type, stored_file_id) is sent in the answer to that question with submit_answers, by the same user, to this checklist. Of the caller's uploads to the question that no saved answer names, only as many as one answer may hold (limit) are kept, the newest: the earlier ones are deleted and listed in discarded, and submit_answers refuses them. A file no answer names is deleted after a few days.
+	ProposalProposalsUploadAnswerFileWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ProposalProposalsWithdrawWithBody performs a POST /api/proposal-proposals/{uuid}/withdraw/ (the `ProposalProposalsWithdraw` operationId) request,
 	// with any type of body and a specified content type.
@@ -158975,6 +159243,20 @@ type ClientInterface interface {
 	// ProposalProtectedCallsPanelsUpdate performs a PUT /api/proposal-protected-calls/{uuid}/panels/{obj_uuid}/ (the `ProposalProtectedCallsPanelsUpdate` operationId) request.
 	// Takes a body of the `application/json` content type.
 	ProposalProtectedCallsPanelsUpdate(ctx context.Context, uuid string, objUuid string, body ProposalProtectedCallsPanelsUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ProposalProtectedCallsPeopleList List the call's people and their positions
+	//
+	// One row per person and position on the call: roles granted on the call or its rounds, the panel chairs and vice-chairs of the call, its rounds and its domain panels, domain panel members, evaluator roles held on its proposals, and expert contracts. Ordered by kind, scope and name. Positions are changed where they are managed, not here.
+	//
+	// Corresponds with GET /api/proposal-protected-calls/{uuid}/people/ (the `ProposalProtectedCallsPeopleList` operationId).
+	ProposalProtectedCallsPeopleList(ctx context.Context, uuid openapi_types.UUID, params *ProposalProtectedCallsPeopleListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ProposalProtectedCallsPeopleCount List the call's people and their positions
+	//
+	// Get number of items in the collection matching the request parameters.
+	//
+	// Corresponds with HEAD /api/proposal-protected-calls/{uuid}/people/ (the `ProposalProtectedCallsPeopleCount` operationId).
+	ProposalProtectedCallsPeopleCount(ctx context.Context, uuid openapi_types.UUID, params *ProposalProtectedCallsPeopleCountParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ProposalProtectedCallsProposalRolesList performs a GET /api/proposal-protected-calls/{uuid}/proposal_roles/ (the `ProposalProtectedCallsProposalRolesList` operationId) request.
 	//
@@ -161739,6 +162021,12 @@ type ClientInterface interface {
 	//
 	// Answer the round report's form, as its author, until the report is submitted.
 	RoundMeetingNotesSubmitAnswers(ctx context.Context, uuid openapi_types.UUID, body RoundMeetingNotesSubmitAnswersJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// RoundMeetingNotesUploadAnswerFileWithBody performs a POST /api/round-meeting-notes/{uuid}/upload_answer_file/ (the `RoundMeetingNotesUploadAnswerFile` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Upload one file for a FILE or MULTIPLE_FILES question, apart from the answers. The file is checked against the question's allowed types, MIME types, size and page limits. The entry returned (name, size, mime_type, stored_file_id) is sent in the answer to that question with submit_answers, by the same user, to this checklist. Of the caller's uploads to the question that no saved answer names, only as many as one answer may hold (limit) are kept, the newest: the earlier ones are deleted and listed in discarded, and submit_answers refuses them. A file no answer names is deleted after a few days.
+	RoundMeetingNotesUploadAnswerFileWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ScienceDomainsList performs a GET /api/science-domains/ (the `ScienceDomainsList` operationId) request.
 	ScienceDomainsList(ctx context.Context, params *ScienceDomainsListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -176569,6 +176857,22 @@ func (c *Client) FeedbackRequestsSubmitAnswers(ctx context.Context, uuid openapi
 	return c.Client.Do(req)
 }
 
+// FeedbackRequestsUploadAnswerFileWithBody performs a POST /api/feedback-requests/{uuid}/upload_answer_file/ (the `FeedbackRequestsUploadAnswerFile` operationId) request,
+// with any type of body and a specified content type.
+//
+// Upload one file for a FILE or MULTIPLE_FILES question, apart from the answers. The file is checked against the question's allowed types, MIME types, size and page limits. The entry returned (name, size, mime_type, stored_file_id) is sent in the answer to that question with submit_answers, by the same user, to this checklist. Of the caller's uploads to the question that no saved answer names, only as many as one answer may hold (limit) are kept, the newest: the earlier ones are deleted and listed in discarded, and submit_answers refuses them. A file no answer names is deleted after a few days.
+func (c *Client) FeedbackRequestsUploadAnswerFileWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewFeedbackRequestsUploadAnswerFileRequestWithBody(c.Server, uuid, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // FeedbackSurveysList performs a GET /api/feedback-surveys/ (the `FeedbackSurveysList` operationId) request.
 func (c *Client) FeedbackSurveysList(ctx context.Context, params *FeedbackSurveysListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewFeedbackSurveysListRequest(c.Server, params)
@@ -186608,6 +186912,22 @@ func (c *Client) MarketplaceOfferingUsersUpdateRuntimeStateWithBody(ctx context.
 // Corresponds with POST /api/marketplace-offering-users/{uuid}/update_runtime_state/ (the `MarketplaceOfferingUsersUpdateRuntimeState` operationId).
 func (c *Client) MarketplaceOfferingUsersUpdateRuntimeState(ctx context.Context, uuid openapi_types.UUID, body MarketplaceOfferingUsersUpdateRuntimeStateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewMarketplaceOfferingUsersUpdateRuntimeStateRequest(c.Server, uuid, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// MarketplaceOfferingUsersUploadAnswerFileWithBody performs a POST /api/marketplace-offering-users/{uuid}/upload_answer_file/ (the `MarketplaceOfferingUsersUploadAnswerFile` operationId) request,
+// with any type of body and a specified content type.
+//
+// Upload one file for a FILE or MULTIPLE_FILES question, apart from the answers. The file is checked against the question's allowed types, MIME types, size and page limits. The entry returned (name, size, mime_type, stored_file_id) is sent in the answer to that question with submit_answers, by the same user, to this checklist. Of the caller's uploads to the question that no saved answer names, only as many as one answer may hold (limit) are kept, the newest: the earlier ones are deleted and listed in discarded, and submit_answers refuses them. A file no answer names is deleted after a few days.
+func (c *Client) MarketplaceOfferingUsersUploadAnswerFileWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewMarketplaceOfferingUsersUploadAnswerFileRequestWithBody(c.Server, uuid, contentType, body)
 	if err != nil {
 		return nil, err
 	}
@@ -205044,6 +205364,22 @@ func (c *Client) OnboardingVerificationsSubmitAnswers(ctx context.Context, uuid 
 	return c.Client.Do(req)
 }
 
+// OnboardingVerificationsUploadAnswerFileWithBody performs a POST /api/onboarding-verifications/{uuid}/upload_answer_file/ (the `OnboardingVerificationsUploadAnswerFile` operationId) request,
+// with any type of body and a specified content type.
+//
+// Upload one file for a FILE or MULTIPLE_FILES question, apart from the answers. The file is checked against the question's allowed types, MIME types, size and page limits. The entry returned (name, size, mime_type, stored_file_id) is sent in the answer to that question with submit_answers, by the same user, to this checklist. Of the caller's uploads to the question that no saved answer names, only as many as one answer may hold (limit) are kept, the newest: the earlier ones are deleted and listed in discarded, and submit_answers refuses them. A file no answer names is deleted after a few days.
+func (c *Client) OnboardingVerificationsUploadAnswerFileWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOnboardingVerificationsUploadAnswerFileRequestWithBody(c.Server, uuid, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // OnboardingPersonIdentifierFieldsRetrieve performs a GET /api/onboarding/person-identifier-fields/ (the `OnboardingPersonIdentifierFieldsRetrieve` operationId) request.
 //
 // Return person identifier field specification for a specific validation method. The validation_method parameter should match one of the available methods (e.g., 'ariregister', 'wirtschaftscompass', 'bolagsverket', 'breg').
@@ -207530,6 +207866,22 @@ func (c *Client) OpenportalUnmanagedProjectsUpdateUserWithBody(ctx context.Conte
 // Corresponds with POST /api/openportal-unmanaged-projects/{uuid}/update_user/ (the `OpenportalUnmanagedProjectsUpdateUser` operationId).
 func (c *Client) OpenportalUnmanagedProjectsUpdateUser(ctx context.Context, uuid openapi_types.UUID, body OpenportalUnmanagedProjectsUpdateUserJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewOpenportalUnmanagedProjectsUpdateUserRequest(c.Server, uuid, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// OpenportalUnmanagedProjectsUploadAnswerFileWithBody performs a POST /api/openportal-unmanaged-projects/{uuid}/upload_answer_file/ (the `OpenportalUnmanagedProjectsUploadAnswerFile` operationId) request,
+// with any type of body and a specified content type.
+//
+// Upload one file for a FILE or MULTIPLE_FILES question, apart from the answers. The file is checked against the question's allowed types, MIME types, size and page limits. The entry returned (name, size, mime_type, stored_file_id) is sent in the answer to that question with submit_answers, by the same user, to this checklist. Of the caller's uploads to the question that no saved answer names, only as many as one answer may hold (limit) are kept, the newest: the earlier ones are deleted and listed in discarded, and submit_answers refuses them. A file no answer names is deleted after a few days.
+func (c *Client) OpenportalUnmanagedProjectsUploadAnswerFileWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOpenportalUnmanagedProjectsUploadAnswerFileRequestWithBody(c.Server, uuid, contentType, body)
 	if err != nil {
 		return nil, err
 	}
@@ -217057,6 +217409,22 @@ func (c *Client) ProjectsUpdateUser(ctx context.Context, uuid openapi_types.UUID
 	return c.Client.Do(req)
 }
 
+// ProjectsUploadAnswerFileWithBody performs a POST /api/projects/{uuid}/upload_answer_file/ (the `ProjectsUploadAnswerFile` operationId) request,
+// with any type of body and a specified content type.
+//
+// Upload one file for a FILE or MULTIPLE_FILES question, apart from the answers. The file is checked against the question's allowed types, MIME types, size and page limits. The entry returned (name, size, mime_type, stored_file_id) is sent in the answer to that question with submit_answers, by the same user, to this checklist. Of the caller's uploads to the question that no saved answer names, only as many as one answer may hold (limit) are kept, the newest: the earlier ones are deleted and listed in discarded, and submit_answers refuses them. A file no answer names is deleted after a few days.
+func (c *Client) ProjectsUploadAnswerFileWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewProjectsUploadAnswerFileRequestWithBody(c.Server, uuid, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // PromotionsCampaignsList performs a GET /api/promotions-campaigns/ (the `PromotionsCampaignsList` operationId) request.
 func (c *Client) PromotionsCampaignsList(ctx context.Context, params *PromotionsCampaignsListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewPromotionsCampaignsListRequest(c.Server, params)
@@ -219051,6 +219419,22 @@ func (c *Client) ProposalProposalsResourceSubmitAnswers(ctx context.Context, uui
 	return c.Client.Do(req)
 }
 
+// ProposalProposalsResourceUploadAnswerFileWithBody performs a POST /api/proposal-proposals/{uuid}/resources/{obj_uuid}/upload_answer_file/ (the `ProposalProposalsResourceUploadAnswerFile` operationId) request,
+// with any type of body and a specified content type.
+//
+// Upload one file for a file question the call offering asks of this resource request, apart from the answers, for resource_submit_answers to name by the stored_file_id returned. Open to whoever may answer the questions.
+func (c *Client) ProposalProposalsResourceUploadAnswerFileWithBody(ctx context.Context, uuid string, objUuid string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewProposalProposalsResourceUploadAnswerFileRequestWithBody(c.Server, uuid, objUuid, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // ProposalProposalsReviewerSuggestionCandidatesList performs a GET /api/proposal-proposals/{uuid}/reviewer_suggestion_candidates/ (the `ProposalProposalsReviewerSuggestionCandidatesList` operationId) request.
 //
 // Registered users the caller may suggest as reviewers: those with a published reviewer profile and those in the call's reviewer pool, at most 20, never with their e-mail address. The applicant team, the caller and the proposal's evaluator role holders are left out; a standing conflict of interest is flagged. For the holders of the evaluator role of the active step collecting reviewer suggestions.
@@ -219579,6 +219963,38 @@ func (c *Client) ProposalProposalsUpdateUserWithBody(ctx context.Context, uuid o
 // Corresponds with POST /api/proposal-proposals/{uuid}/update_user/ (the `ProposalProposalsUpdateUser` operationId).
 func (c *Client) ProposalProposalsUpdateUser(ctx context.Context, uuid openapi_types.UUID, body ProposalProposalsUpdateUserJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewProposalProposalsUpdateUserRequest(c.Server, uuid, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ProposalProposalsUploadStepChecklistAnswerFileWithBody performs a POST /api/proposal-proposals/{uuid}/upload-step-checklist-answer-file/ (the `ProposalProposalsUploadStepChecklistAnswerFile` operationId) request,
+// with any type of body and a specified content type.
+//
+// Upload one file for a file question of a workflow step's checklist, apart from the answers, for submit-step-checklist-answers to name by the stored_file_id returned. The same caller, step and contribution as the answers.
+func (c *Client) ProposalProposalsUploadStepChecklistAnswerFileWithBody(ctx context.Context, uuid openapi_types.UUID, params *ProposalProposalsUploadStepChecklistAnswerFileParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewProposalProposalsUploadStepChecklistAnswerFileRequestWithBody(c.Server, uuid, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ProposalProposalsUploadAnswerFileWithBody performs a POST /api/proposal-proposals/{uuid}/upload_answer_file/ (the `ProposalProposalsUploadAnswerFile` operationId) request,
+// with any type of body and a specified content type.
+//
+// Upload one file for a FILE or MULTIPLE_FILES question, apart from the answers. The file is checked against the question's allowed types, MIME types, size and page limits. The entry returned (name, size, mime_type, stored_file_id) is sent in the answer to that question with submit_answers, by the same user, to this checklist. Of the caller's uploads to the question that no saved answer names, only as many as one answer may hold (limit) are kept, the newest: the earlier ones are deleted and listed in discarded, and submit_answers refuses them. A file no answer names is deleted after a few days.
+func (c *Client) ProposalProposalsUploadAnswerFileWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewProposalProposalsUploadAnswerFileRequestWithBody(c.Server, uuid, contentType, body)
 	if err != nil {
 		return nil, err
 	}
@@ -221579,6 +221995,40 @@ func (c *Client) ProposalProtectedCallsPanelsUpdateWithBody(ctx context.Context,
 // Takes a body of the `application/json` content type.
 func (c *Client) ProposalProtectedCallsPanelsUpdate(ctx context.Context, uuid string, objUuid string, body ProposalProtectedCallsPanelsUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewProposalProtectedCallsPanelsUpdateRequest(c.Server, uuid, objUuid, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ProposalProtectedCallsPeopleList List the call's people and their positions
+//
+// One row per person and position on the call: roles granted on the call or its rounds, the panel chairs and vice-chairs of the call, its rounds and its domain panels, domain panel members, evaluator roles held on its proposals, and expert contracts. Ordered by kind, scope and name. Positions are changed where they are managed, not here.
+//
+// Corresponds with GET /api/proposal-protected-calls/{uuid}/people/ (the `ProposalProtectedCallsPeopleList` operationId).
+func (c *Client) ProposalProtectedCallsPeopleList(ctx context.Context, uuid openapi_types.UUID, params *ProposalProtectedCallsPeopleListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewProposalProtectedCallsPeopleListRequest(c.Server, uuid, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ProposalProtectedCallsPeopleCount List the call's people and their positions
+//
+// Get number of items in the collection matching the request parameters.
+//
+// Corresponds with HEAD /api/proposal-protected-calls/{uuid}/people/ (the `ProposalProtectedCallsPeopleCount` operationId).
+func (c *Client) ProposalProtectedCallsPeopleCount(ctx context.Context, uuid openapi_types.UUID, params *ProposalProtectedCallsPeopleCountParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewProposalProtectedCallsPeopleCountRequest(c.Server, uuid, params)
 	if err != nil {
 		return nil, err
 	}
@@ -229829,6 +230279,22 @@ func (c *Client) RoundMeetingNotesSubmitAnswersWithBody(ctx context.Context, uui
 // Answer the round report's form, as its author, until the report is submitted.
 func (c *Client) RoundMeetingNotesSubmitAnswers(ctx context.Context, uuid openapi_types.UUID, body RoundMeetingNotesSubmitAnswersJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewRoundMeetingNotesSubmitAnswersRequest(c.Server, uuid, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// RoundMeetingNotesUploadAnswerFileWithBody performs a POST /api/round-meeting-notes/{uuid}/upload_answer_file/ (the `RoundMeetingNotesUploadAnswerFile` operationId) request,
+// with any type of body and a specified content type.
+//
+// Upload one file for a FILE or MULTIPLE_FILES question, apart from the answers. The file is checked against the question's allowed types, MIME types, size and page limits. The entry returned (name, size, mime_type, stored_file_id) is sent in the answer to that question with submit_answers, by the same user, to this checklist. Of the caller's uploads to the question that no saved answer names, only as many as one answer may hold (limit) are kept, the newest: the earlier ones are deleted and listed in discarded, and submit_answers refuses them. A file no answer names is deleted after a few days.
+func (c *Client) RoundMeetingNotesUploadAnswerFileWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewRoundMeetingNotesUploadAnswerFileRequestWithBody(c.Server, uuid, contentType, body)
 	if err != nil {
 		return nil, err
 	}
@@ -280325,6 +280791,42 @@ func NewFeedbackRequestsSubmitAnswersRequestWithBody(server string, uuid openapi
 	return req, nil
 }
 
+// NewFeedbackRequestsUploadAnswerFileRequestWithBody constructs an http.Request for the FeedbackRequestsUploadAnswerFile method, with any body, and a specified content type
+func NewFeedbackRequestsUploadAnswerFileRequestWithBody(server string, uuid openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/feedback-requests/%s/upload_answer_file/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewFeedbackSurveysListRequest constructs an http.Request for the FeedbackSurveysList method
 func NewFeedbackSurveysListRequest(server string, params *FeedbackSurveysListParams) (*http.Request, error) {
 	var err error
@@ -313982,6 +314484,42 @@ func NewMarketplaceOfferingUsersUpdateRuntimeStateRequestWithBody(server string,
 	}
 
 	operationPath := fmt.Sprintf("/api/marketplace-offering-users/%s/update_runtime_state/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewMarketplaceOfferingUsersUploadAnswerFileRequestWithBody constructs an http.Request for the MarketplaceOfferingUsersUploadAnswerFile method, with any body, and a specified content type
+func NewMarketplaceOfferingUsersUploadAnswerFileRequestWithBody(server string, uuid openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/marketplace-offering-users/%s/upload_answer_file/", pathParam0)
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -388702,6 +389240,42 @@ func NewOnboardingVerificationsSubmitAnswersRequestWithBody(server string, uuid 
 	return req, nil
 }
 
+// NewOnboardingVerificationsUploadAnswerFileRequestWithBody constructs an http.Request for the OnboardingVerificationsUploadAnswerFile method, with any body, and a specified content type
+func NewOnboardingVerificationsUploadAnswerFileRequestWithBody(server string, uuid openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/onboarding-verifications/%s/upload_answer_file/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewOnboardingPersonIdentifierFieldsRetrieveRequest constructs an http.Request for the OnboardingPersonIdentifierFieldsRetrieve method
 func NewOnboardingPersonIdentifierFieldsRetrieveRequest(server string, params *OnboardingPersonIdentifierFieldsRetrieveParams) (*http.Request, error) {
 	var err error
@@ -398799,6 +399373,42 @@ func NewOpenportalUnmanagedProjectsUpdateUserRequestWithBody(server string, uuid
 	}
 
 	operationPath := fmt.Sprintf("/api/openportal-unmanaged-projects/%s/update_user/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewOpenportalUnmanagedProjectsUploadAnswerFileRequestWithBody constructs an http.Request for the OpenportalUnmanagedProjectsUploadAnswerFile method, with any body, and a specified content type
+func NewOpenportalUnmanagedProjectsUploadAnswerFileRequestWithBody(server string, uuid openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/openportal-unmanaged-projects/%s/upload_answer_file/", pathParam0)
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -430938,6 +431548,42 @@ func NewProjectsUpdateUserRequestWithBody(server string, uuid openapi_types.UUID
 	return req, nil
 }
 
+// NewProjectsUploadAnswerFileRequestWithBody constructs an http.Request for the ProjectsUploadAnswerFile method, with any body, and a specified content type
+func NewProjectsUploadAnswerFileRequestWithBody(server string, uuid openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/projects/%s/upload_answer_file/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewPromotionsCampaignsListRequest constructs an http.Request for the PromotionsCampaignsList method
 func NewPromotionsCampaignsListRequest(server string, params *PromotionsCampaignsListParams) (*http.Request, error) {
 	var err error
@@ -439384,6 +440030,49 @@ func NewProposalProposalsResourceSubmitAnswersRequestWithBody(server string, uui
 	return req, nil
 }
 
+// NewProposalProposalsResourceUploadAnswerFileRequestWithBody constructs an http.Request for the ProposalProposalsResourceUploadAnswerFile method, with any body, and a specified content type
+func NewProposalProposalsResourceUploadAnswerFileRequestWithBody(server string, uuid string, objUuid string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "obj_uuid", objUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/proposal-proposals/%s/resources/%s/upload_answer_file/", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewProposalProposalsReviewerSuggestionCandidatesListRequest constructs an http.Request for the ProposalProposalsReviewerSuggestionCandidatesList method
 func NewProposalProposalsReviewerSuggestionCandidatesListRequest(server string, uuid openapi_types.UUID, params *ProposalProposalsReviewerSuggestionCandidatesListParams) (*http.Request, error) {
 	var err error
@@ -441621,6 +442310,129 @@ func NewProposalProposalsUpdateUserRequestWithBody(server string, uuid openapi_t
 	}
 
 	operationPath := fmt.Sprintf("/api/proposal-proposals/%s/update_user/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewProposalProposalsUploadStepChecklistAnswerFileRequestWithBody constructs an http.Request for the ProposalProposalsUploadStepChecklistAnswerFile method, with any body, and a specified content type
+func NewProposalProposalsUploadStepChecklistAnswerFileRequestWithBody(server string, uuid openapi_types.UUID, params *ProposalProposalsUploadStepChecklistAnswerFileParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/proposal-proposals/%s/upload-step-checklist-answer-file/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.ContributionUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "contribution_uuid", *params.ContributionUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Step != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "step", *params.Step, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.StepUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "step_uuid", *params.StepUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewProposalProposalsUploadAnswerFileRequestWithBody constructs an http.Request for the ProposalProposalsUploadAnswerFile method, with any body, and a specified content type
+func NewProposalProposalsUploadAnswerFileRequestWithBody(server string, uuid openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/proposal-proposals/%s/upload_answer_file/", pathParam0)
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -448507,6 +449319,272 @@ func NewProposalProtectedCallsPanelsUpdateRequestWithBody(server string, uuid st
 	}
 
 	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewProposalProtectedCallsPeopleListRequest constructs an http.Request for the ProposalProtectedCallsPeopleList method
+func NewProposalProtectedCallsPeopleListRequest(server string, uuid openapi_types.UUID, params *ProposalProtectedCallsPeopleListParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/proposal-protected-calls/%s/people/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.EvaluatorRoleUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "evaluator_role_uuid", *params.EvaluatorRoleUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Kind != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "kind", *params.Kind, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Page != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page", *params.Page, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PageSize != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page_size", *params.PageSize, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PanelUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "panel_uuid", *params.PanelUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.SearchString != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "search_string", *params.SearchString, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.UserUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "user_uuid", *params.UserUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewProposalProtectedCallsPeopleCountRequest constructs an http.Request for the ProposalProtectedCallsPeopleCount method
+func NewProposalProtectedCallsPeopleCountRequest(server string, uuid openapi_types.UUID, params *ProposalProtectedCallsPeopleCountParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/proposal-protected-calls/%s/people/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.EvaluatorRoleUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "evaluator_role_uuid", *params.EvaluatorRoleUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Kind != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "kind", *params.Kind, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Page != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page", *params.Page, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PageSize != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page_size", *params.PageSize, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PanelUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "panel_uuid", *params.PanelUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.SearchString != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "search_string", *params.SearchString, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.UserUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "user_uuid", *params.UserUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodHead, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
 
 	return req, nil
 }
@@ -476744,6 +477822,42 @@ func NewRoundMeetingNotesSubmitAnswersRequestWithBody(server string, uuid openap
 	return req, nil
 }
 
+// NewRoundMeetingNotesUploadAnswerFileRequestWithBody constructs an http.Request for the RoundMeetingNotesUploadAnswerFile method, with any body, and a specified content type
+func NewRoundMeetingNotesUploadAnswerFileRequestWithBody(server string, uuid openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/round-meeting-notes/%s/upload_answer_file/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewScienceDomainsListRequest constructs an http.Request for the ScienceDomainsList method
 func NewScienceDomainsListRequest(server string, params *ScienceDomainsListParams) (*http.Request, error) {
 	var err error
@@ -477506,6 +478620,18 @@ func NewScienceSubDomainsListRequest(server string, params *ScienceSubDomainsLis
 
 		}
 
+		if params.Query != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "query", *params.Query, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if encoded := queryValues.Encode(); encoded != "" {
 			rawQueryFragments = append(rawQueryFragments, encoded)
 		}
@@ -477623,6 +478749,18 @@ func NewScienceSubDomainsCountRequest(server string, params *ScienceSubDomainsCo
 		if params.PageSize != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page_size", *params.PageSize, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Query != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "query", *params.Query, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -507964,6 +509102,14 @@ type ClientWithResponsesInterface interface {
 	// Submit answers. A complete submission marks the request answered.
 	FeedbackRequestsSubmitAnswersWithResponse(ctx context.Context, uuid openapi_types.UUID, body FeedbackRequestsSubmitAnswersJSONRequestBody, reqEditors ...RequestEditorFn) (*FeedbackRequestsSubmitAnswersResponse, error)
 
+	// FeedbackRequestsUploadAnswerFileWithBodyWithResponse performs a POST /api/feedback-requests/{uuid}/upload_answer_file/ (the `FeedbackRequestsUploadAnswerFile` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Upload one file for a FILE or MULTIPLE_FILES question, apart from the answers. The file is checked against the question's allowed types, MIME types, size and page limits. The entry returned (name, size, mime_type, stored_file_id) is sent in the answer to that question with submit_answers, by the same user, to this checklist. Of the caller's uploads to the question that no saved answer names, only as many as one answer may hold (limit) are kept, the newest: the earlier ones are deleted and listed in discarded, and submit_answers refuses them. A file no answer names is deleted after a few days.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	FeedbackRequestsUploadAnswerFileWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*FeedbackRequestsUploadAnswerFileResponse, error)
+
 	// FeedbackSurveysListWithResponse performs a GET /api/feedback-surveys/ (the `FeedbackSurveysList` operationId) request.
 	//
 	// Returns a wrapper object for the known response body format(s).
@@ -512560,6 +513706,14 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with POST /api/marketplace-offering-users/{uuid}/update_runtime_state/ (the `MarketplaceOfferingUsersUpdateRuntimeState` operationId).
 	MarketplaceOfferingUsersUpdateRuntimeStateWithResponse(ctx context.Context, uuid openapi_types.UUID, body MarketplaceOfferingUsersUpdateRuntimeStateJSONRequestBody, reqEditors ...RequestEditorFn) (*MarketplaceOfferingUsersUpdateRuntimeStateResponse, error)
+
+	// MarketplaceOfferingUsersUploadAnswerFileWithBodyWithResponse performs a POST /api/marketplace-offering-users/{uuid}/upload_answer_file/ (the `MarketplaceOfferingUsersUploadAnswerFile` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Upload one file for a FILE or MULTIPLE_FILES question, apart from the answers. The file is checked against the question's allowed types, MIME types, size and page limits. The entry returned (name, size, mime_type, stored_file_id) is sent in the answer to that question with submit_answers, by the same user, to this checklist. Of the caller's uploads to the question that no saved answer names, only as many as one answer may hold (limit) are kept, the newest: the earlier ones are deleted and listed in discarded, and submit_answers refuses them. A file no answer names is deleted after a few days.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	MarketplaceOfferingUsersUploadAnswerFileWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*MarketplaceOfferingUsersUploadAnswerFileResponse, error)
 
 	// MarketplaceOpenstackDuplicateOfferingsListWithResponse performs a GET /api/marketplace-openstack-duplicate-offerings/ (the `MarketplaceOpenstackDuplicateOfferingsList` operationId) request.
 	//
@@ -521311,6 +522465,14 @@ type ClientWithResponsesInterface interface {
 	// Submit answers to checklist questions. Automatically detects which checklist (customer or intent) each question belongs to.
 	OnboardingVerificationsSubmitAnswersWithResponse(ctx context.Context, uuid openapi_types.UUID, body OnboardingVerificationsSubmitAnswersJSONRequestBody, reqEditors ...RequestEditorFn) (*OnboardingVerificationsSubmitAnswersResponse, error)
 
+	// OnboardingVerificationsUploadAnswerFileWithBodyWithResponse performs a POST /api/onboarding-verifications/{uuid}/upload_answer_file/ (the `OnboardingVerificationsUploadAnswerFile` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Upload one file for a FILE or MULTIPLE_FILES question, apart from the answers. The file is checked against the question's allowed types, MIME types, size and page limits. The entry returned (name, size, mime_type, stored_file_id) is sent in the answer to that question with submit_answers, by the same user, to this checklist. Of the caller's uploads to the question that no saved answer names, only as many as one answer may hold (limit) are kept, the newest: the earlier ones are deleted and listed in discarded, and submit_answers refuses them. A file no answer names is deleted after a few days.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	OnboardingVerificationsUploadAnswerFileWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*OnboardingVerificationsUploadAnswerFileResponse, error)
+
 	// OnboardingPersonIdentifierFieldsRetrieveWithResponse performs a GET /api/onboarding/person-identifier-fields/ (the `OnboardingPersonIdentifierFieldsRetrieve` operationId) request.
 	//
 	// Return person identifier field specification for a specific validation method. The validation_method parameter should match one of the available methods (e.g., 'ariregister', 'wirtschaftscompass', 'bolagsverket', 'breg').
@@ -522418,6 +523580,14 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with POST /api/openportal-unmanaged-projects/{uuid}/update_user/ (the `OpenportalUnmanagedProjectsUpdateUser` operationId).
 	OpenportalUnmanagedProjectsUpdateUserWithResponse(ctx context.Context, uuid openapi_types.UUID, body OpenportalUnmanagedProjectsUpdateUserJSONRequestBody, reqEditors ...RequestEditorFn) (*OpenportalUnmanagedProjectsUpdateUserResponse, error)
+
+	// OpenportalUnmanagedProjectsUploadAnswerFileWithBodyWithResponse performs a POST /api/openportal-unmanaged-projects/{uuid}/upload_answer_file/ (the `OpenportalUnmanagedProjectsUploadAnswerFile` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Upload one file for a FILE or MULTIPLE_FILES question, apart from the answers. The file is checked against the question's allowed types, MIME types, size and page limits. The entry returned (name, size, mime_type, stored_file_id) is sent in the answer to that question with submit_answers, by the same user, to this checklist. Of the caller's uploads to the question that no saved answer names, only as many as one answer may hold (limit) are kept, the newest: the earlier ones are deleted and listed in discarded, and submit_answers refuses them. A file no answer names is deleted after a few days.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	OpenportalUnmanagedProjectsUploadAnswerFileWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*OpenportalUnmanagedProjectsUploadAnswerFileResponse, error)
 
 	// OpenportalUserinfoListWithResponse performs a GET /api/openportal-userinfo/ (the `OpenportalUserinfoList` operationId) request.
 	//
@@ -527026,6 +528196,14 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /api/projects/{uuid}/update_user/ (the `ProjectsUpdateUser` operationId).
 	ProjectsUpdateUserWithResponse(ctx context.Context, uuid openapi_types.UUID, body ProjectsUpdateUserJSONRequestBody, reqEditors ...RequestEditorFn) (*ProjectsUpdateUserResponse, error)
 
+	// ProjectsUploadAnswerFileWithBodyWithResponse performs a POST /api/projects/{uuid}/upload_answer_file/ (the `ProjectsUploadAnswerFile` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Upload one file for a FILE or MULTIPLE_FILES question, apart from the answers. The file is checked against the question's allowed types, MIME types, size and page limits. The entry returned (name, size, mime_type, stored_file_id) is sent in the answer to that question with submit_answers, by the same user, to this checklist. Of the caller's uploads to the question that no saved answer names, only as many as one answer may hold (limit) are kept, the newest: the earlier ones are deleted and listed in discarded, and submit_answers refuses them. A file no answer names is deleted after a few days.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	ProjectsUploadAnswerFileWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ProjectsUploadAnswerFileResponse, error)
+
 	// PromotionsCampaignsListWithResponse performs a GET /api/promotions-campaigns/ (the `PromotionsCampaignsList` operationId) request.
 	//
 	// Returns a wrapper object for the known response body format(s).
@@ -527902,6 +529080,14 @@ type ClientWithResponsesInterface interface {
 	// Answer the questions the call offering asks of this resource request. Open to whoever may change the proposal's requested resources: the applicant team while the proposal is a draft or a request for changes unlocks its resources, and the call team.
 	ProposalProposalsResourceSubmitAnswersWithResponse(ctx context.Context, uuid string, objUuid string, body ProposalProposalsResourceSubmitAnswersJSONRequestBody, reqEditors ...RequestEditorFn) (*ProposalProposalsResourceSubmitAnswersResponse, error)
 
+	// ProposalProposalsResourceUploadAnswerFileWithBodyWithResponse performs a POST /api/proposal-proposals/{uuid}/resources/{obj_uuid}/upload_answer_file/ (the `ProposalProposalsResourceUploadAnswerFile` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Upload one file for a file question the call offering asks of this resource request, apart from the answers, for resource_submit_answers to name by the stored_file_id returned. Open to whoever may answer the questions.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	ProposalProposalsResourceUploadAnswerFileWithBodyWithResponse(ctx context.Context, uuid string, objUuid string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ProposalProposalsResourceUploadAnswerFileResponse, error)
+
 	// ProposalProposalsReviewerSuggestionCandidatesListWithResponse performs a GET /api/proposal-proposals/{uuid}/reviewer_suggestion_candidates/ (the `ProposalProposalsReviewerSuggestionCandidatesList` operationId) request.
 	//
 	// Registered users the caller may suggest as reviewers: those with a published reviewer profile and those in the call's reviewer pool, at most 20, never with their e-mail address. The applicant team, the caller and the proposal's evaluator role holders are left out; a standing conflict of interest is flagged. For the holders of the evaluator role of the active step collecting reviewer suggestions.
@@ -528143,6 +529329,22 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with POST /api/proposal-proposals/{uuid}/update_user/ (the `ProposalProposalsUpdateUser` operationId).
 	ProposalProposalsUpdateUserWithResponse(ctx context.Context, uuid openapi_types.UUID, body ProposalProposalsUpdateUserJSONRequestBody, reqEditors ...RequestEditorFn) (*ProposalProposalsUpdateUserResponse, error)
+
+	// ProposalProposalsUploadStepChecklistAnswerFileWithBodyWithResponse performs a POST /api/proposal-proposals/{uuid}/upload-step-checklist-answer-file/ (the `ProposalProposalsUploadStepChecklistAnswerFile` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Upload one file for a file question of a workflow step's checklist, apart from the answers, for submit-step-checklist-answers to name by the stored_file_id returned. The same caller, step and contribution as the answers.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	ProposalProposalsUploadStepChecklistAnswerFileWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, params *ProposalProposalsUploadStepChecklistAnswerFileParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ProposalProposalsUploadStepChecklistAnswerFileResponse, error)
+
+	// ProposalProposalsUploadAnswerFileWithBodyWithResponse performs a POST /api/proposal-proposals/{uuid}/upload_answer_file/ (the `ProposalProposalsUploadAnswerFile` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Upload one file for a FILE or MULTIPLE_FILES question, apart from the answers. The file is checked against the question's allowed types, MIME types, size and page limits. The entry returned (name, size, mime_type, stored_file_id) is sent in the answer to that question with submit_answers, by the same user, to this checklist. Of the caller's uploads to the question that no saved answer names, only as many as one answer may hold (limit) are kept, the newest: the earlier ones are deleted and listed in discarded, and submit_answers refuses them. A file no answer names is deleted after a few days.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	ProposalProposalsUploadAnswerFileWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ProposalProposalsUploadAnswerFileResponse, error)
 
 	// ProposalProposalsWithdrawWithBodyWithResponse performs a POST /api/proposal-proposals/{uuid}/withdraw/ (the `ProposalProposalsWithdraw` operationId) request,
 	// with any type of body and a specified content type.
@@ -529011,6 +530213,24 @@ type ClientWithResponsesInterface interface {
 	// ProposalProtectedCallsPanelsUpdateWithResponse performs a PUT /api/proposal-protected-calls/{uuid}/panels/{obj_uuid}/ (the `ProposalProtectedCallsPanelsUpdate` operationId) request.
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	ProposalProtectedCallsPanelsUpdateWithResponse(ctx context.Context, uuid string, objUuid string, body ProposalProtectedCallsPanelsUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsPanelsUpdateResponse, error)
+
+	// ProposalProtectedCallsPeopleListWithResponse List the call's people and their positions
+	//
+	// One row per person and position on the call: roles granted on the call or its rounds, the panel chairs and vice-chairs of the call, its rounds and its domain panels, domain panel members, evaluator roles held on its proposals, and expert contracts. Ordered by kind, scope and name. Positions are changed where they are managed, not here.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/proposal-protected-calls/{uuid}/people/ (the `ProposalProtectedCallsPeopleList` operationId).
+	ProposalProtectedCallsPeopleListWithResponse(ctx context.Context, uuid openapi_types.UUID, params *ProposalProtectedCallsPeopleListParams, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsPeopleListResponse, error)
+
+	// ProposalProtectedCallsPeopleCountWithResponse List the call's people and their positions
+	//
+	// Get number of items in the collection matching the request parameters.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with HEAD /api/proposal-protected-calls/{uuid}/people/ (the `ProposalProtectedCallsPeopleCount` operationId).
+	ProposalProtectedCallsPeopleCountWithResponse(ctx context.Context, uuid openapi_types.UUID, params *ProposalProtectedCallsPeopleCountParams, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsPeopleCountResponse, error)
 
 	// ProposalProtectedCallsProposalRolesListWithResponse performs a GET /api/proposal-protected-calls/{uuid}/proposal_roles/ (the `ProposalProtectedCallsProposalRolesList` operationId) request.
 	//
@@ -532549,6 +533769,14 @@ type ClientWithResponsesInterface interface {
 	//
 	// Answer the round report's form, as its author, until the report is submitted.
 	RoundMeetingNotesSubmitAnswersWithResponse(ctx context.Context, uuid openapi_types.UUID, body RoundMeetingNotesSubmitAnswersJSONRequestBody, reqEditors ...RequestEditorFn) (*RoundMeetingNotesSubmitAnswersResponse, error)
+
+	// RoundMeetingNotesUploadAnswerFileWithBodyWithResponse performs a POST /api/round-meeting-notes/{uuid}/upload_answer_file/ (the `RoundMeetingNotesUploadAnswerFile` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Upload one file for a FILE or MULTIPLE_FILES question, apart from the answers. The file is checked against the question's allowed types, MIME types, size and page limits. The entry returned (name, size, mime_type, stored_file_id) is sent in the answer to that question with submit_answers, by the same user, to this checklist. Of the caller's uploads to the question that no saved answer names, only as many as one answer may hold (limit) are kept, the newest: the earlier ones are deleted and listed in discarded, and submit_answers refuses them. A file no answer names is deleted after a few days.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	RoundMeetingNotesUploadAnswerFileWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*RoundMeetingNotesUploadAnswerFileResponse, error)
 
 	// ScienceDomainsListWithResponse performs a GET /api/science-domains/ (the `ScienceDomainsList` operationId) request.
 	//
@@ -559880,6 +561108,61 @@ func (r FeedbackRequestsSubmitAnswersResponse) ContentType() string {
 	return ""
 }
 
+type FeedbackRequestsUploadAnswerFileResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *AnswerFileUploadResponse
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *interface{}
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *interface{}
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r FeedbackRequestsUploadAnswerFileResponse) GetJSON201() *AnswerFileUploadResponse {
+	return r.JSON201
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r FeedbackRequestsUploadAnswerFileResponse) GetJSON400() *interface{} {
+	return r.JSON400
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r FeedbackRequestsUploadAnswerFileResponse) GetJSON404() *interface{} {
+	return r.JSON404
+}
+
+// GetBody returns the raw response body bytes
+func (r FeedbackRequestsUploadAnswerFileResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r FeedbackRequestsUploadAnswerFileResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r FeedbackRequestsUploadAnswerFileResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r FeedbackRequestsUploadAnswerFileResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 // FeedbackSurveysListResponse200Headers the declared response headers of an HTTP 200 response for FeedbackSurveysList
 type FeedbackSurveysListResponse200Headers struct {
 	XResultCount *int
@@ -578677,6 +579960,61 @@ func (r MarketplaceOfferingUsersUpdateRuntimeStateResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r MarketplaceOfferingUsersUpdateRuntimeStateResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type MarketplaceOfferingUsersUploadAnswerFileResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *AnswerFileUploadResponse
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *interface{}
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *interface{}
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r MarketplaceOfferingUsersUploadAnswerFileResponse) GetJSON201() *AnswerFileUploadResponse {
+	return r.JSON201
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r MarketplaceOfferingUsersUploadAnswerFileResponse) GetJSON400() *interface{} {
+	return r.JSON400
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r MarketplaceOfferingUsersUploadAnswerFileResponse) GetJSON404() *interface{} {
+	return r.JSON404
+}
+
+// GetBody returns the raw response body bytes
+func (r MarketplaceOfferingUsersUploadAnswerFileResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r MarketplaceOfferingUsersUploadAnswerFileResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r MarketplaceOfferingUsersUploadAnswerFileResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r MarketplaceOfferingUsersUploadAnswerFileResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -611609,6 +612947,61 @@ func (r OnboardingVerificationsSubmitAnswersResponse) ContentType() string {
 	return ""
 }
 
+type OnboardingVerificationsUploadAnswerFileResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *AnswerFileUploadResponse
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *interface{}
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *interface{}
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r OnboardingVerificationsUploadAnswerFileResponse) GetJSON201() *AnswerFileUploadResponse {
+	return r.JSON201
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r OnboardingVerificationsUploadAnswerFileResponse) GetJSON400() *interface{} {
+	return r.JSON400
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r OnboardingVerificationsUploadAnswerFileResponse) GetJSON404() *interface{} {
+	return r.JSON404
+}
+
+// GetBody returns the raw response body bytes
+func (r OnboardingVerificationsUploadAnswerFileResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r OnboardingVerificationsUploadAnswerFileResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r OnboardingVerificationsUploadAnswerFileResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r OnboardingVerificationsUploadAnswerFileResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type OnboardingPersonIdentifierFieldsRetrieveResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -616433,6 +617826,61 @@ func (r OpenportalUnmanagedProjectsUpdateUserResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r OpenportalUnmanagedProjectsUpdateUserResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type OpenportalUnmanagedProjectsUploadAnswerFileResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *AnswerFileUploadResponse
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *interface{}
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *interface{}
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r OpenportalUnmanagedProjectsUploadAnswerFileResponse) GetJSON201() *AnswerFileUploadResponse {
+	return r.JSON201
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r OpenportalUnmanagedProjectsUploadAnswerFileResponse) GetJSON400() *interface{} {
+	return r.JSON400
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r OpenportalUnmanagedProjectsUploadAnswerFileResponse) GetJSON404() *interface{} {
+	return r.JSON404
+}
+
+// GetBody returns the raw response body bytes
+func (r OpenportalUnmanagedProjectsUploadAnswerFileResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r OpenportalUnmanagedProjectsUploadAnswerFileResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r OpenportalUnmanagedProjectsUploadAnswerFileResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r OpenportalUnmanagedProjectsUploadAnswerFileResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -632739,6 +634187,61 @@ func (r ProjectsUpdateUserResponse) ContentType() string {
 	return ""
 }
 
+type ProjectsUploadAnswerFileResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *AnswerFileUploadResponse
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *interface{}
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *interface{}
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r ProjectsUploadAnswerFileResponse) GetJSON201() *AnswerFileUploadResponse {
+	return r.JSON201
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r ProjectsUploadAnswerFileResponse) GetJSON400() *interface{} {
+	return r.JSON400
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r ProjectsUploadAnswerFileResponse) GetJSON404() *interface{} {
+	return r.JSON404
+}
+
+// GetBody returns the raw response body bytes
+func (r ProjectsUploadAnswerFileResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ProjectsUploadAnswerFileResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ProjectsUploadAnswerFileResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ProjectsUploadAnswerFileResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 // PromotionsCampaignsListResponse200Headers the declared response headers of an HTTP 200 response for PromotionsCampaignsList
 type PromotionsCampaignsListResponse200Headers struct {
 	XResultCount *int
@@ -636684,6 +638187,61 @@ func (r ProposalProposalsResourceSubmitAnswersResponse) ContentType() string {
 	return ""
 }
 
+type ProposalProposalsResourceUploadAnswerFileResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *AnswerFileUploadResponse
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *interface{}
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *interface{}
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r ProposalProposalsResourceUploadAnswerFileResponse) GetJSON201() *AnswerFileUploadResponse {
+	return r.JSON201
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r ProposalProposalsResourceUploadAnswerFileResponse) GetJSON400() *interface{} {
+	return r.JSON400
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r ProposalProposalsResourceUploadAnswerFileResponse) GetJSON404() *interface{} {
+	return r.JSON404
+}
+
+// GetBody returns the raw response body bytes
+func (r ProposalProposalsResourceUploadAnswerFileResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ProposalProposalsResourceUploadAnswerFileResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ProposalProposalsResourceUploadAnswerFileResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ProposalProposalsResourceUploadAnswerFileResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 // ProposalProposalsReviewerSuggestionCandidatesListResponse200Headers the declared response headers of an HTTP 200 response for ProposalProposalsReviewerSuggestionCandidatesList
 type ProposalProposalsReviewerSuggestionCandidatesListResponse200Headers struct {
 	XResultCount *int
@@ -637691,6 +639249,109 @@ func (r ProposalProposalsUpdateUserResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r ProposalProposalsUpdateUserResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ProposalProposalsUploadStepChecklistAnswerFileResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *AnswerFileUploadResponse
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *interface{}
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r ProposalProposalsUploadStepChecklistAnswerFileResponse) GetJSON201() *AnswerFileUploadResponse {
+	return r.JSON201
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r ProposalProposalsUploadStepChecklistAnswerFileResponse) GetJSON400() *interface{} {
+	return r.JSON400
+}
+
+// GetBody returns the raw response body bytes
+func (r ProposalProposalsUploadStepChecklistAnswerFileResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ProposalProposalsUploadStepChecklistAnswerFileResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ProposalProposalsUploadStepChecklistAnswerFileResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ProposalProposalsUploadStepChecklistAnswerFileResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ProposalProposalsUploadAnswerFileResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *AnswerFileUploadResponse
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *interface{}
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *interface{}
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r ProposalProposalsUploadAnswerFileResponse) GetJSON201() *AnswerFileUploadResponse {
+	return r.JSON201
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r ProposalProposalsUploadAnswerFileResponse) GetJSON400() *interface{} {
+	return r.JSON400
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r ProposalProposalsUploadAnswerFileResponse) GetJSON404() *interface{} {
+	return r.JSON404
+}
+
+// GetBody returns the raw response body bytes
+func (r ProposalProposalsUploadAnswerFileResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ProposalProposalsUploadAnswerFileResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ProposalProposalsUploadAnswerFileResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ProposalProposalsUploadAnswerFileResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -641176,6 +642837,88 @@ func (r ProposalProtectedCallsPanelsUpdateResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r ProposalProtectedCallsPanelsUpdateResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+// ProposalProtectedCallsPeopleListResponse200Headers the declared response headers of an HTTP 200 response for ProposalProtectedCallsPeopleList
+type ProposalProtectedCallsPeopleListResponse200Headers struct {
+	XResultCount *int
+}
+
+type ProposalProtectedCallsPeopleListResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *[]CallPerson
+	// Headers200 the parsed response headers for an HTTP 200 response
+	Headers200 *ProposalProtectedCallsPeopleListResponse200Headers
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ProposalProtectedCallsPeopleListResponse) GetJSON200() *[]CallPerson {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r ProposalProtectedCallsPeopleListResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ProposalProtectedCallsPeopleListResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ProposalProtectedCallsPeopleListResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ProposalProtectedCallsPeopleListResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ProposalProtectedCallsPeopleCountResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// GetBody returns the raw response body bytes
+func (r ProposalProtectedCallsPeopleCountResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ProposalProtectedCallsPeopleCountResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ProposalProtectedCallsPeopleCountResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ProposalProtectedCallsPeopleCountResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -657823,6 +659566,61 @@ func (r RoundMeetingNotesSubmitAnswersResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r RoundMeetingNotesSubmitAnswersResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type RoundMeetingNotesUploadAnswerFileResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *AnswerFileUploadResponse
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *interface{}
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *interface{}
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r RoundMeetingNotesUploadAnswerFileResponse) GetJSON201() *AnswerFileUploadResponse {
+	return r.JSON201
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r RoundMeetingNotesUploadAnswerFileResponse) GetJSON400() *interface{} {
+	return r.JSON400
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r RoundMeetingNotesUploadAnswerFileResponse) GetJSON404() *interface{} {
+	return r.JSON404
+}
+
+// GetBody returns the raw response body bytes
+func (r RoundMeetingNotesUploadAnswerFileResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r RoundMeetingNotesUploadAnswerFileResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r RoundMeetingNotesUploadAnswerFileResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r RoundMeetingNotesUploadAnswerFileResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -681247,6 +683045,20 @@ func (c *ClientWithResponses) FeedbackRequestsSubmitAnswersWithResponse(ctx cont
 	return ParseFeedbackRequestsSubmitAnswersResponse(rsp)
 }
 
+// FeedbackRequestsUploadAnswerFileWithBodyWithResponse performs a POST /api/feedback-requests/{uuid}/upload_answer_file/ (the `FeedbackRequestsUploadAnswerFile` operationId) request,
+// with any type of body and a specified content type.
+//
+// Upload one file for a FILE or MULTIPLE_FILES question, apart from the answers. The file is checked against the question's allowed types, MIME types, size and page limits. The entry returned (name, size, mime_type, stored_file_id) is sent in the answer to that question with submit_answers, by the same user, to this checklist. Of the caller's uploads to the question that no saved answer names, only as many as one answer may hold (limit) are kept, the newest: the earlier ones are deleted and listed in discarded, and submit_answers refuses them. A file no answer names is deleted after a few days.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) FeedbackRequestsUploadAnswerFileWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*FeedbackRequestsUploadAnswerFileResponse, error) {
+	rsp, err := c.FeedbackRequestsUploadAnswerFileWithBody(ctx, uuid, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseFeedbackRequestsUploadAnswerFileResponse(rsp)
+}
+
 // FeedbackSurveysListWithResponse performs a GET /api/feedback-surveys/ (the `FeedbackSurveysList` operationId) request.
 //
 // Returns a wrapper object for the known response body format(s).
@@ -689578,6 +691390,20 @@ func (c *ClientWithResponses) MarketplaceOfferingUsersUpdateRuntimeStateWithResp
 		return nil, err
 	}
 	return ParseMarketplaceOfferingUsersUpdateRuntimeStateResponse(rsp)
+}
+
+// MarketplaceOfferingUsersUploadAnswerFileWithBodyWithResponse performs a POST /api/marketplace-offering-users/{uuid}/upload_answer_file/ (the `MarketplaceOfferingUsersUploadAnswerFile` operationId) request,
+// with any type of body and a specified content type.
+//
+// Upload one file for a FILE or MULTIPLE_FILES question, apart from the answers. The file is checked against the question's allowed types, MIME types, size and page limits. The entry returned (name, size, mime_type, stored_file_id) is sent in the answer to that question with submit_answers, by the same user, to this checklist. Of the caller's uploads to the question that no saved answer names, only as many as one answer may hold (limit) are kept, the newest: the earlier ones are deleted and listed in discarded, and submit_answers refuses them. A file no answer names is deleted after a few days.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) MarketplaceOfferingUsersUploadAnswerFileWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*MarketplaceOfferingUsersUploadAnswerFileResponse, error) {
+	rsp, err := c.MarketplaceOfferingUsersUploadAnswerFileWithBody(ctx, uuid, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseMarketplaceOfferingUsersUploadAnswerFileResponse(rsp)
 }
 
 // MarketplaceOpenstackDuplicateOfferingsListWithResponse performs a GET /api/marketplace-openstack-duplicate-offerings/ (the `MarketplaceOpenstackDuplicateOfferingsList` operationId) request.
@@ -704873,6 +706699,20 @@ func (c *ClientWithResponses) OnboardingVerificationsSubmitAnswersWithResponse(c
 	return ParseOnboardingVerificationsSubmitAnswersResponse(rsp)
 }
 
+// OnboardingVerificationsUploadAnswerFileWithBodyWithResponse performs a POST /api/onboarding-verifications/{uuid}/upload_answer_file/ (the `OnboardingVerificationsUploadAnswerFile` operationId) request,
+// with any type of body and a specified content type.
+//
+// Upload one file for a FILE or MULTIPLE_FILES question, apart from the answers. The file is checked against the question's allowed types, MIME types, size and page limits. The entry returned (name, size, mime_type, stored_file_id) is sent in the answer to that question with submit_answers, by the same user, to this checklist. Of the caller's uploads to the question that no saved answer names, only as many as one answer may hold (limit) are kept, the newest: the earlier ones are deleted and listed in discarded, and submit_answers refuses them. A file no answer names is deleted after a few days.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) OnboardingVerificationsUploadAnswerFileWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*OnboardingVerificationsUploadAnswerFileResponse, error) {
+	rsp, err := c.OnboardingVerificationsUploadAnswerFileWithBody(ctx, uuid, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseOnboardingVerificationsUploadAnswerFileResponse(rsp)
+}
+
 // OnboardingPersonIdentifierFieldsRetrieveWithResponse performs a GET /api/onboarding/person-identifier-fields/ (the `OnboardingPersonIdentifierFieldsRetrieve` operationId) request.
 //
 // Return person identifier field specification for a specific validation method. The validation_method parameter should match one of the available methods (e.g., 'ariregister', 'wirtschaftscompass', 'bolagsverket', 'breg').
@@ -706941,6 +708781,20 @@ func (c *ClientWithResponses) OpenportalUnmanagedProjectsUpdateUserWithResponse(
 		return nil, err
 	}
 	return ParseOpenportalUnmanagedProjectsUpdateUserResponse(rsp)
+}
+
+// OpenportalUnmanagedProjectsUploadAnswerFileWithBodyWithResponse performs a POST /api/openportal-unmanaged-projects/{uuid}/upload_answer_file/ (the `OpenportalUnmanagedProjectsUploadAnswerFile` operationId) request,
+// with any type of body and a specified content type.
+//
+// Upload one file for a FILE or MULTIPLE_FILES question, apart from the answers. The file is checked against the question's allowed types, MIME types, size and page limits. The entry returned (name, size, mime_type, stored_file_id) is sent in the answer to that question with submit_answers, by the same user, to this checklist. Of the caller's uploads to the question that no saved answer names, only as many as one answer may hold (limit) are kept, the newest: the earlier ones are deleted and listed in discarded, and submit_answers refuses them. A file no answer names is deleted after a few days.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) OpenportalUnmanagedProjectsUploadAnswerFileWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*OpenportalUnmanagedProjectsUploadAnswerFileResponse, error) {
+	rsp, err := c.OpenportalUnmanagedProjectsUploadAnswerFileWithBody(ctx, uuid, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseOpenportalUnmanagedProjectsUploadAnswerFileResponse(rsp)
 }
 
 // OpenportalUserinfoListWithResponse performs a GET /api/openportal-userinfo/ (the `OpenportalUserinfoList` operationId) request.
@@ -714858,6 +716712,20 @@ func (c *ClientWithResponses) ProjectsUpdateUserWithResponse(ctx context.Context
 	return ParseProjectsUpdateUserResponse(rsp)
 }
 
+// ProjectsUploadAnswerFileWithBodyWithResponse performs a POST /api/projects/{uuid}/upload_answer_file/ (the `ProjectsUploadAnswerFile` operationId) request,
+// with any type of body and a specified content type.
+//
+// Upload one file for a FILE or MULTIPLE_FILES question, apart from the answers. The file is checked against the question's allowed types, MIME types, size and page limits. The entry returned (name, size, mime_type, stored_file_id) is sent in the answer to that question with submit_answers, by the same user, to this checklist. Of the caller's uploads to the question that no saved answer names, only as many as one answer may hold (limit) are kept, the newest: the earlier ones are deleted and listed in discarded, and submit_answers refuses them. A file no answer names is deleted after a few days.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) ProjectsUploadAnswerFileWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ProjectsUploadAnswerFileResponse, error) {
+	rsp, err := c.ProjectsUploadAnswerFileWithBody(ctx, uuid, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseProjectsUploadAnswerFileResponse(rsp)
+}
+
 // PromotionsCampaignsListWithResponse performs a GET /api/promotions-campaigns/ (the `PromotionsCampaignsList` operationId) request.
 //
 // Returns a wrapper object for the known response body format(s).
@@ -716514,6 +718382,20 @@ func (c *ClientWithResponses) ProposalProposalsResourceSubmitAnswersWithResponse
 	return ParseProposalProposalsResourceSubmitAnswersResponse(rsp)
 }
 
+// ProposalProposalsResourceUploadAnswerFileWithBodyWithResponse performs a POST /api/proposal-proposals/{uuid}/resources/{obj_uuid}/upload_answer_file/ (the `ProposalProposalsResourceUploadAnswerFile` operationId) request,
+// with any type of body and a specified content type.
+//
+// Upload one file for a file question the call offering asks of this resource request, apart from the answers, for resource_submit_answers to name by the stored_file_id returned. Open to whoever may answer the questions.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) ProposalProposalsResourceUploadAnswerFileWithBodyWithResponse(ctx context.Context, uuid string, objUuid string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ProposalProposalsResourceUploadAnswerFileResponse, error) {
+	rsp, err := c.ProposalProposalsResourceUploadAnswerFileWithBody(ctx, uuid, objUuid, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseProposalProposalsResourceUploadAnswerFileResponse(rsp)
+}
+
 // ProposalProposalsReviewerSuggestionCandidatesListWithResponse performs a GET /api/proposal-proposals/{uuid}/reviewer_suggestion_candidates/ (the `ProposalProposalsReviewerSuggestionCandidatesList` operationId) request.
 //
 // Registered users the caller may suggest as reviewers: those with a published reviewer profile and those in the call's reviewer pool, at most 20, never with their e-mail address. The applicant team, the caller and the proposal's evaluator role holders are left out; a standing conflict of interest is flagged. For the holders of the evaluator role of the active step collecting reviewer suggestions.
@@ -716958,6 +718840,34 @@ func (c *ClientWithResponses) ProposalProposalsUpdateUserWithResponse(ctx contex
 		return nil, err
 	}
 	return ParseProposalProposalsUpdateUserResponse(rsp)
+}
+
+// ProposalProposalsUploadStepChecklistAnswerFileWithBodyWithResponse performs a POST /api/proposal-proposals/{uuid}/upload-step-checklist-answer-file/ (the `ProposalProposalsUploadStepChecklistAnswerFile` operationId) request,
+// with any type of body and a specified content type.
+//
+// Upload one file for a file question of a workflow step's checklist, apart from the answers, for submit-step-checklist-answers to name by the stored_file_id returned. The same caller, step and contribution as the answers.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) ProposalProposalsUploadStepChecklistAnswerFileWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, params *ProposalProposalsUploadStepChecklistAnswerFileParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ProposalProposalsUploadStepChecklistAnswerFileResponse, error) {
+	rsp, err := c.ProposalProposalsUploadStepChecklistAnswerFileWithBody(ctx, uuid, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseProposalProposalsUploadStepChecklistAnswerFileResponse(rsp)
+}
+
+// ProposalProposalsUploadAnswerFileWithBodyWithResponse performs a POST /api/proposal-proposals/{uuid}/upload_answer_file/ (the `ProposalProposalsUploadAnswerFile` operationId) request,
+// with any type of body and a specified content type.
+//
+// Upload one file for a FILE or MULTIPLE_FILES question, apart from the answers. The file is checked against the question's allowed types, MIME types, size and page limits. The entry returned (name, size, mime_type, stored_file_id) is sent in the answer to that question with submit_answers, by the same user, to this checklist. Of the caller's uploads to the question that no saved answer names, only as many as one answer may hold (limit) are kept, the newest: the earlier ones are deleted and listed in discarded, and submit_answers refuses them. A file no answer names is deleted after a few days.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) ProposalProposalsUploadAnswerFileWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ProposalProposalsUploadAnswerFileResponse, error) {
+	rsp, err := c.ProposalProposalsUploadAnswerFileWithBody(ctx, uuid, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseProposalProposalsUploadAnswerFileResponse(rsp)
 }
 
 // ProposalProposalsWithdrawWithBodyWithResponse performs a POST /api/proposal-proposals/{uuid}/withdraw/ (the `ProposalProposalsWithdraw` operationId) request,
@@ -718600,6 +720510,36 @@ func (c *ClientWithResponses) ProposalProtectedCallsPanelsUpdateWithResponse(ctx
 		return nil, err
 	}
 	return ParseProposalProtectedCallsPanelsUpdateResponse(rsp)
+}
+
+// ProposalProtectedCallsPeopleListWithResponse List the call's people and their positions
+//
+// One row per person and position on the call: roles granted on the call or its rounds, the panel chairs and vice-chairs of the call, its rounds and its domain panels, domain panel members, evaluator roles held on its proposals, and expert contracts. Ordered by kind, scope and name. Positions are changed where they are managed, not here.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/proposal-protected-calls/{uuid}/people/ (the `ProposalProtectedCallsPeopleList` operationId).
+func (c *ClientWithResponses) ProposalProtectedCallsPeopleListWithResponse(ctx context.Context, uuid openapi_types.UUID, params *ProposalProtectedCallsPeopleListParams, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsPeopleListResponse, error) {
+	rsp, err := c.ProposalProtectedCallsPeopleList(ctx, uuid, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseProposalProtectedCallsPeopleListResponse(rsp)
+}
+
+// ProposalProtectedCallsPeopleCountWithResponse List the call's people and their positions
+//
+// Get number of items in the collection matching the request parameters.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with HEAD /api/proposal-protected-calls/{uuid}/people/ (the `ProposalProtectedCallsPeopleCount` operationId).
+func (c *ClientWithResponses) ProposalProtectedCallsPeopleCountWithResponse(ctx context.Context, uuid openapi_types.UUID, params *ProposalProtectedCallsPeopleCountParams, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsPeopleCountResponse, error) {
+	rsp, err := c.ProposalProtectedCallsPeopleCount(ctx, uuid, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseProposalProtectedCallsPeopleCountResponse(rsp)
 }
 
 // ProposalProtectedCallsProposalRolesListWithResponse performs a GET /api/proposal-protected-calls/{uuid}/proposal_roles/ (the `ProposalProtectedCallsProposalRolesList` operationId) request.
@@ -725432,6 +727372,20 @@ func (c *ClientWithResponses) RoundMeetingNotesSubmitAnswersWithResponse(ctx con
 		return nil, err
 	}
 	return ParseRoundMeetingNotesSubmitAnswersResponse(rsp)
+}
+
+// RoundMeetingNotesUploadAnswerFileWithBodyWithResponse performs a POST /api/round-meeting-notes/{uuid}/upload_answer_file/ (the `RoundMeetingNotesUploadAnswerFile` operationId) request,
+// with any type of body and a specified content type.
+//
+// Upload one file for a FILE or MULTIPLE_FILES question, apart from the answers. The file is checked against the question's allowed types, MIME types, size and page limits. The entry returned (name, size, mime_type, stored_file_id) is sent in the answer to that question with submit_answers, by the same user, to this checklist. Of the caller's uploads to the question that no saved answer names, only as many as one answer may hold (limit) are kept, the newest: the earlier ones are deleted and listed in discarded, and submit_answers refuses them. A file no answer names is deleted after a few days.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) RoundMeetingNotesUploadAnswerFileWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*RoundMeetingNotesUploadAnswerFileResponse, error) {
+	rsp, err := c.RoundMeetingNotesUploadAnswerFileWithBody(ctx, uuid, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseRoundMeetingNotesUploadAnswerFileResponse(rsp)
 }
 
 // ScienceDomainsListWithResponse performs a GET /api/science-domains/ (the `ScienceDomainsList` operationId) request.
@@ -746389,6 +748343,46 @@ func ParseFeedbackRequestsSubmitAnswersResponse(rsp *http.Response) (*FeedbackRe
 	return response, nil
 }
 
+// ParseFeedbackRequestsUploadAnswerFileResponse parses an HTTP response from a FeedbackRequestsUploadAnswerFileWithResponse call
+func ParseFeedbackRequestsUploadAnswerFileResponse(rsp *http.Response) (*FeedbackRequestsUploadAnswerFileResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &FeedbackRequestsUploadAnswerFileResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest AnswerFileUploadResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest interface{}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest interface{}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseFeedbackSurveysListResponse parses an HTTP response from a FeedbackSurveysListWithResponse call
 func ParseFeedbackSurveysListResponse(rsp *http.Response) (*FeedbackSurveysListResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -758275,6 +760269,46 @@ func ParseMarketplaceOfferingUsersUpdateRuntimeStateResponse(rsp *http.Response)
 	response := &MarketplaceOfferingUsersUpdateRuntimeStateResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParseMarketplaceOfferingUsersUploadAnswerFileResponse parses an HTTP response from a MarketplaceOfferingUsersUploadAnswerFileWithResponse call
+func ParseMarketplaceOfferingUsersUploadAnswerFileResponse(rsp *http.Response) (*MarketplaceOfferingUsersUploadAnswerFileResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &MarketplaceOfferingUsersUploadAnswerFileResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest AnswerFileUploadResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest interface{}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest interface{}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
 	}
 
 	return response, nil
@@ -779389,6 +781423,46 @@ func ParseOnboardingVerificationsSubmitAnswersResponse(rsp *http.Response) (*Onb
 	return response, nil
 }
 
+// ParseOnboardingVerificationsUploadAnswerFileResponse parses an HTTP response from a OnboardingVerificationsUploadAnswerFileWithResponse call
+func ParseOnboardingVerificationsUploadAnswerFileResponse(rsp *http.Response) (*OnboardingVerificationsUploadAnswerFileResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &OnboardingVerificationsUploadAnswerFileResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest AnswerFileUploadResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest interface{}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest interface{}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseOnboardingPersonIdentifierFieldsRetrieveResponse parses an HTTP response from a OnboardingPersonIdentifierFieldsRetrieveWithResponse call
 func ParseOnboardingPersonIdentifierFieldsRetrieveResponse(rsp *http.Response) (*OnboardingPersonIdentifierFieldsRetrieveResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -782428,6 +784502,46 @@ func ParseOpenportalUnmanagedProjectsUpdateUserResponse(rsp *http.Response) (*Op
 			return nil, err
 		}
 		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseOpenportalUnmanagedProjectsUploadAnswerFileResponse parses an HTTP response from a OpenportalUnmanagedProjectsUploadAnswerFileWithResponse call
+func ParseOpenportalUnmanagedProjectsUploadAnswerFileResponse(rsp *http.Response) (*OpenportalUnmanagedProjectsUploadAnswerFileResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &OpenportalUnmanagedProjectsUploadAnswerFileResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest AnswerFileUploadResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest interface{}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest interface{}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
 
 	}
 
@@ -792725,6 +794839,46 @@ func ParseProjectsUpdateUserResponse(rsp *http.Response) (*ProjectsUpdateUserRes
 	return response, nil
 }
 
+// ParseProjectsUploadAnswerFileResponse parses an HTTP response from a ProjectsUploadAnswerFileWithResponse call
+func ParseProjectsUploadAnswerFileResponse(rsp *http.Response) (*ProjectsUploadAnswerFileResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ProjectsUploadAnswerFileResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest AnswerFileUploadResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest interface{}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest interface{}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParsePromotionsCampaignsListResponse parses an HTTP response from a PromotionsCampaignsListWithResponse call
 func ParsePromotionsCampaignsListResponse(rsp *http.Response) (*PromotionsCampaignsListResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -795320,6 +797474,46 @@ func ParseProposalProposalsResourceSubmitAnswersResponse(rsp *http.Response) (*P
 	return response, nil
 }
 
+// ParseProposalProposalsResourceUploadAnswerFileResponse parses an HTTP response from a ProposalProposalsResourceUploadAnswerFileWithResponse call
+func ParseProposalProposalsResourceUploadAnswerFileResponse(rsp *http.Response) (*ProposalProposalsResourceUploadAnswerFileResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ProposalProposalsResourceUploadAnswerFileResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest AnswerFileUploadResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest interface{}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest interface{}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseProposalProposalsReviewerSuggestionCandidatesListResponse parses an HTTP response from a ProposalProposalsReviewerSuggestionCandidatesListWithResponse call
 func ParseProposalProposalsReviewerSuggestionCandidatesListResponse(rsp *http.Response) (*ProposalProposalsReviewerSuggestionCandidatesListResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -796018,6 +798212,79 @@ func ParseProposalProposalsUpdateUserResponse(rsp *http.Response) (*ProposalProp
 			return nil, err
 		}
 		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseProposalProposalsUploadStepChecklistAnswerFileResponse parses an HTTP response from a ProposalProposalsUploadStepChecklistAnswerFileWithResponse call
+func ParseProposalProposalsUploadStepChecklistAnswerFileResponse(rsp *http.Response) (*ProposalProposalsUploadStepChecklistAnswerFileResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ProposalProposalsUploadStepChecklistAnswerFileResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest AnswerFileUploadResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest interface{}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseProposalProposalsUploadAnswerFileResponse parses an HTTP response from a ProposalProposalsUploadAnswerFileWithResponse call
+func ParseProposalProposalsUploadAnswerFileResponse(rsp *http.Response) (*ProposalProposalsUploadAnswerFileResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ProposalProposalsUploadAnswerFileResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest AnswerFileUploadResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest interface{}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest interface{}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
 
 	}
 
@@ -798265,6 +800532,61 @@ func ParseProposalProtectedCallsPanelsUpdateResponse(rsp *http.Response) (*Propo
 		}
 		response.JSON200 = &dest
 
+	}
+
+	return response, nil
+}
+
+// ParseProposalProtectedCallsPeopleListResponse parses an HTTP response from a ProposalProtectedCallsPeopleListWithResponse call
+func ParseProposalProtectedCallsPeopleListResponse(rsp *http.Response) (*ProposalProtectedCallsPeopleListResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ProposalProtectedCallsPeopleListResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest []CallPerson
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 200:
+		var headers ProposalProtectedCallsPeopleListResponse200Headers
+		if values := rsp.Header.Values("x-result-count"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "x-result-count", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XResultCount = &value
+		}
+		response.Headers200 = &headers
+	}
+
+	return response, nil
+}
+
+// ParseProposalProtectedCallsPeopleCountResponse parses an HTTP response from a ProposalProtectedCallsPeopleCountWithResponse call
+func ParseProposalProtectedCallsPeopleCountResponse(rsp *http.Response) (*ProposalProtectedCallsPeopleCountResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ProposalProtectedCallsPeopleCountResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
 	}
 
 	return response, nil
@@ -808872,6 +811194,46 @@ func ParseRoundMeetingNotesSubmitAnswersResponse(rsp *http.Response) (*RoundMeet
 			return nil, err
 		}
 		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseRoundMeetingNotesUploadAnswerFileResponse parses an HTTP response from a RoundMeetingNotesUploadAnswerFileWithResponse call
+func ParseRoundMeetingNotesUploadAnswerFileResponse(rsp *http.Response) (*RoundMeetingNotesUploadAnswerFileResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &RoundMeetingNotesUploadAnswerFileResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest AnswerFileUploadResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest interface{}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest interface{}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
 
 	}
 
