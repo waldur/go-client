@@ -50613,7 +50613,7 @@ type MergedSecretOptions struct {
 	// Create Script for resource creation
 	Create *string `json:"create,omitempty"`
 
-	// CustomerUuid Organization UUID
+	// CustomerUuid UUID of organization where project can be created
 	CustomerUuid *string `json:"customer_uuid,omitempty"`
 
 	// DnsNameservers Default value for new subnets DNS name servers. Should be defined as list.
@@ -50739,7 +50739,7 @@ type MergedSecretOptionsRequest struct {
 	// Create Script for resource creation
 	Create *string `json:"create,omitempty"`
 
-	// CustomerUuid Organization UUID
+	// CustomerUuid UUID of organization where project can be created
 	CustomerUuid *string `json:"customer_uuid,omitempty"`
 
 	// DnsNameservers Default value for new subnets DNS name servers. Should be defined as list.
