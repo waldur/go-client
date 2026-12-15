@@ -14241,6 +14241,7 @@ const (
 	OfferingFieldEnumUrl                        OfferingFieldEnum = "url"
 	OfferingFieldEnumUserHasConsent             OfferingFieldEnum = "user_has_consent"
 	OfferingFieldEnumUserHasOfferingUser        OfferingFieldEnum = "user_has_offering_user"
+	OfferingFieldEnumUserUsesOffering           OfferingFieldEnum = "user_uses_offering"
 	OfferingFieldEnumUuid                       OfferingFieldEnum = "uuid"
 	OfferingFieldEnumVendorDetails              OfferingFieldEnum = "vendor_details"
 )
@@ -14427,6 +14428,8 @@ func (e OfferingFieldEnum) Valid() bool {
 	case OfferingFieldEnumUserHasConsent:
 		return true
 	case OfferingFieldEnumUserHasOfferingUser:
+		return true
+	case OfferingFieldEnumUserUsesOffering:
 		return true
 	case OfferingFieldEnumUuid:
 		return true
@@ -23054,6 +23057,7 @@ const (
 	PublicOfferingDetailsFieldEnumUrl                        PublicOfferingDetailsFieldEnum = "url"
 	PublicOfferingDetailsFieldEnumUserHasConsent             PublicOfferingDetailsFieldEnum = "user_has_consent"
 	PublicOfferingDetailsFieldEnumUserHasOfferingUser        PublicOfferingDetailsFieldEnum = "user_has_offering_user"
+	PublicOfferingDetailsFieldEnumUserUsesOffering           PublicOfferingDetailsFieldEnum = "user_uses_offering"
 	PublicOfferingDetailsFieldEnumUuid                       PublicOfferingDetailsFieldEnum = "uuid"
 	PublicOfferingDetailsFieldEnumVendorDetails              PublicOfferingDetailsFieldEnum = "vendor_details"
 )
@@ -23244,6 +23248,8 @@ func (e PublicOfferingDetailsFieldEnum) Valid() bool {
 	case PublicOfferingDetailsFieldEnumUserHasConsent:
 		return true
 	case PublicOfferingDetailsFieldEnumUserHasOfferingUser:
+		return true
+	case PublicOfferingDetailsFieldEnumUserUsesOffering:
 		return true
 	case PublicOfferingDetailsFieldEnumUuid:
 		return true
@@ -38149,12 +38155,10 @@ type Checklist struct {
 
 // ChecklistCompletion defines model for ChecklistCompletion.
 type ChecklistCompletion struct {
-	ChecklistDescription *string    `json:"checklist_description,omitempty"`
-	ChecklistName        *string    `json:"checklist_name,omitempty"`
-	CompletionPercentage *float64   `json:"completion_percentage,omitempty"`
-	Created              *time.Time `json:"created,omitempty"`
-
-	// IsCompleted Whether all required questions have been answered
+	ChecklistDescription        *string             `json:"checklist_description,omitempty"`
+	ChecklistName               *string             `json:"checklist_name,omitempty"`
+	CompletionPercentage        *float64            `json:"completion_percentage,omitempty"`
+	Created                     *time.Time          `json:"created,omitempty"`
 	IsCompleted                 *bool               `json:"is_completed,omitempty"`
 	Modified                    *time.Time          `json:"modified,omitempty"`
 	UnansweredRequiredQuestions *[]interface{}      `json:"unanswered_required_questions,omitempty"`
@@ -38167,10 +38171,8 @@ type ChecklistCompletionReviewer struct {
 	ChecklistName        *string    `json:"checklist_name,omitempty"`
 	CompletionPercentage *float64   `json:"completion_percentage,omitempty"`
 	Created              *time.Time `json:"created,omitempty"`
-
-	// IsCompleted Whether all required questions have been answered
-	IsCompleted *bool      `json:"is_completed,omitempty"`
-	Modified    *time.Time `json:"modified,omitempty"`
+	IsCompleted          *bool      `json:"is_completed,omitempty"`
+	Modified             *time.Time `json:"modified,omitempty"`
 
 	// RequiresReview Whether any answers triggered review requirements
 	RequiresReview *bool `json:"requires_review,omitempty"`
@@ -52421,18 +52423,24 @@ type Offering struct {
 	State            *OfferingState           `json:"state,omitempty"`
 
 	// SupplierDetails The provider organization's contact details (name, address, phone, email, VAT and registration numbers, contact details), with only the fields that are set. The service provider chooses to show them to every signed-in user who can see its offerings; null when it does not, and for anonymous visitors.
-	SupplierDetails     *SupplierDetails    `json:"supplier_details,omitempty"`
-	Tags                *[]NestedTag        `json:"tags,omitempty"`
-	Thumbnail           *string             `json:"thumbnail,omitempty"`
-	TotalCost           *int                `json:"total_cost,omitempty"`
-	TotalCostEstimated  *int                `json:"total_cost_estimated,omitempty"`
-	TotalCustomers      *int                `json:"total_customers,omitempty"`
-	Type                *string             `json:"type,omitempty"`
-	Url                 *string             `json:"url,omitempty"`
-	UserHasConsent      *bool               `json:"user_has_consent,omitempty"`
-	UserHasOfferingUser *bool               `json:"user_has_offering_user,omitempty"`
-	Uuid                *openapi_types.UUID `json:"uuid,omitempty"`
-	VendorDetails       *string             `json:"vendor_details,omitempty"`
+	SupplierDetails    *SupplierDetails `json:"supplier_details,omitempty"`
+	Tags               *[]NestedTag     `json:"tags,omitempty"`
+	Thumbnail          *string          `json:"thumbnail,omitempty"`
+	TotalCost          *int             `json:"total_cost,omitempty"`
+	TotalCostEstimated *int             `json:"total_cost_estimated,omitempty"`
+	TotalCustomers     *int             `json:"total_customers,omitempty"`
+	Type               *string          `json:"type,omitempty"`
+	Url                *string          `json:"url,omitempty"`
+	UserHasConsent     *bool            `json:"user_has_consent,omitempty"`
+
+	// UserHasOfferingUser Deprecated, use user_uses_offering.
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+	UserHasOfferingUser *bool `json:"user_has_offering_user,omitempty"`
+
+	// UserUsesOffering Whether the current user has an account of the offering, or a project role on a project with a live resource of it: the offerings whose Terms of Service concern the user.
+	UserUsesOffering *bool               `json:"user_uses_offering,omitempty"`
+	Uuid             *openapi_types.UUID `json:"uuid,omitempty"`
+	VendorDetails    *string             `json:"vendor_details,omitempty"`
 }
 
 // Offering_Country Country code (ISO 3166-1 alpha-2)
@@ -62002,6 +62010,9 @@ type PatchedQuestionAdminRequest struct {
 	// GuidanceOperator Operator to use when comparing answer with guidance_answer_value
 	GuidanceOperator *PatchedQuestionAdminRequest_GuidanceOperator `json:"guidance_operator,omitempty"`
 
+	// HiddenFromApplicant Keep the question's answers from the applicant team, such as a confidential note to the call team in an evaluation form. On a section it applies to every question in it.
+	HiddenFromApplicant *bool `json:"hidden_from_applicant,omitempty"`
+
 	// LikertAllowNa Allow respondents to choose 'N/A' as an answer for LIKERT type questions.
 	LikertAllowNa *bool `json:"likert_allow_na,omitempty"`
 
@@ -67517,18 +67528,24 @@ type PublicOfferingDetails struct {
 	State            *OfferingState           `json:"state,omitempty"`
 
 	// SupplierDetails The provider organization's contact details (name, address, phone, email, VAT and registration numbers, contact details), with only the fields that are set. The service provider chooses to show them to every signed-in user who can see its offerings; null when it does not, and for anonymous visitors.
-	SupplierDetails     *SupplierDetails    `json:"supplier_details,omitempty"`
-	Tags                *[]NestedTag        `json:"tags,omitempty"`
-	Thumbnail           *string             `json:"thumbnail,omitempty"`
-	TotalCost           *int                `json:"total_cost,omitempty"`
-	TotalCostEstimated  *int                `json:"total_cost_estimated,omitempty"`
-	TotalCustomers      *int                `json:"total_customers,omitempty"`
-	Type                *string             `json:"type,omitempty"`
-	Url                 *string             `json:"url,omitempty"`
-	UserHasConsent      *bool               `json:"user_has_consent,omitempty"`
-	UserHasOfferingUser *bool               `json:"user_has_offering_user,omitempty"`
-	Uuid                *openapi_types.UUID `json:"uuid,omitempty"`
-	VendorDetails       *string             `json:"vendor_details,omitempty"`
+	SupplierDetails    *SupplierDetails `json:"supplier_details,omitempty"`
+	Tags               *[]NestedTag     `json:"tags,omitempty"`
+	Thumbnail          *string          `json:"thumbnail,omitempty"`
+	TotalCost          *int             `json:"total_cost,omitempty"`
+	TotalCostEstimated *int             `json:"total_cost_estimated,omitempty"`
+	TotalCustomers     *int             `json:"total_customers,omitempty"`
+	Type               *string          `json:"type,omitempty"`
+	Url                *string          `json:"url,omitempty"`
+	UserHasConsent     *bool            `json:"user_has_consent,omitempty"`
+
+	// UserHasOfferingUser Deprecated, use user_uses_offering.
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+	UserHasOfferingUser *bool `json:"user_has_offering_user,omitempty"`
+
+	// UserUsesOffering Whether the current user has an account of the offering, or a project role on a project with a live resource of it: the offerings whose Terms of Service concern the user.
+	UserUsesOffering *bool               `json:"user_uses_offering,omitempty"`
+	Uuid             *openapi_types.UUID `json:"uuid,omitempty"`
+	VendorDetails    *string             `json:"vendor_details,omitempty"`
 }
 
 // PublicOfferingDetails_Country Country code (ISO 3166-1 alpha-2)
@@ -67782,6 +67799,9 @@ type Question struct {
 	// GuidanceOperator Operator to use when comparing answer with guidance_answer_value
 	GuidanceOperator *Question_GuidanceOperator `json:"guidance_operator,omitempty"`
 
+	// HiddenFromApplicant Keep the question's answers from the applicant team, such as a confidential note to the call team in an evaluation form. On a section it applies to every question in it.
+	HiddenFromApplicant *bool `json:"hidden_from_applicant,omitempty"`
+
 	// LikertAllowNa Allow respondents to choose 'N/A' as an answer for LIKERT type questions.
 	LikertAllowNa *bool `json:"likert_allow_na,omitempty"`
 
@@ -67914,6 +67934,9 @@ type QuestionAdmin struct {
 	// HasAnswers Whether the question, or the repeating group holding it, has answers. Its answer type, limits and conditions then stay as they are, unless staff change them.
 	HasAnswers *bool `json:"has_answers,omitempty"`
 
+	// HiddenFromApplicant Keep the question's answers from the applicant team, such as a confidential note to the call team in an evaluation form. On a section it applies to every question in it.
+	HiddenFromApplicant *bool `json:"hidden_from_applicant,omitempty"`
+
 	// LikertAllowNa Allow respondents to choose 'N/A' as an answer for LIKERT type questions.
 	LikertAllowNa *bool `json:"likert_allow_na,omitempty"`
 
@@ -68040,6 +68063,9 @@ type QuestionAdminRequest struct {
 
 	// GuidanceOperator Operator to use when comparing answer with guidance_answer_value
 	GuidanceOperator *QuestionAdminRequest_GuidanceOperator `json:"guidance_operator,omitempty"`
+
+	// HiddenFromApplicant Keep the question's answers from the applicant team, such as a confidential note to the call team in an evaluation form. On a section it applies to every question in it.
+	HiddenFromApplicant *bool `json:"hidden_from_applicant,omitempty"`
 
 	// LikertAllowNa Allow respondents to choose 'N/A' as an answer for LIKERT type questions.
 	LikertAllowNa *bool `json:"likert_allow_na,omitempty"`
@@ -68254,6 +68280,9 @@ type QuestionWithAnswer struct {
 	// ExportAlias Column header of the question's answers in exports, in place of its text. Unique within the checklist.
 	ExportAlias *string `json:"export_alias,omitempty"`
 
+	// HiddenFromApplicant Keep the question's answers from the applicant team, such as a confidential note to the call team in an evaluation form. On a section it applies to every question in it.
+	HiddenFromApplicant *bool `json:"hidden_from_applicant,omitempty"`
+
 	// LikertAllowNa Allow respondents to choose 'N/A' as an answer for LIKERT type questions.
 	LikertAllowNa *bool `json:"likert_allow_na,omitempty"`
 
@@ -68350,6 +68379,9 @@ type QuestionWithAnswerReviewer struct {
 
 	// ExportAlias Column header of the question's answers in exports, in place of its text. Unique within the checklist.
 	ExportAlias *string `json:"export_alias,omitempty"`
+
+	// HiddenFromApplicant Keep the question's answers from the applicant team, such as a confidential note to the call team in an evaluation form. On a section it applies to every question in it.
+	HiddenFromApplicant *bool `json:"hidden_from_applicant,omitempty"`
 
 	// LikertAllowNa Allow respondents to choose 'N/A' as an answer for LIKERT type questions.
 	LikertAllowNa *bool `json:"likert_allow_na,omitempty"`
@@ -89108,8 +89140,12 @@ type MarketplaceProviderOfferingsListParams struct {
 	// UserHasConsent User Has Consent
 	UserHasConsent *bool `form:"user_has_consent,omitempty" json:"user_has_consent,omitempty"`
 
-	// UserHasOfferingUser User Has Offering User
+	// UserHasOfferingUser User Has Offering User. Deprecated, use user_uses_offering.
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	UserHasOfferingUser *bool `form:"user_has_offering_user,omitempty" json:"user_has_offering_user,omitempty"`
+
+	// UserUsesOffering User uses offering
+	UserUsesOffering *bool `form:"user_uses_offering,omitempty" json:"user_uses_offering,omitempty"`
 
 	// UuidList Comma-separated offering UUIDs
 	UuidList *string `form:"uuid_list,omitempty" json:"uuid_list,omitempty"`
@@ -89252,8 +89288,12 @@ type MarketplaceProviderOfferingsCountParams struct {
 	// UserHasConsent User Has Consent
 	UserHasConsent *bool `form:"user_has_consent,omitempty" json:"user_has_consent,omitempty"`
 
-	// UserHasOfferingUser User Has Offering User
+	// UserHasOfferingUser User Has Offering User. Deprecated, use user_uses_offering.
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	UserHasOfferingUser *bool `form:"user_has_offering_user,omitempty" json:"user_has_offering_user,omitempty"`
+
+	// UserUsesOffering User uses offering
+	UserUsesOffering *bool `form:"user_uses_offering,omitempty" json:"user_uses_offering,omitempty"`
 
 	// UuidList Comma-separated offering UUIDs
 	UuidList *string `form:"uuid_list,omitempty" json:"uuid_list,omitempty"`
@@ -89417,8 +89457,11 @@ type MarketplaceProviderOfferingsFacetsListParams struct {
 	// UserHasConsent User Has Consent
 	UserHasConsent *bool `form:"user_has_consent,omitempty" json:"user_has_consent,omitempty"`
 
-	// UserHasOfferingUser User Has Offering User
+	// UserHasOfferingUser User Has Offering User. Deprecated, use user_uses_offering.
 	UserHasOfferingUser *bool `form:"user_has_offering_user,omitempty" json:"user_has_offering_user,omitempty"`
+
+	// UserUsesOffering User uses offering
+	UserUsesOffering *bool `form:"user_uses_offering,omitempty" json:"user_uses_offering,omitempty"`
 
 	// UuidList Comma-separated offering UUIDs
 	UuidList *string `form:"uuid_list,omitempty" json:"uuid_list,omitempty"`
@@ -89558,8 +89601,11 @@ type MarketplaceProviderOfferingsGroupsListParams struct {
 	// UserHasConsent User Has Consent
 	UserHasConsent *bool `form:"user_has_consent,omitempty" json:"user_has_consent,omitempty"`
 
-	// UserHasOfferingUser User Has Offering User
+	// UserHasOfferingUser User Has Offering User. Deprecated, use user_uses_offering.
 	UserHasOfferingUser *bool `form:"user_has_offering_user,omitempty" json:"user_has_offering_user,omitempty"`
+
+	// UserUsesOffering User uses offering
+	UserUsesOffering *bool `form:"user_uses_offering,omitempty" json:"user_uses_offering,omitempty"`
 
 	// UuidList Comma-separated offering UUIDs
 	UuidList *string `form:"uuid_list,omitempty" json:"uuid_list,omitempty"`
@@ -89699,8 +89745,11 @@ type MarketplaceProviderOfferingsGroupsCountParams struct {
 	// UserHasConsent User Has Consent
 	UserHasConsent *bool `form:"user_has_consent,omitempty" json:"user_has_consent,omitempty"`
 
-	// UserHasOfferingUser User Has Offering User
+	// UserHasOfferingUser User Has Offering User. Deprecated, use user_uses_offering.
 	UserHasOfferingUser *bool `form:"user_has_offering_user,omitempty" json:"user_has_offering_user,omitempty"`
+
+	// UserUsesOffering User uses offering
+	UserUsesOffering *bool `form:"user_uses_offering,omitempty" json:"user_uses_offering,omitempty"`
 
 	// UuidList Comma-separated offering UUIDs
 	UuidList *string `form:"uuid_list,omitempty" json:"uuid_list,omitempty"`
@@ -89854,8 +89903,11 @@ type MarketplaceProviderOfferingsComponentStatsListParams struct {
 	// UserHasConsent User Has Consent
 	UserHasConsent *bool `form:"user_has_consent,omitempty" json:"user_has_consent,omitempty"`
 
-	// UserHasOfferingUser User Has Offering User
+	// UserHasOfferingUser User Has Offering User. Deprecated, use user_uses_offering.
 	UserHasOfferingUser *bool `form:"user_has_offering_user,omitempty" json:"user_has_offering_user,omitempty"`
+
+	// UserUsesOffering User uses offering
+	UserUsesOffering *bool `form:"user_uses_offering,omitempty" json:"user_uses_offering,omitempty"`
 
 	// UuidList Comma-separated offering UUIDs
 	UuidList *string `form:"uuid_list,omitempty" json:"uuid_list,omitempty"`
@@ -90005,8 +90057,11 @@ type MarketplaceProviderOfferingsCostsListParams struct {
 	// UserHasConsent User Has Consent
 	UserHasConsent *bool `form:"user_has_consent,omitempty" json:"user_has_consent,omitempty"`
 
-	// UserHasOfferingUser User Has Offering User
+	// UserHasOfferingUser User Has Offering User. Deprecated, use user_uses_offering.
 	UserHasOfferingUser *bool `form:"user_has_offering_user,omitempty" json:"user_has_offering_user,omitempty"`
+
+	// UserUsesOffering User uses offering
+	UserUsesOffering *bool `form:"user_uses_offering,omitempty" json:"user_uses_offering,omitempty"`
 
 	// UuidList Comma-separated offering UUIDs
 	UuidList *string `form:"uuid_list,omitempty" json:"uuid_list,omitempty"`
@@ -90150,8 +90205,11 @@ type MarketplaceProviderOfferingsCustomersListParams struct {
 	// UserHasConsent User Has Consent
 	UserHasConsent *bool `form:"user_has_consent,omitempty" json:"user_has_consent,omitempty"`
 
-	// UserHasOfferingUser User Has Offering User
+	// UserHasOfferingUser User Has Offering User. Deprecated, use user_uses_offering.
 	UserHasOfferingUser *bool `form:"user_has_offering_user,omitempty" json:"user_has_offering_user,omitempty"`
+
+	// UserUsesOffering User uses offering
+	UserUsesOffering *bool `form:"user_uses_offering,omitempty" json:"user_uses_offering,omitempty"`
 
 	// UuidList Comma-separated offering UUIDs
 	UuidList *string `form:"uuid_list,omitempty" json:"uuid_list,omitempty"`
@@ -90313,8 +90371,11 @@ type MarketplaceProviderOfferingsHistoryListParams struct {
 	// UserHasConsent User Has Consent
 	UserHasConsent *bool `form:"user_has_consent,omitempty" json:"user_has_consent,omitempty"`
 
-	// UserHasOfferingUser User Has Offering User
+	// UserHasOfferingUser User Has Offering User. Deprecated, use user_uses_offering.
 	UserHasOfferingUser *bool `form:"user_has_offering_user,omitempty" json:"user_has_offering_user,omitempty"`
+
+	// UserUsesOffering User uses offering
+	UserUsesOffering *bool `form:"user_uses_offering,omitempty" json:"user_uses_offering,omitempty"`
 
 	// UuidList Comma-separated offering UUIDs
 	UuidList *string `form:"uuid_list,omitempty" json:"uuid_list,omitempty"`
@@ -90472,8 +90533,11 @@ type MarketplaceProviderOfferingsListCourseAccountsListParams struct {
 	// UserHasConsent User Has Consent
 	UserHasConsent *bool `form:"user_has_consent,omitempty" json:"user_has_consent,omitempty"`
 
-	// UserHasOfferingUser User Has Offering User
+	// UserHasOfferingUser User Has Offering User. Deprecated, use user_uses_offering.
 	UserHasOfferingUser *bool `form:"user_has_offering_user,omitempty" json:"user_has_offering_user,omitempty"`
+
+	// UserUsesOffering User uses offering
+	UserUsesOffering *bool `form:"user_uses_offering,omitempty" json:"user_uses_offering,omitempty"`
 
 	// UuidList Comma-separated offering UUIDs
 	UuidList *string `form:"uuid_list,omitempty" json:"uuid_list,omitempty"`
@@ -90627,8 +90691,11 @@ type MarketplaceProviderOfferingsListCustomerServiceAccountsListParams struct {
 	// UserHasConsent User Has Consent
 	UserHasConsent *bool `form:"user_has_consent,omitempty" json:"user_has_consent,omitempty"`
 
-	// UserHasOfferingUser User Has Offering User
+	// UserHasOfferingUser User Has Offering User. Deprecated, use user_uses_offering.
 	UserHasOfferingUser *bool `form:"user_has_offering_user,omitempty" json:"user_has_offering_user,omitempty"`
+
+	// UserUsesOffering User uses offering
+	UserUsesOffering *bool `form:"user_uses_offering,omitempty" json:"user_uses_offering,omitempty"`
 
 	// UuidList Comma-separated offering UUIDs
 	UuidList *string `form:"uuid_list,omitempty" json:"uuid_list,omitempty"`
@@ -90782,8 +90849,11 @@ type MarketplaceProviderOfferingsListProjectServiceAccountsListParams struct {
 	// UserHasConsent User Has Consent
 	UserHasConsent *bool `form:"user_has_consent,omitempty" json:"user_has_consent,omitempty"`
 
-	// UserHasOfferingUser User Has Offering User
+	// UserHasOfferingUser User Has Offering User. Deprecated, use user_uses_offering.
 	UserHasOfferingUser *bool `form:"user_has_offering_user,omitempty" json:"user_has_offering_user,omitempty"`
+
+	// UserUsesOffering User uses offering
+	UserUsesOffering *bool `form:"user_uses_offering,omitempty" json:"user_uses_offering,omitempty"`
 
 	// UuidList Comma-separated offering UUIDs
 	UuidList *string `form:"uuid_list,omitempty" json:"uuid_list,omitempty"`
@@ -91902,8 +91972,12 @@ type MarketplacePublicOfferingsListParams struct {
 	// UserHasConsent User Has Consent
 	UserHasConsent *bool `form:"user_has_consent,omitempty" json:"user_has_consent,omitempty"`
 
-	// UserHasOfferingUser User Has Offering User
+	// UserHasOfferingUser User Has Offering User. Deprecated, use user_uses_offering.
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	UserHasOfferingUser *bool `form:"user_has_offering_user,omitempty" json:"user_has_offering_user,omitempty"`
+
+	// UserUsesOffering User uses offering
+	UserUsesOffering *bool `form:"user_uses_offering,omitempty" json:"user_uses_offering,omitempty"`
 
 	// UuidList Comma-separated offering UUIDs
 	UuidList *string `form:"uuid_list,omitempty" json:"uuid_list,omitempty"`
@@ -92043,8 +92117,12 @@ type MarketplacePublicOfferingsCountParams struct {
 	// UserHasConsent User Has Consent
 	UserHasConsent *bool `form:"user_has_consent,omitempty" json:"user_has_consent,omitempty"`
 
-	// UserHasOfferingUser User Has Offering User
+	// UserHasOfferingUser User Has Offering User. Deprecated, use user_uses_offering.
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	UserHasOfferingUser *bool `form:"user_has_offering_user,omitempty" json:"user_has_offering_user,omitempty"`
+
+	// UserUsesOffering User uses offering
+	UserUsesOffering *bool `form:"user_uses_offering,omitempty" json:"user_uses_offering,omitempty"`
 
 	// UuidList Comma-separated offering UUIDs
 	UuidList *string `form:"uuid_list,omitempty" json:"uuid_list,omitempty"`
@@ -92187,8 +92265,11 @@ type MarketplacePublicOfferingsFacetsListParams struct {
 	// UserHasConsent User Has Consent
 	UserHasConsent *bool `form:"user_has_consent,omitempty" json:"user_has_consent,omitempty"`
 
-	// UserHasOfferingUser User Has Offering User
+	// UserHasOfferingUser User Has Offering User. Deprecated, use user_uses_offering.
 	UserHasOfferingUser *bool `form:"user_has_offering_user,omitempty" json:"user_has_offering_user,omitempty"`
+
+	// UserUsesOffering User uses offering
+	UserUsesOffering *bool `form:"user_uses_offering,omitempty" json:"user_uses_offering,omitempty"`
 
 	// UuidList Comma-separated offering UUIDs
 	UuidList *string `form:"uuid_list,omitempty" json:"uuid_list,omitempty"`
@@ -94866,8 +94947,12 @@ type MarketplaceServiceProvidersOfferingsListParams struct {
 	// UserHasConsent User Has Consent
 	UserHasConsent *bool `form:"user_has_consent,omitempty" json:"user_has_consent,omitempty"`
 
-	// UserHasOfferingUser User Has Offering User
+	// UserHasOfferingUser User Has Offering User. Deprecated, use user_uses_offering.
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	UserHasOfferingUser *bool `form:"user_has_offering_user,omitempty" json:"user_has_offering_user,omitempty"`
+
+	// UserUsesOffering User uses offering
+	UserUsesOffering *bool `form:"user_uses_offering,omitempty" json:"user_uses_offering,omitempty"`
 
 	// UuidList Comma-separated offering UUIDs
 	UuidList *string `form:"uuid_list,omitempty" json:"uuid_list,omitempty"`
@@ -95007,8 +95092,12 @@ type MarketplaceServiceProvidersOfferingsCountParams struct {
 	// UserHasConsent User Has Consent
 	UserHasConsent *bool `form:"user_has_consent,omitempty" json:"user_has_consent,omitempty"`
 
-	// UserHasOfferingUser User Has Offering User
+	// UserHasOfferingUser User Has Offering User. Deprecated, use user_uses_offering.
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	UserHasOfferingUser *bool `form:"user_has_offering_user,omitempty" json:"user_has_offering_user,omitempty"`
+
+	// UserUsesOffering User uses offering
+	UserUsesOffering *bool `form:"user_uses_offering,omitempty" json:"user_uses_offering,omitempty"`
 
 	// UuidList Comma-separated offering UUIDs
 	UuidList *string `form:"uuid_list,omitempty" json:"uuid_list,omitempty"`
@@ -95151,8 +95240,11 @@ type MarketplaceServiceProvidersOfferingsFacetsListParams struct {
 	// UserHasConsent User Has Consent
 	UserHasConsent *bool `form:"user_has_consent,omitempty" json:"user_has_consent,omitempty"`
 
-	// UserHasOfferingUser User Has Offering User
+	// UserHasOfferingUser User Has Offering User. Deprecated, use user_uses_offering.
 	UserHasOfferingUser *bool `form:"user_has_offering_user,omitempty" json:"user_has_offering_user,omitempty"`
+
+	// UserUsesOffering User uses offering
+	UserUsesOffering *bool `form:"user_uses_offering,omitempty" json:"user_uses_offering,omitempty"`
 
 	// UuidList Comma-separated offering UUIDs
 	UuidList *string `form:"uuid_list,omitempty" json:"uuid_list,omitempty"`
@@ -95292,8 +95384,11 @@ type MarketplaceServiceProvidersOfferingsTypesListParams struct {
 	// UserHasConsent User Has Consent
 	UserHasConsent *bool `form:"user_has_consent,omitempty" json:"user_has_consent,omitempty"`
 
-	// UserHasOfferingUser User Has Offering User
+	// UserHasOfferingUser User Has Offering User. Deprecated, use user_uses_offering.
 	UserHasOfferingUser *bool `form:"user_has_offering_user,omitempty" json:"user_has_offering_user,omitempty"`
+
+	// UserUsesOffering User uses offering
+	UserUsesOffering *bool `form:"user_uses_offering,omitempty" json:"user_uses_offering,omitempty"`
 
 	// UuidList Comma-separated offering UUIDs
 	UuidList *string `form:"uuid_list,omitempty" json:"uuid_list,omitempty"`
@@ -95433,8 +95528,11 @@ type MarketplaceServiceProvidersOfferingsTypesCountParams struct {
 	// UserHasConsent User Has Consent
 	UserHasConsent *bool `form:"user_has_consent,omitempty" json:"user_has_consent,omitempty"`
 
-	// UserHasOfferingUser User Has Offering User
+	// UserHasOfferingUser User Has Offering User. Deprecated, use user_uses_offering.
 	UserHasOfferingUser *bool `form:"user_has_offering_user,omitempty" json:"user_has_offering_user,omitempty"`
+
+	// UserUsesOffering User uses offering
+	UserUsesOffering *bool `form:"user_uses_offering,omitempty" json:"user_uses_offering,omitempty"`
 
 	// UuidList Comma-separated offering UUIDs
 	UuidList *string `form:"uuid_list,omitempty" json:"uuid_list,omitempty"`
@@ -323709,6 +323807,18 @@ func NewMarketplaceProviderOfferingsListRequest(server string, params *Marketpla
 
 		}
 
+		if params.UserUsesOffering != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "user_uses_offering", *params.UserUsesOffering, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.UuidList != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "uuid_list", *params.UuidList, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
@@ -324306,6 +324416,18 @@ func NewMarketplaceProviderOfferingsCountRequest(server string, params *Marketpl
 		if params.UserHasOfferingUser != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "user_has_offering_user", *params.UserHasOfferingUser, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.UserUsesOffering != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "user_uses_offering", *params.UserUsesOffering, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -325116,6 +325238,18 @@ func NewMarketplaceProviderOfferingsFacetsListRequest(server string, params *Mar
 
 		}
 
+		if params.UserUsesOffering != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "user_uses_offering", *params.UserUsesOffering, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.UuidList != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "uuid_list", *params.UuidList, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
@@ -325710,6 +325844,18 @@ func NewMarketplaceProviderOfferingsGroupsListRequest(server string, params *Mar
 
 		}
 
+		if params.UserUsesOffering != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "user_uses_offering", *params.UserUsesOffering, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.UuidList != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "uuid_list", *params.UuidList, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
@@ -326295,6 +326441,18 @@ func NewMarketplaceProviderOfferingsGroupsCountRequest(server string, params *Ma
 		if params.UserHasOfferingUser != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "user_has_offering_user", *params.UserHasOfferingUser, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.UserUsesOffering != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "user_uses_offering", *params.UserUsesOffering, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -327494,6 +327652,18 @@ func NewMarketplaceProviderOfferingsComponentStatsListRequest(server string, uui
 
 		}
 
+		if params.UserUsesOffering != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "user_uses_offering", *params.UserUsesOffering, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.UuidList != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "uuid_list", *params.UuidList, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
@@ -328134,6 +328304,18 @@ func NewMarketplaceProviderOfferingsCostsListRequest(server string, uuid openapi
 		if params.UserHasOfferingUser != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "user_has_offering_user", *params.UserHasOfferingUser, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.UserUsesOffering != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "user_uses_offering", *params.UserUsesOffering, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -328806,6 +328988,18 @@ func NewMarketplaceProviderOfferingsCustomersListRequest(server string, uuid ope
 		if params.UserHasOfferingUser != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "user_has_offering_user", *params.UserHasOfferingUser, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.UserUsesOffering != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "user_uses_offering", *params.UserUsesOffering, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -329995,6 +330189,18 @@ func NewMarketplaceProviderOfferingsHistoryListRequest(server string, uuid opena
 
 		}
 
+		if params.UserUsesOffering != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "user_uses_offering", *params.UserUsesOffering, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.UuidList != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "uuid_list", *params.UuidList, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
@@ -330913,6 +331119,18 @@ func NewMarketplaceProviderOfferingsListCourseAccountsListRequest(server string,
 
 		}
 
+		if params.UserUsesOffering != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "user_uses_offering", *params.UserUsesOffering, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.UuidList != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "uuid_list", *params.UuidList, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
@@ -331611,6 +331829,18 @@ func NewMarketplaceProviderOfferingsListCustomerServiceAccountsListRequest(serve
 
 		}
 
+		if params.UserUsesOffering != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "user_uses_offering", *params.UserUsesOffering, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.UuidList != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "uuid_list", *params.UuidList, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
@@ -332300,6 +332530,18 @@ func NewMarketplaceProviderOfferingsListProjectServiceAccountsListRequest(server
 		if params.UserHasOfferingUser != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "user_has_offering_user", *params.UserHasOfferingUser, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.UserUsesOffering != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "user_uses_offering", *params.UserUsesOffering, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -342039,6 +342281,18 @@ func NewMarketplacePublicOfferingsListRequest(server string, params *Marketplace
 
 		}
 
+		if params.UserUsesOffering != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "user_uses_offering", *params.UserUsesOffering, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.UuidList != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "uuid_list", *params.UuidList, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
@@ -342624,6 +342878,18 @@ func NewMarketplacePublicOfferingsCountRequest(server string, params *Marketplac
 		if params.UserHasOfferingUser != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "user_has_offering_user", *params.UserHasOfferingUser, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.UserUsesOffering != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "user_uses_offering", *params.UserUsesOffering, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -343230,6 +343496,18 @@ func NewMarketplacePublicOfferingsFacetsListRequest(server string, params *Marke
 		if params.UserHasOfferingUser != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "user_has_offering_user", *params.UserHasOfferingUser, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.UserUsesOffering != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "user_uses_offering", *params.UserUsesOffering, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -361390,6 +361668,18 @@ func NewMarketplaceServiceProvidersOfferingsListRequest(server string, servicePr
 
 		}
 
+		if params.UserUsesOffering != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "user_uses_offering", *params.UserUsesOffering, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.UuidList != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "uuid_list", *params.UuidList, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
@@ -361982,6 +362272,18 @@ func NewMarketplaceServiceProvidersOfferingsCountRequest(server string, serviceP
 		if params.UserHasOfferingUser != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "user_has_offering_user", *params.UserHasOfferingUser, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.UserUsesOffering != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "user_uses_offering", *params.UserUsesOffering, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -362604,6 +362906,18 @@ func NewMarketplaceServiceProvidersOfferingsFacetsListRequest(server string, ser
 
 		}
 
+		if params.UserUsesOffering != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "user_uses_offering", *params.UserUsesOffering, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.UuidList != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "uuid_list", *params.UuidList, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
@@ -363205,6 +363519,18 @@ func NewMarketplaceServiceProvidersOfferingsTypesListRequest(server string, serv
 
 		}
 
+		if params.UserUsesOffering != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "user_uses_offering", *params.UserUsesOffering, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.UuidList != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "uuid_list", *params.UuidList, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
@@ -363797,6 +364123,18 @@ func NewMarketplaceServiceProvidersOfferingsTypesCountRequest(server string, ser
 		if params.UserHasOfferingUser != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "user_has_offering_user", *params.UserHasOfferingUser, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.UserUsesOffering != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "user_uses_offering", *params.UserUsesOffering, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
