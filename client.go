@@ -6919,6 +6919,7 @@ const (
 	EventMetadataResponseEventGroupsFeatureRuleDeleted                               EventMetadataResponseEventGroups = "feature_rule_deleted"
 	EventMetadataResponseEventGroupsFeatureRuleUpdated                               EventMetadataResponseEventGroups = "feature_rule_updated"
 	EventMetadataResponseEventGroupsFeedbackReportCreated                            EventMetadataResponseEventGroups = "feedback_report_created"
+	EventMetadataResponseEventGroupsFeedbackReportDeleted                            EventMetadataResponseEventGroups = "feedback_report_deleted"
 	EventMetadataResponseEventGroupsFeedbackSurveyAnswered                           EventMetadataResponseEventGroups = "feedback_survey_answered"
 	EventMetadataResponseEventGroupsFreeipaProfileCreated                            EventMetadataResponseEventGroups = "freeipa_profile_created"
 	EventMetadataResponseEventGroupsFreeipaProfileDeleted                            EventMetadataResponseEventGroups = "freeipa_profile_deleted"
@@ -7477,6 +7478,8 @@ func (e EventMetadataResponseEventGroups) Valid() bool {
 	case EventMetadataResponseEventGroupsFeatureRuleUpdated:
 		return true
 	case EventMetadataResponseEventGroupsFeedbackReportCreated:
+		return true
+	case EventMetadataResponseEventGroupsFeedbackReportDeleted:
 		return true
 	case EventMetadataResponseEventGroupsFeedbackSurveyAnswered:
 		return true
@@ -8428,6 +8431,7 @@ const (
 	EventTypesEnumFeatureRuleDeleted                               EventTypesEnum = "feature_rule_deleted"
 	EventTypesEnumFeatureRuleUpdated                               EventTypesEnum = "feature_rule_updated"
 	EventTypesEnumFeedbackReportCreated                            EventTypesEnum = "feedback_report_created"
+	EventTypesEnumFeedbackReportDeleted                            EventTypesEnum = "feedback_report_deleted"
 	EventTypesEnumFeedbackSurveyAnswered                           EventTypesEnum = "feedback_survey_answered"
 	EventTypesEnumFreeipaProfileCreated                            EventTypesEnum = "freeipa_profile_created"
 	EventTypesEnumFreeipaProfileDeleted                            EventTypesEnum = "freeipa_profile_deleted"
@@ -8986,6 +8990,8 @@ func (e EventTypesEnum) Valid() bool {
 	case EventTypesEnumFeatureRuleUpdated:
 		return true
 	case EventTypesEnumFeedbackReportCreated:
+		return true
+	case EventTypesEnumFeedbackReportDeleted:
 		return true
 	case EventTypesEnumFeedbackSurveyAnswered:
 		return true
@@ -22384,6 +22390,7 @@ const (
 	ProviderOfferingDetailsFieldEnumProjectUuid                ProviderOfferingDetailsFieldEnum = "project_uuid"
 	ProviderOfferingDetailsFieldEnumQosProfiles                ProviderOfferingDetailsFieldEnum = "qos_profiles"
 	ProviderOfferingDetailsFieldEnumQuotas                     ProviderOfferingDetailsFieldEnum = "quotas"
+	ProviderOfferingDetailsFieldEnumReleaseAdvisory            ProviderOfferingDetailsFieldEnum = "release_advisory"
 	ProviderOfferingDetailsFieldEnumResourceOptions            ProviderOfferingDetailsFieldEnum = "resource_options"
 	ProviderOfferingDetailsFieldEnumScope                      ProviderOfferingDetailsFieldEnum = "scope"
 	ProviderOfferingDetailsFieldEnumScopeErrorMessage          ProviderOfferingDetailsFieldEnum = "scope_error_message"
@@ -22544,6 +22551,8 @@ func (e ProviderOfferingDetailsFieldEnum) Valid() bool {
 	case ProviderOfferingDetailsFieldEnumQosProfiles:
 		return true
 	case ProviderOfferingDetailsFieldEnumQuotas:
+		return true
+	case ProviderOfferingDetailsFieldEnumReleaseAdvisory:
 		return true
 	case ProviderOfferingDetailsFieldEnumResourceOptions:
 		return true
@@ -32418,7 +32427,7 @@ type AgentSettings struct {
 	// PreserveUnmanagedBackendUsers Membership sync keeps backend users Waldur has never known as offering users, instead of removing every user not on the resource team.
 	PreserveUnmanagedBackendUsers *bool `json:"preserve_unmanaged_backend_users,omitempty"`
 
-	// ReleaseChangesEnabled Carry out the offering's releases: create a resource on the release its order names and move it to another release. Takes effect only with an order-processing backend that supports release changes; the agent then reports the release_changes capability, which lets the offering publish releases.
+	// ReleaseChangesEnabled Carry out the offering's releases: create a resource on the release its order names and move it to another release. Takes effect only with an order-processing backend that supports release changes; the agent then reports the release_changes capability, which lets customers move resources between releases.
 	ReleaseChangesEnabled *bool `json:"release_changes_enabled,omitempty"`
 
 	// ResourceImportEnabled Import resources found on the backend into Waldur.
@@ -32436,7 +32445,7 @@ type AgentSettingsRequest struct {
 	// PreserveUnmanagedBackendUsers Membership sync keeps backend users Waldur has never known as offering users, instead of removing every user not on the resource team.
 	PreserveUnmanagedBackendUsers *bool `json:"preserve_unmanaged_backend_users,omitempty"`
 
-	// ReleaseChangesEnabled Carry out the offering's releases: create a resource on the release its order names and move it to another release. Takes effect only with an order-processing backend that supports release changes; the agent then reports the release_changes capability, which lets the offering publish releases.
+	// ReleaseChangesEnabled Carry out the offering's releases: create a resource on the release its order names and move it to another release. Takes effect only with an order-processing backend that supports release changes; the agent then reports the release_changes capability, which lets customers move resources between releases.
 	ReleaseChangesEnabled *bool `json:"release_changes_enabled,omitempty"`
 
 	// ResourceImportEnabled Import resources found on the backend into Waldur.
@@ -45505,6 +45514,16 @@ type FeedbackReport struct {
 	Sentiment         SentimentEnum            `json:"sentiment"`
 	State             *FeedbackReportStateEnum `json:"state,omitempty"`
 	Uuid              *openapi_types.UUID      `json:"uuid,omitempty"`
+}
+
+// FeedbackReportBulkDeleteRequest defines model for FeedbackReportBulkDeleteRequest.
+type FeedbackReportBulkDeleteRequest struct {
+	Uuids []openapi_types.UUID `json:"uuids"`
+}
+
+// FeedbackReportBulkDeleteResult defines model for FeedbackReportBulkDeleteResult.
+type FeedbackReportBulkDeleteResult struct {
+	Count int `json:"count"`
 }
 
 // FeedbackReportRequest defines model for FeedbackReportRequest.
@@ -66796,6 +66815,7 @@ type ProviderOfferingDetails struct {
 	ProjectUuid               *openapi_types.UUID                 `json:"project_uuid,omitempty"`
 	QosProfiles               *[]NestedQoS                        `json:"qos_profiles,omitempty"`
 	Quotas                    *[]Quota                            `json:"quotas,omitempty"`
+	ReleaseAdvisory           *string                             `json:"release_advisory,omitempty"`
 	ResourceOptions           *OfferingOptions                    `json:"resource_options,omitempty"`
 	Scope                     *string                             `json:"scope,omitempty"`
 	ScopeErrorMessage         *string                             `json:"scope_error_message,omitempty"`
@@ -74763,7 +74783,7 @@ type SiteAgentOfferingSettings struct {
 	// PreserveUnmanagedBackendUsers Membership sync keeps backend users Waldur has never known as offering users, instead of removing every user not on the resource team.
 	PreserveUnmanagedBackendUsers *bool `json:"preserve_unmanaged_backend_users,omitempty"`
 
-	// ReleaseChangesEnabled Carry out the offering's releases: create a resource on the release its order names and move it to another release. Takes effect only with an order-processing backend that supports release changes; the agent then reports the release_changes capability, which lets the offering publish releases.
+	// ReleaseChangesEnabled Carry out the offering's releases: create a resource on the release its order names and move it to another release. Takes effect only with an order-processing backend that supports release changes; the agent then reports the release_changes capability, which lets customers move resources between releases.
 	ReleaseChangesEnabled *bool   `json:"release_changes_enabled,omitempty"`
 	ReportingBackend      *string `json:"reporting_backend,omitempty"`
 
@@ -84320,8 +84340,11 @@ type FeedbackReportsListParams struct {
 	CreatedAfter  *openapi_types.Date `form:"created_after,omitempty" json:"created_after,omitempty"`
 	CreatedBefore *openapi_types.Date `form:"created_before,omitempty" json:"created_before,omitempty"`
 	CustomerUuid  *openapi_types.UUID `form:"customer_uuid,omitempty" json:"customer_uuid,omitempty"`
-	HasScreenshot *bool               `form:"has_screenshot,omitempty" json:"has_screenshot,omitempty"`
-	MicroApp      *string             `form:"micro_app,omitempty" json:"micro_app,omitempty"`
+
+	// DuplicateOfUuid Multiple values may be separated by commas.
+	DuplicateOfUuid *[]openapi_types.UUID `form:"duplicate_of_uuid,omitempty" json:"duplicate_of_uuid,omitempty"`
+	HasScreenshot   *bool                 `form:"has_screenshot,omitempty" json:"has_screenshot,omitempty"`
+	MicroApp        *string               `form:"micro_app,omitempty" json:"micro_app,omitempty"`
 
 	// O Ordering
 	//
@@ -84347,8 +84370,11 @@ type FeedbackReportsCountParams struct {
 	CreatedAfter  *openapi_types.Date `form:"created_after,omitempty" json:"created_after,omitempty"`
 	CreatedBefore *openapi_types.Date `form:"created_before,omitempty" json:"created_before,omitempty"`
 	CustomerUuid  *openapi_types.UUID `form:"customer_uuid,omitempty" json:"customer_uuid,omitempty"`
-	HasScreenshot *bool               `form:"has_screenshot,omitempty" json:"has_screenshot,omitempty"`
-	MicroApp      *string             `form:"micro_app,omitempty" json:"micro_app,omitempty"`
+
+	// DuplicateOfUuid Multiple values may be separated by commas.
+	DuplicateOfUuid *[]openapi_types.UUID `form:"duplicate_of_uuid,omitempty" json:"duplicate_of_uuid,omitempty"`
+	HasScreenshot   *bool                 `form:"has_screenshot,omitempty" json:"has_screenshot,omitempty"`
+	MicroApp        *string               `form:"micro_app,omitempty" json:"micro_app,omitempty"`
 
 	// O Ordering
 	//
@@ -112429,6 +112455,9 @@ type FeedbackReportsCreateFormdataRequestBody = FeedbackReportRequestForm
 
 // FeedbackReportsCreateMultipartRequestBody defines body for FeedbackReportsCreate for multipart/form-data ContentType.
 type FeedbackReportsCreateMultipartRequestBody = FeedbackReportRequestMultipart
+
+// FeedbackReportsBulkDeleteJSONRequestBody defines body for FeedbackReportsBulkDelete for application/json ContentType.
+type FeedbackReportsBulkDeleteJSONRequestBody = FeedbackReportBulkDeleteRequest
 
 // FeedbackReportsPartialUpdateJSONRequestBody defines body for FeedbackReportsPartialUpdate for application/json ContentType.
 type FeedbackReportsPartialUpdateJSONRequestBody = PatchedFeedbackReportTriageRequest
@@ -141752,6 +141781,21 @@ type ClientInterface interface {
 	// FeedbackReportsCreateWithFormdataBody performs a POST /api/feedback-reports/ (the `FeedbackReportsCreate` operationId) request.
 	// Takes a body of the `application/x-www-form-urlencoded` content type.
 	FeedbackReportsCreateWithFormdataBody(ctx context.Context, body FeedbackReportsCreateFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// FeedbackReportsBulkDeleteWithBody performs a POST /api/feedback-reports/bulk_delete/ (the `FeedbackReportsBulkDelete` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Delete every listed report, or none of them if any is unknown.
+	FeedbackReportsBulkDeleteWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// FeedbackReportsBulkDelete performs a POST /api/feedback-reports/bulk_delete/ (the `FeedbackReportsBulkDelete` operationId) request.
+	// Takes a body of the `application/json` content type.
+	//
+	// Delete every listed report, or none of them if any is unknown.
+	FeedbackReportsBulkDelete(ctx context.Context, body FeedbackReportsBulkDeleteJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// FeedbackReportsDestroy performs a DELETE /api/feedback-reports/{uuid}/ (the `FeedbackReportsDestroy` operationId) request.
+	FeedbackReportsDestroy(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// FeedbackReportsRetrieve performs a GET /api/feedback-reports/{uuid}/ (the `FeedbackReportsRetrieve` operationId) request.
 	FeedbackReportsRetrieve(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -177092,6 +177136,51 @@ func (c *Client) FeedbackReportsCreate(ctx context.Context, body FeedbackReports
 // Takes a body of the `application/x-www-form-urlencoded` content type.
 func (c *Client) FeedbackReportsCreateWithFormdataBody(ctx context.Context, body FeedbackReportsCreateFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewFeedbackReportsCreateRequestWithFormdataBody(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// FeedbackReportsBulkDeleteWithBody performs a POST /api/feedback-reports/bulk_delete/ (the `FeedbackReportsBulkDelete` operationId) request,
+// with any type of body and a specified content type.
+//
+// Delete every listed report, or none of them if any is unknown.
+func (c *Client) FeedbackReportsBulkDeleteWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewFeedbackReportsBulkDeleteRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// FeedbackReportsBulkDelete performs a POST /api/feedback-reports/bulk_delete/ (the `FeedbackReportsBulkDelete` operationId) request.
+// Takes a body of the `application/json` content type.
+//
+// Delete every listed report, or none of them if any is unknown.
+func (c *Client) FeedbackReportsBulkDelete(ctx context.Context, body FeedbackReportsBulkDeleteJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewFeedbackReportsBulkDeleteRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// FeedbackReportsDestroy performs a DELETE /api/feedback-reports/{uuid}/ (the `FeedbackReportsDestroy` operationId) request.
+func (c *Client) FeedbackReportsDestroy(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewFeedbackReportsDestroyRequest(c.Server, uuid)
 	if err != nil {
 		return nil, err
 	}
@@ -280161,6 +280250,18 @@ func NewFeedbackReportsListRequest(server string, params *FeedbackReportsListPar
 
 		}
 
+		if params.DuplicateOfUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", false, "duplicate_of_uuid", *params.DuplicateOfUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.HasScreenshot != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "has_screenshot", *params.HasScreenshot, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
@@ -280395,6 +280496,18 @@ func NewFeedbackReportsCountRequest(server string, params *FeedbackReportsCountP
 
 		}
 
+		if params.DuplicateOfUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", false, "duplicate_of_uuid", *params.DuplicateOfUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.HasScreenshot != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "has_screenshot", *params.HasScreenshot, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
@@ -280588,6 +280701,80 @@ func NewFeedbackReportsCreateRequestWithBody(server string, contentType string, 
 	}
 
 	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewFeedbackReportsBulkDeleteRequest calls the generic FeedbackReportsBulkDelete builder with application/json body
+func NewFeedbackReportsBulkDeleteRequest(server string, body FeedbackReportsBulkDeleteJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewFeedbackReportsBulkDeleteRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewFeedbackReportsBulkDeleteRequestWithBody constructs an http.Request for the FeedbackReportsBulkDelete method, with any body, and a specified content type
+func NewFeedbackReportsBulkDeleteRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/feedback-reports/bulk_delete/")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewFeedbackReportsDestroyRequest constructs an http.Request for the FeedbackReportsDestroy method
+func NewFeedbackReportsDestroyRequest(server string, uuid openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/feedback-reports/%s/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
 
 	return req, nil
 }
@@ -509705,6 +509892,25 @@ type ClientWithResponsesInterface interface {
 	// Takes a body of the `application/x-www-form-urlencoded` content type, and returns a wrapper object for the known response body format(s).
 	FeedbackReportsCreateWithFormdataBodyWithResponse(ctx context.Context, body FeedbackReportsCreateFormdataRequestBody, reqEditors ...RequestEditorFn) (*FeedbackReportsCreateResponse, error)
 
+	// FeedbackReportsBulkDeleteWithBodyWithResponse performs a POST /api/feedback-reports/bulk_delete/ (the `FeedbackReportsBulkDelete` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Delete every listed report, or none of them if any is unknown.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	FeedbackReportsBulkDeleteWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*FeedbackReportsBulkDeleteResponse, error)
+
+	// FeedbackReportsBulkDeleteWithResponse performs a POST /api/feedback-reports/bulk_delete/ (the `FeedbackReportsBulkDelete` operationId) request.
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Delete every listed report, or none of them if any is unknown.
+	FeedbackReportsBulkDeleteWithResponse(ctx context.Context, body FeedbackReportsBulkDeleteJSONRequestBody, reqEditors ...RequestEditorFn) (*FeedbackReportsBulkDeleteResponse, error)
+
+	// FeedbackReportsDestroyWithResponse performs a DELETE /api/feedback-reports/{uuid}/ (the `FeedbackReportsDestroy` operationId) request.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	FeedbackReportsDestroyWithResponse(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*FeedbackReportsDestroyResponse, error)
+
 	// FeedbackReportsRetrieveWithResponse performs a GET /api/feedback-reports/{uuid}/ (the `FeedbackReportsRetrieve` operationId) request.
 	//
 	// Returns a wrapper object for the known response body format(s).
@@ -561326,6 +561532,81 @@ func (r FeedbackReportsCreateResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r FeedbackReportsCreateResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type FeedbackReportsBulkDeleteResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *FeedbackReportBulkDeleteResult
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r FeedbackReportsBulkDeleteResponse) GetJSON200() *FeedbackReportBulkDeleteResult {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r FeedbackReportsBulkDeleteResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r FeedbackReportsBulkDeleteResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r FeedbackReportsBulkDeleteResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r FeedbackReportsBulkDeleteResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type FeedbackReportsDestroyResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// GetBody returns the raw response body bytes
+func (r FeedbackReportsDestroyResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r FeedbackReportsDestroyResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r FeedbackReportsDestroyResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r FeedbackReportsDestroyResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -683564,6 +683845,43 @@ func (c *ClientWithResponses) FeedbackReportsCreateWithFormdataBodyWithResponse(
 	return ParseFeedbackReportsCreateResponse(rsp)
 }
 
+// FeedbackReportsBulkDeleteWithBodyWithResponse performs a POST /api/feedback-reports/bulk_delete/ (the `FeedbackReportsBulkDelete` operationId) request,
+// with any type of body and a specified content type.
+//
+// Delete every listed report, or none of them if any is unknown.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) FeedbackReportsBulkDeleteWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*FeedbackReportsBulkDeleteResponse, error) {
+	rsp, err := c.FeedbackReportsBulkDeleteWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseFeedbackReportsBulkDeleteResponse(rsp)
+}
+
+// FeedbackReportsBulkDeleteWithResponse performs a POST /api/feedback-reports/bulk_delete/ (the `FeedbackReportsBulkDelete` operationId) request.
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Delete every listed report, or none of them if any is unknown.
+func (c *ClientWithResponses) FeedbackReportsBulkDeleteWithResponse(ctx context.Context, body FeedbackReportsBulkDeleteJSONRequestBody, reqEditors ...RequestEditorFn) (*FeedbackReportsBulkDeleteResponse, error) {
+	rsp, err := c.FeedbackReportsBulkDelete(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseFeedbackReportsBulkDeleteResponse(rsp)
+}
+
+// FeedbackReportsDestroyWithResponse performs a DELETE /api/feedback-reports/{uuid}/ (the `FeedbackReportsDestroy` operationId) request.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) FeedbackReportsDestroyWithResponse(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*FeedbackReportsDestroyResponse, error) {
+	rsp, err := c.FeedbackReportsDestroy(ctx, uuid, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseFeedbackReportsDestroyResponse(rsp)
+}
+
 // FeedbackReportsRetrieveWithResponse performs a GET /api/feedback-reports/{uuid}/ (the `FeedbackReportsRetrieve` operationId) request.
 //
 // Returns a wrapper object for the known response body format(s).
@@ -748730,6 +749048,48 @@ func ParseFeedbackReportsCreateResponse(rsp *http.Response) (*FeedbackReportsCre
 		}
 		response.JSON201 = &dest
 
+	}
+
+	return response, nil
+}
+
+// ParseFeedbackReportsBulkDeleteResponse parses an HTTP response from a FeedbackReportsBulkDeleteWithResponse call
+func ParseFeedbackReportsBulkDeleteResponse(rsp *http.Response) (*FeedbackReportsBulkDeleteResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &FeedbackReportsBulkDeleteResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest FeedbackReportBulkDeleteResult
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseFeedbackReportsDestroyResponse parses an HTTP response from a FeedbackReportsDestroyWithResponse call
+func ParseFeedbackReportsDestroyResponse(rsp *http.Response) (*FeedbackReportsDestroyResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &FeedbackReportsDestroyResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
 	}
 
 	return response, nil
