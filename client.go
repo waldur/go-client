@@ -910,6 +910,24 @@ func (e AnonymousChatInteractionOEnum) Valid() bool {
 	}
 }
 
+// Defines values for ApplicantVisibilityTimingEnum.
+const (
+	AtResultsPublication ApplicantVisibilityTimingEnum = "at_results_publication"
+	OnCompletion         ApplicantVisibilityTimingEnum = "on_completion"
+)
+
+// Valid indicates whether the value is a known member of the ApplicantVisibilityTimingEnum enum.
+func (e ApplicantVisibilityTimingEnum) Valid() bool {
+	switch e {
+	case AtResultsPublication:
+		return true
+	case OnCompletion:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for ArrowBillingSyncStateEnum.
 const (
 	ArrowBillingSyncStateEnumN1 ArrowBillingSyncStateEnum = 1
@@ -20964,6 +20982,7 @@ const (
 	PermissionMetadataResponsePermissionMapSERVICEPROVIDEROPENSTACKIMAGEMANAGEMENT      PermissionMetadataResponsePermissionMap = "SERVICE_PROVIDER.OPENSTACK_IMAGE_MANAGEMENT"
 	PermissionMetadataResponsePermissionMapSERVICEPROVIDERREGISTER                      PermissionMetadataResponsePermissionMap = "SERVICE_PROVIDER.REGISTER"
 	PermissionMetadataResponsePermissionMapSERVICEPROVIDERSETOFFERINGSUSERNAME          PermissionMetadataResponsePermissionMap = "SERVICE_PROVIDER.SET_OFFERINGS_USERNAME"
+	PermissionMetadataResponsePermissionMapSOFTWARECATALOGPUSH                          PermissionMetadataResponsePermissionMap = "SOFTWARE_CATALOG.PUSH"
 	PermissionMetadataResponsePermissionMapSTAFFACCESS                                  PermissionMetadataResponsePermissionMap = "STAFF.ACCESS"
 	PermissionMetadataResponsePermissionMapSUPPORTACCESS                                PermissionMetadataResponsePermissionMap = "SUPPORT.ACCESS"
 )
@@ -21307,6 +21326,8 @@ func (e PermissionMetadataResponsePermissionMap) Valid() bool {
 		return true
 	case PermissionMetadataResponsePermissionMapSERVICEPROVIDERSETOFFERINGSUSERNAME:
 		return true
+	case PermissionMetadataResponsePermissionMapSOFTWARECATALOGPUSH:
+		return true
 	case PermissionMetadataResponsePermissionMapSTAFFACCESS:
 		return true
 	case PermissionMetadataResponsePermissionMapSUPPORTACCESS:
@@ -21486,6 +21507,7 @@ const (
 	PermissionMetadataResponsePermissionsSERVICEPROVIDEROPENSTACKIMAGEMANAGEMENT      PermissionMetadataResponsePermissions = "SERVICE_PROVIDER.OPENSTACK_IMAGE_MANAGEMENT"
 	PermissionMetadataResponsePermissionsSERVICEPROVIDERREGISTER                      PermissionMetadataResponsePermissions = "SERVICE_PROVIDER.REGISTER"
 	PermissionMetadataResponsePermissionsSERVICEPROVIDERSETOFFERINGSUSERNAME          PermissionMetadataResponsePermissions = "SERVICE_PROVIDER.SET_OFFERINGS_USERNAME"
+	PermissionMetadataResponsePermissionsSOFTWARECATALOGPUSH                          PermissionMetadataResponsePermissions = "SOFTWARE_CATALOG.PUSH"
 	PermissionMetadataResponsePermissionsSTAFFACCESS                                  PermissionMetadataResponsePermissions = "STAFF.ACCESS"
 	PermissionMetadataResponsePermissionsSUPPORTACCESS                                PermissionMetadataResponsePermissions = "SUPPORT.ACCESS"
 )
@@ -21828,6 +21850,8 @@ func (e PermissionMetadataResponsePermissions) Valid() bool {
 	case PermissionMetadataResponsePermissionsSERVICEPROVIDERREGISTER:
 		return true
 	case PermissionMetadataResponsePermissionsSERVICEPROVIDERSETOFFERINGSUSERNAME:
+		return true
+	case PermissionMetadataResponsePermissionsSOFTWARECATALOGPUSH:
 		return true
 	case PermissionMetadataResponsePermissionsSTAFFACCESS:
 		return true
@@ -31635,6 +31659,7 @@ const (
 	ValueEnumSERVICEPROVIDEROPENSTACKIMAGEMANAGEMENT      ValueEnum = "SERVICE_PROVIDER.OPENSTACK_IMAGE_MANAGEMENT"
 	ValueEnumSERVICEPROVIDERREGISTER                      ValueEnum = "SERVICE_PROVIDER.REGISTER"
 	ValueEnumSERVICEPROVIDERSETOFFERINGSUSERNAME          ValueEnum = "SERVICE_PROVIDER.SET_OFFERINGS_USERNAME"
+	ValueEnumSOFTWARECATALOGPUSH                          ValueEnum = "SOFTWARE_CATALOG.PUSH"
 	ValueEnumSTAFFACCESS                                  ValueEnum = "STAFF.ACCESS"
 	ValueEnumSUPPORTACCESS                                ValueEnum = "SUPPORT.ACCESS"
 )
@@ -31977,6 +32002,8 @@ func (e ValueEnum) Valid() bool {
 	case ValueEnumSERVICEPROVIDERREGISTER:
 		return true
 	case ValueEnumSERVICEPROVIDERSETOFFERINGSUSERNAME:
+		return true
+	case ValueEnumSOFTWARECATALOGPUSH:
 		return true
 	case ValueEnumSTAFFACCESS:
 		return true
@@ -34821,6 +34848,9 @@ type AnswerSubmitResponse struct {
 	Completion ChecklistCompletion `json:"completion"`
 	Detail     string              `json:"detail"`
 }
+
+// ApplicantVisibilityTimingEnum defines model for ApplicantVisibilityTimingEnum.
+type ApplicantVisibilityTimingEnum string
 
 // ApplyComponentRequest defines model for ApplyComponentRequest.
 type ApplyComponentRequest struct {
@@ -38216,6 +38246,9 @@ type CallProposalFieldConfig struct {
 
 	// SupportingDocumentationTypes The document formats a supporting document may have. Empty accepts every format.
 	SupportingDocumentationTypes *[]SupportingDocumentationTypesEnum `json:"supporting_documentation_types,omitempty"`
+
+	// SupportingDocumentsMaxPdfPages How many pages a supporting document in PDF may have, checked when it is attached and when the proposal is submitted. Empty sets no limit; documents in other formats are not counted.
+	SupportingDocumentsMaxPdfPages *int `json:"supporting_documents_max_pdf_pages,omitempty"`
 }
 
 // CallProposalFieldConfigRequest defines model for CallProposalFieldConfigRequest.
@@ -38230,6 +38263,9 @@ type CallProposalFieldConfigRequest struct {
 
 	// SupportingDocumentationTypes The document formats a supporting document may have. Empty accepts every format.
 	SupportingDocumentationTypes *[]SupportingDocumentationTypesEnum `json:"supporting_documentation_types,omitempty"`
+
+	// SupportingDocumentsMaxPdfPages How many pages a supporting document in PDF may have, checked when it is attached and when the proposal is submitted. Empty sets no limit; documents in other formats are not counted.
+	SupportingDocumentsMaxPdfPages *int `json:"supporting_documents_max_pdf_pages,omitempty"`
 }
 
 // CallProposalRole defines model for CallProposalRole.
@@ -38726,6 +38762,9 @@ type CallWorkflowStep struct {
 	// AllowsConditionalAcceptance Per-offering assessment: a contribution may accept a requested offering under conditions. Off, it accepts or rejects it.
 	AllowsConditionalAcceptance *bool `json:"allows_conditional_acceptance,omitempty"`
 
+	// ApplicantVisibilityTiming When the applicant learns how the step ended: on_completion, as soon as it ends; at_results_publication, once the proposal's decision is released to the applicant. Until then the step reads as under evaluation to them, without its outcome, conditions or released report. What they then see is what applicant_visible and release_to_applicant say.
+	ApplicantVisibilityTiming *ApplicantVisibilityTimingEnum `json:"applicant_visibility_timing,omitempty"`
+
 	// ApplicantVisible Whether the applicant can see step details (not just status).
 	ApplicantVisible *bool `json:"applicant_visible,omitempty"`
 
@@ -38972,6 +39011,9 @@ type CallWorkflowStepRequest struct {
 
 	// AllowsConditionalAcceptance Per-offering assessment: a contribution may accept a requested offering under conditions. Off, it accepts or rejects it.
 	AllowsConditionalAcceptance *bool `json:"allows_conditional_acceptance,omitempty"`
+
+	// ApplicantVisibilityTiming When the applicant learns how the step ended: on_completion, as soon as it ends; at_results_publication, once the proposal's decision is released to the applicant. Until then the step reads as under evaluation to them, without its outcome, conditions or released report. What they then see is what applicant_visible and release_to_applicant say.
+	ApplicantVisibilityTiming *ApplicantVisibilityTimingEnum `json:"applicant_visibility_timing,omitempty"`
 
 	// ApplicantVisible Whether the applicant can see step details (not just status).
 	ApplicantVisible *bool `json:"applicant_visible,omitempty"`
@@ -41662,6 +41704,8 @@ type ConstanceSettings struct {
 	SOFTWARECATALOGEESSIINCLUDEEXTENSIONS            *bool                                                            `json:"SOFTWARE_CATALOG_EESSI_INCLUDE_EXTENSIONS,omitempty"`
 	SOFTWARECATALOGEESSIUPDATEENABLED                *bool                                                            `json:"SOFTWARE_CATALOG_EESSI_UPDATE_ENABLED,omitempty"`
 	SOFTWARECATALOGEESSIVERSION                      *string                                                          `json:"SOFTWARE_CATALOG_EESSI_VERSION,omitempty"`
+	SOFTWARECATALOGPUSHMAXCATALOGS                   *int                                                             `json:"SOFTWARE_CATALOG_PUSH_MAX_CATALOGS,omitempty"`
+	SOFTWARECATALOGPUSHMAXENTRIES                    *int                                                             `json:"SOFTWARE_CATALOG_PUSH_MAX_ENTRIES,omitempty"`
 	SOFTWARECATALOGRETENTIONDAYS                     *int                                                             `json:"SOFTWARE_CATALOG_RETENTION_DAYS,omitempty"`
 	SOFTWARECATALOGSPACKDATAURL                      *string                                                          `json:"SOFTWARE_CATALOG_SPACK_DATA_URL,omitempty"`
 	SOFTWARECATALOGSPACKUPDATEENABLED                *bool                                                            `json:"SOFTWARE_CATALOG_SPACK_UPDATE_ENABLED,omitempty"`
@@ -42134,6 +42178,8 @@ type ConstanceSettingsRequest struct {
 	SOFTWARECATALOGEESSIINCLUDEEXTENSIONS            *bool                                                                   `json:"SOFTWARE_CATALOG_EESSI_INCLUDE_EXTENSIONS,omitempty"`
 	SOFTWARECATALOGEESSIUPDATEENABLED                *bool                                                                   `json:"SOFTWARE_CATALOG_EESSI_UPDATE_ENABLED,omitempty"`
 	SOFTWARECATALOGEESSIVERSION                      *string                                                                 `json:"SOFTWARE_CATALOG_EESSI_VERSION,omitempty"`
+	SOFTWARECATALOGPUSHMAXCATALOGS                   *int                                                                    `json:"SOFTWARE_CATALOG_PUSH_MAX_CATALOGS,omitempty"`
+	SOFTWARECATALOGPUSHMAXENTRIES                    *int                                                                    `json:"SOFTWARE_CATALOG_PUSH_MAX_ENTRIES,omitempty"`
 	SOFTWARECATALOGRETENTIONDAYS                     *int                                                                    `json:"SOFTWARE_CATALOG_RETENTION_DAYS,omitempty"`
 	SOFTWARECATALOGSPACKDATAURL                      *string                                                                 `json:"SOFTWARE_CATALOG_SPACK_DATA_URL,omitempty"`
 	SOFTWARECATALOGSPACKUPDATEENABLED                *bool                                                                   `json:"SOFTWARE_CATALOG_SPACK_UPDATE_ENABLED,omitempty"`
@@ -42606,6 +42652,8 @@ type ConstanceSettingsRequestForm struct {
 	SOFTWARECATALOGEESSIINCLUDEEXTENSIONS            *bool                                                                       `json:"SOFTWARE_CATALOG_EESSI_INCLUDE_EXTENSIONS,omitempty"`
 	SOFTWARECATALOGEESSIUPDATEENABLED                *bool                                                                       `json:"SOFTWARE_CATALOG_EESSI_UPDATE_ENABLED,omitempty"`
 	SOFTWARECATALOGEESSIVERSION                      *string                                                                     `json:"SOFTWARE_CATALOG_EESSI_VERSION,omitempty"`
+	SOFTWARECATALOGPUSHMAXCATALOGS                   *int                                                                        `json:"SOFTWARE_CATALOG_PUSH_MAX_CATALOGS,omitempty"`
+	SOFTWARECATALOGPUSHMAXENTRIES                    *int                                                                        `json:"SOFTWARE_CATALOG_PUSH_MAX_ENTRIES,omitempty"`
 	SOFTWARECATALOGRETENTIONDAYS                     *int                                                                        `json:"SOFTWARE_CATALOG_RETENTION_DAYS,omitempty"`
 	SOFTWARECATALOGSPACKDATAURL                      *string                                                                     `json:"SOFTWARE_CATALOG_SPACK_DATA_URL,omitempty"`
 	SOFTWARECATALOGSPACKUPDATEENABLED                *bool                                                                       `json:"SOFTWARE_CATALOG_SPACK_UPDATE_ENABLED,omitempty"`
@@ -43078,6 +43126,8 @@ type ConstanceSettingsRequestMultipart struct {
 	SOFTWARECATALOGEESSIINCLUDEEXTENSIONS            *bool                                                                            `json:"SOFTWARE_CATALOG_EESSI_INCLUDE_EXTENSIONS,omitempty"`
 	SOFTWARECATALOGEESSIUPDATEENABLED                *bool                                                                            `json:"SOFTWARE_CATALOG_EESSI_UPDATE_ENABLED,omitempty"`
 	SOFTWARECATALOGEESSIVERSION                      *string                                                                          `json:"SOFTWARE_CATALOG_EESSI_VERSION,omitempty"`
+	SOFTWARECATALOGPUSHMAXCATALOGS                   *int                                                                             `json:"SOFTWARE_CATALOG_PUSH_MAX_CATALOGS,omitempty"`
+	SOFTWARECATALOGPUSHMAXENTRIES                    *int                                                                             `json:"SOFTWARE_CATALOG_PUSH_MAX_ENTRIES,omitempty"`
 	SOFTWARECATALOGRETENTIONDAYS                     *int                                                                             `json:"SOFTWARE_CATALOG_RETENTION_DAYS,omitempty"`
 	SOFTWARECATALOGSPACKDATAURL                      *string                                                                          `json:"SOFTWARE_CATALOG_SPACK_DATA_URL,omitempty"`
 	SOFTWARECATALOGSPACKUPDATEENABLED                *bool                                                                            `json:"SOFTWARE_CATALOG_SPACK_UPDATE_ENABLED,omitempty"`
@@ -53831,6 +53881,9 @@ type MergedPluginOptions struct {
 	// SnapshotSizeLimitGb Default limit for snapshot size in GB
 	SnapshotSizeLimitGb *int `json:"snapshot_size_limit_gb,omitempty"`
 
+	// SoftwareRequestsEnabled Let signed-in users request installation of software from the offering's Software tab. Off when unset.
+	SoftwareRequestsEnabled *bool `json:"software_requests_enabled,omitempty"`
+
 	// StorageMode Storage mode for OpenStack offering
 	StorageMode *StorageModeEnum `json:"storage_mode,omitempty"`
 
@@ -54270,6 +54323,9 @@ type MergedPluginOptionsRequest struct {
 
 	// SnapshotSizeLimitGb Default limit for snapshot size in GB
 	SnapshotSizeLimitGb *int `json:"snapshot_size_limit_gb,omitempty"`
+
+	// SoftwareRequestsEnabled Let signed-in users request installation of software from the offering's Software tab. Off when unset.
+	SoftwareRequestsEnabled *bool `json:"software_requests_enabled,omitempty"`
 
 	// StorageMode Storage mode for OpenStack offering
 	StorageMode *StorageModeEnum `json:"storage_mode,omitempty"`
@@ -55695,10 +55751,13 @@ type NestedSoftwareCatalog struct {
 	EnabledCpuFamily *[]string `json:"enabled_cpu_family,omitempty"`
 
 	// EnabledCpuMicroarchitectures List of enabled CPU microarchitectures: ['generic', 'zen3']
-	EnabledCpuMicroarchitectures *[]string           `json:"enabled_cpu_microarchitectures,omitempty"`
-	PackageCount                 *int                `json:"package_count,omitempty"`
-	Partition                    *PartitionSummary   `json:"partition,omitempty"`
-	Uuid                         *openapi_types.UUID `json:"uuid,omitempty"`
+	EnabledCpuMicroarchitectures *[]string         `json:"enabled_cpu_microarchitectures,omitempty"`
+	PackageCount                 *int              `json:"package_count,omitempty"`
+	Partition                    *PartitionSummary `json:"partition,omitempty"`
+
+	// TracksInstallation Whether the offering records which versions of this catalog are installed. When disabled, every version counts as available.
+	TracksInstallation *bool               `json:"tracks_installation,omitempty"`
+	Uuid               *openapi_types.UUID `json:"uuid,omitempty"`
 }
 
 // NestedSoftwareTarget defines model for NestedSoftwareTarget.
@@ -55725,8 +55784,11 @@ type NestedSoftwareTarget struct {
 
 // NestedSoftwareVersion defines model for NestedSoftwareVersion.
 type NestedSoftwareVersion struct {
-	Extensions *[]interface{}  `json:"extensions,omitempty"`
-	Module     *SoftwareModule `json:"module,omitempty"`
+	Extensions *[]interface{} `json:"extensions,omitempty"`
+
+	// Installed Whether this version is installed for the offering given by offering_uuid. Null without offering_uuid, for an offering the caller can neither order nor manage, for extension packages, or when the offering's link to the catalog does not track installation.
+	Installed *bool           `json:"installed,omitempty"`
+	Module    *SoftwareModule `json:"module,omitempty"`
 
 	// ModuleVersion EESSI EasyBuild module version
 	ModuleVersion                  *string                 `json:"module_version,omitempty"`
@@ -57937,7 +57999,10 @@ type OfferingSoftwareCatalog struct {
 	OfferingName                 *string             `json:"offering_name,omitempty"`
 	Partition                    *openapi_types.UUID `json:"partition,omitempty"`
 	PartitionName                *string             `json:"partition_name,omitempty"`
-	Uuid                         *openapi_types.UUID `json:"uuid,omitempty"`
+
+	// TracksInstallation Whether the offering records which versions of this catalog are installed. When disabled, every version counts as available.
+	TracksInstallation *bool               `json:"tracks_installation,omitempty"`
+	Uuid               *openapi_types.UUID `json:"uuid,omitempty"`
 }
 
 // OfferingSoftwareCatalogRequest defines model for OfferingSoftwareCatalogRequest.
@@ -57951,6 +58016,9 @@ type OfferingSoftwareCatalogRequest struct {
 	EnabledCpuMicroarchitectures *[]string           `json:"enabled_cpu_microarchitectures,omitempty"`
 	Offering                     openapi_types.UUID  `json:"offering"`
 	Partition                    *openapi_types.UUID `json:"partition,omitempty"`
+
+	// TracksInstallation Whether the offering records which versions of this catalog are installed. When disabled, every version counts as available.
+	TracksInstallation *bool `json:"tracks_installation,omitempty"`
 }
 
 // OfferingState defines model for OfferingState.
@@ -63414,6 +63482,9 @@ type PatchedCallWorkflowStepRequest struct {
 	// AllowsConditionalAcceptance Per-offering assessment: a contribution may accept a requested offering under conditions. Off, it accepts or rejects it.
 	AllowsConditionalAcceptance *bool `json:"allows_conditional_acceptance,omitempty"`
 
+	// ApplicantVisibilityTiming When the applicant learns how the step ended: on_completion, as soon as it ends; at_results_publication, once the proposal's decision is released to the applicant. Until then the step reads as under evaluation to them, without its outcome, conditions or released report. What they then see is what applicant_visible and release_to_applicant say.
+	ApplicantVisibilityTiming *ApplicantVisibilityTimingEnum `json:"applicant_visibility_timing,omitempty"`
+
 	// ApplicantVisible Whether the applicant can see step details (not just status).
 	ApplicantVisible *bool `json:"applicant_visible,omitempty"`
 
@@ -64855,6 +64926,9 @@ type PatchedOfferingSoftwareCatalogUpdateRequest struct {
 	EnabledCpuMicroarchitectures *[]string           `json:"enabled_cpu_microarchitectures,omitempty"`
 	OfferingCatalogUuid          *openapi_types.UUID `json:"offering_catalog_uuid,omitempty"`
 	Partition                    *openapi_types.UUID `json:"partition,omitempty"`
+
+	// TracksInstallation Whether the offering records which versions of this catalog are installed. When disabled, every version counts as available.
+	TracksInstallation *bool `json:"tracks_installation,omitempty"`
 }
 
 // PatchedOfferingTemplateRequest defines model for PatchedOfferingTemplateRequest.
@@ -69652,7 +69726,10 @@ type ProposalWorkflowStepInstance struct {
 
 	// AllowsChangeRequests Whether whoever acts on the step may send the proposal back to its applicant for changes.
 	AllowsChangeRequests *bool `json:"allows_change_requests,omitempty"`
-	ApplicantVisible     *bool `json:"applicant_visible,omitempty"`
+
+	// ApplicantVisibilityTiming When the applicant learns how the step ended: on_completion, or at_results_publication -- until the proposal's decision is released, the applicant side reads the step as active, without outcome, completion or released report.
+	ApplicantVisibilityTiming *ApplicantVisibilityTimingEnum `json:"applicant_visibility_timing,omitempty"`
+	ApplicantVisible          *bool                          `json:"applicant_visible,omitempty"`
 
 	// AwaitingLead Why the active step waits for the lead of its evaluator role, when only the lead contributes and none can; null otherwise, and for readers outside the call team.
 	AwaitingLead *string             `json:"awaiting_lead,omitempty"`
@@ -77192,6 +77269,36 @@ type RoundScheduleStep_Source struct {
 // RoundScheduleWarningEnum defines model for RoundScheduleWarningEnum.
 type RoundScheduleWarningEnum string
 
+// RoundSentMail defines model for RoundSentMail.
+type RoundSentMail struct {
+	// Audience The role addressed; never a person.
+	Audience string `json:"audience"`
+	Email    string `json:"email"`
+
+	// EmailLogUuid The mail as sent, readable through the proposal's workflow-mails; null when it was not sent.
+	EmailLogUuid    *openapi_types.UUID `json:"email_log_uuid,omitempty"`
+	NotificationKey string              `json:"notification_key"`
+	ProposalName    string              `json:"proposal_name"`
+	ProposalSlug    string              `json:"proposal_slug"`
+	ProposalUuid    openapi_types.UUID  `json:"proposal_uuid"`
+
+	// SentAt When it was handed to the mail server, or the send was given up.
+	SentAt time.Time `json:"sent_at"`
+
+	// Status sent: handed to the mail server; failed: the mail server could not be reached or refused it; disabled: the notification is switched off on this site, so nothing was sent; opted_out: the recipient switched it off.
+	Status       NotificationDeliveryStatusEnum `json:"status"`
+	StepKey      *string                        `json:"step_key,omitempty"`
+	StepName     *string                        `json:"step_name,omitempty"`
+	Subject      string                         `json:"subject"`
+	Template     string                         `json:"template"`
+	Trigger      string                         `json:"trigger"`
+	UserFullName *string                        `json:"user_full_name,omitempty"`
+	UserUuid     *openapi_types.UUID            `json:"user_uuid,omitempty"`
+
+	// Uuid The copy's own record.
+	Uuid openapi_types.UUID `json:"uuid"`
+}
+
 // RoundStatus defines model for RoundStatus.
 type RoundStatus string
 
@@ -78721,6 +78828,20 @@ type SetResourceSpendingLimitsRequest struct {
 	SpendingLimits map[string]*map[string]*float64 `json:"spending_limits"`
 }
 
+// SetSoftwareAvailabilityRequest defines model for SetSoftwareAvailabilityRequest.
+type SetSoftwareAvailabilityRequest struct {
+	Items []SoftwareAvailabilityItemRequest `json:"items"`
+
+	// OfferingCatalogUuid UUID of the offering's catalog link
+	OfferingCatalogUuid openapi_types.UUID `json:"offering_catalog_uuid"`
+
+	// Sync Mark versions of the catalog absent from items as not installed.
+	Sync *bool `json:"sync,omitempty"`
+
+	// TracksInstallation Switch installation tracking on for the link, in the same transaction, before recording the items.
+	TracksInstallation *bool `json:"tracks_installation,omitempty"`
+}
+
 // SetTokenQuotaRequest defines model for SetTokenQuotaRequest.
 type SetTokenQuotaRequest struct {
 	// DailyLimit Daily token limit. Omit or null = system default, -1 = unlimited.
@@ -79311,6 +79432,38 @@ type SmaxWebHookReceiverRequest struct {
 	Id string `json:"id"`
 }
 
+// SoftwareAvailabilityItem defines model for SoftwareAvailabilityItem.
+type SoftwareAvailabilityItem struct {
+	Installed bool `json:"installed"`
+
+	// Module Lmod module name, such as GROMACS/2024.1-foss-2023b
+	Module  *string `json:"module,omitempty"`
+	Package *string `json:"package,omitempty"`
+	Version *string `json:"version,omitempty"`
+}
+
+// SoftwareAvailabilityItemRequest defines model for SoftwareAvailabilityItemRequest.
+type SoftwareAvailabilityItemRequest struct {
+	Installed bool `json:"installed"`
+
+	// Module Lmod module name, such as GROMACS/2024.1-foss-2023b
+	Module  *string `json:"module,omitempty"`
+	Package *string `json:"package,omitempty"`
+	Version *string `json:"version,omitempty"`
+}
+
+// SoftwareAvailabilityResult defines model for SoftwareAvailabilityResult.
+type SoftwareAvailabilityResult struct {
+	// Installed Number of versions marked installed
+	Installed int `json:"installed"`
+
+	// NotInstalled Number of versions marked not installed, including by sync
+	NotInstalled int `json:"not_installed"`
+
+	// Unmatched Items that name no version of the catalog
+	Unmatched []SoftwareAvailabilityItem `json:"unmatched"`
+}
+
 // SoftwareCatalog defines model for SoftwareCatalog.
 type SoftwareCatalog struct {
 	// AutoUpdateEnabled Whether to automatically update this catalog via scheduled tasks
@@ -79329,8 +79482,15 @@ type SoftwareCatalog struct {
 	Modified *time.Time              `json:"modified,omitempty"`
 
 	// Name Catalog name (e.g., EESSI, Spack)
-	Name         string `json:"name"`
-	PackageCount *int   `json:"package_count,omitempty"`
+	Name      string  `json:"name"`
+	OwnerName *string `json:"owner_name,omitempty"`
+
+	// OwnerUuid Organization that owns this pushed catalog: only its offerings may push to it or link it, except by staff
+	OwnerUuid    *openapi_types.UUID `json:"owner_uuid,omitempty"`
+	PackageCount *int                `json:"package_count,omitempty"`
+
+	// Pushed Whether push_catalog created this catalog; only such catalogs accept pushes
+	Pushed *bool `json:"pushed,omitempty"`
 
 	// SourceUrl Catalog source URL
 	SourceUrl                     *string             `json:"source_url,omitempty"`
@@ -79369,6 +79529,75 @@ type SoftwareCatalogImportRequest struct {
 
 // SoftwareCatalogOEnum defines model for SoftwareCatalogOEnum.
 type SoftwareCatalogOEnum string
+
+// SoftwareCatalogPushPackageRequest defines model for SoftwareCatalogPushPackageRequest.
+type SoftwareCatalogPushPackageRequest struct {
+	Categories  *[]string `json:"categories,omitempty"`
+	Description *string   `json:"description,omitempty"`
+
+	// Homepage Package homepage. A value that is not a valid URL of at most 200 characters is dropped rather than rejecting the push.
+	Homepage    *string   `json:"homepage,omitempty"`
+	IsExtension *bool     `json:"is_extension,omitempty"`
+	Licenses    *[]string `json:"licenses,omitempty"`
+	Maintainers *[]string `json:"maintainers,omitempty"`
+	Name        string    `json:"name"`
+
+	// ParentSoftwareNames Names of the packages of this payload an extension belongs to.
+	ParentSoftwareNames *[]string                            `json:"parent_software_names,omitempty"`
+	Versions            *[]SoftwareCatalogPushVersionRequest `json:"versions,omitempty"`
+}
+
+// SoftwareCatalogPushRequest defines model for SoftwareCatalogPushRequest.
+type SoftwareCatalogPushRequest struct {
+	CatalogType CatalogTypeEnum         `json:"catalog_type"`
+	Description *string                 `json:"description,omitempty"`
+	Metadata    *map[string]interface{} `json:"metadata,omitempty"`
+	Name        string                  `json:"name"`
+
+	// OfferingUuid Offering to link the catalog to, if it is not linked yet. Required unless the caller is staff. The catalog is looked up, or created, among those owned by the offering's organization; without an offering, among those with no owner.
+	OfferingUuid *openapi_types.UUID                 `json:"offering_uuid,omitempty"`
+	Packages     []SoftwareCatalogPushPackageRequest `json:"packages"`
+	SourceUrl    *string                             `json:"source_url,omitempty"`
+
+	// Sync Delete packages, versions and targets of the catalog that are absent from this payload.
+	Sync *bool `json:"sync,omitempty"`
+
+	// TracksInstallation Whether the offering's link tracks installation. Applied when the push loads, together with the installed state of the pushed versions. Requires offering_uuid; unset leaves the link as it is. False also deletes the link's recorded installation state.
+	TracksInstallation *bool  `json:"tracks_installation,omitempty"`
+	Version            string `json:"version"`
+}
+
+// SoftwareCatalogPushResponse defines model for SoftwareCatalogPushResponse.
+type SoftwareCatalogPushResponse struct {
+	// CatalogUuid UUID of the catalog
+	CatalogUuid openapi_types.UUID `json:"catalog_uuid"`
+
+	// OfferingCatalogUuid UUID of the link between the offering and the catalog, when the push names an offering
+	OfferingCatalogUuid *openapi_types.UUID `json:"offering_catalog_uuid"`
+}
+
+// SoftwareCatalogPushTargetRequest defines model for SoftwareCatalogPushTargetRequest.
+type SoftwareCatalogPushTargetRequest struct {
+	GpuArchitectures *[]string               `json:"gpu_architectures,omitempty"`
+	Location         *string                 `json:"location,omitempty"`
+	Metadata         *map[string]interface{} `json:"metadata,omitempty"`
+	TargetName       string                  `json:"target_name"`
+	TargetSubtype    *string                 `json:"target_subtype,omitempty"`
+	TargetType       string                  `json:"target_type"`
+}
+
+// SoftwareCatalogPushVersionRequest defines model for SoftwareCatalogPushVersionRequest.
+type SoftwareCatalogPushVersionRequest struct {
+	Dependencies *[]map[string]interface{} `json:"dependencies,omitempty"`
+
+	// Installed Whether the version is installed for the offering of the push. Recorded only when that offering's link tracks installation.
+	Installed     *bool                               `json:"installed,omitempty"`
+	Metadata      *map[string]interface{}             `json:"metadata,omitempty"`
+	ModuleVersion *string                             `json:"module_version,omitempty"`
+	ReleaseDate   *openapi_types.Date                 `json:"release_date,omitempty"`
+	Targets       *[]SoftwareCatalogPushTargetRequest `json:"targets,omitempty"`
+	Version       string                              `json:"version"`
+}
 
 // SoftwareCatalogRequest defines model for SoftwareCatalogRequest.
 type SoftwareCatalogRequest struct {
@@ -79430,6 +79659,9 @@ type SoftwarePackage struct {
 	ExtensionCount     *int                    `json:"extension_count,omitempty"`
 	Extensions         *[]NestedParentSoftware `json:"extensions,omitempty"`
 	Homepage           *string                 `json:"homepage,omitempty"`
+
+	// Installed Whether any version is installed for the offering given by offering_uuid. Null without offering_uuid, for an offering the caller can neither order nor manage, for extension packages, or when the offering's link to the catalog does not track installation.
+	Installed *bool `json:"installed,omitempty"`
 
 	// IsExtension Whether this package is an extension of another package
 	IsExtension     *bool                    `json:"is_extension,omitempty"`
@@ -79501,6 +79733,9 @@ type SoftwareVersion struct {
 	// Dependencies Package dependencies (format varies by catalog type)
 	Dependencies *map[string]interface{} `json:"dependencies,omitempty"`
 	Extensions   *[]interface{}          `json:"extensions,omitempty"`
+
+	// Installed Whether this version is installed for the offering given by offering_uuid. Null without offering_uuid, for an offering the caller can neither order nor manage, for extension packages, or when the offering's link to the catalog does not track installation.
+	Installed *bool `json:"installed,omitempty"`
 
 	// Metadata Version-specific metadata (toolchains, build info, modules, etc.)
 	Metadata *map[string]interface{} `json:"metadata,omitempty"`
@@ -83380,8 +83615,11 @@ type WorkflowDescriptionApplicant struct {
 	LabelKind LabelKindEnum `json:"label_kind"`
 
 	// Labels The labels the call configured that the applicant reads, by state; empty when they keep the computed labels.
-	Labels  StepAudienceStatusLabels `json:"labels"`
-	Visible bool                     `json:"visible"`
+	Labels StepAudienceStatusLabels `json:"labels"`
+
+	// VisibilityTiming When the applicant learns how the step ended: on its completion, or once the proposal's decision is released to them.
+	VisibilityTiming ApplicantVisibilityTimingEnum `json:"visibility_timing"`
+	Visible          bool                          `json:"visible"`
 }
 
 // WorkflowDescriptionCall defines model for WorkflowDescriptionCall.
@@ -86266,6 +86504,24 @@ type CallRoundsDashboardDeadlinesCountParams struct {
 	PageSize *PageSize `form:"page_size,omitempty" json:"page_size,omitempty"`
 }
 
+// CallRoundsExportSentEmailsParams defines parameters for CallRoundsExportSentEmails.
+type CallRoundsExportSentEmailsParams struct {
+	// FileFormat csv (the default) or xlsx, an Excel workbook of the same header and rows. Named file_format because a bare `format` is read by the API itself.
+	FileFormat *QueryFileFormatEnum `form:"file_format,omitempty" json:"file_format,omitempty"`
+
+	// ProposalUuid Only the mail of this proposal of the round.
+	ProposalUuid *openapi_types.UUID `form:"proposal_uuid,omitempty" json:"proposal_uuid,omitempty"`
+
+	// Status Only copies in these states.
+	Status *[]NotificationDeliveryStatusEnum `form:"status,omitempty" json:"status,omitempty"`
+
+	// Template Only mail of these templates, such as proposal_state_changed (the results mail) or workflow_step_event.
+	Template *[]string `form:"template,omitempty" json:"template,omitempty"`
+
+	// Trigger Only mail sent on these: a step trigger (step_started, deadline_approaching, ...) or the proposal state it announced (submitted, accepted, rejected, ...). The results mail is sent on accepted or rejected.
+	Trigger *[]string `form:"trigger,omitempty" json:"trigger,omitempty"`
+}
+
 // CallRoundsListUsersListParams defines parameters for CallRoundsListUsersList.
 type CallRoundsListUsersListParams struct {
 	// Field Fields to include in response
@@ -86357,6 +86613,27 @@ type CallRoundsReviewersListParams struct {
 
 	// PageSize Number of results to return per page.
 	PageSize *PageSize `form:"page_size,omitempty" json:"page_size,omitempty"`
+}
+
+// CallRoundsSentEmailsListParams defines parameters for CallRoundsSentEmailsList.
+type CallRoundsSentEmailsListParams struct {
+	// Page A page number within the paginated result set.
+	Page *Page `form:"page,omitempty" json:"page,omitempty"`
+
+	// PageSize Number of results to return per page.
+	PageSize *PageSize `form:"page_size,omitempty" json:"page_size,omitempty"`
+
+	// ProposalUuid Only the mail of this proposal of the round.
+	ProposalUuid *openapi_types.UUID `form:"proposal_uuid,omitempty" json:"proposal_uuid,omitempty"`
+
+	// Status Only copies in these states.
+	Status *[]NotificationDeliveryStatusEnum `form:"status,omitempty" json:"status,omitempty"`
+
+	// Template Only mail of these templates, such as proposal_state_changed (the results mail) or workflow_step_event.
+	Template *[]string `form:"template,omitempty" json:"template,omitempty"`
+
+	// Trigger Only mail sent on these: a step trigger (step_started, deadline_approaching, ...) or the proposal state it announced (submitted, accepted, rejected, ...). The results mail is sent on accepted or rejected.
+	Trigger *[]string `form:"trigger,omitempty" json:"trigger,omitempty"`
 }
 
 // CallTemplatesListParams defines parameters for CallTemplatesList.
@@ -101649,18 +101926,27 @@ type MarketplaceSoftwareCatalogsListParams struct {
 
 	// Description Filter catalogs by description (case-insensitive partial match)
 	Description *string `form:"description,omitempty" json:"description,omitempty"`
-	Name        *string `form:"name,omitempty" json:"name,omitempty"`
+
+	// LinkableByCustomerUuid Filter catalogs an organization's offerings may link: those loaded from an upstream source, and those pushed for that organization
+	LinkableByCustomerUuid *openapi_types.UUID `form:"linkable_by_customer_uuid,omitempty" json:"linkable_by_customer_uuid,omitempty"`
+	Name                   *string             `form:"name,omitempty" json:"name,omitempty"`
 
 	// O Ordering
 	//
 	O *[]SoftwareCatalogOEnum `form:"o,omitempty" json:"o,omitempty"`
+
+	// OwnerCustomerUuid Filter pushed catalogs owned by an organization
+	OwnerCustomerUuid *openapi_types.UUID `form:"owner_customer_uuid,omitempty" json:"owner_customer_uuid,omitempty"`
 
 	// Page A page number within the paginated result set.
 	Page *Page `form:"page,omitempty" json:"page,omitempty"`
 
 	// PageSize Number of results to return per page.
 	PageSize *PageSize `form:"page_size,omitempty" json:"page_size,omitempty"`
-	Version  *string   `form:"version,omitempty" json:"version,omitempty"`
+
+	// Pushed Filter catalogs created by push_catalog (true) or loaded from an upstream source (false)
+	Pushed  *bool   `form:"pushed,omitempty" json:"pushed,omitempty"`
+	Version *string `form:"version,omitempty" json:"version,omitempty"`
 }
 
 // MarketplaceSoftwareCatalogsCountParams defines parameters for MarketplaceSoftwareCatalogsCount.
@@ -101674,18 +101960,27 @@ type MarketplaceSoftwareCatalogsCountParams struct {
 
 	// Description Filter catalogs by description (case-insensitive partial match)
 	Description *string `form:"description,omitempty" json:"description,omitempty"`
-	Name        *string `form:"name,omitempty" json:"name,omitempty"`
+
+	// LinkableByCustomerUuid Filter catalogs an organization's offerings may link: those loaded from an upstream source, and those pushed for that organization
+	LinkableByCustomerUuid *openapi_types.UUID `form:"linkable_by_customer_uuid,omitempty" json:"linkable_by_customer_uuid,omitempty"`
+	Name                   *string             `form:"name,omitempty" json:"name,omitempty"`
 
 	// O Ordering
 	//
 	O *[]SoftwareCatalogOEnum `form:"o,omitempty" json:"o,omitempty"`
+
+	// OwnerCustomerUuid Filter pushed catalogs owned by an organization
+	OwnerCustomerUuid *openapi_types.UUID `form:"owner_customer_uuid,omitempty" json:"owner_customer_uuid,omitempty"`
 
 	// Page A page number within the paginated result set.
 	Page *Page `form:"page,omitempty" json:"page,omitempty"`
 
 	// PageSize Number of results to return per page.
 	PageSize *PageSize `form:"page_size,omitempty" json:"page_size,omitempty"`
-	Version  *string   `form:"version,omitempty" json:"version,omitempty"`
+
+	// Pushed Filter catalogs created by push_catalog (true) or loaded from an upstream source (false)
+	Pushed  *bool   `form:"pushed,omitempty" json:"pushed,omitempty"`
+	Version *string `form:"version,omitempty" json:"version,omitempty"`
 }
 
 // MarketplaceSoftwareCatalogsDiscoverListParams defines parameters for MarketplaceSoftwareCatalogsDiscoverList.
@@ -101699,18 +101994,27 @@ type MarketplaceSoftwareCatalogsDiscoverListParams struct {
 
 	// Description Filter catalogs by description (case-insensitive partial match)
 	Description *string `form:"description,omitempty" json:"description,omitempty"`
-	Name        *string `form:"name,omitempty" json:"name,omitempty"`
+
+	// LinkableByCustomerUuid Filter catalogs an organization's offerings may link: those loaded from an upstream source, and those pushed for that organization
+	LinkableByCustomerUuid *openapi_types.UUID `form:"linkable_by_customer_uuid,omitempty" json:"linkable_by_customer_uuid,omitempty"`
+	Name                   *string             `form:"name,omitempty" json:"name,omitempty"`
 
 	// O Ordering
 	//
 	O *[]SoftwareCatalogOEnum `form:"o,omitempty" json:"o,omitempty"`
+
+	// OwnerCustomerUuid Filter pushed catalogs owned by an organization
+	OwnerCustomerUuid *openapi_types.UUID `form:"owner_customer_uuid,omitempty" json:"owner_customer_uuid,omitempty"`
 
 	// Page A page number within the paginated result set.
 	Page *Page `form:"page,omitempty" json:"page,omitempty"`
 
 	// PageSize Number of results to return per page.
 	PageSize *PageSize `form:"page_size,omitempty" json:"page_size,omitempty"`
-	Version  *string   `form:"version,omitempty" json:"version,omitempty"`
+
+	// Pushed Filter catalogs created by push_catalog (true) or loaded from an upstream source (false)
+	Pushed  *bool   `form:"pushed,omitempty" json:"pushed,omitempty"`
+	Version *string `form:"version,omitempty" json:"version,omitempty"`
 }
 
 // MarketplaceSoftwareCatalogsDiscoverCountParams defines parameters for MarketplaceSoftwareCatalogsDiscoverCount.
@@ -101724,18 +102028,27 @@ type MarketplaceSoftwareCatalogsDiscoverCountParams struct {
 
 	// Description Filter catalogs by description (case-insensitive partial match)
 	Description *string `form:"description,omitempty" json:"description,omitempty"`
-	Name        *string `form:"name,omitempty" json:"name,omitempty"`
+
+	// LinkableByCustomerUuid Filter catalogs an organization's offerings may link: those loaded from an upstream source, and those pushed for that organization
+	LinkableByCustomerUuid *openapi_types.UUID `form:"linkable_by_customer_uuid,omitempty" json:"linkable_by_customer_uuid,omitempty"`
+	Name                   *string             `form:"name,omitempty" json:"name,omitempty"`
 
 	// O Ordering
 	//
 	O *[]SoftwareCatalogOEnum `form:"o,omitempty" json:"o,omitempty"`
+
+	// OwnerCustomerUuid Filter pushed catalogs owned by an organization
+	OwnerCustomerUuid *openapi_types.UUID `form:"owner_customer_uuid,omitempty" json:"owner_customer_uuid,omitempty"`
 
 	// Page A page number within the paginated result set.
 	Page *Page `form:"page,omitempty" json:"page,omitempty"`
 
 	// PageSize Number of results to return per page.
 	PageSize *PageSize `form:"page_size,omitempty" json:"page_size,omitempty"`
-	Version  *string   `form:"version,omitempty" json:"version,omitempty"`
+
+	// Pushed Filter catalogs created by push_catalog (true) or loaded from an upstream source (false)
+	Pushed  *bool   `form:"pushed,omitempty" json:"pushed,omitempty"`
+	Version *string `form:"version,omitempty" json:"version,omitempty"`
 }
 
 // MarketplaceSoftwarePackagesListParams defines parameters for MarketplaceSoftwarePackagesList.
@@ -101762,10 +102075,10 @@ type MarketplaceSoftwarePackagesListParams struct {
 	// Category Filter packages by category (e.g., bio, hpc, chemistry)
 	Category *string `form:"category,omitempty" json:"category,omitempty"`
 
-	// CpuFamily Filter packages available for any of the given CPU families (e.g., x86_64, aarch64)
+	// CpuFamily Filter packages available for any of the given CPU families (e.g., x86_64, aarch64). Versions of pushed catalogs without CPU targets count as available on every CPU.
 	CpuFamily *[]string `form:"cpu_family,omitempty" json:"cpu_family,omitempty"`
 
-	// CpuMicroarchitecture Filter packages available for any of the given CPU microarchitectures (e.g., generic, amd/zen3, intel/sapphirerapids)
+	// CpuMicroarchitecture Filter packages available for any of the given CPU microarchitectures (e.g., generic, amd/zen3, intel/sapphirerapids). Versions of pushed catalogs without CPU targets count as available on every CPU.
 	CpuMicroarchitecture *[]string `form:"cpu_microarchitecture,omitempty" json:"cpu_microarchitecture,omitempty"`
 
 	// Description Filter packages by description (case-insensitive partial match)
@@ -101786,6 +102099,9 @@ type MarketplaceSoftwarePackagesListParams struct {
 	// HasVersion Filter packages that have a specific version
 	HasVersion *string `form:"has_version,omitempty" json:"has_version,omitempty"`
 
+	// Installed Filter packages with any version installed for offering_uuid (true), or with none installed (false). Requires offering_uuid; extension packages and packages of catalogs whose link does not track installation match neither, and an offering the caller can neither order nor manage matches nothing.
+	Installed *bool `form:"installed,omitempty" json:"installed,omitempty"`
+
 	// IsExtension Filter packages that are extensions of other packages
 	IsExtension *bool `form:"is_extension,omitempty" json:"is_extension,omitempty"`
 
@@ -101802,7 +102118,7 @@ type MarketplaceSoftwarePackagesListParams struct {
 	//
 	O *[]SoftwarePackageOEnum `form:"o,omitempty" json:"o,omitempty"`
 
-	// OfferingUuid Filter packages available for a specific offering
+	// OfferingUuid Filter packages available for a specific offering. An offering the caller can neither order nor manage matches no packages.
 	OfferingUuid *openapi_types.UUID `form:"offering_uuid,omitempty" json:"offering_uuid,omitempty"`
 
 	// Page A page number within the paginated result set.
@@ -101848,10 +102164,10 @@ type MarketplaceSoftwarePackagesCountParams struct {
 	// Category Filter packages by category (e.g., bio, hpc, chemistry)
 	Category *string `form:"category,omitempty" json:"category,omitempty"`
 
-	// CpuFamily Filter packages available for any of the given CPU families (e.g., x86_64, aarch64)
+	// CpuFamily Filter packages available for any of the given CPU families (e.g., x86_64, aarch64). Versions of pushed catalogs without CPU targets count as available on every CPU.
 	CpuFamily *[]string `form:"cpu_family,omitempty" json:"cpu_family,omitempty"`
 
-	// CpuMicroarchitecture Filter packages available for any of the given CPU microarchitectures (e.g., generic, amd/zen3, intel/sapphirerapids)
+	// CpuMicroarchitecture Filter packages available for any of the given CPU microarchitectures (e.g., generic, amd/zen3, intel/sapphirerapids). Versions of pushed catalogs without CPU targets count as available on every CPU.
 	CpuMicroarchitecture *[]string `form:"cpu_microarchitecture,omitempty" json:"cpu_microarchitecture,omitempty"`
 
 	// Description Filter packages by description (case-insensitive partial match)
@@ -101872,6 +102188,9 @@ type MarketplaceSoftwarePackagesCountParams struct {
 	// HasVersion Filter packages that have a specific version
 	HasVersion *string `form:"has_version,omitempty" json:"has_version,omitempty"`
 
+	// Installed Filter packages with any version installed for offering_uuid (true), or with none installed (false). Requires offering_uuid; extension packages and packages of catalogs whose link does not track installation match neither, and an offering the caller can neither order nor manage matches nothing.
+	Installed *bool `form:"installed,omitempty" json:"installed,omitempty"`
+
 	// IsExtension Filter packages that are extensions of other packages
 	IsExtension *bool `form:"is_extension,omitempty" json:"is_extension,omitempty"`
 
@@ -101888,7 +102207,7 @@ type MarketplaceSoftwarePackagesCountParams struct {
 	//
 	O *[]SoftwarePackageOEnum `form:"o,omitempty" json:"o,omitempty"`
 
-	// OfferingUuid Filter packages available for a specific offering
+	// OfferingUuid Filter packages available for a specific offering. An offering the caller can neither order nor manage matches no packages.
 	OfferingUuid *openapi_types.UUID `form:"offering_uuid,omitempty" json:"offering_uuid,omitempty"`
 
 	// Page A page number within the paginated result set.
@@ -101934,10 +102253,10 @@ type MarketplaceSoftwarePackagesFacetsListParams struct {
 	// Category Filter packages by category (e.g., bio, hpc, chemistry)
 	Category *string `form:"category,omitempty" json:"category,omitempty"`
 
-	// CpuFamily Filter packages available for any of the given CPU families (e.g., x86_64, aarch64)
+	// CpuFamily Filter packages available for any of the given CPU families (e.g., x86_64, aarch64). Versions of pushed catalogs without CPU targets count as available on every CPU.
 	CpuFamily *[]string `form:"cpu_family,omitempty" json:"cpu_family,omitempty"`
 
-	// CpuMicroarchitecture Filter packages available for any of the given CPU microarchitectures (e.g., generic, amd/zen3, intel/sapphirerapids)
+	// CpuMicroarchitecture Filter packages available for any of the given CPU microarchitectures (e.g., generic, amd/zen3, intel/sapphirerapids). Versions of pushed catalogs without CPU targets count as available on every CPU.
 	CpuMicroarchitecture *[]string `form:"cpu_microarchitecture,omitempty" json:"cpu_microarchitecture,omitempty"`
 
 	// Description Filter packages by description (case-insensitive partial match)
@@ -101967,6 +102286,9 @@ type MarketplaceSoftwarePackagesFacetsListParams struct {
 	// HasVersion Filter packages that have a specific version
 	HasVersion *string `form:"has_version,omitempty" json:"has_version,omitempty"`
 
+	// Installed Filter packages with any version installed for offering_uuid (true), or with none installed (false). Requires offering_uuid; extension packages and packages of catalogs whose link does not track installation match neither, and an offering the caller can neither order nor manage matches nothing.
+	Installed *bool `form:"installed,omitempty" json:"installed,omitempty"`
+
 	// IsExtension Filter packages that are extensions of other packages
 	IsExtension *bool `form:"is_extension,omitempty" json:"is_extension,omitempty"`
 
@@ -101983,7 +102305,7 @@ type MarketplaceSoftwarePackagesFacetsListParams struct {
 	//
 	O *[]SoftwarePackageOEnum `form:"o,omitempty" json:"o,omitempty"`
 
-	// OfferingUuid Filter packages available for a specific offering
+	// OfferingUuid Filter packages available for a specific offering. An offering the caller can neither order nor manage matches no packages.
 	OfferingUuid *openapi_types.UUID `form:"offering_uuid,omitempty" json:"offering_uuid,omitempty"`
 
 	// ParentSoftwareUuid Filter extension packages belonging to a specific parent package
@@ -102090,6 +102412,9 @@ type MarketplaceSoftwareVersionsListParams struct {
 	// HasGpu Filter versions that have GPU-enabled builds
 	HasGpu *bool `form:"has_gpu,omitempty" json:"has_gpu,omitempty"`
 
+	// Installed Filter versions installed (true) or not installed (false) for offering_uuid. Requires offering_uuid; versions of extension packages and of catalogs whose link does not track installation match neither, and an offering the caller can neither order nor manage matches nothing.
+	Installed *bool `form:"installed,omitempty" json:"installed,omitempty"`
+
 	// O Ordering
 	//
 	O            *[]SoftwareVersionOEnum `form:"o,omitempty" json:"o,omitempty"`
@@ -102137,6 +102462,9 @@ type MarketplaceSoftwareVersionsCountParams struct {
 
 	// HasGpu Filter versions that have GPU-enabled builds
 	HasGpu *bool `form:"has_gpu,omitempty" json:"has_gpu,omitempty"`
+
+	// Installed Filter versions installed (true) or not installed (false) for offering_uuid. Requires offering_uuid; versions of extension packages and of catalogs whose link does not track installation match neither, and an offering the caller can neither order nor manage matches nothing.
+	Installed *bool `form:"installed,omitempty" json:"installed,omitempty"`
 
 	// O Ordering
 	//
@@ -118356,6 +118684,9 @@ type MarketplaceProviderOfferingsSetPartitionQosJSONRequestBody = SetPartitionQo
 // MarketplaceProviderOfferingsSetProfileJSONRequestBody defines body for MarketplaceProviderOfferingsSetProfile for application/json ContentType.
 type MarketplaceProviderOfferingsSetProfileJSONRequestBody = OfferingProfileBindRequest
 
+// MarketplaceProviderOfferingsSetSoftwareAvailabilityJSONRequestBody defines body for MarketplaceProviderOfferingsSetSoftwareAvailability for application/json ContentType.
+type MarketplaceProviderOfferingsSetSoftwareAvailabilityJSONRequestBody = SetSoftwareAvailabilityRequest
+
 // MarketplaceProviderOfferingsSwitchBillingModeJSONRequestBody defines body for MarketplaceProviderOfferingsSwitchBillingMode for application/json ContentType.
 type MarketplaceProviderOfferingsSwitchBillingModeJSONRequestBody = SwitchBillingModeRequest
 
@@ -118924,6 +119255,9 @@ type MarketplaceSoftwareCatalogsCreateJSONRequestBody = SoftwareCatalogRequest
 
 // MarketplaceSoftwareCatalogsImportCatalogJSONRequestBody defines body for MarketplaceSoftwareCatalogsImportCatalog for application/json ContentType.
 type MarketplaceSoftwareCatalogsImportCatalogJSONRequestBody = SoftwareCatalogImportRequest
+
+// MarketplaceSoftwareCatalogsPushCatalogJSONRequestBody defines body for MarketplaceSoftwareCatalogsPushCatalog for application/json ContentType.
+type MarketplaceSoftwareCatalogsPushCatalogJSONRequestBody = SoftwareCatalogPushRequest
 
 // MarketplaceSoftwareCatalogsPartialUpdateJSONRequestBody defines body for MarketplaceSoftwareCatalogsPartialUpdate for application/json ContentType.
 type MarketplaceSoftwareCatalogsPartialUpdateJSONRequestBody = PatchedSoftwareCatalogRequest
@@ -144818,6 +145152,13 @@ type ClientInterface interface {
 	// Corresponds with POST /api/call-rounds/{uuid}/delete_user/ (the `CallRoundsDeleteUser` operationId).
 	CallRoundsDeleteUser(ctx context.Context, uuid openapi_types.UUID, body CallRoundsDeleteUserJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// CallRoundsExportSentEmails Export the workflow mail sent for the round's proposals
+	//
+	// The rows of sent-emails, with the same filters, as CSV or as an Excel workbook.
+	//
+	// Corresponds with GET /api/call-rounds/{uuid}/export-sent-emails/ (the `CallRoundsExportSentEmails` operationId).
+	CallRoundsExportSentEmails(ctx context.Context, uuid openapi_types.UUID, params *CallRoundsExportSentEmailsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// CallRoundsListUsersList List users and their roles in a scope
 	//
 	// Retrieves a list of users who have a role within a specific scope (e.g., a project or an organization). The list can be filtered by user details or role.
@@ -144836,6 +145177,13 @@ type ClientInterface interface {
 	//
 	// Return list of reviewers for round.
 	CallRoundsReviewersList(ctx context.Context, uuid openapi_types.UUID, params *CallRoundsReviewersListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CallRoundsSentEmailsList Workflow mail sent for the round's proposals
+	//
+	// One row per recipient of every workflow mail sent for the round's proposals, newest first: the proposal, the template and what it was sent on, the recipient, when, and whether it was handed to the mail server, failed or not sent because the notification is switched off. Bounces after the handover are not seen. Mail sent before these were kept is not listed; a proposal's workflow-timeline still shows it. For the call's managers and those who configure it, staff and support; never the mail of a proposal whose applicant team the caller is on.
+	//
+	// Corresponds with GET /api/call-rounds/{uuid}/sent-emails/ (the `CallRoundsSentEmailsList` operationId).
+	CallRoundsSentEmailsList(ctx context.Context, uuid openapi_types.UUID, params *CallRoundsSentEmailsListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CallRoundsSetPanelChairsWithBody Set the round's panel chair and vice-chair
 	//
@@ -153761,6 +154109,24 @@ type ClientInterface interface {
 	// Corresponds with POST /api/marketplace-provider-offerings/{uuid}/set_profile/ (the `MarketplaceProviderOfferingsSetProfile` operationId).
 	MarketplaceProviderOfferingsSetProfile(ctx context.Context, uuid openapi_types.UUID, body MarketplaceProviderOfferingsSetProfileJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// MarketplaceProviderOfferingsSetSoftwareAvailabilityWithBody Record which software versions are installed
+	//
+	// Marks versions of a catalog linked to the offering as installed or not installed. The link must track installation, or the call must switch tracking on with tracks_installation, which it does in the same transaction. Items name a version by package and version, or by Lmod module name; both match module_version first, then version. With sync, versions absent from the items become not installed. Items that match no version are returned in unmatched rather than rejected.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/marketplace-provider-offerings/{uuid}/set_software_availability/ (the `MarketplaceProviderOfferingsSetSoftwareAvailability` operationId).
+	MarketplaceProviderOfferingsSetSoftwareAvailabilityWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// MarketplaceProviderOfferingsSetSoftwareAvailability Record which software versions are installed
+	//
+	// Marks versions of a catalog linked to the offering as installed or not installed. The link must track installation, or the call must switch tracking on with tracks_installation, which it does in the same transaction. Items name a version by package and version, or by Lmod module name; both match module_version first, then version. With sync, versions absent from the items become not installed. Items that match no version are returned in unmatched rather than rejected.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/marketplace-provider-offerings/{uuid}/set_software_availability/ (the `MarketplaceProviderOfferingsSetSoftwareAvailability` operationId).
+	MarketplaceProviderOfferingsSetSoftwareAvailability(ctx context.Context, uuid openapi_types.UUID, body MarketplaceProviderOfferingsSetSoftwareAvailabilityJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// MarketplaceProviderOfferingsSiteAgentConfigRetrieve Site agent configuration of an offering
 	//
 	// The configuration a site agent loads for this offering: the offering block that generate_site_agent_config writes, from the same build, without the Waldur API URL, token and offering UUID the agent needs to make this call. No secret is included, not even as a placeholder: each secret the offering's backends declare is listed in secrets, for the agent to take from its own configuration. version changes when, and only when, offering does. Site agent offerings only.
@@ -154170,7 +154536,7 @@ type ClientInterface interface {
 
 	// MarketplaceProviderOfferingsUpdateSoftwareCatalogPartialUpdateWithBody Update software catalog configuration
 	//
-	// Updates the configuration of a software catalog associated with an offering, such as enabled architectures or partition.
+	// Updates the configuration of a software catalog associated with an offering, such as enabled architectures or partition. Switching tracks_installation off deletes the link's installation state.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -154179,7 +154545,7 @@ type ClientInterface interface {
 
 	// MarketplaceProviderOfferingsUpdateSoftwareCatalogPartialUpdate Update software catalog configuration
 	//
-	// Updates the configuration of a software catalog associated with an offering, such as enabled architectures or partition.
+	// Updates the configuration of a software catalog associated with an offering, such as enabled architectures or partition. Switching tracks_installation off deletes the link's installation state.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -157869,9 +158235,27 @@ type ClientInterface interface {
 	// Corresponds with POST /api/marketplace-software-catalogs/import_catalog/ (the `MarketplaceSoftwareCatalogsImportCatalog` operationId).
 	MarketplaceSoftwareCatalogsImportCatalog(ctx context.Context, body MarketplaceSoftwareCatalogsImportCatalogJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// MarketplaceSoftwareCatalogsPushCatalogWithBody Push a software catalog
+	//
+	// Creates or updates the catalog identified by name, version and type, within the organization of the offering named by offering_uuid (or among catalogs with no owner, for a staff push without one), from a payload of packages, versions and targets. The payload is validated, then loaded by a Celery task: the response is 202 and the outcome is reported in the catalog's last_update_attempt, last_successful_update and update_errors. With sync, packages, versions and targets absent from the payload are deleted. With offering_uuid, the catalog is linked to the offering; with tracks_installation as well, the link's installation tracking and the installed state of the pushed versions are written in the same transaction as the load. Staff, or anyone holding SOFTWARE_CATALOG.PUSH on the offering named by offering_uuid, its organization or its service provider; anyone but staff must name one. A push that creates a catalog makes the offering's organization its owner, so two organizations' catalogs of the same name are separate. Anyone but staff may create at most SOFTWARE_CATALOG_PUSH_MAX_CATALOGS catalogs per organization. The name, version and type of a catalog an upstream loader manages (EESSI, Spack, under any name) cannot be pushed.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/marketplace-software-catalogs/push_catalog/ (the `MarketplaceSoftwareCatalogsPushCatalog` operationId).
+	MarketplaceSoftwareCatalogsPushCatalogWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// MarketplaceSoftwareCatalogsPushCatalog Push a software catalog
+	//
+	// Creates or updates the catalog identified by name, version and type, within the organization of the offering named by offering_uuid (or among catalogs with no owner, for a staff push without one), from a payload of packages, versions and targets. The payload is validated, then loaded by a Celery task: the response is 202 and the outcome is reported in the catalog's last_update_attempt, last_successful_update and update_errors. With sync, packages, versions and targets absent from the payload are deleted. With offering_uuid, the catalog is linked to the offering; with tracks_installation as well, the link's installation tracking and the installed state of the pushed versions are written in the same transaction as the load. Staff, or anyone holding SOFTWARE_CATALOG.PUSH on the offering named by offering_uuid, its organization or its service provider; anyone but staff must name one. A push that creates a catalog makes the offering's organization its owner, so two organizations' catalogs of the same name are separate. Anyone but staff may create at most SOFTWARE_CATALOG_PUSH_MAX_CATALOGS catalogs per organization. The name, version and type of a catalog an upstream loader manages (EESSI, Spack, under any name) cannot be pushed.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/marketplace-software-catalogs/push_catalog/ (the `MarketplaceSoftwareCatalogsPushCatalog` operationId).
+	MarketplaceSoftwareCatalogsPushCatalog(ctx context.Context, body MarketplaceSoftwareCatalogsPushCatalogJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// MarketplaceSoftwareCatalogsDestroy Delete a software catalog
 	//
-	// Deletes a software catalog. Requires staff permissions.
+	// Deletes a software catalog and its links to offerings. Staff, or, for a pushed catalog an organization owns, anyone holding SOFTWARE_CATALOG.PUSH on that organization or its service provider.
 	//
 	// Corresponds with DELETE /api/marketplace-software-catalogs/{uuid}/ (the `MarketplaceSoftwareCatalogsDestroy` operationId).
 	MarketplaceSoftwareCatalogsDestroy(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -165013,7 +165397,7 @@ type ClientInterface interface {
 
 	// ProposalProposalsReleasedReportsList performs a GET /api/proposal-proposals/{uuid}/released_reports/ (the `ProposalProposalsReleasedReportsList` operationId) request.
 	//
-	// The reports of the proposal's steps released to the applicant, such as the consolidated report or final feedback. For the call team, and for the applicant team once released -- whatever the call says about showing reviews -- unless the decision is held for the round's publication.
+	// The reports of the proposal's steps released to the applicant, such as the consolidated report or final feedback. For the call team, and for the applicant team once released -- whatever the call says about showing reviews -- unless the decision is held for the round's publication. The report of a step shown at results publication reaches the applicant team only once the proposal's decision is released to them.
 	ProposalProposalsReleasedReportsList(ctx context.Context, uuid openapi_types.UUID, params *ProposalProposalsReleasedReportsListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ProposalProposalsReopenContributionWithBody performs a POST /api/proposal-proposals/{uuid}/reopen_contribution/ (the `ProposalProposalsReopenContribution` operationId) request,
@@ -177133,6 +177517,23 @@ func (c *Client) CallRoundsDeleteUser(ctx context.Context, uuid openapi_types.UU
 	return c.Client.Do(req)
 }
 
+// CallRoundsExportSentEmails Export the workflow mail sent for the round's proposals
+//
+// The rows of sent-emails, with the same filters, as CSV or as an Excel workbook.
+//
+// Corresponds with GET /api/call-rounds/{uuid}/export-sent-emails/ (the `CallRoundsExportSentEmails` operationId).
+func (c *Client) CallRoundsExportSentEmails(ctx context.Context, uuid openapi_types.UUID, params *CallRoundsExportSentEmailsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCallRoundsExportSentEmailsRequest(c.Server, uuid, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // CallRoundsListUsersList List users and their roles in a scope
 //
 // Retrieves a list of users who have a role within a specific scope (e.g., a project or an organization). The list can be filtered by user details or role.
@@ -177172,6 +177573,23 @@ func (c *Client) CallRoundsListUsersCount(ctx context.Context, uuid openapi_type
 // Return list of reviewers for round.
 func (c *Client) CallRoundsReviewersList(ctx context.Context, uuid openapi_types.UUID, params *CallRoundsReviewersListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCallRoundsReviewersListRequest(c.Server, uuid, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CallRoundsSentEmailsList Workflow mail sent for the round's proposals
+//
+// One row per recipient of every workflow mail sent for the round's proposals, newest first: the proposal, the template and what it was sent on, the recipient, when, and whether it was handed to the mail server, failed or not sent because the notification is switched off. Bounces after the handover are not seen. Mail sent before these were kept is not listed; a proposal's workflow-timeline still shows it. For the call's managers and those who configure it, staff and support; never the mail of a proposal whose applicant team the caller is on.
+//
+// Corresponds with GET /api/call-rounds/{uuid}/sent-emails/ (the `CallRoundsSentEmailsList` operationId).
+func (c *Client) CallRoundsSentEmailsList(ctx context.Context, uuid openapi_types.UUID, params *CallRoundsSentEmailsListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCallRoundsSentEmailsListRequest(c.Server, uuid, params)
 	if err != nil {
 		return nil, err
 	}
@@ -200687,6 +201105,44 @@ func (c *Client) MarketplaceProviderOfferingsSetProfile(ctx context.Context, uui
 	return c.Client.Do(req)
 }
 
+// MarketplaceProviderOfferingsSetSoftwareAvailabilityWithBody Record which software versions are installed
+//
+// Marks versions of a catalog linked to the offering as installed or not installed. The link must track installation, or the call must switch tracking on with tracks_installation, which it does in the same transaction. Items name a version by package and version, or by Lmod module name; both match module_version first, then version. With sync, versions absent from the items become not installed. Items that match no version are returned in unmatched rather than rejected.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/marketplace-provider-offerings/{uuid}/set_software_availability/ (the `MarketplaceProviderOfferingsSetSoftwareAvailability` operationId).
+func (c *Client) MarketplaceProviderOfferingsSetSoftwareAvailabilityWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewMarketplaceProviderOfferingsSetSoftwareAvailabilityRequestWithBody(c.Server, uuid, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// MarketplaceProviderOfferingsSetSoftwareAvailability Record which software versions are installed
+//
+// Marks versions of a catalog linked to the offering as installed or not installed. The link must track installation, or the call must switch tracking on with tracks_installation, which it does in the same transaction. Items name a version by package and version, or by Lmod module name; both match module_version first, then version. With sync, versions absent from the items become not installed. Items that match no version are returned in unmatched rather than rejected.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/marketplace-provider-offerings/{uuid}/set_software_availability/ (the `MarketplaceProviderOfferingsSetSoftwareAvailability` operationId).
+func (c *Client) MarketplaceProviderOfferingsSetSoftwareAvailability(ctx context.Context, uuid openapi_types.UUID, body MarketplaceProviderOfferingsSetSoftwareAvailabilityJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewMarketplaceProviderOfferingsSetSoftwareAvailabilityRequest(c.Server, uuid, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // MarketplaceProviderOfferingsSiteAgentConfigRetrieve Site agent configuration of an offering
 //
 // The configuration a site agent loads for this offering: the offering block that generate_site_agent_config writes, from the same build, without the Waldur API URL, token and offering UUID the agent needs to make this call. No secret is included, not even as a placeholder: each secret the offering's backends declare is listed in secrets, for the agent to take from its own configuration. version changes when, and only when, offering does. Site agent offerings only.
@@ -201566,7 +202022,7 @@ func (c *Client) MarketplaceProviderOfferingsUpdateResourceOptions(ctx context.C
 
 // MarketplaceProviderOfferingsUpdateSoftwareCatalogPartialUpdateWithBody Update software catalog configuration
 //
-// Updates the configuration of a software catalog associated with an offering, such as enabled architectures or partition.
+// Updates the configuration of a software catalog associated with an offering, such as enabled architectures or partition. Switching tracks_installation off deletes the link's installation state.
 //
 // Takes any type of body and a specified content type.
 //
@@ -201585,7 +202041,7 @@ func (c *Client) MarketplaceProviderOfferingsUpdateSoftwareCatalogPartialUpdateW
 
 // MarketplaceProviderOfferingsUpdateSoftwareCatalogPartialUpdate Update software catalog configuration
 //
-// Updates the configuration of a software catalog associated with an offering, such as enabled architectures or partition.
+// Updates the configuration of a software catalog associated with an offering, such as enabled architectures or partition. Switching tracks_installation off deletes the link's installation state.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -210341,9 +210797,47 @@ func (c *Client) MarketplaceSoftwareCatalogsImportCatalog(ctx context.Context, b
 	return c.Client.Do(req)
 }
 
+// MarketplaceSoftwareCatalogsPushCatalogWithBody Push a software catalog
+//
+// Creates or updates the catalog identified by name, version and type, within the organization of the offering named by offering_uuid (or among catalogs with no owner, for a staff push without one), from a payload of packages, versions and targets. The payload is validated, then loaded by a Celery task: the response is 202 and the outcome is reported in the catalog's last_update_attempt, last_successful_update and update_errors. With sync, packages, versions and targets absent from the payload are deleted. With offering_uuid, the catalog is linked to the offering; with tracks_installation as well, the link's installation tracking and the installed state of the pushed versions are written in the same transaction as the load. Staff, or anyone holding SOFTWARE_CATALOG.PUSH on the offering named by offering_uuid, its organization or its service provider; anyone but staff must name one. A push that creates a catalog makes the offering's organization its owner, so two organizations' catalogs of the same name are separate. Anyone but staff may create at most SOFTWARE_CATALOG_PUSH_MAX_CATALOGS catalogs per organization. The name, version and type of a catalog an upstream loader manages (EESSI, Spack, under any name) cannot be pushed.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/marketplace-software-catalogs/push_catalog/ (the `MarketplaceSoftwareCatalogsPushCatalog` operationId).
+func (c *Client) MarketplaceSoftwareCatalogsPushCatalogWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewMarketplaceSoftwareCatalogsPushCatalogRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// MarketplaceSoftwareCatalogsPushCatalog Push a software catalog
+//
+// Creates or updates the catalog identified by name, version and type, within the organization of the offering named by offering_uuid (or among catalogs with no owner, for a staff push without one), from a payload of packages, versions and targets. The payload is validated, then loaded by a Celery task: the response is 202 and the outcome is reported in the catalog's last_update_attempt, last_successful_update and update_errors. With sync, packages, versions and targets absent from the payload are deleted. With offering_uuid, the catalog is linked to the offering; with tracks_installation as well, the link's installation tracking and the installed state of the pushed versions are written in the same transaction as the load. Staff, or anyone holding SOFTWARE_CATALOG.PUSH on the offering named by offering_uuid, its organization or its service provider; anyone but staff must name one. A push that creates a catalog makes the offering's organization its owner, so two organizations' catalogs of the same name are separate. Anyone but staff may create at most SOFTWARE_CATALOG_PUSH_MAX_CATALOGS catalogs per organization. The name, version and type of a catalog an upstream loader manages (EESSI, Spack, under any name) cannot be pushed.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/marketplace-software-catalogs/push_catalog/ (the `MarketplaceSoftwareCatalogsPushCatalog` operationId).
+func (c *Client) MarketplaceSoftwareCatalogsPushCatalog(ctx context.Context, body MarketplaceSoftwareCatalogsPushCatalogJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewMarketplaceSoftwareCatalogsPushCatalogRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // MarketplaceSoftwareCatalogsDestroy Delete a software catalog
 //
-// Deletes a software catalog. Requires staff permissions.
+// Deletes a software catalog and its links to offerings. Staff, or, for a pushed catalog an organization owns, anyone holding SOFTWARE_CATALOG.PUSH on that organization or its service provider.
 //
 // Corresponds with DELETE /api/marketplace-software-catalogs/{uuid}/ (the `MarketplaceSoftwareCatalogsDestroy` operationId).
 func (c *Client) MarketplaceSoftwareCatalogsDestroy(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -228659,7 +229153,7 @@ func (c *Client) ProposalProposalsReleaseStepReport(ctx context.Context, uuid op
 
 // ProposalProposalsReleasedReportsList performs a GET /api/proposal-proposals/{uuid}/released_reports/ (the `ProposalProposalsReleasedReportsList` operationId) request.
 //
-// The reports of the proposal's steps released to the applicant, such as the consolidated report or final feedback. For the call team, and for the applicant team once released -- whatever the call says about showing reviews -- unless the decision is held for the round's publication.
+// The reports of the proposal's steps released to the applicant, such as the consolidated report or final feedback. For the call team, and for the applicant team once released -- whatever the call says about showing reviews -- unless the decision is held for the round's publication. The report of a step shown at results publication reaches the applicant team only once the proposal's decision is released to them.
 func (c *Client) ProposalProposalsReleasedReportsList(ctx context.Context, uuid openapi_types.UUID, params *ProposalProposalsReleasedReportsListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewProposalProposalsReleasedReportsListRequest(c.Server, uuid, params)
 	if err != nil {
@@ -267339,6 +267833,115 @@ func NewCallRoundsDeleteUserRequestWithBody(server string, uuid openapi_types.UU
 	return req, nil
 }
 
+// NewCallRoundsExportSentEmailsRequest constructs an http.Request for the CallRoundsExportSentEmails method
+func NewCallRoundsExportSentEmailsRequest(server string, uuid openapi_types.UUID, params *CallRoundsExportSentEmailsParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/call-rounds/%s/export-sent-emails/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.FileFormat != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "file_format", *params.FileFormat, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ProposalUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "proposal_uuid", *params.ProposalUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Status != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "status", *params.Status, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Template != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "template", *params.Template, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Trigger != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "trigger", *params.Trigger, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewCallRoundsListUsersListRequest constructs an http.Request for the CallRoundsListUsersList method
 func NewCallRoundsListUsersListRequest(server string, uuid openapi_types.UUID, params *CallRoundsListUsersListParams) (*http.Request, error) {
 	var err error
@@ -267799,6 +268402,127 @@ func NewCallRoundsReviewersListRequest(server string, uuid openapi_types.UUID, p
 		if params.PageSize != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page_size", *params.PageSize, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewCallRoundsSentEmailsListRequest constructs an http.Request for the CallRoundsSentEmailsList method
+func NewCallRoundsSentEmailsListRequest(server string, uuid openapi_types.UUID, params *CallRoundsSentEmailsListParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/call-rounds/%s/sent-emails/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Page != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page", *params.Page, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PageSize != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page_size", *params.PageSize, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ProposalUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "proposal_uuid", *params.ProposalUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Status != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "status", *params.Status, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Template != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "template", *params.Template, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Trigger != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "trigger", *params.Trigger, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -351307,6 +352031,53 @@ func NewMarketplaceProviderOfferingsSetProfileRequestWithBody(server string, uui
 	return req, nil
 }
 
+// NewMarketplaceProviderOfferingsSetSoftwareAvailabilityRequest calls the generic MarketplaceProviderOfferingsSetSoftwareAvailability builder with application/json body
+func NewMarketplaceProviderOfferingsSetSoftwareAvailabilityRequest(server string, uuid openapi_types.UUID, body MarketplaceProviderOfferingsSetSoftwareAvailabilityJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewMarketplaceProviderOfferingsSetSoftwareAvailabilityRequestWithBody(server, uuid, "application/json", bodyReader)
+}
+
+// NewMarketplaceProviderOfferingsSetSoftwareAvailabilityRequestWithBody constructs an http.Request for the MarketplaceProviderOfferingsSetSoftwareAvailability method, with any body, and a specified content type
+func NewMarketplaceProviderOfferingsSetSoftwareAvailabilityRequestWithBody(server string, uuid openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/marketplace-provider-offerings/%s/set_software_availability/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewMarketplaceProviderOfferingsSiteAgentConfigRetrieveRequest constructs an http.Request for the MarketplaceProviderOfferingsSiteAgentConfigRetrieve method
 func NewMarketplaceProviderOfferingsSiteAgentConfigRetrieveRequest(server string, uuid openapi_types.UUID) (*http.Request, error) {
 	var err error
@@ -389509,6 +390280,18 @@ func NewMarketplaceSoftwareCatalogsListRequest(server string, params *Marketplac
 
 		}
 
+		if params.LinkableByCustomerUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "linkable_by_customer_uuid", *params.LinkableByCustomerUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.Name != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "name", *params.Name, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
@@ -389533,6 +390316,18 @@ func NewMarketplaceSoftwareCatalogsListRequest(server string, params *Marketplac
 
 		}
 
+		if params.OwnerCustomerUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "owner_customer_uuid", *params.OwnerCustomerUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.Page != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page", *params.Page, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
@@ -389548,6 +390343,18 @@ func NewMarketplaceSoftwareCatalogsListRequest(server string, params *Marketplac
 		if params.PageSize != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page_size", *params.PageSize, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Pushed != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "pushed", *params.Pushed, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -389647,6 +390454,18 @@ func NewMarketplaceSoftwareCatalogsCountRequest(server string, params *Marketpla
 
 		}
 
+		if params.LinkableByCustomerUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "linkable_by_customer_uuid", *params.LinkableByCustomerUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.Name != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "name", *params.Name, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
@@ -389671,6 +390490,18 @@ func NewMarketplaceSoftwareCatalogsCountRequest(server string, params *Marketpla
 
 		}
 
+		if params.OwnerCustomerUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "owner_customer_uuid", *params.OwnerCustomerUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.Page != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page", *params.Page, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
@@ -389686,6 +390517,18 @@ func NewMarketplaceSoftwareCatalogsCountRequest(server string, params *Marketpla
 		if params.PageSize != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page_size", *params.PageSize, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Pushed != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "pushed", *params.Pushed, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -389825,6 +390668,18 @@ func NewMarketplaceSoftwareCatalogsDiscoverListRequest(server string, params *Ma
 
 		}
 
+		if params.LinkableByCustomerUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "linkable_by_customer_uuid", *params.LinkableByCustomerUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.Name != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "name", *params.Name, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
@@ -389849,6 +390704,18 @@ func NewMarketplaceSoftwareCatalogsDiscoverListRequest(server string, params *Ma
 
 		}
 
+		if params.OwnerCustomerUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "owner_customer_uuid", *params.OwnerCustomerUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.Page != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page", *params.Page, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
@@ -389864,6 +390731,18 @@ func NewMarketplaceSoftwareCatalogsDiscoverListRequest(server string, params *Ma
 		if params.PageSize != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page_size", *params.PageSize, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Pushed != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "pushed", *params.Pushed, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -389963,6 +390842,18 @@ func NewMarketplaceSoftwareCatalogsDiscoverCountRequest(server string, params *M
 
 		}
 
+		if params.LinkableByCustomerUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "linkable_by_customer_uuid", *params.LinkableByCustomerUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.Name != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "name", *params.Name, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
@@ -389987,6 +390878,18 @@ func NewMarketplaceSoftwareCatalogsDiscoverCountRequest(server string, params *M
 
 		}
 
+		if params.OwnerCustomerUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "owner_customer_uuid", *params.OwnerCustomerUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.Page != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page", *params.Page, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
@@ -390002,6 +390905,18 @@ func NewMarketplaceSoftwareCatalogsDiscoverCountRequest(server string, params *M
 		if params.PageSize != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page_size", *params.PageSize, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Pushed != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "pushed", *params.Pushed, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -390058,6 +390973,46 @@ func NewMarketplaceSoftwareCatalogsImportCatalogRequestWithBody(server string, c
 	}
 
 	operationPath := fmt.Sprintf("/api/marketplace-software-catalogs/import_catalog/")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewMarketplaceSoftwareCatalogsPushCatalogRequest calls the generic MarketplaceSoftwareCatalogsPushCatalog builder with application/json body
+func NewMarketplaceSoftwareCatalogsPushCatalogRequest(server string, body MarketplaceSoftwareCatalogsPushCatalogJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewMarketplaceSoftwareCatalogsPushCatalogRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewMarketplaceSoftwareCatalogsPushCatalogRequestWithBody constructs an http.Request for the MarketplaceSoftwareCatalogsPushCatalog method, with any body, and a specified content type
+func NewMarketplaceSoftwareCatalogsPushCatalogRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/marketplace-software-catalogs/push_catalog/")
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -390515,6 +391470,18 @@ func NewMarketplaceSoftwarePackagesListRequest(server string, params *Marketplac
 
 		}
 
+		if params.Installed != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "installed", *params.Installed, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.IsExtension != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "is_extension", *params.IsExtension, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
@@ -390872,6 +391839,18 @@ func NewMarketplaceSoftwarePackagesCountRequest(server string, params *Marketpla
 		if params.HasVersion != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "has_version", *params.HasVersion, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Installed != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "installed", *params.Installed, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -391314,6 +392293,18 @@ func NewMarketplaceSoftwarePackagesFacetsListRequest(server string, params *Mark
 		if params.HasVersion != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "has_version", *params.HasVersion, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Installed != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "installed", *params.Installed, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -392326,6 +393317,18 @@ func NewMarketplaceSoftwareVersionsListRequest(server string, params *Marketplac
 
 		}
 
+		if params.Installed != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "installed", *params.Installed, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.O != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", false, "o", *params.O, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
@@ -392587,6 +393590,18 @@ func NewMarketplaceSoftwareVersionsCountRequest(server string, params *Marketpla
 		if params.HasGpu != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "has_gpu", *params.HasGpu, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Installed != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "installed", *params.Installed, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -524226,6 +525241,15 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /api/call-rounds/{uuid}/delete_user/ (the `CallRoundsDeleteUser` operationId).
 	CallRoundsDeleteUserWithResponse(ctx context.Context, uuid openapi_types.UUID, body CallRoundsDeleteUserJSONRequestBody, reqEditors ...RequestEditorFn) (*CallRoundsDeleteUserResponse, error)
 
+	// CallRoundsExportSentEmailsWithResponse Export the workflow mail sent for the round's proposals
+	//
+	// The rows of sent-emails, with the same filters, as CSV or as an Excel workbook.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/call-rounds/{uuid}/export-sent-emails/ (the `CallRoundsExportSentEmails` operationId).
+	CallRoundsExportSentEmailsWithResponse(ctx context.Context, uuid openapi_types.UUID, params *CallRoundsExportSentEmailsParams, reqEditors ...RequestEditorFn) (*CallRoundsExportSentEmailsResponse, error)
+
 	// CallRoundsListUsersListWithResponse List users and their roles in a scope
 	//
 	// Retrieves a list of users who have a role within a specific scope (e.g., a project or an organization). The list can be filtered by user details or role.
@@ -524250,6 +525274,15 @@ type ClientWithResponsesInterface interface {
 	//
 	// Returns a wrapper object for the known response body format(s).
 	CallRoundsReviewersListWithResponse(ctx context.Context, uuid openapi_types.UUID, params *CallRoundsReviewersListParams, reqEditors ...RequestEditorFn) (*CallRoundsReviewersListResponse, error)
+
+	// CallRoundsSentEmailsListWithResponse Workflow mail sent for the round's proposals
+	//
+	// One row per recipient of every workflow mail sent for the round's proposals, newest first: the proposal, the template and what it was sent on, the recipient, when, and whether it was handed to the mail server, failed or not sent because the notification is switched off. Bounces after the handover are not seen. Mail sent before these were kept is not listed; a proposal's workflow-timeline still shows it. For the call's managers and those who configure it, staff and support; never the mail of a proposal whose applicant team the caller is on.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/call-rounds/{uuid}/sent-emails/ (the `CallRoundsSentEmailsList` operationId).
+	CallRoundsSentEmailsListWithResponse(ctx context.Context, uuid openapi_types.UUID, params *CallRoundsSentEmailsListParams, reqEditors ...RequestEditorFn) (*CallRoundsSentEmailsListResponse, error)
 
 	// CallRoundsSetPanelChairsWithBodyWithResponse Set the round's panel chair and vice-chair
 	//
@@ -535039,6 +536072,24 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /api/marketplace-provider-offerings/{uuid}/set_profile/ (the `MarketplaceProviderOfferingsSetProfile` operationId).
 	MarketplaceProviderOfferingsSetProfileWithResponse(ctx context.Context, uuid openapi_types.UUID, body MarketplaceProviderOfferingsSetProfileJSONRequestBody, reqEditors ...RequestEditorFn) (*MarketplaceProviderOfferingsSetProfileResponse, error)
 
+	// MarketplaceProviderOfferingsSetSoftwareAvailabilityWithBodyWithResponse Record which software versions are installed
+	//
+	// Marks versions of a catalog linked to the offering as installed or not installed. The link must track installation, or the call must switch tracking on with tracks_installation, which it does in the same transaction. Items name a version by package and version, or by Lmod module name; both match module_version first, then version. With sync, versions absent from the items become not installed. Items that match no version are returned in unmatched rather than rejected.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/marketplace-provider-offerings/{uuid}/set_software_availability/ (the `MarketplaceProviderOfferingsSetSoftwareAvailability` operationId).
+	MarketplaceProviderOfferingsSetSoftwareAvailabilityWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*MarketplaceProviderOfferingsSetSoftwareAvailabilityResponse, error)
+
+	// MarketplaceProviderOfferingsSetSoftwareAvailabilityWithResponse Record which software versions are installed
+	//
+	// Marks versions of a catalog linked to the offering as installed or not installed. The link must track installation, or the call must switch tracking on with tracks_installation, which it does in the same transaction. Items name a version by package and version, or by Lmod module name; both match module_version first, then version. With sync, versions absent from the items become not installed. Items that match no version are returned in unmatched rather than rejected.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/marketplace-provider-offerings/{uuid}/set_software_availability/ (the `MarketplaceProviderOfferingsSetSoftwareAvailability` operationId).
+	MarketplaceProviderOfferingsSetSoftwareAvailabilityWithResponse(ctx context.Context, uuid openapi_types.UUID, body MarketplaceProviderOfferingsSetSoftwareAvailabilityJSONRequestBody, reqEditors ...RequestEditorFn) (*MarketplaceProviderOfferingsSetSoftwareAvailabilityResponse, error)
+
 	// MarketplaceProviderOfferingsSiteAgentConfigRetrieveWithResponse Site agent configuration of an offering
 	//
 	// The configuration a site agent loads for this offering: the offering block that generate_site_agent_config writes, from the same build, without the Waldur API URL, token and offering UUID the agent needs to make this call. No secret is included, not even as a placeholder: each secret the offering's backends declare is listed in secrets, for the agent to take from its own configuration. version changes when, and only when, offering does. Site agent offerings only.
@@ -535464,7 +536515,7 @@ type ClientWithResponsesInterface interface {
 
 	// MarketplaceProviderOfferingsUpdateSoftwareCatalogPartialUpdateWithBodyWithResponse Update software catalog configuration
 	//
-	// Updates the configuration of a software catalog associated with an offering, such as enabled architectures or partition.
+	// Updates the configuration of a software catalog associated with an offering, such as enabled architectures or partition. Switching tracks_installation off deletes the link's installation state.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -535473,7 +536524,7 @@ type ClientWithResponsesInterface interface {
 
 	// MarketplaceProviderOfferingsUpdateSoftwareCatalogPartialUpdateWithResponse Update software catalog configuration
 	//
-	// Updates the configuration of a software catalog associated with an offering, such as enabled architectures or partition.
+	// Updates the configuration of a software catalog associated with an offering, such as enabled architectures or partition. Switching tracks_installation off deletes the link's installation state.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -539655,9 +540706,27 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /api/marketplace-software-catalogs/import_catalog/ (the `MarketplaceSoftwareCatalogsImportCatalog` operationId).
 	MarketplaceSoftwareCatalogsImportCatalogWithResponse(ctx context.Context, body MarketplaceSoftwareCatalogsImportCatalogJSONRequestBody, reqEditors ...RequestEditorFn) (*MarketplaceSoftwareCatalogsImportCatalogResponse, error)
 
+	// MarketplaceSoftwareCatalogsPushCatalogWithBodyWithResponse Push a software catalog
+	//
+	// Creates or updates the catalog identified by name, version and type, within the organization of the offering named by offering_uuid (or among catalogs with no owner, for a staff push without one), from a payload of packages, versions and targets. The payload is validated, then loaded by a Celery task: the response is 202 and the outcome is reported in the catalog's last_update_attempt, last_successful_update and update_errors. With sync, packages, versions and targets absent from the payload are deleted. With offering_uuid, the catalog is linked to the offering; with tracks_installation as well, the link's installation tracking and the installed state of the pushed versions are written in the same transaction as the load. Staff, or anyone holding SOFTWARE_CATALOG.PUSH on the offering named by offering_uuid, its organization or its service provider; anyone but staff must name one. A push that creates a catalog makes the offering's organization its owner, so two organizations' catalogs of the same name are separate. Anyone but staff may create at most SOFTWARE_CATALOG_PUSH_MAX_CATALOGS catalogs per organization. The name, version and type of a catalog an upstream loader manages (EESSI, Spack, under any name) cannot be pushed.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/marketplace-software-catalogs/push_catalog/ (the `MarketplaceSoftwareCatalogsPushCatalog` operationId).
+	MarketplaceSoftwareCatalogsPushCatalogWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*MarketplaceSoftwareCatalogsPushCatalogResponse, error)
+
+	// MarketplaceSoftwareCatalogsPushCatalogWithResponse Push a software catalog
+	//
+	// Creates or updates the catalog identified by name, version and type, within the organization of the offering named by offering_uuid (or among catalogs with no owner, for a staff push without one), from a payload of packages, versions and targets. The payload is validated, then loaded by a Celery task: the response is 202 and the outcome is reported in the catalog's last_update_attempt, last_successful_update and update_errors. With sync, packages, versions and targets absent from the payload are deleted. With offering_uuid, the catalog is linked to the offering; with tracks_installation as well, the link's installation tracking and the installed state of the pushed versions are written in the same transaction as the load. Staff, or anyone holding SOFTWARE_CATALOG.PUSH on the offering named by offering_uuid, its organization or its service provider; anyone but staff must name one. A push that creates a catalog makes the offering's organization its owner, so two organizations' catalogs of the same name are separate. Anyone but staff may create at most SOFTWARE_CATALOG_PUSH_MAX_CATALOGS catalogs per organization. The name, version and type of a catalog an upstream loader manages (EESSI, Spack, under any name) cannot be pushed.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/marketplace-software-catalogs/push_catalog/ (the `MarketplaceSoftwareCatalogsPushCatalog` operationId).
+	MarketplaceSoftwareCatalogsPushCatalogWithResponse(ctx context.Context, body MarketplaceSoftwareCatalogsPushCatalogJSONRequestBody, reqEditors ...RequestEditorFn) (*MarketplaceSoftwareCatalogsPushCatalogResponse, error)
+
 	// MarketplaceSoftwareCatalogsDestroyWithResponse Delete a software catalog
 	//
-	// Deletes a software catalog. Requires staff permissions.
+	// Deletes a software catalog and its links to offerings. Staff, or, for a pushed catalog an organization owns, anyone holding SOFTWARE_CATALOG.PUSH on that organization or its service provider.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -548241,7 +549310,7 @@ type ClientWithResponsesInterface interface {
 
 	// ProposalProposalsReleasedReportsListWithResponse performs a GET /api/proposal-proposals/{uuid}/released_reports/ (the `ProposalProposalsReleasedReportsList` operationId) request.
 	//
-	// The reports of the proposal's steps released to the applicant, such as the consolidated report or final feedback. For the call team, and for the applicant team once released -- whatever the call says about showing reviews -- unless the decision is held for the round's publication.
+	// The reports of the proposal's steps released to the applicant, such as the consolidated report or final feedback. For the call team, and for the applicant team once released -- whatever the call says about showing reviews -- unless the decision is held for the round's publication. The report of a step shown at results publication reaches the applicant team only once the proposal's decision is released to them.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	ProposalProposalsReleasedReportsListWithResponse(ctx context.Context, uuid openapi_types.UUID, params *ProposalProposalsReleasedReportsListParams, reqEditors ...RequestEditorFn) (*ProposalProposalsReleasedReportsListResponse, error)
@@ -567694,6 +568763,40 @@ func (r CallRoundsDeleteUserResponse) ContentType() string {
 	return ""
 }
 
+type CallRoundsExportSentEmailsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// GetBody returns the raw response body bytes
+func (r CallRoundsExportSentEmailsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r CallRoundsExportSentEmailsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CallRoundsExportSentEmailsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CallRoundsExportSentEmailsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 // CallRoundsListUsersListResponse200Headers the declared response headers of an HTTP 200 response for CallRoundsListUsersList
 type CallRoundsListUsersListResponse200Headers struct {
 	XResultCount *int
@@ -567818,6 +568921,54 @@ func (r CallRoundsReviewersListResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r CallRoundsReviewersListResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+// CallRoundsSentEmailsListResponse200Headers the declared response headers of an HTTP 200 response for CallRoundsSentEmailsList
+type CallRoundsSentEmailsListResponse200Headers struct {
+	XResultCount *int
+}
+
+type CallRoundsSentEmailsListResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *[]RoundSentMail
+	// Headers200 the parsed response headers for an HTTP 200 response
+	Headers200 *CallRoundsSentEmailsListResponse200Headers
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r CallRoundsSentEmailsListResponse) GetJSON200() *[]RoundSentMail {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r CallRoundsSentEmailsListResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r CallRoundsSentEmailsListResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CallRoundsSentEmailsListResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CallRoundsSentEmailsListResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -611670,6 +612821,47 @@ func (r MarketplaceProviderOfferingsSetProfileResponse) ContentType() string {
 	return ""
 }
 
+type MarketplaceProviderOfferingsSetSoftwareAvailabilityResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *SoftwareAvailabilityResult
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r MarketplaceProviderOfferingsSetSoftwareAvailabilityResponse) GetJSON200() *SoftwareAvailabilityResult {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r MarketplaceProviderOfferingsSetSoftwareAvailabilityResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r MarketplaceProviderOfferingsSetSoftwareAvailabilityResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r MarketplaceProviderOfferingsSetSoftwareAvailabilityResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r MarketplaceProviderOfferingsSetSoftwareAvailabilityResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type MarketplaceProviderOfferingsSiteAgentConfigRetrieveResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -627254,6 +628446,47 @@ func (r MarketplaceSoftwareCatalogsImportCatalogResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r MarketplaceSoftwareCatalogsImportCatalogResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type MarketplaceSoftwareCatalogsPushCatalogResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON202 the response for an HTTP 202 `application/json` response
+	JSON202 *SoftwareCatalogPushResponse
+}
+
+// GetJSON202 returns the response for an HTTP 202 `application/json` response
+func (r MarketplaceSoftwareCatalogsPushCatalogResponse) GetJSON202() *SoftwareCatalogPushResponse {
+	return r.JSON202
+}
+
+// GetBody returns the raw response body bytes
+func (r MarketplaceSoftwareCatalogsPushCatalogResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r MarketplaceSoftwareCatalogsPushCatalogResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r MarketplaceSoftwareCatalogsPushCatalogResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r MarketplaceSoftwareCatalogsPushCatalogResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -702238,6 +703471,21 @@ func (c *ClientWithResponses) CallRoundsDeleteUserWithResponse(ctx context.Conte
 	return ParseCallRoundsDeleteUserResponse(rsp)
 }
 
+// CallRoundsExportSentEmailsWithResponse Export the workflow mail sent for the round's proposals
+//
+// The rows of sent-emails, with the same filters, as CSV or as an Excel workbook.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/call-rounds/{uuid}/export-sent-emails/ (the `CallRoundsExportSentEmails` operationId).
+func (c *ClientWithResponses) CallRoundsExportSentEmailsWithResponse(ctx context.Context, uuid openapi_types.UUID, params *CallRoundsExportSentEmailsParams, reqEditors ...RequestEditorFn) (*CallRoundsExportSentEmailsResponse, error) {
+	rsp, err := c.CallRoundsExportSentEmails(ctx, uuid, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCallRoundsExportSentEmailsResponse(rsp)
+}
+
 // CallRoundsListUsersListWithResponse List users and their roles in a scope
 //
 // Retrieves a list of users who have a role within a specific scope (e.g., a project or an organization). The list can be filtered by user details or role.
@@ -702279,6 +703527,21 @@ func (c *ClientWithResponses) CallRoundsReviewersListWithResponse(ctx context.Co
 		return nil, err
 	}
 	return ParseCallRoundsReviewersListResponse(rsp)
+}
+
+// CallRoundsSentEmailsListWithResponse Workflow mail sent for the round's proposals
+//
+// One row per recipient of every workflow mail sent for the round's proposals, newest first: the proposal, the template and what it was sent on, the recipient, when, and whether it was handed to the mail server, failed or not sent because the notification is switched off. Bounces after the handover are not seen. Mail sent before these were kept is not listed; a proposal's workflow-timeline still shows it. For the call's managers and those who configure it, staff and support; never the mail of a proposal whose applicant team the caller is on.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/call-rounds/{uuid}/sent-emails/ (the `CallRoundsSentEmailsList` operationId).
+func (c *ClientWithResponses) CallRoundsSentEmailsListWithResponse(ctx context.Context, uuid openapi_types.UUID, params *CallRoundsSentEmailsListParams, reqEditors ...RequestEditorFn) (*CallRoundsSentEmailsListResponse, error) {
+	rsp, err := c.CallRoundsSentEmailsList(ctx, uuid, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCallRoundsSentEmailsListResponse(rsp)
 }
 
 // CallRoundsSetPanelChairsWithBodyWithResponse Set the round's panel chair and vice-chair
@@ -721811,6 +723074,36 @@ func (c *ClientWithResponses) MarketplaceProviderOfferingsSetProfileWithResponse
 	return ParseMarketplaceProviderOfferingsSetProfileResponse(rsp)
 }
 
+// MarketplaceProviderOfferingsSetSoftwareAvailabilityWithBodyWithResponse Record which software versions are installed
+//
+// Marks versions of a catalog linked to the offering as installed or not installed. The link must track installation, or the call must switch tracking on with tracks_installation, which it does in the same transaction. Items name a version by package and version, or by Lmod module name; both match module_version first, then version. With sync, versions absent from the items become not installed. Items that match no version are returned in unmatched rather than rejected.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/marketplace-provider-offerings/{uuid}/set_software_availability/ (the `MarketplaceProviderOfferingsSetSoftwareAvailability` operationId).
+func (c *ClientWithResponses) MarketplaceProviderOfferingsSetSoftwareAvailabilityWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*MarketplaceProviderOfferingsSetSoftwareAvailabilityResponse, error) {
+	rsp, err := c.MarketplaceProviderOfferingsSetSoftwareAvailabilityWithBody(ctx, uuid, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseMarketplaceProviderOfferingsSetSoftwareAvailabilityResponse(rsp)
+}
+
+// MarketplaceProviderOfferingsSetSoftwareAvailabilityWithResponse Record which software versions are installed
+//
+// Marks versions of a catalog linked to the offering as installed or not installed. The link must track installation, or the call must switch tracking on with tracks_installation, which it does in the same transaction. Items name a version by package and version, or by Lmod module name; both match module_version first, then version. With sync, versions absent from the items become not installed. Items that match no version are returned in unmatched rather than rejected.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/marketplace-provider-offerings/{uuid}/set_software_availability/ (the `MarketplaceProviderOfferingsSetSoftwareAvailability` operationId).
+func (c *ClientWithResponses) MarketplaceProviderOfferingsSetSoftwareAvailabilityWithResponse(ctx context.Context, uuid openapi_types.UUID, body MarketplaceProviderOfferingsSetSoftwareAvailabilityJSONRequestBody, reqEditors ...RequestEditorFn) (*MarketplaceProviderOfferingsSetSoftwareAvailabilityResponse, error) {
+	rsp, err := c.MarketplaceProviderOfferingsSetSoftwareAvailability(ctx, uuid, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseMarketplaceProviderOfferingsSetSoftwareAvailabilityResponse(rsp)
+}
+
 // MarketplaceProviderOfferingsSiteAgentConfigRetrieveWithResponse Site agent configuration of an offering
 //
 // The configuration a site agent loads for this offering: the offering block that generate_site_agent_config writes, from the same build, without the Waldur API URL, token and offering UUID the agent needs to make this call. No secret is included, not even as a placeholder: each secret the offering's backends declare is listed in secrets, for the agent to take from its own configuration. version changes when, and only when, offering does. Site agent offerings only.
@@ -722518,7 +723811,7 @@ func (c *ClientWithResponses) MarketplaceProviderOfferingsUpdateResourceOptionsW
 
 // MarketplaceProviderOfferingsUpdateSoftwareCatalogPartialUpdateWithBodyWithResponse Update software catalog configuration
 //
-// Updates the configuration of a software catalog associated with an offering, such as enabled architectures or partition.
+// Updates the configuration of a software catalog associated with an offering, such as enabled architectures or partition. Switching tracks_installation off deletes the link's installation state.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -722533,7 +723826,7 @@ func (c *ClientWithResponses) MarketplaceProviderOfferingsUpdateSoftwareCatalogP
 
 // MarketplaceProviderOfferingsUpdateSoftwareCatalogPartialUpdateWithResponse Update software catalog configuration
 //
-// Updates the configuration of a software catalog associated with an offering, such as enabled architectures or partition.
+// Updates the configuration of a software catalog associated with an offering, such as enabled architectures or partition. Switching tracks_installation off deletes the link's installation state.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -729750,9 +731043,39 @@ func (c *ClientWithResponses) MarketplaceSoftwareCatalogsImportCatalogWithRespon
 	return ParseMarketplaceSoftwareCatalogsImportCatalogResponse(rsp)
 }
 
+// MarketplaceSoftwareCatalogsPushCatalogWithBodyWithResponse Push a software catalog
+//
+// Creates or updates the catalog identified by name, version and type, within the organization of the offering named by offering_uuid (or among catalogs with no owner, for a staff push without one), from a payload of packages, versions and targets. The payload is validated, then loaded by a Celery task: the response is 202 and the outcome is reported in the catalog's last_update_attempt, last_successful_update and update_errors. With sync, packages, versions and targets absent from the payload are deleted. With offering_uuid, the catalog is linked to the offering; with tracks_installation as well, the link's installation tracking and the installed state of the pushed versions are written in the same transaction as the load. Staff, or anyone holding SOFTWARE_CATALOG.PUSH on the offering named by offering_uuid, its organization or its service provider; anyone but staff must name one. A push that creates a catalog makes the offering's organization its owner, so two organizations' catalogs of the same name are separate. Anyone but staff may create at most SOFTWARE_CATALOG_PUSH_MAX_CATALOGS catalogs per organization. The name, version and type of a catalog an upstream loader manages (EESSI, Spack, under any name) cannot be pushed.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/marketplace-software-catalogs/push_catalog/ (the `MarketplaceSoftwareCatalogsPushCatalog` operationId).
+func (c *ClientWithResponses) MarketplaceSoftwareCatalogsPushCatalogWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*MarketplaceSoftwareCatalogsPushCatalogResponse, error) {
+	rsp, err := c.MarketplaceSoftwareCatalogsPushCatalogWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseMarketplaceSoftwareCatalogsPushCatalogResponse(rsp)
+}
+
+// MarketplaceSoftwareCatalogsPushCatalogWithResponse Push a software catalog
+//
+// Creates or updates the catalog identified by name, version and type, within the organization of the offering named by offering_uuid (or among catalogs with no owner, for a staff push without one), from a payload of packages, versions and targets. The payload is validated, then loaded by a Celery task: the response is 202 and the outcome is reported in the catalog's last_update_attempt, last_successful_update and update_errors. With sync, packages, versions and targets absent from the payload are deleted. With offering_uuid, the catalog is linked to the offering; with tracks_installation as well, the link's installation tracking and the installed state of the pushed versions are written in the same transaction as the load. Staff, or anyone holding SOFTWARE_CATALOG.PUSH on the offering named by offering_uuid, its organization or its service provider; anyone but staff must name one. A push that creates a catalog makes the offering's organization its owner, so two organizations' catalogs of the same name are separate. Anyone but staff may create at most SOFTWARE_CATALOG_PUSH_MAX_CATALOGS catalogs per organization. The name, version and type of a catalog an upstream loader manages (EESSI, Spack, under any name) cannot be pushed.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/marketplace-software-catalogs/push_catalog/ (the `MarketplaceSoftwareCatalogsPushCatalog` operationId).
+func (c *ClientWithResponses) MarketplaceSoftwareCatalogsPushCatalogWithResponse(ctx context.Context, body MarketplaceSoftwareCatalogsPushCatalogJSONRequestBody, reqEditors ...RequestEditorFn) (*MarketplaceSoftwareCatalogsPushCatalogResponse, error) {
+	rsp, err := c.MarketplaceSoftwareCatalogsPushCatalog(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseMarketplaceSoftwareCatalogsPushCatalogResponse(rsp)
+}
+
 // MarketplaceSoftwareCatalogsDestroyWithResponse Delete a software catalog
 //
-// Deletes a software catalog. Requires staff permissions.
+// Deletes a software catalog and its links to offerings. Staff, or, for a pushed catalog an organization owns, anyone holding SOFTWARE_CATALOG.PUSH on that organization or its service provider.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -745048,7 +746371,7 @@ func (c *ClientWithResponses) ProposalProposalsReleaseStepReportWithResponse(ctx
 
 // ProposalProposalsReleasedReportsListWithResponse performs a GET /api/proposal-proposals/{uuid}/released_reports/ (the `ProposalProposalsReleasedReportsList` operationId) request.
 //
-// The reports of the proposal's steps released to the applicant, such as the consolidated report or final feedback. For the call team, and for the applicant team once released -- whatever the call says about showing reviews -- unless the decision is held for the round's publication.
+// The reports of the proposal's steps released to the applicant, such as the consolidated report or final feedback. For the call team, and for the applicant team once released -- whatever the call says about showing reviews -- unless the decision is held for the round's publication. The report of a step shown at results publication reaches the applicant team only once the proposal's decision is released to them.
 //
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) ProposalProposalsReleasedReportsListWithResponse(ctx context.Context, uuid openapi_types.UUID, params *ProposalProposalsReleasedReportsListParams, reqEditors ...RequestEditorFn) (*ProposalProposalsReleasedReportsListResponse, error) {
@@ -767261,6 +768584,22 @@ func ParseCallRoundsDeleteUserResponse(rsp *http.Response) (*CallRoundsDeleteUse
 	return response, nil
 }
 
+// ParseCallRoundsExportSentEmailsResponse parses an HTTP response from a CallRoundsExportSentEmailsWithResponse call
+func ParseCallRoundsExportSentEmailsResponse(rsp *http.Response) (*CallRoundsExportSentEmailsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CallRoundsExportSentEmailsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
 // ParseCallRoundsListUsersListResponse parses an HTTP response from a CallRoundsListUsersListWithResponse call
 func ParseCallRoundsListUsersListResponse(rsp *http.Response) (*CallRoundsListUsersListResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -767342,6 +768681,45 @@ func ParseCallRoundsReviewersListResponse(rsp *http.Response) (*CallRoundsReview
 	switch {
 	case rsp.StatusCode == 200:
 		var headers CallRoundsReviewersListResponse200Headers
+		if values := rsp.Header.Values("x-result-count"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "x-result-count", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XResultCount = &value
+		}
+		response.Headers200 = &headers
+	}
+
+	return response, nil
+}
+
+// ParseCallRoundsSentEmailsListResponse parses an HTTP response from a CallRoundsSentEmailsListWithResponse call
+func ParseCallRoundsSentEmailsListResponse(rsp *http.Response) (*CallRoundsSentEmailsListResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CallRoundsSentEmailsListResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest []RoundSentMail
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 200:
+		var headers CallRoundsSentEmailsListResponse200Headers
 		if values := rsp.Header.Values("x-result-count"); len(values) > 0 {
 			var value int
 			if err := runtime.BindStyledParameterWithOptions("simple", "x-result-count", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
@@ -795145,6 +796523,41 @@ func ParseMarketplaceProviderOfferingsSetProfileResponse(rsp *http.Response) (*M
 	return response, nil
 }
 
+// ParseMarketplaceProviderOfferingsSetSoftwareAvailabilityResponse parses an HTTP response from a MarketplaceProviderOfferingsSetSoftwareAvailabilityWithResponse call
+func ParseMarketplaceProviderOfferingsSetSoftwareAvailabilityResponse(rsp *http.Response) (*MarketplaceProviderOfferingsSetSoftwareAvailabilityResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &MarketplaceProviderOfferingsSetSoftwareAvailabilityResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest SoftwareAvailabilityResult
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case rsp.StatusCode == 400:
+		break // No content-type
+
+	case rsp.StatusCode == 404:
+		break // No content-type
+
+	case rsp.StatusCode == 409:
+		break // No content-type
+
+	}
+
+	return response, nil
+}
+
 // ParseMarketplaceProviderOfferingsSiteAgentConfigRetrieveResponse parses an HTTP response from a MarketplaceProviderOfferingsSiteAgentConfigRetrieveWithResponse call
 func ParseMarketplaceProviderOfferingsSiteAgentConfigRetrieveResponse(rsp *http.Response) (*MarketplaceProviderOfferingsSiteAgentConfigRetrieveResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -795733,6 +797146,12 @@ func ParseMarketplaceProviderOfferingsUpdateSoftwareCatalogPartialUpdateResponse
 			return nil, err
 		}
 		response.JSON200 = &dest
+
+	case rsp.StatusCode == 404:
+		break // No content-type
+
+	case rsp.StatusCode == 409:
+		break // No content-type
 
 	}
 
@@ -805162,6 +806581,32 @@ func ParseMarketplaceSoftwareCatalogsImportCatalogResponse(rsp *http.Response) (
 	response := &MarketplaceSoftwareCatalogsImportCatalogResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParseMarketplaceSoftwareCatalogsPushCatalogResponse parses an HTTP response from a MarketplaceSoftwareCatalogsPushCatalogWithResponse call
+func ParseMarketplaceSoftwareCatalogsPushCatalogResponse(rsp *http.Response) (*MarketplaceSoftwareCatalogsPushCatalogResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &MarketplaceSoftwareCatalogsPushCatalogResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
+		var dest SoftwareCatalogPushResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON202 = &dest
+
 	}
 
 	return response, nil
