@@ -22855,6 +22855,27 @@ func (e ProjectPosixGroupKindEnum) Valid() bool {
 	}
 }
 
+// Defines values for ProposalAdministrativeCheckResultStatusEnum.
+const (
+	ProposalAdministrativeCheckResultStatusEnumFail    ProposalAdministrativeCheckResultStatusEnum = "fail"
+	ProposalAdministrativeCheckResultStatusEnumPass    ProposalAdministrativeCheckResultStatusEnum = "pass"
+	ProposalAdministrativeCheckResultStatusEnumWarning ProposalAdministrativeCheckResultStatusEnum = "warning"
+)
+
+// Valid indicates whether the value is a known member of the ProposalAdministrativeCheckResultStatusEnum enum.
+func (e ProposalAdministrativeCheckResultStatusEnum) Valid() bool {
+	switch e {
+	case ProposalAdministrativeCheckResultStatusEnumFail:
+		return true
+	case ProposalAdministrativeCheckResultStatusEnumPass:
+		return true
+	case ProposalAdministrativeCheckResultStatusEnumWarning:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for ProposalConfigurableFieldEnum.
 const (
 	ProposalConfigurableFieldEnumDescription             ProposalConfigurableFieldEnum = "description"
@@ -23550,6 +23571,7 @@ func (e ProposalWorkflowStepInstanceStatusEnum) Valid() bool {
 
 // Defines values for ProtectedCallFieldEnum.
 const (
+	ProtectedCallFieldEnumAdministrativeChecks                ProtectedCallFieldEnum = "administrative_checks"
 	ProtectedCallFieldEnumAdoptionRequired                    ProtectedCallFieldEnum = "adoption_required"
 	ProtectedCallFieldEnumAllowedDurationMonths               ProtectedCallFieldEnum = "allowed_duration_months"
 	ProtectedCallFieldEnumApplicantCcRoles                    ProtectedCallFieldEnum = "applicant_cc_roles"
@@ -23635,6 +23657,8 @@ const (
 // Valid indicates whether the value is a known member of the ProtectedCallFieldEnum enum.
 func (e ProtectedCallFieldEnum) Valid() bool {
 	switch e {
+	case ProtectedCallFieldEnumAdministrativeChecks:
+		return true
 	case ProtectedCallFieldEnumAdoptionRequired:
 		return true
 	case ProtectedCallFieldEnumAllowedDurationMonths:
@@ -33473,6 +33497,34 @@ type AdministrativeAccess struct {
 	StaffCount   *int         `json:"staff_count,omitempty"`
 	SupportCount *int         `json:"support_count,omitempty"`
 	Users        *[]AdminUser `json:"users,omitempty"`
+}
+
+// AdministrativeCheckCatalog defines model for AdministrativeCheckCatalog.
+type AdministrativeCheckCatalog struct {
+	Description string `json:"description"`
+	Key         string `json:"key"`
+	Name        string `json:"name"`
+
+	// Params The parameters the check takes: name, type, required, help_text.
+	Params []map[string]interface{} `json:"params"`
+}
+
+// AdministrativeCheckConfig defines model for AdministrativeCheckConfig.
+type AdministrativeCheckConfig struct {
+	// Key Key of the check, one of administrative_check_catalog.
+	Key *string `json:"key,omitempty"`
+
+	// Params The check's parameters, as its params_schema describes them.
+	Params *map[string]interface{} `json:"params,omitempty"`
+}
+
+// AdministrativeCheckConfigRequest defines model for AdministrativeCheckConfigRequest.
+type AdministrativeCheckConfigRequest struct {
+	// Key Key of the check, one of administrative_check_catalog.
+	Key string `json:"key"`
+
+	// Params The check's parameters, as its params_schema describes them.
+	Params *map[string]interface{} `json:"params,omitempty"`
 }
 
 // AdoptProviderAccountsRequest defines model for AdoptProviderAccountsRequest.
@@ -48440,7 +48492,7 @@ type ExportComponentData struct {
 	BillingType       string   `json:"billing_type"`
 	DefaultLimit      *float64 `json:"default_limit,omitempty"`
 	Description       string   `json:"description"`
-	LimitAmount       *int     `json:"limit_amount"`
+	LimitAmount       *float64 `json:"limit_amount"`
 	LimitIncreaseOnly bool     `json:"limit_increase_only"`
 	LimitPeriod       *string  `json:"limit_period"`
 	MaxAvailableLimit *float64 `json:"max_available_limit,omitempty"`
@@ -48462,7 +48514,7 @@ type ExportComponentDataRequest struct {
 	BillingType       string   `json:"billing_type"`
 	DefaultLimit      *float64 `json:"default_limit,omitempty"`
 	Description       string   `json:"description"`
-	LimitAmount       *int     `json:"limit_amount"`
+	LimitAmount       *float64 `json:"limit_amount"`
 	LimitIncreaseOnly bool     `json:"limit_increase_only"`
 	LimitPeriod       *string  `json:"limit_period"`
 	MaxAvailableLimit *float64 `json:"max_available_limit,omitempty"`
@@ -65545,6 +65597,9 @@ type PatchedProposalRunUpdateRequest struct {
 
 // PatchedProtectedCallRequest defines model for PatchedProtectedCallRequest.
 type PatchedProtectedCallRequest struct {
+	// AdministrativeChecks The automatic administrative checks run on the call's proposals once submitted, in order. They inform the administrative check and never refuse a submission.
+	AdministrativeChecks *[]AdministrativeCheckConfigRequest `json:"administrative_checks,omitempty"`
+
 	// AdoptionRequired Whether a round's results must be adopted (by a board, say) before they are published. The adoption is then recorded while the round is deciding, and publication waits for it.
 	AdoptionRequired *bool `json:"adoption_required,omitempty"`
 
@@ -65667,6 +65722,9 @@ type PatchedProtectedCallRequest struct {
 
 // PatchedProtectedCallRequestForm defines model for PatchedProtectedCallRequestForm.
 type PatchedProtectedCallRequestForm struct {
+	// AdministrativeChecks The automatic administrative checks run on the call's proposals once submitted, in order. They inform the administrative check and never refuse a submission.
+	AdministrativeChecks *[]AdministrativeCheckConfigRequest `json:"administrative_checks,omitempty"`
+
 	// AdoptionRequired Whether a round's results must be adopted (by a board, say) before they are published. The adoption is then recorded while the round is deciding, and publication waits for it.
 	AdoptionRequired *bool `json:"adoption_required,omitempty"`
 
@@ -65789,6 +65847,9 @@ type PatchedProtectedCallRequestForm struct {
 
 // PatchedProtectedCallRequestMultipart defines model for PatchedProtectedCallRequestMultipart.
 type PatchedProtectedCallRequestMultipart struct {
+	// AdministrativeChecks The automatic administrative checks run on the call's proposals once submitted, in order. They inform the administrative check and never refuse a submission.
+	AdministrativeChecks *[]AdministrativeCheckConfigRequest `json:"administrative_checks,omitempty"`
+
 	// AdoptionRequired Whether a round's results must be adopted (by a board, say) before they are published. The adoption is then recorded while the round is deciding, and publication waits for it.
 	AdoptionRequired *bool `json:"adoption_required,omitempty"`
 
@@ -66030,6 +66091,9 @@ type PatchedQuestionAdminRequest struct {
 	// HiddenFromApplicant Keep the question's answers from the applicant team, such as a confidential note to the call team in an evaluation form. On a section it applies to every question in it.
 	HiddenFromApplicant *bool `json:"hidden_from_applicant,omitempty"`
 
+	// IntegerOnly Accept only whole numbers as answers to a NUMBER question.
+	IntegerOnly *bool `json:"integer_only,omitempty"`
+
 	// LikertAllowNa Allow respondents to choose 'N/A' as an answer for LIKERT type questions.
 	LikertAllowNa *bool `json:"likert_allow_na,omitempty"`
 
@@ -66051,6 +66115,9 @@ type PatchedQuestionAdminRequest struct {
 	// MaxItems Most rows a REPEATING_GROUP answer may have.
 	MaxItems *int `json:"max_items,omitempty"`
 
+	// MaxLength Most characters an answer to a TEXT_INPUT or TEXT_AREA question may have.
+	MaxLength *int `json:"max_length,omitempty"`
+
 	// MaxPdfPages Most pages a PDF uploaded to a FILE or MULTIPLE_FILES question may have. Only for questions that accept PDF files alone.
 	MaxPdfPages *int `json:"max_pdf_pages,omitempty"`
 
@@ -66066,6 +66133,9 @@ type PatchedQuestionAdminRequest struct {
 	// MinItems Fewest rows a REPEATING_GROUP answer may have. A required group needs at least one row either way.
 	MinItems *int `json:"min_items,omitempty"`
 
+	// MinLength Fewest characters an answer to a TEXT_INPUT or TEXT_AREA question may have. A blank answer is no answer, so it is not held to it.
+	MinLength *int `json:"min_length,omitempty"`
+
 	// MinSelections Fewest options a required MULTI_SELECT question needs to count as answered. Fewer may be saved while the form is a draft.
 	MinSelections *int `json:"min_selections,omitempty"`
 
@@ -66078,9 +66148,18 @@ type PatchedQuestionAdminRequest struct {
 	Parent *openapi_types.UUID `json:"parent,omitempty"`
 
 	// QuestionType Type of question and expected answer format
-	QuestionType      *QuestionTypeEnum `json:"question_type,omitempty"`
-	Required          *bool             `json:"required,omitempty"`
-	ReviewAnswerValue interface{}       `json:"review_answer_value,omitempty"`
+	QuestionType *QuestionTypeEnum `json:"question_type,omitempty"`
+	Required     *bool             `json:"required,omitempty"`
+
+	// RequiredWhenOperator Operator comparing the answer to required_when_question with required_when_value.
+	RequiredWhenOperator *PatchedQuestionAdminRequest_RequiredWhenOperator `json:"required_when_operator,omitempty"`
+
+	// RequiredWhenQuestion Question whose answer makes this one required, while it meets required_when_operator and required_when_value. Null when no answer does. The question is shown either way.
+	RequiredWhenQuestion *openapi_types.UUID `json:"required_when_question,omitempty"`
+
+	// RequiredWhenValue Answer value(s) to required_when_question that make this question required. Not used by the not_empty operator.
+	RequiredWhenValue interface{} `json:"required_when_value,omitempty"`
+	ReviewAnswerValue interface{} `json:"review_answer_value,omitempty"`
 
 	// RichTextCharLimit Maximum number of characters allowed in RICH_TEXT type answers. If not set, no limit is enforced.
 	RichTextCharLimit *int `json:"rich_text_char_limit,omitempty"`
@@ -66115,6 +66194,11 @@ type PatchedQuestionAdminRequest_LikertScaleLength struct {
 
 // PatchedQuestionAdminRequest_Operator defines model for PatchedQuestionAdminRequest.Operator.
 type PatchedQuestionAdminRequest_Operator struct {
+	union json.RawMessage
+}
+
+// PatchedQuestionAdminRequest_RequiredWhenOperator Operator comparing the answer to required_when_question with required_when_value.
+type PatchedQuestionAdminRequest_RequiredWhenOperator struct {
 	union json.RawMessage
 }
 
@@ -69103,6 +69187,24 @@ type Proposal_PostAwardStatus struct {
 	union json.RawMessage
 }
 
+// ProposalAdministrativeCheckResult defines model for ProposalAdministrativeCheckResult.
+type ProposalAdministrativeCheckResult struct {
+	// CheckKey Key of the check in the registry.
+	CheckKey  *string    `json:"check_key,omitempty"`
+	CheckedAt *time.Time `json:"checked_at,omitempty"`
+
+	// Data What the result was worked out from, e.g. per team member.
+	Data   *map[string]interface{} `json:"data,omitempty"`
+	Detail *string                 `json:"detail,omitempty"`
+
+	// Name Name of the check; its key when no longer registered.
+	Name   *string                                      `json:"name,omitempty"`
+	Status *ProposalAdministrativeCheckResultStatusEnum `json:"status,omitempty"`
+}
+
+// ProposalAdministrativeCheckResultStatusEnum defines model for ProposalAdministrativeCheckResultStatusEnum.
+type ProposalAdministrativeCheckResultStatusEnum string
+
 // ProposalAwardedDuration defines model for ProposalAwardedDuration.
 type ProposalAwardedDuration struct {
 	// AwardedDurationMonths The project length the award grants, in months: one of the call's allowed_duration_months.
@@ -69722,7 +69824,9 @@ type ProposalWithdrawRequest struct {
 
 // ProposalWorkflowStepInstance defines model for ProposalWorkflowStepInstance.
 type ProposalWorkflowStepInstance struct {
-	AllowedOutcomes *[]string `json:"allowed_outcomes,omitempty"`
+	// AdministrativeChecks On an eligibility (administrative check) step of the evaluation: the latest results of the automatic administrative checks the call runs, for whoever does the check to weigh. They decide nothing. Null on other steps, and for readers outside the call team -- never the applicant team.
+	AdministrativeChecks *[]ProposalAdministrativeCheckResult `json:"administrative_checks,omitempty"`
+	AllowedOutcomes      *[]string                            `json:"allowed_outcomes,omitempty"`
 
 	// AllowsChangeRequests Whether whoever acts on the step may send the proposal back to its applicant for changes.
 	AllowsChangeRequests *bool `json:"allows_change_requests,omitempty"`
@@ -69888,6 +69992,9 @@ type ProposedComponentRequest struct {
 
 // ProtectedCall defines model for ProtectedCall.
 type ProtectedCall struct {
+	// AdministrativeChecks The automatic administrative checks run on the call's proposals once submitted, in order. They inform the administrative check and never refuse a submission.
+	AdministrativeChecks *[]AdministrativeCheckConfig `json:"administrative_checks,omitempty"`
+
 	// AdoptionRequired Whether a round's results must be adopted (by a board, say) before they are published. The adoption is then recorded while the round is deciding, and publication waits for it.
 	AdoptionRequired *bool `json:"adoption_required,omitempty"`
 
@@ -70066,6 +70173,9 @@ type ProtectedCallOEnum string
 
 // ProtectedCallRequest defines model for ProtectedCallRequest.
 type ProtectedCallRequest struct {
+	// AdministrativeChecks The automatic administrative checks run on the call's proposals once submitted, in order. They inform the administrative check and never refuse a submission.
+	AdministrativeChecks *[]AdministrativeCheckConfigRequest `json:"administrative_checks,omitempty"`
+
 	// AdoptionRequired Whether a round's results must be adopted (by a board, say) before they are published. The adoption is then recorded while the round is deciding, and publication waits for it.
 	AdoptionRequired *bool `json:"adoption_required,omitempty"`
 
@@ -70189,6 +70299,9 @@ type ProtectedCallRequest struct {
 
 // ProtectedCallRequestForm defines model for ProtectedCallRequestForm.
 type ProtectedCallRequestForm struct {
+	// AdministrativeChecks The automatic administrative checks run on the call's proposals once submitted, in order. They inform the administrative check and never refuse a submission.
+	AdministrativeChecks *[]AdministrativeCheckConfigRequest `json:"administrative_checks,omitempty"`
+
 	// AdoptionRequired Whether a round's results must be adopted (by a board, say) before they are published. The adoption is then recorded while the round is deciding, and publication waits for it.
 	AdoptionRequired *bool `json:"adoption_required,omitempty"`
 
@@ -70312,6 +70425,9 @@ type ProtectedCallRequestForm struct {
 
 // ProtectedCallRequestMultipart defines model for ProtectedCallRequestMultipart.
 type ProtectedCallRequestMultipart struct {
+	// AdministrativeChecks The automatic administrative checks run on the call's proposals once submitted, in order. They inform the administrative check and never refuse a submission.
+	AdministrativeChecks *[]AdministrativeCheckConfigRequest `json:"administrative_checks,omitempty"`
+
 	// AdoptionRequired Whether a round's results must be adopted (by a board, say) before they are published. The adoption is then recorded while the round is deciding, and publication waits for it.
 	AdoptionRequired *bool `json:"adoption_required,omitempty"`
 
@@ -71876,6 +71992,9 @@ type Question struct {
 	// HiddenFromApplicant Keep the question's answers from the applicant team, such as a confidential note to the call team in an evaluation form. On a section it applies to every question in it.
 	HiddenFromApplicant *bool `json:"hidden_from_applicant,omitempty"`
 
+	// IntegerOnly Accept only whole numbers as answers to a NUMBER question.
+	IntegerOnly *bool `json:"integer_only,omitempty"`
+
 	// LikertAllowNa Allow respondents to choose 'N/A' as an answer for LIKERT type questions.
 	LikertAllowNa *bool `json:"likert_allow_na,omitempty"`
 
@@ -71897,6 +72016,9 @@ type Question struct {
 	// MaxItems Most rows a REPEATING_GROUP answer may have.
 	MaxItems *int `json:"max_items,omitempty"`
 
+	// MaxLength Most characters an answer to a TEXT_INPUT or TEXT_AREA question may have.
+	MaxLength *int `json:"max_length,omitempty"`
+
 	// MaxPdfPages Most pages a PDF uploaded to a FILE or MULTIPLE_FILES question may have. Only for questions that accept PDF files alone.
 	MaxPdfPages *int `json:"max_pdf_pages,omitempty"`
 
@@ -71912,6 +72034,9 @@ type Question struct {
 	// MinItems Fewest rows a REPEATING_GROUP answer may have. A required group needs at least one row either way.
 	MinItems *int `json:"min_items,omitempty"`
 
+	// MinLength Fewest characters an answer to a TEXT_INPUT or TEXT_AREA question may have. A blank answer is no answer, so it is not held to it.
+	MinLength *int `json:"min_length,omitempty"`
+
 	// MinSelections Fewest options a required MULTI_SELECT question needs to count as answered. Fewer may be saved while the form is a draft.
 	MinSelections *int `json:"min_selections,omitempty"`
 
@@ -71925,9 +72050,18 @@ type Question struct {
 	QuestionOptions *[]QuestionOptions  `json:"question_options,omitempty"`
 
 	// QuestionType Type of question and expected answer format
-	QuestionType      *QuestionTypeEnum `json:"question_type,omitempty"`
-	Required          *bool             `json:"required,omitempty"`
-	ReviewAnswerValue interface{}       `json:"review_answer_value,omitempty"`
+	QuestionType *QuestionTypeEnum `json:"question_type,omitempty"`
+	Required     *bool             `json:"required,omitempty"`
+
+	// RequiredWhenOperator Operator comparing the answer to required_when_question with required_when_value.
+	RequiredWhenOperator *Question_RequiredWhenOperator `json:"required_when_operator,omitempty"`
+
+	// RequiredWhenQuestion Question whose answer makes this one required, while it meets required_when_operator and required_when_value. Null when no answer does. The question is shown either way.
+	RequiredWhenQuestion *openapi_types.UUID `json:"required_when_question,omitempty"`
+
+	// RequiredWhenValue Answer value(s) to required_when_question that make this question required. Not used by the not_empty operator.
+	RequiredWhenValue interface{} `json:"required_when_value,omitempty"`
+	ReviewAnswerValue interface{} `json:"review_answer_value,omitempty"`
 
 	// RichTextCharLimit Maximum number of characters allowed in RICH_TEXT type answers. If not set, no limit is enforced.
 	RichTextCharLimit *int `json:"rich_text_char_limit,omitempty"`
@@ -71963,6 +72097,11 @@ type Question_LikertScaleLength struct {
 
 // Question_Operator defines model for Question.Operator.
 type Question_Operator struct {
+	union json.RawMessage
+}
+
+// Question_RequiredWhenOperator Operator comparing the answer to required_when_question with required_when_value.
+type Question_RequiredWhenOperator struct {
 	union json.RawMessage
 }
 
@@ -72011,6 +72150,9 @@ type QuestionAdmin struct {
 	// HiddenFromApplicant Keep the question's answers from the applicant team, such as a confidential note to the call team in an evaluation form. On a section it applies to every question in it.
 	HiddenFromApplicant *bool `json:"hidden_from_applicant,omitempty"`
 
+	// IntegerOnly Accept only whole numbers as answers to a NUMBER question.
+	IntegerOnly *bool `json:"integer_only,omitempty"`
+
 	// LikertAllowNa Allow respondents to choose 'N/A' as an answer for LIKERT type questions.
 	LikertAllowNa *bool `json:"likert_allow_na,omitempty"`
 
@@ -72032,6 +72174,9 @@ type QuestionAdmin struct {
 	// MaxItems Most rows a REPEATING_GROUP answer may have.
 	MaxItems *int `json:"max_items,omitempty"`
 
+	// MaxLength Most characters an answer to a TEXT_INPUT or TEXT_AREA question may have.
+	MaxLength *int `json:"max_length,omitempty"`
+
 	// MaxPdfPages Most pages a PDF uploaded to a FILE or MULTIPLE_FILES question may have. Only for questions that accept PDF files alone.
 	MaxPdfPages *int `json:"max_pdf_pages,omitempty"`
 
@@ -72047,6 +72192,9 @@ type QuestionAdmin struct {
 	// MinItems Fewest rows a REPEATING_GROUP answer may have. A required group needs at least one row either way.
 	MinItems *int `json:"min_items,omitempty"`
 
+	// MinLength Fewest characters an answer to a TEXT_INPUT or TEXT_AREA question may have. A blank answer is no answer, so it is not held to it.
+	MinLength *int `json:"min_length,omitempty"`
+
 	// MinSelections Fewest options a required MULTI_SELECT question needs to count as answered. Fewer may be saved while the form is a draft.
 	MinSelections *int `json:"min_selections,omitempty"`
 
@@ -72060,9 +72208,18 @@ type QuestionAdmin struct {
 	QuestionOptions *[]QuestionOptionsAdmin `json:"question_options,omitempty"`
 
 	// QuestionType Type of question and expected answer format
-	QuestionType      *QuestionTypeEnum `json:"question_type,omitempty"`
-	Required          *bool             `json:"required,omitempty"`
-	ReviewAnswerValue interface{}       `json:"review_answer_value,omitempty"`
+	QuestionType *QuestionTypeEnum `json:"question_type,omitempty"`
+	Required     *bool             `json:"required,omitempty"`
+
+	// RequiredWhenOperator Operator comparing the answer to required_when_question with required_when_value.
+	RequiredWhenOperator *QuestionAdmin_RequiredWhenOperator `json:"required_when_operator,omitempty"`
+
+	// RequiredWhenQuestion Question whose answer makes this one required, while it meets required_when_operator and required_when_value. Null when no answer does. The question is shown either way.
+	RequiredWhenQuestion *openapi_types.UUID `json:"required_when_question,omitempty"`
+
+	// RequiredWhenValue Answer value(s) to required_when_question that make this question required. Not used by the not_empty operator.
+	RequiredWhenValue interface{} `json:"required_when_value,omitempty"`
+	ReviewAnswerValue interface{} `json:"review_answer_value,omitempty"`
 
 	// RichTextCharLimit Maximum number of characters allowed in RICH_TEXT type answers. If not set, no limit is enforced.
 	RichTextCharLimit *int `json:"rich_text_char_limit,omitempty"`
@@ -72099,6 +72256,11 @@ type QuestionAdmin_LikertScaleLength struct {
 
 // QuestionAdmin_Operator defines model for QuestionAdmin.Operator.
 type QuestionAdmin_Operator struct {
+	union json.RawMessage
+}
+
+// QuestionAdmin_RequiredWhenOperator Operator comparing the answer to required_when_question with required_when_value.
+type QuestionAdmin_RequiredWhenOperator struct {
 	union json.RawMessage
 }
 
@@ -72141,6 +72303,9 @@ type QuestionAdminRequest struct {
 	// HiddenFromApplicant Keep the question's answers from the applicant team, such as a confidential note to the call team in an evaluation form. On a section it applies to every question in it.
 	HiddenFromApplicant *bool `json:"hidden_from_applicant,omitempty"`
 
+	// IntegerOnly Accept only whole numbers as answers to a NUMBER question.
+	IntegerOnly *bool `json:"integer_only,omitempty"`
+
 	// LikertAllowNa Allow respondents to choose 'N/A' as an answer for LIKERT type questions.
 	LikertAllowNa *bool `json:"likert_allow_na,omitempty"`
 
@@ -72162,6 +72327,9 @@ type QuestionAdminRequest struct {
 	// MaxItems Most rows a REPEATING_GROUP answer may have.
 	MaxItems *int `json:"max_items,omitempty"`
 
+	// MaxLength Most characters an answer to a TEXT_INPUT or TEXT_AREA question may have.
+	MaxLength *int `json:"max_length,omitempty"`
+
 	// MaxPdfPages Most pages a PDF uploaded to a FILE or MULTIPLE_FILES question may have. Only for questions that accept PDF files alone.
 	MaxPdfPages *int `json:"max_pdf_pages,omitempty"`
 
@@ -72177,6 +72345,9 @@ type QuestionAdminRequest struct {
 	// MinItems Fewest rows a REPEATING_GROUP answer may have. A required group needs at least one row either way.
 	MinItems *int `json:"min_items,omitempty"`
 
+	// MinLength Fewest characters an answer to a TEXT_INPUT or TEXT_AREA question may have. A blank answer is no answer, so it is not held to it.
+	MinLength *int `json:"min_length,omitempty"`
+
 	// MinSelections Fewest options a required MULTI_SELECT question needs to count as answered. Fewer may be saved while the form is a draft.
 	MinSelections *int `json:"min_selections,omitempty"`
 
@@ -72189,9 +72360,18 @@ type QuestionAdminRequest struct {
 	Parent *openapi_types.UUID `json:"parent,omitempty"`
 
 	// QuestionType Type of question and expected answer format
-	QuestionType      *QuestionTypeEnum `json:"question_type,omitempty"`
-	Required          *bool             `json:"required,omitempty"`
-	ReviewAnswerValue interface{}       `json:"review_answer_value,omitempty"`
+	QuestionType *QuestionTypeEnum `json:"question_type,omitempty"`
+	Required     *bool             `json:"required,omitempty"`
+
+	// RequiredWhenOperator Operator comparing the answer to required_when_question with required_when_value.
+	RequiredWhenOperator *QuestionAdminRequest_RequiredWhenOperator `json:"required_when_operator,omitempty"`
+
+	// RequiredWhenQuestion Question whose answer makes this one required, while it meets required_when_operator and required_when_value. Null when no answer does. The question is shown either way.
+	RequiredWhenQuestion *openapi_types.UUID `json:"required_when_question,omitempty"`
+
+	// RequiredWhenValue Answer value(s) to required_when_question that make this question required. Not used by the not_empty operator.
+	RequiredWhenValue interface{} `json:"required_when_value,omitempty"`
+	ReviewAnswerValue interface{} `json:"review_answer_value,omitempty"`
 
 	// RichTextCharLimit Maximum number of characters allowed in RICH_TEXT type answers. If not set, no limit is enforced.
 	RichTextCharLimit *int `json:"rich_text_char_limit,omitempty"`
@@ -72226,6 +72406,11 @@ type QuestionAdminRequest_LikertScaleLength struct {
 
 // QuestionAdminRequest_Operator defines model for QuestionAdminRequest.Operator.
 type QuestionAdminRequest_Operator struct {
+	union json.RawMessage
+}
+
+// QuestionAdminRequest_RequiredWhenOperator Operator comparing the answer to required_when_question with required_when_value.
+type QuestionAdminRequest_RequiredWhenOperator struct {
 	union json.RawMessage
 }
 
@@ -72357,6 +72542,9 @@ type QuestionWithAnswer struct {
 	// HiddenFromApplicant Keep the question's answers from the applicant team, such as a confidential note to the call team in an evaluation form. On a section it applies to every question in it.
 	HiddenFromApplicant *bool `json:"hidden_from_applicant,omitempty"`
 
+	// IntegerOnly Accept only whole numbers as answers to a NUMBER question.
+	IntegerOnly *bool `json:"integer_only,omitempty"`
+
 	// LikertAllowNa Allow respondents to choose 'N/A' as an answer for LIKERT type questions.
 	LikertAllowNa *bool `json:"likert_allow_na,omitempty"`
 
@@ -72378,6 +72566,9 @@ type QuestionWithAnswer struct {
 	// MaxItems Most rows a REPEATING_GROUP answer may have.
 	MaxItems *int `json:"max_items,omitempty"`
 
+	// MaxLength Most characters an answer to a TEXT_INPUT or TEXT_AREA question may have.
+	MaxLength *int `json:"max_length,omitempty"`
+
 	// MaxPdfPages Most pages a PDF uploaded to a FILE or MULTIPLE_FILES question may have. Only for questions that accept PDF files alone.
 	MaxPdfPages *int `json:"max_pdf_pages,omitempty"`
 
@@ -72393,6 +72584,9 @@ type QuestionWithAnswer struct {
 	// MinItems Fewest rows a REPEATING_GROUP answer may have. A required group needs at least one row either way.
 	MinItems *int `json:"min_items,omitempty"`
 
+	// MinLength Fewest characters an answer to a TEXT_INPUT or TEXT_AREA question may have. A blank answer is no answer, so it is not held to it.
+	MinLength *int `json:"min_length,omitempty"`
+
 	// MinSelections Fewest options a required MULTI_SELECT question needs to count as answered. Fewer may be saved while the form is a draft.
 	MinSelections *int `json:"min_selections,omitempty"`
 
@@ -72404,6 +72598,13 @@ type QuestionWithAnswer struct {
 	// QuestionType Type of question and expected answer format
 	QuestionType *QuestionTypeEnum `json:"question_type,omitempty"`
 	Required     *bool             `json:"required,omitempty"`
+
+	// RequiredWhenOperator Operator comparing the answer to required_when_question with required_when_value.
+	RequiredWhenOperator *ChecklistOperators `json:"required_when_operator,omitempty"`
+
+	// RequiredWhenQuestion Question whose answer makes this one required, while it meets required_when_operator and required_when_value. Null when no answer does. The question is shown either way.
+	RequiredWhenQuestion *openapi_types.UUID `json:"required_when_question,omitempty"`
+	RequiredWhenValue    interface{}         `json:"required_when_value,omitempty"`
 
 	// RichTextCharLimit Maximum number of characters allowed in RICH_TEXT type answers. If not set, no limit is enforced.
 	RichTextCharLimit *int `json:"rich_text_char_limit,omitempty"`
@@ -72457,6 +72658,9 @@ type QuestionWithAnswerReviewer struct {
 	// HiddenFromApplicant Keep the question's answers from the applicant team, such as a confidential note to the call team in an evaluation form. On a section it applies to every question in it.
 	HiddenFromApplicant *bool `json:"hidden_from_applicant,omitempty"`
 
+	// IntegerOnly Accept only whole numbers as answers to a NUMBER question.
+	IntegerOnly *bool `json:"integer_only,omitempty"`
+
 	// LikertAllowNa Allow respondents to choose 'N/A' as an answer for LIKERT type questions.
 	LikertAllowNa *bool `json:"likert_allow_na,omitempty"`
 
@@ -72478,6 +72682,9 @@ type QuestionWithAnswerReviewer struct {
 	// MaxItems Most rows a REPEATING_GROUP answer may have.
 	MaxItems *int `json:"max_items,omitempty"`
 
+	// MaxLength Most characters an answer to a TEXT_INPUT or TEXT_AREA question may have.
+	MaxLength *int `json:"max_length,omitempty"`
+
 	// MaxPdfPages Most pages a PDF uploaded to a FILE or MULTIPLE_FILES question may have. Only for questions that accept PDF files alone.
 	MaxPdfPages *int `json:"max_pdf_pages,omitempty"`
 
@@ -72493,6 +72700,9 @@ type QuestionWithAnswerReviewer struct {
 	// MinItems Fewest rows a REPEATING_GROUP answer may have. A required group needs at least one row either way.
 	MinItems *int `json:"min_items,omitempty"`
 
+	// MinLength Fewest characters an answer to a TEXT_INPUT or TEXT_AREA question may have. A blank answer is no answer, so it is not held to it.
+	MinLength *int `json:"min_length,omitempty"`
+
 	// MinSelections Fewest options a required MULTI_SELECT question needs to count as answered. Fewer may be saved while the form is a draft.
 	MinSelections *int `json:"min_selections,omitempty"`
 
@@ -72503,9 +72713,16 @@ type QuestionWithAnswerReviewer struct {
 	QuestionOptions *[]interface{}                       `json:"question_options,omitempty"`
 
 	// QuestionType Type of question and expected answer format
-	QuestionType      *QuestionTypeEnum `json:"question_type,omitempty"`
-	Required          *bool             `json:"required,omitempty"`
-	ReviewAnswerValue interface{}       `json:"review_answer_value,omitempty"`
+	QuestionType *QuestionTypeEnum `json:"question_type,omitempty"`
+	Required     *bool             `json:"required,omitempty"`
+
+	// RequiredWhenOperator Operator comparing the answer to required_when_question with required_when_value.
+	RequiredWhenOperator *ChecklistOperators `json:"required_when_operator,omitempty"`
+
+	// RequiredWhenQuestion Question whose answer makes this one required, while it meets required_when_operator and required_when_value. Null when no answer does. The question is shown either way.
+	RequiredWhenQuestion *openapi_types.UUID `json:"required_when_question,omitempty"`
+	RequiredWhenValue    interface{}         `json:"required_when_value,omitempty"`
+	ReviewAnswerValue    interface{}         `json:"review_answer_value,omitempty"`
 
 	// RichTextCharLimit Maximum number of characters allowed in RICH_TEXT type answers. If not set, no limit is enforced.
 	RichTextCharLimit *int `json:"rich_text_char_limit,omitempty"`
@@ -74222,11 +74439,20 @@ type RepeatingGroupChild struct {
 	DependenciesInfo *QuestionDependencyInfo `json:"dependencies_info,omitempty"`
 	Description      *string                 `json:"description,omitempty"`
 
+	// IntegerOnly Accept only whole numbers as answers to a NUMBER question.
+	IntegerOnly *bool `json:"integer_only,omitempty"`
+
+	// MaxLength Most characters an answer to a TEXT_INPUT or TEXT_AREA question may have.
+	MaxLength *int `json:"max_length,omitempty"`
+
 	// MaxSelections Most options a MULTI_SELECT answer may choose.
 	MaxSelections *int `json:"max_selections,omitempty"`
 
 	// MaxValue Maximum value allowed for NUMBER, YEAR, and RATING type questions
 	MaxValue *string `json:"max_value,omitempty"`
+
+	// MinLength Fewest characters an answer to a TEXT_INPUT or TEXT_AREA question may have. A blank answer is no answer, so it is not held to it.
+	MinLength *int `json:"min_length,omitempty"`
 
 	// MinSelections Fewest options a required MULTI_SELECT question needs to count as answered. Fewer may be saved while the form is a draft.
 	MinSelections *int `json:"min_selections,omitempty"`
@@ -74239,6 +74465,13 @@ type RepeatingGroupChild struct {
 	// QuestionType Type of question and expected answer format
 	QuestionType *QuestionTypeEnum `json:"question_type,omitempty"`
 	Required     *bool             `json:"required,omitempty"`
+
+	// RequiredWhenOperator Operator comparing the answer to required_when_question with required_when_value.
+	RequiredWhenOperator *ChecklistOperators `json:"required_when_operator,omitempty"`
+
+	// RequiredWhenQuestion Question whose answer makes this one required, while it meets required_when_operator and required_when_value. Null when no answer does. The question is shown either way. One of the same group is read in each row, a top-level one for every row.
+	RequiredWhenQuestion *openapi_types.UUID `json:"required_when_question,omitempty"`
+	RequiredWhenValue    interface{}         `json:"required_when_value,omitempty"`
 
 	// RichTextCharLimit Maximum number of characters allowed in RICH_TEXT type answers. If not set, no limit is enforced.
 	RichTextCharLimit *int `json:"rich_text_char_limit,omitempty"`
@@ -77517,6 +77750,12 @@ type RuleTestMatchResponse_ProjectAction struct {
 	union json.RawMessage
 }
 
+// RunAdministrativeChecksResponse defines model for RunAdministrativeChecksResponse.
+type RunAdministrativeChecksResponse struct {
+	// Results The stored results; null for a caller who runs the checks but does not read their results (as for the administrative-checks endpoint).
+	Results *[]ProposalAdministrativeCheckResult `json:"results"`
+}
+
 // RuntimeStateEnum defines model for RuntimeStateEnum.
 type RuntimeStateEnum string
 
@@ -80700,12 +80939,15 @@ type SurveyQuestion struct {
 	Conditions              *[]SurveyQuestionCondition        `json:"conditions,omitempty"`
 	DependencyLogicOperator *DependencyLogicOperatorEnum      `json:"dependency_logic_operator,omitempty"`
 	Description             string                            `json:"description"`
+	IntegerOnly             *bool                             `json:"integer_only,omitempty"`
 	Key                     string                            `json:"key"`
 	LikertAllowNa           *bool                             `json:"likert_allow_na,omitempty"`
 	LikertHighLabel         *string                           `json:"likert_high_label,omitempty"`
 	LikertLowLabel          *string                           `json:"likert_low_label,omitempty"`
 	LikertScaleLength       *SurveyQuestion_LikertScaleLength `json:"likert_scale_length,omitempty"`
+	MaxLength               *int                              `json:"max_length,omitempty"`
 	MaxValue                *string                           `json:"max_value,omitempty"`
+	MinLength               *int                              `json:"min_length,omitempty"`
 	MinValue                *string                           `json:"min_value,omitempty"`
 	Options                 *[]SurveyQuestionOption           `json:"options,omitempty"`
 	QuestionType            SurveyQuestionTypeEnum            `json:"question_type"`
@@ -80757,12 +80999,15 @@ type SurveyQuestionRequest struct {
 	Conditions              *[]SurveyQuestionConditionRequest        `json:"conditions,omitempty"`
 	DependencyLogicOperator *DependencyLogicOperatorEnum             `json:"dependency_logic_operator,omitempty"`
 	Description             string                                   `json:"description"`
+	IntegerOnly             *bool                                    `json:"integer_only,omitempty"`
 	Key                     string                                   `json:"key"`
 	LikertAllowNa           *bool                                    `json:"likert_allow_na,omitempty"`
 	LikertHighLabel         *string                                  `json:"likert_high_label,omitempty"`
 	LikertLowLabel          *string                                  `json:"likert_low_label,omitempty"`
 	LikertScaleLength       *SurveyQuestionRequest_LikertScaleLength `json:"likert_scale_length,omitempty"`
+	MaxLength               *int                                     `json:"max_length,omitempty"`
 	MaxValue                *string                                  `json:"max_value,omitempty"`
+	MinLength               *int                                     `json:"min_length,omitempty"`
 	MinValue                *string                                  `json:"min_value,omitempty"`
 	Options                 *[]SurveyQuestionOptionRequest           `json:"options,omitempty"`
 	QuestionType            SurveyQuestionTypeEnum                   `json:"question_type"`
@@ -110051,6 +110296,70 @@ type ProposalProposalsRetrieveParams struct {
 	Field *[]ProposalFieldEnum `form:"field,omitempty" json:"field,omitempty"`
 }
 
+// ProposalProposalsAdministrativeChecksListParams defines parameters for ProposalProposalsAdministrativeChecksList.
+type ProposalProposalsAdministrativeChecksListParams struct {
+	// AsRole Only proposals the current user holds this role on
+	//
+	AsRole   *ResponsibleRoleEnum `form:"as_role,omitempty" json:"as_role,omitempty"`
+	CallUuid *openapi_types.UUID  `form:"call_uuid,omitempty" json:"call_uuid,omitempty"`
+
+	// ChangesRequested Only proposals waiting on changes asked of their applicant
+	ChangesRequested *bool               `form:"changes_requested,omitempty" json:"changes_requested,omitempty"`
+	CreatedByUuid    *openapi_types.UUID `form:"created_by_uuid,omitempty" json:"created_by_uuid,omitempty"`
+
+	// FinalReportOverdue Only proposals whose final report is past its due date
+	FinalReportOverdue *bool `form:"final_report_overdue,omitempty" json:"final_report_overdue,omitempty"`
+
+	// Involved Only proposals the current user takes part in, leaving out those read only through staff or support access
+	Involved    *bool   `form:"involved,omitempty" json:"involved,omitempty"`
+	MyProposals *bool   `form:"my_proposals,omitempty" json:"my_proposals,omitempty"`
+	Name        *string `form:"name,omitempty" json:"name,omitempty"`
+
+	// O Ordering
+	//
+	O                *[]ProposalOEnum    `form:"o,omitempty" json:"o,omitempty"`
+	OrganizationUuid *openapi_types.UUID `form:"organization_uuid,omitempty" json:"organization_uuid,omitempty"`
+
+	// Page A page number within the paginated result set.
+	Page *Page `form:"page,omitempty" json:"page,omitempty"`
+
+	// PageSize Number of results to return per page.
+	PageSize *PageSize `form:"page_size,omitempty" json:"page_size,omitempty"`
+
+	// PanelUuid Panel UUID
+	PanelUuid *openapi_types.UUID `form:"panel_uuid,omitempty" json:"panel_uuid,omitempty"`
+
+	// PostAwardStatus Where an accepted proposal's extension or final report stands
+	//
+	PostAwardStatus *[]PostAwardStatusEnum `form:"post_award_status,omitempty" json:"post_award_status,omitempty"`
+
+	// Query Part of the proposal's name or of its ID
+	Query     *string             `form:"query,omitempty" json:"query,omitempty"`
+	Round     *openapi_types.UUID `form:"round,omitempty" json:"round,omitempty"`
+	RoundUuid *openapi_types.UUID `form:"round_uuid,omitempty" json:"round_uuid,omitempty"`
+
+	// RunPhase Only proposals with a run of this phase
+	//
+	RunPhase *ProposalRunPhaseEnum `form:"run_phase,omitempty" json:"run_phase,omitempty"`
+
+	// RunState Only proposals with a run in this state
+	//
+	RunState *ProposalRunStateEnum `form:"run_state,omitempty" json:"run_state,omitempty"`
+
+	// ScienceDomainUuid Only proposals naming a science field in this domain
+	ScienceDomainUuid *openapi_types.UUID `form:"science_domain_uuid,omitempty" json:"science_domain_uuid,omitempty"`
+
+	// ScienceSubDomainUuid Only proposals naming this science sub-domain as one of their fields
+	ScienceSubDomainUuid *openapi_types.UUID `form:"science_sub_domain_uuid,omitempty" json:"science_sub_domain_uuid,omitempty"`
+
+	// Slug Slug
+	Slug  *string           `form:"slug,omitempty" json:"slug,omitempty"`
+	State *[]ProposalStates `form:"state,omitempty" json:"state,omitempty"`
+
+	// WorkflowStep Multiple values may be separated by commas.
+	WorkflowStep *[]string `form:"workflow_step,omitempty" json:"workflow_step,omitempty"`
+}
+
 // ProposalProposalsAwardedResourcesListParams defines parameters for ProposalProposalsAwardedResourcesList.
 type ProposalProposalsAwardedResourcesListParams struct {
 	// Page A page number within the paginated result set.
@@ -110926,6 +111235,68 @@ type ProposalProtectedCallsListParams struct {
 
 // ProposalProtectedCallsCountParams defines parameters for ProposalProtectedCallsCount.
 type ProposalProtectedCallsCountParams struct {
+	Customer        *string             `form:"customer,omitempty" json:"customer,omitempty"`
+	CustomerKeyword *string             `form:"customer_keyword,omitempty" json:"customer_keyword,omitempty"`
+	CustomerUuid    *openapi_types.UUID `form:"customer_uuid,omitempty" json:"customer_uuid,omitempty"`
+	HasActiveRound  *bool               `form:"has_active_round,omitempty" json:"has_active_round,omitempty"`
+	Name            *string             `form:"name,omitempty" json:"name,omitempty"`
+
+	// O Ordering
+	//
+	O                     *[]ProtectedCallOEnum `form:"o,omitempty" json:"o,omitempty"`
+	OfferingUuid          *openapi_types.UUID   `form:"offering_uuid,omitempty" json:"offering_uuid,omitempty"`
+	OfferingsProviderUuid *openapi_types.UUID   `form:"offerings_provider_uuid,omitempty" json:"offerings_provider_uuid,omitempty"`
+
+	// OpenForOfferingUuid Calls the offering can be requested through right now
+	OpenForOfferingUuid *openapi_types.UUID `form:"open_for_offering_uuid,omitempty" json:"open_for_offering_uuid,omitempty"`
+
+	// Page A page number within the paginated result set.
+	Page *Page `form:"page,omitempty" json:"page,omitempty"`
+
+	// PageSize Number of results to return per page.
+	PageSize *PageSize `form:"page_size,omitempty" json:"page_size,omitempty"`
+
+	// Query Part of the call's name, its slug or one of its rounds' slugs
+	Query *string `form:"query,omitempty" json:"query,omitempty"`
+
+	// Slug Slug
+	Slug  *string       `form:"slug,omitempty" json:"slug,omitempty"`
+	State *[]CallStates `form:"state,omitempty" json:"state,omitempty"`
+}
+
+// ProposalProtectedCallsAdministrativeCheckCatalogListParams defines parameters for ProposalProtectedCallsAdministrativeCheckCatalogList.
+type ProposalProtectedCallsAdministrativeCheckCatalogListParams struct {
+	Customer        *string             `form:"customer,omitempty" json:"customer,omitempty"`
+	CustomerKeyword *string             `form:"customer_keyword,omitempty" json:"customer_keyword,omitempty"`
+	CustomerUuid    *openapi_types.UUID `form:"customer_uuid,omitempty" json:"customer_uuid,omitempty"`
+	HasActiveRound  *bool               `form:"has_active_round,omitempty" json:"has_active_round,omitempty"`
+	Name            *string             `form:"name,omitempty" json:"name,omitempty"`
+
+	// O Ordering
+	//
+	O                     *[]ProtectedCallOEnum `form:"o,omitempty" json:"o,omitempty"`
+	OfferingUuid          *openapi_types.UUID   `form:"offering_uuid,omitempty" json:"offering_uuid,omitempty"`
+	OfferingsProviderUuid *openapi_types.UUID   `form:"offerings_provider_uuid,omitempty" json:"offerings_provider_uuid,omitempty"`
+
+	// OpenForOfferingUuid Calls the offering can be requested through right now
+	OpenForOfferingUuid *openapi_types.UUID `form:"open_for_offering_uuid,omitempty" json:"open_for_offering_uuid,omitempty"`
+
+	// Page A page number within the paginated result set.
+	Page *Page `form:"page,omitempty" json:"page,omitempty"`
+
+	// PageSize Number of results to return per page.
+	PageSize *PageSize `form:"page_size,omitempty" json:"page_size,omitempty"`
+
+	// Query Part of the call's name, its slug or one of its rounds' slugs
+	Query *string `form:"query,omitempty" json:"query,omitempty"`
+
+	// Slug Slug
+	Slug  *string       `form:"slug,omitempty" json:"slug,omitempty"`
+	State *[]CallStates `form:"state,omitempty" json:"state,omitempty"`
+}
+
+// ProposalProtectedCallsAdministrativeCheckCatalogCountParams defines parameters for ProposalProtectedCallsAdministrativeCheckCatalogCount.
+type ProposalProtectedCallsAdministrativeCheckCatalogCountParams struct {
 	Customer        *string             `form:"customer,omitempty" json:"customer,omitempty"`
 	CustomerKeyword *string             `form:"customer_keyword,omitempty" json:"customer_keyword,omitempty"`
 	CustomerUuid    *openapi_types.UUID `form:"customer_uuid,omitempty" json:"customer_uuid,omitempty"`
@@ -136467,6 +136838,68 @@ func (t *PatchedQuestionAdminRequest_Operator) UnmarshalJSON(b []byte) error {
 	return err
 }
 
+// AsChecklistOperators returns the union data inside the PatchedQuestionAdminRequest_RequiredWhenOperator as a ChecklistOperators
+func (t PatchedQuestionAdminRequest_RequiredWhenOperator) AsChecklistOperators() (ChecklistOperators, error) {
+	var body ChecklistOperators
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromChecklistOperators overwrites any union data inside the PatchedQuestionAdminRequest_RequiredWhenOperator as the provided ChecklistOperators
+func (t *PatchedQuestionAdminRequest_RequiredWhenOperator) FromChecklistOperators(v ChecklistOperators) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeChecklistOperators performs a merge with any union data inside the PatchedQuestionAdminRequest_RequiredWhenOperator, using the provided ChecklistOperators
+func (t *PatchedQuestionAdminRequest_RequiredWhenOperator) MergeChecklistOperators(v ChecklistOperators) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsBlankEnum returns the union data inside the PatchedQuestionAdminRequest_RequiredWhenOperator as a BlankEnum
+func (t PatchedQuestionAdminRequest_RequiredWhenOperator) AsBlankEnum() (BlankEnum, error) {
+	var body BlankEnum
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromBlankEnum overwrites any union data inside the PatchedQuestionAdminRequest_RequiredWhenOperator as the provided BlankEnum
+func (t *PatchedQuestionAdminRequest_RequiredWhenOperator) FromBlankEnum(v BlankEnum) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeBlankEnum performs a merge with any union data inside the PatchedQuestionAdminRequest_RequiredWhenOperator, using the provided BlankEnum
+func (t *PatchedQuestionAdminRequest_RequiredWhenOperator) MergeBlankEnum(v BlankEnum) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PatchedQuestionAdminRequest_RequiredWhenOperator) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PatchedQuestionAdminRequest_RequiredWhenOperator) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
 // AsRichTextToolbarLevelEnum returns the union data inside the PatchedQuestionAdminRequest_RichTextToolbarLevel as a RichTextToolbarLevelEnum
 func (t PatchedQuestionAdminRequest_RichTextToolbarLevel) AsRichTextToolbarLevelEnum() (RichTextToolbarLevelEnum, error) {
 	var body RichTextToolbarLevelEnum
@@ -139001,6 +139434,68 @@ func (t *Question_Operator) UnmarshalJSON(b []byte) error {
 	return err
 }
 
+// AsChecklistOperators returns the union data inside the Question_RequiredWhenOperator as a ChecklistOperators
+func (t Question_RequiredWhenOperator) AsChecklistOperators() (ChecklistOperators, error) {
+	var body ChecklistOperators
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromChecklistOperators overwrites any union data inside the Question_RequiredWhenOperator as the provided ChecklistOperators
+func (t *Question_RequiredWhenOperator) FromChecklistOperators(v ChecklistOperators) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeChecklistOperators performs a merge with any union data inside the Question_RequiredWhenOperator, using the provided ChecklistOperators
+func (t *Question_RequiredWhenOperator) MergeChecklistOperators(v ChecklistOperators) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsBlankEnum returns the union data inside the Question_RequiredWhenOperator as a BlankEnum
+func (t Question_RequiredWhenOperator) AsBlankEnum() (BlankEnum, error) {
+	var body BlankEnum
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromBlankEnum overwrites any union data inside the Question_RequiredWhenOperator as the provided BlankEnum
+func (t *Question_RequiredWhenOperator) FromBlankEnum(v BlankEnum) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeBlankEnum performs a merge with any union data inside the Question_RequiredWhenOperator, using the provided BlankEnum
+func (t *Question_RequiredWhenOperator) MergeBlankEnum(v BlankEnum) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t Question_RequiredWhenOperator) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *Question_RequiredWhenOperator) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
 // AsRichTextToolbarLevelEnum returns the union data inside the Question_RichTextToolbarLevel as a RichTextToolbarLevelEnum
 func (t Question_RichTextToolbarLevel) AsRichTextToolbarLevelEnum() (RichTextToolbarLevelEnum, error) {
 	var body RichTextToolbarLevelEnum
@@ -139311,6 +139806,68 @@ func (t *QuestionAdmin_Operator) UnmarshalJSON(b []byte) error {
 	return err
 }
 
+// AsChecklistOperators returns the union data inside the QuestionAdmin_RequiredWhenOperator as a ChecklistOperators
+func (t QuestionAdmin_RequiredWhenOperator) AsChecklistOperators() (ChecklistOperators, error) {
+	var body ChecklistOperators
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromChecklistOperators overwrites any union data inside the QuestionAdmin_RequiredWhenOperator as the provided ChecklistOperators
+func (t *QuestionAdmin_RequiredWhenOperator) FromChecklistOperators(v ChecklistOperators) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeChecklistOperators performs a merge with any union data inside the QuestionAdmin_RequiredWhenOperator, using the provided ChecklistOperators
+func (t *QuestionAdmin_RequiredWhenOperator) MergeChecklistOperators(v ChecklistOperators) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsBlankEnum returns the union data inside the QuestionAdmin_RequiredWhenOperator as a BlankEnum
+func (t QuestionAdmin_RequiredWhenOperator) AsBlankEnum() (BlankEnum, error) {
+	var body BlankEnum
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromBlankEnum overwrites any union data inside the QuestionAdmin_RequiredWhenOperator as the provided BlankEnum
+func (t *QuestionAdmin_RequiredWhenOperator) FromBlankEnum(v BlankEnum) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeBlankEnum performs a merge with any union data inside the QuestionAdmin_RequiredWhenOperator, using the provided BlankEnum
+func (t *QuestionAdmin_RequiredWhenOperator) MergeBlankEnum(v BlankEnum) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t QuestionAdmin_RequiredWhenOperator) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *QuestionAdmin_RequiredWhenOperator) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
 // AsRichTextToolbarLevelEnum returns the union data inside the QuestionAdmin_RichTextToolbarLevel as a RichTextToolbarLevelEnum
 func (t QuestionAdmin_RichTextToolbarLevel) AsRichTextToolbarLevelEnum() (RichTextToolbarLevelEnum, error) {
 	var body RichTextToolbarLevelEnum
@@ -139617,6 +140174,68 @@ func (t QuestionAdminRequest_Operator) MarshalJSON() ([]byte, error) {
 }
 
 func (t *QuestionAdminRequest_Operator) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsChecklistOperators returns the union data inside the QuestionAdminRequest_RequiredWhenOperator as a ChecklistOperators
+func (t QuestionAdminRequest_RequiredWhenOperator) AsChecklistOperators() (ChecklistOperators, error) {
+	var body ChecklistOperators
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromChecklistOperators overwrites any union data inside the QuestionAdminRequest_RequiredWhenOperator as the provided ChecklistOperators
+func (t *QuestionAdminRequest_RequiredWhenOperator) FromChecklistOperators(v ChecklistOperators) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeChecklistOperators performs a merge with any union data inside the QuestionAdminRequest_RequiredWhenOperator, using the provided ChecklistOperators
+func (t *QuestionAdminRequest_RequiredWhenOperator) MergeChecklistOperators(v ChecklistOperators) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsBlankEnum returns the union data inside the QuestionAdminRequest_RequiredWhenOperator as a BlankEnum
+func (t QuestionAdminRequest_RequiredWhenOperator) AsBlankEnum() (BlankEnum, error) {
+	var body BlankEnum
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromBlankEnum overwrites any union data inside the QuestionAdminRequest_RequiredWhenOperator as the provided BlankEnum
+func (t *QuestionAdminRequest_RequiredWhenOperator) FromBlankEnum(v BlankEnum) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeBlankEnum performs a merge with any union data inside the QuestionAdminRequest_RequiredWhenOperator, using the provided BlankEnum
+func (t *QuestionAdminRequest_RequiredWhenOperator) MergeBlankEnum(v BlankEnum) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t QuestionAdminRequest_RequiredWhenOperator) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *QuestionAdminRequest_RequiredWhenOperator) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
@@ -165075,6 +165694,13 @@ type ClientInterface interface {
 	// Corresponds with POST /api/proposal-proposals/{uuid}/add_user/ (the `ProposalProposalsAddUser` operationId).
 	ProposalProposalsAddUser(ctx context.Context, uuid openapi_types.UUID, body ProposalProposalsAddUserJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// ProposalProposalsAdministrativeChecksList Results of the proposal's automatic administrative checks
+	//
+	// The latest result of each automatic administrative check the call runs (Call.administrative_checks): pass, warning or fail, with a detail and what it was worked out from. They inform the administrative check and decide nothing. For those who configure the proposal's call, staff and support; not for its applicant team.
+	//
+	// Corresponds with GET /api/proposal-proposals/{uuid}/administrative_checks/ (the `ProposalProposalsAdministrativeChecksList` operationId).
+	ProposalProposalsAdministrativeChecksList(ctx context.Context, uuid openapi_types.UUID, params *ProposalProposalsAdministrativeChecksListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// ProposalProposalsAdvanceWorkflowStep performs a POST /api/proposal-proposals/{uuid}/advance_workflow_step/ (the `ProposalProposalsAdvanceWorkflowStep` operationId) request.
 	//
 	// Manually advance a workflow that is awaiting call-manager confirmation.
@@ -165577,6 +166203,13 @@ type ClientInterface interface {
 	// Assign an evaluator role on the proposal. Call managers at any time, the completer of an assignment step for the role while it runs -- who may make someone the lead only while the role has none, or when they are its lead handing it over. Refused for an ineligible user, a recorded conflict of interest, a member of the applicant team, or one holder too many.
 	ProposalProposalsRoleAssignmentsSet(ctx context.Context, uuid openapi_types.UUID, body ProposalProposalsRoleAssignmentsSetJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// ProposalProposalsRunAdministrativeChecks Run the proposal's automatic administrative checks again
+	//
+	// Run the automatic administrative checks the call configures on a submitted proposal now, replacing their stored results, e.g. after a team member updated their profile. Returns the results to whoever reads them (as administrative-checks does), null to anyone else. For the call's managers; they never change the proposal.
+	//
+	// Corresponds with POST /api/proposal-proposals/{uuid}/run_administrative_checks/ (the `ProposalProposalsRunAdministrativeChecks` operationId).
+	ProposalProposalsRunAdministrativeChecks(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// ProposalProposalsRunsList performs a GET /api/proposal-proposals/{uuid}/runs/ (the `ProposalProposalsRunsList` operationId) request.
 	//
 	// The accepted proposal's extension requests and final report, oldest first. For whoever reads its award; the applicant team reads what was granted once it is decided.
@@ -165822,6 +166455,16 @@ type ClientInterface interface {
 	// ProposalProtectedCallsCreateWithFormdataBody performs a POST /api/proposal-protected-calls/ (the `ProposalProtectedCallsCreate` operationId) request.
 	// Takes a body of the `application/x-www-form-urlencoded` content type.
 	ProposalProtectedCallsCreateWithFormdataBody(ctx context.Context, body ProposalProtectedCallsCreateFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ProposalProtectedCallsAdministrativeCheckCatalogList performs a GET /api/proposal-protected-calls/administrative_check_catalog/ (the `ProposalProtectedCallsAdministrativeCheckCatalogList` operationId) request.
+	//
+	// List the automatic administrative checks a call may run (administrative_checks): their keys, what each checks and the parameters it takes. They inform the administrative check and never refuse a submission. For the call configuration UI.
+	ProposalProtectedCallsAdministrativeCheckCatalogList(ctx context.Context, params *ProposalProtectedCallsAdministrativeCheckCatalogListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ProposalProtectedCallsAdministrativeCheckCatalogCount performs a HEAD /api/proposal-protected-calls/administrative_check_catalog/ (the `ProposalProtectedCallsAdministrativeCheckCatalogCount` operationId) request.
+	//
+	// Get number of items in the collection matching the request parameters.
+	ProposalProtectedCallsAdministrativeCheckCatalogCount(ctx context.Context, params *ProposalProtectedCallsAdministrativeCheckCatalogCountParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ProposalProtectedCallsAvailableComplianceChecklistsList performs a GET /api/proposal-protected-calls/available_compliance_checklists/ (the `ProposalProtectedCallsAvailableComplianceChecklistsList` operationId) request.
 	//
@@ -228301,6 +228944,23 @@ func (c *Client) ProposalProposalsAddUser(ctx context.Context, uuid openapi_type
 	return c.Client.Do(req)
 }
 
+// ProposalProposalsAdministrativeChecksList Results of the proposal's automatic administrative checks
+//
+// The latest result of each automatic administrative check the call runs (Call.administrative_checks): pass, warning or fail, with a detail and what it was worked out from. They inform the administrative check and decide nothing. For those who configure the proposal's call, staff and support; not for its applicant team.
+//
+// Corresponds with GET /api/proposal-proposals/{uuid}/administrative_checks/ (the `ProposalProposalsAdministrativeChecksList` operationId).
+func (c *Client) ProposalProposalsAdministrativeChecksList(ctx context.Context, uuid openapi_types.UUID, params *ProposalProposalsAdministrativeChecksListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewProposalProposalsAdministrativeChecksListRequest(c.Server, uuid, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // ProposalProposalsAdvanceWorkflowStep performs a POST /api/proposal-proposals/{uuid}/advance_workflow_step/ (the `ProposalProposalsAdvanceWorkflowStep` operationId) request.
 //
 // Manually advance a workflow that is awaiting call-manager confirmation.
@@ -229673,6 +230333,23 @@ func (c *Client) ProposalProposalsRoleAssignmentsSet(ctx context.Context, uuid o
 	return c.Client.Do(req)
 }
 
+// ProposalProposalsRunAdministrativeChecks Run the proposal's automatic administrative checks again
+//
+// Run the automatic administrative checks the call configures on a submitted proposal now, replacing their stored results, e.g. after a team member updated their profile. Returns the results to whoever reads them (as administrative-checks does), null to anyone else. For the call's managers; they never change the proposal.
+//
+// Corresponds with POST /api/proposal-proposals/{uuid}/run_administrative_checks/ (the `ProposalProposalsRunAdministrativeChecks` operationId).
+func (c *Client) ProposalProposalsRunAdministrativeChecks(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewProposalProposalsRunAdministrativeChecksRequest(c.Server, uuid)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // ProposalProposalsRunsList performs a GET /api/proposal-proposals/{uuid}/runs/ (the `ProposalProposalsRunsList` operationId) request.
 //
 // The accepted proposal's extension requests and final report, oldest first. For whoever reads its award; the applicant team reads what was granted once it is decided.
@@ -230339,6 +231016,36 @@ func (c *Client) ProposalProtectedCallsCreate(ctx context.Context, body Proposal
 // Takes a body of the `application/x-www-form-urlencoded` content type.
 func (c *Client) ProposalProtectedCallsCreateWithFormdataBody(ctx context.Context, body ProposalProtectedCallsCreateFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewProposalProtectedCallsCreateRequestWithFormdataBody(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ProposalProtectedCallsAdministrativeCheckCatalogList performs a GET /api/proposal-protected-calls/administrative_check_catalog/ (the `ProposalProtectedCallsAdministrativeCheckCatalogList` operationId) request.
+//
+// List the automatic administrative checks a call may run (administrative_checks): their keys, what each checks and the parameters it takes. They inform the administrative check and never refuse a submission. For the call configuration UI.
+func (c *Client) ProposalProtectedCallsAdministrativeCheckCatalogList(ctx context.Context, params *ProposalProtectedCallsAdministrativeCheckCatalogListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewProposalProtectedCallsAdministrativeCheckCatalogListRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ProposalProtectedCallsAdministrativeCheckCatalogCount performs a HEAD /api/proposal-protected-calls/administrative_check_catalog/ (the `ProposalProtectedCallsAdministrativeCheckCatalogCount` operationId) request.
+//
+// Get number of items in the collection matching the request parameters.
+func (c *Client) ProposalProtectedCallsAdministrativeCheckCatalogCount(ctx context.Context, params *ProposalProtectedCallsAdministrativeCheckCatalogCountParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewProposalProtectedCallsAdministrativeCheckCatalogCountRequest(c.Server, params)
 	if err != nil {
 		return nil, err
 	}
@@ -454877,6 +455584,343 @@ func NewProposalProposalsAddUserRequestWithBody(server string, uuid openapi_type
 	return req, nil
 }
 
+// NewProposalProposalsAdministrativeChecksListRequest constructs an http.Request for the ProposalProposalsAdministrativeChecksList method
+func NewProposalProposalsAdministrativeChecksListRequest(server string, uuid openapi_types.UUID, params *ProposalProposalsAdministrativeChecksListParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/proposal-proposals/%s/administrative_checks/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.AsRole != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "as_role", *params.AsRole, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.CallUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "call_uuid", *params.CallUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ChangesRequested != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "changes_requested", *params.ChangesRequested, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.CreatedByUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "created_by_uuid", *params.CreatedByUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.FinalReportOverdue != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "final_report_overdue", *params.FinalReportOverdue, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Involved != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "involved", *params.Involved, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.MyProposals != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "my_proposals", *params.MyProposals, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Name != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "name", *params.Name, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.O != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", false, "o", *params.O, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.OrganizationUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "organization_uuid", *params.OrganizationUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Page != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page", *params.Page, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PageSize != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page_size", *params.PageSize, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PanelUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "panel_uuid", *params.PanelUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PostAwardStatus != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "post_award_status", *params.PostAwardStatus, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Query != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "query", *params.Query, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Round != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "round", *params.Round, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.RoundUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "round_uuid", *params.RoundUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.RunPhase != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "run_phase", *params.RunPhase, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.RunState != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "run_state", *params.RunState, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ScienceDomainUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "science_domain_uuid", *params.ScienceDomainUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ScienceSubDomainUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "science_sub_domain_uuid", *params.ScienceSubDomainUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Slug != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "slug", *params.Slug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.State != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "state", *params.State, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.WorkflowStep != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", false, "workflow_step", *params.WorkflowStep, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewProposalProposalsAdvanceWorkflowStepRequest constructs an http.Request for the ProposalProposalsAdvanceWorkflowStep method
 func NewProposalProposalsAdvanceWorkflowStepRequest(server string, uuid openapi_types.UUID) (*http.Request, error) {
 	var err error
@@ -459537,6 +460581,40 @@ func NewProposalProposalsRoleAssignmentsSetRequestWithBody(server string, uuid o
 	return req, nil
 }
 
+// NewProposalProposalsRunAdministrativeChecksRequest constructs an http.Request for the ProposalProposalsRunAdministrativeChecks method
+func NewProposalProposalsRunAdministrativeChecksRequest(server string, uuid openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/proposal-proposals/%s/run_administrative_checks/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewProposalProposalsRunsListRequest constructs an http.Request for the ProposalProposalsRunsList method
 func NewProposalProposalsRunsListRequest(server string, uuid openapi_types.UUID, params *ProposalProposalsRunsListParams) (*http.Request, error) {
 	var err error
@@ -462639,6 +463717,426 @@ func NewProposalProtectedCallsCreateRequestWithBody(server string, contentType s
 	}
 
 	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewProposalProtectedCallsAdministrativeCheckCatalogListRequest constructs an http.Request for the ProposalProtectedCallsAdministrativeCheckCatalogList method
+func NewProposalProtectedCallsAdministrativeCheckCatalogListRequest(server string, params *ProposalProtectedCallsAdministrativeCheckCatalogListParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/proposal-protected-calls/administrative_check_catalog/")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Customer != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "customer", *params.Customer, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uri"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.CustomerKeyword != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "customer_keyword", *params.CustomerKeyword, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.CustomerUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "customer_uuid", *params.CustomerUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.HasActiveRound != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "has_active_round", *params.HasActiveRound, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Name != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "name", *params.Name, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.O != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", false, "o", *params.O, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.OfferingUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "offering_uuid", *params.OfferingUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.OfferingsProviderUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "offerings_provider_uuid", *params.OfferingsProviderUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.OpenForOfferingUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "open_for_offering_uuid", *params.OpenForOfferingUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Page != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page", *params.Page, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PageSize != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page_size", *params.PageSize, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Query != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "query", *params.Query, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Slug != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "slug", *params.Slug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.State != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "state", *params.State, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewProposalProtectedCallsAdministrativeCheckCatalogCountRequest constructs an http.Request for the ProposalProtectedCallsAdministrativeCheckCatalogCount method
+func NewProposalProtectedCallsAdministrativeCheckCatalogCountRequest(server string, params *ProposalProtectedCallsAdministrativeCheckCatalogCountParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/proposal-protected-calls/administrative_check_catalog/")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Customer != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "customer", *params.Customer, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uri"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.CustomerKeyword != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "customer_keyword", *params.CustomerKeyword, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.CustomerUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "customer_uuid", *params.CustomerUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.HasActiveRound != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "has_active_round", *params.HasActiveRound, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Name != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "name", *params.Name, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.O != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", false, "o", *params.O, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.OfferingUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "offering_uuid", *params.OfferingUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.OfferingsProviderUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "offerings_provider_uuid", *params.OfferingsProviderUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.OpenForOfferingUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "open_for_offering_uuid", *params.OpenForOfferingUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Page != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page", *params.Page, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PageSize != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page_size", *params.PageSize, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Query != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "query", *params.Query, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Slug != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "slug", *params.Slug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.State != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "state", *params.State, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodHead, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
 
 	return req, nil
 }
@@ -548922,6 +550420,15 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /api/proposal-proposals/{uuid}/add_user/ (the `ProposalProposalsAddUser` operationId).
 	ProposalProposalsAddUserWithResponse(ctx context.Context, uuid openapi_types.UUID, body ProposalProposalsAddUserJSONRequestBody, reqEditors ...RequestEditorFn) (*ProposalProposalsAddUserResponse, error)
 
+	// ProposalProposalsAdministrativeChecksListWithResponse Results of the proposal's automatic administrative checks
+	//
+	// The latest result of each automatic administrative check the call runs (Call.administrative_checks): pass, warning or fail, with a detail and what it was worked out from. They inform the administrative check and decide nothing. For those who configure the proposal's call, staff and support; not for its applicant team.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/proposal-proposals/{uuid}/administrative_checks/ (the `ProposalProposalsAdministrativeChecksList` operationId).
+	ProposalProposalsAdministrativeChecksListWithResponse(ctx context.Context, uuid openapi_types.UUID, params *ProposalProposalsAdministrativeChecksListParams, reqEditors ...RequestEditorFn) (*ProposalProposalsAdministrativeChecksListResponse, error)
+
 	// ProposalProposalsAdvanceWorkflowStepWithResponse performs a POST /api/proposal-proposals/{uuid}/advance_workflow_step/ (the `ProposalProposalsAdvanceWorkflowStep` operationId) request.
 	//
 	// Manually advance a workflow that is awaiting call-manager confirmation.
@@ -549534,6 +551041,15 @@ type ClientWithResponsesInterface interface {
 	// Assign an evaluator role on the proposal. Call managers at any time, the completer of an assignment step for the role while it runs -- who may make someone the lead only while the role has none, or when they are its lead handing it over. Refused for an ineligible user, a recorded conflict of interest, a member of the applicant team, or one holder too many.
 	ProposalProposalsRoleAssignmentsSetWithResponse(ctx context.Context, uuid openapi_types.UUID, body ProposalProposalsRoleAssignmentsSetJSONRequestBody, reqEditors ...RequestEditorFn) (*ProposalProposalsRoleAssignmentsSetResponse, error)
 
+	// ProposalProposalsRunAdministrativeChecksWithResponse Run the proposal's automatic administrative checks again
+	//
+	// Run the automatic administrative checks the call configures on a submitted proposal now, replacing their stored results, e.g. after a team member updated their profile. Returns the results to whoever reads them (as administrative-checks does), null to anyone else. For the call's managers; they never change the proposal.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/proposal-proposals/{uuid}/run_administrative_checks/ (the `ProposalProposalsRunAdministrativeChecks` operationId).
+	ProposalProposalsRunAdministrativeChecksWithResponse(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*ProposalProposalsRunAdministrativeChecksResponse, error)
+
 	// ProposalProposalsRunsListWithResponse performs a GET /api/proposal-proposals/{uuid}/runs/ (the `ProposalProposalsRunsList` operationId) request.
 	//
 	// The accepted proposal's extension requests and final report, oldest first. For whoever reads its award; the applicant team reads what was granted once it is decided.
@@ -549835,6 +551351,20 @@ type ClientWithResponsesInterface interface {
 	// ProposalProtectedCallsCreateWithFormdataBodyWithResponse performs a POST /api/proposal-protected-calls/ (the `ProposalProtectedCallsCreate` operationId) request.
 	// Takes a body of the `application/x-www-form-urlencoded` content type, and returns a wrapper object for the known response body format(s).
 	ProposalProtectedCallsCreateWithFormdataBodyWithResponse(ctx context.Context, body ProposalProtectedCallsCreateFormdataRequestBody, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsCreateResponse, error)
+
+	// ProposalProtectedCallsAdministrativeCheckCatalogListWithResponse performs a GET /api/proposal-protected-calls/administrative_check_catalog/ (the `ProposalProtectedCallsAdministrativeCheckCatalogList` operationId) request.
+	//
+	// List the automatic administrative checks a call may run (administrative_checks): their keys, what each checks and the parameters it takes. They inform the administrative check and never refuse a submission. For the call configuration UI.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	ProposalProtectedCallsAdministrativeCheckCatalogListWithResponse(ctx context.Context, params *ProposalProtectedCallsAdministrativeCheckCatalogListParams, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsAdministrativeCheckCatalogListResponse, error)
+
+	// ProposalProtectedCallsAdministrativeCheckCatalogCountWithResponse performs a HEAD /api/proposal-protected-calls/administrative_check_catalog/ (the `ProposalProtectedCallsAdministrativeCheckCatalogCount` operationId) request.
+	//
+	// Get number of items in the collection matching the request parameters.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	ProposalProtectedCallsAdministrativeCheckCatalogCountWithResponse(ctx context.Context, params *ProposalProtectedCallsAdministrativeCheckCatalogCountParams, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsAdministrativeCheckCatalogCountResponse, error)
 
 	// ProposalProtectedCallsAvailableComplianceChecklistsListWithResponse performs a GET /api/proposal-protected-calls/available_compliance_checklists/ (the `ProposalProtectedCallsAvailableComplianceChecklistsList` operationId) request.
 	//
@@ -661844,6 +663374,54 @@ func (r ProposalProposalsAddUserResponse) ContentType() string {
 	return ""
 }
 
+// ProposalProposalsAdministrativeChecksListResponse200Headers the declared response headers of an HTTP 200 response for ProposalProposalsAdministrativeChecksList
+type ProposalProposalsAdministrativeChecksListResponse200Headers struct {
+	XResultCount *int
+}
+
+type ProposalProposalsAdministrativeChecksListResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *[]ProposalAdministrativeCheckResult
+	// Headers200 the parsed response headers for an HTTP 200 response
+	Headers200 *ProposalProposalsAdministrativeChecksListResponse200Headers
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ProposalProposalsAdministrativeChecksListResponse) GetJSON200() *[]ProposalAdministrativeCheckResult {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r ProposalProposalsAdministrativeChecksListResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ProposalProposalsAdministrativeChecksListResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ProposalProposalsAdministrativeChecksListResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ProposalProposalsAdministrativeChecksListResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type ProposalProposalsAdvanceWorkflowStepResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -664335,6 +665913,47 @@ func (r ProposalProposalsRoleAssignmentsSetResponse) ContentType() string {
 	return ""
 }
 
+type ProposalProposalsRunAdministrativeChecksResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *RunAdministrativeChecksResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ProposalProposalsRunAdministrativeChecksResponse) GetJSON200() *RunAdministrativeChecksResponse {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r ProposalProposalsRunAdministrativeChecksResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ProposalProposalsRunAdministrativeChecksResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ProposalProposalsRunAdministrativeChecksResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ProposalProposalsRunAdministrativeChecksResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 // ProposalProposalsRunsListResponse200Headers the declared response headers of an HTTP 200 response for ProposalProposalsRunsList
 type ProposalProposalsRunsListResponse200Headers struct {
 	XResultCount *int
@@ -665588,6 +667207,88 @@ func (r ProposalProtectedCallsCreateResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r ProposalProtectedCallsCreateResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+// ProposalProtectedCallsAdministrativeCheckCatalogListResponse200Headers the declared response headers of an HTTP 200 response for ProposalProtectedCallsAdministrativeCheckCatalogList
+type ProposalProtectedCallsAdministrativeCheckCatalogListResponse200Headers struct {
+	XResultCount *int
+}
+
+type ProposalProtectedCallsAdministrativeCheckCatalogListResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *[]AdministrativeCheckCatalog
+	// Headers200 the parsed response headers for an HTTP 200 response
+	Headers200 *ProposalProtectedCallsAdministrativeCheckCatalogListResponse200Headers
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ProposalProtectedCallsAdministrativeCheckCatalogListResponse) GetJSON200() *[]AdministrativeCheckCatalog {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r ProposalProtectedCallsAdministrativeCheckCatalogListResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ProposalProtectedCallsAdministrativeCheckCatalogListResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ProposalProtectedCallsAdministrativeCheckCatalogListResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ProposalProtectedCallsAdministrativeCheckCatalogListResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ProposalProtectedCallsAdministrativeCheckCatalogCountResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// GetBody returns the raw response body bytes
+func (r ProposalProtectedCallsAdministrativeCheckCatalogCountResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ProposalProtectedCallsAdministrativeCheckCatalogCountResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ProposalProtectedCallsAdministrativeCheckCatalogCountResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ProposalProtectedCallsAdministrativeCheckCatalogCountResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -745665,6 +747366,21 @@ func (c *ClientWithResponses) ProposalProposalsAddUserWithResponse(ctx context.C
 	return ParseProposalProposalsAddUserResponse(rsp)
 }
 
+// ProposalProposalsAdministrativeChecksListWithResponse Results of the proposal's automatic administrative checks
+//
+// The latest result of each automatic administrative check the call runs (Call.administrative_checks): pass, warning or fail, with a detail and what it was worked out from. They inform the administrative check and decide nothing. For those who configure the proposal's call, staff and support; not for its applicant team.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/proposal-proposals/{uuid}/administrative_checks/ (the `ProposalProposalsAdministrativeChecksList` operationId).
+func (c *ClientWithResponses) ProposalProposalsAdministrativeChecksListWithResponse(ctx context.Context, uuid openapi_types.UUID, params *ProposalProposalsAdministrativeChecksListParams, reqEditors ...RequestEditorFn) (*ProposalProposalsAdministrativeChecksListResponse, error) {
+	rsp, err := c.ProposalProposalsAdministrativeChecksList(ctx, uuid, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseProposalProposalsAdministrativeChecksListResponse(rsp)
+}
+
 // ProposalProposalsAdvanceWorkflowStepWithResponse performs a POST /api/proposal-proposals/{uuid}/advance_workflow_step/ (the `ProposalProposalsAdvanceWorkflowStep` operationId) request.
 //
 // Manually advance a workflow that is awaiting call-manager confirmation.
@@ -746799,6 +748515,21 @@ func (c *ClientWithResponses) ProposalProposalsRoleAssignmentsSetWithResponse(ct
 	return ParseProposalProposalsRoleAssignmentsSetResponse(rsp)
 }
 
+// ProposalProposalsRunAdministrativeChecksWithResponse Run the proposal's automatic administrative checks again
+//
+// Run the automatic administrative checks the call configures on a submitted proposal now, replacing their stored results, e.g. after a team member updated their profile. Returns the results to whoever reads them (as administrative-checks does), null to anyone else. For the call's managers; they never change the proposal.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/proposal-proposals/{uuid}/run_administrative_checks/ (the `ProposalProposalsRunAdministrativeChecks` operationId).
+func (c *ClientWithResponses) ProposalProposalsRunAdministrativeChecksWithResponse(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*ProposalProposalsRunAdministrativeChecksResponse, error) {
+	rsp, err := c.ProposalProposalsRunAdministrativeChecks(ctx, uuid, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseProposalProposalsRunAdministrativeChecksResponse(rsp)
+}
+
 // ProposalProposalsRunsListWithResponse performs a GET /api/proposal-proposals/{uuid}/runs/ (the `ProposalProposalsRunsList` operationId) request.
 //
 // The accepted proposal's extension requests and final report, oldest first. For whoever reads its award; the applicant team reads what was granted once it is decided.
@@ -747357,6 +749088,32 @@ func (c *ClientWithResponses) ProposalProtectedCallsCreateWithFormdataBodyWithRe
 		return nil, err
 	}
 	return ParseProposalProtectedCallsCreateResponse(rsp)
+}
+
+// ProposalProtectedCallsAdministrativeCheckCatalogListWithResponse performs a GET /api/proposal-protected-calls/administrative_check_catalog/ (the `ProposalProtectedCallsAdministrativeCheckCatalogList` operationId) request.
+//
+// List the automatic administrative checks a call may run (administrative_checks): their keys, what each checks and the parameters it takes. They inform the administrative check and never refuse a submission. For the call configuration UI.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) ProposalProtectedCallsAdministrativeCheckCatalogListWithResponse(ctx context.Context, params *ProposalProtectedCallsAdministrativeCheckCatalogListParams, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsAdministrativeCheckCatalogListResponse, error) {
+	rsp, err := c.ProposalProtectedCallsAdministrativeCheckCatalogList(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseProposalProtectedCallsAdministrativeCheckCatalogListResponse(rsp)
+}
+
+// ProposalProtectedCallsAdministrativeCheckCatalogCountWithResponse performs a HEAD /api/proposal-protected-calls/administrative_check_catalog/ (the `ProposalProtectedCallsAdministrativeCheckCatalogCount` operationId) request.
+//
+// Get number of items in the collection matching the request parameters.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) ProposalProtectedCallsAdministrativeCheckCatalogCountWithResponse(ctx context.Context, params *ProposalProtectedCallsAdministrativeCheckCatalogCountParams, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsAdministrativeCheckCatalogCountResponse, error) {
+	rsp, err := c.ProposalProtectedCallsAdministrativeCheckCatalogCount(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseProposalProtectedCallsAdministrativeCheckCatalogCountResponse(rsp)
 }
 
 // ProposalProtectedCallsAvailableComplianceChecklistsListWithResponse performs a GET /api/proposal-protected-calls/available_compliance_checklists/ (the `ProposalProtectedCallsAvailableComplianceChecklistsList` operationId) request.
@@ -827816,6 +829573,45 @@ func ParseProposalProposalsAddUserResponse(rsp *http.Response) (*ProposalProposa
 	return response, nil
 }
 
+// ParseProposalProposalsAdministrativeChecksListResponse parses an HTTP response from a ProposalProposalsAdministrativeChecksListWithResponse call
+func ParseProposalProposalsAdministrativeChecksListResponse(rsp *http.Response) (*ProposalProposalsAdministrativeChecksListResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ProposalProposalsAdministrativeChecksListResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest []ProposalAdministrativeCheckResult
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 200:
+		var headers ProposalProposalsAdministrativeChecksListResponse200Headers
+		if values := rsp.Header.Values("x-result-count"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "x-result-count", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XResultCount = &value
+		}
+		response.Headers200 = &headers
+	}
+
+	return response, nil
+}
+
 // ParseProposalProposalsAdvanceWorkflowStepResponse parses an HTTP response from a ProposalProposalsAdvanceWorkflowStepWithResponse call
 func ParseProposalProposalsAdvanceWorkflowStepResponse(rsp *http.Response) (*ProposalProposalsAdvanceWorkflowStepResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -829506,6 +831302,32 @@ func ParseProposalProposalsRoleAssignmentsSetResponse(rsp *http.Response) (*Prop
 	return response, nil
 }
 
+// ParseProposalProposalsRunAdministrativeChecksResponse parses an HTTP response from a ProposalProposalsRunAdministrativeChecksWithResponse call
+func ParseProposalProposalsRunAdministrativeChecksResponse(rsp *http.Response) (*ProposalProposalsRunAdministrativeChecksResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ProposalProposalsRunAdministrativeChecksResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest RunAdministrativeChecksResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseProposalProposalsRunsListResponse parses an HTTP response from a ProposalProposalsRunsListWithResponse call
 func ParseProposalProposalsRunsListResponse(rsp *http.Response) (*ProposalProposalsRunsListResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -830352,6 +832174,61 @@ func ParseProposalProtectedCallsCreateResponse(rsp *http.Response) (*ProposalPro
 		}
 		response.JSON201 = &dest
 
+	}
+
+	return response, nil
+}
+
+// ParseProposalProtectedCallsAdministrativeCheckCatalogListResponse parses an HTTP response from a ProposalProtectedCallsAdministrativeCheckCatalogListWithResponse call
+func ParseProposalProtectedCallsAdministrativeCheckCatalogListResponse(rsp *http.Response) (*ProposalProtectedCallsAdministrativeCheckCatalogListResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ProposalProtectedCallsAdministrativeCheckCatalogListResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest []AdministrativeCheckCatalog
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 200:
+		var headers ProposalProtectedCallsAdministrativeCheckCatalogListResponse200Headers
+		if values := rsp.Header.Values("x-result-count"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "x-result-count", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XResultCount = &value
+		}
+		response.Headers200 = &headers
+	}
+
+	return response, nil
+}
+
+// ParseProposalProtectedCallsAdministrativeCheckCatalogCountResponse parses an HTTP response from a ProposalProtectedCallsAdministrativeCheckCatalogCountWithResponse call
+func ParseProposalProtectedCallsAdministrativeCheckCatalogCountResponse(rsp *http.Response) (*ProposalProtectedCallsAdministrativeCheckCatalogCountResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ProposalProtectedCallsAdministrativeCheckCatalogCountResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
 	}
 
 	return response, nil
