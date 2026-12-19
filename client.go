@@ -7921,6 +7921,7 @@ const (
 	EventMetadataResponseEventGroupsFeatureRuleUpdated                               EventMetadataResponseEventGroups = "feature_rule_updated"
 	EventMetadataResponseEventGroupsFeedbackReportCreated                            EventMetadataResponseEventGroups = "feedback_report_created"
 	EventMetadataResponseEventGroupsFeedbackReportDeleted                            EventMetadataResponseEventGroups = "feedback_report_deleted"
+	EventMetadataResponseEventGroupsFeedbackReportsExported                          EventMetadataResponseEventGroups = "feedback_reports_exported"
 	EventMetadataResponseEventGroupsFeedbackSurveyAnswered                           EventMetadataResponseEventGroups = "feedback_survey_answered"
 	EventMetadataResponseEventGroupsFreeipaProfileCreated                            EventMetadataResponseEventGroups = "freeipa_profile_created"
 	EventMetadataResponseEventGroupsFreeipaProfileDeleted                            EventMetadataResponseEventGroups = "freeipa_profile_deleted"
@@ -8550,6 +8551,8 @@ func (e EventMetadataResponseEventGroups) Valid() bool {
 	case EventMetadataResponseEventGroupsFeedbackReportCreated:
 		return true
 	case EventMetadataResponseEventGroupsFeedbackReportDeleted:
+		return true
+	case EventMetadataResponseEventGroupsFeedbackReportsExported:
 		return true
 	case EventMetadataResponseEventGroupsFeedbackSurveyAnswered:
 		return true
@@ -9562,6 +9565,7 @@ const (
 	EventTypesEnumFeatureRuleUpdated                               EventTypesEnum = "feature_rule_updated"
 	EventTypesEnumFeedbackReportCreated                            EventTypesEnum = "feedback_report_created"
 	EventTypesEnumFeedbackReportDeleted                            EventTypesEnum = "feedback_report_deleted"
+	EventTypesEnumFeedbackReportsExported                          EventTypesEnum = "feedback_reports_exported"
 	EventTypesEnumFeedbackSurveyAnswered                           EventTypesEnum = "feedback_survey_answered"
 	EventTypesEnumFreeipaProfileCreated                            EventTypesEnum = "freeipa_profile_created"
 	EventTypesEnumFreeipaProfileDeleted                            EventTypesEnum = "freeipa_profile_deleted"
@@ -10191,6 +10195,8 @@ func (e EventTypesEnum) Valid() bool {
 	case EventTypesEnumFeedbackReportCreated:
 		return true
 	case EventTypesEnumFeedbackReportDeleted:
+		return true
+	case EventTypesEnumFeedbackReportsExported:
 		return true
 	case EventTypesEnumFeedbackSurveyAnswered:
 		return true
@@ -11359,6 +11365,120 @@ func (e FeedbackCollectorOEnum) Valid() bool {
 	case FeedbackCollectorOEnumName:
 		return true
 	case FeedbackCollectorOEnumPriority:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for FeedbackExportAuthorEnum.
+const (
+	FeedbackExportAuthorEnumDrop      FeedbackExportAuthorEnum = "drop"
+	FeedbackExportAuthorEnumPseudonym FeedbackExportAuthorEnum = "pseudonym"
+)
+
+// Valid indicates whether the value is a known member of the FeedbackExportAuthorEnum enum.
+func (e FeedbackExportAuthorEnum) Valid() bool {
+	switch e {
+	case FeedbackExportAuthorEnumDrop:
+		return true
+	case FeedbackExportAuthorEnumPseudonym:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for FeedbackExportCommentEnum.
+const (
+	AsWritten FeedbackExportCommentEnum = "as_written"
+	Scrub     FeedbackExportCommentEnum = "scrub"
+)
+
+// Valid indicates whether the value is a known member of the FeedbackExportCommentEnum enum.
+func (e FeedbackExportCommentEnum) Valid() bool {
+	switch e {
+	case AsWritten:
+		return true
+	case Scrub:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for FeedbackExportOrganizationsEnum.
+const (
+	FeedbackExportOrganizationsEnumDrop      FeedbackExportOrganizationsEnum = "drop"
+	FeedbackExportOrganizationsEnumKeep      FeedbackExportOrganizationsEnum = "keep"
+	FeedbackExportOrganizationsEnumPseudonym FeedbackExportOrganizationsEnum = "pseudonym"
+)
+
+// Valid indicates whether the value is a known member of the FeedbackExportOrganizationsEnum enum.
+func (e FeedbackExportOrganizationsEnum) Valid() bool {
+	switch e {
+	case FeedbackExportOrganizationsEnumDrop:
+		return true
+	case FeedbackExportOrganizationsEnumKeep:
+		return true
+	case FeedbackExportOrganizationsEnumPseudonym:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for FeedbackExportScreenshotsEnum.
+const (
+	FeedbackExportScreenshotsEnumNone      FeedbackExportScreenshotsEnum = "none"
+	FeedbackExportScreenshotsEnumShareable FeedbackExportScreenshotsEnum = "shareable"
+)
+
+// Valid indicates whether the value is a known member of the FeedbackExportScreenshotsEnum enum.
+func (e FeedbackExportScreenshotsEnum) Valid() bool {
+	switch e {
+	case FeedbackExportScreenshotsEnumNone:
+		return true
+	case FeedbackExportScreenshotsEnumShareable:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for FeedbackExportTimestampsEnum.
+const (
+	FeedbackExportTimestampsEnumDate     FeedbackExportTimestampsEnum = "date"
+	FeedbackExportTimestampsEnumDatetime FeedbackExportTimestampsEnum = "datetime"
+)
+
+// Valid indicates whether the value is a known member of the FeedbackExportTimestampsEnum enum.
+func (e FeedbackExportTimestampsEnum) Valid() bool {
+	switch e {
+	case FeedbackExportTimestampsEnumDate:
+		return true
+	case FeedbackExportTimestampsEnumDatetime:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for FeedbackExportTriageFieldEnum.
+const (
+	Assignee          FeedbackExportTriageFieldEnum = "assignee"
+	InternalNote      FeedbackExportTriageFieldEnum = "internal_note"
+	ResolutionMessage FeedbackExportTriageFieldEnum = "resolution_message"
+)
+
+// Valid indicates whether the value is a known member of the FeedbackExportTriageFieldEnum enum.
+func (e FeedbackExportTriageFieldEnum) Valid() bool {
+	switch e {
+	case Assignee:
+		return true
+	case InternalNote:
+		return true
+	case ResolutionMessage:
 		return true
 	default:
 		return false
@@ -27883,6 +28003,7 @@ const (
 	SlurmClusterName          RuleEnum = "slurm_cluster_name"
 	SlurmComponentBillingType RuleEnum = "slurm_component_billing_type"
 	SlurmComponentTres        RuleEnum = "slurm_component_tres"
+	SlurmQosSwap              RuleEnum = "slurm_qos_swap"
 )
 
 // Valid indicates whether the value is a known member of the RuleEnum enum.
@@ -27901,6 +28022,8 @@ func (e RuleEnum) Valid() bool {
 	case SlurmComponentBillingType:
 		return true
 	case SlurmComponentTres:
+		return true
+	case SlurmQosSwap:
 		return true
 	default:
 		return false
@@ -49163,6 +49286,24 @@ type FeedbackDistributionItem struct {
 	Value string `json:"value"`
 }
 
+// FeedbackExportAuthorEnum defines model for FeedbackExportAuthorEnum.
+type FeedbackExportAuthorEnum string
+
+// FeedbackExportCommentEnum defines model for FeedbackExportCommentEnum.
+type FeedbackExportCommentEnum string
+
+// FeedbackExportOrganizationsEnum defines model for FeedbackExportOrganizationsEnum.
+type FeedbackExportOrganizationsEnum string
+
+// FeedbackExportScreenshotsEnum defines model for FeedbackExportScreenshotsEnum.
+type FeedbackExportScreenshotsEnum string
+
+// FeedbackExportTimestampsEnum defines model for FeedbackExportTimestampsEnum.
+type FeedbackExportTimestampsEnum string
+
+// FeedbackExportTriageFieldEnum defines model for FeedbackExportTriageFieldEnum.
+type FeedbackExportTriageFieldEnum string
+
 // FeedbackPrompt defines model for FeedbackPrompt.
 type FeedbackPrompt struct {
 	RequestUuid openapi_types.UUID   `json:"request_uuid"`
@@ -49205,6 +49346,27 @@ type FeedbackReportBulkDeleteRequest struct {
 // FeedbackReportBulkDeleteResult defines model for FeedbackReportBulkDeleteResult.
 type FeedbackReportBulkDeleteResult struct {
 	Count int `json:"count"`
+}
+
+// FeedbackReportExportRequest defines model for FeedbackReportExportRequest.
+type FeedbackReportExportRequest struct {
+	// Author Name each author User 1, User 2 and so on, or leave authors out.
+	Author *FeedbackExportAuthorEnum `json:"author,omitempty"`
+
+	// Comment Replace personal data found in the text, on a best-effort basis.
+	Comment       *FeedbackExportCommentEnum       `json:"comment,omitempty"`
+	Organizations *FeedbackExportOrganizationsEnum `json:"organizations,omitempty"`
+
+	// Screenshots Include the screenshots flagged as shareable, or none.
+	Screenshots   *FeedbackExportScreenshotsEnum `json:"screenshots,omitempty"`
+	SentryEventId *bool                          `json:"sentry_event_id,omitempty"`
+	Timestamps    *FeedbackExportTimestampsEnum  `json:"timestamps,omitempty"`
+
+	// TriageFields Triage fields to add to the state and tags.
+	TriageFields *[]FeedbackExportTriageFieldEnum `json:"triage_fields,omitempty"`
+
+	// Uuids Export only these reports.
+	Uuids *[]openapi_types.UUID `json:"uuids,omitempty"`
 }
 
 // FeedbackReportRequest defines model for FeedbackReportRequest.
@@ -49253,15 +49415,18 @@ type FeedbackReportStaff struct {
 	OrganizationUuids *map[string]interface{} `json:"organization_uuids,omitempty"`
 
 	// ResolutionMessage Shown to the author.
-	ResolutionMessage *string                  `json:"resolution_message,omitempty"`
-	Screenshot        *string                  `json:"screenshot,omitempty"`
-	Sentiment         SentimentEnum            `json:"sentiment"`
-	State             *FeedbackReportStateEnum `json:"state,omitempty"`
-	Tags              *[]string                `json:"tags,omitempty"`
-	UserEmail         *openapi_types.Email     `json:"user_email,omitempty"`
-	UserFullName      *string                  `json:"user_full_name,omitempty"`
-	UserUuid          *openapi_types.UUID      `json:"user_uuid,omitempty"`
-	Uuid              *openapi_types.UUID      `json:"uuid,omitempty"`
+	ResolutionMessage *string `json:"resolution_message,omitempty"`
+	Screenshot        *string `json:"screenshot,omitempty"`
+
+	// ScreenshotShareable Staff looked at the screenshot and found nothing in it that may not leave the deployment.
+	ScreenshotShareable *bool                    `json:"screenshot_shareable,omitempty"`
+	Sentiment           SentimentEnum            `json:"sentiment"`
+	State               *FeedbackReportStateEnum `json:"state,omitempty"`
+	Tags                *[]string                `json:"tags,omitempty"`
+	UserEmail           *openapi_types.Email     `json:"user_email,omitempty"`
+	UserFullName        *string                  `json:"user_full_name,omitempty"`
+	UserUuid            *openapi_types.UUID      `json:"user_uuid,omitempty"`
+	Uuid                *openapi_types.UUID      `json:"uuid,omitempty"`
 }
 
 // FeedbackReportStaffOEnum defines model for FeedbackReportStaffOEnum.
@@ -49289,15 +49454,18 @@ type FeedbackReportTriage struct {
 	OrganizationUuids *map[string]interface{} `json:"organization_uuids,omitempty"`
 
 	// ResolutionMessage Shown to the author.
-	ResolutionMessage *string                  `json:"resolution_message,omitempty"`
-	Screenshot        *string                  `json:"screenshot,omitempty"`
-	Sentiment         *SentimentEnum           `json:"sentiment,omitempty"`
-	State             *FeedbackReportStateEnum `json:"state,omitempty"`
-	Tags              *[]string                `json:"tags,omitempty"`
-	UserEmail         *openapi_types.Email     `json:"user_email,omitempty"`
-	UserFullName      *string                  `json:"user_full_name,omitempty"`
-	UserUuid          *openapi_types.UUID      `json:"user_uuid,omitempty"`
-	Uuid              *openapi_types.UUID      `json:"uuid,omitempty"`
+	ResolutionMessage *string `json:"resolution_message,omitempty"`
+	Screenshot        *string `json:"screenshot,omitempty"`
+
+	// ScreenshotShareable Staff looked at the screenshot and found nothing in it that may not leave the deployment.
+	ScreenshotShareable *bool                    `json:"screenshot_shareable,omitempty"`
+	Sentiment           *SentimentEnum           `json:"sentiment,omitempty"`
+	State               *FeedbackReportStateEnum `json:"state,omitempty"`
+	Tags                *[]string                `json:"tags,omitempty"`
+	UserEmail           *openapi_types.Email     `json:"user_email,omitempty"`
+	UserFullName        *string                  `json:"user_full_name,omitempty"`
+	UserUuid            *openapi_types.UUID      `json:"user_uuid,omitempty"`
+	Uuid                *openapi_types.UUID      `json:"uuid,omitempty"`
 }
 
 // FeedbackRequest defines model for FeedbackRequest.
@@ -64365,9 +64533,12 @@ type PatchedFeedbackReportTriageRequest struct {
 	InternalNote *string             `json:"internal_note,omitempty"`
 
 	// ResolutionMessage Shown to the author.
-	ResolutionMessage *string                  `json:"resolution_message,omitempty"`
-	State             *FeedbackReportStateEnum `json:"state,omitempty"`
-	Tags              *[]string                `json:"tags,omitempty"`
+	ResolutionMessage *string `json:"resolution_message,omitempty"`
+
+	// ScreenshotShareable Staff looked at the screenshot and found nothing in it that may not leave the deployment.
+	ScreenshotShareable *bool                    `json:"screenshot_shareable,omitempty"`
+	State               *FeedbackReportStateEnum `json:"state,omitempty"`
+	Tags                *[]string                `json:"tags,omitempty"`
 }
 
 // PatchedFeedbackSurveyDetailRequest defines model for PatchedFeedbackSurveyDetailRequest.
@@ -69652,7 +69823,10 @@ type ProposalRoleAssignment struct {
 	AssignedByFullName    *string `json:"assigned_by_full_name,omitempty"`
 	AssignedInStepName    *string `json:"assigned_in_step_name,omitempty"`
 	AwaitsCoiConfirmation *bool   `json:"awaits_coi_confirmation,omitempty"`
-	CallName              *string `json:"call_name,omitempty"`
+
+	// AwaitsExpertContract The call requires a signed expert contract and none of the holder's covers the proposal's round: the role gives no access, and the holder cannot confirm having no conflict of interest, until the call's managers record one as signed.
+	AwaitsExpertContract *bool   `json:"awaits_expert_contract,omitempty"`
+	CallName             *string `json:"call_name,omitempty"`
 
 	// CallState The state of the call: an archived call is read-only.
 	CallState               *CallStates         `json:"call_state,omitempty"`
@@ -89231,13 +89405,14 @@ type FeedbackReportsListParams struct {
 	Page *Page `form:"page,omitempty" json:"page,omitempty"`
 
 	// PageSize Number of results to return per page.
-	PageSize  *PageSize                  `form:"page_size,omitempty" json:"page_size,omitempty"`
-	Query     *string                    `form:"query,omitempty" json:"query,omitempty"`
-	RouteName *[]string                  `form:"route_name,omitempty" json:"route_name,omitempty"`
-	Sentiment *[]SentimentEnum           `form:"sentiment,omitempty" json:"sentiment,omitempty"`
-	State     *[]FeedbackReportStateEnum `form:"state,omitempty" json:"state,omitempty"`
-	Tag       *string                    `form:"tag,omitempty" json:"tag,omitempty"`
-	UserUuid  *openapi_types.UUID        `form:"user_uuid,omitempty" json:"user_uuid,omitempty"`
+	PageSize            *PageSize                  `form:"page_size,omitempty" json:"page_size,omitempty"`
+	Query               *string                    `form:"query,omitempty" json:"query,omitempty"`
+	RouteName           *[]string                  `form:"route_name,omitempty" json:"route_name,omitempty"`
+	ScreenshotShareable *bool                      `form:"screenshot_shareable,omitempty" json:"screenshot_shareable,omitempty"`
+	Sentiment           *[]SentimentEnum           `form:"sentiment,omitempty" json:"sentiment,omitempty"`
+	State               *[]FeedbackReportStateEnum `form:"state,omitempty" json:"state,omitempty"`
+	Tag                 *string                    `form:"tag,omitempty" json:"tag,omitempty"`
+	UserUuid            *openapi_types.UUID        `form:"user_uuid,omitempty" json:"user_uuid,omitempty"`
 }
 
 // FeedbackReportsCountParams defines parameters for FeedbackReportsCount.
@@ -89263,13 +89438,41 @@ type FeedbackReportsCountParams struct {
 	Page *Page `form:"page,omitempty" json:"page,omitempty"`
 
 	// PageSize Number of results to return per page.
-	PageSize  *PageSize                  `form:"page_size,omitempty" json:"page_size,omitempty"`
-	Query     *string                    `form:"query,omitempty" json:"query,omitempty"`
-	RouteName *[]string                  `form:"route_name,omitempty" json:"route_name,omitempty"`
-	Sentiment *[]SentimentEnum           `form:"sentiment,omitempty" json:"sentiment,omitempty"`
-	State     *[]FeedbackReportStateEnum `form:"state,omitempty" json:"state,omitempty"`
-	Tag       *string                    `form:"tag,omitempty" json:"tag,omitempty"`
-	UserUuid  *openapi_types.UUID        `form:"user_uuid,omitempty" json:"user_uuid,omitempty"`
+	PageSize            *PageSize                  `form:"page_size,omitempty" json:"page_size,omitempty"`
+	Query               *string                    `form:"query,omitempty" json:"query,omitempty"`
+	RouteName           *[]string                  `form:"route_name,omitempty" json:"route_name,omitempty"`
+	ScreenshotShareable *bool                      `form:"screenshot_shareable,omitempty" json:"screenshot_shareable,omitempty"`
+	Sentiment           *[]SentimentEnum           `form:"sentiment,omitempty" json:"sentiment,omitempty"`
+	State               *[]FeedbackReportStateEnum `form:"state,omitempty" json:"state,omitempty"`
+	Tag                 *string                    `form:"tag,omitempty" json:"tag,omitempty"`
+	UserUuid            *openapi_types.UUID        `form:"user_uuid,omitempty" json:"user_uuid,omitempty"`
+}
+
+// FeedbackReportsExportParams defines parameters for FeedbackReportsExport.
+type FeedbackReportsExportParams struct {
+	AssigneeUuid   *openapi_types.UUID `form:"assignee_uuid,omitempty" json:"assignee_uuid,omitempty"`
+	BackendVersion *[]string           `form:"backend_version,omitempty" json:"backend_version,omitempty"`
+	CollectorUuid  *openapi_types.UUID `form:"collector_uuid,omitempty" json:"collector_uuid,omitempty"`
+	CreatedAfter   *openapi_types.Date `form:"created_after,omitempty" json:"created_after,omitempty"`
+	CreatedBefore  *openapi_types.Date `form:"created_before,omitempty" json:"created_before,omitempty"`
+	CustomerUuid   *openapi_types.UUID `form:"customer_uuid,omitempty" json:"customer_uuid,omitempty"`
+
+	// DuplicateOfUuid Multiple values may be separated by commas.
+	DuplicateOfUuid *[]openapi_types.UUID `form:"duplicate_of_uuid,omitempty" json:"duplicate_of_uuid,omitempty"`
+	FrontendVersion *[]string             `form:"frontend_version,omitempty" json:"frontend_version,omitempty"`
+	HasScreenshot   *bool                 `form:"has_screenshot,omitempty" json:"has_screenshot,omitempty"`
+	MicroApp        *string               `form:"micro_app,omitempty" json:"micro_app,omitempty"`
+
+	// O Ordering
+	//
+	O                   *[]FeedbackReportStaffOEnum `form:"o,omitempty" json:"o,omitempty"`
+	Query               *string                     `form:"query,omitempty" json:"query,omitempty"`
+	RouteName           *[]string                   `form:"route_name,omitempty" json:"route_name,omitempty"`
+	ScreenshotShareable *bool                       `form:"screenshot_shareable,omitempty" json:"screenshot_shareable,omitempty"`
+	Sentiment           *[]SentimentEnum            `form:"sentiment,omitempty" json:"sentiment,omitempty"`
+	State               *[]FeedbackReportStateEnum  `form:"state,omitempty" json:"state,omitempty"`
+	Tag                 *string                     `form:"tag,omitempty" json:"tag,omitempty"`
+	UserUuid            *openapi_types.UUID         `form:"user_uuid,omitempty" json:"user_uuid,omitempty"`
 }
 
 // FeedbackReportsFacetsListParams defines parameters for FeedbackReportsFacetsList.
@@ -89298,13 +89501,14 @@ type FeedbackReportsFacetsListParams struct {
 
 	// O Ordering
 	//
-	O         *[]FeedbackReportStaffOEnum `form:"o,omitempty" json:"o,omitempty"`
-	Query     *string                     `form:"query,omitempty" json:"query,omitempty"`
-	RouteName *[]string                   `form:"route_name,omitempty" json:"route_name,omitempty"`
-	Sentiment *[]SentimentEnum            `form:"sentiment,omitempty" json:"sentiment,omitempty"`
-	State     *[]FeedbackReportStateEnum  `form:"state,omitempty" json:"state,omitempty"`
-	Tag       *string                     `form:"tag,omitempty" json:"tag,omitempty"`
-	UserUuid  *openapi_types.UUID         `form:"user_uuid,omitempty" json:"user_uuid,omitempty"`
+	O                   *[]FeedbackReportStaffOEnum `form:"o,omitempty" json:"o,omitempty"`
+	Query               *string                     `form:"query,omitempty" json:"query,omitempty"`
+	RouteName           *[]string                   `form:"route_name,omitempty" json:"route_name,omitempty"`
+	ScreenshotShareable *bool                       `form:"screenshot_shareable,omitempty" json:"screenshot_shareable,omitempty"`
+	Sentiment           *[]SentimentEnum            `form:"sentiment,omitempty" json:"sentiment,omitempty"`
+	State               *[]FeedbackReportStateEnum  `form:"state,omitempty" json:"state,omitempty"`
+	Tag                 *string                     `form:"tag,omitempty" json:"tag,omitempty"`
+	UserUuid            *openapi_types.UUID         `form:"user_uuid,omitempty" json:"user_uuid,omitempty"`
 }
 
 // FeedbackRequestsListParams defines parameters for FeedbackRequestsList.
@@ -118157,6 +118361,9 @@ type FeedbackReportsCreateMultipartRequestBody = FeedbackReportRequestMultipart
 
 // FeedbackReportsBulkDeleteJSONRequestBody defines body for FeedbackReportsBulkDelete for application/json ContentType.
 type FeedbackReportsBulkDeleteJSONRequestBody = FeedbackReportBulkDeleteRequest
+
+// FeedbackReportsExportJSONRequestBody defines body for FeedbackReportsExport for application/json ContentType.
+type FeedbackReportsExportJSONRequestBody = FeedbackReportExportRequest
 
 // FeedbackReportsPartialUpdateJSONRequestBody defines body for FeedbackReportsPartialUpdate for application/json ContentType.
 type FeedbackReportsPartialUpdateJSONRequestBody = PatchedFeedbackReportTriageRequest
@@ -148171,6 +148378,18 @@ type ClientInterface interface {
 	// Delete every listed report, or none of them if any is unknown.
 	FeedbackReportsBulkDelete(ctx context.Context, body FeedbackReportsBulkDeleteJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// FeedbackReportsExportWithBody performs a POST /api/feedback-reports/export/ (the `FeedbackReportsExport` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Download an anonymised zip of the reports the list filters match, or of the listed ones, to share with vendors. Only screenshots flagged as shareable go into it.
+	FeedbackReportsExportWithBody(ctx context.Context, params *FeedbackReportsExportParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// FeedbackReportsExport performs a POST /api/feedback-reports/export/ (the `FeedbackReportsExport` operationId) request.
+	// Takes a body of the `application/json` content type.
+	//
+	// Download an anonymised zip of the reports the list filters match, or of the listed ones, to share with vendors. Only screenshots flagged as shareable go into it.
+	FeedbackReportsExport(ctx context.Context, params *FeedbackReportsExportParams, body FeedbackReportsExportJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// FeedbackReportsFacetsList Count the values each filter can still take
 	//
 	// Accepts the same filters as the list. Each facet is counted under every filter except its own, so its values are those that still have rows given the other selections and search.
@@ -167939,7 +168158,7 @@ type ClientInterface interface {
 
 	// ProposalRoleAssignmentsConfirmNoConflict performs a POST /api/proposal-role-assignments/{uuid}/confirm_no_conflict/ (the `ProposalRoleAssignmentsConfirmNoConflict` operationId) request.
 	//
-	// Confirm having no conflict of interest with the proposal, as the holder of the role. Required by some calls before the proposal opens to its evaluators; refused while a conflict is on record.
+	// Confirm having no conflict of interest with the proposal, as the holder of the role. Required by some calls before the proposal opens to its evaluators; refused while a conflict is on record, and while the holder waits for the expert contract the call requires.
 	ProposalRoleAssignmentsConfirmNoConflict(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ProposalRoleAssignmentsReportConflictWithBody performs a POST /api/proposal-role-assignments/{uuid}/report_conflict/ (the `ProposalRoleAssignmentsReportConflict` operationId) request,
@@ -184569,6 +184788,38 @@ func (c *Client) FeedbackReportsBulkDeleteWithBody(ctx context.Context, contentT
 // Delete every listed report, or none of them if any is unknown.
 func (c *Client) FeedbackReportsBulkDelete(ctx context.Context, body FeedbackReportsBulkDeleteJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewFeedbackReportsBulkDeleteRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// FeedbackReportsExportWithBody performs a POST /api/feedback-reports/export/ (the `FeedbackReportsExport` operationId) request,
+// with any type of body and a specified content type.
+//
+// Download an anonymised zip of the reports the list filters match, or of the listed ones, to share with vendors. Only screenshots flagged as shareable go into it.
+func (c *Client) FeedbackReportsExportWithBody(ctx context.Context, params *FeedbackReportsExportParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewFeedbackReportsExportRequestWithBody(c.Server, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// FeedbackReportsExport performs a POST /api/feedback-reports/export/ (the `FeedbackReportsExport` operationId) request.
+// Takes a body of the `application/json` content type.
+//
+// Download an anonymised zip of the reports the list filters match, or of the listed ones, to share with vendors. Only screenshots flagged as shareable go into it.
+func (c *Client) FeedbackReportsExport(ctx context.Context, params *FeedbackReportsExportParams, body FeedbackReportsExportJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewFeedbackReportsExportRequest(c.Server, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -235309,7 +235560,7 @@ func (c *Client) ProposalRoleAssignmentsRetrieve(ctx context.Context, uuid opena
 
 // ProposalRoleAssignmentsConfirmNoConflict performs a POST /api/proposal-role-assignments/{uuid}/confirm_no_conflict/ (the `ProposalRoleAssignmentsConfirmNoConflict` operationId) request.
 //
-// Confirm having no conflict of interest with the proposal, as the holder of the role. Required by some calls before the proposal opens to its evaluators; refused while a conflict is on record.
+// Confirm having no conflict of interest with the proposal, as the holder of the role. Required by some calls before the proposal opens to its evaluators; refused while a conflict is on record, and while the holder waits for the expert contract the call requires.
 func (c *Client) ProposalRoleAssignmentsConfirmNoConflict(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewProposalRoleAssignmentsConfirmNoConflictRequest(c.Server, uuid)
 	if err != nil {
@@ -290911,6 +291162,18 @@ func NewFeedbackReportsListRequest(server string, params *FeedbackReportsListPar
 
 		}
 
+		if params.ScreenshotShareable != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "screenshot_shareable", *params.ScreenshotShareable, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.Sentiment != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sentiment", *params.Sentiment, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
@@ -291181,6 +291444,18 @@ func NewFeedbackReportsCountRequest(server string, params *FeedbackReportsCountP
 
 		}
 
+		if params.ScreenshotShareable != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "screenshot_shareable", *params.ScreenshotShareable, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.Sentiment != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sentiment", *params.Sentiment, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
@@ -291322,6 +291597,277 @@ func NewFeedbackReportsBulkDeleteRequestWithBody(server string, contentType stri
 	queryURL, err := serverURL.Parse(operationPath)
 	if err != nil {
 		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewFeedbackReportsExportRequest calls the generic FeedbackReportsExport builder with application/json body
+func NewFeedbackReportsExportRequest(server string, params *FeedbackReportsExportParams, body FeedbackReportsExportJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewFeedbackReportsExportRequestWithBody(server, params, "application/json", bodyReader)
+}
+
+// NewFeedbackReportsExportRequestWithBody constructs an http.Request for the FeedbackReportsExport method, with any body, and a specified content type
+func NewFeedbackReportsExportRequestWithBody(server string, params *FeedbackReportsExportParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/feedback-reports/export/")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.AssigneeUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "assignee_uuid", *params.AssigneeUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.BackendVersion != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "backend_version", *params.BackendVersion, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.CollectorUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "collector_uuid", *params.CollectorUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.CreatedAfter != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "created_after", *params.CreatedAfter, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.CreatedBefore != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "created_before", *params.CreatedBefore, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.CustomerUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "customer_uuid", *params.CustomerUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.DuplicateOfUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", false, "duplicate_of_uuid", *params.DuplicateOfUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.FrontendVersion != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "frontend_version", *params.FrontendVersion, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.HasScreenshot != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "has_screenshot", *params.HasScreenshot, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.MicroApp != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "micro_app", *params.MicroApp, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.O != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", false, "o", *params.O, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Query != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "query", *params.Query, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.RouteName != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "route_name", *params.RouteName, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ScreenshotShareable != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "screenshot_shareable", *params.ScreenshotShareable, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Sentiment != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sentiment", *params.Sentiment, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.State != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "state", *params.State, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Tag != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "tag", *params.Tag, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.UserUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "user_uuid", *params.UserUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
 	}
 
 	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
@@ -291545,6 +292091,18 @@ func NewFeedbackReportsFacetsListRequest(server string, params *FeedbackReportsF
 		if params.RouteName != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "route_name", *params.RouteName, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ScreenshotShareable != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "screenshot_shareable", *params.ScreenshotShareable, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -529691,6 +530249,20 @@ type ClientWithResponsesInterface interface {
 	// Delete every listed report, or none of them if any is unknown.
 	FeedbackReportsBulkDeleteWithResponse(ctx context.Context, body FeedbackReportsBulkDeleteJSONRequestBody, reqEditors ...RequestEditorFn) (*FeedbackReportsBulkDeleteResponse, error)
 
+	// FeedbackReportsExportWithBodyWithResponse performs a POST /api/feedback-reports/export/ (the `FeedbackReportsExport` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Download an anonymised zip of the reports the list filters match, or of the listed ones, to share with vendors. Only screenshots flagged as shareable go into it.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	FeedbackReportsExportWithBodyWithResponse(ctx context.Context, params *FeedbackReportsExportParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*FeedbackReportsExportResponse, error)
+
+	// FeedbackReportsExportWithResponse performs a POST /api/feedback-reports/export/ (the `FeedbackReportsExport` operationId) request.
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Download an anonymised zip of the reports the list filters match, or of the listed ones, to share with vendors. Only screenshots flagged as shareable go into it.
+	FeedbackReportsExportWithResponse(ctx context.Context, params *FeedbackReportsExportParams, body FeedbackReportsExportJSONRequestBody, reqEditors ...RequestEditorFn) (*FeedbackReportsExportResponse, error)
+
 	// FeedbackReportsFacetsListWithResponse Count the values each filter can still take
 	//
 	// Accepts the same filters as the list. Each facet is counted under every filter except its own, so its values are those that still have rows given the other selections and search.
@@ -553211,7 +553783,7 @@ type ClientWithResponsesInterface interface {
 
 	// ProposalRoleAssignmentsConfirmNoConflictWithResponse performs a POST /api/proposal-role-assignments/{uuid}/confirm_no_conflict/ (the `ProposalRoleAssignmentsConfirmNoConflict` operationId) request.
 	//
-	// Confirm having no conflict of interest with the proposal, as the holder of the role. Required by some calls before the proposal opens to its evaluators; refused while a conflict is on record.
+	// Confirm having no conflict of interest with the proposal, as the holder of the role. Required by some calls before the proposal opens to its evaluators; refused while a conflict is on record, and while the holder waits for the expert contract the call requires.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	ProposalRoleAssignmentsConfirmNoConflictWithResponse(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*ProposalRoleAssignmentsConfirmNoConflictResponse, error)
@@ -582692,6 +583264,40 @@ func (r FeedbackReportsBulkDeleteResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r FeedbackReportsBulkDeleteResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type FeedbackReportsExportResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// GetBody returns the raw response body bytes
+func (r FeedbackReportsExportResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r FeedbackReportsExportResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r FeedbackReportsExportResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r FeedbackReportsExportResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -710540,6 +711146,32 @@ func (c *ClientWithResponses) FeedbackReportsBulkDeleteWithResponse(ctx context.
 	return ParseFeedbackReportsBulkDeleteResponse(rsp)
 }
 
+// FeedbackReportsExportWithBodyWithResponse performs a POST /api/feedback-reports/export/ (the `FeedbackReportsExport` operationId) request,
+// with any type of body and a specified content type.
+//
+// Download an anonymised zip of the reports the list filters match, or of the listed ones, to share with vendors. Only screenshots flagged as shareable go into it.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) FeedbackReportsExportWithBodyWithResponse(ctx context.Context, params *FeedbackReportsExportParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*FeedbackReportsExportResponse, error) {
+	rsp, err := c.FeedbackReportsExportWithBody(ctx, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseFeedbackReportsExportResponse(rsp)
+}
+
+// FeedbackReportsExportWithResponse performs a POST /api/feedback-reports/export/ (the `FeedbackReportsExport` operationId) request.
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Download an anonymised zip of the reports the list filters match, or of the listed ones, to share with vendors. Only screenshots flagged as shareable go into it.
+func (c *ClientWithResponses) FeedbackReportsExportWithResponse(ctx context.Context, params *FeedbackReportsExportParams, body FeedbackReportsExportJSONRequestBody, reqEditors ...RequestEditorFn) (*FeedbackReportsExportResponse, error) {
+	rsp, err := c.FeedbackReportsExport(ctx, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseFeedbackReportsExportResponse(rsp)
+}
+
 // FeedbackReportsFacetsListWithResponse Count the values each filter can still take
 //
 // Accepts the same filters as the list. Each facet is counted under every filter except its own, so its values are those that still have rows given the other selections and search.
@@ -752629,7 +753261,7 @@ func (c *ClientWithResponses) ProposalRoleAssignmentsRetrieveWithResponse(ctx co
 
 // ProposalRoleAssignmentsConfirmNoConflictWithResponse performs a POST /api/proposal-role-assignments/{uuid}/confirm_no_conflict/ (the `ProposalRoleAssignmentsConfirmNoConflict` operationId) request.
 //
-// Confirm having no conflict of interest with the proposal, as the holder of the role. Required by some calls before the proposal opens to its evaluators; refused while a conflict is on record.
+// Confirm having no conflict of interest with the proposal, as the holder of the role. Required by some calls before the proposal opens to its evaluators; refused while a conflict is on record, and while the holder waits for the expert contract the call requires.
 //
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) ProposalRoleAssignmentsConfirmNoConflictWithResponse(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*ProposalRoleAssignmentsConfirmNoConflictResponse, error) {
@@ -778202,6 +778834,22 @@ func ParseFeedbackReportsBulkDeleteResponse(rsp *http.Response) (*FeedbackReport
 		}
 		response.JSON200 = &dest
 
+	}
+
+	return response, nil
+}
+
+// ParseFeedbackReportsExportResponse parses an HTTP response from a FeedbackReportsExportWithResponse call
+func ParseFeedbackReportsExportResponse(rsp *http.Response) (*FeedbackReportsExportResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &FeedbackReportsExportResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
 	}
 
 	return response, nil
