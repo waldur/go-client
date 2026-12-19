@@ -526,6 +526,27 @@ func (e AgentConfigurationDriftItemChangeEnum) Valid() bool {
 	}
 }
 
+// Defines values for AgentHealthProblemEnum.
+const (
+	Outdated       AgentHealthProblemEnum = "outdated"
+	Silent         AgentHealthProblemEnum = "silent"
+	UnknownVersion AgentHealthProblemEnum = "unknown_version"
+)
+
+// Valid indicates whether the value is a known member of the AgentHealthProblemEnum enum.
+func (e AgentHealthProblemEnum) Valid() bool {
+	switch e {
+	case Outdated:
+		return true
+	case Silent:
+		return true
+	case UnknownVersion:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for AgentModeEnum.
 const (
 	AgentModeEnumEventProcess   AgentModeEnum = "event_process"
@@ -2185,6 +2206,7 @@ const (
 	BookingResourceFieldEnumCustomerName               BookingResourceFieldEnum = "customer_name"
 	BookingResourceFieldEnumCustomerSlug               BookingResourceFieldEnum = "customer_slug"
 	BookingResourceFieldEnumCustomerUuid               BookingResourceFieldEnum = "customer_uuid"
+	BookingResourceFieldEnumDeliveryProblems           BookingResourceFieldEnum = "delivery_problems"
 	BookingResourceFieldEnumDescription                BookingResourceFieldEnum = "description"
 	BookingResourceFieldEnumDisplayLimits              BookingResourceFieldEnum = "display_limits"
 	BookingResourceFieldEnumDownscaled                 BookingResourceFieldEnum = "downscaled"
@@ -2318,6 +2340,8 @@ func (e BookingResourceFieldEnum) Valid() bool {
 	case BookingResourceFieldEnumCustomerSlug:
 		return true
 	case BookingResourceFieldEnumCustomerUuid:
+		return true
+	case BookingResourceFieldEnumDeliveryProblems:
 		return true
 	case BookingResourceFieldEnumDescription:
 		return true
@@ -6799,6 +6823,24 @@ func (e DeliveryEnum) Valid() bool {
 	case Rmq:
 		return true
 	case Webhook:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for DeliveryProblemEnum.
+const (
+	FlagsNotApplied DeliveryProblemEnum = "flags_not_applied"
+	NeverConfirmed  DeliveryProblemEnum = "never_confirmed"
+)
+
+// Valid indicates whether the value is a known member of the DeliveryProblemEnum enum.
+func (e DeliveryProblemEnum) Valid() bool {
+	switch e {
+	case FlagsNotApplied:
+		return true
+	case NeverConfirmed:
 		return true
 	default:
 		return false
@@ -26734,6 +26776,7 @@ const (
 	ResourceFieldEnumCustomerName               ResourceFieldEnum = "customer_name"
 	ResourceFieldEnumCustomerSlug               ResourceFieldEnum = "customer_slug"
 	ResourceFieldEnumCustomerUuid               ResourceFieldEnum = "customer_uuid"
+	ResourceFieldEnumDeliveryProblems           ResourceFieldEnum = "delivery_problems"
 	ResourceFieldEnumDescription                ResourceFieldEnum = "description"
 	ResourceFieldEnumDisplayLimits              ResourceFieldEnum = "display_limits"
 	ResourceFieldEnumDownscaled                 ResourceFieldEnum = "downscaled"
@@ -26854,6 +26897,8 @@ func (e ResourceFieldEnum) Valid() bool {
 	case ResourceFieldEnumCustomerSlug:
 		return true
 	case ResourceFieldEnumCustomerUuid:
+		return true
+	case ResourceFieldEnumDeliveryProblems:
 		return true
 	case ResourceFieldEnumDescription:
 		return true
@@ -27280,6 +27325,24 @@ func (e ResponsibleRoleEnum) Valid() bool {
 	case ResponsibleRoleEnumProposalRole:
 		return true
 	case ResponsibleRoleEnumReviewer:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ResultNoticeEnum.
+const (
+	ResultNoticeEnumAwardResponse ResultNoticeEnum = "award_response"
+	ResultNoticeEnumDecision      ResultNoticeEnum = "decision"
+)
+
+// Valid indicates whether the value is a known member of the ResultNoticeEnum enum.
+func (e ResultNoticeEnum) Valid() bool {
+	switch e {
+	case ResultNoticeEnumAwardResponse:
+		return true
+	case ResultNoticeEnumDecision:
 		return true
 	default:
 		return false
@@ -27874,6 +27937,36 @@ func (e RolesEnum) Valid() bool {
 	case RolesEnumReporting:
 		return true
 	case RolesEnumUsernameManagement:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for RoundMissingResultNoticeReasonEnum.
+const (
+	RoundMissingResultNoticeReasonEnumDecisionHeld RoundMissingResultNoticeReasonEnum = "decision_held"
+	RoundMissingResultNoticeReasonEnumDisabled     RoundMissingResultNoticeReasonEnum = "disabled"
+	RoundMissingResultNoticeReasonEnumFailed       RoundMissingResultNoticeReasonEnum = "failed"
+	RoundMissingResultNoticeReasonEnumNoRecipient  RoundMissingResultNoticeReasonEnum = "no_recipient"
+	RoundMissingResultNoticeReasonEnumNoRule       RoundMissingResultNoticeReasonEnum = "no_rule"
+	RoundMissingResultNoticeReasonEnumOptedOut     RoundMissingResultNoticeReasonEnum = "opted_out"
+)
+
+// Valid indicates whether the value is a known member of the RoundMissingResultNoticeReasonEnum enum.
+func (e RoundMissingResultNoticeReasonEnum) Valid() bool {
+	switch e {
+	case RoundMissingResultNoticeReasonEnumDecisionHeld:
+		return true
+	case RoundMissingResultNoticeReasonEnumDisabled:
+		return true
+	case RoundMissingResultNoticeReasonEnumFailed:
+		return true
+	case RoundMissingResultNoticeReasonEnumNoRecipient:
+		return true
+	case RoundMissingResultNoticeReasonEnumNoRule:
+		return true
+	case RoundMissingResultNoticeReasonEnumOptedOut:
 		return true
 	default:
 		return false
@@ -34085,6 +34178,18 @@ type AgentEventSubscriptionWithConnection struct {
 	Uuid *openapi_types.UUID `json:"uuid,omitempty"`
 }
 
+// AgentHealth defines model for AgentHealth.
+type AgentHealth struct {
+	LastRun  *time.Time               `json:"last_run"`
+	Name     string                   `json:"name"`
+	Problems []AgentHealthProblemEnum `json:"problems"`
+	Uuid     string                   `json:"uuid"`
+	Version  string                   `json:"version"`
+}
+
+// AgentHealthProblemEnum defines model for AgentHealthProblemEnum.
+type AgentHealthProblemEnum string
+
 // AgentIdentity defines model for AgentIdentity.
 type AgentIdentity struct {
 	Compatibility *AgentCompatibility `json:"compatibility,omitempty"`
@@ -37145,6 +37250,7 @@ type BookingResource struct {
 	CustomerName         *string             `json:"customer_name,omitempty"`
 	CustomerSlug         *string             `json:"customer_slug,omitempty"`
 	CustomerUuid         *openapi_types.UUID `json:"customer_uuid,omitempty"`
+	DeliveryProblems     *[]DeliveryProblem  `json:"delivery_problems,omitempty"`
 	Description          *string             `json:"description,omitempty"`
 
 	// DisplayLimits Resource option values shown as the limits of usage-based components. Display only: not stored in limits, billed or enforced.
@@ -46324,8 +46430,33 @@ type DeleteAttachmentsRequest struct {
 	AttachmentIds []openapi_types.UUID `json:"attachment_ids"`
 }
 
+// DeliveryAffectedResource defines model for DeliveryAffectedResource.
+type DeliveryAffectedResource struct {
+	BackendId    string              `json:"backend_id"`
+	CustomerName string              `json:"customer_name"`
+	CustomerUuid string              `json:"customer_uuid"`
+	LastSync     time.Time           `json:"last_sync"`
+	OfferingName string              `json:"offering_name"`
+	OfferingUuid string              `json:"offering_uuid"`
+	Problem      DeliveryProblemEnum `json:"problem"`
+	ProjectName  string              `json:"project_name"`
+	ProjectUuid  string              `json:"project_uuid"`
+	Reason       string              `json:"reason"`
+	ResourceName string              `json:"resource_name"`
+	ResourceUuid string              `json:"resource_uuid"`
+}
+
 // DeliveryEnum defines model for DeliveryEnum.
 type DeliveryEnum string
+
+// DeliveryProblem defines model for DeliveryProblem.
+type DeliveryProblem struct {
+	Problem *DeliveryProblemEnum `json:"problem,omitempty"`
+	Reason  *string              `json:"reason,omitempty"`
+}
+
+// DeliveryProblemEnum defines model for DeliveryProblemEnum.
+type DeliveryProblemEnum string
 
 // DemoPreset defines model for DemoPreset.
 type DemoPreset struct {
@@ -56952,6 +57083,30 @@ type OfferingDefaultAccessSubnetRow struct {
 	OfferingUuid string `json:"offering_uuid"`
 }
 
+// OfferingDeliveryHealth defines model for OfferingDeliveryHealth.
+type OfferingDeliveryHealth struct {
+	Agents       []AgentHealth `json:"agents"`
+	CustomerName string        `json:"customer_name"`
+
+	// FlagsNotApplied Resources whose reported QoS disagrees with paused or downscaled.
+	FlagsNotApplied int  `json:"flags_not_applied"`
+	HasProblems     bool `json:"has_problems"`
+
+	// NeverConfirmed Resources asked to sync again whose last sync is over a day old.
+	NeverConfirmed int `json:"never_confirmed"`
+
+	// NotVerifiable Paused or downscaled resources whose QoS the offering does not set, so whether it was applied cannot be told.
+	NotVerifiable int    `json:"not_verifiable"`
+	OfferingName  string `json:"offering_name"`
+	OfferingUuid  string `json:"offering_uuid"`
+
+	// TakesResourceMessages Whether a site agent of the offering is on a queue that resource messages reach, so that a pull of one of its resources is heard.
+	TakesResourceMessages bool `json:"takes_resource_messages"`
+
+	// TakesSyncRequests Whether a site agent of the offering receives requests to synchronize all of its resources.
+	TakesSyncRequests bool `json:"takes_sync_requests"`
+}
+
 // OfferingDemand defines model for OfferingDemand.
 type OfferingDemand struct {
 	CallName  string             `json:"call_name"`
@@ -66493,6 +66648,9 @@ type PatchedRequestedOfferingRequest struct {
 
 	// RequestChecklist The form asked on each resource request for this offering, a resource_request checklist; null asks nothing. Set or changed only while no proposal has a request on the offering.
 	RequestChecklist *openapi_types.UUID `json:"request_checklist,omitempty"`
+
+	// Rounds The rounds whose proposals may request the offering, by UUID. Empty: every round of the call, as for an offering added before rounds could be chosen.
+	Rounds *[]openapi_types.UUID `json:"rounds,omitempty"`
 }
 
 // PatchedRequestedResourceRequest defines model for PatchedRequestedResourceRequest.
@@ -74841,6 +74999,9 @@ type RequestedOffering struct {
 	// RequirePurchaseOrder Whether a purchase order must accompany a resource request for this offering before the proposal can be submitted. Defaults to the offering's require_purchase_order_upload, and stays under the call manager's control afterwards.
 	RequirePurchaseOrder *bool `json:"require_purchase_order,omitempty"`
 
+	// Rounds The rounds whose proposals may request the offering, by UUID. Empty: every round of the call, as for an offering added before rounds could be chosen.
+	Rounds *[]openapi_types.UUID `json:"rounds,omitempty"`
+
 	// RulesLocked Whether a submitted proposal requests the offering: its component rules can no longer change.
 	RulesLocked *bool                    `json:"rules_locked,omitempty"`
 	State       *RequestedOfferingStates `json:"state,omitempty"`
@@ -74857,6 +75018,15 @@ type RequestedOfferingRequest struct {
 
 	// RequestChecklist The form asked on each resource request for this offering, a resource_request checklist; null asks nothing. Set or changed only while no proposal has a request on the offering.
 	RequestChecklist *openapi_types.UUID `json:"request_checklist,omitempty"`
+
+	// Rounds The rounds whose proposals may request the offering, by UUID. Empty: every round of the call, as for an offering added before rounds could be chosen.
+	Rounds *[]openapi_types.UUID `json:"rounds,omitempty"`
+}
+
+// RequestedOfferingRoundsRequest defines model for RequestedOfferingRoundsRequest.
+type RequestedOfferingRoundsRequest struct {
+	// Rounds The rounds whose proposals may request the offering, by UUID. Empty: every round of the call, as for an offering added before rounds could be chosen.
+	Rounds []openapi_types.UUID `json:"rounds"`
 }
 
 // RequestedOfferingStates defines model for RequestedOfferingStates.
@@ -75004,6 +75174,7 @@ type Resource struct {
 	CustomerName         *string             `json:"customer_name,omitempty"`
 	CustomerSlug         *string             `json:"customer_slug,omitempty"`
 	CustomerUuid         *openapi_types.UUID `json:"customer_uuid,omitempty"`
+	DeliveryProblems     *[]DeliveryProblem  `json:"delivery_problems,omitempty"`
 	Description          *string             `json:"description,omitempty"`
 
 	// DisplayLimits Resource option values shown as the limits of usage-based components. Display only: not stored in limits, billed or enforced.
@@ -76173,6 +76344,9 @@ type ResourcesLimits struct {
 
 // ResponsibleRoleEnum defines model for ResponsibleRoleEnum.
 type ResponsibleRoleEnum string
+
+// ResultNoticeEnum defines model for ResultNoticeEnum.
+type ResultNoticeEnum string
 
 // RetentionPolicy defines model for RetentionPolicy.
 type RetentionPolicy struct {
@@ -77491,6 +77665,30 @@ type RoundMeetingNoteRequest struct {
 	Title            string                `json:"title"`
 }
 
+// RoundMissingResultNotice defines model for RoundMissingResultNotice.
+type RoundMissingResultNotice struct {
+	// LastAttemptAt When the last copy of the notice was recorded, failed or not sent; null when none was.
+	LastAttemptAt *time.Time `json:"last_attempt_at"`
+
+	// Notice The notice due: decision, the results mail telling the proposal was accepted or rejected (a decision still held is due as one); award_response, the mail asking the applicant to accept or decline the award.
+	Notice        ResultNoticeEnum   `json:"notice"`
+	ProposalName  string             `json:"proposal_name"`
+	ProposalSlug  string             `json:"proposal_slug"`
+	ProposalState ProposalStates     `json:"proposal_state"`
+	ProposalUuid  openapi_types.UUID `json:"proposal_uuid"`
+
+	// Reason Why it was not sent, when known. failed: the mail server could not be reached or refused it; disabled: the notification is switched off on this site; opted_out: the recipient switched it off; no_rule: no notification or rule sends it (the notification is not registered, or the award response step has no enabled rule telling the applicant it started); no_recipient: the applicant has no email address; decision_held: the decision could not be released when the results were published -- publish them again. Null when unknown, as while the mail is still queued.
+	Reason *RoundMissingResultNotice_Reason `json:"reason"`
+}
+
+// RoundMissingResultNotice_Reason Why it was not sent, when known. failed: the mail server could not be reached or refused it; disabled: the notification is switched off on this site; opted_out: the recipient switched it off; no_rule: no notification or rule sends it (the notification is not registered, or the award response step has no enabled rule telling the applicant it started); no_recipient: the applicant has no email address; decision_held: the decision could not be released when the results were published -- publish them again. Null when unknown, as while the mail is still queued.
+type RoundMissingResultNotice_Reason struct {
+	union json.RawMessage
+}
+
+// RoundMissingResultNoticeReasonEnum defines model for RoundMissingResultNoticeReasonEnum.
+type RoundMissingResultNoticeReasonEnum string
+
 // RoundPanelChairsRequest defines model for RoundPanelChairsRequest.
 type RoundPanelChairsRequest struct {
 	PanelChair     *openapi_types.UUID `json:"panel_chair,omitempty"`
@@ -77688,6 +77886,9 @@ type RoundSentMail struct {
 	ProposalName    string              `json:"proposal_name"`
 	ProposalSlug    string              `json:"proposal_slug"`
 	ProposalUuid    openapi_types.UUID  `json:"proposal_uuid"`
+
+	// SeenAt When the recipient read it in the portal: opened it, or marked every notification as read. Null while unread, and for a copy no portal user is shown.
+	SeenAt *time.Time `json:"seen_at,omitempty"`
 
 	// SentAt When it was handed to the mail server, or the send was given up.
 	SentAt time.Time `json:"sent_at"`
@@ -86931,6 +87132,9 @@ type CallRoundsExportSentEmailsParams struct {
 	// ProposalUuid Only the mail of this proposal of the round.
 	ProposalUuid *openapi_types.UUID `form:"proposal_uuid,omitempty" json:"proposal_uuid,omitempty"`
 
+	// Seen Only copies read in the portal (true), or not (false).
+	Seen *bool `form:"seen,omitempty" json:"seen,omitempty"`
+
 	// Status Only copies in these states.
 	Status *[]NotificationDeliveryStatusEnum `form:"status,omitempty" json:"status,omitempty"`
 
@@ -87025,6 +87229,15 @@ type CallRoundsListUsersCountParams struct {
 	Username *string `form:"username,omitempty" json:"username,omitempty"`
 }
 
+// CallRoundsMissingResultNoticesListParams defines parameters for CallRoundsMissingResultNoticesList.
+type CallRoundsMissingResultNoticesListParams struct {
+	// Page A page number within the paginated result set.
+	Page *Page `form:"page,omitempty" json:"page,omitempty"`
+
+	// PageSize Number of results to return per page.
+	PageSize *PageSize `form:"page_size,omitempty" json:"page_size,omitempty"`
+}
+
 // CallRoundsReviewersListParams defines parameters for CallRoundsReviewersList.
 type CallRoundsReviewersListParams struct {
 	// Page A page number within the paginated result set.
@@ -87044,6 +87257,9 @@ type CallRoundsSentEmailsListParams struct {
 
 	// ProposalUuid Only the mail of this proposal of the round.
 	ProposalUuid *openapi_types.UUID `form:"proposal_uuid,omitempty" json:"proposal_uuid,omitempty"`
+
+	// Seen Only copies read in the portal (true), or not (false).
+	Seen *bool `form:"seen,omitempty" json:"seen,omitempty"`
 
 	// Status Only copies in these states.
 	Status *[]NotificationDeliveryStatusEnum `form:"status,omitempty" json:"status,omitempty"`
@@ -102142,6 +102358,27 @@ type MarketplaceServiceProvidersUsernameConflictsListParams struct {
 	PageSize *PageSize `form:"page_size,omitempty" json:"page_size,omitempty"`
 }
 
+// MarketplaceSiteAgentDeliveryHealthListParams defines parameters for MarketplaceSiteAgentDeliveryHealthList.
+type MarketplaceSiteAgentDeliveryHealthListParams struct {
+	// OfferingUuid Only this offering.
+	OfferingUuid *openapi_types.UUID `form:"offering_uuid,omitempty" json:"offering_uuid,omitempty"`
+}
+
+// MarketplaceSiteAgentDeliveryHealthResourcesListParams defines parameters for MarketplaceSiteAgentDeliveryHealthResourcesList.
+type MarketplaceSiteAgentDeliveryHealthResourcesListParams struct {
+	// OfferingUuid Only this offering.
+	OfferingUuid *openapi_types.UUID `form:"offering_uuid,omitempty" json:"offering_uuid,omitempty"`
+
+	// Page A page number within the paginated result set.
+	Page *Page `form:"page,omitempty" json:"page,omitempty"`
+
+	// PageSize Number of results to return per page.
+	PageSize *PageSize `form:"page_size,omitempty" json:"page_size,omitempty"`
+
+	// Problem Only this problem.
+	Problem *DeliveryProblemEnum `form:"problem,omitempty" json:"problem,omitempty"`
+}
+
 // MarketplaceSiteAgentIdentitiesListParams defines parameters for MarketplaceSiteAgentIdentitiesList.
 type MarketplaceSiteAgentIdentitiesListParams struct {
 	// LastRestarted Last restarted after
@@ -112530,6 +112767,9 @@ type ProposalPublicCallsCountParams struct {
 // ProposalPublicCallsRetrieveParams defines parameters for ProposalPublicCallsRetrieve.
 type ProposalPublicCallsRetrieveParams struct {
 	Field *[]PublicCallFieldEnum `form:"field,omitempty" json:"field,omitempty"`
+
+	// RoundUuid Only the offerings and resource templates a proposal of this round may request: those the call limits to no round, and those it offers in this one.
+	RoundUuid *openapi_types.UUID `form:"round_uuid,omitempty" json:"round_uuid,omitempty"`
 }
 
 // ProposalPublicCallsOfferingRequestChecklistRetrieveParams defines parameters for ProposalPublicCallsOfferingRequestChecklistRetrieve.
@@ -120874,6 +121114,9 @@ type ProposalProtectedCallsOfferingsUpdateJSONRequestBody = RequestedOfferingReq
 
 // ProposalProtectedCallsOfferingRequestChecklistJSONRequestBody defines body for ProposalProtectedCallsOfferingRequestChecklist for application/json ContentType.
 type ProposalProtectedCallsOfferingRequestChecklistJSONRequestBody = RequestChecklistRequest
+
+// ProposalProtectedCallsOfferingRoundsJSONRequestBody defines body for ProposalProtectedCallsOfferingRounds for application/json ContentType.
+type ProposalProtectedCallsOfferingRoundsJSONRequestBody = RequestedOfferingRoundsRequest
 
 // ProposalProtectedCallsPanelsSetJSONRequestBody defines body for ProposalProtectedCallsPanelsSet for application/json ContentType.
 type ProposalProtectedCallsPanelsSetJSONRequestBody = CallPanelRequest
@@ -141965,6 +142208,68 @@ func (t *RoleHygieneFinding_ScopeType) UnmarshalJSON(b []byte) error {
 	return err
 }
 
+// AsRoundMissingResultNoticeReasonEnum returns the union data inside the RoundMissingResultNotice_Reason as a RoundMissingResultNoticeReasonEnum
+func (t RoundMissingResultNotice_Reason) AsRoundMissingResultNoticeReasonEnum() (RoundMissingResultNoticeReasonEnum, error) {
+	var body RoundMissingResultNoticeReasonEnum
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromRoundMissingResultNoticeReasonEnum overwrites any union data inside the RoundMissingResultNotice_Reason as the provided RoundMissingResultNoticeReasonEnum
+func (t *RoundMissingResultNotice_Reason) FromRoundMissingResultNoticeReasonEnum(v RoundMissingResultNoticeReasonEnum) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeRoundMissingResultNoticeReasonEnum performs a merge with any union data inside the RoundMissingResultNotice_Reason, using the provided RoundMissingResultNoticeReasonEnum
+func (t *RoundMissingResultNotice_Reason) MergeRoundMissingResultNoticeReasonEnum(v RoundMissingResultNoticeReasonEnum) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsNullEnum returns the union data inside the RoundMissingResultNotice_Reason as a NullEnum
+func (t RoundMissingResultNotice_Reason) AsNullEnum() (NullEnum, error) {
+	var body NullEnum
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromNullEnum overwrites any union data inside the RoundMissingResultNotice_Reason as the provided NullEnum
+func (t *RoundMissingResultNotice_Reason) FromNullEnum(v NullEnum) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeNullEnum performs a merge with any union data inside the RoundMissingResultNotice_Reason, using the provided NullEnum
+func (t *RoundMissingResultNotice_Reason) MergeNullEnum(v NullEnum) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t RoundMissingResultNotice_Reason) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *RoundMissingResultNotice_Reason) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
 // AsCurrentStageEnum returns the union data inside the RoundReportRow_CurrentStage as a CurrentStageEnum
 func (t RoundReportRow_CurrentStage) AsCurrentStageEnum() (CurrentStageEnum, error) {
 	var body CurrentStageEnum
@@ -146002,6 +146307,13 @@ type ClientInterface interface {
 	//
 	// Corresponds with HEAD /api/call-rounds/{uuid}/list_users/ (the `CallRoundsListUsersCount` operationId).
 	CallRoundsListUsersCount(ctx context.Context, uuid openapi_types.UUID, params *CallRoundsListUsersCountParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CallRoundsMissingResultNoticesList The round's proposals with no result notice sent
+	//
+	// The proposals of the round due a result notice that no copy of was sent to the applicant, by name: those whose decision was released -- accepted, rejected, or awarded and asked to accept or decline it -- and those whose decision could not be released when the round published its results. Each with the notice due and why it was not sent, when known. Mail sent before each copy was kept counts as sent where the proposal's timeline logged it. Bounces after the handover are not seen. For the call's managers and those who configure it, staff and support; never a proposal whose applicant team the caller is on.
+	//
+	// Corresponds with GET /api/call-rounds/{uuid}/missing-result-notices/ (the `CallRoundsMissingResultNoticesList` operationId).
+	CallRoundsMissingResultNoticesList(ctx context.Context, uuid openapi_types.UUID, params *CallRoundsMissingResultNoticesListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CallRoundsReviewersList performs a GET /api/call-rounds/{uuid}/reviewers/ (the `CallRoundsReviewersList` operationId) request.
 	//
@@ -158683,6 +158995,20 @@ type ClientInterface interface {
 	// Corresponds with GET /api/marketplace-site-agent-connection-stats/ (the `MarketplaceSiteAgentConnectionStatsRetrieve` operationId).
 	MarketplaceSiteAgentConnectionStatsRetrieve(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// MarketplaceSiteAgentDeliveryHealthList Site agent delivery health per offering
+	//
+	// For each site agent offering: resources whose reported QoS disagrees with their pause or downscale, resources that never confirm the syncs asked of them, paused or downscaled resources that cannot be checked, and its agents with their version and last run. Read from what agents report; nothing is changed. Staff and support only.
+	//
+	// Corresponds with GET /api/marketplace-site-agent-delivery-health/ (the `MarketplaceSiteAgentDeliveryHealthList` operationId).
+	MarketplaceSiteAgentDeliveryHealthList(ctx context.Context, params *MarketplaceSiteAgentDeliveryHealthListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// MarketplaceSiteAgentDeliveryHealthResourcesList Resources a site agent did not carry out a request for
+	//
+	// Resources with a delivery problem, oldest sync first, each with the reason and its dates. Staff and support only.
+	//
+	// Corresponds with GET /api/marketplace-site-agent-delivery-health/resources/ (the `MarketplaceSiteAgentDeliveryHealthResourcesList` operationId).
+	MarketplaceSiteAgentDeliveryHealthResourcesList(ctx context.Context, params *MarketplaceSiteAgentDeliveryHealthResourcesListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// MarketplaceSiteAgentIdentitiesList performs a GET /api/marketplace-site-agent-identities/ (the `MarketplaceSiteAgentIdentitiesList` operationId) request.
 	MarketplaceSiteAgentIdentitiesList(ctx context.Context, params *MarketplaceSiteAgentIdentitiesListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -167284,6 +167610,18 @@ type ClientInterface interface {
 	//
 	// Choose the form asked on each resource request for a call offering, in any state of the offering -- a resource_request checklist, or null to ask nothing. Refused once a proposal has a request on the offering.
 	ProposalProtectedCallsOfferingRequestChecklist(ctx context.Context, uuid string, objUuid string, body ProposalProtectedCallsOfferingRequestChecklistJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ProposalProtectedCallsOfferingRoundsWithBody performs a POST /api/proposal-protected-calls/{uuid}/offerings/{obj_uuid}/rounds/ (the `ProposalProtectedCallsOfferingRounds` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Choose the rounds whose proposals may request a call offering, in any state of the offering; an empty list opens it to every round. Drafts already requesting it in another round are refused on submission.
+	ProposalProtectedCallsOfferingRoundsWithBody(ctx context.Context, uuid string, objUuid string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ProposalProtectedCallsOfferingRounds performs a POST /api/proposal-protected-calls/{uuid}/offerings/{obj_uuid}/rounds/ (the `ProposalProtectedCallsOfferingRounds` operationId) request.
+	// Takes a body of the `application/json` content type.
+	//
+	// Choose the rounds whose proposals may request a call offering, in any state of the offering; an empty list opens it to every round. Drafts already requesting it in another round are refused on submission.
+	ProposalProtectedCallsOfferingRounds(ctx context.Context, uuid string, objUuid string, body ProposalProtectedCallsOfferingRoundsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ProposalProtectedCallsPanelsList performs a GET /api/proposal-protected-calls/{uuid}/panels/ (the `ProposalProtectedCallsPanelsList` operationId) request.
 	//
@@ -178424,6 +178762,23 @@ func (c *Client) CallRoundsListUsersList(ctx context.Context, uuid openapi_types
 // Corresponds with HEAD /api/call-rounds/{uuid}/list_users/ (the `CallRoundsListUsersCount` operationId).
 func (c *Client) CallRoundsListUsersCount(ctx context.Context, uuid openapi_types.UUID, params *CallRoundsListUsersCountParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCallRoundsListUsersCountRequest(c.Server, uuid, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CallRoundsMissingResultNoticesList The round's proposals with no result notice sent
+//
+// The proposals of the round due a result notice that no copy of was sent to the applicant, by name: those whose decision was released -- accepted, rejected, or awarded and asked to accept or decline it -- and those whose decision could not be released when the round published its results. Each with the notice due and why it was not sent, when known. Mail sent before each copy was kept counts as sent where the proposal's timeline logged it. Bounces after the handover are not seen. For the call's managers and those who configure it, staff and support; never a proposal whose applicant team the caller is on.
+//
+// Corresponds with GET /api/call-rounds/{uuid}/missing-result-notices/ (the `CallRoundsMissingResultNoticesList` operationId).
+func (c *Client) CallRoundsMissingResultNoticesList(ctx context.Context, uuid openapi_types.UUID, params *CallRoundsMissingResultNoticesListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCallRoundsMissingResultNoticesListRequest(c.Server, uuid, params)
 	if err != nil {
 		return nil, err
 	}
@@ -210583,6 +210938,40 @@ func (c *Client) MarketplaceSiteAgentConnectionStatsRetrieve(ctx context.Context
 	return c.Client.Do(req)
 }
 
+// MarketplaceSiteAgentDeliveryHealthList Site agent delivery health per offering
+//
+// For each site agent offering: resources whose reported QoS disagrees with their pause or downscale, resources that never confirm the syncs asked of them, paused or downscaled resources that cannot be checked, and its agents with their version and last run. Read from what agents report; nothing is changed. Staff and support only.
+//
+// Corresponds with GET /api/marketplace-site-agent-delivery-health/ (the `MarketplaceSiteAgentDeliveryHealthList` operationId).
+func (c *Client) MarketplaceSiteAgentDeliveryHealthList(ctx context.Context, params *MarketplaceSiteAgentDeliveryHealthListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewMarketplaceSiteAgentDeliveryHealthListRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// MarketplaceSiteAgentDeliveryHealthResourcesList Resources a site agent did not carry out a request for
+//
+// Resources with a delivery problem, oldest sync first, each with the reason and its dates. Staff and support only.
+//
+// Corresponds with GET /api/marketplace-site-agent-delivery-health/resources/ (the `MarketplaceSiteAgentDeliveryHealthResourcesList` operationId).
+func (c *Client) MarketplaceSiteAgentDeliveryHealthResourcesList(ctx context.Context, params *MarketplaceSiteAgentDeliveryHealthResourcesListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewMarketplaceSiteAgentDeliveryHealthResourcesListRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // MarketplaceSiteAgentIdentitiesList performs a GET /api/marketplace-site-agent-identities/ (the `MarketplaceSiteAgentIdentitiesList` operationId) request.
 func (c *Client) MarketplaceSiteAgentIdentitiesList(ctx context.Context, params *MarketplaceSiteAgentIdentitiesListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewMarketplaceSiteAgentIdentitiesListRequest(c.Server, params)
@@ -232957,6 +233346,38 @@ func (c *Client) ProposalProtectedCallsOfferingRequestChecklistWithBody(ctx cont
 // Choose the form asked on each resource request for a call offering, in any state of the offering -- a resource_request checklist, or null to ask nothing. Refused once a proposal has a request on the offering.
 func (c *Client) ProposalProtectedCallsOfferingRequestChecklist(ctx context.Context, uuid string, objUuid string, body ProposalProtectedCallsOfferingRequestChecklistJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewProposalProtectedCallsOfferingRequestChecklistRequest(c.Server, uuid, objUuid, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ProposalProtectedCallsOfferingRoundsWithBody performs a POST /api/proposal-protected-calls/{uuid}/offerings/{obj_uuid}/rounds/ (the `ProposalProtectedCallsOfferingRounds` operationId) request,
+// with any type of body and a specified content type.
+//
+// Choose the rounds whose proposals may request a call offering, in any state of the offering; an empty list opens it to every round. Drafts already requesting it in another round are refused on submission.
+func (c *Client) ProposalProtectedCallsOfferingRoundsWithBody(ctx context.Context, uuid string, objUuid string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewProposalProtectedCallsOfferingRoundsRequestWithBody(c.Server, uuid, objUuid, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ProposalProtectedCallsOfferingRounds performs a POST /api/proposal-protected-calls/{uuid}/offerings/{obj_uuid}/rounds/ (the `ProposalProtectedCallsOfferingRounds` operationId) request.
+// Takes a body of the `application/json` content type.
+//
+// Choose the rounds whose proposals may request a call offering, in any state of the offering; an empty list opens it to every round. Drafts already requesting it in another round are refused on submission.
+func (c *Client) ProposalProtectedCallsOfferingRounds(ctx context.Context, uuid string, objUuid string, body ProposalProtectedCallsOfferingRoundsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewProposalProtectedCallsOfferingRoundsRequest(c.Server, uuid, objUuid, body)
 	if err != nil {
 		return nil, err
 	}
@@ -268854,6 +269275,18 @@ func NewCallRoundsExportSentEmailsRequest(server string, uuid openapi_types.UUID
 
 		}
 
+		if params.Seen != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "seen", *params.Seen, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.Status != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "status", *params.Status, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
@@ -269314,6 +269747,79 @@ func NewCallRoundsListUsersCountRequest(server string, uuid openapi_types.UUID, 
 	return req, nil
 }
 
+// NewCallRoundsMissingResultNoticesListRequest constructs an http.Request for the CallRoundsMissingResultNoticesList method
+func NewCallRoundsMissingResultNoticesListRequest(server string, uuid openapi_types.UUID, params *CallRoundsMissingResultNoticesListParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/call-rounds/%s/missing-result-notices/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Page != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page", *params.Page, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PageSize != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page_size", *params.PageSize, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewCallRoundsReviewersListRequest constructs an http.Request for the CallRoundsReviewersList method
 func NewCallRoundsReviewersListRequest(server string, uuid openapi_types.UUID, params *CallRoundsReviewersListParams) (*http.Request, error) {
 	var err error
@@ -269449,6 +269955,18 @@ func NewCallRoundsSentEmailsListRequest(server string, uuid openapi_types.UUID, 
 		if params.ProposalUuid != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "proposal_uuid", *params.ProposalUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Seen != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "seen", *params.Seen, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -388637,6 +389155,150 @@ func NewMarketplaceSiteAgentConnectionStatsRetrieveRequest(server string) (*http
 	return req, nil
 }
 
+// NewMarketplaceSiteAgentDeliveryHealthListRequest constructs an http.Request for the MarketplaceSiteAgentDeliveryHealthList method
+func NewMarketplaceSiteAgentDeliveryHealthListRequest(server string, params *MarketplaceSiteAgentDeliveryHealthListParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/marketplace-site-agent-delivery-health/")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.OfferingUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "offering_uuid", *params.OfferingUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewMarketplaceSiteAgentDeliveryHealthResourcesListRequest constructs an http.Request for the MarketplaceSiteAgentDeliveryHealthResourcesList method
+func NewMarketplaceSiteAgentDeliveryHealthResourcesListRequest(server string, params *MarketplaceSiteAgentDeliveryHealthResourcesListParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/marketplace-site-agent-delivery-health/resources/")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.OfferingUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "offering_uuid", *params.OfferingUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Page != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page", *params.Page, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PageSize != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page_size", *params.PageSize, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Problem != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "problem", *params.Problem, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewMarketplaceSiteAgentIdentitiesListRequest constructs an http.Request for the MarketplaceSiteAgentIdentitiesList method
 func NewMarketplaceSiteAgentIdentitiesListRequest(server string, params *MarketplaceSiteAgentIdentitiesListParams) (*http.Request, error) {
 	var err error
@@ -470184,6 +470846,60 @@ func NewProposalProtectedCallsOfferingRequestChecklistRequestWithBody(server str
 	return req, nil
 }
 
+// NewProposalProtectedCallsOfferingRoundsRequest calls the generic ProposalProtectedCallsOfferingRounds builder with application/json body
+func NewProposalProtectedCallsOfferingRoundsRequest(server string, uuid string, objUuid string, body ProposalProtectedCallsOfferingRoundsJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewProposalProtectedCallsOfferingRoundsRequestWithBody(server, uuid, objUuid, "application/json", bodyReader)
+}
+
+// NewProposalProtectedCallsOfferingRoundsRequestWithBody constructs an http.Request for the ProposalProtectedCallsOfferingRounds method, with any body, and a specified content type
+func NewProposalProtectedCallsOfferingRoundsRequestWithBody(server string, uuid string, objUuid string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "obj_uuid", objUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/proposal-protected-calls/%s/offerings/%s/rounds/", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewProposalProtectedCallsPanelsListRequest constructs an http.Request for the ProposalProtectedCallsPanelsList method
 func NewProposalProtectedCallsPanelsListRequest(server string, uuid openapi_types.UUID, params *ProposalProtectedCallsPanelsListParams) (*http.Request, error) {
 	var err error
@@ -476342,6 +477058,18 @@ func NewProposalPublicCallsRetrieveRequest(server string, uuid openapi_types.UUI
 		if params.Field != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "field", *params.Field, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.RoundUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "round_uuid", *params.RoundUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -527328,6 +528056,15 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with HEAD /api/call-rounds/{uuid}/list_users/ (the `CallRoundsListUsersCount` operationId).
 	CallRoundsListUsersCountWithResponse(ctx context.Context, uuid openapi_types.UUID, params *CallRoundsListUsersCountParams, reqEditors ...RequestEditorFn) (*CallRoundsListUsersCountResponse, error)
 
+	// CallRoundsMissingResultNoticesListWithResponse The round's proposals with no result notice sent
+	//
+	// The proposals of the round due a result notice that no copy of was sent to the applicant, by name: those whose decision was released -- accepted, rejected, or awarded and asked to accept or decline it -- and those whose decision could not be released when the round published its results. Each with the notice due and why it was not sent, when known. Mail sent before each copy was kept counts as sent where the proposal's timeline logged it. Bounces after the handover are not seen. For the call's managers and those who configure it, staff and support; never a proposal whose applicant team the caller is on.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/call-rounds/{uuid}/missing-result-notices/ (the `CallRoundsMissingResultNoticesList` operationId).
+	CallRoundsMissingResultNoticesListWithResponse(ctx context.Context, uuid openapi_types.UUID, params *CallRoundsMissingResultNoticesListParams, reqEditors ...RequestEditorFn) (*CallRoundsMissingResultNoticesListResponse, error)
+
 	// CallRoundsReviewersListWithResponse performs a GET /api/call-rounds/{uuid}/reviewers/ (the `CallRoundsReviewersList` operationId) request.
 	//
 	// Return list of reviewers for round.
@@ -542292,6 +543029,24 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /api/marketplace-site-agent-connection-stats/ (the `MarketplaceSiteAgentConnectionStatsRetrieve` operationId).
 	MarketplaceSiteAgentConnectionStatsRetrieveWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*MarketplaceSiteAgentConnectionStatsRetrieveResponse, error)
 
+	// MarketplaceSiteAgentDeliveryHealthListWithResponse Site agent delivery health per offering
+	//
+	// For each site agent offering: resources whose reported QoS disagrees with their pause or downscale, resources that never confirm the syncs asked of them, paused or downscaled resources that cannot be checked, and its agents with their version and last run. Read from what agents report; nothing is changed. Staff and support only.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/marketplace-site-agent-delivery-health/ (the `MarketplaceSiteAgentDeliveryHealthList` operationId).
+	MarketplaceSiteAgentDeliveryHealthListWithResponse(ctx context.Context, params *MarketplaceSiteAgentDeliveryHealthListParams, reqEditors ...RequestEditorFn) (*MarketplaceSiteAgentDeliveryHealthListResponse, error)
+
+	// MarketplaceSiteAgentDeliveryHealthResourcesListWithResponse Resources a site agent did not carry out a request for
+	//
+	// Resources with a delivery problem, oldest sync first, each with the reason and its dates. Staff and support only.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/marketplace-site-agent-delivery-health/resources/ (the `MarketplaceSiteAgentDeliveryHealthResourcesList` operationId).
+	MarketplaceSiteAgentDeliveryHealthResourcesListWithResponse(ctx context.Context, params *MarketplaceSiteAgentDeliveryHealthResourcesListParams, reqEditors ...RequestEditorFn) (*MarketplaceSiteAgentDeliveryHealthResourcesListResponse, error)
+
 	// MarketplaceSiteAgentIdentitiesListWithResponse performs a GET /api/marketplace-site-agent-identities/ (the `MarketplaceSiteAgentIdentitiesList` operationId) request.
 	//
 	// Returns a wrapper object for the known response body format(s).
@@ -552665,6 +553420,20 @@ type ClientWithResponsesInterface interface {
 	//
 	// Choose the form asked on each resource request for a call offering, in any state of the offering -- a resource_request checklist, or null to ask nothing. Refused once a proposal has a request on the offering.
 	ProposalProtectedCallsOfferingRequestChecklistWithResponse(ctx context.Context, uuid string, objUuid string, body ProposalProtectedCallsOfferingRequestChecklistJSONRequestBody, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsOfferingRequestChecklistResponse, error)
+
+	// ProposalProtectedCallsOfferingRoundsWithBodyWithResponse performs a POST /api/proposal-protected-calls/{uuid}/offerings/{obj_uuid}/rounds/ (the `ProposalProtectedCallsOfferingRounds` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Choose the rounds whose proposals may request a call offering, in any state of the offering; an empty list opens it to every round. Drafts already requesting it in another round are refused on submission.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	ProposalProtectedCallsOfferingRoundsWithBodyWithResponse(ctx context.Context, uuid string, objUuid string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsOfferingRoundsResponse, error)
+
+	// ProposalProtectedCallsOfferingRoundsWithResponse performs a POST /api/proposal-protected-calls/{uuid}/offerings/{obj_uuid}/rounds/ (the `ProposalProtectedCallsOfferingRounds` operationId) request.
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Choose the rounds whose proposals may request a call offering, in any state of the offering; an empty list opens it to every round. Drafts already requesting it in another round are refused on submission.
+	ProposalProtectedCallsOfferingRoundsWithResponse(ctx context.Context, uuid string, objUuid string, body ProposalProtectedCallsOfferingRoundsJSONRequestBody, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsOfferingRoundsResponse, error)
 
 	// ProposalProtectedCallsPanelsListWithResponse performs a GET /api/proposal-protected-calls/{uuid}/panels/ (the `ProposalProtectedCallsPanelsList` operationId) request.
 	//
@@ -570979,6 +571748,54 @@ func (r CallRoundsListUsersCountResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r CallRoundsListUsersCountResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+// CallRoundsMissingResultNoticesListResponse200Headers the declared response headers of an HTTP 200 response for CallRoundsMissingResultNoticesList
+type CallRoundsMissingResultNoticesListResponse200Headers struct {
+	XResultCount *int
+}
+
+type CallRoundsMissingResultNoticesListResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *[]RoundMissingResultNotice
+	// Headers200 the parsed response headers for an HTTP 200 response
+	Headers200 *CallRoundsMissingResultNoticesListResponse200Headers
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r CallRoundsMissingResultNoticesListResponse) GetJSON200() *[]RoundMissingResultNotice {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r CallRoundsMissingResultNoticesListResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r CallRoundsMissingResultNoticesListResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CallRoundsMissingResultNoticesListResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CallRoundsMissingResultNoticesListResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -628494,6 +629311,102 @@ func (r MarketplaceSiteAgentConnectionStatsRetrieveResponse) ContentType() strin
 	return ""
 }
 
+// MarketplaceSiteAgentDeliveryHealthListResponse200Headers the declared response headers of an HTTP 200 response for MarketplaceSiteAgentDeliveryHealthList
+type MarketplaceSiteAgentDeliveryHealthListResponse200Headers struct {
+	XResultCount *int
+}
+
+type MarketplaceSiteAgentDeliveryHealthListResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *[]OfferingDeliveryHealth
+	// Headers200 the parsed response headers for an HTTP 200 response
+	Headers200 *MarketplaceSiteAgentDeliveryHealthListResponse200Headers
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r MarketplaceSiteAgentDeliveryHealthListResponse) GetJSON200() *[]OfferingDeliveryHealth {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r MarketplaceSiteAgentDeliveryHealthListResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r MarketplaceSiteAgentDeliveryHealthListResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r MarketplaceSiteAgentDeliveryHealthListResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r MarketplaceSiteAgentDeliveryHealthListResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+// MarketplaceSiteAgentDeliveryHealthResourcesListResponse200Headers the declared response headers of an HTTP 200 response for MarketplaceSiteAgentDeliveryHealthResourcesList
+type MarketplaceSiteAgentDeliveryHealthResourcesListResponse200Headers struct {
+	XResultCount *int
+}
+
+type MarketplaceSiteAgentDeliveryHealthResourcesListResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *[]DeliveryAffectedResource
+	// Headers200 the parsed response headers for an HTTP 200 response
+	Headers200 *MarketplaceSiteAgentDeliveryHealthResourcesListResponse200Headers
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r MarketplaceSiteAgentDeliveryHealthResourcesListResponse) GetJSON200() *[]DeliveryAffectedResource {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r MarketplaceSiteAgentDeliveryHealthResourcesListResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r MarketplaceSiteAgentDeliveryHealthResourcesListResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r MarketplaceSiteAgentDeliveryHealthResourcesListResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r MarketplaceSiteAgentDeliveryHealthResourcesListResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 // MarketplaceSiteAgentIdentitiesListResponse200Headers the declared response headers of an HTTP 200 response for MarketplaceSiteAgentIdentitiesList
 type MarketplaceSiteAgentIdentitiesListResponse200Headers struct {
 	XResultCount *int
@@ -670768,6 +671681,47 @@ func (r ProposalProtectedCallsOfferingRequestChecklistResponse) ContentType() st
 	return ""
 }
 
+type ProposalProtectedCallsOfferingRoundsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *RequestedOffering
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ProposalProtectedCallsOfferingRoundsResponse) GetJSON200() *RequestedOffering {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r ProposalProtectedCallsOfferingRoundsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ProposalProtectedCallsOfferingRoundsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ProposalProtectedCallsOfferingRoundsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ProposalProtectedCallsOfferingRoundsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 // ProposalProtectedCallsPanelsListResponse200Headers the declared response headers of an HTTP 200 response for ProposalProtectedCallsPanelsList
 type ProposalProtectedCallsPanelsListResponse200Headers struct {
 	XResultCount *int
@@ -705827,6 +706781,21 @@ func (c *ClientWithResponses) CallRoundsListUsersCountWithResponse(ctx context.C
 	return ParseCallRoundsListUsersCountResponse(rsp)
 }
 
+// CallRoundsMissingResultNoticesListWithResponse The round's proposals with no result notice sent
+//
+// The proposals of the round due a result notice that no copy of was sent to the applicant, by name: those whose decision was released -- accepted, rejected, or awarded and asked to accept or decline it -- and those whose decision could not be released when the round published its results. Each with the notice due and why it was not sent, when known. Mail sent before each copy was kept counts as sent where the proposal's timeline logged it. Bounces after the handover are not seen. For the call's managers and those who configure it, staff and support; never a proposal whose applicant team the caller is on.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/call-rounds/{uuid}/missing-result-notices/ (the `CallRoundsMissingResultNoticesList` operationId).
+func (c *ClientWithResponses) CallRoundsMissingResultNoticesListWithResponse(ctx context.Context, uuid openapi_types.UUID, params *CallRoundsMissingResultNoticesListParams, reqEditors ...RequestEditorFn) (*CallRoundsMissingResultNoticesListResponse, error) {
+	rsp, err := c.CallRoundsMissingResultNoticesList(ctx, uuid, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCallRoundsMissingResultNoticesListResponse(rsp)
+}
+
 // CallRoundsReviewersListWithResponse performs a GET /api/call-rounds/{uuid}/reviewers/ (the `CallRoundsReviewersList` operationId) request.
 //
 // Return list of reviewers for round.
@@ -732461,6 +733430,36 @@ func (c *ClientWithResponses) MarketplaceSiteAgentConnectionStatsRetrieveWithRes
 	return ParseMarketplaceSiteAgentConnectionStatsRetrieveResponse(rsp)
 }
 
+// MarketplaceSiteAgentDeliveryHealthListWithResponse Site agent delivery health per offering
+//
+// For each site agent offering: resources whose reported QoS disagrees with their pause or downscale, resources that never confirm the syncs asked of them, paused or downscaled resources that cannot be checked, and its agents with their version and last run. Read from what agents report; nothing is changed. Staff and support only.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/marketplace-site-agent-delivery-health/ (the `MarketplaceSiteAgentDeliveryHealthList` operationId).
+func (c *ClientWithResponses) MarketplaceSiteAgentDeliveryHealthListWithResponse(ctx context.Context, params *MarketplaceSiteAgentDeliveryHealthListParams, reqEditors ...RequestEditorFn) (*MarketplaceSiteAgentDeliveryHealthListResponse, error) {
+	rsp, err := c.MarketplaceSiteAgentDeliveryHealthList(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseMarketplaceSiteAgentDeliveryHealthListResponse(rsp)
+}
+
+// MarketplaceSiteAgentDeliveryHealthResourcesListWithResponse Resources a site agent did not carry out a request for
+//
+// Resources with a delivery problem, oldest sync first, each with the reason and its dates. Staff and support only.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/marketplace-site-agent-delivery-health/resources/ (the `MarketplaceSiteAgentDeliveryHealthResourcesList` operationId).
+func (c *ClientWithResponses) MarketplaceSiteAgentDeliveryHealthResourcesListWithResponse(ctx context.Context, params *MarketplaceSiteAgentDeliveryHealthResourcesListParams, reqEditors ...RequestEditorFn) (*MarketplaceSiteAgentDeliveryHealthResourcesListResponse, error) {
+	rsp, err := c.MarketplaceSiteAgentDeliveryHealthResourcesList(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseMarketplaceSiteAgentDeliveryHealthResourcesListResponse(rsp)
+}
+
 // MarketplaceSiteAgentIdentitiesListWithResponse performs a GET /api/marketplace-site-agent-identities/ (the `MarketplaceSiteAgentIdentitiesList` operationId) request.
 //
 // Returns a wrapper object for the known response body format(s).
@@ -751110,6 +752109,32 @@ func (c *ClientWithResponses) ProposalProtectedCallsOfferingRequestChecklistWith
 		return nil, err
 	}
 	return ParseProposalProtectedCallsOfferingRequestChecklistResponse(rsp)
+}
+
+// ProposalProtectedCallsOfferingRoundsWithBodyWithResponse performs a POST /api/proposal-protected-calls/{uuid}/offerings/{obj_uuid}/rounds/ (the `ProposalProtectedCallsOfferingRounds` operationId) request,
+// with any type of body and a specified content type.
+//
+// Choose the rounds whose proposals may request a call offering, in any state of the offering; an empty list opens it to every round. Drafts already requesting it in another round are refused on submission.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) ProposalProtectedCallsOfferingRoundsWithBodyWithResponse(ctx context.Context, uuid string, objUuid string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsOfferingRoundsResponse, error) {
+	rsp, err := c.ProposalProtectedCallsOfferingRoundsWithBody(ctx, uuid, objUuid, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseProposalProtectedCallsOfferingRoundsResponse(rsp)
+}
+
+// ProposalProtectedCallsOfferingRoundsWithResponse performs a POST /api/proposal-protected-calls/{uuid}/offerings/{obj_uuid}/rounds/ (the `ProposalProtectedCallsOfferingRounds` operationId) request.
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Choose the rounds whose proposals may request a call offering, in any state of the offering; an empty list opens it to every round. Drafts already requesting it in another round are refused on submission.
+func (c *ClientWithResponses) ProposalProtectedCallsOfferingRoundsWithResponse(ctx context.Context, uuid string, objUuid string, body ProposalProtectedCallsOfferingRoundsJSONRequestBody, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsOfferingRoundsResponse, error) {
+	rsp, err := c.ProposalProtectedCallsOfferingRounds(ctx, uuid, objUuid, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseProposalProtectedCallsOfferingRoundsResponse(rsp)
 }
 
 // ProposalProtectedCallsPanelsListWithResponse performs a GET /api/proposal-protected-calls/{uuid}/panels/ (the `ProposalProtectedCallsPanelsList` operationId) request.
@@ -771043,6 +772068,45 @@ func ParseCallRoundsListUsersCountResponse(rsp *http.Response) (*CallRoundsListU
 	response := &CallRoundsListUsersCountResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParseCallRoundsMissingResultNoticesListResponse parses an HTTP response from a CallRoundsMissingResultNoticesListWithResponse call
+func ParseCallRoundsMissingResultNoticesListResponse(rsp *http.Response) (*CallRoundsMissingResultNoticesListResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CallRoundsMissingResultNoticesListResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest []RoundMissingResultNotice
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 200:
+		var headers CallRoundsMissingResultNoticesListResponse200Headers
+		if values := rsp.Header.Values("x-result-count"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "x-result-count", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XResultCount = &value
+		}
+		response.Headers200 = &headers
 	}
 
 	return response, nil
@@ -807638,6 +808702,84 @@ func ParseMarketplaceSiteAgentConnectionStatsRetrieveResponse(rsp *http.Response
 	return response, nil
 }
 
+// ParseMarketplaceSiteAgentDeliveryHealthListResponse parses an HTTP response from a MarketplaceSiteAgentDeliveryHealthListWithResponse call
+func ParseMarketplaceSiteAgentDeliveryHealthListResponse(rsp *http.Response) (*MarketplaceSiteAgentDeliveryHealthListResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &MarketplaceSiteAgentDeliveryHealthListResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest []OfferingDeliveryHealth
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 200:
+		var headers MarketplaceSiteAgentDeliveryHealthListResponse200Headers
+		if values := rsp.Header.Values("x-result-count"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "x-result-count", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XResultCount = &value
+		}
+		response.Headers200 = &headers
+	}
+
+	return response, nil
+}
+
+// ParseMarketplaceSiteAgentDeliveryHealthResourcesListResponse parses an HTTP response from a MarketplaceSiteAgentDeliveryHealthResourcesListWithResponse call
+func ParseMarketplaceSiteAgentDeliveryHealthResourcesListResponse(rsp *http.Response) (*MarketplaceSiteAgentDeliveryHealthResourcesListResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &MarketplaceSiteAgentDeliveryHealthResourcesListResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest []DeliveryAffectedResource
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 200:
+		var headers MarketplaceSiteAgentDeliveryHealthResourcesListResponse200Headers
+		if values := rsp.Header.Values("x-result-count"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "x-result-count", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XResultCount = &value
+		}
+		response.Headers200 = &headers
+	}
+
+	return response, nil
+}
+
 // ParseMarketplaceSiteAgentIdentitiesListResponse parses an HTTP response from a MarketplaceSiteAgentIdentitiesListWithResponse call
 func ParseMarketplaceSiteAgentIdentitiesListResponse(rsp *http.Response) (*MarketplaceSiteAgentIdentitiesListResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -834703,6 +835845,32 @@ func ParseProposalProtectedCallsOfferingRequestChecklistResponse(rsp *http.Respo
 	}
 
 	response := &ProposalProtectedCallsOfferingRequestChecklistResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest RequestedOffering
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseProposalProtectedCallsOfferingRoundsResponse parses an HTTP response from a ProposalProtectedCallsOfferingRoundsWithResponse call
+func ParseProposalProtectedCallsOfferingRoundsResponse(rsp *http.Response) (*ProposalProtectedCallsOfferingRoundsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ProposalProtectedCallsOfferingRoundsResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
 	}
