@@ -102567,7 +102567,7 @@ type MarketplaceSoftwarePackagesListParams struct {
 	//
 	O *[]SoftwarePackageOEnum `form:"o,omitempty" json:"o,omitempty"`
 
-	// OfferingUuid Filter packages available for a specific offering. An offering the caller can neither order nor manage matches no packages.
+	// OfferingUuid Filter packages available for a specific offering. A link to a catalog without CPU target restrictions, or with none set, lists every package of the catalog; a restricted link lists those with a version it allows by CPU family and microarchitecture, and narrows the versions listed. Each link's restriction applies to its own catalog only. An offering the caller can neither order nor manage matches no packages.
 	OfferingUuid *openapi_types.UUID `form:"offering_uuid,omitempty" json:"offering_uuid,omitempty"`
 
 	// Page A page number within the paginated result set.
@@ -102656,7 +102656,7 @@ type MarketplaceSoftwarePackagesCountParams struct {
 	//
 	O *[]SoftwarePackageOEnum `form:"o,omitempty" json:"o,omitempty"`
 
-	// OfferingUuid Filter packages available for a specific offering. An offering the caller can neither order nor manage matches no packages.
+	// OfferingUuid Filter packages available for a specific offering. A link to a catalog without CPU target restrictions, or with none set, lists every package of the catalog; a restricted link lists those with a version it allows by CPU family and microarchitecture, and narrows the versions listed. Each link's restriction applies to its own catalog only. An offering the caller can neither order nor manage matches no packages.
 	OfferingUuid *openapi_types.UUID `form:"offering_uuid,omitempty" json:"offering_uuid,omitempty"`
 
 	// Page A page number within the paginated result set.
@@ -102754,7 +102754,7 @@ type MarketplaceSoftwarePackagesFacetsListParams struct {
 	//
 	O *[]SoftwarePackageOEnum `form:"o,omitempty" json:"o,omitempty"`
 
-	// OfferingUuid Filter packages available for a specific offering. An offering the caller can neither order nor manage matches no packages.
+	// OfferingUuid Filter packages available for a specific offering. A link to a catalog without CPU target restrictions, or with none set, lists every package of the catalog; a restricted link lists those with a version it allows by CPU family and microarchitecture, and narrows the versions listed. Each link's restriction applies to its own catalog only. An offering the caller can neither order nor manage matches no packages.
 	OfferingUuid *openapi_types.UUID `form:"offering_uuid,omitempty" json:"offering_uuid,omitempty"`
 
 	// ParentSoftwareUuid Filter extension packages belonging to a specific parent package
@@ -102866,10 +102866,12 @@ type MarketplaceSoftwareVersionsListParams struct {
 
 	// O Ordering
 	//
-	O            *[]SoftwareVersionOEnum `form:"o,omitempty" json:"o,omitempty"`
-	OfferingUuid *openapi_types.UUID     `form:"offering_uuid,omitempty" json:"offering_uuid,omitempty"`
-	PackageName  *string                 `form:"package_name,omitempty" json:"package_name,omitempty"`
-	PackageUuid  *openapi_types.UUID     `form:"package_uuid,omitempty" json:"package_uuid,omitempty"`
+	O *[]SoftwareVersionOEnum `form:"o,omitempty" json:"o,omitempty"`
+
+	// OfferingUuid Filter versions available for a specific offering: those the offering's link to their catalog allows by CPU family and microarchitecture. A link to a catalog without CPU target restrictions, or with none set, allows every version. An offering the caller can neither order nor manage matches no versions.
+	OfferingUuid *openapi_types.UUID `form:"offering_uuid,omitempty" json:"offering_uuid,omitempty"`
+	PackageName  *string             `form:"package_name,omitempty" json:"package_name,omitempty"`
+	PackageUuid  *openapi_types.UUID `form:"package_uuid,omitempty" json:"package_uuid,omitempty"`
 
 	// Page A page number within the paginated result set.
 	Page *Page `form:"page,omitempty" json:"page,omitempty"`
@@ -102917,10 +102919,12 @@ type MarketplaceSoftwareVersionsCountParams struct {
 
 	// O Ordering
 	//
-	O            *[]SoftwareVersionOEnum `form:"o,omitempty" json:"o,omitempty"`
-	OfferingUuid *openapi_types.UUID     `form:"offering_uuid,omitempty" json:"offering_uuid,omitempty"`
-	PackageName  *string                 `form:"package_name,omitempty" json:"package_name,omitempty"`
-	PackageUuid  *openapi_types.UUID     `form:"package_uuid,omitempty" json:"package_uuid,omitempty"`
+	O *[]SoftwareVersionOEnum `form:"o,omitempty" json:"o,omitempty"`
+
+	// OfferingUuid Filter versions available for a specific offering: those the offering's link to their catalog allows by CPU family and microarchitecture. A link to a catalog without CPU target restrictions, or with none set, allows every version. An offering the caller can neither order nor manage matches no versions.
+	OfferingUuid *openapi_types.UUID `form:"offering_uuid,omitempty" json:"offering_uuid,omitempty"`
+	PackageName  *string             `form:"package_name,omitempty" json:"package_name,omitempty"`
+	PackageUuid  *openapi_types.UUID `form:"package_uuid,omitempty" json:"package_uuid,omitempty"`
 
 	// Page A page number within the paginated result set.
 	Page *Page `form:"page,omitempty" json:"page,omitempty"`
