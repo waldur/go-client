@@ -70398,6 +70398,12 @@ type ProposalRoleCandidate struct {
 	// AvailabilitySetByOffice The call's managers decided the availability, not the expert.
 	AvailabilitySetByOffice bool `json:"availability_set_by_office"`
 
+	// ConflictReason The recorded conflict's evidence, as the call's conflict-of-interest list shows it (evidence_description): why the user cannot be assigned. Null as conflict_type is.
+	ConflictReason *string `json:"conflict_reason"`
+
+	// ConflictType The type of the conflict of interest recorded for the user and the proposal, the latest when several stand. Null without one, and for anyone but staff and those overseeing the call.
+	ConflictType *ProposalRoleCandidate_ConflictType `json:"conflict_type"`
+
 	// Email Shown to staff and those overseeing the call only.
 	Email    *string `json:"email"`
 	FullName string  `json:"full_name"`
@@ -70437,6 +70443,11 @@ type ProposalRoleCandidate struct {
 
 // ProposalRoleCandidate_Availability Whether the expert is available for the proposal's round: as the call's managers decided it, else as the expert answered it. Null without either.
 type ProposalRoleCandidate_Availability struct {
+	union json.RawMessage
+}
+
+// ProposalRoleCandidate_ConflictType The type of the conflict of interest recorded for the user and the proposal, the latest when several stand. Null without one, and for anyone but staff and those overseeing the call.
+type ProposalRoleCandidate_ConflictType struct {
 	union json.RawMessage
 }
 
@@ -139600,6 +139611,68 @@ func (t *ProposalRoleCandidate_Availability) UnmarshalJSON(b []byte) error {
 	return err
 }
 
+// AsCoiTypeEnum returns the union data inside the ProposalRoleCandidate_ConflictType as a CoiTypeEnum
+func (t ProposalRoleCandidate_ConflictType) AsCoiTypeEnum() (CoiTypeEnum, error) {
+	var body CoiTypeEnum
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromCoiTypeEnum overwrites any union data inside the ProposalRoleCandidate_ConflictType as the provided CoiTypeEnum
+func (t *ProposalRoleCandidate_ConflictType) FromCoiTypeEnum(v CoiTypeEnum) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeCoiTypeEnum performs a merge with any union data inside the ProposalRoleCandidate_ConflictType, using the provided CoiTypeEnum
+func (t *ProposalRoleCandidate_ConflictType) MergeCoiTypeEnum(v CoiTypeEnum) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsNullEnum returns the union data inside the ProposalRoleCandidate_ConflictType as a NullEnum
+func (t ProposalRoleCandidate_ConflictType) AsNullEnum() (NullEnum, error) {
+	var body NullEnum
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromNullEnum overwrites any union data inside the ProposalRoleCandidate_ConflictType as the provided NullEnum
+func (t *ProposalRoleCandidate_ConflictType) FromNullEnum(v NullEnum) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeNullEnum performs a merge with any union data inside the ProposalRoleCandidate_ConflictType, using the provided NullEnum
+func (t *ProposalRoleCandidate_ConflictType) MergeNullEnum(v NullEnum) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t ProposalRoleCandidate_ConflictType) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *ProposalRoleCandidate_ConflictType) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
 // AsSkippedReasonEnum returns the union data inside the ProposalWorkflowStepInstance_SkippedReason as a SkippedReasonEnum
 func (t ProposalWorkflowStepInstance_SkippedReason) AsSkippedReasonEnum() (SkippedReasonEnum, error) {
 	var body SkippedReasonEnum
@@ -167772,7 +167845,7 @@ type ClientInterface interface {
 
 	// ProposalProposalsRoleAssignmentCandidatesList performs a GET /api/proposal-proposals/{uuid}/role_assignment_candidates/ (the `ProposalProposalsRoleAssignmentCandidatesList` operationId) request.
 	//
-	// Users who may hold the role on the proposal by its eligibility, at most 50 (10 for a role any user may hold), with whether they can be assigned: a conflict of interest on record or another evaluator role on the proposal rules them out. On a call asking for available experts, a role held through the panel's members lists only the members available for the proposal's round. Each candidate comes with their availability for the round and how many proposals of the round they hold the role on, lead and second apart, against the call's workload limit. The applicant team is left out. Email, and whether a conflict is on record, are shown to staff and those overseeing the call only -- email for a role any user may hold to staff only; anyone else finds a user by email only by their whole address. For whoever may assign the role.
+	// Users who may hold the role on the proposal by its eligibility, at most 50 (10 for a role any user may hold), with whether they can be assigned: a conflict of interest on record or another evaluator role on the proposal rules them out, and to staff and those overseeing the call the conflict's type and evidence come with it (conflict_type, conflict_reason). On a call asking for available experts, a role held through the panel's members lists only the members available for the proposal's round. Each candidate comes with their availability for the round and how many proposals of the round they hold the role on, lead and second apart, against the call's workload limit. The applicant team is left out. Email, and whether a conflict is on record, are shown to staff and those overseeing the call only -- email for a role any user may hold to staff only; anyone else finds a user by email only by their whole address. For whoever may assign the role.
 	ProposalProposalsRoleAssignmentCandidatesList(ctx context.Context, uuid openapi_types.UUID, params *ProposalProposalsRoleAssignmentCandidatesListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ProposalProposalsRoleAssignmentsList performs a GET /api/proposal-proposals/{uuid}/role_assignments/ (the `ProposalProposalsRoleAssignmentsList` operationId) request.
@@ -167783,13 +167856,13 @@ type ClientInterface interface {
 	// ProposalProposalsRoleAssignmentsSetWithBody performs a POST /api/proposal-proposals/{uuid}/role_assignments/ (the `ProposalProposalsRoleAssignmentsSet` operationId) request,
 	// with any type of body and a specified content type.
 	//
-	// Assign an evaluator role on the proposal. Call managers at any time, the completer of an assignment step for the role while it runs -- who may make someone the lead only while the role has none, or when they are its lead handing it over. Refused for an ineligible user, an expert not available for the round where the call asks for it, a recorded conflict of interest, a member of the applicant team, or one holder too many. On a call whose picks wait for approval, a pick by anyone but the call's managers is made proposed (approval_state): it gives no access and tells nobody until a call manager approves it.
+	// Assign an evaluator role on the proposal. Call managers at any time, the completer of an assignment step for the role while it runs -- who may make someone the lead only while the role has none, or when they are its lead handing it over. Refused for an ineligible user, an expert not available for the round where the call asks for it, a recorded conflict of interest, a member of the applicant team, or one holder too many. For a user with a reviewer profile automatic conflict detection runs first: a conflict it finds is recorded as pending and refuses the assignment -- with its type and evidence for those overseeing the call -- until the call team dismisses or waives it. On a call whose picks wait for approval, a pick by anyone but the call's managers is made proposed (approval_state): it gives no access and tells nobody until a call manager approves it.
 	ProposalProposalsRoleAssignmentsSetWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ProposalProposalsRoleAssignmentsSet performs a POST /api/proposal-proposals/{uuid}/role_assignments/ (the `ProposalProposalsRoleAssignmentsSet` operationId) request.
 	// Takes a body of the `application/json` content type.
 	//
-	// Assign an evaluator role on the proposal. Call managers at any time, the completer of an assignment step for the role while it runs -- who may make someone the lead only while the role has none, or when they are its lead handing it over. Refused for an ineligible user, an expert not available for the round where the call asks for it, a recorded conflict of interest, a member of the applicant team, or one holder too many. On a call whose picks wait for approval, a pick by anyone but the call's managers is made proposed (approval_state): it gives no access and tells nobody until a call manager approves it.
+	// Assign an evaluator role on the proposal. Call managers at any time, the completer of an assignment step for the role while it runs -- who may make someone the lead only while the role has none, or when they are its lead handing it over. Refused for an ineligible user, an expert not available for the round where the call asks for it, a recorded conflict of interest, a member of the applicant team, or one holder too many. For a user with a reviewer profile automatic conflict detection runs first: a conflict it finds is recorded as pending and refuses the assignment -- with its type and evidence for those overseeing the call -- until the call team dismisses or waives it. On a call whose picks wait for approval, a pick by anyone but the call's managers is made proposed (approval_state): it gives no access and tells nobody until a call manager approves it.
 	ProposalProposalsRoleAssignmentsSet(ctx context.Context, uuid openapi_types.UUID, body ProposalProposalsRoleAssignmentsSetJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ProposalProposalsRunAdministrativeChecks Run the proposal's automatic administrative checks again
@@ -232122,7 +232195,7 @@ func (c *Client) ProposalProposalsRevokeRoleAssignment(ctx context.Context, uuid
 
 // ProposalProposalsRoleAssignmentCandidatesList performs a GET /api/proposal-proposals/{uuid}/role_assignment_candidates/ (the `ProposalProposalsRoleAssignmentCandidatesList` operationId) request.
 //
-// Users who may hold the role on the proposal by its eligibility, at most 50 (10 for a role any user may hold), with whether they can be assigned: a conflict of interest on record or another evaluator role on the proposal rules them out. On a call asking for available experts, a role held through the panel's members lists only the members available for the proposal's round. Each candidate comes with their availability for the round and how many proposals of the round they hold the role on, lead and second apart, against the call's workload limit. The applicant team is left out. Email, and whether a conflict is on record, are shown to staff and those overseeing the call only -- email for a role any user may hold to staff only; anyone else finds a user by email only by their whole address. For whoever may assign the role.
+// Users who may hold the role on the proposal by its eligibility, at most 50 (10 for a role any user may hold), with whether they can be assigned: a conflict of interest on record or another evaluator role on the proposal rules them out, and to staff and those overseeing the call the conflict's type and evidence come with it (conflict_type, conflict_reason). On a call asking for available experts, a role held through the panel's members lists only the members available for the proposal's round. Each candidate comes with their availability for the round and how many proposals of the round they hold the role on, lead and second apart, against the call's workload limit. The applicant team is left out. Email, and whether a conflict is on record, are shown to staff and those overseeing the call only -- email for a role any user may hold to staff only; anyone else finds a user by email only by their whole address. For whoever may assign the role.
 func (c *Client) ProposalProposalsRoleAssignmentCandidatesList(ctx context.Context, uuid openapi_types.UUID, params *ProposalProposalsRoleAssignmentCandidatesListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewProposalProposalsRoleAssignmentCandidatesListRequest(c.Server, uuid, params)
 	if err != nil {
@@ -232153,7 +232226,7 @@ func (c *Client) ProposalProposalsRoleAssignmentsList(ctx context.Context, uuid 
 // ProposalProposalsRoleAssignmentsSetWithBody performs a POST /api/proposal-proposals/{uuid}/role_assignments/ (the `ProposalProposalsRoleAssignmentsSet` operationId) request,
 // with any type of body and a specified content type.
 //
-// Assign an evaluator role on the proposal. Call managers at any time, the completer of an assignment step for the role while it runs -- who may make someone the lead only while the role has none, or when they are its lead handing it over. Refused for an ineligible user, an expert not available for the round where the call asks for it, a recorded conflict of interest, a member of the applicant team, or one holder too many. On a call whose picks wait for approval, a pick by anyone but the call's managers is made proposed (approval_state): it gives no access and tells nobody until a call manager approves it.
+// Assign an evaluator role on the proposal. Call managers at any time, the completer of an assignment step for the role while it runs -- who may make someone the lead only while the role has none, or when they are its lead handing it over. Refused for an ineligible user, an expert not available for the round where the call asks for it, a recorded conflict of interest, a member of the applicant team, or one holder too many. For a user with a reviewer profile automatic conflict detection runs first: a conflict it finds is recorded as pending and refuses the assignment -- with its type and evidence for those overseeing the call -- until the call team dismisses or waives it. On a call whose picks wait for approval, a pick by anyone but the call's managers is made proposed (approval_state): it gives no access and tells nobody until a call manager approves it.
 func (c *Client) ProposalProposalsRoleAssignmentsSetWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewProposalProposalsRoleAssignmentsSetRequestWithBody(c.Server, uuid, contentType, body)
 	if err != nil {
@@ -232169,7 +232242,7 @@ func (c *Client) ProposalProposalsRoleAssignmentsSetWithBody(ctx context.Context
 // ProposalProposalsRoleAssignmentsSet performs a POST /api/proposal-proposals/{uuid}/role_assignments/ (the `ProposalProposalsRoleAssignmentsSet` operationId) request.
 // Takes a body of the `application/json` content type.
 //
-// Assign an evaluator role on the proposal. Call managers at any time, the completer of an assignment step for the role while it runs -- who may make someone the lead only while the role has none, or when they are its lead handing it over. Refused for an ineligible user, an expert not available for the round where the call asks for it, a recorded conflict of interest, a member of the applicant team, or one holder too many. On a call whose picks wait for approval, a pick by anyone but the call's managers is made proposed (approval_state): it gives no access and tells nobody until a call manager approves it.
+// Assign an evaluator role on the proposal. Call managers at any time, the completer of an assignment step for the role while it runs -- who may make someone the lead only while the role has none, or when they are its lead handing it over. Refused for an ineligible user, an expert not available for the round where the call asks for it, a recorded conflict of interest, a member of the applicant team, or one holder too many. For a user with a reviewer profile automatic conflict detection runs first: a conflict it finds is recorded as pending and refuses the assignment -- with its type and evidence for those overseeing the call -- until the call team dismisses or waives it. On a call whose picks wait for approval, a pick by anyone but the call's managers is made proposed (approval_state): it gives no access and tells nobody until a call manager approves it.
 func (c *Client) ProposalProposalsRoleAssignmentsSet(ctx context.Context, uuid openapi_types.UUID, body ProposalProposalsRoleAssignmentsSetJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewProposalProposalsRoleAssignmentsSetRequest(c.Server, uuid, body)
 	if err != nil {
@@ -554324,7 +554397,7 @@ type ClientWithResponsesInterface interface {
 
 	// ProposalProposalsRoleAssignmentCandidatesListWithResponse performs a GET /api/proposal-proposals/{uuid}/role_assignment_candidates/ (the `ProposalProposalsRoleAssignmentCandidatesList` operationId) request.
 	//
-	// Users who may hold the role on the proposal by its eligibility, at most 50 (10 for a role any user may hold), with whether they can be assigned: a conflict of interest on record or another evaluator role on the proposal rules them out. On a call asking for available experts, a role held through the panel's members lists only the members available for the proposal's round. Each candidate comes with their availability for the round and how many proposals of the round they hold the role on, lead and second apart, against the call's workload limit. The applicant team is left out. Email, and whether a conflict is on record, are shown to staff and those overseeing the call only -- email for a role any user may hold to staff only; anyone else finds a user by email only by their whole address. For whoever may assign the role.
+	// Users who may hold the role on the proposal by its eligibility, at most 50 (10 for a role any user may hold), with whether they can be assigned: a conflict of interest on record or another evaluator role on the proposal rules them out, and to staff and those overseeing the call the conflict's type and evidence come with it (conflict_type, conflict_reason). On a call asking for available experts, a role held through the panel's members lists only the members available for the proposal's round. Each candidate comes with their availability for the round and how many proposals of the round they hold the role on, lead and second apart, against the call's workload limit. The applicant team is left out. Email, and whether a conflict is on record, are shown to staff and those overseeing the call only -- email for a role any user may hold to staff only; anyone else finds a user by email only by their whole address. For whoever may assign the role.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	ProposalProposalsRoleAssignmentCandidatesListWithResponse(ctx context.Context, uuid openapi_types.UUID, params *ProposalProposalsRoleAssignmentCandidatesListParams, reqEditors ...RequestEditorFn) (*ProposalProposalsRoleAssignmentCandidatesListResponse, error)
@@ -554339,7 +554412,7 @@ type ClientWithResponsesInterface interface {
 	// ProposalProposalsRoleAssignmentsSetWithBodyWithResponse performs a POST /api/proposal-proposals/{uuid}/role_assignments/ (the `ProposalProposalsRoleAssignmentsSet` operationId) request,
 	// with any type of body and a specified content type.
 	//
-	// Assign an evaluator role on the proposal. Call managers at any time, the completer of an assignment step for the role while it runs -- who may make someone the lead only while the role has none, or when they are its lead handing it over. Refused for an ineligible user, an expert not available for the round where the call asks for it, a recorded conflict of interest, a member of the applicant team, or one holder too many. On a call whose picks wait for approval, a pick by anyone but the call's managers is made proposed (approval_state): it gives no access and tells nobody until a call manager approves it.
+	// Assign an evaluator role on the proposal. Call managers at any time, the completer of an assignment step for the role while it runs -- who may make someone the lead only while the role has none, or when they are its lead handing it over. Refused for an ineligible user, an expert not available for the round where the call asks for it, a recorded conflict of interest, a member of the applicant team, or one holder too many. For a user with a reviewer profile automatic conflict detection runs first: a conflict it finds is recorded as pending and refuses the assignment -- with its type and evidence for those overseeing the call -- until the call team dismisses or waives it. On a call whose picks wait for approval, a pick by anyone but the call's managers is made proposed (approval_state): it gives no access and tells nobody until a call manager approves it.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	ProposalProposalsRoleAssignmentsSetWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ProposalProposalsRoleAssignmentsSetResponse, error)
@@ -554347,7 +554420,7 @@ type ClientWithResponsesInterface interface {
 	// ProposalProposalsRoleAssignmentsSetWithResponse performs a POST /api/proposal-proposals/{uuid}/role_assignments/ (the `ProposalProposalsRoleAssignmentsSet` operationId) request.
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
-	// Assign an evaluator role on the proposal. Call managers at any time, the completer of an assignment step for the role while it runs -- who may make someone the lead only while the role has none, or when they are its lead handing it over. Refused for an ineligible user, an expert not available for the round where the call asks for it, a recorded conflict of interest, a member of the applicant team, or one holder too many. On a call whose picks wait for approval, a pick by anyone but the call's managers is made proposed (approval_state): it gives no access and tells nobody until a call manager approves it.
+	// Assign an evaluator role on the proposal. Call managers at any time, the completer of an assignment step for the role while it runs -- who may make someone the lead only while the role has none, or when they are its lead handing it over. Refused for an ineligible user, an expert not available for the round where the call asks for it, a recorded conflict of interest, a member of the applicant team, or one holder too many. For a user with a reviewer profile automatic conflict detection runs first: a conflict it finds is recorded as pending and refuses the assignment -- with its type and evidence for those overseeing the call -- until the call team dismisses or waives it. On a call whose picks wait for approval, a pick by anyone but the call's managers is made proposed (approval_state): it gives no access and tells nobody until a call manager approves it.
 	ProposalProposalsRoleAssignmentsSetWithResponse(ctx context.Context, uuid openapi_types.UUID, body ProposalProposalsRoleAssignmentsSetJSONRequestBody, reqEditors ...RequestEditorFn) (*ProposalProposalsRoleAssignmentsSetResponse, error)
 
 	// ProposalProposalsRunAdministrativeChecksWithResponse Run the proposal's automatic administrative checks again
@@ -752596,7 +752669,7 @@ func (c *ClientWithResponses) ProposalProposalsRevokeRoleAssignmentWithResponse(
 
 // ProposalProposalsRoleAssignmentCandidatesListWithResponse performs a GET /api/proposal-proposals/{uuid}/role_assignment_candidates/ (the `ProposalProposalsRoleAssignmentCandidatesList` operationId) request.
 //
-// Users who may hold the role on the proposal by its eligibility, at most 50 (10 for a role any user may hold), with whether they can be assigned: a conflict of interest on record or another evaluator role on the proposal rules them out. On a call asking for available experts, a role held through the panel's members lists only the members available for the proposal's round. Each candidate comes with their availability for the round and how many proposals of the round they hold the role on, lead and second apart, against the call's workload limit. The applicant team is left out. Email, and whether a conflict is on record, are shown to staff and those overseeing the call only -- email for a role any user may hold to staff only; anyone else finds a user by email only by their whole address. For whoever may assign the role.
+// Users who may hold the role on the proposal by its eligibility, at most 50 (10 for a role any user may hold), with whether they can be assigned: a conflict of interest on record or another evaluator role on the proposal rules them out, and to staff and those overseeing the call the conflict's type and evidence come with it (conflict_type, conflict_reason). On a call asking for available experts, a role held through the panel's members lists only the members available for the proposal's round. Each candidate comes with their availability for the round and how many proposals of the round they hold the role on, lead and second apart, against the call's workload limit. The applicant team is left out. Email, and whether a conflict is on record, are shown to staff and those overseeing the call only -- email for a role any user may hold to staff only; anyone else finds a user by email only by their whole address. For whoever may assign the role.
 //
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) ProposalProposalsRoleAssignmentCandidatesListWithResponse(ctx context.Context, uuid openapi_types.UUID, params *ProposalProposalsRoleAssignmentCandidatesListParams, reqEditors ...RequestEditorFn) (*ProposalProposalsRoleAssignmentCandidatesListResponse, error) {
@@ -752623,7 +752696,7 @@ func (c *ClientWithResponses) ProposalProposalsRoleAssignmentsListWithResponse(c
 // ProposalProposalsRoleAssignmentsSetWithBodyWithResponse performs a POST /api/proposal-proposals/{uuid}/role_assignments/ (the `ProposalProposalsRoleAssignmentsSet` operationId) request,
 // with any type of body and a specified content type.
 //
-// Assign an evaluator role on the proposal. Call managers at any time, the completer of an assignment step for the role while it runs -- who may make someone the lead only while the role has none, or when they are its lead handing it over. Refused for an ineligible user, an expert not available for the round where the call asks for it, a recorded conflict of interest, a member of the applicant team, or one holder too many. On a call whose picks wait for approval, a pick by anyone but the call's managers is made proposed (approval_state): it gives no access and tells nobody until a call manager approves it.
+// Assign an evaluator role on the proposal. Call managers at any time, the completer of an assignment step for the role while it runs -- who may make someone the lead only while the role has none, or when they are its lead handing it over. Refused for an ineligible user, an expert not available for the round where the call asks for it, a recorded conflict of interest, a member of the applicant team, or one holder too many. For a user with a reviewer profile automatic conflict detection runs first: a conflict it finds is recorded as pending and refuses the assignment -- with its type and evidence for those overseeing the call -- until the call team dismisses or waives it. On a call whose picks wait for approval, a pick by anyone but the call's managers is made proposed (approval_state): it gives no access and tells nobody until a call manager approves it.
 //
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) ProposalProposalsRoleAssignmentsSetWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ProposalProposalsRoleAssignmentsSetResponse, error) {
@@ -752637,7 +752710,7 @@ func (c *ClientWithResponses) ProposalProposalsRoleAssignmentsSetWithBodyWithRes
 // ProposalProposalsRoleAssignmentsSetWithResponse performs a POST /api/proposal-proposals/{uuid}/role_assignments/ (the `ProposalProposalsRoleAssignmentsSet` operationId) request.
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
-// Assign an evaluator role on the proposal. Call managers at any time, the completer of an assignment step for the role while it runs -- who may make someone the lead only while the role has none, or when they are its lead handing it over. Refused for an ineligible user, an expert not available for the round where the call asks for it, a recorded conflict of interest, a member of the applicant team, or one holder too many. On a call whose picks wait for approval, a pick by anyone but the call's managers is made proposed (approval_state): it gives no access and tells nobody until a call manager approves it.
+// Assign an evaluator role on the proposal. Call managers at any time, the completer of an assignment step for the role while it runs -- who may make someone the lead only while the role has none, or when they are its lead handing it over. Refused for an ineligible user, an expert not available for the round where the call asks for it, a recorded conflict of interest, a member of the applicant team, or one holder too many. For a user with a reviewer profile automatic conflict detection runs first: a conflict it finds is recorded as pending and refuses the assignment -- with its type and evidence for those overseeing the call -- until the call team dismisses or waives it. On a call whose picks wait for approval, a pick by anyone but the call's managers is made proposed (approval_state): it gives no access and tells nobody until a call manager approves it.
 func (c *ClientWithResponses) ProposalProposalsRoleAssignmentsSetWithResponse(ctx context.Context, uuid openapi_types.UUID, body ProposalProposalsRoleAssignmentsSetJSONRequestBody, reqEditors ...RequestEditorFn) (*ProposalProposalsRoleAssignmentsSetResponse, error) {
 	rsp, err := c.ProposalProposalsRoleAssignmentsSet(ctx, uuid, body, reqEditors...)
 	if err != nil {
