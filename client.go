@@ -23079,6 +23079,7 @@ func (e ProposalAdministrativeCheckResultStatusEnum) Valid() bool {
 
 // Defines values for ProposalConfigurableFieldEnum.
 const (
+	ProposalConfigurableFieldEnumContactEmails           ProposalConfigurableFieldEnum = "contact_emails"
 	ProposalConfigurableFieldEnumDescription             ProposalConfigurableFieldEnum = "description"
 	ProposalConfigurableFieldEnumProjectSummary          ProposalConfigurableFieldEnum = "project_summary"
 	ProposalConfigurableFieldEnumScienceFields           ProposalConfigurableFieldEnum = "science_fields"
@@ -23088,6 +23089,8 @@ const (
 // Valid indicates whether the value is a known member of the ProposalConfigurableFieldEnum enum.
 func (e ProposalConfigurableFieldEnum) Valid() bool {
 	switch e {
+	case ProposalConfigurableFieldEnumContactEmails:
+		return true
 	case ProposalConfigurableFieldEnumDescription:
 		return true
 	case ProposalConfigurableFieldEnumProjectSummary:
@@ -23142,6 +23145,7 @@ const (
 	ProposalFieldEnumCanSubmit                         ProposalFieldEnum = "can_submit"
 	ProposalFieldEnumCompletedAt                       ProposalFieldEnum = "completed_at"
 	ProposalFieldEnumComplianceStatus                  ProposalFieldEnum = "compliance_status"
+	ProposalFieldEnumContactEmails                     ProposalFieldEnum = "contact_emails"
 	ProposalFieldEnumCreated                           ProposalFieldEnum = "created"
 	ProposalFieldEnumCreatedBy                         ProposalFieldEnum = "created_by"
 	ProposalFieldEnumCreatedByName                     ProposalFieldEnum = "created_by_name"
@@ -23258,6 +23262,8 @@ func (e ProposalFieldEnum) Valid() bool {
 	case ProposalFieldEnumCompletedAt:
 		return true
 	case ProposalFieldEnumComplianceStatus:
+		return true
+	case ProposalFieldEnumContactEmails:
 		return true
 	case ProposalFieldEnumCreated:
 		return true
@@ -38590,6 +38596,7 @@ type CallPositionsEnum string
 
 // CallProposalFieldConfig defines model for CallProposalFieldConfig.
 type CallProposalFieldConfig struct {
+	FieldContactEmails           *ProposalFieldStateEnum `json:"field_contact_emails,omitempty"`
 	FieldDescription             *ProposalFieldStateEnum `json:"field_description,omitempty"`
 	FieldProjectSummary          *ProposalFieldStateEnum `json:"field_project_summary,omitempty"`
 	FieldScienceFields           *ProposalFieldStateEnum `json:"field_science_fields,omitempty"`
@@ -38607,6 +38614,7 @@ type CallProposalFieldConfig struct {
 
 // CallProposalFieldConfigRequest defines model for CallProposalFieldConfigRequest.
 type CallProposalFieldConfigRequest struct {
+	FieldContactEmails           *ProposalFieldStateEnum `json:"field_contact_emails,omitempty"`
 	FieldDescription             *ProposalFieldStateEnum `json:"field_description,omitempty"`
 	FieldProjectSummary          *ProposalFieldStateEnum `json:"field_project_summary,omitempty"`
 	FieldScienceFields           *ProposalFieldStateEnum `json:"field_science_fields,omitempty"`
@@ -39305,9 +39313,12 @@ type CallWorkflowStepNotificationRule struct {
 	Created  *time.Time          `json:"created,omitempty"`
 
 	// DaysBefore Only for deadline_approaching: how many days before the step's deadline the reminder is sent.
-	DaysBefore *int       `json:"days_before,omitempty"`
-	IsEnabled  *bool      `json:"is_enabled,omitempty"`
-	Modified   *time.Time `json:"modified,omitempty"`
+	DaysBefore *int `json:"days_before,omitempty"`
+
+	// ExtraEmails Comma-separated email addresses copied on every mail the rule sends, whatever its audience: a mailbox that does not change from one proposal to the next.
+	ExtraEmails *string    `json:"extra_emails,omitempty"`
+	IsEnabled   *bool      `json:"is_enabled,omitempty"`
+	Modified    *time.Time `json:"modified,omitempty"`
 
 	// NotifiedProposalRoles Only for an applicant audience: names of the proposal roles whose holders are notified. Empty notifies the proposal creator and every member of the proposal team.
 	NotifiedProposalRoles *[]string `json:"notified_proposal_roles,omitempty"`
@@ -39329,7 +39340,10 @@ type CallWorkflowStepNotificationRule struct {
 // CallWorkflowStepNotificationRuleNested defines model for CallWorkflowStepNotificationRuleNested.
 type CallWorkflowStepNotificationRuleNested struct {
 	// DaysBefore Only for deadline_approaching: how many days before the step's deadline the reminder is sent.
-	DaysBefore            *int                `json:"days_before,omitempty"`
+	DaysBefore *int `json:"days_before,omitempty"`
+
+	// ExtraEmails Comma-separated email addresses copied on every mail the rule sends, whatever its audience: a mailbox that does not change from one proposal to the next.
+	ExtraEmails           *string             `json:"extra_emails,omitempty"`
 	IsEnabled             *bool               `json:"is_enabled,omitempty"`
 	NotifiedProposalRoles *[]string           `json:"notified_proposal_roles,omitempty"`
 	ProposalRole          *openapi_types.UUID `json:"proposal_role,omitempty"`
@@ -39342,8 +39356,11 @@ type CallWorkflowStepNotificationRuleNested struct {
 // CallWorkflowStepNotificationRuleRequest defines model for CallWorkflowStepNotificationRuleRequest.
 type CallWorkflowStepNotificationRuleRequest struct {
 	// DaysBefore Only for deadline_approaching: how many days before the step's deadline the reminder is sent.
-	DaysBefore *int  `json:"days_before,omitempty"`
-	IsEnabled  *bool `json:"is_enabled,omitempty"`
+	DaysBefore *int `json:"days_before,omitempty"`
+
+	// ExtraEmails Comma-separated email addresses copied on every mail the rule sends, whatever its audience: a mailbox that does not change from one proposal to the next.
+	ExtraEmails *string `json:"extra_emails,omitempty"`
+	IsEnabled   *bool   `json:"is_enabled,omitempty"`
 
 	// NotifiedProposalRoles Only for an applicant audience: names of the proposal roles whose holders are notified. Empty notifies the proposal creator and every member of the proposal team.
 	NotifiedProposalRoles *[]string `json:"notified_proposal_roles,omitempty"`
@@ -64067,8 +64084,11 @@ type PatchedCallTemplateRequest struct {
 // PatchedCallWorkflowStepNotificationRuleRequest defines model for PatchedCallWorkflowStepNotificationRuleRequest.
 type PatchedCallWorkflowStepNotificationRuleRequest struct {
 	// DaysBefore Only for deadline_approaching: how many days before the step's deadline the reminder is sent.
-	DaysBefore *int  `json:"days_before,omitempty"`
-	IsEnabled  *bool `json:"is_enabled,omitempty"`
+	DaysBefore *int `json:"days_before,omitempty"`
+
+	// ExtraEmails Comma-separated email addresses copied on every mail the rule sends, whatever its audience: a mailbox that does not change from one proposal to the next.
+	ExtraEmails *string `json:"extra_emails,omitempty"`
+	IsEnabled   *bool   `json:"is_enabled,omitempty"`
 
 	// NotifiedProposalRoles Only for an applicant audience: names of the proposal roles whose holders are notified. Empty notifies the proposal creator and every member of the proposal team.
 	NotifiedProposalRoles *[]string `json:"notified_proposal_roles,omitempty"`
@@ -69700,12 +69720,15 @@ type Proposal struct {
 	// CompletedAt When the project was completed: its final report accepted.
 	CompletedAt      *time.Time                `json:"completed_at,omitempty"`
 	ComplianceStatus *ProposalComplianceStatus `json:"compliance_status,omitempty"`
-	Created          *time.Time                `json:"created,omitempty"`
-	CreatedBy        *string                   `json:"created_by,omitempty"`
-	CreatedByName    *string                   `json:"created_by_name,omitempty"`
-	CreatedByUuid    *openapi_types.UUID       `json:"created_by_uuid,omitempty"`
-	DecisionHeld     *bool                     `json:"decision_held,omitempty"`
-	Description      *string                   `json:"description,omitempty"`
+
+	// ContactEmails Comma-separated email addresses copied on every mail to the applicant about the proposal, while its call asks for them (field_contact_emails).
+	ContactEmails *string             `json:"contact_emails,omitempty"`
+	Created       *time.Time          `json:"created,omitempty"`
+	CreatedBy     *string             `json:"created_by,omitempty"`
+	CreatedByName *string             `json:"created_by_name,omitempty"`
+	CreatedByUuid *openapi_types.UUID `json:"created_by_uuid,omitempty"`
+	DecisionHeld  *bool               `json:"decision_held,omitempty"`
+	Description   *string             `json:"description,omitempty"`
 
 	// ExtensionRequestableUntil The last day an extension can be requested; null when the call takes no extension requests or the project has no end date.
 	ExtensionRequestableUntil *openapi_types.Date `json:"extension_requestable_until,omitempty"`
@@ -70054,6 +70077,8 @@ type ProposalRankingRequest struct {
 
 // ProposalRequest defines model for ProposalRequest.
 type ProposalRequest struct {
+	// ContactEmails Comma-separated email addresses copied on every mail to the applicant about the proposal, while its call asks for them (field_contact_emails).
+	ContactEmails   *string                          `json:"contact_emails,omitempty"`
 	Description     *string                          `json:"description,omitempty"`
 	Name            string                           `json:"name"`
 	OecdFos2007Code *ProposalRequest_OecdFos2007Code `json:"oecd_fos_2007_code,omitempty"`
@@ -70455,6 +70480,8 @@ type ProposalStatusLabel struct {
 
 // ProposalUpdateProjectDetailsRequest defines model for ProposalUpdateProjectDetailsRequest.
 type ProposalUpdateProjectDetailsRequest struct {
+	// ContactEmails Comma-separated email addresses copied on every mail to the applicant about the proposal, while its call asks for them (field_contact_emails).
+	ContactEmails  *string `json:"contact_emails,omitempty"`
 	Description    *string `json:"description,omitempty"`
 	Name           string  `json:"name"`
 	ProjectSummary *string `json:"project_summary,omitempty"`
@@ -71856,8 +71883,11 @@ type ProviderRequestedOffering struct {
 	RequestChecklistName *string             `json:"request_checklist_name,omitempty"`
 
 	// RequirePurchaseOrder Whether a purchase order must accompany a resource request for this offering before the proposal can be submitted. Defaults to the offering's require_purchase_order_upload, and stays under the call manager's control afterwards.
-	RequirePurchaseOrder *bool                    `json:"require_purchase_order,omitempty"`
-	State                *RequestedOfferingStates `json:"state,omitempty"`
+	RequirePurchaseOrder *bool `json:"require_purchase_order,omitempty"`
+
+	// Rounds The rounds whose proposals may request the offering. Empty: every round of the call.
+	Rounds *[]NestedRound           `json:"rounds,omitempty"`
+	State  *RequestedOfferingStates `json:"state,omitempty"`
 
 	// TeamStepsCount Enabled steps of the call's workflow the offering's team completes or contributes to.
 	TeamStepsCount *int                `json:"team_steps_count,omitempty"`
