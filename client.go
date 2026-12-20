@@ -66236,13 +66236,13 @@ type PatchedProtectedCallRequest struct {
 	// ResourceTemplateSelectionMode Whether a proposal may request several of the call's resource templates or at most one of them. Cannot be set to single while a draft proposal holds several resource requests.
 	ResourceTemplateSelectionMode *ResourceTemplateSelectionModeEnum `json:"resource_template_selection_mode,omitempty"`
 
-	// ReviewScoreMax The highest score of the call's review scale. Cannot be changed once a review of the call is scored.
+	// ReviewScoreMax The highest score of the call's review scale. Cannot be changed once the call has a score on it: a scored review, or a rating on a step's form that takes the call's scale.
 	ReviewScoreMax *float64 `json:"review_score_max,omitempty"`
 
-	// ReviewScoreMin The lowest score of the call's review scale. Cannot be changed once a review of the call is scored.
+	// ReviewScoreMin The lowest score of the call's review scale. Cannot be changed once the call has a score on it: a scored review, or a rating on a step's form that takes the call's scale.
 	ReviewScoreMin *float64 `json:"review_score_min,omitempty"`
 
-	// ReviewScoreStep The step between two scores of the call's review scale: 1 for whole points, 0.5 for half points. It divides the range from the lowest to the highest score. Cannot be changed once a review of the call is scored.
+	// ReviewScoreStep The step between two scores of the call's review scale: 1 for whole points, 0.5 for half points. It divides the range from the lowest to the highest score. Cannot be changed once the call has a score on it: a scored review, or a rating on a step's form that takes the call's scale.
 	ReviewScoreStep *float64 `json:"review_score_step,omitempty"`
 
 	// ReviewerEligibility Who may review for the call: checked when a reviewer is invited, accepts, is suggested or is given the call's reviewer role. Kept apart from the restrictions on applicants.
@@ -66370,13 +66370,13 @@ type PatchedProtectedCallRequestForm struct {
 	// ResourceTemplateSelectionMode Whether a proposal may request several of the call's resource templates or at most one of them. Cannot be set to single while a draft proposal holds several resource requests.
 	ResourceTemplateSelectionMode *ResourceTemplateSelectionModeEnum `json:"resource_template_selection_mode,omitempty"`
 
-	// ReviewScoreMax The highest score of the call's review scale. Cannot be changed once a review of the call is scored.
+	// ReviewScoreMax The highest score of the call's review scale. Cannot be changed once the call has a score on it: a scored review, or a rating on a step's form that takes the call's scale.
 	ReviewScoreMax *float64 `json:"review_score_max,omitempty"`
 
-	// ReviewScoreMin The lowest score of the call's review scale. Cannot be changed once a review of the call is scored.
+	// ReviewScoreMin The lowest score of the call's review scale. Cannot be changed once the call has a score on it: a scored review, or a rating on a step's form that takes the call's scale.
 	ReviewScoreMin *float64 `json:"review_score_min,omitempty"`
 
-	// ReviewScoreStep The step between two scores of the call's review scale: 1 for whole points, 0.5 for half points. It divides the range from the lowest to the highest score. Cannot be changed once a review of the call is scored.
+	// ReviewScoreStep The step between two scores of the call's review scale: 1 for whole points, 0.5 for half points. It divides the range from the lowest to the highest score. Cannot be changed once the call has a score on it: a scored review, or a rating on a step's form that takes the call's scale.
 	ReviewScoreStep *float64 `json:"review_score_step,omitempty"`
 
 	// ReviewerEligibility Who may review for the call: checked when a reviewer is invited, accepts, is suggested or is given the call's reviewer role. Kept apart from the restrictions on applicants.
@@ -66504,13 +66504,13 @@ type PatchedProtectedCallRequestMultipart struct {
 	// ResourceTemplateSelectionMode Whether a proposal may request several of the call's resource templates or at most one of them. Cannot be set to single while a draft proposal holds several resource requests.
 	ResourceTemplateSelectionMode *ResourceTemplateSelectionModeEnum `json:"resource_template_selection_mode,omitempty"`
 
-	// ReviewScoreMax The highest score of the call's review scale. Cannot be changed once a review of the call is scored.
+	// ReviewScoreMax The highest score of the call's review scale. Cannot be changed once the call has a score on it: a scored review, or a rating on a step's form that takes the call's scale.
 	ReviewScoreMax *float64 `json:"review_score_max,omitempty"`
 
-	// ReviewScoreMin The lowest score of the call's review scale. Cannot be changed once a review of the call is scored.
+	// ReviewScoreMin The lowest score of the call's review scale. Cannot be changed once the call has a score on it: a scored review, or a rating on a step's form that takes the call's scale.
 	ReviewScoreMin *float64 `json:"review_score_min,omitempty"`
 
-	// ReviewScoreStep The step between two scores of the call's review scale: 1 for whole points, 0.5 for half points. It divides the range from the lowest to the highest score. Cannot be changed once a review of the call is scored.
+	// ReviewScoreStep The step between two scores of the call's review scale: 1 for whole points, 0.5 for half points. It divides the range from the lowest to the highest score. Cannot be changed once the call has a score on it: a scored review, or a rating on a step's form that takes the call's scale.
 	ReviewScoreStep *float64 `json:"review_score_step,omitempty"`
 
 	// ReviewerEligibility Who may review for the call: checked when a reviewer is invited, accepts, is suggested or is given the call's reviewer role. Kept apart from the restrictions on applicants.
@@ -66755,6 +66755,9 @@ type PatchedQuestionAdminRequest struct {
 
 	// Section SECTION type question the question is shown under. Hiding the section hides it.
 	Section *openapi_types.UUID `json:"section,omitempty"`
+
+	// StepValue Step between the answers a NUMBER or RATING question takes: an answer less min_value (0 without one) is a whole number of steps. 0.5 takes half points.
+	StepValue *string `json:"step_value,omitempty"`
 
 	// UniqueColumns UUIDs of questions of a REPEATING_GROUP whose answers must differ from row to row.
 	UniqueColumns *[]string `json:"unique_columns,omitempty"`
@@ -70700,7 +70703,7 @@ type ProtectedCall struct {
 	// HasProposals Whether any proposal has been submitted to this call. Used by the frontend to gate slug-template and checklist fields.
 	HasProposals *bool `json:"has_proposals,omitempty"`
 
-	// HasScoredReviews Whether a review of the call is scored: the review scale can no longer be changed.
+	// HasScoredReviews Whether the call has a score on its review scale -- a scored review, or a rating on a step's form that takes the call's scale: the scale can no longer be changed.
 	HasScoredReviews *bool `json:"has_scored_reviews,omitempty"`
 
 	// Image Logo shown on the call's card in place of its initials. A PNG, JPEG or GIF of at most 2 MB; null or an empty value removes it.
@@ -70754,13 +70757,13 @@ type ProtectedCall struct {
 	ResourceTemplateSelectionMode *ResourceTemplateSelectionModeEnum `json:"resource_template_selection_mode,omitempty"`
 	ResourceTemplates             *[]CallResourceTemplate            `json:"resource_templates,omitempty"`
 
-	// ReviewScoreMax The highest score of the call's review scale. Cannot be changed once a review of the call is scored.
+	// ReviewScoreMax The highest score of the call's review scale. Cannot be changed once the call has a score on it: a scored review, or a rating on a step's form that takes the call's scale.
 	ReviewScoreMax *float64 `json:"review_score_max,omitempty"`
 
-	// ReviewScoreMin The lowest score of the call's review scale. Cannot be changed once a review of the call is scored.
+	// ReviewScoreMin The lowest score of the call's review scale. Cannot be changed once the call has a score on it: a scored review, or a rating on a step's form that takes the call's scale.
 	ReviewScoreMin *float64 `json:"review_score_min,omitempty"`
 
-	// ReviewScoreStep The step between two scores of the call's review scale: 1 for whole points, 0.5 for half points. It divides the range from the lowest to the highest score. Cannot be changed once a review of the call is scored.
+	// ReviewScoreStep The step between two scores of the call's review scale: 1 for whole points, 0.5 for half points. It divides the range from the lowest to the highest score. Cannot be changed once the call has a score on it: a scored review, or a rating on a step's form that takes the call's scale.
 	ReviewScoreStep *float64 `json:"review_score_step,omitempty"`
 
 	// ReviewerEligibility Who may review for the call: checked when a reviewer is invited, accepts, is suggested or is given the call's reviewer role. Kept apart from the restrictions on applicants.
@@ -70908,13 +70911,13 @@ type ProtectedCallRequest struct {
 	// ResourceTemplateSelectionMode Whether a proposal may request several of the call's resource templates or at most one of them. Cannot be set to single while a draft proposal holds several resource requests.
 	ResourceTemplateSelectionMode *ResourceTemplateSelectionModeEnum `json:"resource_template_selection_mode,omitempty"`
 
-	// ReviewScoreMax The highest score of the call's review scale. Cannot be changed once a review of the call is scored.
+	// ReviewScoreMax The highest score of the call's review scale. Cannot be changed once the call has a score on it: a scored review, or a rating on a step's form that takes the call's scale.
 	ReviewScoreMax *float64 `json:"review_score_max,omitempty"`
 
-	// ReviewScoreMin The lowest score of the call's review scale. Cannot be changed once a review of the call is scored.
+	// ReviewScoreMin The lowest score of the call's review scale. Cannot be changed once the call has a score on it: a scored review, or a rating on a step's form that takes the call's scale.
 	ReviewScoreMin *float64 `json:"review_score_min,omitempty"`
 
-	// ReviewScoreStep The step between two scores of the call's review scale: 1 for whole points, 0.5 for half points. It divides the range from the lowest to the highest score. Cannot be changed once a review of the call is scored.
+	// ReviewScoreStep The step between two scores of the call's review scale: 1 for whole points, 0.5 for half points. It divides the range from the lowest to the highest score. Cannot be changed once the call has a score on it: a scored review, or a rating on a step's form that takes the call's scale.
 	ReviewScoreStep *float64 `json:"review_score_step,omitempty"`
 
 	// ReviewerEligibility Who may review for the call: checked when a reviewer is invited, accepts, is suggested or is given the call's reviewer role. Kept apart from the restrictions on applicants.
@@ -71043,13 +71046,13 @@ type ProtectedCallRequestForm struct {
 	// ResourceTemplateSelectionMode Whether a proposal may request several of the call's resource templates or at most one of them. Cannot be set to single while a draft proposal holds several resource requests.
 	ResourceTemplateSelectionMode *ResourceTemplateSelectionModeEnum `json:"resource_template_selection_mode,omitempty"`
 
-	// ReviewScoreMax The highest score of the call's review scale. Cannot be changed once a review of the call is scored.
+	// ReviewScoreMax The highest score of the call's review scale. Cannot be changed once the call has a score on it: a scored review, or a rating on a step's form that takes the call's scale.
 	ReviewScoreMax *float64 `json:"review_score_max,omitempty"`
 
-	// ReviewScoreMin The lowest score of the call's review scale. Cannot be changed once a review of the call is scored.
+	// ReviewScoreMin The lowest score of the call's review scale. Cannot be changed once the call has a score on it: a scored review, or a rating on a step's form that takes the call's scale.
 	ReviewScoreMin *float64 `json:"review_score_min,omitempty"`
 
-	// ReviewScoreStep The step between two scores of the call's review scale: 1 for whole points, 0.5 for half points. It divides the range from the lowest to the highest score. Cannot be changed once a review of the call is scored.
+	// ReviewScoreStep The step between two scores of the call's review scale: 1 for whole points, 0.5 for half points. It divides the range from the lowest to the highest score. Cannot be changed once the call has a score on it: a scored review, or a rating on a step's form that takes the call's scale.
 	ReviewScoreStep *float64 `json:"review_score_step,omitempty"`
 
 	// ReviewerEligibility Who may review for the call: checked when a reviewer is invited, accepts, is suggested or is given the call's reviewer role. Kept apart from the restrictions on applicants.
@@ -71178,13 +71181,13 @@ type ProtectedCallRequestMultipart struct {
 	// ResourceTemplateSelectionMode Whether a proposal may request several of the call's resource templates or at most one of them. Cannot be set to single while a draft proposal holds several resource requests.
 	ResourceTemplateSelectionMode *ResourceTemplateSelectionModeEnum `json:"resource_template_selection_mode,omitempty"`
 
-	// ReviewScoreMax The highest score of the call's review scale. Cannot be changed once a review of the call is scored.
+	// ReviewScoreMax The highest score of the call's review scale. Cannot be changed once the call has a score on it: a scored review, or a rating on a step's form that takes the call's scale.
 	ReviewScoreMax *float64 `json:"review_score_max,omitempty"`
 
-	// ReviewScoreMin The lowest score of the call's review scale. Cannot be changed once a review of the call is scored.
+	// ReviewScoreMin The lowest score of the call's review scale. Cannot be changed once the call has a score on it: a scored review, or a rating on a step's form that takes the call's scale.
 	ReviewScoreMin *float64 `json:"review_score_min,omitempty"`
 
-	// ReviewScoreStep The step between two scores of the call's review scale: 1 for whole points, 0.5 for half points. It divides the range from the lowest to the highest score. Cannot be changed once a review of the call is scored.
+	// ReviewScoreStep The step between two scores of the call's review scale: 1 for whole points, 0.5 for half points. It divides the range from the lowest to the highest score. Cannot be changed once the call has a score on it: a scored review, or a rating on a step's form that takes the call's scale.
 	ReviewScoreStep *float64 `json:"review_score_step,omitempty"`
 
 	// ReviewerEligibility Who may review for the call: checked when a reviewer is invited, accepts, is suggested or is given the call's reviewer role. Kept apart from the restrictions on applicants.
@@ -72753,6 +72756,9 @@ type Question struct {
 	// Section SECTION type question the question is shown under. Hiding the section hides it.
 	Section *openapi_types.UUID `json:"section,omitempty"`
 
+	// StepValue Step between the answers a NUMBER or RATING question takes: an answer less min_value (0 without one) is a whole number of steps. 0.5 takes half points.
+	StepValue *string `json:"step_value,omitempty"`
+
 	// UniqueColumns UUIDs of questions of a REPEATING_GROUP whose answers must differ from row to row.
 	UniqueColumns *[]string `json:"unique_columns,omitempty"`
 
@@ -72911,6 +72917,9 @@ type QuestionAdmin struct {
 	// Section SECTION type question the question is shown under. Hiding the section hides it.
 	Section *openapi_types.UUID `json:"section,omitempty"`
 
+	// StepValue Step between the answers a NUMBER or RATING question takes: an answer less min_value (0 without one) is a whole number of steps. 0.5 takes half points.
+	StepValue *string `json:"step_value,omitempty"`
+
 	// UniqueColumns UUIDs of questions of a REPEATING_GROUP whose answers must differ from row to row.
 	UniqueColumns *[]string `json:"unique_columns,omitempty"`
 	Url           *string   `json:"url,omitempty"`
@@ -73062,6 +73071,9 @@ type QuestionAdminRequest struct {
 
 	// Section SECTION type question the question is shown under. Hiding the section hides it.
 	Section *openapi_types.UUID `json:"section,omitempty"`
+
+	// StepValue Step between the answers a NUMBER or RATING question takes: an answer less min_value (0 without one) is a whole number of steps. 0.5 takes half points.
+	StepValue *string `json:"step_value,omitempty"`
 
 	// UniqueColumns UUIDs of questions of a REPEATING_GROUP whose answers must differ from row to row.
 	UniqueColumns *[]string `json:"unique_columns,omitempty"`
@@ -73296,6 +73308,9 @@ type QuestionWithAnswer struct {
 	// Section SECTION type question the question is shown under.
 	Section *openapi_types.UUID `json:"section,omitempty"`
 
+	// StepValue Step between the answers a NUMBER or RATING question takes: an answer less min_value (0 without one) is a whole number of steps. 0.5 takes half points.
+	StepValue *string `json:"step_value,omitempty"`
+
 	// UniqueColumns UUIDs of questions of a REPEATING_GROUP whose answers must differ from row to row.
 	UniqueColumns *[]string           `json:"unique_columns,omitempty"`
 	UserGuidance  *string             `json:"user_guidance,omitempty"`
@@ -73413,6 +73428,9 @@ type QuestionWithAnswerReviewer struct {
 
 	// Section SECTION type question the question is shown under.
 	Section *openapi_types.UUID `json:"section,omitempty"`
+
+	// StepValue Step between the answers a NUMBER or RATING question takes: an answer less min_value (0 without one) is a whole number of steps. 0.5 takes half points.
+	StepValue *string `json:"step_value,omitempty"`
 
 	// UniqueColumns UUIDs of questions of a REPEATING_GROUP whose answers must differ from row to row.
 	UniqueColumns *[]string           `json:"unique_columns,omitempty"`
@@ -75159,6 +75177,9 @@ type RepeatingGroupChild struct {
 
 	// RichTextToolbarLevel Toolbar level for the rich text editor: 'minimal', 'standard', or 'extended'.
 	RichTextToolbarLevel *RichTextToolbarLevelEnum `json:"rich_text_toolbar_level,omitempty"`
+
+	// StepValue Step between the answers a NUMBER or RATING question takes: an answer less min_value (0 without one) is a whole number of steps. 0.5 takes half points.
+	StepValue *string `json:"step_value,omitempty"`
 
 	// UserGuidance Additional guidance text visible to users when answering and reviewing
 	UserGuidance *string             `json:"user_guidance,omitempty"`
@@ -81678,6 +81699,7 @@ type SurveyQuestion struct {
 	Required                *bool                             `json:"required,omitempty"`
 	RichTextCharLimit       *int                              `json:"rich_text_char_limit,omitempty"`
 	RichTextToolbarLevel    *RichTextToolbarLevelEnum         `json:"rich_text_toolbar_level,omitempty"`
+	StepValue               *string                           `json:"step_value,omitempty"`
 	UserGuidance            *string                           `json:"user_guidance,omitempty"`
 }
 
@@ -81738,6 +81760,7 @@ type SurveyQuestionRequest struct {
 	Required                *bool                                    `json:"required,omitempty"`
 	RichTextCharLimit       *int                                     `json:"rich_text_char_limit,omitempty"`
 	RichTextToolbarLevel    *RichTextToolbarLevelEnum                `json:"rich_text_toolbar_level,omitempty"`
+	StepValue               *string                                  `json:"step_value,omitempty"`
 	UserGuidance            *string                                  `json:"user_guidance,omitempty"`
 }
 
@@ -167753,7 +167776,7 @@ type ClientInterface interface {
 
 	// ProposalProposalsStepChecklistRetrieve performs a GET /api/proposal-proposals/{uuid}/step-checklist/ (the `ProposalProposalsStepChecklistRetrieve` operationId) request.
 	//
-	// Get a workflow step's checklist with questions and answers.
+	// Get a workflow step's checklist with questions and answers. A rating question that sets no min_value, max_value or step_value of its own is returned with the call's review score scale (review_score_min, review_score_max, review_score_step), which its answers are held to.
 	ProposalProposalsStepChecklistRetrieve(ctx context.Context, uuid openapi_types.UUID, params *ProposalProposalsStepChecklistRetrieveParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ProposalProposalsStepInputsList performs a GET /api/proposal-proposals/{uuid}/step_inputs/ (the `ProposalProposalsStepInputsList` operationId) request.
@@ -167764,13 +167787,13 @@ type ClientInterface interface {
 	// ProposalProposalsSubmitStepChecklistAnswersWithBody performs a POST /api/proposal-proposals/{uuid}/submit-step-checklist-answers/ (the `ProposalProposalsSubmitStepChecklistAnswers` operationId) request,
 	// with any type of body and a specified content type.
 	//
-	// Submit answers to a workflow step's checklist.
+	// Submit answers to a workflow step's checklist. A rating question that sets no range of its own takes the call's review score scale.
 	ProposalProposalsSubmitStepChecklistAnswersWithBody(ctx context.Context, uuid openapi_types.UUID, params *ProposalProposalsSubmitStepChecklistAnswersParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ProposalProposalsSubmitStepChecklistAnswers performs a POST /api/proposal-proposals/{uuid}/submit-step-checklist-answers/ (the `ProposalProposalsSubmitStepChecklistAnswers` operationId) request.
 	// Takes a body of the `application/json` content type.
 	//
-	// Submit answers to a workflow step's checklist.
+	// Submit answers to a workflow step's checklist. A rating question that sets no range of its own takes the call's review score scale.
 	ProposalProposalsSubmitStepChecklistAnswers(ctx context.Context, uuid openapi_types.UUID, params *ProposalProposalsSubmitStepChecklistAnswersParams, body ProposalProposalsSubmitStepChecklistAnswersJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ProposalProposalsSubmit performs a POST /api/proposal-proposals/{uuid}/submit/ (the `ProposalProposalsSubmit` operationId) request.
@@ -232263,7 +232286,7 @@ func (c *Client) ProposalProposalsStepChecklistResponsesList(ctx context.Context
 
 // ProposalProposalsStepChecklistRetrieve performs a GET /api/proposal-proposals/{uuid}/step-checklist/ (the `ProposalProposalsStepChecklistRetrieve` operationId) request.
 //
-// Get a workflow step's checklist with questions and answers.
+// Get a workflow step's checklist with questions and answers. A rating question that sets no min_value, max_value or step_value of its own is returned with the call's review score scale (review_score_min, review_score_max, review_score_step), which its answers are held to.
 func (c *Client) ProposalProposalsStepChecklistRetrieve(ctx context.Context, uuid openapi_types.UUID, params *ProposalProposalsStepChecklistRetrieveParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewProposalProposalsStepChecklistRetrieveRequest(c.Server, uuid, params)
 	if err != nil {
@@ -232294,7 +232317,7 @@ func (c *Client) ProposalProposalsStepInputsList(ctx context.Context, uuid opena
 // ProposalProposalsSubmitStepChecklistAnswersWithBody performs a POST /api/proposal-proposals/{uuid}/submit-step-checklist-answers/ (the `ProposalProposalsSubmitStepChecklistAnswers` operationId) request,
 // with any type of body and a specified content type.
 //
-// Submit answers to a workflow step's checklist.
+// Submit answers to a workflow step's checklist. A rating question that sets no range of its own takes the call's review score scale.
 func (c *Client) ProposalProposalsSubmitStepChecklistAnswersWithBody(ctx context.Context, uuid openapi_types.UUID, params *ProposalProposalsSubmitStepChecklistAnswersParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewProposalProposalsSubmitStepChecklistAnswersRequestWithBody(c.Server, uuid, params, contentType, body)
 	if err != nil {
@@ -232310,7 +232333,7 @@ func (c *Client) ProposalProposalsSubmitStepChecklistAnswersWithBody(ctx context
 // ProposalProposalsSubmitStepChecklistAnswers performs a POST /api/proposal-proposals/{uuid}/submit-step-checklist-answers/ (the `ProposalProposalsSubmitStepChecklistAnswers` operationId) request.
 // Takes a body of the `application/json` content type.
 //
-// Submit answers to a workflow step's checklist.
+// Submit answers to a workflow step's checklist. A rating question that sets no range of its own takes the call's review score scale.
 func (c *Client) ProposalProposalsSubmitStepChecklistAnswers(ctx context.Context, uuid openapi_types.UUID, params *ProposalProposalsSubmitStepChecklistAnswersParams, body ProposalProposalsSubmitStepChecklistAnswersJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewProposalProposalsSubmitStepChecklistAnswersRequest(c.Server, uuid, params, body)
 	if err != nil {
@@ -554303,7 +554326,7 @@ type ClientWithResponsesInterface interface {
 
 	// ProposalProposalsStepChecklistRetrieveWithResponse performs a GET /api/proposal-proposals/{uuid}/step-checklist/ (the `ProposalProposalsStepChecklistRetrieve` operationId) request.
 	//
-	// Get a workflow step's checklist with questions and answers.
+	// Get a workflow step's checklist with questions and answers. A rating question that sets no min_value, max_value or step_value of its own is returned with the call's review score scale (review_score_min, review_score_max, review_score_step), which its answers are held to.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	ProposalProposalsStepChecklistRetrieveWithResponse(ctx context.Context, uuid openapi_types.UUID, params *ProposalProposalsStepChecklistRetrieveParams, reqEditors ...RequestEditorFn) (*ProposalProposalsStepChecklistRetrieveResponse, error)
@@ -554318,7 +554341,7 @@ type ClientWithResponsesInterface interface {
 	// ProposalProposalsSubmitStepChecklistAnswersWithBodyWithResponse performs a POST /api/proposal-proposals/{uuid}/submit-step-checklist-answers/ (the `ProposalProposalsSubmitStepChecklistAnswers` operationId) request,
 	// with any type of body and a specified content type.
 	//
-	// Submit answers to a workflow step's checklist.
+	// Submit answers to a workflow step's checklist. A rating question that sets no range of its own takes the call's review score scale.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	ProposalProposalsSubmitStepChecklistAnswersWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, params *ProposalProposalsSubmitStepChecklistAnswersParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ProposalProposalsSubmitStepChecklistAnswersResponse, error)
@@ -554326,7 +554349,7 @@ type ClientWithResponsesInterface interface {
 	// ProposalProposalsSubmitStepChecklistAnswersWithResponse performs a POST /api/proposal-proposals/{uuid}/submit-step-checklist-answers/ (the `ProposalProposalsSubmitStepChecklistAnswers` operationId) request.
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
-	// Submit answers to a workflow step's checklist.
+	// Submit answers to a workflow step's checklist. A rating question that sets no range of its own takes the call's review score scale.
 	ProposalProposalsSubmitStepChecklistAnswersWithResponse(ctx context.Context, uuid openapi_types.UUID, params *ProposalProposalsSubmitStepChecklistAnswersParams, body ProposalProposalsSubmitStepChecklistAnswersJSONRequestBody, reqEditors ...RequestEditorFn) (*ProposalProposalsSubmitStepChecklistAnswersResponse, error)
 
 	// ProposalProposalsSubmitWithResponse performs a POST /api/proposal-proposals/{uuid}/submit/ (the `ProposalProposalsSubmit` operationId) request.
@@ -752671,7 +752694,7 @@ func (c *ClientWithResponses) ProposalProposalsStepChecklistResponsesListWithRes
 
 // ProposalProposalsStepChecklistRetrieveWithResponse performs a GET /api/proposal-proposals/{uuid}/step-checklist/ (the `ProposalProposalsStepChecklistRetrieve` operationId) request.
 //
-// Get a workflow step's checklist with questions and answers.
+// Get a workflow step's checklist with questions and answers. A rating question that sets no min_value, max_value or step_value of its own is returned with the call's review score scale (review_score_min, review_score_max, review_score_step), which its answers are held to.
 //
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) ProposalProposalsStepChecklistRetrieveWithResponse(ctx context.Context, uuid openapi_types.UUID, params *ProposalProposalsStepChecklistRetrieveParams, reqEditors ...RequestEditorFn) (*ProposalProposalsStepChecklistRetrieveResponse, error) {
@@ -752698,7 +752721,7 @@ func (c *ClientWithResponses) ProposalProposalsStepInputsListWithResponse(ctx co
 // ProposalProposalsSubmitStepChecklistAnswersWithBodyWithResponse performs a POST /api/proposal-proposals/{uuid}/submit-step-checklist-answers/ (the `ProposalProposalsSubmitStepChecklistAnswers` operationId) request,
 // with any type of body and a specified content type.
 //
-// Submit answers to a workflow step's checklist.
+// Submit answers to a workflow step's checklist. A rating question that sets no range of its own takes the call's review score scale.
 //
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) ProposalProposalsSubmitStepChecklistAnswersWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, params *ProposalProposalsSubmitStepChecklistAnswersParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ProposalProposalsSubmitStepChecklistAnswersResponse, error) {
@@ -752712,7 +752735,7 @@ func (c *ClientWithResponses) ProposalProposalsSubmitStepChecklistAnswersWithBod
 // ProposalProposalsSubmitStepChecklistAnswersWithResponse performs a POST /api/proposal-proposals/{uuid}/submit-step-checklist-answers/ (the `ProposalProposalsSubmitStepChecklistAnswers` operationId) request.
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
-// Submit answers to a workflow step's checklist.
+// Submit answers to a workflow step's checklist. A rating question that sets no range of its own takes the call's review score scale.
 func (c *ClientWithResponses) ProposalProposalsSubmitStepChecklistAnswersWithResponse(ctx context.Context, uuid openapi_types.UUID, params *ProposalProposalsSubmitStepChecklistAnswersParams, body ProposalProposalsSubmitStepChecklistAnswersJSONRequestBody, reqEditors ...RequestEditorFn) (*ProposalProposalsSubmitStepChecklistAnswersResponse, error) {
 	rsp, err := c.ProposalProposalsSubmitStepChecklistAnswers(ctx, uuid, params, body, reqEditors...)
 	if err != nil {
