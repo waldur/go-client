@@ -11209,6 +11209,24 @@ func (e ExecutionStateEnum) Valid() bool {
 	}
 }
 
+// Defines values for ExpertAvailabilityEnum.
+const (
+	ExpertAvailabilityEnumAvailable   ExpertAvailabilityEnum = "available"
+	ExpertAvailabilityEnumUnavailable ExpertAvailabilityEnum = "unavailable"
+)
+
+// Valid indicates whether the value is a known member of the ExpertAvailabilityEnum enum.
+func (e ExpertAvailabilityEnum) Valid() bool {
+	switch e {
+	case ExpertAvailabilityEnumAvailable:
+		return true
+	case ExpertAvailabilityEnumUnavailable:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for ExpertiseCategoryOEnum.
 const (
 	ExpertiseCategoryOEnumCode       ExpertiseCategoryOEnum = "code"
@@ -22105,6 +22123,27 @@ func (e PermissionMetadataResponseRoles) Valid() bool {
 	}
 }
 
+// Defines values for PickApprovalStateEnum.
+const (
+	PickApprovalStateEnumApproved PickApprovalStateEnum = "approved"
+	PickApprovalStateEnumProposed PickApprovalStateEnum = "proposed"
+	PickApprovalStateEnumRejected PickApprovalStateEnum = "rejected"
+)
+
+// Valid indicates whether the value is a known member of the PickApprovalStateEnum enum.
+func (e PickApprovalStateEnum) Valid() bool {
+	switch e {
+	case PickApprovalStateEnumApproved:
+		return true
+	case PickApprovalStateEnumProposed:
+		return true
+	case PickApprovalStateEnumRejected:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for PlanBillingMode.
 const (
 	PlanBillingModeInherit PlanBillingMode = "inherit"
@@ -23626,6 +23665,30 @@ func (e ProposalReviewerSuggestionStatus) Valid() bool {
 	}
 }
 
+// Defines values for ProposalRoleAssignmentApprovalStateEnum.
+const (
+	ProposalRoleAssignmentApprovalStateEnumApproved ProposalRoleAssignmentApprovalStateEnum = "approved"
+	ProposalRoleAssignmentApprovalStateEnumEmpty    ProposalRoleAssignmentApprovalStateEnum = ""
+	ProposalRoleAssignmentApprovalStateEnumProposed ProposalRoleAssignmentApprovalStateEnum = "proposed"
+	ProposalRoleAssignmentApprovalStateEnumRejected ProposalRoleAssignmentApprovalStateEnum = "rejected"
+)
+
+// Valid indicates whether the value is a known member of the ProposalRoleAssignmentApprovalStateEnum enum.
+func (e ProposalRoleAssignmentApprovalStateEnum) Valid() bool {
+	switch e {
+	case ProposalRoleAssignmentApprovalStateEnumApproved:
+		return true
+	case ProposalRoleAssignmentApprovalStateEnumEmpty:
+		return true
+	case ProposalRoleAssignmentApprovalStateEnumProposed:
+		return true
+	case ProposalRoleAssignmentApprovalStateEnumRejected:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for ProposalRunPhaseEnum.
 const (
 	ProposalRunPhaseEnumClosing   ProposalRunPhaseEnum = "closing"
@@ -23754,6 +23817,9 @@ const (
 	ProtectedCallFieldEnumDocuments                           ProtectedCallFieldEnum = "documents"
 	ProtectedCallFieldEnumEndDate                             ProtectedCallFieldEnum = "end_date"
 	ProtectedCallFieldEnumEvaluationStart                     ProtectedCallFieldEnum = "evaluation_start"
+	ProtectedCallFieldEnumEvaluatorPicksNeedApproval          ProtectedCallFieldEnum = "evaluator_picks_need_approval"
+	ProtectedCallFieldEnumEvaluatorWorkloadLimit              ProtectedCallFieldEnum = "evaluator_workload_limit"
+	ProtectedCallFieldEnumEvaluatorsNeedAvailability          ProtectedCallFieldEnum = "evaluators_need_availability"
 	ProtectedCallFieldEnumExternalUrl                         ProtectedCallFieldEnum = "external_url"
 	ProtectedCallFieldEnumExtraNonWorkingDays                 ProtectedCallFieldEnum = "extra_non_working_days"
 	ProtectedCallFieldEnumFixedDurationInDays                 ProtectedCallFieldEnum = "fixed_duration_in_days"
@@ -23860,6 +23926,12 @@ func (e ProtectedCallFieldEnum) Valid() bool {
 	case ProtectedCallFieldEnumEndDate:
 		return true
 	case ProtectedCallFieldEnumEvaluationStart:
+		return true
+	case ProtectedCallFieldEnumEvaluatorPicksNeedApproval:
+		return true
+	case ProtectedCallFieldEnumEvaluatorWorkloadLimit:
+		return true
+	case ProtectedCallFieldEnumEvaluatorsNeedAvailability:
 		return true
 	case ProtectedCallFieldEnumExternalUrl:
 		return true
@@ -48683,6 +48755,75 @@ type ExecutionModeEnum string
 // ExecutionStateEnum defines model for ExecutionStateEnum.
 type ExecutionStateEnum string
 
+// ExpertAvailability defines model for ExpertAvailability.
+type ExpertAvailability struct {
+	CallName string             `json:"call_name"`
+	CallUuid openapi_types.UUID `json:"call_uuid"`
+
+	// ExpertAnswer The expert's own answer; null until they give one.
+	ExpertAnswer     *ExpertAvailability_ExpertAnswer `json:"expert_answer"`
+	ExpertAnsweredAt *time.Time                       `json:"expert_answered_at"`
+	ExpertNote       string                           `json:"expert_note"`
+
+	// IsAvailable The decision when made, else the answer: available or not.
+	IsAvailable             bool       `json:"is_available"`
+	OfficeDecidedAt         *time.Time `json:"office_decided_at"`
+	OfficeDecidedByFullName *string    `json:"office_decided_by_full_name"`
+
+	// OfficeDecision The call managers' decision, which counts over the expert's answer; null while they leave it to the expert.
+	OfficeDecision *ExpertAvailability_OfficeDecision `json:"office_decision"`
+	OfficeNote     string                             `json:"office_note"`
+
+	// Panels The call's panels the expert chairs or sits on.
+	Panels              []ExpertPanelRef   `json:"panels"`
+	RoundCutoffTime     *time.Time         `json:"round_cutoff_time"`
+	RoundLifecycleState *string            `json:"round_lifecycle_state"`
+	RoundName           string             `json:"round_name"`
+	RoundUuid           openapi_types.UUID `json:"round_uuid"`
+	UserFullName        string             `json:"user_full_name"`
+	UserUuid            openapi_types.UUID `json:"user_uuid"`
+}
+
+// ExpertAvailability_ExpertAnswer The expert's own answer; null until they give one.
+type ExpertAvailability_ExpertAnswer struct {
+	union json.RawMessage
+}
+
+// ExpertAvailability_OfficeDecision The call managers' decision, which counts over the expert's answer; null while they leave it to the expert.
+type ExpertAvailability_OfficeDecision struct {
+	union json.RawMessage
+}
+
+// ExpertAvailabilityAnswerRequest defines model for ExpertAvailabilityAnswerRequest.
+type ExpertAvailabilityAnswerRequest struct {
+	Available bool    `json:"available"`
+	Note      *string `json:"note,omitempty"`
+
+	// RoundUuid The round (cut-off) answered for.
+	RoundUuid openapi_types.UUID `json:"round_uuid"`
+}
+
+// ExpertAvailabilityDecisionRequest defines model for ExpertAvailabilityDecisionRequest.
+type ExpertAvailabilityDecisionRequest struct {
+	// Decision available or unavailable, over the expert's own answer; null or empty leaves it to the expert's answer again.
+	Decision *ExpertAvailabilityDecisionRequest_Decision `json:"decision"`
+	Note     *string                                     `json:"note,omitempty"`
+
+	// RoundUuid A round of the call.
+	RoundUuid openapi_types.UUID `json:"round_uuid"`
+
+	// UserUuid A panel member of the round.
+	UserUuid openapi_types.UUID `json:"user_uuid"`
+}
+
+// ExpertAvailabilityDecisionRequest_Decision available or unavailable, over the expert's own answer; null or empty leaves it to the expert's answer again.
+type ExpertAvailabilityDecisionRequest_Decision struct {
+	union json.RawMessage
+}
+
+// ExpertAvailabilityEnum defines model for ExpertAvailabilityEnum.
+type ExpertAvailabilityEnum string
+
 // ExpertContract defines model for ExpertContract.
 type ExpertContract struct {
 	Call              openapi_types.UUID `json:"call"`
@@ -48721,6 +48862,13 @@ type ExpertContractRequest struct {
 	// SignedOn When the contract was fully signed; empty while it is not.
 	SignedOn *openapi_types.Date `json:"signed_on,omitempty"`
 	User     openapi_types.UUID  `json:"user"`
+}
+
+// ExpertPanelRef defines model for ExpertPanelRef.
+type ExpertPanelRef struct {
+	IsChair bool               `json:"is_chair"`
+	Name    string             `json:"name"`
+	Uuid    openapi_types.UUID `json:"uuid"`
 }
 
 // ExpertiseCategory defines model for ExpertiseCategory.
@@ -63245,6 +63393,91 @@ type PaidRequestMultipart struct {
 	Proof *openapi_types.File `json:"proof,omitempty"`
 }
 
+// PanelAssignmentSummary defines model for PanelAssignmentSummary.
+type PanelAssignmentSummary struct {
+	Experts []PanelAssignmentSummaryExpert `json:"experts"`
+
+	// Gaps Proposals of the panel short of a role's required holders, or without its lead.
+	Gaps []PanelAssignmentSummaryGap `json:"gaps"`
+
+	// PendingConflicts Conflicts of interest recorded and not yet reviewed (pending) between the panel's experts and its proposals of the round. Null for a reader not overseeing the call.
+	PendingConflicts *[]PanelAssignmentSummaryConflict `json:"pending_conflicts"`
+	RoundName        string                            `json:"round_name"`
+	RoundUuid        openapi_types.UUID                `json:"round_uuid"`
+	WorkloadLimit    *int                              `json:"workload_limit"`
+}
+
+// PanelAssignmentSummaryConflict defines model for PanelAssignmentSummaryConflict.
+type PanelAssignmentSummaryConflict struct {
+	CoiType             string             `json:"coi_type"`
+	Created             time.Time          `json:"created"`
+	DetectionMethod     string             `json:"detection_method"`
+	EvidenceDescription string             `json:"evidence_description"`
+	ProposalName        string             `json:"proposal_name"`
+	ProposalUuid        openapi_types.UUID `json:"proposal_uuid"`
+	Severity            string             `json:"severity"`
+	UserFullName        string             `json:"user_full_name"`
+	UserUuid            openapi_types.UUID `json:"user_uuid"`
+	Uuid                openapi_types.UUID `json:"uuid"`
+}
+
+// PanelAssignmentSummaryExpert defines model for PanelAssignmentSummaryExpert.
+type PanelAssignmentSummaryExpert struct {
+	Availability            *PanelAssignmentSummaryExpert_Availability `json:"availability"`
+	AvailabilitySetByOffice bool                                       `json:"availability_set_by_office"`
+	FullName                string                                     `json:"full_name"`
+	Holdings                []PanelAssignmentSummaryHolding            `json:"holdings"`
+	IsChair                 bool                                       `json:"is_chair"`
+	PanelName               string                                     `json:"panel_name"`
+	PanelUuid               openapi_types.UUID                         `json:"panel_uuid"`
+	RoundCount              int                                        `json:"round_count"`
+	RoundLeadCount          int                                        `json:"round_lead_count"`
+	RoundSecondCount        int                                        `json:"round_second_count"`
+	UserUuid                openapi_types.UUID                         `json:"user_uuid"`
+	WorkloadLimit           *int                                       `json:"workload_limit"`
+	WorkloadWarning         bool                                       `json:"workload_warning"`
+}
+
+// PanelAssignmentSummaryExpert_Availability defines model for PanelAssignmentSummaryExpert.Availability.
+type PanelAssignmentSummaryExpert_Availability struct {
+	union json.RawMessage
+}
+
+// PanelAssignmentSummaryGap defines model for PanelAssignmentSummaryGap.
+type PanelAssignmentSummaryGap struct {
+	// Holders Holders not revoked, picks waiting for approval included.
+	Holders        int                `json:"holders"`
+	MinHolders     int                `json:"min_holders"`
+	MissingHolders int                `json:"missing_holders"`
+	MissingLead    bool               `json:"missing_lead"`
+	PanelName      string             `json:"panel_name"`
+	PanelUuid      openapi_types.UUID `json:"panel_uuid"`
+	ProposalName   string             `json:"proposal_name"`
+	ProposalSlug   string             `json:"proposal_slug"`
+	ProposalUuid   openapi_types.UUID `json:"proposal_uuid"`
+
+	// Proposed Picks waiting for approval.
+	Proposed int                `json:"proposed"`
+	RoleName string             `json:"role_name"`
+	RoleUuid openapi_types.UUID `json:"role_uuid"`
+}
+
+// PanelAssignmentSummaryHolding defines model for PanelAssignmentSummaryHolding.
+type PanelAssignmentSummaryHolding struct {
+	ApprovalState PanelAssignmentSummaryHolding_ApprovalState `json:"approval_state"`
+	IsLead        bool                                        `json:"is_lead"`
+	ProposalName  string                                      `json:"proposal_name"`
+	ProposalSlug  string                                      `json:"proposal_slug"`
+	ProposalUuid  openapi_types.UUID                          `json:"proposal_uuid"`
+	RoleName      string                                      `json:"role_name"`
+	RoleUuid      openapi_types.UUID                          `json:"role_uuid"`
+}
+
+// PanelAssignmentSummaryHolding_ApprovalState defines model for PanelAssignmentSummaryHolding.ApprovalState.
+type PanelAssignmentSummaryHolding_ApprovalState struct {
+	union json.RawMessage
+}
+
 // PanelReadsEnum defines model for PanelReadsEnum.
 type PanelReadsEnum string
 
@@ -65953,7 +66186,16 @@ type PatchedProtectedCallRequest struct {
 
 	// EvaluationStart When a submitted proposal's evaluation starts: on submission, or for all proposals of a round together at its cut-off. Cannot be changed while the call has proposals submitted or in review.
 	EvaluationStart *EvaluationStartEnum `json:"evaluation_start,omitempty"`
-	ExternalUrl     *string              `json:"external_url,omitempty"`
+
+	// EvaluatorPicksNeedApproval An evaluator picked by anyone but the call's managers (the panel chair completing an assignment step, say) stays proposed, with no access to the proposal, until a call manager approves the pick; a rejected pick goes back to whoever made it with the reason. Off: a pick takes effect at once.
+	EvaluatorPicksNeedApproval *bool `json:"evaluator_picks_need_approval,omitempty"`
+
+	// EvaluatorWorkloadLimit How many proposals of one round an expert may hold an evaluator role on before the picker warns of their workload. Empty: no warning. Nothing is refused.
+	EvaluatorWorkloadLimit *int `json:"evaluator_workload_limit,omitempty"`
+
+	// EvaluatorsNeedAvailability An evaluator role held through the members of the proposal's panel (a rapporteur, say) is given only to members available for the proposal's round: as the call's managers decided it, else as the expert answered it. Without an answer or a decision a member is not available.
+	EvaluatorsNeedAvailability *bool   `json:"evaluators_need_availability,omitempty"`
+	ExternalUrl                *string `json:"external_url,omitempty"`
 
 	// ExtraNonWorkingDays Days not worked in this call besides its managing organization's. Counted when the organization counts working days.
 	ExtraNonWorkingDays *[]NonWorkingPeriodRequest `json:"extra_non_working_days,omitempty"`
@@ -66078,7 +66320,16 @@ type PatchedProtectedCallRequestForm struct {
 
 	// EvaluationStart When a submitted proposal's evaluation starts: on submission, or for all proposals of a round together at its cut-off. Cannot be changed while the call has proposals submitted or in review.
 	EvaluationStart *EvaluationStartEnum `json:"evaluation_start,omitempty"`
-	ExternalUrl     *string              `json:"external_url,omitempty"`
+
+	// EvaluatorPicksNeedApproval An evaluator picked by anyone but the call's managers (the panel chair completing an assignment step, say) stays proposed, with no access to the proposal, until a call manager approves the pick; a rejected pick goes back to whoever made it with the reason. Off: a pick takes effect at once.
+	EvaluatorPicksNeedApproval *bool `json:"evaluator_picks_need_approval,omitempty"`
+
+	// EvaluatorWorkloadLimit How many proposals of one round an expert may hold an evaluator role on before the picker warns of their workload. Empty: no warning. Nothing is refused.
+	EvaluatorWorkloadLimit *int `json:"evaluator_workload_limit,omitempty"`
+
+	// EvaluatorsNeedAvailability An evaluator role held through the members of the proposal's panel (a rapporteur, say) is given only to members available for the proposal's round: as the call's managers decided it, else as the expert answered it. Without an answer or a decision a member is not available.
+	EvaluatorsNeedAvailability *bool   `json:"evaluators_need_availability,omitempty"`
+	ExternalUrl                *string `json:"external_url,omitempty"`
 
 	// ExtraNonWorkingDays Days not worked in this call besides its managing organization's. Counted when the organization counts working days.
 	ExtraNonWorkingDays *[]NonWorkingPeriodRequest `json:"extra_non_working_days,omitempty"`
@@ -66203,7 +66454,16 @@ type PatchedProtectedCallRequestMultipart struct {
 
 	// EvaluationStart When a submitted proposal's evaluation starts: on submission, or for all proposals of a round together at its cut-off. Cannot be changed while the call has proposals submitted or in review.
 	EvaluationStart *EvaluationStartEnum `json:"evaluation_start,omitempty"`
-	ExternalUrl     *string              `json:"external_url,omitempty"`
+
+	// EvaluatorPicksNeedApproval An evaluator picked by anyone but the call's managers (the panel chair completing an assignment step, say) stays proposed, with no access to the proposal, until a call manager approves the pick; a rejected pick goes back to whoever made it with the reason. Off: a pick takes effect at once.
+	EvaluatorPicksNeedApproval *bool `json:"evaluator_picks_need_approval,omitempty"`
+
+	// EvaluatorWorkloadLimit How many proposals of one round an expert may hold an evaluator role on before the picker warns of their workload. Empty: no warning. Nothing is refused.
+	EvaluatorWorkloadLimit *int `json:"evaluator_workload_limit,omitempty"`
+
+	// EvaluatorsNeedAvailability An evaluator role held through the members of the proposal's panel (a rapporteur, say) is given only to members available for the proposal's round: as the call's managers decided it, else as the expert answered it. Without an answer or a decision a member is not available.
+	EvaluatorsNeedAvailability *bool   `json:"evaluators_need_availability,omitempty"`
+	ExternalUrl                *string `json:"external_url,omitempty"`
 
 	// ExtraNonWorkingDays Days not worked in this call besides its managing organization's. Counted when the organization counts working days.
 	ExtraNonWorkingDays *[]NonWorkingPeriodRequest `json:"extra_non_working_days,omitempty"`
@@ -67755,6 +68015,9 @@ type PersonalAccessTokenCreated struct {
 type PersonalAccessTokenNetworkAclRequest struct {
 	AllowedNetworks []string `json:"allowed_networks"`
 }
+
+// PickApprovalStateEnum defines model for PickApprovalStateEnum.
+type PickApprovalStateEnum string
 
 // PlanBillingMode defines model for PlanBillingMode.
 type PlanBillingMode string
@@ -69978,9 +70241,17 @@ type ProposalRoleAssignRequest struct {
 
 // ProposalRoleAssignment defines model for ProposalRoleAssignment.
 type ProposalRoleAssignment struct {
-	AssignedByFullName    *string `json:"assigned_by_full_name,omitempty"`
-	AssignedInStepName    *string `json:"assigned_in_step_name,omitempty"`
-	AwaitsCoiConfirmation *bool   `json:"awaits_coi_confirmation,omitempty"`
+	ApprovalDecidedAt         *time.Time `json:"approval_decided_at,omitempty"`
+	ApprovalDecidedByFullName *string    `json:"approval_decided_by_full_name,omitempty"`
+
+	// ApprovalReason Why the call's managers rejected the pick, for whoever made it.
+	ApprovalReason *string `json:"approval_reason,omitempty"`
+
+	// ApprovalState On a call whose picks wait for a call manager's approval: proposed, approved or rejected. Empty for a pick that needed no approval. A proposed pick gives no access yet.
+	ApprovalState         *ProposalRoleAssignment_ApprovalState `json:"approval_state,omitempty"`
+	AssignedByFullName    *string                               `json:"assigned_by_full_name,omitempty"`
+	AssignedInStepName    *string                               `json:"assigned_in_step_name,omitempty"`
+	AwaitsCoiConfirmation *bool                                 `json:"awaits_coi_confirmation,omitempty"`
 
 	// AwaitsExpertContract The call requires a signed expert contract and none of the holder's covers the proposal's round: the role gives no access, and the holder cannot confirm having no conflict of interest, until the call's managers record one as signed.
 	AwaitsExpertContract *bool   `json:"awaits_expert_contract,omitempty"`
@@ -70026,13 +70297,27 @@ type ProposalRoleAssignment struct {
 	Uuid         *openapi_types.UUID  `json:"uuid,omitempty"`
 }
 
+// ProposalRoleAssignment_ApprovalState On a call whose picks wait for a call manager's approval: proposed, approved or rejected. Empty for a pick that needed no approval. A proposed pick gives no access yet.
+type ProposalRoleAssignment_ApprovalState struct {
+	union json.RawMessage
+}
+
 // ProposalRoleAssignmentActionRequest defines model for ProposalRoleAssignmentActionRequest.
 type ProposalRoleAssignmentActionRequest struct {
 	AssignmentUuid openapi_types.UUID `json:"assignment_uuid"`
 }
 
+// ProposalRoleAssignmentApprovalStateEnum defines model for ProposalRoleAssignmentApprovalStateEnum.
+type ProposalRoleAssignmentApprovalStateEnum string
+
 // ProposalRoleCandidate defines model for ProposalRoleCandidate.
 type ProposalRoleCandidate struct {
+	// Availability Whether the expert is available for the proposal's round: as the call's managers decided it, else as the expert answered it. Null without either.
+	Availability *ProposalRoleCandidate_Availability `json:"availability"`
+
+	// AvailabilitySetByOffice The call's managers decided the availability, not the expert.
+	AvailabilitySetByOffice bool `json:"availability_set_by_office"`
+
 	// Email Shown to staff and those overseeing the call only.
 	Email    *string `json:"email"`
 	FullName string  `json:"full_name"`
@@ -70050,9 +70335,37 @@ type ProposalRoleCandidate struct {
 	HoldsOtherRole bool `json:"holds_other_role"`
 
 	// HoldsRole Whether the user already holds the role on the proposal.
-	HoldsRole bool               `json:"holds_role"`
-	Username  string             `json:"username"`
-	Uuid      openapi_types.UUID `json:"uuid"`
+	HoldsRole bool `json:"holds_role"`
+
+	// RoundCount How many proposals of the round the expert holds the role on, picks waiting for approval included.
+	RoundCount int `json:"round_count"`
+
+	// RoundLeadCount Of those, how many as the role's lead.
+	RoundLeadCount int `json:"round_lead_count"`
+
+	// RoundSecondCount Of those, how many not as the lead.
+	RoundSecondCount int                `json:"round_second_count"`
+	Username         string             `json:"username"`
+	Uuid             openapi_types.UUID `json:"uuid"`
+
+	// WorkloadLimit The call's workload limit per round; null for none.
+	WorkloadLimit *int `json:"workload_limit"`
+
+	// WorkloadWarning The expert already holds the role on as many proposals of the round as the call's workload limit: another pick takes them above it. Nothing is refused.
+	WorkloadWarning bool `json:"workload_warning"`
+}
+
+// ProposalRoleCandidate_Availability Whether the expert is available for the proposal's round: as the call's managers decided it, else as the expert answered it. Null without either.
+type ProposalRoleCandidate_Availability struct {
+	union json.RawMessage
+}
+
+// ProposalRolePickRejectRequest defines model for ProposalRolePickRejectRequest.
+type ProposalRolePickRejectRequest struct {
+	AssignmentUuid openapi_types.UUID `json:"assignment_uuid"`
+
+	// Reason Why the pick is rejected; whoever made it reads it.
+	Reason string `json:"reason"`
 }
 
 // ProposalRun defines model for ProposalRun.
@@ -70366,7 +70679,16 @@ type ProtectedCall struct {
 
 	// EvaluationStart When a submitted proposal's evaluation starts: on submission, or for all proposals of a round together at its cut-off. Cannot be changed while the call has proposals submitted or in review.
 	EvaluationStart *EvaluationStartEnum `json:"evaluation_start,omitempty"`
-	ExternalUrl     *string              `json:"external_url,omitempty"`
+
+	// EvaluatorPicksNeedApproval An evaluator picked by anyone but the call's managers (the panel chair completing an assignment step, say) stays proposed, with no access to the proposal, until a call manager approves the pick; a rejected pick goes back to whoever made it with the reason. Off: a pick takes effect at once.
+	EvaluatorPicksNeedApproval *bool `json:"evaluator_picks_need_approval,omitempty"`
+
+	// EvaluatorWorkloadLimit How many proposals of one round an expert may hold an evaluator role on before the picker warns of their workload. Empty: no warning. Nothing is refused.
+	EvaluatorWorkloadLimit *int `json:"evaluator_workload_limit,omitempty"`
+
+	// EvaluatorsNeedAvailability An evaluator role held through the members of the proposal's panel (a rapporteur, say) is given only to members available for the proposal's round: as the call's managers decided it, else as the expert answered it. Without an answer or a decision a member is not available.
+	EvaluatorsNeedAvailability *bool   `json:"evaluators_need_availability,omitempty"`
+	ExternalUrl                *string `json:"external_url,omitempty"`
 
 	// ExtraNonWorkingDays Days not worked in this call besides its managing organization's. Counted when the organization counts working days.
 	ExtraNonWorkingDays *[]NonWorkingPeriod `json:"extra_non_working_days,omitempty"`
@@ -70535,7 +70857,16 @@ type ProtectedCallRequest struct {
 
 	// EvaluationStart When a submitted proposal's evaluation starts: on submission, or for all proposals of a round together at its cut-off. Cannot be changed while the call has proposals submitted or in review.
 	EvaluationStart *EvaluationStartEnum `json:"evaluation_start,omitempty"`
-	ExternalUrl     *string              `json:"external_url,omitempty"`
+
+	// EvaluatorPicksNeedApproval An evaluator picked by anyone but the call's managers (the panel chair completing an assignment step, say) stays proposed, with no access to the proposal, until a call manager approves the pick; a rejected pick goes back to whoever made it with the reason. Off: a pick takes effect at once.
+	EvaluatorPicksNeedApproval *bool `json:"evaluator_picks_need_approval,omitempty"`
+
+	// EvaluatorWorkloadLimit How many proposals of one round an expert may hold an evaluator role on before the picker warns of their workload. Empty: no warning. Nothing is refused.
+	EvaluatorWorkloadLimit *int `json:"evaluator_workload_limit,omitempty"`
+
+	// EvaluatorsNeedAvailability An evaluator role held through the members of the proposal's panel (a rapporteur, say) is given only to members available for the proposal's round: as the call's managers decided it, else as the expert answered it. Without an answer or a decision a member is not available.
+	EvaluatorsNeedAvailability *bool   `json:"evaluators_need_availability,omitempty"`
+	ExternalUrl                *string `json:"external_url,omitempty"`
 
 	// ExtraNonWorkingDays Days not worked in this call besides its managing organization's. Counted when the organization counts working days.
 	ExtraNonWorkingDays *[]NonWorkingPeriodRequest `json:"extra_non_working_days,omitempty"`
@@ -70661,7 +70992,16 @@ type ProtectedCallRequestForm struct {
 
 	// EvaluationStart When a submitted proposal's evaluation starts: on submission, or for all proposals of a round together at its cut-off. Cannot be changed while the call has proposals submitted or in review.
 	EvaluationStart *EvaluationStartEnum `json:"evaluation_start,omitempty"`
-	ExternalUrl     *string              `json:"external_url,omitempty"`
+
+	// EvaluatorPicksNeedApproval An evaluator picked by anyone but the call's managers (the panel chair completing an assignment step, say) stays proposed, with no access to the proposal, until a call manager approves the pick; a rejected pick goes back to whoever made it with the reason. Off: a pick takes effect at once.
+	EvaluatorPicksNeedApproval *bool `json:"evaluator_picks_need_approval,omitempty"`
+
+	// EvaluatorWorkloadLimit How many proposals of one round an expert may hold an evaluator role on before the picker warns of their workload. Empty: no warning. Nothing is refused.
+	EvaluatorWorkloadLimit *int `json:"evaluator_workload_limit,omitempty"`
+
+	// EvaluatorsNeedAvailability An evaluator role held through the members of the proposal's panel (a rapporteur, say) is given only to members available for the proposal's round: as the call's managers decided it, else as the expert answered it. Without an answer or a decision a member is not available.
+	EvaluatorsNeedAvailability *bool   `json:"evaluators_need_availability,omitempty"`
+	ExternalUrl                *string `json:"external_url,omitempty"`
 
 	// ExtraNonWorkingDays Days not worked in this call besides its managing organization's. Counted when the organization counts working days.
 	ExtraNonWorkingDays *[]NonWorkingPeriodRequest `json:"extra_non_working_days,omitempty"`
@@ -70787,7 +71127,16 @@ type ProtectedCallRequestMultipart struct {
 
 	// EvaluationStart When a submitted proposal's evaluation starts: on submission, or for all proposals of a round together at its cut-off. Cannot be changed while the call has proposals submitted or in review.
 	EvaluationStart *EvaluationStartEnum `json:"evaluation_start,omitempty"`
-	ExternalUrl     *string              `json:"external_url,omitempty"`
+
+	// EvaluatorPicksNeedApproval An evaluator picked by anyone but the call's managers (the panel chair completing an assignment step, say) stays proposed, with no access to the proposal, until a call manager approves the pick; a rejected pick goes back to whoever made it with the reason. Off: a pick takes effect at once.
+	EvaluatorPicksNeedApproval *bool `json:"evaluator_picks_need_approval,omitempty"`
+
+	// EvaluatorWorkloadLimit How many proposals of one round an expert may hold an evaluator role on before the picker warns of their workload. Empty: no warning. Nothing is refused.
+	EvaluatorWorkloadLimit *int `json:"evaluator_workload_limit,omitempty"`
+
+	// EvaluatorsNeedAvailability An evaluator role held through the members of the proposal's panel (a rapporteur, say) is given only to members available for the proposal's round: as the call's managers decided it, else as the expert answered it. Without an answer or a decision a member is not available.
+	EvaluatorsNeedAvailability *bool   `json:"evaluators_need_availability,omitempty"`
+	ExternalUrl                *string `json:"external_url,omitempty"`
 
 	// ExtraNonWorkingDays Days not worked in this call besides its managing organization's. Counted when the organization counts working days.
 	ExtraNonWorkingDays *[]NonWorkingPeriodRequest `json:"extra_non_working_days,omitempty"`
@@ -110303,6 +110652,24 @@ type ProposalBulkStepDecisionsCountParams struct {
 	Uuid     *openapi_types.UUID          `form:"uuid,omitempty" json:"uuid,omitempty"`
 }
 
+// ProposalExpertAvailabilityListParams defines parameters for ProposalExpertAvailabilityList.
+type ProposalExpertAvailabilityListParams struct {
+	// Page A page number within the paginated result set.
+	Page *Page `form:"page,omitempty" json:"page,omitempty"`
+
+	// PageSize Number of results to return per page.
+	PageSize *PageSize `form:"page_size,omitempty" json:"page_size,omitempty"`
+}
+
+// ProposalExpertAvailabilityCountParams defines parameters for ProposalExpertAvailabilityCount.
+type ProposalExpertAvailabilityCountParams struct {
+	// Page A page number within the paginated result set.
+	Page *Page `form:"page,omitempty" json:"page,omitempty"`
+
+	// PageSize Number of results to return per page.
+	PageSize *PageSize `form:"page_size,omitempty" json:"page_size,omitempty"`
+}
+
 // ProposalExpertContractsListParams defines parameters for ProposalExpertContractsList.
 type ProposalExpertContractsListParams struct {
 	CallUuid     *openapi_types.UUID `form:"call_uuid,omitempty" json:"call_uuid,omitempty"`
@@ -111990,6 +112357,15 @@ type ProposalProtectedCallsAffinityMatrixRetrieveParams struct {
 	Scope *AffinityMatrixResponseScopeEnum `form:"scope,omitempty" json:"scope,omitempty"`
 }
 
+// ProposalProtectedCallsAssignmentSummaryRetrieveParams defines parameters for ProposalProtectedCallsAssignmentSummaryRetrieve.
+type ProposalProtectedCallsAssignmentSummaryRetrieveParams struct {
+	// PanelUuid Limit the export to the proposals routed to one panel of the call.
+	PanelUuid *openapi_types.UUID `form:"panel_uuid,omitempty" json:"panel_uuid,omitempty"`
+
+	// RoundUuid The round (cut-off).
+	RoundUuid openapi_types.UUID `form:"round_uuid" json:"round_uuid"`
+}
+
 // ProposalProtectedCallsCalendarRetrieveParams defines parameters for ProposalProtectedCallsCalendarRetrieve.
 type ProposalProtectedCallsCalendarRetrieveParams struct {
 	// End Last day; the end of the start's month by default.
@@ -112062,6 +112438,33 @@ type ProposalProtectedCallsDecidableWorkflowStepsParams struct {
 	// Slug Slug
 	Slug  *string       `form:"slug,omitempty" json:"slug,omitempty"`
 	State *[]CallStates `form:"state,omitempty" json:"state,omitempty"`
+}
+
+// ProposalProtectedCallsExpertAvailabilityListParams defines parameters for ProposalProtectedCallsExpertAvailabilityList.
+type ProposalProtectedCallsExpertAvailabilityListParams struct {
+	// Page A page number within the paginated result set.
+	Page *Page `form:"page,omitempty" json:"page,omitempty"`
+
+	// PageSize Number of results to return per page.
+	PageSize *PageSize `form:"page_size,omitempty" json:"page_size,omitempty"`
+
+	// PanelUuid Limit the export to the proposals routed to one panel of the call.
+	PanelUuid *openapi_types.UUID `form:"panel_uuid,omitempty" json:"panel_uuid,omitempty"`
+
+	// RoundUuid The round (cut-off).
+	RoundUuid openapi_types.UUID `form:"round_uuid" json:"round_uuid"`
+}
+
+// ProposalProtectedCallsExportAssignmentSummaryParams defines parameters for ProposalProtectedCallsExportAssignmentSummary.
+type ProposalProtectedCallsExportAssignmentSummaryParams struct {
+	// FileFormat csv (the default) or xlsx, an Excel workbook of the same header and rows. Named file_format because a bare `format` is read by the API itself.
+	FileFormat *QueryFileFormatEnum `form:"file_format,omitempty" json:"file_format,omitempty"`
+
+	// PanelUuid Limit the export to the proposals routed to one panel of the call.
+	PanelUuid *openapi_types.UUID `form:"panel_uuid,omitempty" json:"panel_uuid,omitempty"`
+
+	// RoundUuid The round (cut-off).
+	RoundUuid openapi_types.UUID `form:"round_uuid" json:"round_uuid"`
 }
 
 // ProposalProtectedCallsExportEvaluationsParams defines parameters for ProposalProtectedCallsExportEvaluations.
@@ -113186,8 +113589,11 @@ type ProposalReviewsRetrieveParams struct {
 
 // ProposalRoleAssignmentsListParams defines parameters for ProposalRoleAssignmentsList.
 type ProposalRoleAssignmentsListParams struct {
-	CallUuid *openapi_types.UUID `form:"call_uuid,omitempty" json:"call_uuid,omitempty"`
-	IsActive *bool               `form:"is_active,omitempty" json:"is_active,omitempty"`
+	// ApprovalState Where a pick waiting for a call manager's approval stands
+	//
+	ApprovalState *ProposalRoleAssignmentApprovalStateEnum `form:"approval_state,omitempty" json:"approval_state,omitempty"`
+	CallUuid      *openapi_types.UUID                      `form:"call_uuid,omitempty" json:"call_uuid,omitempty"`
+	IsActive      *bool                                    `form:"is_active,omitempty" json:"is_active,omitempty"`
 
 	// Page A page number within the paginated result set.
 	Page *Page `form:"page,omitempty" json:"page,omitempty"`
@@ -113195,13 +113601,17 @@ type ProposalRoleAssignmentsListParams struct {
 	// PageSize Number of results to return per page.
 	PageSize     *PageSize           `form:"page_size,omitempty" json:"page_size,omitempty"`
 	ProposalUuid *openapi_types.UUID `form:"proposal_uuid,omitempty" json:"proposal_uuid,omitempty"`
+	RoundUuid    *openapi_types.UUID `form:"round_uuid,omitempty" json:"round_uuid,omitempty"`
 	UserUuid     *openapi_types.UUID `form:"user_uuid,omitempty" json:"user_uuid,omitempty"`
 }
 
 // ProposalRoleAssignmentsCountParams defines parameters for ProposalRoleAssignmentsCount.
 type ProposalRoleAssignmentsCountParams struct {
-	CallUuid *openapi_types.UUID `form:"call_uuid,omitempty" json:"call_uuid,omitempty"`
-	IsActive *bool               `form:"is_active,omitempty" json:"is_active,omitempty"`
+	// ApprovalState Where a pick waiting for a call manager's approval stands
+	//
+	ApprovalState *ProposalRoleAssignmentApprovalStateEnum `form:"approval_state,omitempty" json:"approval_state,omitempty"`
+	CallUuid      *openapi_types.UUID                      `form:"call_uuid,omitempty" json:"call_uuid,omitempty"`
+	IsActive      *bool                                    `form:"is_active,omitempty" json:"is_active,omitempty"`
 
 	// Page A page number within the paginated result set.
 	Page *Page `form:"page,omitempty" json:"page,omitempty"`
@@ -113209,6 +113619,7 @@ type ProposalRoleAssignmentsCountParams struct {
 	// PageSize Number of results to return per page.
 	PageSize     *PageSize           `form:"page_size,omitempty" json:"page_size,omitempty"`
 	ProposalUuid *openapi_types.UUID `form:"proposal_uuid,omitempty" json:"proposal_uuid,omitempty"`
+	RoundUuid    *openapi_types.UUID `form:"round_uuid,omitempty" json:"round_uuid,omitempty"`
 	UserUuid     *openapi_types.UUID `form:"user_uuid,omitempty" json:"user_uuid,omitempty"`
 }
 
@@ -120827,6 +121238,9 @@ type PromotionsCampaignsCreateJSONRequestBody = CampaignRequest
 // PromotionsCampaignsUpdateJSONRequestBody defines body for PromotionsCampaignsUpdate for application/json ContentType.
 type PromotionsCampaignsUpdateJSONRequestBody = CampaignRequest
 
+// ProposalExpertAvailabilityAnswerJSONRequestBody defines body for ProposalExpertAvailabilityAnswer for application/json ContentType.
+type ProposalExpertAvailabilityAnswerJSONRequestBody = ExpertAvailabilityAnswerRequest
+
 // ProposalExpertContractsCreateJSONRequestBody defines body for ProposalExpertContractsCreate for application/json ContentType.
 type ProposalExpertContractsCreateJSONRequestBody = ExpertContractRequest
 
@@ -120844,6 +121258,9 @@ type ProposalProposalsAcceptContributionJSONRequestBody = AcceptStepContribution
 
 // ProposalProposalsAddUserJSONRequestBody defines body for ProposalProposalsAddUser for application/json ContentType.
 type ProposalProposalsAddUserJSONRequestBody = UserRoleCreateRequest
+
+// ProposalProposalsApproveRoleAssignmentJSONRequestBody defines body for ProposalProposalsApproveRoleAssignment for application/json ContentType.
+type ProposalProposalsApproveRoleAssignmentJSONRequestBody = ProposalRoleAssignmentActionRequest
 
 // ProposalProposalsAttachDocumentJSONRequestBody defines body for ProposalProposalsAttachDocument for application/json ContentType.
 type ProposalProposalsAttachDocumentJSONRequestBody = ProposalDocumentationRequest
@@ -120895,6 +121312,9 @@ type ProposalProposalsPreviewAsJSONRequestBody = ProposalPreviewAsRequest
 
 // ProposalProposalsProvisionAwardedItemJSONRequestBody defines body for ProposalProposalsProvisionAwardedItem for application/json ContentType.
 type ProposalProposalsProvisionAwardedItemJSONRequestBody = ProvisionAwardedItemRequest
+
+// ProposalProposalsRejectRoleAssignmentJSONRequestBody defines body for ProposalProposalsRejectRoleAssignment for application/json ContentType.
+type ProposalProposalsRejectRoleAssignmentJSONRequestBody = ProposalRolePickRejectRequest
 
 // ProposalProposalsRejectWorkflowStepJSONRequestBody defines body for ProposalProposalsRejectWorkflowStep for application/json ContentType.
 type ProposalProposalsRejectWorkflowStepJSONRequestBody = RejectWorkflowStepRequest
@@ -121213,6 +121633,9 @@ type ProposalProtectedCallsSendAllAssignmentsJSONRequestBody = SendAllAssignment
 
 // ProposalProtectedCallsSendInvitationsJSONRequestBody defines body for ProposalProtectedCallsSendInvitations for application/json ContentType.
 type ProposalProtectedCallsSendInvitationsJSONRequestBody = PoolRoundRequest
+
+// ProposalProtectedCallsSetExpertAvailabilityJSONRequestBody defines body for ProposalProtectedCallsSetExpertAvailability for application/json ContentType.
+type ProposalProtectedCallsSetExpertAvailabilityJSONRequestBody = ExpertAvailabilityDecisionRequest
 
 // ProposalProtectedCallsStartApplicationFormJSONRequestBody defines body for ProposalProtectedCallsStartApplicationForm for application/json ContentType.
 type ProposalProtectedCallsStartApplicationFormJSONRequestBody = StartApplicationFormRequest
@@ -129427,6 +129850,218 @@ func (t *EventConsumerWebhookUpdateRequest_PayloadFilters_Item) UnmarshalJSON(b 
 	return err
 }
 
+// AsExpertAvailabilityEnum returns the union data inside the ExpertAvailability_ExpertAnswer as a ExpertAvailabilityEnum
+func (t ExpertAvailability_ExpertAnswer) AsExpertAvailabilityEnum() (ExpertAvailabilityEnum, error) {
+	var body ExpertAvailabilityEnum
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromExpertAvailabilityEnum overwrites any union data inside the ExpertAvailability_ExpertAnswer as the provided ExpertAvailabilityEnum
+func (t *ExpertAvailability_ExpertAnswer) FromExpertAvailabilityEnum(v ExpertAvailabilityEnum) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeExpertAvailabilityEnum performs a merge with any union data inside the ExpertAvailability_ExpertAnswer, using the provided ExpertAvailabilityEnum
+func (t *ExpertAvailability_ExpertAnswer) MergeExpertAvailabilityEnum(v ExpertAvailabilityEnum) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsNullEnum returns the union data inside the ExpertAvailability_ExpertAnswer as a NullEnum
+func (t ExpertAvailability_ExpertAnswer) AsNullEnum() (NullEnum, error) {
+	var body NullEnum
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromNullEnum overwrites any union data inside the ExpertAvailability_ExpertAnswer as the provided NullEnum
+func (t *ExpertAvailability_ExpertAnswer) FromNullEnum(v NullEnum) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeNullEnum performs a merge with any union data inside the ExpertAvailability_ExpertAnswer, using the provided NullEnum
+func (t *ExpertAvailability_ExpertAnswer) MergeNullEnum(v NullEnum) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t ExpertAvailability_ExpertAnswer) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *ExpertAvailability_ExpertAnswer) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsExpertAvailabilityEnum returns the union data inside the ExpertAvailability_OfficeDecision as a ExpertAvailabilityEnum
+func (t ExpertAvailability_OfficeDecision) AsExpertAvailabilityEnum() (ExpertAvailabilityEnum, error) {
+	var body ExpertAvailabilityEnum
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromExpertAvailabilityEnum overwrites any union data inside the ExpertAvailability_OfficeDecision as the provided ExpertAvailabilityEnum
+func (t *ExpertAvailability_OfficeDecision) FromExpertAvailabilityEnum(v ExpertAvailabilityEnum) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeExpertAvailabilityEnum performs a merge with any union data inside the ExpertAvailability_OfficeDecision, using the provided ExpertAvailabilityEnum
+func (t *ExpertAvailability_OfficeDecision) MergeExpertAvailabilityEnum(v ExpertAvailabilityEnum) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsNullEnum returns the union data inside the ExpertAvailability_OfficeDecision as a NullEnum
+func (t ExpertAvailability_OfficeDecision) AsNullEnum() (NullEnum, error) {
+	var body NullEnum
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromNullEnum overwrites any union data inside the ExpertAvailability_OfficeDecision as the provided NullEnum
+func (t *ExpertAvailability_OfficeDecision) FromNullEnum(v NullEnum) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeNullEnum performs a merge with any union data inside the ExpertAvailability_OfficeDecision, using the provided NullEnum
+func (t *ExpertAvailability_OfficeDecision) MergeNullEnum(v NullEnum) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t ExpertAvailability_OfficeDecision) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *ExpertAvailability_OfficeDecision) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsExpertAvailabilityEnum returns the union data inside the ExpertAvailabilityDecisionRequest_Decision as a ExpertAvailabilityEnum
+func (t ExpertAvailabilityDecisionRequest_Decision) AsExpertAvailabilityEnum() (ExpertAvailabilityEnum, error) {
+	var body ExpertAvailabilityEnum
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromExpertAvailabilityEnum overwrites any union data inside the ExpertAvailabilityDecisionRequest_Decision as the provided ExpertAvailabilityEnum
+func (t *ExpertAvailabilityDecisionRequest_Decision) FromExpertAvailabilityEnum(v ExpertAvailabilityEnum) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeExpertAvailabilityEnum performs a merge with any union data inside the ExpertAvailabilityDecisionRequest_Decision, using the provided ExpertAvailabilityEnum
+func (t *ExpertAvailabilityDecisionRequest_Decision) MergeExpertAvailabilityEnum(v ExpertAvailabilityEnum) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsBlankEnum returns the union data inside the ExpertAvailabilityDecisionRequest_Decision as a BlankEnum
+func (t ExpertAvailabilityDecisionRequest_Decision) AsBlankEnum() (BlankEnum, error) {
+	var body BlankEnum
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromBlankEnum overwrites any union data inside the ExpertAvailabilityDecisionRequest_Decision as the provided BlankEnum
+func (t *ExpertAvailabilityDecisionRequest_Decision) FromBlankEnum(v BlankEnum) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeBlankEnum performs a merge with any union data inside the ExpertAvailabilityDecisionRequest_Decision, using the provided BlankEnum
+func (t *ExpertAvailabilityDecisionRequest_Decision) MergeBlankEnum(v BlankEnum) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsNullEnum returns the union data inside the ExpertAvailabilityDecisionRequest_Decision as a NullEnum
+func (t ExpertAvailabilityDecisionRequest_Decision) AsNullEnum() (NullEnum, error) {
+	var body NullEnum
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromNullEnum overwrites any union data inside the ExpertAvailabilityDecisionRequest_Decision as the provided NullEnum
+func (t *ExpertAvailabilityDecisionRequest_Decision) FromNullEnum(v NullEnum) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeNullEnum performs a merge with any union data inside the ExpertAvailabilityDecisionRequest_Decision, using the provided NullEnum
+func (t *ExpertAvailabilityDecisionRequest_Decision) MergeNullEnum(v NullEnum) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t ExpertAvailabilityDecisionRequest_Decision) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *ExpertAvailabilityDecisionRequest_Decision) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
 // AsExternalSubnetGatewayIp0 returns the union data inside the ExternalSubnet_GatewayIp as a ExternalSubnetGatewayIp0
 func (t ExternalSubnet_GatewayIp) AsExternalSubnetGatewayIp0() (ExternalSubnetGatewayIp0, error) {
 	var body ExternalSubnetGatewayIp0
@@ -135958,6 +136593,130 @@ func (t *OrderFlowStep_Mode) UnmarshalJSON(b []byte) error {
 	return err
 }
 
+// AsExpertAvailabilityEnum returns the union data inside the PanelAssignmentSummaryExpert_Availability as a ExpertAvailabilityEnum
+func (t PanelAssignmentSummaryExpert_Availability) AsExpertAvailabilityEnum() (ExpertAvailabilityEnum, error) {
+	var body ExpertAvailabilityEnum
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromExpertAvailabilityEnum overwrites any union data inside the PanelAssignmentSummaryExpert_Availability as the provided ExpertAvailabilityEnum
+func (t *PanelAssignmentSummaryExpert_Availability) FromExpertAvailabilityEnum(v ExpertAvailabilityEnum) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeExpertAvailabilityEnum performs a merge with any union data inside the PanelAssignmentSummaryExpert_Availability, using the provided ExpertAvailabilityEnum
+func (t *PanelAssignmentSummaryExpert_Availability) MergeExpertAvailabilityEnum(v ExpertAvailabilityEnum) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsNullEnum returns the union data inside the PanelAssignmentSummaryExpert_Availability as a NullEnum
+func (t PanelAssignmentSummaryExpert_Availability) AsNullEnum() (NullEnum, error) {
+	var body NullEnum
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromNullEnum overwrites any union data inside the PanelAssignmentSummaryExpert_Availability as the provided NullEnum
+func (t *PanelAssignmentSummaryExpert_Availability) FromNullEnum(v NullEnum) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeNullEnum performs a merge with any union data inside the PanelAssignmentSummaryExpert_Availability, using the provided NullEnum
+func (t *PanelAssignmentSummaryExpert_Availability) MergeNullEnum(v NullEnum) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PanelAssignmentSummaryExpert_Availability) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PanelAssignmentSummaryExpert_Availability) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsPickApprovalStateEnum returns the union data inside the PanelAssignmentSummaryHolding_ApprovalState as a PickApprovalStateEnum
+func (t PanelAssignmentSummaryHolding_ApprovalState) AsPickApprovalStateEnum() (PickApprovalStateEnum, error) {
+	var body PickApprovalStateEnum
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPickApprovalStateEnum overwrites any union data inside the PanelAssignmentSummaryHolding_ApprovalState as the provided PickApprovalStateEnum
+func (t *PanelAssignmentSummaryHolding_ApprovalState) FromPickApprovalStateEnum(v PickApprovalStateEnum) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergePickApprovalStateEnum performs a merge with any union data inside the PanelAssignmentSummaryHolding_ApprovalState, using the provided PickApprovalStateEnum
+func (t *PanelAssignmentSummaryHolding_ApprovalState) MergePickApprovalStateEnum(v PickApprovalStateEnum) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsBlankEnum returns the union data inside the PanelAssignmentSummaryHolding_ApprovalState as a BlankEnum
+func (t PanelAssignmentSummaryHolding_ApprovalState) AsBlankEnum() (BlankEnum, error) {
+	var body BlankEnum
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromBlankEnum overwrites any union data inside the PanelAssignmentSummaryHolding_ApprovalState as the provided BlankEnum
+func (t *PanelAssignmentSummaryHolding_ApprovalState) FromBlankEnum(v BlankEnum) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeBlankEnum performs a merge with any union data inside the PanelAssignmentSummaryHolding_ApprovalState, using the provided BlankEnum
+func (t *PanelAssignmentSummaryHolding_ApprovalState) MergeBlankEnum(v BlankEnum) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PanelAssignmentSummaryHolding_ApprovalState) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PanelAssignmentSummaryHolding_ApprovalState) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
 // AsAttachmentEnum returns the union data inside the PasskeyCredential_Attachment as a AttachmentEnum
 func (t PasskeyCredential_Attachment) AsAttachmentEnum() (AttachmentEnum, error) {
 	var body AttachmentEnum
@@ -138602,6 +139361,130 @@ func (t ProposalReview_RejectionCause) MarshalJSON() ([]byte, error) {
 }
 
 func (t *ProposalReview_RejectionCause) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsPickApprovalStateEnum returns the union data inside the ProposalRoleAssignment_ApprovalState as a PickApprovalStateEnum
+func (t ProposalRoleAssignment_ApprovalState) AsPickApprovalStateEnum() (PickApprovalStateEnum, error) {
+	var body PickApprovalStateEnum
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPickApprovalStateEnum overwrites any union data inside the ProposalRoleAssignment_ApprovalState as the provided PickApprovalStateEnum
+func (t *ProposalRoleAssignment_ApprovalState) FromPickApprovalStateEnum(v PickApprovalStateEnum) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergePickApprovalStateEnum performs a merge with any union data inside the ProposalRoleAssignment_ApprovalState, using the provided PickApprovalStateEnum
+func (t *ProposalRoleAssignment_ApprovalState) MergePickApprovalStateEnum(v PickApprovalStateEnum) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsBlankEnum returns the union data inside the ProposalRoleAssignment_ApprovalState as a BlankEnum
+func (t ProposalRoleAssignment_ApprovalState) AsBlankEnum() (BlankEnum, error) {
+	var body BlankEnum
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromBlankEnum overwrites any union data inside the ProposalRoleAssignment_ApprovalState as the provided BlankEnum
+func (t *ProposalRoleAssignment_ApprovalState) FromBlankEnum(v BlankEnum) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeBlankEnum performs a merge with any union data inside the ProposalRoleAssignment_ApprovalState, using the provided BlankEnum
+func (t *ProposalRoleAssignment_ApprovalState) MergeBlankEnum(v BlankEnum) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t ProposalRoleAssignment_ApprovalState) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *ProposalRoleAssignment_ApprovalState) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsExpertAvailabilityEnum returns the union data inside the ProposalRoleCandidate_Availability as a ExpertAvailabilityEnum
+func (t ProposalRoleCandidate_Availability) AsExpertAvailabilityEnum() (ExpertAvailabilityEnum, error) {
+	var body ExpertAvailabilityEnum
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromExpertAvailabilityEnum overwrites any union data inside the ProposalRoleCandidate_Availability as the provided ExpertAvailabilityEnum
+func (t *ProposalRoleCandidate_Availability) FromExpertAvailabilityEnum(v ExpertAvailabilityEnum) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeExpertAvailabilityEnum performs a merge with any union data inside the ProposalRoleCandidate_Availability, using the provided ExpertAvailabilityEnum
+func (t *ProposalRoleCandidate_Availability) MergeExpertAvailabilityEnum(v ExpertAvailabilityEnum) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsNullEnum returns the union data inside the ProposalRoleCandidate_Availability as a NullEnum
+func (t ProposalRoleCandidate_Availability) AsNullEnum() (NullEnum, error) {
+	var body NullEnum
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromNullEnum overwrites any union data inside the ProposalRoleCandidate_Availability as the provided NullEnum
+func (t *ProposalRoleCandidate_Availability) FromNullEnum(v NullEnum) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeNullEnum performs a merge with any union data inside the ProposalRoleCandidate_Availability, using the provided NullEnum
+func (t *ProposalRoleCandidate_Availability) MergeNullEnum(v NullEnum) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t ProposalRoleCandidate_Availability) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *ProposalRoleCandidate_Availability) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
@@ -166091,6 +166974,28 @@ type ClientInterface interface {
 	// Corresponds with GET /api/proposal-calendar-feed/{token}.ics (the `ProposalCalendarFeedIcsRetrieve` operationId).
 	ProposalCalendarFeedIcsRetrieve(ctx context.Context, token string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// ProposalExpertAvailabilityList performs a GET /api/proposal-expert-availability/ (the `ProposalExpertAvailabilityList` operationId) request.
+	//
+	// The rounds the caller may answer for -- of the calls they hold the panel member role for, on the round or on its call, whose results are not out yet -- the soonest cut-off first, each with their answer and the call managers' decision.
+	ProposalExpertAvailabilityList(ctx context.Context, params *ProposalExpertAvailabilityListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ProposalExpertAvailabilityCount performs a HEAD /api/proposal-expert-availability/ (the `ProposalExpertAvailabilityCount` operationId) request.
+	//
+	// Get number of items in the collection matching the request parameters.
+	ProposalExpertAvailabilityCount(ctx context.Context, params *ProposalExpertAvailabilityCountParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ProposalExpertAvailabilityAnswerWithBody performs a POST /api/proposal-expert-availability/answer/ (the `ProposalExpertAvailabilityAnswer` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Answer whether one is available to evaluate a round's proposals. Refused for a round the caller holds no panel member role for, and once its results are out. The call managers' decision, when made, still counts over the answer.
+	ProposalExpertAvailabilityAnswerWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ProposalExpertAvailabilityAnswer performs a POST /api/proposal-expert-availability/answer/ (the `ProposalExpertAvailabilityAnswer` operationId) request.
+	// Takes a body of the `application/json` content type.
+	//
+	// Answer whether one is available to evaluate a round's proposals. Refused for a round the caller holds no panel member role for, and once its results are out. The call managers' decision, when made, still counts over the answer.
+	ProposalExpertAvailabilityAnswer(ctx context.Context, body ProposalExpertAvailabilityAnswerJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// ProposalExpertContractsList performs a GET /api/proposal-expert-contracts/ (the `ProposalExpertContractsList` operationId) request.
 	ProposalExpertContractsList(ctx context.Context, params *ProposalExpertContractsListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -166254,6 +167159,18 @@ type ClientInterface interface {
 	//
 	// Manually advance a workflow that is awaiting call-manager confirmation.
 	ProposalProposalsAdvanceWorkflowStep(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ProposalProposalsApproveRoleAssignmentWithBody performs a POST /api/proposal-proposals/{uuid}/approve_role_assignment/ (the `ProposalProposalsApproveRoleAssignment` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Approve a pick waiting for a call manager's approval: it takes effect, and its holder is told, as for a pick made by the call's managers. Refused while a conflict of interest stands between the expert and the proposal. For staff and those overseeing the call.
+	ProposalProposalsApproveRoleAssignmentWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ProposalProposalsApproveRoleAssignment performs a POST /api/proposal-proposals/{uuid}/approve_role_assignment/ (the `ProposalProposalsApproveRoleAssignment` operationId) request.
+	// Takes a body of the `application/json` content type.
+	//
+	// Approve a pick waiting for a call manager's approval: it takes effect, and its holder is told, as for a pick made by the call's managers. Refused while a conflict of interest stands between the expert and the proposal. For staff and those overseeing the call.
+	ProposalProposalsApproveRoleAssignment(ctx context.Context, uuid openapi_types.UUID, body ProposalProposalsApproveRoleAssignmentJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ProposalProposalsAttachDocumentWithBody performs a POST /api/proposal-proposals/{uuid}/attach_document/ (the `ProposalProposalsAttachDocument` operationId) request,
 	// with any type of body and a specified content type.
@@ -166546,6 +167463,18 @@ type ClientInterface interface {
 	// Order an item of an allocated proposal's award again: one that allocation could not order (see its provision_error) or whose order the provider refused. Call managers and staff, once the provider's offering takes orders again.
 	ProposalProposalsProvisionAwardedItem(ctx context.Context, uuid openapi_types.UUID, body ProposalProposalsProvisionAwardedItemJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// ProposalProposalsRejectRoleAssignmentWithBody performs a POST /api/proposal-proposals/{uuid}/reject_role_assignment/ (the `ProposalProposalsRejectRoleAssignment` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Reject a pick waiting for a call manager's approval, saying why: the pick is revoked, and whoever made it reads the reason (approval_reason) among the proposal's revoked assignments and picks someone else. The expert is not told. For staff and those overseeing the call.
+	ProposalProposalsRejectRoleAssignmentWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ProposalProposalsRejectRoleAssignment performs a POST /api/proposal-proposals/{uuid}/reject_role_assignment/ (the `ProposalProposalsRejectRoleAssignment` operationId) request.
+	// Takes a body of the `application/json` content type.
+	//
+	// Reject a pick waiting for a call manager's approval, saying why: the pick is revoked, and whoever made it reads the reason (approval_reason) among the proposal's revoked assignments and picks someone else. The expert is not told. For staff and those overseeing the call.
+	ProposalProposalsRejectRoleAssignment(ctx context.Context, uuid openapi_types.UUID, body ProposalProposalsRejectRoleAssignmentJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// ProposalProposalsRejectWorkflowStepWithBody performs a POST /api/proposal-proposals/{uuid}/reject_workflow_step/ (the `ProposalProposalsRejectWorkflowStep` operationId) request,
 	// with any type of body and a specified content type.
 	//
@@ -166721,18 +167650,18 @@ type ClientInterface interface {
 	// ProposalProposalsRevokeRoleAssignmentWithBody performs a POST /api/proposal-proposals/{uuid}/revoke_role_assignment/ (the `ProposalProposalsRevokeRoleAssignment` operationId) request,
 	// with any type of body and a specified content type.
 	//
-	// Take an evaluator role away. The holder loses the access it gave; the assignment is kept as history. The completer of an assignment step takes away only their own; the call manager anyone's.
+	// Take an evaluator role away. The holder loses the access it gave; the assignment is kept as history. The completer of an assignment step takes away only their own, and withdraws a pick of theirs still waiting for approval; the call manager anyone's.
 	ProposalProposalsRevokeRoleAssignmentWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ProposalProposalsRevokeRoleAssignment performs a POST /api/proposal-proposals/{uuid}/revoke_role_assignment/ (the `ProposalProposalsRevokeRoleAssignment` operationId) request.
 	// Takes a body of the `application/json` content type.
 	//
-	// Take an evaluator role away. The holder loses the access it gave; the assignment is kept as history. The completer of an assignment step takes away only their own; the call manager anyone's.
+	// Take an evaluator role away. The holder loses the access it gave; the assignment is kept as history. The completer of an assignment step takes away only their own, and withdraws a pick of theirs still waiting for approval; the call manager anyone's.
 	ProposalProposalsRevokeRoleAssignment(ctx context.Context, uuid openapi_types.UUID, body ProposalProposalsRevokeRoleAssignmentJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ProposalProposalsRoleAssignmentCandidatesList performs a GET /api/proposal-proposals/{uuid}/role_assignment_candidates/ (the `ProposalProposalsRoleAssignmentCandidatesList` operationId) request.
 	//
-	// Users who may hold the role on the proposal by its eligibility, at most 50 (10 for a role any user may hold), with whether they can be assigned: a conflict of interest on record or another evaluator role on the proposal rules them out. The applicant team is left out. Email, and whether a conflict is on record, are shown to staff and those overseeing the call only -- email for a role any user may hold to staff only; anyone else finds a user by email only by their whole address. For whoever may assign the role.
+	// Users who may hold the role on the proposal by its eligibility, at most 50 (10 for a role any user may hold), with whether they can be assigned: a conflict of interest on record or another evaluator role on the proposal rules them out. On a call asking for available experts, a role held through the panel's members lists only the members available for the proposal's round. Each candidate comes with their availability for the round and how many proposals of the round they hold the role on, lead and second apart, against the call's workload limit. The applicant team is left out. Email, and whether a conflict is on record, are shown to staff and those overseeing the call only -- email for a role any user may hold to staff only; anyone else finds a user by email only by their whole address. For whoever may assign the role.
 	ProposalProposalsRoleAssignmentCandidatesList(ctx context.Context, uuid openapi_types.UUID, params *ProposalProposalsRoleAssignmentCandidatesListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ProposalProposalsRoleAssignmentsList performs a GET /api/proposal-proposals/{uuid}/role_assignments/ (the `ProposalProposalsRoleAssignmentsList` operationId) request.
@@ -166743,13 +167672,13 @@ type ClientInterface interface {
 	// ProposalProposalsRoleAssignmentsSetWithBody performs a POST /api/proposal-proposals/{uuid}/role_assignments/ (the `ProposalProposalsRoleAssignmentsSet` operationId) request,
 	// with any type of body and a specified content type.
 	//
-	// Assign an evaluator role on the proposal. Call managers at any time, the completer of an assignment step for the role while it runs -- who may make someone the lead only while the role has none, or when they are its lead handing it over. Refused for an ineligible user, a recorded conflict of interest, a member of the applicant team, or one holder too many.
+	// Assign an evaluator role on the proposal. Call managers at any time, the completer of an assignment step for the role while it runs -- who may make someone the lead only while the role has none, or when they are its lead handing it over. Refused for an ineligible user, an expert not available for the round where the call asks for it, a recorded conflict of interest, a member of the applicant team, or one holder too many. On a call whose picks wait for approval, a pick by anyone but the call's managers is made proposed (approval_state): it gives no access and tells nobody until a call manager approves it.
 	ProposalProposalsRoleAssignmentsSetWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ProposalProposalsRoleAssignmentsSet performs a POST /api/proposal-proposals/{uuid}/role_assignments/ (the `ProposalProposalsRoleAssignmentsSet` operationId) request.
 	// Takes a body of the `application/json` content type.
 	//
-	// Assign an evaluator role on the proposal. Call managers at any time, the completer of an assignment step for the role while it runs -- who may make someone the lead only while the role has none, or when they are its lead handing it over. Refused for an ineligible user, a recorded conflict of interest, a member of the applicant team, or one holder too many.
+	// Assign an evaluator role on the proposal. Call managers at any time, the completer of an assignment step for the role while it runs -- who may make someone the lead only while the role has none, or when they are its lead handing it over. Refused for an ineligible user, an expert not available for the round where the call asks for it, a recorded conflict of interest, a member of the applicant team, or one holder too many. On a call whose picks wait for approval, a pick by anyone but the call's managers is made proposed (approval_state): it gives no access and tells nobody until a call manager approves it.
 	ProposalProposalsRoleAssignmentsSet(ctx context.Context, uuid openapi_types.UUID, body ProposalProposalsRoleAssignmentsSetJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ProposalProposalsRunAdministrativeChecks Run the proposal's automatic administrative checks again
@@ -167157,6 +168086,13 @@ type ClientInterface interface {
 	// Get or update the call's assignment settings: the response window of review assignments, reminders and reassignment. A call without settings reads the defaults.
 	ProposalProtectedCallsAssignmentConfigurationPartialUpdate(ctx context.Context, uuid openapi_types.UUID, body ProposalProtectedCallsAssignmentConfigurationPartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// ProposalProtectedCallsAssignmentSummaryRetrieve Who holds a round's panel-based evaluator roles, per panel
+	//
+	// For one round and one panel (or every panel, for those overseeing the call): each of the panel's experts with their availability for the round, how many proposals of the round they hold the call's panel-member evaluator roles on (lead and second apart, against the call's workload limit) and the panel's proposals they hold one on; the panel's proposals short of a role's required holders or of its lead, or with picks waiting for approval; and the conflicts of interest recorded and not yet reviewed between the panel's experts and its proposals -- the last for those overseeing the call only, null for a chair. Open to those overseeing the call and to a panel's chair for their panel. Never lists a proposal the caller applies with.
+	//
+	// Corresponds with GET /api/proposal-protected-calls/{uuid}/assignment-summary/ (the `ProposalProtectedCallsAssignmentSummaryRetrieve` operationId).
+	ProposalProtectedCallsAssignmentSummaryRetrieve(ctx context.Context, uuid openapi_types.UUID, params *ProposalProtectedCallsAssignmentSummaryRetrieveParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// ProposalProtectedCallsAttachDocumentsWithBody performs a POST /api/proposal-protected-calls/{uuid}/attach_documents/ (the `ProposalProtectedCallsAttachDocuments` operationId) request,
 	// with any type of body and a specified content type.
 	//
@@ -167308,6 +168244,20 @@ type ClientInterface interface {
 	//
 	// Duplicate a call. The new call inherits the source call's configuration (offerings, rounds, workflow steps, resource templates, role mappings, documents, and COI/matching/assignment/applicant-visibility settings) and starts in draft state. Proposals, reviews, team permissions, and reviewer-pool memberships are not copied. The new call uses the source call's forms, or its own copies of them with copy_forms.
 	ProposalProtectedCallsDuplicate(ctx context.Context, uuid openapi_types.UUID, body ProposalProtectedCallsDuplicateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ProposalProtectedCallsExpertAvailabilityList The experts' availability for a round
+	//
+	// The panel members of a round -- of one panel, its chair and members, when panel_uuid names it -- each with their own answer whether they are available to evaluate the round's proposals and the call managers' decision, which counts over it. Open to those overseeing the call and to a panel's chair for their panel.
+	//
+	// Corresponds with GET /api/proposal-protected-calls/{uuid}/expert-availability/ (the `ProposalProtectedCallsExpertAvailabilityList` operationId).
+	ProposalProtectedCallsExpertAvailabilityList(ctx context.Context, uuid openapi_types.UUID, params *ProposalProtectedCallsExpertAvailabilityListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ProposalProtectedCallsExportAssignmentSummary Export who holds a round's panel-based evaluator roles
+	//
+	// The assignment-summary as one table, CSV or an Excel workbook: a row per expert and proposal they hold a role on, a row per gap and a row per pending conflict, told apart by the Section column.
+	//
+	// Corresponds with GET /api/proposal-protected-calls/{uuid}/export-assignment-summary/ (the `ProposalProtectedCallsExportAssignmentSummary` operationId).
+	ProposalProtectedCallsExportAssignmentSummary(ctx context.Context, uuid openapi_types.UUID, params *ProposalProtectedCallsExportAssignmentSummaryParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ProposalProtectedCallsExportEvaluations performs a GET /api/proposal-protected-calls/{uuid}/export-evaluations/ (the `ProposalProtectedCallsExportEvaluations` operationId) request.
 	//
@@ -168083,6 +169033,24 @@ type ClientInterface interface {
 	//
 	// Send invitations to all confirmed suggestions: to the round named, on a call whose team is per round.
 	ProposalProtectedCallsSendInvitations(ctx context.Context, uuid openapi_types.UUID, body ProposalProtectedCallsSendInvitationsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ProposalProtectedCallsSetExpertAvailabilityWithBody Decide whether an expert is available for a round
+	//
+	// Confirm or override a panel member's own answer whether they are available to evaluate the round's proposals; null leaves it to their answer again. On a call asking for available experts, only an available member is offered and given an evaluator role held through the proposal's panel. Refused for someone not a panel member of the round, and once the round's results are out.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/proposal-protected-calls/{uuid}/set-expert-availability/ (the `ProposalProtectedCallsSetExpertAvailability` operationId).
+	ProposalProtectedCallsSetExpertAvailabilityWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ProposalProtectedCallsSetExpertAvailability Decide whether an expert is available for a round
+	//
+	// Confirm or override a panel member's own answer whether they are available to evaluate the round's proposals; null leaves it to their answer again. On a call asking for available experts, only an available member is offered and given an evaluator role held through the proposal's panel. Refused for someone not a panel member of the round, and once the round's results are out.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/proposal-protected-calls/{uuid}/set-expert-availability/ (the `ProposalProtectedCallsSetExpertAvailability` operationId).
+	ProposalProtectedCallsSetExpertAvailability(ctx context.Context, uuid openapi_types.UUID, body ProposalProtectedCallsSetExpertAvailabilityJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ProposalProtectedCallsStartApplicationFormWithBody performs a POST /api/proposal-protected-calls/{uuid}/start_application_form/ (the `ProposalProtectedCallsStartApplicationForm` operationId) request,
 	// with any type of body and a specified content type.
@@ -229116,6 +230084,68 @@ func (c *Client) ProposalCalendarFeedIcsRetrieve(ctx context.Context, token stri
 	return c.Client.Do(req)
 }
 
+// ProposalExpertAvailabilityList performs a GET /api/proposal-expert-availability/ (the `ProposalExpertAvailabilityList` operationId) request.
+//
+// The rounds the caller may answer for -- of the calls they hold the panel member role for, on the round or on its call, whose results are not out yet -- the soonest cut-off first, each with their answer and the call managers' decision.
+func (c *Client) ProposalExpertAvailabilityList(ctx context.Context, params *ProposalExpertAvailabilityListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewProposalExpertAvailabilityListRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ProposalExpertAvailabilityCount performs a HEAD /api/proposal-expert-availability/ (the `ProposalExpertAvailabilityCount` operationId) request.
+//
+// Get number of items in the collection matching the request parameters.
+func (c *Client) ProposalExpertAvailabilityCount(ctx context.Context, params *ProposalExpertAvailabilityCountParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewProposalExpertAvailabilityCountRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ProposalExpertAvailabilityAnswerWithBody performs a POST /api/proposal-expert-availability/answer/ (the `ProposalExpertAvailabilityAnswer` operationId) request,
+// with any type of body and a specified content type.
+//
+// Answer whether one is available to evaluate a round's proposals. Refused for a round the caller holds no panel member role for, and once its results are out. The call managers' decision, when made, still counts over the answer.
+func (c *Client) ProposalExpertAvailabilityAnswerWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewProposalExpertAvailabilityAnswerRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ProposalExpertAvailabilityAnswer performs a POST /api/proposal-expert-availability/answer/ (the `ProposalExpertAvailabilityAnswer` operationId) request.
+// Takes a body of the `application/json` content type.
+//
+// Answer whether one is available to evaluate a round's proposals. Refused for a round the caller holds no panel member role for, and once its results are out. The call managers' decision, when made, still counts over the answer.
+func (c *Client) ProposalExpertAvailabilityAnswer(ctx context.Context, body ProposalExpertAvailabilityAnswerJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewProposalExpertAvailabilityAnswerRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // ProposalExpertContractsList performs a GET /api/proposal-expert-contracts/ (the `ProposalExpertContractsList` operationId) request.
 func (c *Client) ProposalExpertContractsList(ctx context.Context, params *ProposalExpertContractsListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewProposalExpertContractsListRequest(c.Server, params)
@@ -229610,6 +230640,38 @@ func (c *Client) ProposalProposalsAdministrativeChecksList(ctx context.Context, 
 // Manually advance a workflow that is awaiting call-manager confirmation.
 func (c *Client) ProposalProposalsAdvanceWorkflowStep(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewProposalProposalsAdvanceWorkflowStepRequest(c.Server, uuid)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ProposalProposalsApproveRoleAssignmentWithBody performs a POST /api/proposal-proposals/{uuid}/approve_role_assignment/ (the `ProposalProposalsApproveRoleAssignment` operationId) request,
+// with any type of body and a specified content type.
+//
+// Approve a pick waiting for a call manager's approval: it takes effect, and its holder is told, as for a pick made by the call's managers. Refused while a conflict of interest stands between the expert and the proposal. For staff and those overseeing the call.
+func (c *Client) ProposalProposalsApproveRoleAssignmentWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewProposalProposalsApproveRoleAssignmentRequestWithBody(c.Server, uuid, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ProposalProposalsApproveRoleAssignment performs a POST /api/proposal-proposals/{uuid}/approve_role_assignment/ (the `ProposalProposalsApproveRoleAssignment` operationId) request.
+// Takes a body of the `application/json` content type.
+//
+// Approve a pick waiting for a call manager's approval: it takes effect, and its holder is told, as for a pick made by the call's managers. Refused while a conflict of interest stands between the expert and the proposal. For staff and those overseeing the call.
+func (c *Client) ProposalProposalsApproveRoleAssignment(ctx context.Context, uuid openapi_types.UUID, body ProposalProposalsApproveRoleAssignmentJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewProposalProposalsApproveRoleAssignmentRequest(c.Server, uuid, body)
 	if err != nil {
 		return nil, err
 	}
@@ -230391,6 +231453,38 @@ func (c *Client) ProposalProposalsProvisionAwardedItem(ctx context.Context, uuid
 	return c.Client.Do(req)
 }
 
+// ProposalProposalsRejectRoleAssignmentWithBody performs a POST /api/proposal-proposals/{uuid}/reject_role_assignment/ (the `ProposalProposalsRejectRoleAssignment` operationId) request,
+// with any type of body and a specified content type.
+//
+// Reject a pick waiting for a call manager's approval, saying why: the pick is revoked, and whoever made it reads the reason (approval_reason) among the proposal's revoked assignments and picks someone else. The expert is not told. For staff and those overseeing the call.
+func (c *Client) ProposalProposalsRejectRoleAssignmentWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewProposalProposalsRejectRoleAssignmentRequestWithBody(c.Server, uuid, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ProposalProposalsRejectRoleAssignment performs a POST /api/proposal-proposals/{uuid}/reject_role_assignment/ (the `ProposalProposalsRejectRoleAssignment` operationId) request.
+// Takes a body of the `application/json` content type.
+//
+// Reject a pick waiting for a call manager's approval, saying why: the pick is revoked, and whoever made it reads the reason (approval_reason) among the proposal's revoked assignments and picks someone else. The expert is not told. For staff and those overseeing the call.
+func (c *Client) ProposalProposalsRejectRoleAssignment(ctx context.Context, uuid openapi_types.UUID, body ProposalProposalsRejectRoleAssignmentJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewProposalProposalsRejectRoleAssignmentRequest(c.Server, uuid, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // ProposalProposalsRejectWorkflowStepWithBody performs a POST /api/proposal-proposals/{uuid}/reject_workflow_step/ (the `ProposalProposalsRejectWorkflowStep` operationId) request,
 // with any type of body and a specified content type.
 //
@@ -230886,7 +231980,7 @@ func (c *Client) ProposalProposalsReviewerSuggestionCandidatesList(ctx context.C
 // ProposalProposalsRevokeRoleAssignmentWithBody performs a POST /api/proposal-proposals/{uuid}/revoke_role_assignment/ (the `ProposalProposalsRevokeRoleAssignment` operationId) request,
 // with any type of body and a specified content type.
 //
-// Take an evaluator role away. The holder loses the access it gave; the assignment is kept as history. The completer of an assignment step takes away only their own; the call manager anyone's.
+// Take an evaluator role away. The holder loses the access it gave; the assignment is kept as history. The completer of an assignment step takes away only their own, and withdraws a pick of theirs still waiting for approval; the call manager anyone's.
 func (c *Client) ProposalProposalsRevokeRoleAssignmentWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewProposalProposalsRevokeRoleAssignmentRequestWithBody(c.Server, uuid, contentType, body)
 	if err != nil {
@@ -230902,7 +231996,7 @@ func (c *Client) ProposalProposalsRevokeRoleAssignmentWithBody(ctx context.Conte
 // ProposalProposalsRevokeRoleAssignment performs a POST /api/proposal-proposals/{uuid}/revoke_role_assignment/ (the `ProposalProposalsRevokeRoleAssignment` operationId) request.
 // Takes a body of the `application/json` content type.
 //
-// Take an evaluator role away. The holder loses the access it gave; the assignment is kept as history. The completer of an assignment step takes away only their own; the call manager anyone's.
+// Take an evaluator role away. The holder loses the access it gave; the assignment is kept as history. The completer of an assignment step takes away only their own, and withdraws a pick of theirs still waiting for approval; the call manager anyone's.
 func (c *Client) ProposalProposalsRevokeRoleAssignment(ctx context.Context, uuid openapi_types.UUID, body ProposalProposalsRevokeRoleAssignmentJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewProposalProposalsRevokeRoleAssignmentRequest(c.Server, uuid, body)
 	if err != nil {
@@ -230917,7 +232011,7 @@ func (c *Client) ProposalProposalsRevokeRoleAssignment(ctx context.Context, uuid
 
 // ProposalProposalsRoleAssignmentCandidatesList performs a GET /api/proposal-proposals/{uuid}/role_assignment_candidates/ (the `ProposalProposalsRoleAssignmentCandidatesList` operationId) request.
 //
-// Users who may hold the role on the proposal by its eligibility, at most 50 (10 for a role any user may hold), with whether they can be assigned: a conflict of interest on record or another evaluator role on the proposal rules them out. The applicant team is left out. Email, and whether a conflict is on record, are shown to staff and those overseeing the call only -- email for a role any user may hold to staff only; anyone else finds a user by email only by their whole address. For whoever may assign the role.
+// Users who may hold the role on the proposal by its eligibility, at most 50 (10 for a role any user may hold), with whether they can be assigned: a conflict of interest on record or another evaluator role on the proposal rules them out. On a call asking for available experts, a role held through the panel's members lists only the members available for the proposal's round. Each candidate comes with their availability for the round and how many proposals of the round they hold the role on, lead and second apart, against the call's workload limit. The applicant team is left out. Email, and whether a conflict is on record, are shown to staff and those overseeing the call only -- email for a role any user may hold to staff only; anyone else finds a user by email only by their whole address. For whoever may assign the role.
 func (c *Client) ProposalProposalsRoleAssignmentCandidatesList(ctx context.Context, uuid openapi_types.UUID, params *ProposalProposalsRoleAssignmentCandidatesListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewProposalProposalsRoleAssignmentCandidatesListRequest(c.Server, uuid, params)
 	if err != nil {
@@ -230948,7 +232042,7 @@ func (c *Client) ProposalProposalsRoleAssignmentsList(ctx context.Context, uuid 
 // ProposalProposalsRoleAssignmentsSetWithBody performs a POST /api/proposal-proposals/{uuid}/role_assignments/ (the `ProposalProposalsRoleAssignmentsSet` operationId) request,
 // with any type of body and a specified content type.
 //
-// Assign an evaluator role on the proposal. Call managers at any time, the completer of an assignment step for the role while it runs -- who may make someone the lead only while the role has none, or when they are its lead handing it over. Refused for an ineligible user, a recorded conflict of interest, a member of the applicant team, or one holder too many.
+// Assign an evaluator role on the proposal. Call managers at any time, the completer of an assignment step for the role while it runs -- who may make someone the lead only while the role has none, or when they are its lead handing it over. Refused for an ineligible user, an expert not available for the round where the call asks for it, a recorded conflict of interest, a member of the applicant team, or one holder too many. On a call whose picks wait for approval, a pick by anyone but the call's managers is made proposed (approval_state): it gives no access and tells nobody until a call manager approves it.
 func (c *Client) ProposalProposalsRoleAssignmentsSetWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewProposalProposalsRoleAssignmentsSetRequestWithBody(c.Server, uuid, contentType, body)
 	if err != nil {
@@ -230964,7 +232058,7 @@ func (c *Client) ProposalProposalsRoleAssignmentsSetWithBody(ctx context.Context
 // ProposalProposalsRoleAssignmentsSet performs a POST /api/proposal-proposals/{uuid}/role_assignments/ (the `ProposalProposalsRoleAssignmentsSet` operationId) request.
 // Takes a body of the `application/json` content type.
 //
-// Assign an evaluator role on the proposal. Call managers at any time, the completer of an assignment step for the role while it runs -- who may make someone the lead only while the role has none, or when they are its lead handing it over. Refused for an ineligible user, a recorded conflict of interest, a member of the applicant team, or one holder too many.
+// Assign an evaluator role on the proposal. Call managers at any time, the completer of an assignment step for the role while it runs -- who may make someone the lead only while the role has none, or when they are its lead handing it over. Refused for an ineligible user, an expert not available for the round where the call asks for it, a recorded conflict of interest, a member of the applicant team, or one holder too many. On a call whose picks wait for approval, a pick by anyone but the call's managers is made proposed (approval_state): it gives no access and tells nobody until a call manager approves it.
 func (c *Client) ProposalProposalsRoleAssignmentsSet(ctx context.Context, uuid openapi_types.UUID, body ProposalProposalsRoleAssignmentsSetJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewProposalProposalsRoleAssignmentsSetRequest(c.Server, uuid, body)
 	if err != nil {
@@ -232102,6 +233196,23 @@ func (c *Client) ProposalProtectedCallsAssignmentConfigurationPartialUpdate(ctx 
 	return c.Client.Do(req)
 }
 
+// ProposalProtectedCallsAssignmentSummaryRetrieve Who holds a round's panel-based evaluator roles, per panel
+//
+// For one round and one panel (or every panel, for those overseeing the call): each of the panel's experts with their availability for the round, how many proposals of the round they hold the call's panel-member evaluator roles on (lead and second apart, against the call's workload limit) and the panel's proposals they hold one on; the panel's proposals short of a role's required holders or of its lead, or with picks waiting for approval; and the conflicts of interest recorded and not yet reviewed between the panel's experts and its proposals -- the last for those overseeing the call only, null for a chair. Open to those overseeing the call and to a panel's chair for their panel. Never lists a proposal the caller applies with.
+//
+// Corresponds with GET /api/proposal-protected-calls/{uuid}/assignment-summary/ (the `ProposalProtectedCallsAssignmentSummaryRetrieve` operationId).
+func (c *Client) ProposalProtectedCallsAssignmentSummaryRetrieve(ctx context.Context, uuid openapi_types.UUID, params *ProposalProtectedCallsAssignmentSummaryRetrieveParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewProposalProtectedCallsAssignmentSummaryRetrieveRequest(c.Server, uuid, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // ProposalProtectedCallsAttachDocumentsWithBody performs a POST /api/proposal-protected-calls/{uuid}/attach_documents/ (the `ProposalProtectedCallsAttachDocuments` operationId) request,
 // with any type of body and a specified content type.
 //
@@ -232494,6 +233605,40 @@ func (c *Client) ProposalProtectedCallsDuplicateWithBody(ctx context.Context, uu
 // Duplicate a call. The new call inherits the source call's configuration (offerings, rounds, workflow steps, resource templates, role mappings, documents, and COI/matching/assignment/applicant-visibility settings) and starts in draft state. Proposals, reviews, team permissions, and reviewer-pool memberships are not copied. The new call uses the source call's forms, or its own copies of them with copy_forms.
 func (c *Client) ProposalProtectedCallsDuplicate(ctx context.Context, uuid openapi_types.UUID, body ProposalProtectedCallsDuplicateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewProposalProtectedCallsDuplicateRequest(c.Server, uuid, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ProposalProtectedCallsExpertAvailabilityList The experts' availability for a round
+//
+// The panel members of a round -- of one panel, its chair and members, when panel_uuid names it -- each with their own answer whether they are available to evaluate the round's proposals and the call managers' decision, which counts over it. Open to those overseeing the call and to a panel's chair for their panel.
+//
+// Corresponds with GET /api/proposal-protected-calls/{uuid}/expert-availability/ (the `ProposalProtectedCallsExpertAvailabilityList` operationId).
+func (c *Client) ProposalProtectedCallsExpertAvailabilityList(ctx context.Context, uuid openapi_types.UUID, params *ProposalProtectedCallsExpertAvailabilityListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewProposalProtectedCallsExpertAvailabilityListRequest(c.Server, uuid, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ProposalProtectedCallsExportAssignmentSummary Export who holds a round's panel-based evaluator roles
+//
+// The assignment-summary as one table, CSV or an Excel workbook: a row per expert and proposal they hold a role on, a row per gap and a row per pending conflict, told apart by the Section column.
+//
+// Corresponds with GET /api/proposal-protected-calls/{uuid}/export-assignment-summary/ (the `ProposalProtectedCallsExportAssignmentSummary` operationId).
+func (c *Client) ProposalProtectedCallsExportAssignmentSummary(ctx context.Context, uuid openapi_types.UUID, params *ProposalProtectedCallsExportAssignmentSummaryParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewProposalProtectedCallsExportAssignmentSummaryRequest(c.Server, uuid, params)
 	if err != nil {
 		return nil, err
 	}
@@ -234749,6 +235894,44 @@ func (c *Client) ProposalProtectedCallsSendInvitationsWithBody(ctx context.Conte
 // Send invitations to all confirmed suggestions: to the round named, on a call whose team is per round.
 func (c *Client) ProposalProtectedCallsSendInvitations(ctx context.Context, uuid openapi_types.UUID, body ProposalProtectedCallsSendInvitationsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewProposalProtectedCallsSendInvitationsRequest(c.Server, uuid, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ProposalProtectedCallsSetExpertAvailabilityWithBody Decide whether an expert is available for a round
+//
+// Confirm or override a panel member's own answer whether they are available to evaluate the round's proposals; null leaves it to their answer again. On a call asking for available experts, only an available member is offered and given an evaluator role held through the proposal's panel. Refused for someone not a panel member of the round, and once the round's results are out.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/proposal-protected-calls/{uuid}/set-expert-availability/ (the `ProposalProtectedCallsSetExpertAvailability` operationId).
+func (c *Client) ProposalProtectedCallsSetExpertAvailabilityWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewProposalProtectedCallsSetExpertAvailabilityRequestWithBody(c.Server, uuid, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ProposalProtectedCallsSetExpertAvailability Decide whether an expert is available for a round
+//
+// Confirm or override a panel member's own answer whether they are available to evaluate the round's proposals; null leaves it to their answer again. On a call asking for available experts, only an available member is offered and given an evaluator role held through the proposal's panel. Refused for someone not a panel member of the round, and once the round's results are out.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/proposal-protected-calls/{uuid}/set-expert-availability/ (the `ProposalProtectedCallsSetExpertAvailability` operationId).
+func (c *Client) ProposalProtectedCallsSetExpertAvailability(ctx context.Context, uuid openapi_types.UUID, body ProposalProtectedCallsSetExpertAvailabilityJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewProposalProtectedCallsSetExpertAvailabilityRequest(c.Server, uuid, body)
 	if err != nil {
 		return nil, err
 	}
@@ -453768,6 +454951,178 @@ func NewProposalCalendarFeedIcsRetrieveRequest(server string, token string) (*ht
 	return req, nil
 }
 
+// NewProposalExpertAvailabilityListRequest constructs an http.Request for the ProposalExpertAvailabilityList method
+func NewProposalExpertAvailabilityListRequest(server string, params *ProposalExpertAvailabilityListParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/proposal-expert-availability/")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Page != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page", *params.Page, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PageSize != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page_size", *params.PageSize, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewProposalExpertAvailabilityCountRequest constructs an http.Request for the ProposalExpertAvailabilityCount method
+func NewProposalExpertAvailabilityCountRequest(server string, params *ProposalExpertAvailabilityCountParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/proposal-expert-availability/")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Page != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page", *params.Page, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PageSize != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page_size", *params.PageSize, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodHead, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewProposalExpertAvailabilityAnswerRequest calls the generic ProposalExpertAvailabilityAnswer builder with application/json body
+func NewProposalExpertAvailabilityAnswerRequest(server string, body ProposalExpertAvailabilityAnswerJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewProposalExpertAvailabilityAnswerRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewProposalExpertAvailabilityAnswerRequestWithBody constructs an http.Request for the ProposalExpertAvailabilityAnswer method, with any body, and a specified content type
+func NewProposalExpertAvailabilityAnswerRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/proposal-expert-availability/answer/")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewProposalExpertContractsListRequest constructs an http.Request for the ProposalExpertContractsList method
 func NewProposalExpertContractsListRequest(server string, params *ProposalExpertContractsListParams) (*http.Request, error) {
 	var err error
@@ -457179,6 +458534,53 @@ func NewProposalProposalsAdvanceWorkflowStepRequest(server string, uuid openapi_
 	return req, nil
 }
 
+// NewProposalProposalsApproveRoleAssignmentRequest calls the generic ProposalProposalsApproveRoleAssignment builder with application/json body
+func NewProposalProposalsApproveRoleAssignmentRequest(server string, uuid openapi_types.UUID, body ProposalProposalsApproveRoleAssignmentJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewProposalProposalsApproveRoleAssignmentRequestWithBody(server, uuid, "application/json", bodyReader)
+}
+
+// NewProposalProposalsApproveRoleAssignmentRequestWithBody constructs an http.Request for the ProposalProposalsApproveRoleAssignment method, with any body, and a specified content type
+func NewProposalProposalsApproveRoleAssignmentRequestWithBody(server string, uuid openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/proposal-proposals/%s/approve_role_assignment/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewProposalProposalsAttachDocumentRequest calls the generic ProposalProposalsAttachDocument builder with application/json body
 func NewProposalProposalsAttachDocumentRequest(server string, uuid openapi_types.UUID, body ProposalProposalsAttachDocumentJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
@@ -460192,6 +461594,53 @@ func NewProposalProposalsProvisionAwardedItemRequestWithBody(server string, uuid
 	}
 
 	operationPath := fmt.Sprintf("/api/proposal-proposals/%s/provision_awarded_item/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewProposalProposalsRejectRoleAssignmentRequest calls the generic ProposalProposalsRejectRoleAssignment builder with application/json body
+func NewProposalProposalsRejectRoleAssignmentRequest(server string, uuid openapi_types.UUID, body ProposalProposalsRejectRoleAssignmentJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewProposalProposalsRejectRoleAssignmentRequestWithBody(server, uuid, "application/json", bodyReader)
+}
+
+// NewProposalProposalsRejectRoleAssignmentRequestWithBody constructs an http.Request for the ProposalProposalsRejectRoleAssignment method, with any body, and a specified content type
+func NewProposalProposalsRejectRoleAssignmentRequestWithBody(server string, uuid openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/proposal-proposals/%s/reject_role_assignment/", pathParam0)
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -467237,6 +468686,75 @@ func NewProposalProtectedCallsAssignmentConfigurationPartialUpdateRequestWithBod
 	return req, nil
 }
 
+// NewProposalProtectedCallsAssignmentSummaryRetrieveRequest constructs an http.Request for the ProposalProtectedCallsAssignmentSummaryRetrieve method
+func NewProposalProtectedCallsAssignmentSummaryRetrieveRequest(server string, uuid openapi_types.UUID, params *ProposalProtectedCallsAssignmentSummaryRetrieveParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/proposal-protected-calls/%s/assignment-summary/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.PanelUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "panel_uuid", *params.PanelUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "round_uuid", params.RoundUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewProposalProtectedCallsAttachDocumentsRequest calls the generic ProposalProtectedCallsAttachDocuments builder with application/json body
 func NewProposalProtectedCallsAttachDocumentsRequest(server string, uuid openapi_types.UUID, body ProposalProtectedCallsAttachDocumentsJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
@@ -468288,6 +469806,180 @@ func NewProposalProtectedCallsDuplicateRequestWithBody(server string, uuid opena
 	}
 
 	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewProposalProtectedCallsExpertAvailabilityListRequest constructs an http.Request for the ProposalProtectedCallsExpertAvailabilityList method
+func NewProposalProtectedCallsExpertAvailabilityListRequest(server string, uuid openapi_types.UUID, params *ProposalProtectedCallsExpertAvailabilityListParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/proposal-protected-calls/%s/expert-availability/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Page != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page", *params.Page, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PageSize != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page_size", *params.PageSize, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PanelUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "panel_uuid", *params.PanelUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "round_uuid", params.RoundUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewProposalProtectedCallsExportAssignmentSummaryRequest constructs an http.Request for the ProposalProtectedCallsExportAssignmentSummary method
+func NewProposalProtectedCallsExportAssignmentSummaryRequest(server string, uuid openapi_types.UUID, params *ProposalProtectedCallsExportAssignmentSummaryParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/proposal-protected-calls/%s/export-assignment-summary/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.FileFormat != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "file_format", *params.FileFormat, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PanelUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "panel_uuid", *params.PanelUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "round_uuid", params.RoundUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
 
 	return req, nil
 }
@@ -475243,6 +476935,53 @@ func NewProposalProtectedCallsSendInvitationsRequestWithBody(server string, uuid
 	return req, nil
 }
 
+// NewProposalProtectedCallsSetExpertAvailabilityRequest calls the generic ProposalProtectedCallsSetExpertAvailability builder with application/json body
+func NewProposalProtectedCallsSetExpertAvailabilityRequest(server string, uuid openapi_types.UUID, body ProposalProtectedCallsSetExpertAvailabilityJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewProposalProtectedCallsSetExpertAvailabilityRequestWithBody(server, uuid, "application/json", bodyReader)
+}
+
+// NewProposalProtectedCallsSetExpertAvailabilityRequestWithBody constructs an http.Request for the ProposalProtectedCallsSetExpertAvailability method, with any body, and a specified content type
+func NewProposalProtectedCallsSetExpertAvailabilityRequestWithBody(server string, uuid openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/proposal-protected-calls/%s/set-expert-availability/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewProposalProtectedCallsStartApplicationFormRequest calls the generic ProposalProtectedCallsStartApplicationForm builder with application/json body
 func NewProposalProtectedCallsStartApplicationFormRequest(server string, uuid openapi_types.UUID, body ProposalProtectedCallsStartApplicationFormJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
@@ -480498,6 +482237,18 @@ func NewProposalRoleAssignmentsListRequest(server string, params *ProposalRoleAs
 		// per the OpenAPI spec (e.g. "color=blue,black,brown").
 		var rawQueryFragments []string
 
+		if params.ApprovalState != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "approval_state", *params.ApprovalState, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.CallUuid != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "call_uuid", *params.CallUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
@@ -480549,6 +482300,18 @@ func NewProposalRoleAssignmentsListRequest(server string, params *ProposalRoleAs
 		if params.ProposalUuid != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "proposal_uuid", *params.ProposalUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.RoundUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "round_uuid", *params.RoundUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -480612,6 +482375,18 @@ func NewProposalRoleAssignmentsCountRequest(server string, params *ProposalRoleA
 		// per the OpenAPI spec (e.g. "color=blue,black,brown").
 		var rawQueryFragments []string
 
+		if params.ApprovalState != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "approval_state", *params.ApprovalState, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.CallUuid != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "call_uuid", *params.CallUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
@@ -480663,6 +482438,18 @@ func NewProposalRoleAssignmentsCountRequest(server string, params *ProposalRoleA
 		if params.ProposalUuid != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "proposal_uuid", *params.ProposalUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.RoundUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "round_uuid", *params.RoundUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -551549,6 +553336,34 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /api/proposal-calendar-feed/{token}.ics (the `ProposalCalendarFeedIcsRetrieve` operationId).
 	ProposalCalendarFeedIcsRetrieveWithResponse(ctx context.Context, token string, reqEditors ...RequestEditorFn) (*ProposalCalendarFeedIcsRetrieveResponse, error)
 
+	// ProposalExpertAvailabilityListWithResponse performs a GET /api/proposal-expert-availability/ (the `ProposalExpertAvailabilityList` operationId) request.
+	//
+	// The rounds the caller may answer for -- of the calls they hold the panel member role for, on the round or on its call, whose results are not out yet -- the soonest cut-off first, each with their answer and the call managers' decision.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	ProposalExpertAvailabilityListWithResponse(ctx context.Context, params *ProposalExpertAvailabilityListParams, reqEditors ...RequestEditorFn) (*ProposalExpertAvailabilityListResponse, error)
+
+	// ProposalExpertAvailabilityCountWithResponse performs a HEAD /api/proposal-expert-availability/ (the `ProposalExpertAvailabilityCount` operationId) request.
+	//
+	// Get number of items in the collection matching the request parameters.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	ProposalExpertAvailabilityCountWithResponse(ctx context.Context, params *ProposalExpertAvailabilityCountParams, reqEditors ...RequestEditorFn) (*ProposalExpertAvailabilityCountResponse, error)
+
+	// ProposalExpertAvailabilityAnswerWithBodyWithResponse performs a POST /api/proposal-expert-availability/answer/ (the `ProposalExpertAvailabilityAnswer` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Answer whether one is available to evaluate a round's proposals. Refused for a round the caller holds no panel member role for, and once its results are out. The call managers' decision, when made, still counts over the answer.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	ProposalExpertAvailabilityAnswerWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ProposalExpertAvailabilityAnswerResponse, error)
+
+	// ProposalExpertAvailabilityAnswerWithResponse performs a POST /api/proposal-expert-availability/answer/ (the `ProposalExpertAvailabilityAnswer` operationId) request.
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Answer whether one is available to evaluate a round's proposals. Refused for a round the caller holds no panel member role for, and once its results are out. The call managers' decision, when made, still counts over the answer.
+	ProposalExpertAvailabilityAnswerWithResponse(ctx context.Context, body ProposalExpertAvailabilityAnswerJSONRequestBody, reqEditors ...RequestEditorFn) (*ProposalExpertAvailabilityAnswerResponse, error)
+
 	// ProposalExpertContractsListWithResponse performs a GET /api/proposal-expert-contracts/ (the `ProposalExpertContractsList` operationId) request.
 	//
 	// Returns a wrapper object for the known response body format(s).
@@ -551766,6 +553581,20 @@ type ClientWithResponsesInterface interface {
 	//
 	// Returns a wrapper object for the known response body format(s).
 	ProposalProposalsAdvanceWorkflowStepWithResponse(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*ProposalProposalsAdvanceWorkflowStepResponse, error)
+
+	// ProposalProposalsApproveRoleAssignmentWithBodyWithResponse performs a POST /api/proposal-proposals/{uuid}/approve_role_assignment/ (the `ProposalProposalsApproveRoleAssignment` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Approve a pick waiting for a call manager's approval: it takes effect, and its holder is told, as for a pick made by the call's managers. Refused while a conflict of interest stands between the expert and the proposal. For staff and those overseeing the call.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	ProposalProposalsApproveRoleAssignmentWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ProposalProposalsApproveRoleAssignmentResponse, error)
+
+	// ProposalProposalsApproveRoleAssignmentWithResponse performs a POST /api/proposal-proposals/{uuid}/approve_role_assignment/ (the `ProposalProposalsApproveRoleAssignment` operationId) request.
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Approve a pick waiting for a call manager's approval: it takes effect, and its holder is told, as for a pick made by the call's managers. Refused while a conflict of interest stands between the expert and the proposal. For staff and those overseeing the call.
+	ProposalProposalsApproveRoleAssignmentWithResponse(ctx context.Context, uuid openapi_types.UUID, body ProposalProposalsApproveRoleAssignmentJSONRequestBody, reqEditors ...RequestEditorFn) (*ProposalProposalsApproveRoleAssignmentResponse, error)
 
 	// ProposalProposalsAttachDocumentWithBodyWithResponse performs a POST /api/proposal-proposals/{uuid}/attach_document/ (the `ProposalProposalsAttachDocument` operationId) request,
 	// with any type of body and a specified content type.
@@ -552118,6 +553947,20 @@ type ClientWithResponsesInterface interface {
 	// Order an item of an allocated proposal's award again: one that allocation could not order (see its provision_error) or whose order the provider refused. Call managers and staff, once the provider's offering takes orders again.
 	ProposalProposalsProvisionAwardedItemWithResponse(ctx context.Context, uuid openapi_types.UUID, body ProposalProposalsProvisionAwardedItemJSONRequestBody, reqEditors ...RequestEditorFn) (*ProposalProposalsProvisionAwardedItemResponse, error)
 
+	// ProposalProposalsRejectRoleAssignmentWithBodyWithResponse performs a POST /api/proposal-proposals/{uuid}/reject_role_assignment/ (the `ProposalProposalsRejectRoleAssignment` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Reject a pick waiting for a call manager's approval, saying why: the pick is revoked, and whoever made it reads the reason (approval_reason) among the proposal's revoked assignments and picks someone else. The expert is not told. For staff and those overseeing the call.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	ProposalProposalsRejectRoleAssignmentWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ProposalProposalsRejectRoleAssignmentResponse, error)
+
+	// ProposalProposalsRejectRoleAssignmentWithResponse performs a POST /api/proposal-proposals/{uuid}/reject_role_assignment/ (the `ProposalProposalsRejectRoleAssignment` operationId) request.
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Reject a pick waiting for a call manager's approval, saying why: the pick is revoked, and whoever made it reads the reason (approval_reason) among the proposal's revoked assignments and picks someone else. The expert is not told. For staff and those overseeing the call.
+	ProposalProposalsRejectRoleAssignmentWithResponse(ctx context.Context, uuid openapi_types.UUID, body ProposalProposalsRejectRoleAssignmentJSONRequestBody, reqEditors ...RequestEditorFn) (*ProposalProposalsRejectRoleAssignmentResponse, error)
+
 	// ProposalProposalsRejectWorkflowStepWithBodyWithResponse performs a POST /api/proposal-proposals/{uuid}/reject_workflow_step/ (the `ProposalProposalsRejectWorkflowStep` operationId) request,
 	// with any type of body and a specified content type.
 	//
@@ -552333,7 +554176,7 @@ type ClientWithResponsesInterface interface {
 	// ProposalProposalsRevokeRoleAssignmentWithBodyWithResponse performs a POST /api/proposal-proposals/{uuid}/revoke_role_assignment/ (the `ProposalProposalsRevokeRoleAssignment` operationId) request,
 	// with any type of body and a specified content type.
 	//
-	// Take an evaluator role away. The holder loses the access it gave; the assignment is kept as history. The completer of an assignment step takes away only their own; the call manager anyone's.
+	// Take an evaluator role away. The holder loses the access it gave; the assignment is kept as history. The completer of an assignment step takes away only their own, and withdraws a pick of theirs still waiting for approval; the call manager anyone's.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	ProposalProposalsRevokeRoleAssignmentWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ProposalProposalsRevokeRoleAssignmentResponse, error)
@@ -552341,12 +554184,12 @@ type ClientWithResponsesInterface interface {
 	// ProposalProposalsRevokeRoleAssignmentWithResponse performs a POST /api/proposal-proposals/{uuid}/revoke_role_assignment/ (the `ProposalProposalsRevokeRoleAssignment` operationId) request.
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
-	// Take an evaluator role away. The holder loses the access it gave; the assignment is kept as history. The completer of an assignment step takes away only their own; the call manager anyone's.
+	// Take an evaluator role away. The holder loses the access it gave; the assignment is kept as history. The completer of an assignment step takes away only their own, and withdraws a pick of theirs still waiting for approval; the call manager anyone's.
 	ProposalProposalsRevokeRoleAssignmentWithResponse(ctx context.Context, uuid openapi_types.UUID, body ProposalProposalsRevokeRoleAssignmentJSONRequestBody, reqEditors ...RequestEditorFn) (*ProposalProposalsRevokeRoleAssignmentResponse, error)
 
 	// ProposalProposalsRoleAssignmentCandidatesListWithResponse performs a GET /api/proposal-proposals/{uuid}/role_assignment_candidates/ (the `ProposalProposalsRoleAssignmentCandidatesList` operationId) request.
 	//
-	// Users who may hold the role on the proposal by its eligibility, at most 50 (10 for a role any user may hold), with whether they can be assigned: a conflict of interest on record or another evaluator role on the proposal rules them out. The applicant team is left out. Email, and whether a conflict is on record, are shown to staff and those overseeing the call only -- email for a role any user may hold to staff only; anyone else finds a user by email only by their whole address. For whoever may assign the role.
+	// Users who may hold the role on the proposal by its eligibility, at most 50 (10 for a role any user may hold), with whether they can be assigned: a conflict of interest on record or another evaluator role on the proposal rules them out. On a call asking for available experts, a role held through the panel's members lists only the members available for the proposal's round. Each candidate comes with their availability for the round and how many proposals of the round they hold the role on, lead and second apart, against the call's workload limit. The applicant team is left out. Email, and whether a conflict is on record, are shown to staff and those overseeing the call only -- email for a role any user may hold to staff only; anyone else finds a user by email only by their whole address. For whoever may assign the role.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	ProposalProposalsRoleAssignmentCandidatesListWithResponse(ctx context.Context, uuid openapi_types.UUID, params *ProposalProposalsRoleAssignmentCandidatesListParams, reqEditors ...RequestEditorFn) (*ProposalProposalsRoleAssignmentCandidatesListResponse, error)
@@ -552361,7 +554204,7 @@ type ClientWithResponsesInterface interface {
 	// ProposalProposalsRoleAssignmentsSetWithBodyWithResponse performs a POST /api/proposal-proposals/{uuid}/role_assignments/ (the `ProposalProposalsRoleAssignmentsSet` operationId) request,
 	// with any type of body and a specified content type.
 	//
-	// Assign an evaluator role on the proposal. Call managers at any time, the completer of an assignment step for the role while it runs -- who may make someone the lead only while the role has none, or when they are its lead handing it over. Refused for an ineligible user, a recorded conflict of interest, a member of the applicant team, or one holder too many.
+	// Assign an evaluator role on the proposal. Call managers at any time, the completer of an assignment step for the role while it runs -- who may make someone the lead only while the role has none, or when they are its lead handing it over. Refused for an ineligible user, an expert not available for the round where the call asks for it, a recorded conflict of interest, a member of the applicant team, or one holder too many. On a call whose picks wait for approval, a pick by anyone but the call's managers is made proposed (approval_state): it gives no access and tells nobody until a call manager approves it.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	ProposalProposalsRoleAssignmentsSetWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ProposalProposalsRoleAssignmentsSetResponse, error)
@@ -552369,7 +554212,7 @@ type ClientWithResponsesInterface interface {
 	// ProposalProposalsRoleAssignmentsSetWithResponse performs a POST /api/proposal-proposals/{uuid}/role_assignments/ (the `ProposalProposalsRoleAssignmentsSet` operationId) request.
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
-	// Assign an evaluator role on the proposal. Call managers at any time, the completer of an assignment step for the role while it runs -- who may make someone the lead only while the role has none, or when they are its lead handing it over. Refused for an ineligible user, a recorded conflict of interest, a member of the applicant team, or one holder too many.
+	// Assign an evaluator role on the proposal. Call managers at any time, the completer of an assignment step for the role while it runs -- who may make someone the lead only while the role has none, or when they are its lead handing it over. Refused for an ineligible user, an expert not available for the round where the call asks for it, a recorded conflict of interest, a member of the applicant team, or one holder too many. On a call whose picks wait for approval, a pick by anyone but the call's managers is made proposed (approval_state): it gives no access and tells nobody until a call manager approves it.
 	ProposalProposalsRoleAssignmentsSetWithResponse(ctx context.Context, uuid openapi_types.UUID, body ProposalProposalsRoleAssignmentsSetJSONRequestBody, reqEditors ...RequestEditorFn) (*ProposalProposalsRoleAssignmentsSetResponse, error)
 
 	// ProposalProposalsRunAdministrativeChecksWithResponse Run the proposal's automatic administrative checks again
@@ -552871,6 +554714,15 @@ type ClientWithResponsesInterface interface {
 	// Get or update the call's assignment settings: the response window of review assignments, reminders and reassignment. A call without settings reads the defaults.
 	ProposalProtectedCallsAssignmentConfigurationPartialUpdateWithResponse(ctx context.Context, uuid openapi_types.UUID, body ProposalProtectedCallsAssignmentConfigurationPartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsAssignmentConfigurationPartialUpdateResponse, error)
 
+	// ProposalProtectedCallsAssignmentSummaryRetrieveWithResponse Who holds a round's panel-based evaluator roles, per panel
+	//
+	// For one round and one panel (or every panel, for those overseeing the call): each of the panel's experts with their availability for the round, how many proposals of the round they hold the call's panel-member evaluator roles on (lead and second apart, against the call's workload limit) and the panel's proposals they hold one on; the panel's proposals short of a role's required holders or of its lead, or with picks waiting for approval; and the conflicts of interest recorded and not yet reviewed between the panel's experts and its proposals -- the last for those overseeing the call only, null for a chair. Open to those overseeing the call and to a panel's chair for their panel. Never lists a proposal the caller applies with.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/proposal-protected-calls/{uuid}/assignment-summary/ (the `ProposalProtectedCallsAssignmentSummaryRetrieve` operationId).
+	ProposalProtectedCallsAssignmentSummaryRetrieveWithResponse(ctx context.Context, uuid openapi_types.UUID, params *ProposalProtectedCallsAssignmentSummaryRetrieveParams, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsAssignmentSummaryRetrieveResponse, error)
+
 	// ProposalProtectedCallsAttachDocumentsWithBodyWithResponse performs a POST /api/proposal-protected-calls/{uuid}/attach_documents/ (the `ProposalProtectedCallsAttachDocuments` operationId) request,
 	// with any type of body and a specified content type.
 	//
@@ -553050,6 +554902,24 @@ type ClientWithResponsesInterface interface {
 	//
 	// Duplicate a call. The new call inherits the source call's configuration (offerings, rounds, workflow steps, resource templates, role mappings, documents, and COI/matching/assignment/applicant-visibility settings) and starts in draft state. Proposals, reviews, team permissions, and reviewer-pool memberships are not copied. The new call uses the source call's forms, or its own copies of them with copy_forms.
 	ProposalProtectedCallsDuplicateWithResponse(ctx context.Context, uuid openapi_types.UUID, body ProposalProtectedCallsDuplicateJSONRequestBody, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsDuplicateResponse, error)
+
+	// ProposalProtectedCallsExpertAvailabilityListWithResponse The experts' availability for a round
+	//
+	// The panel members of a round -- of one panel, its chair and members, when panel_uuid names it -- each with their own answer whether they are available to evaluate the round's proposals and the call managers' decision, which counts over it. Open to those overseeing the call and to a panel's chair for their panel.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/proposal-protected-calls/{uuid}/expert-availability/ (the `ProposalProtectedCallsExpertAvailabilityList` operationId).
+	ProposalProtectedCallsExpertAvailabilityListWithResponse(ctx context.Context, uuid openapi_types.UUID, params *ProposalProtectedCallsExpertAvailabilityListParams, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsExpertAvailabilityListResponse, error)
+
+	// ProposalProtectedCallsExportAssignmentSummaryWithResponse Export who holds a round's panel-based evaluator roles
+	//
+	// The assignment-summary as one table, CSV or an Excel workbook: a row per expert and proposal they hold a role on, a row per gap and a row per pending conflict, told apart by the Section column.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/proposal-protected-calls/{uuid}/export-assignment-summary/ (the `ProposalProtectedCallsExportAssignmentSummary` operationId).
+	ProposalProtectedCallsExportAssignmentSummaryWithResponse(ctx context.Context, uuid openapi_types.UUID, params *ProposalProtectedCallsExportAssignmentSummaryParams, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsExportAssignmentSummaryResponse, error)
 
 	// ProposalProtectedCallsExportEvaluationsWithResponse performs a GET /api/proposal-protected-calls/{uuid}/export-evaluations/ (the `ProposalProtectedCallsExportEvaluations` operationId) request.
 	//
@@ -554015,6 +555885,24 @@ type ClientWithResponsesInterface interface {
 	//
 	// Send invitations to all confirmed suggestions: to the round named, on a call whose team is per round.
 	ProposalProtectedCallsSendInvitationsWithResponse(ctx context.Context, uuid openapi_types.UUID, body ProposalProtectedCallsSendInvitationsJSONRequestBody, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsSendInvitationsResponse, error)
+
+	// ProposalProtectedCallsSetExpertAvailabilityWithBodyWithResponse Decide whether an expert is available for a round
+	//
+	// Confirm or override a panel member's own answer whether they are available to evaluate the round's proposals; null leaves it to their answer again. On a call asking for available experts, only an available member is offered and given an evaluator role held through the proposal's panel. Refused for someone not a panel member of the round, and once the round's results are out.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/proposal-protected-calls/{uuid}/set-expert-availability/ (the `ProposalProtectedCallsSetExpertAvailability` operationId).
+	ProposalProtectedCallsSetExpertAvailabilityWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsSetExpertAvailabilityResponse, error)
+
+	// ProposalProtectedCallsSetExpertAvailabilityWithResponse Decide whether an expert is available for a round
+	//
+	// Confirm or override a panel member's own answer whether they are available to evaluate the round's proposals; null leaves it to their answer again. On a call asking for available experts, only an available member is offered and given an evaluator role held through the proposal's panel. Refused for someone not a panel member of the round, and once the round's results are out.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/proposal-protected-calls/{uuid}/set-expert-availability/ (the `ProposalProtectedCallsSetExpertAvailability` operationId).
+	ProposalProtectedCallsSetExpertAvailabilityWithResponse(ctx context.Context, uuid openapi_types.UUID, body ProposalProtectedCallsSetExpertAvailabilityJSONRequestBody, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsSetExpertAvailabilityResponse, error)
 
 	// ProposalProtectedCallsStartApplicationFormWithBodyWithResponse performs a POST /api/proposal-protected-calls/{uuid}/start_application_form/ (the `ProposalProtectedCallsStartApplicationForm` operationId) request,
 	// with any type of body and a specified content type.
@@ -663838,6 +665726,129 @@ func (r ProposalCalendarFeedIcsRetrieveResponse) ContentType() string {
 	return ""
 }
 
+// ProposalExpertAvailabilityListResponse200Headers the declared response headers of an HTTP 200 response for ProposalExpertAvailabilityList
+type ProposalExpertAvailabilityListResponse200Headers struct {
+	XResultCount *int
+}
+
+type ProposalExpertAvailabilityListResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *[]ExpertAvailability
+	// Headers200 the parsed response headers for an HTTP 200 response
+	Headers200 *ProposalExpertAvailabilityListResponse200Headers
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ProposalExpertAvailabilityListResponse) GetJSON200() *[]ExpertAvailability {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r ProposalExpertAvailabilityListResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ProposalExpertAvailabilityListResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ProposalExpertAvailabilityListResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ProposalExpertAvailabilityListResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ProposalExpertAvailabilityCountResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// GetBody returns the raw response body bytes
+func (r ProposalExpertAvailabilityCountResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ProposalExpertAvailabilityCountResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ProposalExpertAvailabilityCountResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ProposalExpertAvailabilityCountResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ProposalExpertAvailabilityAnswerResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ExpertAvailability
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ProposalExpertAvailabilityAnswerResponse) GetJSON200() *ExpertAvailability {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r ProposalExpertAvailabilityAnswerResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ProposalExpertAvailabilityAnswerResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ProposalExpertAvailabilityAnswerResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ProposalExpertAvailabilityAnswerResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 // ProposalExpertContractsListResponse200Headers the declared response headers of an HTTP 200 response for ProposalExpertContractsList
 type ProposalExpertContractsListResponse200Headers struct {
 	XResultCount *int
@@ -664980,6 +666991,47 @@ func (r ProposalProposalsAdvanceWorkflowStepResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r ProposalProposalsAdvanceWorkflowStepResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ProposalProposalsApproveRoleAssignmentResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ProposalRoleAssignment
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ProposalProposalsApproveRoleAssignmentResponse) GetJSON200() *ProposalRoleAssignment {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r ProposalProposalsApproveRoleAssignmentResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ProposalProposalsApproveRoleAssignmentResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ProposalProposalsApproveRoleAssignmentResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ProposalProposalsApproveRoleAssignmentResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -666362,6 +668414,47 @@ func (r ProposalProposalsProvisionAwardedItemResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r ProposalProposalsProvisionAwardedItemResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ProposalProposalsRejectRoleAssignmentResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ProposalRoleAssignment
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ProposalProposalsRejectRoleAssignmentResponse) GetJSON200() *ProposalRoleAssignment {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r ProposalProposalsRejectRoleAssignmentResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ProposalProposalsRejectRoleAssignmentResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ProposalProposalsRejectRoleAssignmentResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ProposalProposalsRejectRoleAssignmentResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -669556,6 +671649,47 @@ func (r ProposalProtectedCallsAssignmentConfigurationPartialUpdateResponse) Cont
 	return ""
 }
 
+type ProposalProtectedCallsAssignmentSummaryRetrieveResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *PanelAssignmentSummary
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ProposalProtectedCallsAssignmentSummaryRetrieveResponse) GetJSON200() *PanelAssignmentSummary {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r ProposalProtectedCallsAssignmentSummaryRetrieveResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ProposalProtectedCallsAssignmentSummaryRetrieveResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ProposalProtectedCallsAssignmentSummaryRetrieveResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ProposalProtectedCallsAssignmentSummaryRetrieveResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type ProposalProtectedCallsAttachDocumentsResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -670158,6 +672292,88 @@ func (r ProposalProtectedCallsDuplicateResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r ProposalProtectedCallsDuplicateResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+// ProposalProtectedCallsExpertAvailabilityListResponse200Headers the declared response headers of an HTTP 200 response for ProposalProtectedCallsExpertAvailabilityList
+type ProposalProtectedCallsExpertAvailabilityListResponse200Headers struct {
+	XResultCount *int
+}
+
+type ProposalProtectedCallsExpertAvailabilityListResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *[]ExpertAvailability
+	// Headers200 the parsed response headers for an HTTP 200 response
+	Headers200 *ProposalProtectedCallsExpertAvailabilityListResponse200Headers
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ProposalProtectedCallsExpertAvailabilityListResponse) GetJSON200() *[]ExpertAvailability {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r ProposalProtectedCallsExpertAvailabilityListResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ProposalProtectedCallsExpertAvailabilityListResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ProposalProtectedCallsExpertAvailabilityListResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ProposalProtectedCallsExpertAvailabilityListResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ProposalProtectedCallsExportAssignmentSummaryResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// GetBody returns the raw response body bytes
+func (r ProposalProtectedCallsExportAssignmentSummaryResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ProposalProtectedCallsExportAssignmentSummaryResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ProposalProtectedCallsExportAssignmentSummaryResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ProposalProtectedCallsExportAssignmentSummaryResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -674301,6 +676517,47 @@ func (r ProposalProtectedCallsSendInvitationsResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r ProposalProtectedCallsSendInvitationsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ProposalProtectedCallsSetExpertAvailabilityResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ExpertAvailability
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ProposalProtectedCallsSetExpertAvailabilityResponse) GetJSON200() *ExpertAvailability {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r ProposalProtectedCallsSetExpertAvailabilityResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ProposalProtectedCallsSetExpertAvailabilityResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ProposalProtectedCallsSetExpertAvailabilityResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ProposalProtectedCallsSetExpertAvailabilityResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -748607,6 +750864,58 @@ func (c *ClientWithResponses) ProposalCalendarFeedIcsRetrieveWithResponse(ctx co
 	return ParseProposalCalendarFeedIcsRetrieveResponse(rsp)
 }
 
+// ProposalExpertAvailabilityListWithResponse performs a GET /api/proposal-expert-availability/ (the `ProposalExpertAvailabilityList` operationId) request.
+//
+// The rounds the caller may answer for -- of the calls they hold the panel member role for, on the round or on its call, whose results are not out yet -- the soonest cut-off first, each with their answer and the call managers' decision.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) ProposalExpertAvailabilityListWithResponse(ctx context.Context, params *ProposalExpertAvailabilityListParams, reqEditors ...RequestEditorFn) (*ProposalExpertAvailabilityListResponse, error) {
+	rsp, err := c.ProposalExpertAvailabilityList(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseProposalExpertAvailabilityListResponse(rsp)
+}
+
+// ProposalExpertAvailabilityCountWithResponse performs a HEAD /api/proposal-expert-availability/ (the `ProposalExpertAvailabilityCount` operationId) request.
+//
+// Get number of items in the collection matching the request parameters.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) ProposalExpertAvailabilityCountWithResponse(ctx context.Context, params *ProposalExpertAvailabilityCountParams, reqEditors ...RequestEditorFn) (*ProposalExpertAvailabilityCountResponse, error) {
+	rsp, err := c.ProposalExpertAvailabilityCount(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseProposalExpertAvailabilityCountResponse(rsp)
+}
+
+// ProposalExpertAvailabilityAnswerWithBodyWithResponse performs a POST /api/proposal-expert-availability/answer/ (the `ProposalExpertAvailabilityAnswer` operationId) request,
+// with any type of body and a specified content type.
+//
+// Answer whether one is available to evaluate a round's proposals. Refused for a round the caller holds no panel member role for, and once its results are out. The call managers' decision, when made, still counts over the answer.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) ProposalExpertAvailabilityAnswerWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ProposalExpertAvailabilityAnswerResponse, error) {
+	rsp, err := c.ProposalExpertAvailabilityAnswerWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseProposalExpertAvailabilityAnswerResponse(rsp)
+}
+
+// ProposalExpertAvailabilityAnswerWithResponse performs a POST /api/proposal-expert-availability/answer/ (the `ProposalExpertAvailabilityAnswer` operationId) request.
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Answer whether one is available to evaluate a round's proposals. Refused for a round the caller holds no panel member role for, and once its results are out. The call managers' decision, when made, still counts over the answer.
+func (c *ClientWithResponses) ProposalExpertAvailabilityAnswerWithResponse(ctx context.Context, body ProposalExpertAvailabilityAnswerJSONRequestBody, reqEditors ...RequestEditorFn) (*ProposalExpertAvailabilityAnswerResponse, error) {
+	rsp, err := c.ProposalExpertAvailabilityAnswer(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseProposalExpertAvailabilityAnswerResponse(rsp)
+}
+
 // ProposalExpertContractsListWithResponse performs a GET /api/proposal-expert-contracts/ (the `ProposalExpertContractsList` operationId) request.
 //
 // Returns a wrapper object for the known response body format(s).
@@ -749027,6 +751336,32 @@ func (c *ClientWithResponses) ProposalProposalsAdvanceWorkflowStepWithResponse(c
 		return nil, err
 	}
 	return ParseProposalProposalsAdvanceWorkflowStepResponse(rsp)
+}
+
+// ProposalProposalsApproveRoleAssignmentWithBodyWithResponse performs a POST /api/proposal-proposals/{uuid}/approve_role_assignment/ (the `ProposalProposalsApproveRoleAssignment` operationId) request,
+// with any type of body and a specified content type.
+//
+// Approve a pick waiting for a call manager's approval: it takes effect, and its holder is told, as for a pick made by the call's managers. Refused while a conflict of interest stands between the expert and the proposal. For staff and those overseeing the call.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) ProposalProposalsApproveRoleAssignmentWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ProposalProposalsApproveRoleAssignmentResponse, error) {
+	rsp, err := c.ProposalProposalsApproveRoleAssignmentWithBody(ctx, uuid, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseProposalProposalsApproveRoleAssignmentResponse(rsp)
+}
+
+// ProposalProposalsApproveRoleAssignmentWithResponse performs a POST /api/proposal-proposals/{uuid}/approve_role_assignment/ (the `ProposalProposalsApproveRoleAssignment` operationId) request.
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Approve a pick waiting for a call manager's approval: it takes effect, and its holder is told, as for a pick made by the call's managers. Refused while a conflict of interest stands between the expert and the proposal. For staff and those overseeing the call.
+func (c *ClientWithResponses) ProposalProposalsApproveRoleAssignmentWithResponse(ctx context.Context, uuid openapi_types.UUID, body ProposalProposalsApproveRoleAssignmentJSONRequestBody, reqEditors ...RequestEditorFn) (*ProposalProposalsApproveRoleAssignmentResponse, error) {
+	rsp, err := c.ProposalProposalsApproveRoleAssignment(ctx, uuid, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseProposalProposalsApproveRoleAssignmentResponse(rsp)
 }
 
 // ProposalProposalsAttachDocumentWithBodyWithResponse performs a POST /api/proposal-proposals/{uuid}/attach_document/ (the `ProposalProposalsAttachDocument` operationId) request,
@@ -749668,6 +752003,32 @@ func (c *ClientWithResponses) ProposalProposalsProvisionAwardedItemWithResponse(
 	return ParseProposalProposalsProvisionAwardedItemResponse(rsp)
 }
 
+// ProposalProposalsRejectRoleAssignmentWithBodyWithResponse performs a POST /api/proposal-proposals/{uuid}/reject_role_assignment/ (the `ProposalProposalsRejectRoleAssignment` operationId) request,
+// with any type of body and a specified content type.
+//
+// Reject a pick waiting for a call manager's approval, saying why: the pick is revoked, and whoever made it reads the reason (approval_reason) among the proposal's revoked assignments and picks someone else. The expert is not told. For staff and those overseeing the call.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) ProposalProposalsRejectRoleAssignmentWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ProposalProposalsRejectRoleAssignmentResponse, error) {
+	rsp, err := c.ProposalProposalsRejectRoleAssignmentWithBody(ctx, uuid, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseProposalProposalsRejectRoleAssignmentResponse(rsp)
+}
+
+// ProposalProposalsRejectRoleAssignmentWithResponse performs a POST /api/proposal-proposals/{uuid}/reject_role_assignment/ (the `ProposalProposalsRejectRoleAssignment` operationId) request.
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Reject a pick waiting for a call manager's approval, saying why: the pick is revoked, and whoever made it reads the reason (approval_reason) among the proposal's revoked assignments and picks someone else. The expert is not told. For staff and those overseeing the call.
+func (c *ClientWithResponses) ProposalProposalsRejectRoleAssignmentWithResponse(ctx context.Context, uuid openapi_types.UUID, body ProposalProposalsRejectRoleAssignmentJSONRequestBody, reqEditors ...RequestEditorFn) (*ProposalProposalsRejectRoleAssignmentResponse, error) {
+	rsp, err := c.ProposalProposalsRejectRoleAssignment(ctx, uuid, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseProposalProposalsRejectRoleAssignmentResponse(rsp)
+}
+
 // ProposalProposalsRejectWorkflowStepWithBodyWithResponse performs a POST /api/proposal-proposals/{uuid}/reject_workflow_step/ (the `ProposalProposalsRejectWorkflowStep` operationId) request,
 // with any type of body and a specified content type.
 //
@@ -750075,7 +752436,7 @@ func (c *ClientWithResponses) ProposalProposalsReviewerSuggestionCandidatesListW
 // ProposalProposalsRevokeRoleAssignmentWithBodyWithResponse performs a POST /api/proposal-proposals/{uuid}/revoke_role_assignment/ (the `ProposalProposalsRevokeRoleAssignment` operationId) request,
 // with any type of body and a specified content type.
 //
-// Take an evaluator role away. The holder loses the access it gave; the assignment is kept as history. The completer of an assignment step takes away only their own; the call manager anyone's.
+// Take an evaluator role away. The holder loses the access it gave; the assignment is kept as history. The completer of an assignment step takes away only their own, and withdraws a pick of theirs still waiting for approval; the call manager anyone's.
 //
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) ProposalProposalsRevokeRoleAssignmentWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ProposalProposalsRevokeRoleAssignmentResponse, error) {
@@ -750089,7 +752450,7 @@ func (c *ClientWithResponses) ProposalProposalsRevokeRoleAssignmentWithBodyWithR
 // ProposalProposalsRevokeRoleAssignmentWithResponse performs a POST /api/proposal-proposals/{uuid}/revoke_role_assignment/ (the `ProposalProposalsRevokeRoleAssignment` operationId) request.
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
-// Take an evaluator role away. The holder loses the access it gave; the assignment is kept as history. The completer of an assignment step takes away only their own; the call manager anyone's.
+// Take an evaluator role away. The holder loses the access it gave; the assignment is kept as history. The completer of an assignment step takes away only their own, and withdraws a pick of theirs still waiting for approval; the call manager anyone's.
 func (c *ClientWithResponses) ProposalProposalsRevokeRoleAssignmentWithResponse(ctx context.Context, uuid openapi_types.UUID, body ProposalProposalsRevokeRoleAssignmentJSONRequestBody, reqEditors ...RequestEditorFn) (*ProposalProposalsRevokeRoleAssignmentResponse, error) {
 	rsp, err := c.ProposalProposalsRevokeRoleAssignment(ctx, uuid, body, reqEditors...)
 	if err != nil {
@@ -750100,7 +752461,7 @@ func (c *ClientWithResponses) ProposalProposalsRevokeRoleAssignmentWithResponse(
 
 // ProposalProposalsRoleAssignmentCandidatesListWithResponse performs a GET /api/proposal-proposals/{uuid}/role_assignment_candidates/ (the `ProposalProposalsRoleAssignmentCandidatesList` operationId) request.
 //
-// Users who may hold the role on the proposal by its eligibility, at most 50 (10 for a role any user may hold), with whether they can be assigned: a conflict of interest on record or another evaluator role on the proposal rules them out. The applicant team is left out. Email, and whether a conflict is on record, are shown to staff and those overseeing the call only -- email for a role any user may hold to staff only; anyone else finds a user by email only by their whole address. For whoever may assign the role.
+// Users who may hold the role on the proposal by its eligibility, at most 50 (10 for a role any user may hold), with whether they can be assigned: a conflict of interest on record or another evaluator role on the proposal rules them out. On a call asking for available experts, a role held through the panel's members lists only the members available for the proposal's round. Each candidate comes with their availability for the round and how many proposals of the round they hold the role on, lead and second apart, against the call's workload limit. The applicant team is left out. Email, and whether a conflict is on record, are shown to staff and those overseeing the call only -- email for a role any user may hold to staff only; anyone else finds a user by email only by their whole address. For whoever may assign the role.
 //
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) ProposalProposalsRoleAssignmentCandidatesListWithResponse(ctx context.Context, uuid openapi_types.UUID, params *ProposalProposalsRoleAssignmentCandidatesListParams, reqEditors ...RequestEditorFn) (*ProposalProposalsRoleAssignmentCandidatesListResponse, error) {
@@ -750127,7 +752488,7 @@ func (c *ClientWithResponses) ProposalProposalsRoleAssignmentsListWithResponse(c
 // ProposalProposalsRoleAssignmentsSetWithBodyWithResponse performs a POST /api/proposal-proposals/{uuid}/role_assignments/ (the `ProposalProposalsRoleAssignmentsSet` operationId) request,
 // with any type of body and a specified content type.
 //
-// Assign an evaluator role on the proposal. Call managers at any time, the completer of an assignment step for the role while it runs -- who may make someone the lead only while the role has none, or when they are its lead handing it over. Refused for an ineligible user, a recorded conflict of interest, a member of the applicant team, or one holder too many.
+// Assign an evaluator role on the proposal. Call managers at any time, the completer of an assignment step for the role while it runs -- who may make someone the lead only while the role has none, or when they are its lead handing it over. Refused for an ineligible user, an expert not available for the round where the call asks for it, a recorded conflict of interest, a member of the applicant team, or one holder too many. On a call whose picks wait for approval, a pick by anyone but the call's managers is made proposed (approval_state): it gives no access and tells nobody until a call manager approves it.
 //
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) ProposalProposalsRoleAssignmentsSetWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ProposalProposalsRoleAssignmentsSetResponse, error) {
@@ -750141,7 +752502,7 @@ func (c *ClientWithResponses) ProposalProposalsRoleAssignmentsSetWithBodyWithRes
 // ProposalProposalsRoleAssignmentsSetWithResponse performs a POST /api/proposal-proposals/{uuid}/role_assignments/ (the `ProposalProposalsRoleAssignmentsSet` operationId) request.
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
-// Assign an evaluator role on the proposal. Call managers at any time, the completer of an assignment step for the role while it runs -- who may make someone the lead only while the role has none, or when they are its lead handing it over. Refused for an ineligible user, a recorded conflict of interest, a member of the applicant team, or one holder too many.
+// Assign an evaluator role on the proposal. Call managers at any time, the completer of an assignment step for the role while it runs -- who may make someone the lead only while the role has none, or when they are its lead handing it over. Refused for an ineligible user, an expert not available for the round where the call asks for it, a recorded conflict of interest, a member of the applicant team, or one holder too many. On a call whose picks wait for approval, a pick by anyone but the call's managers is made proposed (approval_state): it gives no access and tells nobody until a call manager approves it.
 func (c *ClientWithResponses) ProposalProposalsRoleAssignmentsSetWithResponse(ctx context.Context, uuid openapi_types.UUID, body ProposalProposalsRoleAssignmentsSetJSONRequestBody, reqEditors ...RequestEditorFn) (*ProposalProposalsRoleAssignmentsSetResponse, error) {
 	rsp, err := c.ProposalProposalsRoleAssignmentsSet(ctx, uuid, body, reqEditors...)
 	if err != nil {
@@ -751081,6 +753442,21 @@ func (c *ClientWithResponses) ProposalProtectedCallsAssignmentConfigurationParti
 	return ParseProposalProtectedCallsAssignmentConfigurationPartialUpdateResponse(rsp)
 }
 
+// ProposalProtectedCallsAssignmentSummaryRetrieveWithResponse Who holds a round's panel-based evaluator roles, per panel
+//
+// For one round and one panel (or every panel, for those overseeing the call): each of the panel's experts with their availability for the round, how many proposals of the round they hold the call's panel-member evaluator roles on (lead and second apart, against the call's workload limit) and the panel's proposals they hold one on; the panel's proposals short of a role's required holders or of its lead, or with picks waiting for approval; and the conflicts of interest recorded and not yet reviewed between the panel's experts and its proposals -- the last for those overseeing the call only, null for a chair. Open to those overseeing the call and to a panel's chair for their panel. Never lists a proposal the caller applies with.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/proposal-protected-calls/{uuid}/assignment-summary/ (the `ProposalProtectedCallsAssignmentSummaryRetrieve` operationId).
+func (c *ClientWithResponses) ProposalProtectedCallsAssignmentSummaryRetrieveWithResponse(ctx context.Context, uuid openapi_types.UUID, params *ProposalProtectedCallsAssignmentSummaryRetrieveParams, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsAssignmentSummaryRetrieveResponse, error) {
+	rsp, err := c.ProposalProtectedCallsAssignmentSummaryRetrieve(ctx, uuid, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseProposalProtectedCallsAssignmentSummaryRetrieveResponse(rsp)
+}
+
 // ProposalProtectedCallsAttachDocumentsWithBodyWithResponse performs a POST /api/proposal-protected-calls/{uuid}/attach_documents/ (the `ProposalProtectedCallsAttachDocuments` operationId) request,
 // with any type of body and a specified content type.
 //
@@ -751409,6 +753785,36 @@ func (c *ClientWithResponses) ProposalProtectedCallsDuplicateWithResponse(ctx co
 		return nil, err
 	}
 	return ParseProposalProtectedCallsDuplicateResponse(rsp)
+}
+
+// ProposalProtectedCallsExpertAvailabilityListWithResponse The experts' availability for a round
+//
+// The panel members of a round -- of one panel, its chair and members, when panel_uuid names it -- each with their own answer whether they are available to evaluate the round's proposals and the call managers' decision, which counts over it. Open to those overseeing the call and to a panel's chair for their panel.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/proposal-protected-calls/{uuid}/expert-availability/ (the `ProposalProtectedCallsExpertAvailabilityList` operationId).
+func (c *ClientWithResponses) ProposalProtectedCallsExpertAvailabilityListWithResponse(ctx context.Context, uuid openapi_types.UUID, params *ProposalProtectedCallsExpertAvailabilityListParams, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsExpertAvailabilityListResponse, error) {
+	rsp, err := c.ProposalProtectedCallsExpertAvailabilityList(ctx, uuid, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseProposalProtectedCallsExpertAvailabilityListResponse(rsp)
+}
+
+// ProposalProtectedCallsExportAssignmentSummaryWithResponse Export who holds a round's panel-based evaluator roles
+//
+// The assignment-summary as one table, CSV or an Excel workbook: a row per expert and proposal they hold a role on, a row per gap and a row per pending conflict, told apart by the Section column.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/proposal-protected-calls/{uuid}/export-assignment-summary/ (the `ProposalProtectedCallsExportAssignmentSummary` operationId).
+func (c *ClientWithResponses) ProposalProtectedCallsExportAssignmentSummaryWithResponse(ctx context.Context, uuid openapi_types.UUID, params *ProposalProtectedCallsExportAssignmentSummaryParams, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsExportAssignmentSummaryResponse, error) {
+	rsp, err := c.ProposalProtectedCallsExportAssignmentSummary(ctx, uuid, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseProposalProtectedCallsExportAssignmentSummaryResponse(rsp)
 }
 
 // ProposalProtectedCallsExportEvaluationsWithResponse performs a GET /api/proposal-protected-calls/{uuid}/export-evaluations/ (the `ProposalProtectedCallsExportEvaluations` operationId) request.
@@ -753262,6 +755668,36 @@ func (c *ClientWithResponses) ProposalProtectedCallsSendInvitationsWithResponse(
 		return nil, err
 	}
 	return ParseProposalProtectedCallsSendInvitationsResponse(rsp)
+}
+
+// ProposalProtectedCallsSetExpertAvailabilityWithBodyWithResponse Decide whether an expert is available for a round
+//
+// Confirm or override a panel member's own answer whether they are available to evaluate the round's proposals; null leaves it to their answer again. On a call asking for available experts, only an available member is offered and given an evaluator role held through the proposal's panel. Refused for someone not a panel member of the round, and once the round's results are out.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/proposal-protected-calls/{uuid}/set-expert-availability/ (the `ProposalProtectedCallsSetExpertAvailability` operationId).
+func (c *ClientWithResponses) ProposalProtectedCallsSetExpertAvailabilityWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsSetExpertAvailabilityResponse, error) {
+	rsp, err := c.ProposalProtectedCallsSetExpertAvailabilityWithBody(ctx, uuid, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseProposalProtectedCallsSetExpertAvailabilityResponse(rsp)
+}
+
+// ProposalProtectedCallsSetExpertAvailabilityWithResponse Decide whether an expert is available for a round
+//
+// Confirm or override a panel member's own answer whether they are available to evaluate the round's proposals; null leaves it to their answer again. On a call asking for available experts, only an available member is offered and given an evaluator role held through the proposal's panel. Refused for someone not a panel member of the round, and once the round's results are out.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/proposal-protected-calls/{uuid}/set-expert-availability/ (the `ProposalProtectedCallsSetExpertAvailability` operationId).
+func (c *ClientWithResponses) ProposalProtectedCallsSetExpertAvailabilityWithResponse(ctx context.Context, uuid openapi_types.UUID, body ProposalProtectedCallsSetExpertAvailabilityJSONRequestBody, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsSetExpertAvailabilityResponse, error) {
+	rsp, err := c.ProposalProtectedCallsSetExpertAvailability(ctx, uuid, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseProposalProtectedCallsSetExpertAvailabilityResponse(rsp)
 }
 
 // ProposalProtectedCallsStartApplicationFormWithBodyWithResponse performs a POST /api/proposal-protected-calls/{uuid}/start_application_form/ (the `ProposalProtectedCallsStartApplicationForm` operationId) request,
@@ -830677,6 +833113,87 @@ func ParseProposalCalendarFeedIcsRetrieveResponse(rsp *http.Response) (*Proposal
 	return response, nil
 }
 
+// ParseProposalExpertAvailabilityListResponse parses an HTTP response from a ProposalExpertAvailabilityListWithResponse call
+func ParseProposalExpertAvailabilityListResponse(rsp *http.Response) (*ProposalExpertAvailabilityListResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ProposalExpertAvailabilityListResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest []ExpertAvailability
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 200:
+		var headers ProposalExpertAvailabilityListResponse200Headers
+		if values := rsp.Header.Values("x-result-count"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "x-result-count", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XResultCount = &value
+		}
+		response.Headers200 = &headers
+	}
+
+	return response, nil
+}
+
+// ParseProposalExpertAvailabilityCountResponse parses an HTTP response from a ProposalExpertAvailabilityCountWithResponse call
+func ParseProposalExpertAvailabilityCountResponse(rsp *http.Response) (*ProposalExpertAvailabilityCountResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ProposalExpertAvailabilityCountResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParseProposalExpertAvailabilityAnswerResponse parses an HTTP response from a ProposalExpertAvailabilityAnswerWithResponse call
+func ParseProposalExpertAvailabilityAnswerResponse(rsp *http.Response) (*ProposalExpertAvailabilityAnswerResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ProposalExpertAvailabilityAnswerResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ExpertAvailability
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseProposalExpertContractsListResponse parses an HTTP response from a ProposalExpertContractsListWithResponse call
 func ParseProposalExpertContractsListResponse(rsp *http.Response) (*ProposalExpertContractsListResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -831422,6 +833939,32 @@ func ParseProposalProposalsAdvanceWorkflowStepResponse(rsp *http.Response) (*Pro
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest CompleteWorkflowStepResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseProposalProposalsApproveRoleAssignmentResponse parses an HTTP response from a ProposalProposalsApproveRoleAssignmentWithResponse call
+func ParseProposalProposalsApproveRoleAssignmentResponse(rsp *http.Response) (*ProposalProposalsApproveRoleAssignmentResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ProposalProposalsApproveRoleAssignmentResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ProposalRoleAssignment
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -832351,6 +834894,32 @@ func ParseProposalProposalsProvisionAwardedItemResponse(rsp *http.Response) (*Pr
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest AwardedResource
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseProposalProposalsRejectRoleAssignmentResponse parses an HTTP response from a ProposalProposalsRejectRoleAssignmentWithResponse call
+func ParseProposalProposalsRejectRoleAssignmentResponse(rsp *http.Response) (*ProposalProposalsRejectRoleAssignmentResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ProposalProposalsRejectRoleAssignmentResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ProposalRoleAssignment
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -834505,6 +837074,32 @@ func ParseProposalProtectedCallsAssignmentConfigurationPartialUpdateResponse(rsp
 	return response, nil
 }
 
+// ParseProposalProtectedCallsAssignmentSummaryRetrieveResponse parses an HTTP response from a ProposalProtectedCallsAssignmentSummaryRetrieveWithResponse call
+func ParseProposalProtectedCallsAssignmentSummaryRetrieveResponse(rsp *http.Response) (*ProposalProtectedCallsAssignmentSummaryRetrieveResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ProposalProtectedCallsAssignmentSummaryRetrieveResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest PanelAssignmentSummary
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseProposalProtectedCallsAttachDocumentsResponse parses an HTTP response from a ProposalProtectedCallsAttachDocumentsWithResponse call
 func ParseProposalProtectedCallsAttachDocumentsResponse(rsp *http.Response) (*ProposalProtectedCallsAttachDocumentsResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -834880,6 +837475,61 @@ func ParseProposalProtectedCallsDuplicateResponse(rsp *http.Response) (*Proposal
 		}
 		response.JSON201 = &dest
 
+	}
+
+	return response, nil
+}
+
+// ParseProposalProtectedCallsExpertAvailabilityListResponse parses an HTTP response from a ProposalProtectedCallsExpertAvailabilityListWithResponse call
+func ParseProposalProtectedCallsExpertAvailabilityListResponse(rsp *http.Response) (*ProposalProtectedCallsExpertAvailabilityListResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ProposalProtectedCallsExpertAvailabilityListResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest []ExpertAvailability
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 200:
+		var headers ProposalProtectedCallsExpertAvailabilityListResponse200Headers
+		if values := rsp.Header.Values("x-result-count"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "x-result-count", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XResultCount = &value
+		}
+		response.Headers200 = &headers
+	}
+
+	return response, nil
+}
+
+// ParseProposalProtectedCallsExportAssignmentSummaryResponse parses an HTTP response from a ProposalProtectedCallsExportAssignmentSummaryWithResponse call
+func ParseProposalProtectedCallsExportAssignmentSummaryResponse(rsp *http.Response) (*ProposalProtectedCallsExportAssignmentSummaryResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ProposalProtectedCallsExportAssignmentSummaryResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
 	}
 
 	return response, nil
@@ -837605,6 +840255,32 @@ func ParseProposalProtectedCallsSendInvitationsResponse(rsp *http.Response) (*Pr
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest SendInvitationsResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseProposalProtectedCallsSetExpertAvailabilityResponse parses an HTTP response from a ProposalProtectedCallsSetExpertAvailabilityWithResponse call
+func ParseProposalProtectedCallsSetExpertAvailabilityResponse(rsp *http.Response) (*ProposalProtectedCallsSetExpertAvailabilityResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ProposalProtectedCallsSetExpertAvailabilityResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ExpertAvailability
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
