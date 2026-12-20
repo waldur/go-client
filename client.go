@@ -34279,11 +34279,12 @@ type AgentIdentity struct {
 	Name           string              `json:"name"`
 
 	// Offering UUID of an offering with a site-agent compatible type.
-	Offering openapi_types.UUID    `json:"offering"`
-	Services *[]NestedAgentService `json:"services,omitempty"`
-	Url      *string               `json:"url,omitempty"`
-	Uuid     *openapi_types.UUID   `json:"uuid,omitempty"`
-	Version  *string               `json:"version,omitempty"`
+	Offering     openapi_types.UUID    `json:"offering"`
+	OfferingName *string               `json:"offering_name,omitempty"`
+	Services     *[]NestedAgentService `json:"services,omitempty"`
+	Url          *string               `json:"url,omitempty"`
+	Uuid         *openapi_types.UUID   `json:"uuid,omitempty"`
+	Version      *string               `json:"version,omitempty"`
 }
 
 // AgentIdentityRequest defines model for AgentIdentityRequest.
