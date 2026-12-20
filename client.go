@@ -23176,6 +23176,7 @@ const (
 	ProposalFieldEnumOecdFos2007Code                   ProposalFieldEnum = "oecd_fos_2007_code"
 	ProposalFieldEnumOecdFos2007Label                  ProposalFieldEnum = "oecd_fos_2007_label"
 	ProposalFieldEnumOfferingTeamProviders             ProposalFieldEnum = "offering_team_providers"
+	ProposalFieldEnumOfferingTeamViews                 ProposalFieldEnum = "offering_team_views"
 	ProposalFieldEnumOpenChangeRequests                ProposalFieldEnum = "open_change_requests"
 	ProposalFieldEnumOpenRunPhase                      ProposalFieldEnum = "open_run_phase"
 	ProposalFieldEnumOpenRunUuid                       ProposalFieldEnum = "open_run_uuid"
@@ -23306,6 +23307,8 @@ func (e ProposalFieldEnum) Valid() bool {
 	case ProposalFieldEnumOecdFos2007Label:
 		return true
 	case ProposalFieldEnumOfferingTeamProviders:
+		return true
+	case ProposalFieldEnumOfferingTeamViews:
 		return true
 	case ProposalFieldEnumOpenChangeRequests:
 		return true
@@ -69792,6 +69795,9 @@ type Proposal struct {
 
 	// OfferingTeamProviders The providers whose offering requested by the proposal the caller holds a role on -- its managers, or someone its part of a step can be handed to: each opens the proposal as that offering's team. Empty for everyone else.
 	OfferingTeamProviders *[]OfferingTeamProvider `json:"offering_team_providers,omitempty"`
+
+	// OfferingTeamViews The providers whose offering team's view of the proposal the caller may open: those of ``offering_team_providers``, and for staff and support, who look into any provider, every provider whose offering the proposal requests. Empty for everyone else.
+	OfferingTeamViews *[]OfferingTeamProvider `json:"offering_team_views,omitempty"`
 
 	// OpenChangeRequests The changes asked of the applicant and not yet submitted, earliest first: several steps of a stage may each ask at once. Each says what to change and which parts it unlocks meanwhile; the applicant may edit every part any of them unlocks, and submits them all at once. For the applicant team and those overseeing the call; empty otherwise.
 	OpenChangeRequests *[]ProposalChangeRequest `json:"open_change_requests,omitempty"`
@@ -122012,7 +122018,7 @@ type ReviewerInvitationsAcceptJSONRequestBody = InvitationAcceptRequest
 type ReviewerInvitationsDeclineJSONRequestBody = InvitationDeclineRequest
 
 // ReviewerProfilesCreateJSONRequestBody defines body for ReviewerProfilesCreate for application/json ContentType.
-type ReviewerProfilesCreateJSONRequestBody = ReviewerProfileRequest
+type ReviewerProfilesCreateJSONRequestBody = ReviewerProfileCreateRequest
 
 // ReviewerProfilesMePartialUpdateJSONRequestBody defines body for ReviewerProfilesMePartialUpdate for application/json ContentType.
 type ReviewerProfilesMePartialUpdateJSONRequestBody = PatchedReviewerProfileCreateRequest
@@ -171051,10 +171057,14 @@ type ClientInterface interface {
 
 	// ReviewerProfilesCreateWithBody performs a POST /api/reviewer-profiles/ (the `ReviewerProfilesCreate` operationId) request,
 	// with any type of body and a specified content type.
+	//
+	// Create the reviewer profile of the current user, as POST to me/ does. A user has one profile; a second is refused.
 	ReviewerProfilesCreateWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ReviewerProfilesCreate performs a POST /api/reviewer-profiles/ (the `ReviewerProfilesCreate` operationId) request.
 	// Takes a body of the `application/json` content type.
+	//
+	// Create the reviewer profile of the current user, as POST to me/ does. A user has one profile; a second is refused.
 	ReviewerProfilesCreate(ctx context.Context, body ReviewerProfilesCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ReviewerProfilesMeRetrieve performs a GET /api/reviewer-profiles/me/ (the `ReviewerProfilesMeRetrieve` operationId) request.
@@ -241557,6 +241567,8 @@ func (c *Client) ReviewerProfilesCount(ctx context.Context, params *ReviewerProf
 
 // ReviewerProfilesCreateWithBody performs a POST /api/reviewer-profiles/ (the `ReviewerProfilesCreate` operationId) request,
 // with any type of body and a specified content type.
+//
+// Create the reviewer profile of the current user, as POST to me/ does. A user has one profile; a second is refused.
 func (c *Client) ReviewerProfilesCreateWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewReviewerProfilesCreateRequestWithBody(c.Server, contentType, body)
 	if err != nil {
@@ -241571,6 +241583,8 @@ func (c *Client) ReviewerProfilesCreateWithBody(ctx context.Context, contentType
 
 // ReviewerProfilesCreate performs a POST /api/reviewer-profiles/ (the `ReviewerProfilesCreate` operationId) request.
 // Takes a body of the `application/json` content type.
+//
+// Create the reviewer profile of the current user, as POST to me/ does. A user has one profile; a second is refused.
 func (c *Client) ReviewerProfilesCreate(ctx context.Context, body ReviewerProfilesCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewReviewerProfilesCreateRequest(c.Server, body)
 	if err != nil {
@@ -558454,11 +558468,15 @@ type ClientWithResponsesInterface interface {
 	// ReviewerProfilesCreateWithBodyWithResponse performs a POST /api/reviewer-profiles/ (the `ReviewerProfilesCreate` operationId) request,
 	// with any type of body and a specified content type.
 	//
+	// Create the reviewer profile of the current user, as POST to me/ does. A user has one profile; a second is refused.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	ReviewerProfilesCreateWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ReviewerProfilesCreateResponse, error)
 
 	// ReviewerProfilesCreateWithResponse performs a POST /api/reviewer-profiles/ (the `ReviewerProfilesCreate` operationId) request.
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Create the reviewer profile of the current user, as POST to me/ does. A user has one profile; a second is refused.
 	ReviewerProfilesCreateWithResponse(ctx context.Context, body ReviewerProfilesCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*ReviewerProfilesCreateResponse, error)
 
 	// ReviewerProfilesMeRetrieveWithResponse performs a GET /api/reviewer-profiles/me/ (the `ReviewerProfilesMeRetrieve` operationId) request.
@@ -760422,6 +760440,8 @@ func (c *ClientWithResponses) ReviewerProfilesCountWithResponse(ctx context.Cont
 // ReviewerProfilesCreateWithBodyWithResponse performs a POST /api/reviewer-profiles/ (the `ReviewerProfilesCreate` operationId) request,
 // with any type of body and a specified content type.
 //
+// Create the reviewer profile of the current user, as POST to me/ does. A user has one profile; a second is refused.
+//
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) ReviewerProfilesCreateWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ReviewerProfilesCreateResponse, error) {
 	rsp, err := c.ReviewerProfilesCreateWithBody(ctx, contentType, body, reqEditors...)
@@ -760433,6 +760453,8 @@ func (c *ClientWithResponses) ReviewerProfilesCreateWithBodyWithResponse(ctx con
 
 // ReviewerProfilesCreateWithResponse performs a POST /api/reviewer-profiles/ (the `ReviewerProfilesCreate` operationId) request.
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Create the reviewer profile of the current user, as POST to me/ does. A user has one profile; a second is refused.
 func (c *ClientWithResponses) ReviewerProfilesCreateWithResponse(ctx context.Context, body ReviewerProfilesCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*ReviewerProfilesCreateResponse, error) {
 	rsp, err := c.ReviewerProfilesCreate(ctx, body, reqEditors...)
 	if err != nil {
