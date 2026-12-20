@@ -15022,6 +15022,24 @@ func (e MyTaskDueEnum) Valid() bool {
 	}
 }
 
+// Defines values for MyTaskProgressStatusEnum.
+const (
+	MyTaskProgressStatusEnumDraft      MyTaskProgressStatusEnum = "draft"
+	MyTaskProgressStatusEnumNotStarted MyTaskProgressStatusEnum = "not_started"
+)
+
+// Valid indicates whether the value is a known member of the MyTaskProgressStatusEnum enum.
+func (e MyTaskProgressStatusEnum) Valid() bool {
+	switch e {
+	case MyTaskProgressStatusEnumDraft:
+		return true
+	case MyTaskProgressStatusEnumNotStarted:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for NameEnum.
 const (
 	EESSI NameEnum = "EESSI"
@@ -55652,14 +55670,20 @@ type MyTask struct {
 	CoiDeclarationText string `json:"coi_declaration_text"`
 
 	// Detail What the task is about within the step: the offering a per-offering slot assesses, or the evaluator role to confirm.
-	Detail    string     `json:"detail"`
-	DueAt     *time.Time `json:"due_at"`
-	IsOverdue bool       `json:"is_overdue"`
+	Detail string     `json:"detail"`
+	DueAt  *time.Time `json:"due_at"`
+
+	// IsLead Whether the user leads that evaluator role on the proposal; null when the task comes from no evaluator role.
+	IsLead    *bool `json:"is_lead"`
+	IsOverdue bool  `json:"is_overdue"`
+
+	// IsUpcoming A step not started yet that the user's evaluator role will contribute to or complete: listed with include_upcoming only, as needed=contribute even where the role only completes it, with no due date, and never counted in the summary.
+	IsUpcoming bool `json:"is_upcoming"`
 
 	// Key Identifies the task among the user's tasks; stable while it is open.
 	Key string `json:"key"`
 
-	// Needed What the task asks of the user.
+	// Needed What the task asks of the user. An upcoming step is contribute, a step the user's evaluator role only completes included.
 	Needed       NeededEnum `json:"needed"`
 	NeededLabel  string     `json:"needed_label"`
 	OfferingName *string    `json:"offering_name,omitempty"`
@@ -55668,7 +55692,10 @@ type MyTask struct {
 	OfferingUuid *openapi_types.UUID `json:"offering_uuid,omitempty"`
 
 	// Phase The phase of the task's step: the evaluation before the award, or an extension or closing after it; null for a task on no step.
-	Phase        *MyTask_Phase       `json:"phase,omitempty"`
+	Phase *MyTask_Phase `json:"phase,omitempty"`
+
+	// Progress How far the form of the contribution is, for a contribute task on a step with a form; null for other tasks, for a step without a form and for an upcoming step.
+	Progress     *MyTaskProgress     `json:"progress"`
 	ProposalName *string             `json:"proposal_name,omitempty"`
 	ProposalSlug *string             `json:"proposal_slug,omitempty"`
 	ProposalUuid *openapi_types.UUID `json:"proposal_uuid,omitempty"`
@@ -55676,10 +55703,13 @@ type MyTask struct {
 
 	// ProviderUuid The organization providing the task's offering.
 	ProviderUuid *openapi_types.UUID `json:"provider_uuid,omitempty"`
-	RoundName    *string             `json:"round_name,omitempty"`
-	RoundUuid    *openapi_types.UUID `json:"round_uuid,omitempty"`
-	StepKind     *MyTask_StepKind    `json:"step_kind,omitempty"`
-	StepName     *string             `json:"step_name,omitempty"`
+
+	// RoleName The evaluator role the task comes from, such as Rapporteur: a contribution to a step the role contributes to, completing or releasing a step the role completes, confirming no conflict of interest for the role. Null for a task given otherwise.
+	RoleName  *string             `json:"role_name,omitempty"`
+	RoundName *string             `json:"round_name,omitempty"`
+	RoundUuid *openapi_types.UUID `json:"round_uuid,omitempty"`
+	StepKind  *MyTask_StepKind    `json:"step_kind,omitempty"`
+	StepName  *string             `json:"step_name,omitempty"`
 
 	// StepUuid The proposal's step instance.
 	StepUuid *openapi_types.UUID `json:"step_uuid,omitempty"`
@@ -55698,6 +55728,9 @@ type MyTask struct {
 
 	// ViewCustomerUuid The organization the view is under: the one managing the call for the call team's view, the provider for the offering team's.
 	ViewCustomerUuid *openapi_types.UUID `json:"view_customer_uuid,omitempty"`
+
+	// WaitsFor For an upcoming step, the names of the steps it reads that have not ended yet; empty otherwise.
+	WaitsFor []string `json:"waits_for"`
 }
 
 // MyTask_Phase The phase of the task's step: the evaluation before the award, or an extension or closing after it; null for a task on no step.
@@ -55717,6 +55750,24 @@ type MyTask_View struct {
 
 // MyTaskDueEnum defines model for MyTaskDueEnum.
 type MyTaskDueEnum string
+
+// MyTaskProgress defines model for MyTaskProgress.
+type MyTaskProgress struct {
+	// Answered How many of the required questions are answered, as the form counts them.
+	Answered int `json:"answered"`
+
+	// LastSavedAt When an answer was last saved; null for none.
+	LastSavedAt *time.Time `json:"last_saved_at"`
+
+	// Required How many required questions the form shows for the answers given so far; answered equals it once the form's required questions let it be submitted.
+	Required int `json:"required"`
+
+	// Status not_started: no answer saved yet; draft: answers saved and the contribution not submitted.
+	Status MyTaskProgressStatusEnum `json:"status"`
+}
+
+// MyTaskProgressStatusEnum defines model for MyTaskProgressStatusEnum.
+type MyTaskProgressStatusEnum string
 
 // MyTaskSummary defines model for MyTaskSummary.
 type MyTaskSummary struct {
@@ -110885,6 +110936,9 @@ type ProposalMyTasksListParams struct {
 	// Due Only the tasks past their deadline (overdue), or due within PROPOSAL_DASHBOARD_REVIEWS_DUE_WITHIN_DAYS days and not yet past it (due_soon).
 	Due *MyTaskDueEnum `form:"due,omitempty" json:"due,omitempty"`
 
+	// IncludeUpcoming Also list, after the open tasks, the steps not started yet that the user's evaluator roles will contribute to or complete (is_upcoming). Not counted in the summary.
+	IncludeUpcoming *bool `form:"include_upcoming,omitempty" json:"include_upcoming,omitempty"`
+
 	// OfferingUuid Only the tasks about this offering.
 	OfferingUuid *openapi_types.UUID `form:"offering_uuid,omitempty" json:"offering_uuid,omitempty"`
 
@@ -110902,6 +110956,9 @@ type ProposalMyTasksListParams struct {
 type ProposalMyTasksCountParams struct {
 	// Due Only the tasks past their deadline (overdue), or due within PROPOSAL_DASHBOARD_REVIEWS_DUE_WITHIN_DAYS days and not yet past it (due_soon).
 	Due *MyTaskDueEnum `form:"due,omitempty" json:"due,omitempty"`
+
+	// IncludeUpcoming Also list, after the open tasks, the steps not started yet that the user's evaluator roles will contribute to or complete (is_upcoming). Not counted in the summary.
+	IncludeUpcoming *bool `form:"include_upcoming,omitempty" json:"include_upcoming,omitempty"`
 
 	// OfferingUuid Only the tasks about this offering.
 	OfferingUuid *openapi_types.UUID `form:"offering_uuid,omitempty" json:"offering_uuid,omitempty"`
@@ -456513,6 +456570,18 @@ func NewProposalMyTasksListRequest(server string, params *ProposalMyTasksListPar
 
 		}
 
+		if params.IncludeUpcoming != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "include_upcoming", *params.IncludeUpcoming, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.OfferingUuid != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "offering_uuid", *params.OfferingUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
@@ -456606,6 +456675,18 @@ func NewProposalMyTasksCountRequest(server string, params *ProposalMyTasksCountP
 		if params.Due != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "due", *params.Due, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.IncludeUpcoming != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "include_upcoming", *params.IncludeUpcoming, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
