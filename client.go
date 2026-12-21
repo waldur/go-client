@@ -40744,6 +40744,15 @@ type ChecklistCompletionReviewer struct {
 	Uuid                        *openapi_types.UUID `json:"uuid,omitempty"`
 }
 
+// ChecklistDuplicateRequest defines model for ChecklistDuplicateRequest.
+type ChecklistDuplicateRequest struct {
+	// Customer Organization the copy belongs to, empty for one the whole portal shares; the original's when left out.
+	Customer *openapi_types.UUID `json:"customer,omitempty"`
+
+	// Name Name of the copy; '<name> (copy)' when left out. A name already in use gets the organization's name or a number added.
+	Name *string `json:"name,omitempty"`
+}
+
 // ChecklistInfo defines model for ChecklistInfo.
 type ChecklistInfo struct {
 	ChecklistType *string             `json:"checklist_type,omitempty"`
@@ -88347,6 +88356,9 @@ type ChecklistsAdminListParams struct {
 	// CustomerUuid Checklists of this organization
 	CustomerUuid *openapi_types.UUID `form:"customer_uuid,omitempty" json:"customer_uuid,omitempty"`
 
+	// IsFormTemplate Application and step forms no call owns: the templates a call's forms start from.
+	IsFormTemplate *bool `form:"is_form_template,omitempty" json:"is_form_template,omitempty"`
+
 	// IsShared Checklists the whole portal shares (no organization)
 	IsShared *bool   `form:"is_shared,omitempty" json:"is_shared,omitempty"`
 	Name     *string `form:"name,omitempty" json:"name,omitempty"`
@@ -88370,6 +88382,9 @@ type ChecklistsAdminCountParams struct {
 
 	// CustomerUuid Checklists of this organization
 	CustomerUuid *openapi_types.UUID `form:"customer_uuid,omitempty" json:"customer_uuid,omitempty"`
+
+	// IsFormTemplate Application and step forms no call owns: the templates a call's forms start from.
+	IsFormTemplate *bool `form:"is_form_template,omitempty" json:"is_form_template,omitempty"`
 
 	// IsShared Checklists the whole portal shares (no organization)
 	IsShared *bool   `form:"is_shared,omitempty" json:"is_shared,omitempty"`
@@ -88395,6 +88410,9 @@ type ChecklistsAdminChecklistQuestionsParams struct {
 	// CustomerUuid Checklists of this organization
 	CustomerUuid *openapi_types.UUID `form:"customer_uuid,omitempty" json:"customer_uuid,omitempty"`
 
+	// IsFormTemplate Application and step forms no call owns: the templates a call's forms start from.
+	IsFormTemplate *bool `form:"is_form_template,omitempty" json:"is_form_template,omitempty"`
+
 	// IsShared Checklists the whole portal shares (no organization)
 	IsShared *bool   `form:"is_shared,omitempty" json:"is_shared,omitempty"`
 	Name     *string `form:"name,omitempty" json:"name,omitempty"`
@@ -88418,6 +88436,9 @@ type ChecklistsAdminReorderParams struct {
 
 	// CustomerUuid Checklists of this organization
 	CustomerUuid *openapi_types.UUID `form:"customer_uuid,omitempty" json:"customer_uuid,omitempty"`
+
+	// IsFormTemplate Application and step forms no call owns: the templates a call's forms start from.
+	IsFormTemplate *bool `form:"is_form_template,omitempty" json:"is_form_template,omitempty"`
 
 	// IsShared Checklists the whole portal shares (no organization)
 	IsShared *bool   `form:"is_shared,omitempty" json:"is_shared,omitempty"`
@@ -119275,6 +119296,9 @@ type ChecklistsAdminPartialUpdateJSONRequestBody = PatchedChecklistRequest
 // ChecklistsAdminUpdateJSONRequestBody defines body for ChecklistsAdminUpdate for application/json ContentType.
 type ChecklistsAdminUpdateJSONRequestBody = ChecklistRequest
 
+// ChecklistsAdminDuplicateJSONRequestBody defines body for ChecklistsAdminDuplicate for application/json ContentType.
+type ChecklistsAdminDuplicateJSONRequestBody = ChecklistDuplicateRequest
+
 // ChecklistsAdminReorderJSONRequestBody defines body for ChecklistsAdminReorder for application/json ContentType.
 type ChecklistsAdminReorderJSONRequestBody = ChecklistReorderRequest
 
@@ -148459,10 +148483,17 @@ type ClientInterface interface {
 	// Takes a body of the `application/json` content type.
 	ChecklistsAdminUpdate(ctx context.Context, uuid openapi_types.UUID, body ChecklistsAdminUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// ChecklistsAdminDuplicate performs a POST /api/checklists-admin/{uuid}/duplicate/ (the `ChecklistsAdminDuplicate` operationId) request.
+	// ChecklistsAdminDuplicateWithBody performs a POST /api/checklists-admin/{uuid}/duplicate/ (the `ChecklistsAdminDuplicate` operationId) request,
+	// with any type of body and a specified content type.
 	//
-	// Copy the checklist, with its questions, their options and their conditions, as '<name> (copy)'. Answers are not copied.
-	ChecklistsAdminDuplicate(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+	// Copy the checklist, with its questions, their options and their conditions, as '<name> (copy)' or the name given, for the same organization or the one given. A name already in use gets the organization's name or a number added. Answers are not copied. Only staff can copy one with a condition on another checklist.
+	ChecklistsAdminDuplicateWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ChecklistsAdminDuplicate performs a POST /api/checklists-admin/{uuid}/duplicate/ (the `ChecklistsAdminDuplicate` operationId) request.
+	// Takes a body of the `application/json` content type.
+	//
+	// Copy the checklist, with its questions, their options and their conditions, as '<name> (copy)' or the name given, for the same organization or the one given. A name already in use gets the organization's name or a number added. Answers are not copied. Only staff can copy one with a condition on another checklist.
+	ChecklistsAdminDuplicate(ctx context.Context, uuid openapi_types.UUID, body ChecklistsAdminDuplicateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ChecklistsAdminChecklistQuestions performs a GET /api/checklists-admin/{uuid}/questions/ (the `ChecklistsAdminChecklistQuestions` operationId) request.
 	//
@@ -182295,11 +182326,28 @@ func (c *Client) ChecklistsAdminUpdate(ctx context.Context, uuid openapi_types.U
 	return c.Client.Do(req)
 }
 
-// ChecklistsAdminDuplicate performs a POST /api/checklists-admin/{uuid}/duplicate/ (the `ChecklistsAdminDuplicate` operationId) request.
+// ChecklistsAdminDuplicateWithBody performs a POST /api/checklists-admin/{uuid}/duplicate/ (the `ChecklistsAdminDuplicate` operationId) request,
+// with any type of body and a specified content type.
 //
-// Copy the checklist, with its questions, their options and their conditions, as '<name> (copy)'. Answers are not copied.
-func (c *Client) ChecklistsAdminDuplicate(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewChecklistsAdminDuplicateRequest(c.Server, uuid)
+// Copy the checklist, with its questions, their options and their conditions, as '<name> (copy)' or the name given, for the same organization or the one given. A name already in use gets the organization's name or a number added. Answers are not copied. Only staff can copy one with a condition on another checklist.
+func (c *Client) ChecklistsAdminDuplicateWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewChecklistsAdminDuplicateRequestWithBody(c.Server, uuid, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ChecklistsAdminDuplicate performs a POST /api/checklists-admin/{uuid}/duplicate/ (the `ChecklistsAdminDuplicate` operationId) request.
+// Takes a body of the `application/json` content type.
+//
+// Copy the checklist, with its questions, their options and their conditions, as '<name> (copy)' or the name given, for the same organization or the one given. A name already in use gets the organization's name or a number added. Answers are not copied. Only staff can copy one with a condition on another checklist.
+func (c *Client) ChecklistsAdminDuplicate(ctx context.Context, uuid openapi_types.UUID, body ChecklistsAdminDuplicateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewChecklistsAdminDuplicateRequest(c.Server, uuid, body)
 	if err != nil {
 		return nil, err
 	}
@@ -276766,6 +276814,18 @@ func NewChecklistsAdminListRequest(server string, params *ChecklistsAdminListPar
 
 		}
 
+		if params.IsFormTemplate != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "is_form_template", *params.IsFormTemplate, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.IsShared != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "is_shared", *params.IsShared, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
@@ -276883,6 +276943,18 @@ func NewChecklistsAdminCountRequest(server string, params *ChecklistsAdminCountP
 		if params.CustomerUuid != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "customer_uuid", *params.CustomerUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.IsFormTemplate != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "is_form_template", *params.IsFormTemplate, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -277156,8 +277228,19 @@ func NewChecklistsAdminUpdateRequestWithBody(server string, uuid openapi_types.U
 	return req, nil
 }
 
-// NewChecklistsAdminDuplicateRequest constructs an http.Request for the ChecklistsAdminDuplicate method
-func NewChecklistsAdminDuplicateRequest(server string, uuid openapi_types.UUID) (*http.Request, error) {
+// NewChecklistsAdminDuplicateRequest calls the generic ChecklistsAdminDuplicate builder with application/json body
+func NewChecklistsAdminDuplicateRequest(server string, uuid openapi_types.UUID, body ChecklistsAdminDuplicateJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewChecklistsAdminDuplicateRequestWithBody(server, uuid, "application/json", bodyReader)
+}
+
+// NewChecklistsAdminDuplicateRequestWithBody constructs an http.Request for the ChecklistsAdminDuplicate method, with any body, and a specified content type
+func NewChecklistsAdminDuplicateRequestWithBody(server string, uuid openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -277182,10 +277265,12 @@ func NewChecklistsAdminDuplicateRequest(server string, uuid openapi_types.UUID) 
 		return nil, err
 	}
 
-	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
 	if err != nil {
 		return nil, err
 	}
+
+	req.Header.Add("Content-Type", contentType)
 
 	return req, nil
 }
@@ -277252,6 +277337,18 @@ func NewChecklistsAdminChecklistQuestionsRequest(server string, uuid openapi_typ
 		if params.CustomerUuid != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "customer_uuid", *params.CustomerUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.IsFormTemplate != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "is_form_template", *params.IsFormTemplate, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -277396,6 +277493,18 @@ func NewChecklistsAdminReorderRequestWithBody(server string, uuid openapi_types.
 		if params.CustomerUuid != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "customer_uuid", *params.CustomerUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.IsFormTemplate != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "is_form_template", *params.IsFormTemplate, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -532042,12 +532151,19 @@ type ClientWithResponsesInterface interface {
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	ChecklistsAdminUpdateWithResponse(ctx context.Context, uuid openapi_types.UUID, body ChecklistsAdminUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*ChecklistsAdminUpdateResponse, error)
 
-	// ChecklistsAdminDuplicateWithResponse performs a POST /api/checklists-admin/{uuid}/duplicate/ (the `ChecklistsAdminDuplicate` operationId) request.
+	// ChecklistsAdminDuplicateWithBodyWithResponse performs a POST /api/checklists-admin/{uuid}/duplicate/ (the `ChecklistsAdminDuplicate` operationId) request,
+	// with any type of body and a specified content type.
 	//
-	// Copy the checklist, with its questions, their options and their conditions, as '<name> (copy)'. Answers are not copied.
+	// Copy the checklist, with its questions, their options and their conditions, as '<name> (copy)' or the name given, for the same organization or the one given. A name already in use gets the organization's name or a number added. Answers are not copied. Only staff can copy one with a condition on another checklist.
 	//
 	// Returns a wrapper object for the known response body format(s).
-	ChecklistsAdminDuplicateWithResponse(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*ChecklistsAdminDuplicateResponse, error)
+	ChecklistsAdminDuplicateWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ChecklistsAdminDuplicateResponse, error)
+
+	// ChecklistsAdminDuplicateWithResponse performs a POST /api/checklists-admin/{uuid}/duplicate/ (the `ChecklistsAdminDuplicate` operationId) request.
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Copy the checklist, with its questions, their options and their conditions, as '<name> (copy)' or the name given, for the same organization or the one given. A name already in use gets the organization's name or a number added. Answers are not copied. Only staff can copy one with a condition on another checklist.
+	ChecklistsAdminDuplicateWithResponse(ctx context.Context, uuid openapi_types.UUID, body ChecklistsAdminDuplicateJSONRequestBody, reqEditors ...RequestEditorFn) (*ChecklistsAdminDuplicateResponse, error)
 
 	// ChecklistsAdminChecklistQuestionsWithResponse performs a GET /api/checklists-admin/{uuid}/questions/ (the `ChecklistsAdminChecklistQuestions` operationId) request.
 	//
@@ -712247,13 +712363,26 @@ func (c *ClientWithResponses) ChecklistsAdminUpdateWithResponse(ctx context.Cont
 	return ParseChecklistsAdminUpdateResponse(rsp)
 }
 
-// ChecklistsAdminDuplicateWithResponse performs a POST /api/checklists-admin/{uuid}/duplicate/ (the `ChecklistsAdminDuplicate` operationId) request.
+// ChecklistsAdminDuplicateWithBodyWithResponse performs a POST /api/checklists-admin/{uuid}/duplicate/ (the `ChecklistsAdminDuplicate` operationId) request,
+// with any type of body and a specified content type.
 //
-// Copy the checklist, with its questions, their options and their conditions, as '<name> (copy)'. Answers are not copied.
+// Copy the checklist, with its questions, their options and their conditions, as '<name> (copy)' or the name given, for the same organization or the one given. A name already in use gets the organization's name or a number added. Answers are not copied. Only staff can copy one with a condition on another checklist.
 //
 // Returns a wrapper object for the known response body format(s).
-func (c *ClientWithResponses) ChecklistsAdminDuplicateWithResponse(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*ChecklistsAdminDuplicateResponse, error) {
-	rsp, err := c.ChecklistsAdminDuplicate(ctx, uuid, reqEditors...)
+func (c *ClientWithResponses) ChecklistsAdminDuplicateWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ChecklistsAdminDuplicateResponse, error) {
+	rsp, err := c.ChecklistsAdminDuplicateWithBody(ctx, uuid, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseChecklistsAdminDuplicateResponse(rsp)
+}
+
+// ChecklistsAdminDuplicateWithResponse performs a POST /api/checklists-admin/{uuid}/duplicate/ (the `ChecklistsAdminDuplicate` operationId) request.
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Copy the checklist, with its questions, their options and their conditions, as '<name> (copy)' or the name given, for the same organization or the one given. A name already in use gets the organization's name or a number added. Answers are not copied. Only staff can copy one with a condition on another checklist.
+func (c *ClientWithResponses) ChecklistsAdminDuplicateWithResponse(ctx context.Context, uuid openapi_types.UUID, body ChecklistsAdminDuplicateJSONRequestBody, reqEditors ...RequestEditorFn) (*ChecklistsAdminDuplicateResponse, error) {
+	rsp, err := c.ChecklistsAdminDuplicate(ctx, uuid, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
