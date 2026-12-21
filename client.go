@@ -49189,10 +49189,13 @@ type ExpertAvailabilityEnum string
 
 // ExpertContract defines model for ExpertContract.
 type ExpertContract struct {
-	Call              openapi_types.UUID `json:"call"`
-	CallName          *string            `json:"call_name,omitempty"`
-	Created           *time.Time         `json:"created,omitempty"`
-	CreatedByFullName *string            `json:"created_by_full_name,omitempty"`
+	Call     openapi_types.UUID `json:"call"`
+	CallName *string            `json:"call_name,omitempty"`
+
+	// CallRequiresContract The call grants its expert roles only under a signed contract; otherwise the contract is on record and nothing waits for it.
+	CallRequiresContract *bool      `json:"call_requires_contract,omitempty"`
+	Created              *time.Time `json:"created,omitempty"`
+	CreatedByFullName    *string    `json:"created_by_full_name,omitempty"`
 
 	// ExpertSignedOn When the expert signed the contract; empty while they have not.
 	ExpertSignedOn *openapi_types.Date `json:"expert_signed_on,omitempty"`
