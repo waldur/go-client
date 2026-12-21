@@ -11836,6 +11836,72 @@ func (e FeedbackSurveyOEnum) Valid() bool {
 	}
 }
 
+// Defines values for FinancialReportOEnum.
+const (
+	FinancialReportOEnumAbbreviation             FinancialReportOEnum = "abbreviation"
+	FinancialReportOEnumAccountingStartDate      FinancialReportOEnum = "accounting_start_date"
+	FinancialReportOEnumAgreementNumber          FinancialReportOEnum = "agreement_number"
+	FinancialReportOEnumCreated                  FinancialReportOEnum = "created"
+	FinancialReportOEnumEstimatedCost            FinancialReportOEnum = "estimated_cost"
+	FinancialReportOEnumMinusAbbreviation        FinancialReportOEnum = "-abbreviation"
+	FinancialReportOEnumMinusAccountingStartDate FinancialReportOEnum = "-accounting_start_date"
+	FinancialReportOEnumMinusAgreementNumber     FinancialReportOEnum = "-agreement_number"
+	FinancialReportOEnumMinusCreated             FinancialReportOEnum = "-created"
+	FinancialReportOEnumMinusEstimatedCost       FinancialReportOEnum = "-estimated_cost"
+	FinancialReportOEnumMinusName                FinancialReportOEnum = "-name"
+	FinancialReportOEnumMinusNativeName          FinancialReportOEnum = "-native_name"
+	FinancialReportOEnumMinusRegistrationCode    FinancialReportOEnum = "-registration_code"
+	FinancialReportOEnumMinusTotalCost           FinancialReportOEnum = "-total_cost"
+	FinancialReportOEnumName                     FinancialReportOEnum = "name"
+	FinancialReportOEnumNativeName               FinancialReportOEnum = "native_name"
+	FinancialReportOEnumRegistrationCode         FinancialReportOEnum = "registration_code"
+	FinancialReportOEnumTotalCost                FinancialReportOEnum = "total_cost"
+)
+
+// Valid indicates whether the value is a known member of the FinancialReportOEnum enum.
+func (e FinancialReportOEnum) Valid() bool {
+	switch e {
+	case FinancialReportOEnumAbbreviation:
+		return true
+	case FinancialReportOEnumAccountingStartDate:
+		return true
+	case FinancialReportOEnumAgreementNumber:
+		return true
+	case FinancialReportOEnumCreated:
+		return true
+	case FinancialReportOEnumEstimatedCost:
+		return true
+	case FinancialReportOEnumMinusAbbreviation:
+		return true
+	case FinancialReportOEnumMinusAccountingStartDate:
+		return true
+	case FinancialReportOEnumMinusAgreementNumber:
+		return true
+	case FinancialReportOEnumMinusCreated:
+		return true
+	case FinancialReportOEnumMinusEstimatedCost:
+		return true
+	case FinancialReportOEnumMinusName:
+		return true
+	case FinancialReportOEnumMinusNativeName:
+		return true
+	case FinancialReportOEnumMinusRegistrationCode:
+		return true
+	case FinancialReportOEnumMinusTotalCost:
+		return true
+	case FinancialReportOEnumName:
+		return true
+	case FinancialReportOEnumNativeName:
+		return true
+	case FinancialReportOEnumRegistrationCode:
+		return true
+	case FinancialReportOEnumTotalCost:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for FrequencyEnum.
 const (
 	FrequencyEnumBiweekly FrequencyEnum = "biweekly"
@@ -15893,9 +15959,6 @@ const (
 	OfferingFieldEnumSupplierDetails            OfferingFieldEnum = "supplier_details"
 	OfferingFieldEnumTags                       OfferingFieldEnum = "tags"
 	OfferingFieldEnumThumbnail                  OfferingFieldEnum = "thumbnail"
-	OfferingFieldEnumTotalCost                  OfferingFieldEnum = "total_cost"
-	OfferingFieldEnumTotalCostEstimated         OfferingFieldEnum = "total_cost_estimated"
-	OfferingFieldEnumTotalCustomers             OfferingFieldEnum = "total_customers"
 	OfferingFieldEnumType                       OfferingFieldEnum = "type"
 	OfferingFieldEnumUrl                        OfferingFieldEnum = "url"
 	OfferingFieldEnumUserHasConsent             OfferingFieldEnum = "user_has_consent"
@@ -16073,12 +16136,6 @@ func (e OfferingFieldEnum) Valid() bool {
 	case OfferingFieldEnumTags:
 		return true
 	case OfferingFieldEnumThumbnail:
-		return true
-	case OfferingFieldEnumTotalCost:
-		return true
-	case OfferingFieldEnumTotalCostEstimated:
-		return true
-	case OfferingFieldEnumTotalCustomers:
 		return true
 	case OfferingFieldEnumType:
 		return true
@@ -25003,9 +25060,6 @@ const (
 	PublicOfferingDetailsFieldEnumSupplierDetails            PublicOfferingDetailsFieldEnum = "supplier_details"
 	PublicOfferingDetailsFieldEnumTags                       PublicOfferingDetailsFieldEnum = "tags"
 	PublicOfferingDetailsFieldEnumThumbnail                  PublicOfferingDetailsFieldEnum = "thumbnail"
-	PublicOfferingDetailsFieldEnumTotalCost                  PublicOfferingDetailsFieldEnum = "total_cost"
-	PublicOfferingDetailsFieldEnumTotalCostEstimated         PublicOfferingDetailsFieldEnum = "total_cost_estimated"
-	PublicOfferingDetailsFieldEnumTotalCustomers             PublicOfferingDetailsFieldEnum = "total_customers"
 	PublicOfferingDetailsFieldEnumType                       PublicOfferingDetailsFieldEnum = "type"
 	PublicOfferingDetailsFieldEnumUrl                        PublicOfferingDetailsFieldEnum = "url"
 	PublicOfferingDetailsFieldEnumUserHasConsent             PublicOfferingDetailsFieldEnum = "user_has_consent"
@@ -25187,12 +25241,6 @@ func (e PublicOfferingDetailsFieldEnum) Valid() bool {
 	case PublicOfferingDetailsFieldEnumTags:
 		return true
 	case PublicOfferingDetailsFieldEnumThumbnail:
-		return true
-	case PublicOfferingDetailsFieldEnumTotalCost:
-		return true
-	case PublicOfferingDetailsFieldEnumTotalCostEstimated:
-		return true
-	case PublicOfferingDetailsFieldEnumTotalCustomers:
 		return true
 	case PublicOfferingDetailsFieldEnumType:
 		return true
@@ -36730,11 +36778,14 @@ type AvailableBindingTarget struct {
 
 // AvailableChecklist defines model for AvailableChecklist.
 type AvailableChecklist struct {
-	CategoryName   *string             `json:"category_name,omitempty"`
-	CategoryUuid   *openapi_types.UUID `json:"category_uuid,omitempty"`
-	ChecklistType  *string             `json:"checklist_type,omitempty"`
-	Description    *string             `json:"description,omitempty"`
-	Name           *string             `json:"name,omitempty"`
+	CategoryName  *string             `json:"category_name,omitempty"`
+	CategoryUuid  *openapi_types.UUID `json:"category_uuid,omitempty"`
+	ChecklistType *string             `json:"checklist_type,omitempty"`
+	Description   *string             `json:"description,omitempty"`
+	Name          *string             `json:"name,omitempty"`
+
+	// OwnedByCall Whether the form belongs to the call named in call_uuid and no other call uses it, so the call's managers edit its questions. False without call_uuid, or for a call the caller does not configure.
+	OwnedByCall    *bool               `json:"owned_by_call,omitempty"`
 	QuestionsCount *int                `json:"questions_count,omitempty"`
 	Uuid           *openapi_types.UUID `json:"uuid,omitempty"`
 }
@@ -50370,6 +50421,9 @@ type FinancialReportEmailRequest struct {
 	Year   int                   `json:"year"`
 }
 
+// FinancialReportOEnum defines model for FinancialReportOEnum.
+type FinancialReportOEnum string
+
 // Fingerprint defines model for Fingerprint.
 type Fingerprint struct {
 	// Md5 MD5 fingerprint of SSH key
@@ -57124,35 +57178,37 @@ type Offering struct {
 	OfferingGroup             *string                       `json:"offering_group,omitempty"`
 	OfferingGroupTitle        *string                       `json:"offering_group_title,omitempty"`
 	OfferingGroupUuid         *openapi_types.UUID           `json:"offering_group_uuid,omitempty"`
-	OpenForProposals          *bool                         `json:"open_for_proposals,omitempty"`
-	Options                   *OfferingOptions              `json:"options,omitempty"`
-	OrderCount                *int                          `json:"order_count,omitempty"`
-	OrganizationGroups        *[]OrganizationGroup          `json:"organization_groups,omitempty"`
-	ParentDescription         *string                       `json:"parent_description,omitempty"`
-	ParentName                *string                       `json:"parent_name,omitempty"`
-	ParentUuid                *openapi_types.UUID           `json:"parent_uuid,omitempty"`
-	Partitions                *[]NestedPartition            `json:"partitions,omitempty"`
-	PausedReason              *string                       `json:"paused_reason,omitempty"`
-	Plans                     *[]BasePublicPlan             `json:"plans,omitempty"`
-	PluginOptions             *MergedPluginOptions          `json:"plugin_options,omitempty"`
-	PrivacyPolicyLink         *string                       `json:"privacy_policy_link,omitempty"`
-	ProfileName               *string                       `json:"profile_name,omitempty"`
-	ProfileUuid               *openapi_types.UUID           `json:"profile_uuid,omitempty"`
-	Project                   *string                       `json:"project,omitempty"`
-	ProjectName               *string                       `json:"project_name,omitempty"`
-	ProjectUuid               *openapi_types.UUID           `json:"project_uuid,omitempty"`
-	QosProfiles               *[]NestedQoS                  `json:"qos_profiles,omitempty"`
-	Quotas                    *[]Quota                      `json:"quotas,omitempty"`
-	ResourceOptions           *OfferingOptions              `json:"resource_options,omitempty"`
-	Scope                     *string                       `json:"scope,omitempty"`
-	ScopeErrorMessage         *string                       `json:"scope_error_message,omitempty"`
-	ScopeName                 *string                       `json:"scope_name,omitempty"`
-	ScopeResource             *string                       `json:"scope_resource,omitempty"`
-	ScopeResourceName         *string                       `json:"scope_resource_name,omitempty"`
-	ScopeResourceUuid         *string                       `json:"scope_resource_uuid,omitempty"`
-	ScopeState                *Offering_ScopeState          `json:"scope_state,omitempty"`
-	ScopeUuid                 *openapi_types.UUID           `json:"scope_uuid,omitempty"`
-	Screenshots               *[]NestedScreenshot           `json:"screenshots,omitempty"`
+
+	// OpenForProposals Offering can be requested via a proposal in an active call with an open or upcoming round.
+	OpenForProposals   *bool                `json:"open_for_proposals,omitempty"`
+	Options            *OfferingOptions     `json:"options,omitempty"`
+	OrderCount         *int                 `json:"order_count,omitempty"`
+	OrganizationGroups *[]OrganizationGroup `json:"organization_groups,omitempty"`
+	ParentDescription  *string              `json:"parent_description,omitempty"`
+	ParentName         *string              `json:"parent_name,omitempty"`
+	ParentUuid         *openapi_types.UUID  `json:"parent_uuid,omitempty"`
+	Partitions         *[]NestedPartition   `json:"partitions,omitempty"`
+	PausedReason       *string              `json:"paused_reason,omitempty"`
+	Plans              *[]BasePublicPlan    `json:"plans,omitempty"`
+	PluginOptions      *MergedPluginOptions `json:"plugin_options,omitempty"`
+	PrivacyPolicyLink  *string              `json:"privacy_policy_link,omitempty"`
+	ProfileName        *string              `json:"profile_name,omitempty"`
+	ProfileUuid        *openapi_types.UUID  `json:"profile_uuid,omitempty"`
+	Project            *string              `json:"project,omitempty"`
+	ProjectName        *string              `json:"project_name,omitempty"`
+	ProjectUuid        *openapi_types.UUID  `json:"project_uuid,omitempty"`
+	QosProfiles        *[]NestedQoS         `json:"qos_profiles,omitempty"`
+	Quotas             *[]Quota             `json:"quotas,omitempty"`
+	ResourceOptions    *OfferingOptions     `json:"resource_options,omitempty"`
+	Scope              *string              `json:"scope,omitempty"`
+	ScopeErrorMessage  *string              `json:"scope_error_message,omitempty"`
+	ScopeName          *string              `json:"scope_name,omitempty"`
+	ScopeResource      *string              `json:"scope_resource,omitempty"`
+	ScopeResourceName  *string              `json:"scope_resource_name,omitempty"`
+	ScopeResourceUuid  *string              `json:"scope_resource_uuid,omitempty"`
+	ScopeState         *Offering_ScopeState `json:"scope_state,omitempty"`
+	ScopeUuid          *openapi_types.UUID  `json:"scope_uuid,omitempty"`
+	Screenshots        *[]NestedScreenshot  `json:"screenshots,omitempty"`
 
 	// Shared Accessible to all customers.
 	Shared *bool `json:"shared,omitempty"`
@@ -57163,15 +57219,12 @@ type Offering struct {
 	State            *OfferingState           `json:"state,omitempty"`
 
 	// SupplierDetails The provider organization's contact details (name, address, phone, email, VAT and registration numbers, contact details), with only the fields that are set. The service provider chooses to show them to every signed-in user who can see its offerings; null when it does not, and for anonymous visitors.
-	SupplierDetails    *SupplierDetails `json:"supplier_details,omitempty"`
-	Tags               *[]NestedTag     `json:"tags,omitempty"`
-	Thumbnail          *string          `json:"thumbnail,omitempty"`
-	TotalCost          *int             `json:"total_cost,omitempty"`
-	TotalCostEstimated *int             `json:"total_cost_estimated,omitempty"`
-	TotalCustomers     *int             `json:"total_customers,omitempty"`
-	Type               *string          `json:"type,omitempty"`
-	Url                *string          `json:"url,omitempty"`
-	UserHasConsent     *bool            `json:"user_has_consent,omitempty"`
+	SupplierDetails *SupplierDetails `json:"supplier_details,omitempty"`
+	Tags            *[]NestedTag     `json:"tags,omitempty"`
+	Thumbnail       *string          `json:"thumbnail,omitempty"`
+	Type            *string          `json:"type,omitempty"`
+	Url             *string          `json:"url,omitempty"`
+	UserHasConsent  *bool            `json:"user_has_consent,omitempty"`
 
 	// UserHasOfferingUser Deprecated, use user_uses_offering.
 	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
@@ -59446,16 +59499,12 @@ type OfferingUsageTimeseries struct {
 // OfferingUser defines model for OfferingUser.
 type OfferingUser struct {
 	// ConsentData User consent data including uuid, version, and agreement_date
-	ConsentData  *map[string]string  `json:"consent_data,omitempty"`
-	Created      *time.Time          `json:"created,omitempty"`
-	CustomerName *string             `json:"customer_name,omitempty"`
-	CustomerUuid *openapi_types.UUID `json:"customer_uuid,omitempty"`
-
-	// HasComplianceChecklist Check if the offering user has a connected compliance checklist completion.
-	HasComplianceChecklist *bool `json:"has_compliance_checklist,omitempty"`
-
-	// HasConsent Check if the user has active consent for this offering.
-	HasConsent *bool `json:"has_consent,omitempty"`
+	ConsentData            *map[string]string  `json:"consent_data,omitempty"`
+	Created                *time.Time          `json:"created,omitempty"`
+	CustomerName           *string             `json:"customer_name,omitempty"`
+	CustomerUuid           *openapi_types.UUID `json:"customer_uuid,omitempty"`
+	HasComplianceChecklist *bool               `json:"has_compliance_checklist,omitempty"`
+	HasConsent             *bool               `json:"has_consent,omitempty"`
 
 	// HasInitialPassword Whether the site agent stored an initial password the user can reveal.
 	HasInitialPassword *bool   `json:"has_initial_password,omitempty"`
@@ -59463,17 +59512,15 @@ type OfferingUser struct {
 	IsProfileComplete  *bool   `json:"is_profile_complete,omitempty"`
 
 	// IsRestricted Signal to service if the user account is restricted or not
-	IsRestricted             *bool               `json:"is_restricted,omitempty"`
-	LoginShell               *string             `json:"login_shell,omitempty"`
-	MissingProfileAttributes *[]string           `json:"missing_profile_attributes,omitempty"`
-	Modified                 *time.Time          `json:"modified,omitempty"`
-	Offering                 *string             `json:"offering,omitempty"`
-	OfferingHasActiveTos     *bool               `json:"offering_has_active_tos,omitempty"`
-	OfferingName             *string             `json:"offering_name,omitempty"`
-	OfferingUuid             *openapi_types.UUID `json:"offering_uuid,omitempty"`
-	Primarygroup             *int                `json:"primarygroup,omitempty"`
-
-	// RequiresReconsent Check if the user needs to re-consent due to ToS changes.
+	IsRestricted                   *bool               `json:"is_restricted,omitempty"`
+	LoginShell                     *string             `json:"login_shell,omitempty"`
+	MissingProfileAttributes       *[]string           `json:"missing_profile_attributes,omitempty"`
+	Modified                       *time.Time          `json:"modified,omitempty"`
+	Offering                       *string             `json:"offering,omitempty"`
+	OfferingHasActiveTos           *bool               `json:"offering_has_active_tos,omitempty"`
+	OfferingName                   *string             `json:"offering_name,omitempty"`
+	OfferingUuid                   *openapi_types.UUID `json:"offering_uuid,omitempty"`
+	Primarygroup                   *int                `json:"primarygroup,omitempty"`
 	RequiresReconsent              *bool               `json:"requires_reconsent,omitempty"`
 	RuntimeState                   *RuntimeStateEnum   `json:"runtime_state,omitempty"`
 	ServiceProviderAccountUsername *string             `json:"service_provider_account_username,omitempty"`
@@ -69215,25 +69262,14 @@ type ProjectAggregationEnum string
 
 // ProjectAnswer defines model for ProjectAnswer.
 type ProjectAnswer struct {
-	// AnswersCount Get count of answers.
-	AnswersCount *int `json:"answers_count,omitempty"`
-
-	// CompletionPercentage Get completion percentage.
-	CompletionPercentage *float64 `json:"completion_percentage,omitempty"`
-
-	// CompletionUuid Get completion UUID.
-	CompletionUuid *string `json:"completion_uuid,omitempty"`
-
-	// IsCompleted Get completion status.
-	IsCompleted *bool               `json:"is_completed,omitempty"`
-	ProjectName *string             `json:"project_name,omitempty"`
-	ProjectUuid *openapi_types.UUID `json:"project_uuid,omitempty"`
-
-	// RequiresReview Get review requirement status.
-	RequiresReview *bool `json:"requires_review,omitempty"`
-
-	// UnansweredRequiredCount Get count of unanswered required questions shown to the user.
-	UnansweredRequiredCount *int `json:"unanswered_required_count,omitempty"`
+	AnswersCount            *int                `json:"answers_count,omitempty"`
+	CompletionPercentage    *float64            `json:"completion_percentage,omitempty"`
+	CompletionUuid          *string             `json:"completion_uuid,omitempty"`
+	IsCompleted             *bool               `json:"is_completed,omitempty"`
+	ProjectName             *string             `json:"project_name,omitempty"`
+	ProjectUuid             *openapi_types.UUID `json:"project_uuid,omitempty"`
+	RequiresReview          *bool               `json:"requires_review,omitempty"`
+	UnansweredRequiredCount *int                `json:"unanswered_required_count,omitempty"`
 }
 
 // ProjectAnswerDetail defines model for ProjectAnswerDetail.
@@ -72848,61 +72884,63 @@ type PublicOfferingDetails struct {
 	ConfigDriveDefault         *bool                        `json:"config_drive_default,omitempty"`
 
 	// Country Country code (ISO 3166-1 alpha-2)
-	Country                   *PublicOfferingDetails_Country    `json:"country,omitempty"`
-	Created                   *time.Time                        `json:"created,omitempty"`
-	Customer                  *string                           `json:"customer,omitempty"`
-	CustomerName              *string                           `json:"customer_name,omitempty"`
-	CustomerUuid              *openapi_types.UUID               `json:"customer_uuid,omitempty"`
-	DataciteDoi               *string                           `json:"datacite_doi,omitempty"`
-	DefaultAccessSubnets      *[]NestedOfferingAccessSubnet     `json:"default_access_subnets,omitempty"`
-	Description               *string                           `json:"description,omitempty"`
-	DocumentationUrl          *string                           `json:"documentation_url,omitempty"`
-	EffectiveAvailableLimits  *[]string                         `json:"effective_available_limits,omitempty"`
-	Endpoints                 *[]NestedEndpoint                 `json:"endpoints,omitempty"`
-	Files                     *[]NestedOfferingFile             `json:"files,omitempty"`
-	FullDescription           *string                           `json:"full_description,omitempty"`
-	GettingStarted            *string                           `json:"getting_started,omitempty"`
-	HasComplianceRequirements *bool                             `json:"has_compliance_requirements,omitempty"`
-	HelpdeskUrl               *string                           `json:"helpdesk_url,omitempty"`
-	Image                     *string                           `json:"image,omitempty"`
-	IntegrationGuide          *string                           `json:"integration_guide,omitempty"`
-	IsAccessible              *bool                             `json:"is_accessible,omitempty"`
-	Latitude                  *float64                          `json:"latitude,omitempty"`
-	Longitude                 *float64                          `json:"longitude,omitempty"`
-	Name                      *string                           `json:"name,omitempty"`
-	OfferingGroup             *string                           `json:"offering_group,omitempty"`
-	OfferingGroupTitle        *string                           `json:"offering_group_title,omitempty"`
-	OfferingGroupUuid         *openapi_types.UUID               `json:"offering_group_uuid,omitempty"`
-	OpenForProposals          *bool                             `json:"open_for_proposals,omitempty"`
-	Options                   *OfferingOptions                  `json:"options,omitempty"`
-	OrderCount                *int                              `json:"order_count,omitempty"`
-	OrganizationGroups        *[]OrganizationGroup              `json:"organization_groups,omitempty"`
-	ParentDescription         *string                           `json:"parent_description,omitempty"`
-	ParentName                *string                           `json:"parent_name,omitempty"`
-	ParentUuid                *openapi_types.UUID               `json:"parent_uuid,omitempty"`
-	Partitions                *[]NestedPartition                `json:"partitions,omitempty"`
-	PausedReason              *string                           `json:"paused_reason,omitempty"`
-	Plans                     *[]BasePublicPlan                 `json:"plans,omitempty"`
-	PluginOptions             *MergedPluginOptions              `json:"plugin_options,omitempty"`
-	PrivacyPolicyLink         *string                           `json:"privacy_policy_link,omitempty"`
-	ProfileName               *string                           `json:"profile_name,omitempty"`
-	ProfileUuid               *openapi_types.UUID               `json:"profile_uuid,omitempty"`
-	Project                   *string                           `json:"project,omitempty"`
-	ProjectName               *string                           `json:"project_name,omitempty"`
-	ProjectUuid               *openapi_types.UUID               `json:"project_uuid,omitempty"`
-	PromotionCampaigns        *[]NestedCampaign                 `json:"promotion_campaigns,omitempty"`
-	QosProfiles               *[]NestedQoS                      `json:"qos_profiles,omitempty"`
-	Quotas                    *[]Quota                          `json:"quotas,omitempty"`
-	ResourceOptions           *OfferingOptions                  `json:"resource_options,omitempty"`
-	Scope                     *string                           `json:"scope,omitempty"`
-	ScopeErrorMessage         *string                           `json:"scope_error_message,omitempty"`
-	ScopeName                 *string                           `json:"scope_name,omitempty"`
-	ScopeResource             *string                           `json:"scope_resource,omitempty"`
-	ScopeResourceName         *string                           `json:"scope_resource_name,omitempty"`
-	ScopeResourceUuid         *string                           `json:"scope_resource_uuid,omitempty"`
-	ScopeState                *PublicOfferingDetails_ScopeState `json:"scope_state,omitempty"`
-	ScopeUuid                 *openapi_types.UUID               `json:"scope_uuid,omitempty"`
-	Screenshots               *[]NestedScreenshot               `json:"screenshots,omitempty"`
+	Country                   *PublicOfferingDetails_Country `json:"country,omitempty"`
+	Created                   *time.Time                     `json:"created,omitempty"`
+	Customer                  *string                        `json:"customer,omitempty"`
+	CustomerName              *string                        `json:"customer_name,omitempty"`
+	CustomerUuid              *openapi_types.UUID            `json:"customer_uuid,omitempty"`
+	DataciteDoi               *string                        `json:"datacite_doi,omitempty"`
+	DefaultAccessSubnets      *[]NestedOfferingAccessSubnet  `json:"default_access_subnets,omitempty"`
+	Description               *string                        `json:"description,omitempty"`
+	DocumentationUrl          *string                        `json:"documentation_url,omitempty"`
+	EffectiveAvailableLimits  *[]string                      `json:"effective_available_limits,omitempty"`
+	Endpoints                 *[]NestedEndpoint              `json:"endpoints,omitempty"`
+	Files                     *[]NestedOfferingFile          `json:"files,omitempty"`
+	FullDescription           *string                        `json:"full_description,omitempty"`
+	GettingStarted            *string                        `json:"getting_started,omitempty"`
+	HasComplianceRequirements *bool                          `json:"has_compliance_requirements,omitempty"`
+	HelpdeskUrl               *string                        `json:"helpdesk_url,omitempty"`
+	Image                     *string                        `json:"image,omitempty"`
+	IntegrationGuide          *string                        `json:"integration_guide,omitempty"`
+	IsAccessible              *bool                          `json:"is_accessible,omitempty"`
+	Latitude                  *float64                       `json:"latitude,omitempty"`
+	Longitude                 *float64                       `json:"longitude,omitempty"`
+	Name                      *string                        `json:"name,omitempty"`
+	OfferingGroup             *string                        `json:"offering_group,omitempty"`
+	OfferingGroupTitle        *string                        `json:"offering_group_title,omitempty"`
+	OfferingGroupUuid         *openapi_types.UUID            `json:"offering_group_uuid,omitempty"`
+
+	// OpenForProposals Offering can be requested via a proposal in an active call with an open or upcoming round.
+	OpenForProposals   *bool                             `json:"open_for_proposals,omitempty"`
+	Options            *OfferingOptions                  `json:"options,omitempty"`
+	OrderCount         *int                              `json:"order_count,omitempty"`
+	OrganizationGroups *[]OrganizationGroup              `json:"organization_groups,omitempty"`
+	ParentDescription  *string                           `json:"parent_description,omitempty"`
+	ParentName         *string                           `json:"parent_name,omitempty"`
+	ParentUuid         *openapi_types.UUID               `json:"parent_uuid,omitempty"`
+	Partitions         *[]NestedPartition                `json:"partitions,omitempty"`
+	PausedReason       *string                           `json:"paused_reason,omitempty"`
+	Plans              *[]BasePublicPlan                 `json:"plans,omitempty"`
+	PluginOptions      *MergedPluginOptions              `json:"plugin_options,omitempty"`
+	PrivacyPolicyLink  *string                           `json:"privacy_policy_link,omitempty"`
+	ProfileName        *string                           `json:"profile_name,omitempty"`
+	ProfileUuid        *openapi_types.UUID               `json:"profile_uuid,omitempty"`
+	Project            *string                           `json:"project,omitempty"`
+	ProjectName        *string                           `json:"project_name,omitempty"`
+	ProjectUuid        *openapi_types.UUID               `json:"project_uuid,omitempty"`
+	PromotionCampaigns *[]NestedCampaign                 `json:"promotion_campaigns,omitempty"`
+	QosProfiles        *[]NestedQoS                      `json:"qos_profiles,omitempty"`
+	Quotas             *[]Quota                          `json:"quotas,omitempty"`
+	ResourceOptions    *OfferingOptions                  `json:"resource_options,omitempty"`
+	Scope              *string                           `json:"scope,omitempty"`
+	ScopeErrorMessage  *string                           `json:"scope_error_message,omitempty"`
+	ScopeName          *string                           `json:"scope_name,omitempty"`
+	ScopeResource      *string                           `json:"scope_resource,omitempty"`
+	ScopeResourceName  *string                           `json:"scope_resource_name,omitempty"`
+	ScopeResourceUuid  *string                           `json:"scope_resource_uuid,omitempty"`
+	ScopeState         *PublicOfferingDetails_ScopeState `json:"scope_state,omitempty"`
+	ScopeUuid          *openapi_types.UUID               `json:"scope_uuid,omitempty"`
+	Screenshots        *[]NestedScreenshot               `json:"screenshots,omitempty"`
 
 	// Shared Accessible to all customers.
 	Shared *bool `json:"shared,omitempty"`
@@ -72913,15 +72951,12 @@ type PublicOfferingDetails struct {
 	State            *OfferingState           `json:"state,omitempty"`
 
 	// SupplierDetails The provider organization's contact details (name, address, phone, email, VAT and registration numbers, contact details), with only the fields that are set. The service provider chooses to show them to every signed-in user who can see its offerings; null when it does not, and for anonymous visitors.
-	SupplierDetails    *SupplierDetails `json:"supplier_details,omitempty"`
-	Tags               *[]NestedTag     `json:"tags,omitempty"`
-	Thumbnail          *string          `json:"thumbnail,omitempty"`
-	TotalCost          *int             `json:"total_cost,omitempty"`
-	TotalCostEstimated *int             `json:"total_cost_estimated,omitempty"`
-	TotalCustomers     *int             `json:"total_customers,omitempty"`
-	Type               *string          `json:"type,omitempty"`
-	Url                *string          `json:"url,omitempty"`
-	UserHasConsent     *bool            `json:"user_has_consent,omitempty"`
+	SupplierDetails *SupplierDetails `json:"supplier_details,omitempty"`
+	Tags            *[]NestedTag     `json:"tags,omitempty"`
+	Thumbnail       *string          `json:"thumbnail,omitempty"`
+	Type            *string          `json:"type,omitempty"`
+	Url             *string          `json:"url,omitempty"`
+	UserHasConsent  *bool            `json:"user_has_consent,omitempty"`
 
 	// UserHasOfferingUser Deprecated, use user_uses_offering.
 	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
@@ -73634,7 +73669,6 @@ type QuestionAdminRequest_RichTextToolbarLevel struct {
 
 // QuestionAnswer defines model for QuestionAnswer.
 type QuestionAnswer struct {
-	// AnsweredProjectsCount Get count of projects that answered this question.
 	AnsweredProjectsCount *int                   `json:"answered_projects_count,omitempty"`
 	MaxValue              *string                `json:"max_value,omitempty"`
 	MinValue              *string                `json:"min_value,omitempty"`
@@ -73647,9 +73681,7 @@ type QuestionAnswer struct {
 	QuestionType    *string                   `json:"question_type,omitempty"`
 	QuestionUuid    *openapi_types.UUID       `json:"question_uuid,omitempty"`
 	Required        *bool                     `json:"required,omitempty"`
-
-	// TotalProjects Get total projects count.
-	TotalProjects *int `json:"total_projects,omitempty"`
+	TotalProjects   *int                      `json:"total_projects,omitempty"`
 }
 
 // QuestionCondition defines model for QuestionCondition.
@@ -81575,6 +81607,17 @@ type StepAudienceStatusLabelsRequest struct {
 	Outcomes *map[string]string `json:"outcomes,omitempty"`
 }
 
+// StepChecklist defines model for StepChecklist.
+type StepChecklist struct {
+	ChecklistType string `json:"checklist_type"`
+	Description   string `json:"description"`
+	Name          string `json:"name"`
+
+	// OwnedByCall Whether the form belongs to the call named in call_uuid and no other call uses it, so the call's managers edit its questions. False without call_uuid, or for a call the caller does not configure.
+	OwnedByCall *bool              `json:"owned_by_call,omitempty"`
+	Uuid        openapi_types.UUID `json:"uuid"`
+}
+
 // StepChecklistStatus defines model for StepChecklistStatus.
 type StepChecklistStatus struct {
 	// CanRead Whether the caller may read the step's form as a whole (step-checklist without a contribution): its responsible role, the call team, staff, or someone who may contribute to it. A contributor's own card is read through its contribution.
@@ -89470,8 +89513,9 @@ type CustomersUsersListParams struct {
 	// NativeName Native name
 	NativeName *string `form:"native_name,omitempty" json:"native_name,omitempty"`
 
-	// O Ordering. Sort by a combination of first name, last name, and username.
-	O *CustomerUserOEnum `form:"o,omitempty" json:"o,omitempty"`
+	// O Ordering
+	//
+	O *[]CustomerUserOEnum `form:"o,omitempty" json:"o,omitempty"`
 
 	// Organization Organization
 	Organization *string `form:"organization,omitempty" json:"organization,omitempty"`
@@ -89547,8 +89591,9 @@ type CustomersUsersCountParams struct {
 	// NativeName Native name
 	NativeName *string `form:"native_name,omitempty" json:"native_name,omitempty"`
 
-	// O Ordering. Sort by a combination of first name, last name, and username.
-	O *CustomerUserOEnum `form:"o,omitempty" json:"o,omitempty"`
+	// O Ordering
+	//
+	O *[]CustomerUserOEnum `form:"o,omitempty" json:"o,omitempty"`
 
 	// Organization Organization
 	Organization *string `form:"organization,omitempty" json:"organization,omitempty"`
@@ -90809,9 +90854,7 @@ type FinancialReportsListParams struct {
 
 	// IsServiceProvider Filter by customers that are service providers.
 	IsServiceProvider *bool `form:"is_service_provider,omitempty" json:"is_service_provider,omitempty"`
-
-	// Month Filter by month.
-	Month *int `form:"month,omitempty" json:"month,omitempty"`
+	Month             *int  `form:"month,omitempty" json:"month,omitempty"`
 
 	// Name Name
 	Name *string `form:"name,omitempty" json:"name,omitempty"`
@@ -90822,8 +90865,9 @@ type FinancialReportsListParams struct {
 	// NativeName Native name
 	NativeName *string `form:"native_name,omitempty" json:"native_name,omitempty"`
 
-	// O Which field to use when ordering the results.
-	O *string `form:"o,omitempty" json:"o,omitempty"`
+	// O Ordering
+	//
+	O *[]FinancialReportOEnum `form:"o,omitempty" json:"o,omitempty"`
 
 	// OrganizationGroupName Organization group name
 	OrganizationGroupName *string `form:"organization_group_name,omitempty" json:"organization_group_name,omitempty"`
@@ -90849,9 +90893,7 @@ type FinancialReportsListParams struct {
 
 	// Slug Slug
 	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
-
-	// Year Filter by year.
-	Year *int `form:"year,omitempty" json:"year,omitempty"`
+	Year *int    `form:"year,omitempty" json:"year,omitempty"`
 }
 
 // FinancialReportsCountParams defines parameters for FinancialReportsCount.
@@ -90885,9 +90927,7 @@ type FinancialReportsCountParams struct {
 
 	// IsServiceProvider Filter by customers that are service providers.
 	IsServiceProvider *bool `form:"is_service_provider,omitempty" json:"is_service_provider,omitempty"`
-
-	// Month Filter by month.
-	Month *int `form:"month,omitempty" json:"month,omitempty"`
+	Month             *int  `form:"month,omitempty" json:"month,omitempty"`
 
 	// Name Name
 	Name *string `form:"name,omitempty" json:"name,omitempty"`
@@ -90898,8 +90938,9 @@ type FinancialReportsCountParams struct {
 	// NativeName Native name
 	NativeName *string `form:"native_name,omitempty" json:"native_name,omitempty"`
 
-	// O Which field to use when ordering the results.
-	O *string `form:"o,omitempty" json:"o,omitempty"`
+	// O Ordering
+	//
+	O *[]FinancialReportOEnum `form:"o,omitempty" json:"o,omitempty"`
 
 	// OrganizationGroupName Organization group name
 	OrganizationGroupName *string `form:"organization_group_name,omitempty" json:"organization_group_name,omitempty"`
@@ -90925,9 +90966,7 @@ type FinancialReportsCountParams struct {
 
 	// Slug Slug
 	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
-
-	// Year Filter by year.
-	Year *int `form:"year,omitempty" json:"year,omitempty"`
+	Year *int    `form:"year,omitempty" json:"year,omitempty"`
 }
 
 // FreeipaProfilesListParams defines parameters for FreeipaProfilesList.
@@ -110925,8 +110964,9 @@ type ProjectsOtherUsersListParams struct {
 	// NativeName Native name
 	NativeName *string `form:"native_name,omitempty" json:"native_name,omitempty"`
 
-	// O Ordering. Sort by a combination of first name, last name, and username.
-	O *CustomerUserOEnum `form:"o,omitempty" json:"o,omitempty"`
+	// O Ordering
+	//
+	O *[]CustomerUserOEnum `form:"o,omitempty" json:"o,omitempty"`
 
 	// Organization Organization
 	Organization *string `form:"organization,omitempty" json:"organization,omitempty"`
@@ -110974,8 +111014,9 @@ type ProjectsOtherUsersCountParams struct {
 	// NativeName Native name
 	NativeName *string `form:"native_name,omitempty" json:"native_name,omitempty"`
 
-	// O Ordering. Sort by a combination of first name, last name, and username.
-	O *CustomerUserOEnum `form:"o,omitempty" json:"o,omitempty"`
+	// O Ordering
+	//
+	O *[]CustomerUserOEnum `form:"o,omitempty" json:"o,omitempty"`
 
 	// Organization Organization
 	Organization *string `form:"organization,omitempty" json:"organization,omitempty"`
@@ -112868,7 +112909,7 @@ type ProposalProtectedCallsAdministrativeCheckCatalogCountParams struct {
 
 // ProposalProtectedCallsAvailableComplianceChecklistsListParams defines parameters for ProposalProtectedCallsAvailableComplianceChecklistsList.
 type ProposalProtectedCallsAvailableComplianceChecklistsListParams struct {
-	// CallUuid The call the form is picked for: its own forms are listed, other calls' own forms are not. Without it, the own forms of the calls the caller configures are listed.
+	// CallUuid The call the form is picked for: its own forms are listed, marked owned_by_call, other calls' own forms are not. Without it, the own forms of the calls the caller configures are listed.
 	CallUuid *openapi_types.UUID `form:"call_uuid,omitempty" json:"call_uuid,omitempty"`
 
 	// ChecklistType Filter by checklist type (default: proposal_compliance)
@@ -112906,7 +112947,7 @@ type ProposalProtectedCallsAvailableComplianceChecklistsListParams struct {
 
 // ProposalProtectedCallsAvailableComplianceChecklistsCountParams defines parameters for ProposalProtectedCallsAvailableComplianceChecklistsCount.
 type ProposalProtectedCallsAvailableComplianceChecklistsCountParams struct {
-	// CallUuid The call the form is picked for: its own forms are listed, other calls' own forms are not. Without it, the own forms of the calls the caller configures are listed.
+	// CallUuid The call the form is picked for: its own forms are listed, marked owned_by_call, other calls' own forms are not. Without it, the own forms of the calls the caller configures are listed.
 	CallUuid *openapi_types.UUID `form:"call_uuid,omitempty" json:"call_uuid,omitempty"`
 
 	// ChecklistType Filter by checklist type (default: proposal_compliance)
@@ -112944,7 +112985,7 @@ type ProposalProtectedCallsAvailableComplianceChecklistsCountParams struct {
 
 // ProposalProtectedCallsStepChecklistsListParams defines parameters for ProposalProtectedCallsStepChecklistsList.
 type ProposalProtectedCallsStepChecklistsListParams struct {
-	// CallUuid The call the form is picked for: its own forms are listed, other calls' own forms are not. Without it, the own forms of the calls the caller configures are listed.
+	// CallUuid The call the form is picked for: its own forms are listed, marked owned_by_call, other calls' own forms are not. Without it, the own forms of the calls the caller configures are listed.
 	CallUuid        *openapi_types.UUID `form:"call_uuid,omitempty" json:"call_uuid,omitempty"`
 	Customer        *string             `form:"customer,omitempty" json:"customer,omitempty"`
 	CustomerKeyword *string             `form:"customer_keyword,omitempty" json:"customer_keyword,omitempty"`
@@ -112979,7 +113020,7 @@ type ProposalProtectedCallsStepChecklistsListParams struct {
 
 // ProposalProtectedCallsStepChecklistsCountParams defines parameters for ProposalProtectedCallsStepChecklistsCount.
 type ProposalProtectedCallsStepChecklistsCountParams struct {
-	// CallUuid The call the form is picked for: its own forms are listed, other calls' own forms are not. Without it, the own forms of the calls the caller configures are listed.
+	// CallUuid The call the form is picked for: its own forms are listed, marked owned_by_call, other calls' own forms are not. Without it, the own forms of the calls the caller configures are listed.
 	CallUuid        *openapi_types.UUID `form:"call_uuid,omitempty" json:"call_uuid,omitempty"`
 	Customer        *string             `form:"customer,omitempty" json:"customer,omitempty"`
 	CustomerKeyword *string             `form:"customer_keyword,omitempty" json:"customer_keyword,omitempty"`
@@ -284589,7 +284630,7 @@ func NewCustomersUsersListRequest(server string, customerUuid openapi_types.UUID
 
 		if params.O != nil {
 
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "o", *params.O, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			if queryFrag, err := runtime.StyleParamWithOptions("form", false, "o", *params.O, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -284878,7 +284919,7 @@ func NewCustomersUsersCountRequest(server string, customerUuid openapi_types.UUI
 
 		if params.O != nil {
 
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "o", *params.O, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			if queryFrag, err := runtime.StyleParamWithOptions("form", false, "o", *params.O, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -296768,7 +296809,7 @@ func NewFinancialReportsListRequest(server string, params *FinancialReportsListP
 
 		if params.O != nil {
 
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "o", *params.O, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			if queryFrag, err := runtime.StyleParamWithOptions("form", false, "o", *params.O, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -297134,7 +297175,7 @@ func NewFinancialReportsCountRequest(server string, params *FinancialReportsCoun
 
 		if params.O != nil {
 
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "o", *params.O, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			if queryFrag, err := runtime.StyleParamWithOptions("form", false, "o", *params.O, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -453318,7 +453359,7 @@ func NewProjectsOtherUsersListRequest(server string, projectUuid openapi_types.U
 
 		if params.O != nil {
 
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "o", *params.O, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			if queryFrag, err := runtime.StyleParamWithOptions("form", false, "o", *params.O, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -453583,7 +453624,7 @@ func NewProjectsOtherUsersCountRequest(server string, projectUuid openapi_types.
 
 		if params.O != nil {
 
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "o", *params.O, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			if queryFrag, err := runtime.StyleParamWithOptions("form", false, "o", *params.O, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -673684,13 +673725,13 @@ type ProposalProtectedCallsStepChecklistsListResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *[]ChecklistShort
+	JSON200 *[]StepChecklist
 	// Headers200 the parsed response headers for an HTTP 200 response
 	Headers200 *ProposalProtectedCallsStepChecklistsListResponse200Headers
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r ProposalProtectedCallsStepChecklistsListResponse) GetJSON200() *[]ChecklistShort {
+func (r ProposalProtectedCallsStepChecklistsListResponse) GetJSON200() *[]StepChecklist {
 	return r.JSON200
 }
 
@@ -839846,7 +839887,7 @@ func ParseProposalProtectedCallsStepChecklistsListResponse(rsp *http.Response) (
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest []ChecklistShort
+		var dest []StepChecklist
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
