@@ -67231,6 +67231,9 @@ type PatchedQuestionAdminRequest struct {
 	// StepValue Step between the answers a NUMBER or RATING question takes: an answer less min_value (0 without one) is a whole number of steps. 0.5 takes half points.
 	StepValue *string `json:"step_value,omitempty"`
 
+	// SumOf Questions of the same checklist whose answers this NUMBER question adds up: NUMBER, RATING, or SINGLE_SELECT questions whose options are all numbers. Its answer is worked out whenever one of them is saved, and cannot be given directly. Empty for a question answered as usual.
+	SumOf *[]openapi_types.UUID `json:"sum_of,omitempty"`
+
 	// UniqueColumns UUIDs of questions of a REPEATING_GROUP whose answers must differ from row to row.
 	UniqueColumns *[]string `json:"unique_columns,omitempty"`
 
@@ -73267,6 +73270,9 @@ type Question struct {
 	// StepValue Step between the answers a NUMBER or RATING question takes: an answer less min_value (0 without one) is a whole number of steps. 0.5 takes half points.
 	StepValue *string `json:"step_value,omitempty"`
 
+	// SumOf Questions of the same checklist whose answers this NUMBER question adds up: NUMBER, RATING, or SINGLE_SELECT questions whose options are all numbers. Its answer is worked out whenever one of them is saved, and cannot be given directly. Empty for a question answered as usual.
+	SumOf *[]openapi_types.UUID `json:"sum_of,omitempty"`
+
 	// UniqueColumns UUIDs of questions of a REPEATING_GROUP whose answers must differ from row to row.
 	UniqueColumns *[]string `json:"unique_columns,omitempty"`
 
@@ -73428,6 +73434,9 @@ type QuestionAdmin struct {
 	// StepValue Step between the answers a NUMBER or RATING question takes: an answer less min_value (0 without one) is a whole number of steps. 0.5 takes half points.
 	StepValue *string `json:"step_value,omitempty"`
 
+	// SumOf Questions of the same checklist whose answers this NUMBER question adds up: NUMBER, RATING, or SINGLE_SELECT questions whose options are all numbers. Its answer is worked out whenever one of them is saved, and cannot be given directly. Empty for a question answered as usual.
+	SumOf *[]openapi_types.UUID `json:"sum_of,omitempty"`
+
 	// UniqueColumns UUIDs of questions of a REPEATING_GROUP whose answers must differ from row to row.
 	UniqueColumns *[]string `json:"unique_columns,omitempty"`
 	Url           *string   `json:"url,omitempty"`
@@ -73582,6 +73591,9 @@ type QuestionAdminRequest struct {
 
 	// StepValue Step between the answers a NUMBER or RATING question takes: an answer less min_value (0 without one) is a whole number of steps. 0.5 takes half points.
 	StepValue *string `json:"step_value,omitempty"`
+
+	// SumOf Questions of the same checklist whose answers this NUMBER question adds up: NUMBER, RATING, or SINGLE_SELECT questions whose options are all numbers. Its answer is worked out whenever one of them is saved, and cannot be given directly. Empty for a question answered as usual.
+	SumOf *[]openapi_types.UUID `json:"sum_of,omitempty"`
 
 	// UniqueColumns UUIDs of questions of a REPEATING_GROUP whose answers must differ from row to row.
 	UniqueColumns *[]string `json:"unique_columns,omitempty"`
@@ -73819,6 +73831,9 @@ type QuestionWithAnswer struct {
 	// StepValue Step between the answers a NUMBER or RATING question takes: an answer less min_value (0 without one) is a whole number of steps. 0.5 takes half points.
 	StepValue *string `json:"step_value,omitempty"`
 
+	// SumOf Questions of the same checklist whose answers this NUMBER question adds up: NUMBER, RATING, or SINGLE_SELECT questions whose options are all numbers. Its answer is worked out whenever one of them is saved, and cannot be given directly. Empty for a question answered as usual.
+	SumOf *[]openapi_types.UUID `json:"sum_of,omitempty"`
+
 	// UniqueColumns UUIDs of questions of a REPEATING_GROUP whose answers must differ from row to row.
 	UniqueColumns *[]string           `json:"unique_columns,omitempty"`
 	UserGuidance  *string             `json:"user_guidance,omitempty"`
@@ -73939,6 +73954,9 @@ type QuestionWithAnswerReviewer struct {
 
 	// StepValue Step between the answers a NUMBER or RATING question takes: an answer less min_value (0 without one) is a whole number of steps. 0.5 takes half points.
 	StepValue *string `json:"step_value,omitempty"`
+
+	// SumOf Questions of the same checklist whose answers this NUMBER question adds up: NUMBER, RATING, or SINGLE_SELECT questions whose options are all numbers. Its answer is worked out whenever one of them is saved, and cannot be given directly. Empty for a question answered as usual.
+	SumOf *[]openapi_types.UUID `json:"sum_of,omitempty"`
 
 	// UniqueColumns UUIDs of questions of a REPEATING_GROUP whose answers must differ from row to row.
 	UniqueColumns *[]string           `json:"unique_columns,omitempty"`
