@@ -8262,6 +8262,7 @@ const (
 	EventMetadataResponseEventGroupsProposalChangeRequestClosed                      EventMetadataResponseEventGroups = "proposal_change_request_closed"
 	EventMetadataResponseEventGroupsProposalChangesRequested                         EventMetadataResponseEventGroups = "proposal_changes_requested"
 	EventMetadataResponseEventGroupsProposalChangesSubmitted                         EventMetadataResponseEventGroups = "proposal_changes_submitted"
+	EventMetadataResponseEventGroupsProposalContributionDeadlineExtended             EventMetadataResponseEventGroups = "proposal_contribution_deadline_extended"
 	EventMetadataResponseEventGroupsProposalContributionReopened                     EventMetadataResponseEventGroups = "proposal_contribution_reopened"
 	EventMetadataResponseEventGroupsProposalContributionSubmitted                    EventMetadataResponseEventGroups = "proposal_contribution_submitted"
 	EventMetadataResponseEventGroupsProposalCreated                                  EventMetadataResponseEventGroups = "proposal_created"
@@ -9151,6 +9152,8 @@ func (e EventMetadataResponseEventGroups) Valid() bool {
 		return true
 	case EventMetadataResponseEventGroupsProposalChangesSubmitted:
 		return true
+	case EventMetadataResponseEventGroupsProposalContributionDeadlineExtended:
+		return true
 	case EventMetadataResponseEventGroupsProposalContributionReopened:
 		return true
 	case EventMetadataResponseEventGroupsProposalContributionSubmitted:
@@ -9909,6 +9912,7 @@ const (
 	EventTypesEnumProposalChangeRequestClosed                      EventTypesEnum = "proposal_change_request_closed"
 	EventTypesEnumProposalChangesRequested                         EventTypesEnum = "proposal_changes_requested"
 	EventTypesEnumProposalChangesSubmitted                         EventTypesEnum = "proposal_changes_submitted"
+	EventTypesEnumProposalContributionDeadlineExtended             EventTypesEnum = "proposal_contribution_deadline_extended"
 	EventTypesEnumProposalContributionReopened                     EventTypesEnum = "proposal_contribution_reopened"
 	EventTypesEnumProposalContributionSubmitted                    EventTypesEnum = "proposal_contribution_submitted"
 	EventTypesEnumProposalCreated                                  EventTypesEnum = "proposal_created"
@@ -10798,6 +10802,8 @@ func (e EventTypesEnum) Valid() bool {
 		return true
 	case EventTypesEnumProposalChangesSubmitted:
 		return true
+	case EventTypesEnumProposalContributionDeadlineExtended:
+		return true
 	case EventTypesEnumProposalContributionReopened:
 		return true
 	case EventTypesEnumProposalContributionSubmitted:
@@ -11320,6 +11326,24 @@ func (e ExportTypeEnum) Valid() bool {
 	case ExportTypeEnumOnDeletion:
 		return true
 	case ExportTypeEnumPeriodic:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ExtendedContributionStatusEnum.
+const (
+	ExtendedContributionStatusEnumExtended ExtendedContributionStatusEnum = "extended"
+	ExtendedContributionStatusEnumRefused  ExtendedContributionStatusEnum = "refused"
+)
+
+// Valid indicates whether the value is a known member of the ExtendedContributionStatusEnum enum.
+func (e ExtendedContributionStatusEnum) Valid() bool {
+	switch e {
+	case ExtendedContributionStatusEnumExtended:
+		return true
+	case ExtendedContributionStatusEnumRefused:
 		return true
 	default:
 		return false
@@ -34251,6 +34275,9 @@ type AgentConnectionInfo struct {
 	// AuthorizedVia Permission branch that authorized the registration
 	AuthorizedVia *AgentConnectionInfo_AuthorizedVia `json:"authorized_via,omitempty"`
 
+	// Connected Whether the agent is connected to RabbitMQ: a consumer reads its queue or a legacy subscription has a connection. Null when unknown: RabbitMQ keeps no statistics (management_agent.disable_metrics_collector, on in the official rabbitmq image), so queues carry no consumer count and no connection is listed
+	Connected *bool `json:"connected,omitempty"`
+
 	// DeliveryBlockedReason Why no event can reach this consumer, null when delivery works
 	DeliveryBlockedReason *string `json:"delivery_blocked_reason,omitempty"`
 
@@ -34321,7 +34348,10 @@ type AgentConnectionSummary struct {
 	// ConnectedAgents Number of agents with active RMQ connections
 	ConnectedAgents *int `json:"connected_agents,omitempty"`
 
-	// DisconnectedAgents Number of agents without active connections
+	// ConsumerStatsAvailable False when RabbitMQ lists queues without a consumer count (management_agent.disable_metrics_collector, on in the official rabbitmq image): consumer counts and connection states are then unknown, not zero
+	ConsumerStatsAvailable *bool `json:"consumer_stats_available,omitempty"`
+
+	// DisconnectedAgents Number of agents known to have no active connection
 	DisconnectedAgents *int `json:"disconnected_agents,omitempty"`
 
 	// TotalAgents Total number of registered agents
@@ -34329,6 +34359,9 @@ type AgentConnectionSummary struct {
 
 	// TotalQueuedMessages Total messages across all agent queues
 	TotalQueuedMessages *int `json:"total_queued_messages,omitempty"`
+
+	// UnknownAgents Number of agents whose connection state is unknown because RabbitMQ keeps no statistics; counted in neither connected_agents nor disconnected_agents
+	UnknownAgents *int `json:"unknown_agents,omitempty"`
 }
 
 // AgentDependency defines model for AgentDependency.
@@ -34472,7 +34505,7 @@ type AgentProcessorCreateRequest struct {
 
 // AgentQueueInfo defines model for AgentQueueInfo.
 type AgentQueueInfo struct {
-	// Consumers Number of active consumers
+	// Consumers Number of active consumers; null when unknown because RabbitMQ keeps no statistics (management_agent.disable_metrics_collector, on in the official rabbitmq image)
 	Consumers *int `json:"consumers,omitempty"`
 
 	// Kind Whether this is the agent's unified consumer queue or a legacy subscription queue
@@ -34511,7 +34544,7 @@ type AgentQueueRegistrationResponse struct {
 
 // AgentRmqConnection defines model for AgentRmqConnection.
 type AgentRmqConnection struct {
-	// Connected Whether the agent has an active connection
+	// Connected Whether the agent has an active connection; null when unknown because RabbitMQ keeps no statistics and lists no connections
 	Connected *bool `json:"connected,omitempty"`
 
 	// ConnectedAt Connection establishment timestamp
@@ -45433,7 +45466,7 @@ type DEFAULTIDPEnum string
 
 // DLQQueue defines model for DLQQueue.
 type DLQQueue struct {
-	// Consumers Number of consumers attached
+	// Consumers Number of consumers attached; null when unknown because RabbitMQ keeps no statistics (management_agent.disable_metrics_collector, on in the official rabbitmq image)
 	Consumers *int `json:"consumers,omitempty"`
 
 	// Messages Total messages in DLQ
@@ -49362,6 +49395,33 @@ type ExportTypeCompatibility struct {
 // ExportTypeEnum defines model for ExportTypeEnum.
 type ExportTypeEnum string
 
+// ExtendContributionRequest defines model for ExtendContributionRequest.
+type ExtendContributionRequest struct {
+	// ContributionUuid The open contribution of the proposal to give more time.
+	ContributionUuid openapi_types.UUID `json:"contribution_uuid"`
+
+	// DueAt Its new due date: in the future, and later than its step's deadline.
+	DueAt time.Time `json:"due_at"`
+}
+
+// ExtendContributionsRequest defines model for ExtendContributionsRequest.
+type ExtendContributionsRequest struct {
+	// ContributionUuids The open contributions of the call's proposals to give more time.
+	ContributionUuids []openapi_types.UUID `json:"contribution_uuids"`
+
+	// DueAt Their new due date: in the future, and later than the deadline of each one's step.
+	DueAt time.Time `json:"due_at"`
+}
+
+// ExtendContributionsResponse defines model for ExtendContributionsResponse.
+type ExtendContributionsResponse struct {
+	ExtendedCount int `json:"extended_count"`
+	RefusedCount  int `json:"refused_count"`
+
+	// Results One per contribution, in the order named.
+	Results []ExtendedContribution `json:"results"`
+}
+
 // ExtendDeadlineRequestRequest defines model for ExtendDeadlineRequestRequest.
 type ExtendDeadlineRequestRequest struct {
 	// ExpiresAt New expiration date and time for the assignment batch.
@@ -49376,6 +49436,33 @@ type ExtendDeadlineResponse struct {
 	// Status Current status of the batch.
 	Status string `json:"status"`
 }
+
+// ExtendedContribution defines model for ExtendedContribution.
+type ExtendedContribution struct {
+	// ContributionUuid The contribution named, as hex.
+	ContributionUuid string `json:"contribution_uuid"`
+
+	// ContributorName Its contributor, or the offering a per-offering slot assesses.
+	ContributorName string `json:"contributor_name"`
+
+	// Detail Why it was refused, when it was.
+	Detail string `json:"detail"`
+
+	// DueAt When it is due now: the new date once extended.
+	DueAt *time.Time `json:"due_at"`
+
+	// PreviousDueAt When it was due before, once extended.
+	PreviousDueAt *time.Time `json:"previous_due_at"`
+	ProposalName  string     `json:"proposal_name"`
+
+	// ProposalUuid Empty for a contribution not found in the call, or one the caller may not act on: of those only the id and the reason are told.
+	ProposalUuid string                         `json:"proposal_uuid"`
+	Status       ExtendedContributionStatusEnum `json:"status"`
+	StepName     string                         `json:"step_name"`
+}
+
+// ExtendedContributionStatusEnum defines model for ExtendedContributionStatusEnum.
+type ExtendedContributionStatusEnum string
 
 // ExternalLink defines model for ExternalLink.
 type ExternalLink struct {
@@ -77894,7 +77981,7 @@ type RmqQueueStats struct {
 	// ConsumerUuid Parsed EventConsumer UUID from a unified consumer queue name
 	ConsumerUuid *string `json:"consumer_uuid,omitempty"`
 
-	// Consumers Number of active consumers for this queue
+	// Consumers Number of active consumers for this queue; null when unknown because RabbitMQ keeps no statistics (management_agent.disable_metrics_collector, on in the official rabbitmq image)
 	Consumers *int `json:"consumers,omitempty"`
 
 	// DeadLetterExchange Dead letter exchange name
@@ -81422,23 +81509,28 @@ type StepContribution struct {
 
 	// DelegationCandidates Who the caller may hand the slot to, when they may hand it on; empty otherwise.
 	DelegationCandidates *[]ContributionDelegationCandidate `json:"delegation_candidates,omitempty"`
-	DueAt                *time.Time                         `json:"due_at"`
-	IsLead               bool                               `json:"is_lead"`
-	IsPerOffering        bool                               `json:"is_per_offering"`
-	OfferingName         *string                            `json:"offering_name,omitempty"`
-	OfferingUuid         *openapi_types.UUID                `json:"offering_uuid,omitempty"`
-	Outcome              string                             `json:"outcome"`
-	ProposalStepUuid     openapi_types.UUID                 `json:"proposal_step_uuid"`
+
+	// DueAt When the contribution is due: its step's deadline, or a later date of its own the call's managers gave it.
+	DueAt            *time.Time          `json:"due_at"`
+	IsLead           bool                `json:"is_lead"`
+	IsPerOffering    bool                `json:"is_per_offering"`
+	OfferingName     *string             `json:"offering_name,omitempty"`
+	OfferingUuid     *openapi_types.UUID `json:"offering_uuid,omitempty"`
+	Outcome          string              `json:"outcome"`
+	ProposalStepUuid openapi_types.UUID  `json:"proposal_step_uuid"`
 
 	// RecommendedLimits Per-offering slot of a step collecting recommended amounts: the amounts its offering's team recommends of each component the proposal requests, {<component type>: amount}, in the units of the request's limits; recorded on submission. Null on any other slot, and for a reader who may not see them: the applicant team reads them only in a report released to it.
-	RecommendedLimits       *map[string]float64    `json:"recommended_limits,omitempty"`
-	RequestedOfferingUuid   *openapi_types.UUID    `json:"requested_offering_uuid,omitempty"`
-	ReviewUuid              *openapi_types.UUID    `json:"review_uuid,omitempty"`
-	Status                  StepContributionStatus `json:"status"`
-	StepName                string                 `json:"step_name"`
-	SubmittedAt             *time.Time             `json:"submitted_at"`
-	UnansweredRequiredCount *int                   `json:"unanswered_required_count,omitempty"`
-	Uuid                    openapi_types.UUID     `json:"uuid"`
+	RecommendedLimits     *map[string]float64    `json:"recommended_limits,omitempty"`
+	RequestedOfferingUuid *openapi_types.UUID    `json:"requested_offering_uuid,omitempty"`
+	ReviewUuid            *openapi_types.UUID    `json:"review_uuid,omitempty"`
+	Status                StepContributionStatus `json:"status"`
+
+	// StepDeadline The deadline of its step; due_at later than it is an extension.
+	StepDeadline            *time.Time         `json:"step_deadline"`
+	StepName                string             `json:"step_name"`
+	SubmittedAt             *time.Time         `json:"submitted_at"`
+	UnansweredRequiredCount *int               `json:"unanswered_required_count,omitempty"`
+	Uuid                    openapi_types.UUID `json:"uuid"`
 }
 
 // StepContributionStatus defines model for StepContributionStatus.
@@ -81471,26 +81563,31 @@ type StepContributionWithAnswers struct {
 
 	// DelegationCandidates Who the caller may hand the slot to, when they may hand it on; empty otherwise.
 	DelegationCandidates *[]ContributionDelegationCandidate `json:"delegation_candidates,omitempty"`
-	DueAt                *time.Time                         `json:"due_at"`
-	IsLead               bool                               `json:"is_lead"`
-	IsPerOffering        bool                               `json:"is_per_offering"`
-	OfferingName         *string                            `json:"offering_name,omitempty"`
-	OfferingUuid         *openapi_types.UUID                `json:"offering_uuid,omitempty"`
-	Outcome              string                             `json:"outcome"`
-	ProposalStepUuid     openapi_types.UUID                 `json:"proposal_step_uuid"`
+
+	// DueAt When the contribution is due: its step's deadline, or a later date of its own the call's managers gave it.
+	DueAt            *time.Time          `json:"due_at"`
+	IsLead           bool                `json:"is_lead"`
+	IsPerOffering    bool                `json:"is_per_offering"`
+	OfferingName     *string             `json:"offering_name,omitempty"`
+	OfferingUuid     *openapi_types.UUID `json:"offering_uuid,omitempty"`
+	Outcome          string              `json:"outcome"`
+	ProposalStepUuid openapi_types.UUID  `json:"proposal_step_uuid"`
 
 	// RecommendedLimits Per-offering slot of a step collecting recommended amounts: the amounts its offering's team recommends of each component the proposal requests, {<component type>: amount}, in the units of the request's limits; recorded on submission. Null on any other slot, and for a reader who may not see them: the applicant team reads them only in a report released to it.
-	RecommendedLimits       *map[string]float64    `json:"recommended_limits,omitempty"`
-	RequestedOfferingUuid   *openapi_types.UUID    `json:"requested_offering_uuid,omitempty"`
-	ReviewUuid              *openapi_types.UUID    `json:"review_uuid,omitempty"`
-	Status                  StepContributionStatus `json:"status"`
-	StepName                string                 `json:"step_name"`
-	SubmittedAt             *time.Time             `json:"submitted_at"`
-	UnansweredRequiredCount *int                   `json:"unanswered_required_count,omitempty"`
-	UserFullName            *string                `json:"user_full_name,omitempty"`
-	UserImage               *string                `json:"user_image,omitempty"`
-	UserUuid                *openapi_types.UUID    `json:"user_uuid,omitempty"`
-	Uuid                    openapi_types.UUID     `json:"uuid"`
+	RecommendedLimits     *map[string]float64    `json:"recommended_limits,omitempty"`
+	RequestedOfferingUuid *openapi_types.UUID    `json:"requested_offering_uuid,omitempty"`
+	ReviewUuid            *openapi_types.UUID    `json:"review_uuid,omitempty"`
+	Status                StepContributionStatus `json:"status"`
+
+	// StepDeadline The deadline of its step; due_at later than it is an extension.
+	StepDeadline            *time.Time          `json:"step_deadline"`
+	StepName                string              `json:"step_name"`
+	SubmittedAt             *time.Time          `json:"submitted_at"`
+	UnansweredRequiredCount *int                `json:"unanswered_required_count,omitempty"`
+	UserFullName            *string             `json:"user_full_name,omitempty"`
+	UserImage               *string             `json:"user_image,omitempty"`
+	UserUuid                *openapi_types.UUID `json:"user_uuid,omitempty"`
+	Uuid                    openapi_types.UUID  `json:"uuid"`
 }
 
 // StepDiscussion defines model for StepDiscussion.
@@ -82810,7 +82907,7 @@ type ToolExecuteRequest struct {
 
 // TopQueue defines model for TopQueue.
 type TopQueue struct {
-	// Consumers Number of consumers attached
+	// Consumers Number of consumers attached; null when unknown because RabbitMQ keeps no statistics (management_agent.disable_metrics_collector, on in the official rabbitmq image)
 	Consumers *int `json:"consumers,omitempty"`
 
 	// Messages Number of messages in queue
@@ -121801,6 +121898,9 @@ type ProposalProposalsDetachDocumentsJSONRequestBody = ProposalDetachDocumentsRe
 // ProposalProposalsDiscardSuggestedReviewersJSONRequestBody defines body for ProposalProposalsDiscardSuggestedReviewers for application/json ContentType.
 type ProposalProposalsDiscardSuggestedReviewersJSONRequestBody = SuggestedReviewersActionRequest
 
+// ProposalProposalsExtendContributionJSONRequestBody defines body for ProposalProposalsExtendContribution for application/json ContentType.
+type ProposalProposalsExtendContributionJSONRequestBody = ExtendContributionRequest
+
 // ProposalProposalsInviteSuggestedReviewersJSONRequestBody defines body for ProposalProposalsInviteSuggestedReviewers for application/json ContentType.
 type ProposalProposalsInviteSuggestedReviewersJSONRequestBody = SuggestedReviewersActionRequest
 
@@ -121980,6 +122080,9 @@ type ProposalProtectedCallsDuplicateJSONRequestBody = DuplicateCallRequestReques
 
 // ProposalProtectedCallsExportCallJSONRequestBody defines body for ProposalProtectedCallsExportCall for application/json ContentType.
 type ProposalProtectedCallsExportCallJSONRequestBody = CallExportParametersRequest
+
+// ProposalProtectedCallsExtendContributionsJSONRequestBody defines body for ProposalProtectedCallsExtendContributions for application/json ContentType.
+type ProposalProtectedCallsExtendContributionsJSONRequestBody = ExtendContributionsRequest
 
 // ProposalProtectedCallsGenerateAssignmentsJSONRequestBody defines body for ProposalProtectedCallsGenerateAssignments for application/json ContentType.
 type ProposalProtectedCallsGenerateAssignmentsJSONRequestBody = GenerateAssignmentsRequest
@@ -160536,6 +160639,12 @@ type ClientInterface interface {
 	// - Connection source IP, timestamp, and state
 	// - Traffic statistics (bytes sent/received)
 	//
+	// A broker that keeps no statistics (`management_agent.disable_metrics_collector`,
+	// on in the official rabbitmq image) lists queues without a consumer count and no
+	// connections. Then a queue's `consumers` is null, an agent's `connected` is null
+	// (unknown) unless something proves it connected, `summary.unknown_agents` counts
+	// those agents and `summary.consumer_stats_available` is false.
+	//
 	// Requires support user permissions.
 	//
 	// Corresponds with GET /api/marketplace-site-agent-connection-stats/ (the `MarketplaceSiteAgentConnectionStatsRetrieve` operationId).
@@ -168029,6 +168138,18 @@ type ClientInterface interface {
 	// Set suggested reviewers aside, unless already invited.
 	ProposalProposalsDiscardSuggestedReviewers(ctx context.Context, uuid openapi_types.UUID, params *ProposalProposalsDiscardSuggestedReviewersParams, body ProposalProposalsDiscardSuggestedReviewersJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// ProposalProposalsExtendContributionWithBody performs a POST /api/proposal-proposals/{uuid}/extend_contribution/ (the `ProposalProposalsExtendContribution` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Give one open contribution to the proposal a due date later than its step's deadline. Only that contribution's date moves: the contributor's other contributions and the other contributions to the step keep theirs. The contribution stays open past the step's deadline and the step waits for it; it lapses at its own date if still open then. Refused for a contribution submitted, declined, withdrawn or expired, on a step that is not active or has no deadline, and on an applicant's step. Logged on the proposal's feed for the call team.
+	ProposalProposalsExtendContributionWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ProposalProposalsExtendContribution performs a POST /api/proposal-proposals/{uuid}/extend_contribution/ (the `ProposalProposalsExtendContribution` operationId) request.
+	// Takes a body of the `application/json` content type.
+	//
+	// Give one open contribution to the proposal a due date later than its step's deadline. Only that contribution's date moves: the contributor's other contributions and the other contributions to the step keep theirs. The contribution stays open past the step's deadline and the step waits for it; it lapses at its own date if still open then. Refused for a contribution submitted, declined, withdrawn or expired, on a step that is not active or has no deadline, and on an applicant's step. Logged on the proposal's feed for the call team.
+	ProposalProposalsExtendContribution(ctx context.Context, uuid openapi_types.UUID, body ProposalProposalsExtendContributionJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// ProposalProposalsInviteSuggestedReviewersWithBody performs a POST /api/proposal-proposals/{uuid}/invite_suggested_reviewers/ (the `ProposalProposalsInviteSuggestedReviewers` operationId) request,
 	// with any type of body and a specified content type.
 	//
@@ -168959,6 +169080,18 @@ type ClientInterface interface {
 	//
 	// Corresponds with POST /api/proposal-protected-calls/{uuid}/export_call/ (the `ProposalProtectedCallsExportCall` operationId).
 	ProposalProtectedCallsExportCall(ctx context.Context, uuid openapi_types.UUID, body ProposalProtectedCallsExportCallJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ProposalProtectedCallsExtendContributionsWithBody performs a POST /api/proposal-protected-calls/{uuid}/extend_contributions/ (the `ProposalProtectedCallsExtendContributions` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Give several open contributions to the call's proposals one due date, later than the deadline of each one's step: one evaluator's contributions on selected proposals, say. Each is extended as extend_contribution on its proposal extends it, in its own transaction, so one refused does not undo the others; each comes back extended, with the date it was due before, or refused with the reason, in the order named. Of a contribution not of the call, or on a proposal the caller may not act on (one on whose applicant team they are), only its id and the reason are told. Up to 200 contributions at once.
+	ProposalProtectedCallsExtendContributionsWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ProposalProtectedCallsExtendContributions performs a POST /api/proposal-protected-calls/{uuid}/extend_contributions/ (the `ProposalProtectedCallsExtendContributions` operationId) request.
+	// Takes a body of the `application/json` content type.
+	//
+	// Give several open contributions to the call's proposals one due date, later than the deadline of each one's step: one evaluator's contributions on selected proposals, say. Each is extended as extend_contribution on its proposal extends it, in its own transaction, so one refused does not undo the others; each comes back extended, with the date it was due before, or refused with the reason, in the order named. Of a contribution not of the call, or on a proposal the caller may not act on (one on whose applicant team they are), only its id and the reason are told. Up to 200 contributions at once.
+	ProposalProtectedCallsExtendContributions(ctx context.Context, uuid openapi_types.UUID, body ProposalProtectedCallsExtendContributionsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ProposalProtectedCallsGenerateAssignmentsWithBody performs a POST /api/proposal-protected-calls/{uuid}/generate-assignments/ (the `ProposalProtectedCallsGenerateAssignments` operationId) request,
 	// with any type of body and a specified content type.
@@ -212670,6 +212803,12 @@ func (c *Client) MarketplaceServiceProvidersUsernameConflictsList(ctx context.Co
 // - Connection source IP, timestamp, and state
 // - Traffic statistics (bytes sent/received)
 //
+// A broker that keeps no statistics (`management_agent.disable_metrics_collector`,
+// on in the official rabbitmq image) lists queues without a consumer count and no
+// connections. Then a queue's `consumers` is null, an agent's `connected` is null
+// (unknown) unless something proves it connected, `summary.unknown_agents` counts
+// those agents and `summary.consumer_stats_available` is false.
+//
 // Requires support user permissions.
 //
 // Corresponds with GET /api/marketplace-site-agent-connection-stats/ (the `MarketplaceSiteAgentConnectionStatsRetrieve` operationId).
@@ -231985,6 +232124,38 @@ func (c *Client) ProposalProposalsDiscardSuggestedReviewers(ctx context.Context,
 	return c.Client.Do(req)
 }
 
+// ProposalProposalsExtendContributionWithBody performs a POST /api/proposal-proposals/{uuid}/extend_contribution/ (the `ProposalProposalsExtendContribution` operationId) request,
+// with any type of body and a specified content type.
+//
+// Give one open contribution to the proposal a due date later than its step's deadline. Only that contribution's date moves: the contributor's other contributions and the other contributions to the step keep theirs. The contribution stays open past the step's deadline and the step waits for it; it lapses at its own date if still open then. Refused for a contribution submitted, declined, withdrawn or expired, on a step that is not active or has no deadline, and on an applicant's step. Logged on the proposal's feed for the call team.
+func (c *Client) ProposalProposalsExtendContributionWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewProposalProposalsExtendContributionRequestWithBody(c.Server, uuid, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ProposalProposalsExtendContribution performs a POST /api/proposal-proposals/{uuid}/extend_contribution/ (the `ProposalProposalsExtendContribution` operationId) request.
+// Takes a body of the `application/json` content type.
+//
+// Give one open contribution to the proposal a due date later than its step's deadline. Only that contribution's date moves: the contributor's other contributions and the other contributions to the step keep theirs. The contribution stays open past the step's deadline and the step waits for it; it lapses at its own date if still open then. Refused for a contribution submitted, declined, withdrawn or expired, on a step that is not active or has no deadline, and on an applicant's step. Logged on the proposal's feed for the call team.
+func (c *Client) ProposalProposalsExtendContribution(ctx context.Context, uuid openapi_types.UUID, body ProposalProposalsExtendContributionJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewProposalProposalsExtendContributionRequest(c.Server, uuid, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // ProposalProposalsInviteSuggestedReviewersWithBody performs a POST /api/proposal-proposals/{uuid}/invite_suggested_reviewers/ (the `ProposalProposalsInviteSuggestedReviewers` operationId) request,
 // with any type of body and a specified content type.
 //
@@ -234516,6 +234687,38 @@ func (c *Client) ProposalProtectedCallsExportCallWithBody(ctx context.Context, u
 // Corresponds with POST /api/proposal-protected-calls/{uuid}/export_call/ (the `ProposalProtectedCallsExportCall` operationId).
 func (c *Client) ProposalProtectedCallsExportCall(ctx context.Context, uuid openapi_types.UUID, body ProposalProtectedCallsExportCallJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewProposalProtectedCallsExportCallRequest(c.Server, uuid, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ProposalProtectedCallsExtendContributionsWithBody performs a POST /api/proposal-protected-calls/{uuid}/extend_contributions/ (the `ProposalProtectedCallsExtendContributions` operationId) request,
+// with any type of body and a specified content type.
+//
+// Give several open contributions to the call's proposals one due date, later than the deadline of each one's step: one evaluator's contributions on selected proposals, say. Each is extended as extend_contribution on its proposal extends it, in its own transaction, so one refused does not undo the others; each comes back extended, with the date it was due before, or refused with the reason, in the order named. Of a contribution not of the call, or on a proposal the caller may not act on (one on whose applicant team they are), only its id and the reason are told. Up to 200 contributions at once.
+func (c *Client) ProposalProtectedCallsExtendContributionsWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewProposalProtectedCallsExtendContributionsRequestWithBody(c.Server, uuid, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ProposalProtectedCallsExtendContributions performs a POST /api/proposal-protected-calls/{uuid}/extend_contributions/ (the `ProposalProtectedCallsExtendContributions` operationId) request.
+// Takes a body of the `application/json` content type.
+//
+// Give several open contributions to the call's proposals one due date, later than the deadline of each one's step: one evaluator's contributions on selected proposals, say. Each is extended as extend_contribution on its proposal extends it, in its own transaction, so one refused does not undo the others; each comes back extended, with the date it was due before, or refused with the reason, in the order named. Of a contribution not of the call, or on a proposal the caller may not act on (one on whose applicant team they are), only its id and the reason are told. Up to 200 contributions at once.
+func (c *Client) ProposalProtectedCallsExtendContributions(ctx context.Context, uuid openapi_types.UUID, body ProposalProtectedCallsExtendContributionsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewProposalProtectedCallsExtendContributionsRequest(c.Server, uuid, body)
 	if err != nil {
 		return nil, err
 	}
@@ -461803,6 +462006,53 @@ func NewProposalProposalsDiscardSuggestedReviewersRequestWithBody(server string,
 	return req, nil
 }
 
+// NewProposalProposalsExtendContributionRequest calls the generic ProposalProposalsExtendContribution builder with application/json body
+func NewProposalProposalsExtendContributionRequest(server string, uuid openapi_types.UUID, body ProposalProposalsExtendContributionJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewProposalProposalsExtendContributionRequestWithBody(server, uuid, "application/json", bodyReader)
+}
+
+// NewProposalProposalsExtendContributionRequestWithBody constructs an http.Request for the ProposalProposalsExtendContribution method, with any body, and a specified content type
+func NewProposalProposalsExtendContributionRequestWithBody(server string, uuid openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/proposal-proposals/%s/extend_contribution/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewProposalProposalsInviteSuggestedReviewersRequest calls the generic ProposalProposalsInviteSuggestedReviewers builder with application/json body
 func NewProposalProposalsInviteSuggestedReviewersRequest(server string, uuid openapi_types.UUID, body ProposalProposalsInviteSuggestedReviewersJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
@@ -471847,6 +472097,53 @@ func NewProposalProtectedCallsExportCallRequestWithBody(server string, uuid open
 	}
 
 	operationPath := fmt.Sprintf("/api/proposal-protected-calls/%s/export_call/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewProposalProtectedCallsExtendContributionsRequest calls the generic ProposalProtectedCallsExtendContributions builder with application/json body
+func NewProposalProtectedCallsExtendContributionsRequest(server string, uuid openapi_types.UUID, body ProposalProtectedCallsExtendContributionsJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewProposalProtectedCallsExtendContributionsRequestWithBody(server, uuid, "application/json", bodyReader)
+}
+
+// NewProposalProtectedCallsExtendContributionsRequestWithBody constructs an http.Request for the ProposalProtectedCallsExtendContributions method, with any body, and a specified content type
+func NewProposalProtectedCallsExtendContributionsRequestWithBody(server string, uuid openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/proposal-protected-calls/%s/extend_contributions/", pathParam0)
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -546328,6 +546625,12 @@ type ClientWithResponsesInterface interface {
 	// - Connection source IP, timestamp, and state
 	// - Traffic statistics (bytes sent/received)
 	//
+	// A broker that keeps no statistics (`management_agent.disable_metrics_collector`,
+	// on in the official rabbitmq image) lists queues without a consumer count and no
+	// connections. Then a queue's `consumers` is null, an agent's `connected` is null
+	// (unknown) unless something proves it connected, `summary.unknown_agents` counts
+	// those agents and `summary.consumer_stats_available` is false.
+	//
 	// Requires support user permissions.
 	//
 	// Returns a wrapper object for the known response body format(s).
@@ -555349,6 +555652,20 @@ type ClientWithResponsesInterface interface {
 	// Set suggested reviewers aside, unless already invited.
 	ProposalProposalsDiscardSuggestedReviewersWithResponse(ctx context.Context, uuid openapi_types.UUID, params *ProposalProposalsDiscardSuggestedReviewersParams, body ProposalProposalsDiscardSuggestedReviewersJSONRequestBody, reqEditors ...RequestEditorFn) (*ProposalProposalsDiscardSuggestedReviewersResponse, error)
 
+	// ProposalProposalsExtendContributionWithBodyWithResponse performs a POST /api/proposal-proposals/{uuid}/extend_contribution/ (the `ProposalProposalsExtendContribution` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Give one open contribution to the proposal a due date later than its step's deadline. Only that contribution's date moves: the contributor's other contributions and the other contributions to the step keep theirs. The contribution stays open past the step's deadline and the step waits for it; it lapses at its own date if still open then. Refused for a contribution submitted, declined, withdrawn or expired, on a step that is not active or has no deadline, and on an applicant's step. Logged on the proposal's feed for the call team.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	ProposalProposalsExtendContributionWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ProposalProposalsExtendContributionResponse, error)
+
+	// ProposalProposalsExtendContributionWithResponse performs a POST /api/proposal-proposals/{uuid}/extend_contribution/ (the `ProposalProposalsExtendContribution` operationId) request.
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Give one open contribution to the proposal a due date later than its step's deadline. Only that contribution's date moves: the contributor's other contributions and the other contributions to the step keep theirs. The contribution stays open past the step's deadline and the step waits for it; it lapses at its own date if still open then. Refused for a contribution submitted, declined, withdrawn or expired, on a step that is not active or has no deadline, and on an applicant's step. Logged on the proposal's feed for the call team.
+	ProposalProposalsExtendContributionWithResponse(ctx context.Context, uuid openapi_types.UUID, body ProposalProposalsExtendContributionJSONRequestBody, reqEditors ...RequestEditorFn) (*ProposalProposalsExtendContributionResponse, error)
+
 	// ProposalProposalsInviteSuggestedReviewersWithBodyWithResponse performs a POST /api/proposal-proposals/{uuid}/invite_suggested_reviewers/ (the `ProposalProposalsInviteSuggestedReviewers` operationId) request,
 	// with any type of body and a specified content type.
 	//
@@ -556485,6 +556802,20 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with POST /api/proposal-protected-calls/{uuid}/export_call/ (the `ProposalProtectedCallsExportCall` operationId).
 	ProposalProtectedCallsExportCallWithResponse(ctx context.Context, uuid openapi_types.UUID, body ProposalProtectedCallsExportCallJSONRequestBody, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsExportCallResponse, error)
+
+	// ProposalProtectedCallsExtendContributionsWithBodyWithResponse performs a POST /api/proposal-protected-calls/{uuid}/extend_contributions/ (the `ProposalProtectedCallsExtendContributions` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Give several open contributions to the call's proposals one due date, later than the deadline of each one's step: one evaluator's contributions on selected proposals, say. Each is extended as extend_contribution on its proposal extends it, in its own transaction, so one refused does not undo the others; each comes back extended, with the date it was due before, or refused with the reason, in the order named. Of a contribution not of the call, or on a proposal the caller may not act on (one on whose applicant team they are), only its id and the reason are told. Up to 200 contributions at once.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	ProposalProtectedCallsExtendContributionsWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsExtendContributionsResponse, error)
+
+	// ProposalProtectedCallsExtendContributionsWithResponse performs a POST /api/proposal-protected-calls/{uuid}/extend_contributions/ (the `ProposalProtectedCallsExtendContributions` operationId) request.
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Give several open contributions to the call's proposals one due date, later than the deadline of each one's step: one evaluator's contributions on selected proposals, say. Each is extended as extend_contribution on its proposal extends it, in its own transaction, so one refused does not undo the others; each comes back extended, with the date it was due before, or refused with the reason, in the order named. Of a contribution not of the call, or on a proposal the caller may not act on (one on whose applicant team they are), only its id and the reason are told. Up to 200 contributions at once.
+	ProposalProtectedCallsExtendContributionsWithResponse(ctx context.Context, uuid openapi_types.UUID, body ProposalProtectedCallsExtendContributionsJSONRequestBody, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsExtendContributionsResponse, error)
 
 	// ProposalProtectedCallsGenerateAssignmentsWithBodyWithResponse performs a POST /api/proposal-protected-calls/{uuid}/generate-assignments/ (the `ProposalProtectedCallsGenerateAssignments` operationId) request,
 	// with any type of body and a specified content type.
@@ -669606,6 +669937,47 @@ func (r ProposalProposalsDiscardSuggestedReviewersResponse) ContentType() string
 	return ""
 }
 
+type ProposalProposalsExtendContributionResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *StepContribution
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ProposalProposalsExtendContributionResponse) GetJSON200() *StepContribution {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r ProposalProposalsExtendContributionResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ProposalProposalsExtendContributionResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ProposalProposalsExtendContributionResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ProposalProposalsExtendContributionResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type ProposalProposalsInviteSuggestedReviewersResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -674202,6 +674574,47 @@ func (r ProposalProtectedCallsExportCallResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r ProposalProtectedCallsExportCallResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ProposalProtectedCallsExtendContributionsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ExtendContributionsResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ProposalProtectedCallsExtendContributionsResponse) GetJSON200() *ExtendContributionsResponse {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r ProposalProtectedCallsExtendContributionsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ProposalProtectedCallsExtendContributionsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ProposalProtectedCallsExtendContributionsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ProposalProtectedCallsExtendContributionsResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -737504,6 +737917,12 @@ func (c *ClientWithResponses) MarketplaceServiceProvidersUsernameConflictsListWi
 // - Connection source IP, timestamp, and state
 // - Traffic statistics (bytes sent/received)
 //
+// A broker that keeps no statistics (`management_agent.disable_metrics_collector`,
+// on in the official rabbitmq image) lists queues without a consumer count and no
+// connections. Then a queue's `consumers` is null, an agent's `connected` is null
+// (unknown) unless something proves it connected, `summary.unknown_agents` counts
+// those agents and `summary.consumer_stats_available` is false.
+//
 // Requires support user permissions.
 //
 // Returns a wrapper object for the known response body format(s).
@@ -753626,6 +754045,32 @@ func (c *ClientWithResponses) ProposalProposalsDiscardSuggestedReviewersWithResp
 	return ParseProposalProposalsDiscardSuggestedReviewersResponse(rsp)
 }
 
+// ProposalProposalsExtendContributionWithBodyWithResponse performs a POST /api/proposal-proposals/{uuid}/extend_contribution/ (the `ProposalProposalsExtendContribution` operationId) request,
+// with any type of body and a specified content type.
+//
+// Give one open contribution to the proposal a due date later than its step's deadline. Only that contribution's date moves: the contributor's other contributions and the other contributions to the step keep theirs. The contribution stays open past the step's deadline and the step waits for it; it lapses at its own date if still open then. Refused for a contribution submitted, declined, withdrawn or expired, on a step that is not active or has no deadline, and on an applicant's step. Logged on the proposal's feed for the call team.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) ProposalProposalsExtendContributionWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ProposalProposalsExtendContributionResponse, error) {
+	rsp, err := c.ProposalProposalsExtendContributionWithBody(ctx, uuid, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseProposalProposalsExtendContributionResponse(rsp)
+}
+
+// ProposalProposalsExtendContributionWithResponse performs a POST /api/proposal-proposals/{uuid}/extend_contribution/ (the `ProposalProposalsExtendContribution` operationId) request.
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Give one open contribution to the proposal a due date later than its step's deadline. Only that contribution's date moves: the contributor's other contributions and the other contributions to the step keep theirs. The contribution stays open past the step's deadline and the step waits for it; it lapses at its own date if still open then. Refused for a contribution submitted, declined, withdrawn or expired, on a step that is not active or has no deadline, and on an applicant's step. Logged on the proposal's feed for the call team.
+func (c *ClientWithResponses) ProposalProposalsExtendContributionWithResponse(ctx context.Context, uuid openapi_types.UUID, body ProposalProposalsExtendContributionJSONRequestBody, reqEditors ...RequestEditorFn) (*ProposalProposalsExtendContributionResponse, error) {
+	rsp, err := c.ProposalProposalsExtendContribution(ctx, uuid, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseProposalProposalsExtendContributionResponse(rsp)
+}
+
 // ProposalProposalsInviteSuggestedReviewersWithBodyWithResponse performs a POST /api/proposal-proposals/{uuid}/invite_suggested_reviewers/ (the `ProposalProposalsInviteSuggestedReviewers` operationId) request,
 // with any type of body and a specified content type.
 //
@@ -755727,6 +756172,32 @@ func (c *ClientWithResponses) ProposalProtectedCallsExportCallWithResponse(ctx c
 		return nil, err
 	}
 	return ParseProposalProtectedCallsExportCallResponse(rsp)
+}
+
+// ProposalProtectedCallsExtendContributionsWithBodyWithResponse performs a POST /api/proposal-protected-calls/{uuid}/extend_contributions/ (the `ProposalProtectedCallsExtendContributions` operationId) request,
+// with any type of body and a specified content type.
+//
+// Give several open contributions to the call's proposals one due date, later than the deadline of each one's step: one evaluator's contributions on selected proposals, say. Each is extended as extend_contribution on its proposal extends it, in its own transaction, so one refused does not undo the others; each comes back extended, with the date it was due before, or refused with the reason, in the order named. Of a contribution not of the call, or on a proposal the caller may not act on (one on whose applicant team they are), only its id and the reason are told. Up to 200 contributions at once.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) ProposalProtectedCallsExtendContributionsWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsExtendContributionsResponse, error) {
+	rsp, err := c.ProposalProtectedCallsExtendContributionsWithBody(ctx, uuid, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseProposalProtectedCallsExtendContributionsResponse(rsp)
+}
+
+// ProposalProtectedCallsExtendContributionsWithResponse performs a POST /api/proposal-protected-calls/{uuid}/extend_contributions/ (the `ProposalProtectedCallsExtendContributions` operationId) request.
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Give several open contributions to the call's proposals one due date, later than the deadline of each one's step: one evaluator's contributions on selected proposals, say. Each is extended as extend_contribution on its proposal extends it, in its own transaction, so one refused does not undo the others; each comes back extended, with the date it was due before, or refused with the reason, in the order named. Of a contribution not of the call, or on a proposal the caller may not act on (one on whose applicant team they are), only its id and the reason are told. Up to 200 contributions at once.
+func (c *ClientWithResponses) ProposalProtectedCallsExtendContributionsWithResponse(ctx context.Context, uuid openapi_types.UUID, body ProposalProtectedCallsExtendContributionsJSONRequestBody, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsExtendContributionsResponse, error) {
+	rsp, err := c.ProposalProtectedCallsExtendContributions(ctx, uuid, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseProposalProtectedCallsExtendContributionsResponse(rsp)
 }
 
 // ProposalProtectedCallsGenerateAssignmentsWithBodyWithResponse performs a POST /api/proposal-protected-calls/{uuid}/generate-assignments/ (the `ProposalProtectedCallsGenerateAssignments` operationId) request,
@@ -836554,6 +837025,32 @@ func ParseProposalProposalsDiscardSuggestedReviewersResponse(rsp *http.Response)
 	return response, nil
 }
 
+// ParseProposalProposalsExtendContributionResponse parses an HTTP response from a ProposalProposalsExtendContributionWithResponse call
+func ParseProposalProposalsExtendContributionResponse(rsp *http.Response) (*ProposalProposalsExtendContributionResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ProposalProposalsExtendContributionResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest StepContribution
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseProposalProposalsInviteSuggestedReviewersResponse parses an HTTP response from a ProposalProposalsInviteSuggestedReviewersWithResponse call
 func ParseProposalProposalsInviteSuggestedReviewersResponse(rsp *http.Response) (*ProposalProposalsInviteSuggestedReviewersResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -839583,6 +840080,32 @@ func ParseProposalProtectedCallsExportCallResponse(rsp *http.Response) (*Proposa
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest CallExportResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseProposalProtectedCallsExtendContributionsResponse parses an HTTP response from a ProposalProtectedCallsExtendContributionsWithResponse call
+func ParseProposalProtectedCallsExtendContributionsResponse(rsp *http.Response) (*ProposalProtectedCallsExtendContributionsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ProposalProtectedCallsExtendContributionsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ExtendContributionsResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
