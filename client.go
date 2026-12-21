@@ -7957,6 +7957,7 @@ const (
 	EventMetadataResponseEventGroupsChatSessionAccessed                              EventMetadataResponseEventGroups = "chat_session_accessed"
 	EventMetadataResponseEventGroupsChatThreadAccessed                               EventMetadataResponseEventGroups = "chat_thread_accessed"
 	EventMetadataResponseEventGroupsChatUserFootprintViewed                          EventMetadataResponseEventGroups = "chat_user_footprint_viewed"
+	EventMetadataResponseEventGroupsCookieConsentUpdated                             EventMetadataResponseEventGroups = "cookie_consent_updated"
 	EventMetadataResponseEventGroupsCreateOfAffiliateByStaff                         EventMetadataResponseEventGroups = "create_of_affiliate_by_staff"
 	EventMetadataResponseEventGroupsCreateOfCreditByStaff                            EventMetadataResponseEventGroups = "create_of_credit_by_staff"
 	EventMetadataResponseEventGroupsCreateOfProjectCreditByStaff                     EventMetadataResponseEventGroups = "create_of_project_credit_by_staff"
@@ -8539,6 +8540,8 @@ func (e EventMetadataResponseEventGroups) Valid() bool {
 	case EventMetadataResponseEventGroupsChatThreadAccessed:
 		return true
 	case EventMetadataResponseEventGroupsChatUserFootprintViewed:
+		return true
+	case EventMetadataResponseEventGroupsCookieConsentUpdated:
 		return true
 	case EventMetadataResponseEventGroupsCreateOfAffiliateByStaff:
 		return true
@@ -9601,6 +9604,7 @@ const (
 	EventTypesEnumChatSessionAccessed                              EventTypesEnum = "chat_session_accessed"
 	EventTypesEnumChatThreadAccessed                               EventTypesEnum = "chat_thread_accessed"
 	EventTypesEnumChatUserFootprintViewed                          EventTypesEnum = "chat_user_footprint_viewed"
+	EventTypesEnumCookieConsentUpdated                             EventTypesEnum = "cookie_consent_updated"
 	EventTypesEnumCreateOfAffiliateByStaff                         EventTypesEnum = "create_of_affiliate_by_staff"
 	EventTypesEnumCreateOfCreditByStaff                            EventTypesEnum = "create_of_credit_by_staff"
 	EventTypesEnumCreateOfProjectCreditByStaff                     EventTypesEnum = "create_of_project_credit_by_staff"
@@ -10183,6 +10187,8 @@ func (e EventTypesEnum) Valid() bool {
 	case EventTypesEnumChatThreadAccessed:
 		return true
 	case EventTypesEnumChatUserFootprintViewed:
+		return true
+	case EventTypesEnumCookieConsentUpdated:
 		return true
 	case EventTypesEnumCreateOfAffiliateByStaff:
 		return true
@@ -30732,6 +30738,7 @@ const (
 	UserFieldEnumBirthDate                     UserFieldEnum = "birth_date"
 	UserFieldEnumCanUsePersonalAccessTokens    UserFieldEnum = "can_use_personal_access_tokens"
 	UserFieldEnumCivilNumber                   UserFieldEnum = "civil_number"
+	UserFieldEnumCookieConsent                 UserFieldEnum = "cookie_consent"
 	UserFieldEnumCountryOfResidence            UserFieldEnum = "country_of_residence"
 	UserFieldEnumDateJoined                    UserFieldEnum = "date_joined"
 	UserFieldEnumDeactivationReason            UserFieldEnum = "deactivation_reason"
@@ -30811,6 +30818,8 @@ func (e UserFieldEnum) Valid() bool {
 	case UserFieldEnumCanUsePersonalAccessTokens:
 		return true
 	case UserFieldEnumCivilNumber:
+		return true
+	case UserFieldEnumCookieConsent:
 		return true
 	case UserFieldEnumCountryOfResidence:
 		return true
@@ -30964,6 +30973,7 @@ const (
 	UserMeFieldEnumCallPositions                 UserMeFieldEnum = "call_positions"
 	UserMeFieldEnumCanUsePersonalAccessTokens    UserMeFieldEnum = "can_use_personal_access_tokens"
 	UserMeFieldEnumCivilNumber                   UserMeFieldEnum = "civil_number"
+	UserMeFieldEnumCookieConsent                 UserMeFieldEnum = "cookie_consent"
 	UserMeFieldEnumCountryOfResidence            UserMeFieldEnum = "country_of_residence"
 	UserMeFieldEnumDateJoined                    UserMeFieldEnum = "date_joined"
 	UserMeFieldEnumDeactivationReason            UserMeFieldEnum = "deactivation_reason"
@@ -31050,6 +31060,8 @@ func (e UserMeFieldEnum) Valid() bool {
 	case UserMeFieldEnumCanUsePersonalAccessTokens:
 		return true
 	case UserMeFieldEnumCivilNumber:
+		return true
+	case UserMeFieldEnumCookieConsent:
 		return true
 	case UserMeFieldEnumCountryOfResidence:
 		return true
@@ -39274,6 +39286,9 @@ type CallWorkflowStep struct {
 	// CoiDeclarationText The conflict-of-interest declaration this step's evaluators confirm; empty for the call's, or the platform's standard one.
 	CoiDeclarationText *string `json:"coi_declaration_text,omitempty"`
 
+	// CollectsRecommendedAmounts Per-offering assessment: the offering's team may record, with its outcome, the amount it recommends of each component the proposal requests of the offering, in the units of the request.
+	CollectsRecommendedAmounts *bool `json:"collects_recommended_amounts,omitempty"`
+
 	// CollectsReviewerSuggestions Assessment step of evaluator-role holders: each holder may suggest reviewers for the proposal while the step is active. The call's managers turn suggestions into pool invitations.
 	CollectsReviewerSuggestions *bool `json:"collects_reviewer_suggestions,omitempty"`
 
@@ -39528,6 +39543,9 @@ type CallWorkflowStepRequest struct {
 
 	// CoiDeclarationText The conflict-of-interest declaration this step's evaluators confirm; empty for the call's, or the platform's standard one.
 	CoiDeclarationText *string `json:"coi_declaration_text,omitempty"`
+
+	// CollectsRecommendedAmounts Per-offering assessment: the offering's team may record, with its outcome, the amount it recommends of each component the proposal requests of the offering, in the units of the request.
+	CollectsRecommendedAmounts *bool `json:"collects_recommended_amounts,omitempty"`
 
 	// CollectsReviewerSuggestions Assessment step of evaluator-role holders: each holder may suggest reviewers for the proposal while the step is active. The call's managers turn suggestions into pool invitations.
 	CollectsReviewerSuggestions *bool `json:"collects_reviewer_suggestions,omitempty"`
@@ -41138,6 +41156,42 @@ type CompleteRoundWorkflowStepResponse struct {
 	Skipped   []RoundStepProposalResult `json:"skipped"`
 	StepName  string                    `json:"step_name"`
 	StepUuid  openapi_types.UUID        `json:"step_uuid"`
+}
+
+// CompleteStepForSelectionRequest defines model for CompleteStepForSelectionRequest.
+type CompleteStepForSelectionRequest struct {
+	// DueAt When the steps the proposals go on to are due, for these proposals alone: in place of the steps' duration and the round's due date for them. Left out, they are due 7 calendar days from now, and lapse then like any other deadline -- even a step that would otherwise have no deadline at all.
+	DueAt *time.Time `json:"due_at,omitempty"`
+
+	// Outcome The outcome every proposal is completed with; may be left out when the step has only one.
+	Outcome *OutcomeEnum `json:"outcome,omitempty"`
+
+	// OutcomeReason Explanation for the outcome, recorded on each proposal.
+	OutcomeReason *string `json:"outcome_reason,omitempty"`
+
+	// ProposalUuids The proposals of the round to complete the step for, at most 200: they are completed within the request. Send a larger selection in parts.
+	ProposalUuids []openapi_types.UUID `json:"proposal_uuids"`
+
+	// Step Key of the assessment step to complete, such as scientific_review. Either this or step_uuid.
+	Step *string `json:"step,omitempty"`
+
+	// StepUuid UUID of the assessment step to complete. Either this or step.
+	StepUuid *openapi_types.UUID `json:"step_uuid,omitempty"`
+}
+
+// CompleteStepForSelectionResponse defines model for CompleteStepForSelectionResponse.
+type CompleteStepForSelectionResponse struct {
+	DecidedCount int `json:"decided_count"`
+
+	// DueAt When the steps the completed proposals went on to are due.
+	DueAt        time.Time `json:"due_at"`
+	Outcome      string    `json:"outcome"`
+	RefusedCount int       `json:"refused_count"`
+
+	// Results What came of each proposal named, in the order named: decided, or refused with the reason. Of a proposal the caller may not act on, only its id and the reason are told.
+	Results  []BulkStepDecisionResult `json:"results"`
+	StepName string                   `json:"step_name"`
+	StepUuid openapi_types.UUID       `json:"step_uuid"`
 }
 
 // CompleteWorkflowStepRequest defines model for CompleteWorkflowStepRequest.
@@ -43818,6 +43872,24 @@ type ContributionDelegationCandidate struct {
 
 // ContributionOutcomeEnum defines model for ContributionOutcomeEnum.
 type ContributionOutcomeEnum string
+
+// CookieConsent defines model for CookieConsent.
+type CookieConsent struct {
+	// Analytics Whether the person accepted analytics cookies; null until they decide.
+	Analytics *bool `json:"analytics,omitempty"`
+
+	// Modified When the person last changed their decision.
+	Modified *time.Time `json:"modified,omitempty"`
+
+	// Version The cookie policy version the decision was given under. The portal asks again when the published version differs.
+	Version *string `json:"version,omitempty"`
+}
+
+// CookieConsentDecisionRequest defines model for CookieConsentDecisionRequest.
+type CookieConsentDecisionRequest struct {
+	// Analytics Whether the person accepts analytics cookies.
+	Analytics bool `json:"analytics"`
+}
 
 // CopyTarget defines model for CopyTarget.
 type CopyTarget struct {
@@ -57009,17 +57081,20 @@ type OfferingAccountSettings struct {
 
 // OfferingAssessment defines model for OfferingAssessment.
 type OfferingAssessment struct {
-	CallStepUuid          openapi_types.UUID         `json:"call_step_uuid"`
-	Comment               string                     `json:"comment"`
-	Conditions            string                     `json:"conditions"`
-	ContributionUuid      openapi_types.UUID         `json:"contribution_uuid"`
-	OfferingName          string                     `json:"offering_name"`
-	OfferingUuid          openapi_types.UUID         `json:"offering_uuid"`
-	Outcome               OfferingAssessment_Outcome `json:"outcome"`
-	RequestedOfferingUuid openapi_types.UUID         `json:"requested_offering_uuid"`
-	Status                StepContributionStatus     `json:"status"`
-	StepName              string                     `json:"step_name"`
-	SubmittedAt           *time.Time                 `json:"submitted_at"`
+	CallStepUuid     openapi_types.UUID         `json:"call_step_uuid"`
+	Comment          string                     `json:"comment"`
+	Conditions       string                     `json:"conditions"`
+	ContributionUuid openapi_types.UUID         `json:"contribution_uuid"`
+	OfferingName     string                     `json:"offering_name"`
+	OfferingUuid     openapi_types.UUID         `json:"offering_uuid"`
+	Outcome          OfferingAssessment_Outcome `json:"outcome"`
+
+	// RecommendedLimits The amounts the offering's team recommends of each component the proposal requests, {<component type>: amount}, in the units of the request's limits; empty when it recommended none. Null on a step not collecting recommended amounts, and for a reader who may not see them.
+	RecommendedLimits     *map[string]float64    `json:"recommended_limits,omitempty"`
+	RequestedOfferingUuid openapi_types.UUID     `json:"requested_offering_uuid"`
+	Status                StepContributionStatus `json:"status"`
+	StepName              string                 `json:"step_name"`
+	SubmittedAt           *time.Time             `json:"submitted_at"`
 }
 
 // OfferingAssessment_Outcome defines model for OfferingAssessment.Outcome.
@@ -64322,6 +64397,9 @@ type PatchedCallWorkflowStepRequest struct {
 	// CoiDeclarationText The conflict-of-interest declaration this step's evaluators confirm; empty for the call's, or the platform's standard one.
 	CoiDeclarationText *string `json:"coi_declaration_text,omitempty"`
 
+	// CollectsRecommendedAmounts Per-offering assessment: the offering's team may record, with its outcome, the amount it recommends of each component the proposal requests of the offering, in the units of the request.
+	CollectsRecommendedAmounts *bool `json:"collects_recommended_amounts,omitempty"`
+
 	// CollectsReviewerSuggestions Assessment step of evaluator-role holders: each holder may suggest reviewers for the proposal while the step is active. The call's managers turn suggestions into pool invitations.
 	CollectsReviewerSuggestions *bool `json:"collects_reviewer_suggestions,omitempty"`
 
@@ -66336,7 +66414,7 @@ type PatchedProposalRankingRequest struct {
 	Proposal    *openapi_types.UUID `json:"proposal,omitempty"`
 	Rank        *int                `json:"rank,omitempty"`
 
-	// RecommendedResources Recommended amounts per requested offering and component: {"<requested offering uuid>": {"<component type>": amount}}.
+	// RecommendedResources Recommended amounts per requested offering and component: {"<requested offering uuid>": {"<component type>": amount}}. Left out when a ranking is created, it starts from the amounts the offerings' teams recommended in their technical assessments that its author may read. They are then the ranking's, read by whoever reads the round's ranking -- the call's panel members and results readers included -- though those may not read the assessments themselves. Applicants never read rankings.
 	RecommendedResources *map[string]interface{} `json:"recommended_resources,omitempty"`
 	Round                *openapi_types.UUID     `json:"round,omitempty"`
 }
@@ -70247,7 +70325,7 @@ type ProposalRanking struct {
 	ProposalUuid      *openapi_types.UUID `json:"proposal_uuid,omitempty"`
 	Rank              int                 `json:"rank"`
 
-	// RecommendedResources Recommended amounts per requested offering and component: {"<requested offering uuid>": {"<component type>": amount}}.
+	// RecommendedResources Recommended amounts per requested offering and component: {"<requested offering uuid>": {"<component type>": amount}}. Left out when a ranking is created, it starts from the amounts the offerings' teams recommended in their technical assessments that its author may read. They are then the ranking's, read by whoever reads the round's ranking -- the call's panel members and results readers included -- though those may not read the assessments themselves. Applicants never read rankings.
 	RecommendedResources *map[string]interface{} `json:"recommended_resources,omitempty"`
 
 	// RecommendedResourcesDetail The recommendation named for reading: per requested offering, its name and each recommended component's name, unit and amount.
@@ -70271,7 +70349,7 @@ type ProposalRankingRequest struct {
 	Proposal    openapi_types.UUID  `json:"proposal"`
 	Rank        int                 `json:"rank"`
 
-	// RecommendedResources Recommended amounts per requested offering and component: {"<requested offering uuid>": {"<component type>": amount}}.
+	// RecommendedResources Recommended amounts per requested offering and component: {"<requested offering uuid>": {"<component type>": amount}}. Left out when a ranking is created, it starts from the amounts the offerings' teams recommended in their technical assessments that its author may read. They are then the ranking's, read by whoever reads the round's ranking -- the call's panel members and results readers included -- though those may not read the assessments themselves. Applicants never read rankings.
 	RecommendedResources *map[string]interface{} `json:"recommended_resources,omitempty"`
 	Round                openapi_types.UUID      `json:"round"`
 }
@@ -75691,11 +75769,14 @@ type RequestedResource struct {
 	OrderState             *RequestedResource_OrderState `json:"order_state,omitempty"`
 	PurchaseOrderReference *string                       `json:"purchase_order_reference,omitempty"`
 	PurchaseOrderRequired  *bool                         `json:"purchase_order_required,omitempty"`
-	RequestedOffering      *NestedRequestedOffering      `json:"requested_offering,omitempty"`
-	Resource               *string                       `json:"resource,omitempty"`
-	ResourceName           *string                       `json:"resource_name,omitempty"`
-	Url                    *string                       `json:"url,omitempty"`
-	Uuid                   *openapi_types.UUID           `json:"uuid,omitempty"`
+
+	// RecommendedLimits What the requested offering's team recommends with its technical assessment, per component, {<component type>: amount}, in the units of limits; per requested offering, so every request of the offering shows the same, for the components the request still asks for. Null until it recommends any, and for a reader who may not see them: the applicant team reads them only in a report released to it. The award's amounts are on the proposal's awarded resources.
+	RecommendedLimits *map[string]float64      `json:"recommended_limits,omitempty"`
+	RequestedOffering *NestedRequestedOffering `json:"requested_offering,omitempty"`
+	Resource          *string                  `json:"resource,omitempty"`
+	ResourceName      *string                  `json:"resource_name,omitempty"`
+	Url               *string                  `json:"url,omitempty"`
+	Uuid              *openapi_types.UUID      `json:"uuid,omitempty"`
 }
 
 // RequestedResource_OrderState State of the order that provisions the item's resource; null while nothing has been provisioned for it.
@@ -81331,21 +81412,24 @@ type StepContribution struct {
 	DelegatedAt  *time.Time          `json:"delegated_at,omitempty"`
 
 	// DelegationCandidates Who the caller may hand the slot to, when they may hand it on; empty otherwise.
-	DelegationCandidates    *[]ContributionDelegationCandidate `json:"delegation_candidates,omitempty"`
-	DueAt                   *time.Time                         `json:"due_at"`
-	IsLead                  bool                               `json:"is_lead"`
-	IsPerOffering           bool                               `json:"is_per_offering"`
-	OfferingName            *string                            `json:"offering_name,omitempty"`
-	OfferingUuid            *openapi_types.UUID                `json:"offering_uuid,omitempty"`
-	Outcome                 string                             `json:"outcome"`
-	ProposalStepUuid        openapi_types.UUID                 `json:"proposal_step_uuid"`
-	RequestedOfferingUuid   *openapi_types.UUID                `json:"requested_offering_uuid,omitempty"`
-	ReviewUuid              *openapi_types.UUID                `json:"review_uuid,omitempty"`
-	Status                  StepContributionStatus             `json:"status"`
-	StepName                string                             `json:"step_name"`
-	SubmittedAt             *time.Time                         `json:"submitted_at"`
-	UnansweredRequiredCount *int                               `json:"unanswered_required_count,omitempty"`
-	Uuid                    openapi_types.UUID                 `json:"uuid"`
+	DelegationCandidates *[]ContributionDelegationCandidate `json:"delegation_candidates,omitempty"`
+	DueAt                *time.Time                         `json:"due_at"`
+	IsLead               bool                               `json:"is_lead"`
+	IsPerOffering        bool                               `json:"is_per_offering"`
+	OfferingName         *string                            `json:"offering_name,omitempty"`
+	OfferingUuid         *openapi_types.UUID                `json:"offering_uuid,omitempty"`
+	Outcome              string                             `json:"outcome"`
+	ProposalStepUuid     openapi_types.UUID                 `json:"proposal_step_uuid"`
+
+	// RecommendedLimits Per-offering slot of a step collecting recommended amounts: the amounts its offering's team recommends of each component the proposal requests, {<component type>: amount}, in the units of the request's limits; recorded on submission. Null on any other slot, and for a reader who may not see them: the applicant team reads them only in a report released to it.
+	RecommendedLimits       *map[string]float64    `json:"recommended_limits,omitempty"`
+	RequestedOfferingUuid   *openapi_types.UUID    `json:"requested_offering_uuid,omitempty"`
+	ReviewUuid              *openapi_types.UUID    `json:"review_uuid,omitempty"`
+	Status                  StepContributionStatus `json:"status"`
+	StepName                string                 `json:"step_name"`
+	SubmittedAt             *time.Time             `json:"submitted_at"`
+	UnansweredRequiredCount *int                   `json:"unanswered_required_count,omitempty"`
+	Uuid                    openapi_types.UUID     `json:"uuid"`
 }
 
 // StepContributionStatus defines model for StepContributionStatus.
@@ -81377,24 +81461,27 @@ type StepContributionWithAnswers struct {
 	DelegatedAt  *time.Time          `json:"delegated_at,omitempty"`
 
 	// DelegationCandidates Who the caller may hand the slot to, when they may hand it on; empty otherwise.
-	DelegationCandidates    *[]ContributionDelegationCandidate `json:"delegation_candidates,omitempty"`
-	DueAt                   *time.Time                         `json:"due_at"`
-	IsLead                  bool                               `json:"is_lead"`
-	IsPerOffering           bool                               `json:"is_per_offering"`
-	OfferingName            *string                            `json:"offering_name,omitempty"`
-	OfferingUuid            *openapi_types.UUID                `json:"offering_uuid,omitempty"`
-	Outcome                 string                             `json:"outcome"`
-	ProposalStepUuid        openapi_types.UUID                 `json:"proposal_step_uuid"`
-	RequestedOfferingUuid   *openapi_types.UUID                `json:"requested_offering_uuid,omitempty"`
-	ReviewUuid              *openapi_types.UUID                `json:"review_uuid,omitempty"`
-	Status                  StepContributionStatus             `json:"status"`
-	StepName                string                             `json:"step_name"`
-	SubmittedAt             *time.Time                         `json:"submitted_at"`
-	UnansweredRequiredCount *int                               `json:"unanswered_required_count,omitempty"`
-	UserFullName            *string                            `json:"user_full_name,omitempty"`
-	UserImage               *string                            `json:"user_image,omitempty"`
-	UserUuid                *openapi_types.UUID                `json:"user_uuid,omitempty"`
-	Uuid                    openapi_types.UUID                 `json:"uuid"`
+	DelegationCandidates *[]ContributionDelegationCandidate `json:"delegation_candidates,omitempty"`
+	DueAt                *time.Time                         `json:"due_at"`
+	IsLead               bool                               `json:"is_lead"`
+	IsPerOffering        bool                               `json:"is_per_offering"`
+	OfferingName         *string                            `json:"offering_name,omitempty"`
+	OfferingUuid         *openapi_types.UUID                `json:"offering_uuid,omitempty"`
+	Outcome              string                             `json:"outcome"`
+	ProposalStepUuid     openapi_types.UUID                 `json:"proposal_step_uuid"`
+
+	// RecommendedLimits Per-offering slot of a step collecting recommended amounts: the amounts its offering's team recommends of each component the proposal requests, {<component type>: amount}, in the units of the request's limits; recorded on submission. Null on any other slot, and for a reader who may not see them: the applicant team reads them only in a report released to it.
+	RecommendedLimits       *map[string]float64    `json:"recommended_limits,omitempty"`
+	RequestedOfferingUuid   *openapi_types.UUID    `json:"requested_offering_uuid,omitempty"`
+	ReviewUuid              *openapi_types.UUID    `json:"review_uuid,omitempty"`
+	Status                  StepContributionStatus `json:"status"`
+	StepName                string                 `json:"step_name"`
+	SubmittedAt             *time.Time             `json:"submitted_at"`
+	UnansweredRequiredCount *int                   `json:"unanswered_required_count,omitempty"`
+	UserFullName            *string                `json:"user_full_name,omitempty"`
+	UserImage               *string                `json:"user_image,omitempty"`
+	UserUuid                *openapi_types.UUID    `json:"user_uuid,omitempty"`
+	Uuid                    openapi_types.UUID     `json:"uuid"`
 }
 
 // StepDiscussion defines model for StepDiscussion.
@@ -81696,6 +81783,9 @@ type SubmitStepContributionRequest struct {
 
 	// Outcome What the contribution concludes. On a per-offering step one of accepted, conditionally_accepted or rejected; elsewhere, if given, one of the step's outcomes.
 	Outcome *string `json:"outcome,omitempty"`
+
+	// RecommendedLimits On a step collecting recommended amounts, a per-offering slot's recommended amount of each component the proposal requests of the offering, {<component type>: amount}, in the units of the request's limits. Optional; fixed once submitted.
+	RecommendedLimits *map[string]float64 `json:"recommended_limits,omitempty"`
 
 	// StepUuid UUID of the call step, naming the step whose contribution is meant. The proposal's current step when left out.
 	StepUuid *openapi_types.UUID `json:"step_uuid,omitempty"`
@@ -83065,10 +83155,13 @@ type User struct {
 	BirthDate        *openapi_types.Date     `json:"birth_date,omitempty"`
 
 	// CanUsePersonalAccessTokens Designates whether the user is allowed to create and use personal access tokens while they are not enabled for every user (PAT_ENABLED).
-	CanUsePersonalAccessTokens *bool      `json:"can_use_personal_access_tokens,omitempty"`
-	CivilNumber                *string    `json:"civil_number,omitempty"`
-	CountryOfResidence         *string    `json:"country_of_residence,omitempty"`
-	DateJoined                 *time.Time `json:"date_joined,omitempty"`
+	CanUsePersonalAccessTokens *bool   `json:"can_use_personal_access_tokens,omitempty"`
+	CivilNumber                *string `json:"civil_number,omitempty"`
+
+	// CookieConsent The user's own decision on the optional cookies, shown to the user, staff and support. Read-only: only the user records it, at users/me/cookie-consent/.
+	CookieConsent      *CookieConsent `json:"cookie_consent,omitempty"`
+	CountryOfResidence *string        `json:"country_of_residence,omitempty"`
+	DateJoined         *time.Time     `json:"date_joined,omitempty"`
 
 	// DeactivationReason Reason why the user was deactivated. Visible to staff and support.
 	DeactivationReason *string `json:"deactivation_reason,omitempty"`
@@ -83526,10 +83619,13 @@ type UserMe struct {
 	CallPositions *[]CallPositionsEnum `json:"call_positions,omitempty"`
 
 	// CanUsePersonalAccessTokens Designates whether the user is allowed to create and use personal access tokens while they are not enabled for every user (PAT_ENABLED).
-	CanUsePersonalAccessTokens *bool      `json:"can_use_personal_access_tokens,omitempty"`
-	CivilNumber                *string    `json:"civil_number,omitempty"`
-	CountryOfResidence         *string    `json:"country_of_residence,omitempty"`
-	DateJoined                 *time.Time `json:"date_joined,omitempty"`
+	CanUsePersonalAccessTokens *bool   `json:"can_use_personal_access_tokens,omitempty"`
+	CivilNumber                *string `json:"civil_number,omitempty"`
+
+	// CookieConsent The user's own decision on the optional cookies, shown to the user, staff and support. Read-only: only the user records it, at users/me/cookie-consent/.
+	CookieConsent      *CookieConsent `json:"cookie_consent,omitempty"`
+	CountryOfResidence *string        `json:"country_of_residence,omitempty"`
+	DateJoined         *time.Time     `json:"date_joined,omitempty"`
 
 	// DeactivationReason Reason why the user was deactivated. Visible to staff and support.
 	DeactivationReason *string `json:"deactivation_reason,omitempty"`
@@ -85124,12 +85220,15 @@ type WorkflowDescriptionStep struct {
 	Checklist              *WorkflowDescriptionChecklist                   `json:"checklist"`
 
 	// CoiDeclaration The conflict-of-interest declaration the step's evaluators confirm; null on a step asking for none.
-	CoiDeclaration              *WorkflowDescriptionCoiDeclaration `json:"coi_declaration"`
-	CollectsReviewerSuggestions bool                               `json:"collects_reviewer_suggestions"`
-	Completer                   *string                            `json:"completer"`
-	CompleterProposalRole       *string                            `json:"completer_proposal_role"`
-	CompletionLeadOnly          bool                               `json:"completion_lead_only"`
-	Contributors                WorkflowDescriptionContributors    `json:"contributors"`
+	CoiDeclaration *WorkflowDescriptionCoiDeclaration `json:"coi_declaration"`
+
+	// CollectsRecommendedAmounts Whether the offering's team records the amounts it recommends with its assessment.
+	CollectsRecommendedAmounts  bool                            `json:"collects_recommended_amounts"`
+	CollectsReviewerSuggestions bool                            `json:"collects_reviewer_suggestions"`
+	Completer                   *string                         `json:"completer"`
+	CompleterProposalRole       *string                         `json:"completer_proposal_role"`
+	CompletionLeadOnly          bool                            `json:"completion_lead_only"`
+	Contributors                WorkflowDescriptionContributors `json:"contributors"`
 
 	// Criteria How many criteria the step scores.
 	Criteria             int                            `json:"criteria"`
@@ -121990,6 +122089,9 @@ type ProposalProtectedCallsRoundsCloseMultipartRequestBody = ProtectedCallReques
 // ProposalProtectedCallsRoundsCompleteWorkflowStepJSONRequestBody defines body for ProposalProtectedCallsRoundsCompleteWorkflowStep for application/json ContentType.
 type ProposalProtectedCallsRoundsCompleteWorkflowStepJSONRequestBody = CompleteRoundWorkflowStepRequest
 
+// ProposalProtectedCallsRoundsCompleteWorkflowStepForSelectionJSONRequestBody defines body for ProposalProtectedCallsRoundsCompleteWorkflowStepForSelection for application/json ContentType.
+type ProposalProtectedCallsRoundsCompleteWorkflowStepForSelectionJSONRequestBody = CompleteStepForSelectionRequest
+
 // ProposalProtectedCallsRoundsOpenWorkflowStepJSONRequestBody defines body for ProposalProtectedCallsRoundsOpenWorkflowStep for application/json ContentType.
 type ProposalProtectedCallsRoundsOpenWorkflowStepJSONRequestBody = OpenRoundWorkflowStepRequest
 
@@ -122661,6 +122763,9 @@ type UsersCreateMultipartRequestBody = UserRequestMultipart
 
 // UsersConfirmEmailJSONRequestBody defines body for UsersConfirmEmail for application/json ContentType.
 type UsersConfirmEmailJSONRequestBody = ConfirmEmailRequestRequest
+
+// UsersMeCookieConsentUpdateJSONRequestBody defines body for UsersMeCookieConsentUpdate for application/json ContentType.
+type UsersMeCookieConsentUpdateJSONRequestBody = CookieConsentDecisionRequest
 
 // UsersPartialUpdateJSONRequestBody defines body for UsersPartialUpdate for application/json ContentType.
 type UsersPartialUpdateJSONRequestBody = PatchedUserRequest
@@ -169460,6 +169565,18 @@ type ClientInterface interface {
 	// Complete a call step -- named by step_uuid or its key -- with one outcome for every proposal of the round where that step is active, each as if completed on the proposal: same gates, notifications and ledger. Each proposal is committed on its own: one whose step cannot be completed, for whatever reason, is rolled back alone and listed in failed with the reason, and the rest of the round goes on. Proposals not at the step are listed in skipped. Running it again changes nothing for proposals already completed. The allocation decision is refused: it is completed on each proposal. Feedback per proposal is stored as its outcome reason for the step; on a step whose report is released to the applicant it is withheld until then, as when the step is completed on the proposal.
 	ProposalProtectedCallsRoundsCompleteWorkflowStep(ctx context.Context, uuid string, objUuid string, body ProposalProtectedCallsRoundsCompleteWorkflowStepJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// ProposalProtectedCallsRoundsCompleteWorkflowStepForSelectionWithBody performs a POST /api/proposal-protected-calls/{uuid}/rounds/{obj_uuid}/complete_workflow_step_for_selection/ (the `ProposalProtectedCallsRoundsCompleteWorkflowStepForSelection` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Complete an assessment -- named by step_uuid or its key, such as scientific_review -- for a selection of the round's proposals, and start the steps each goes on to (the response to reviews, say) with the deadline due_at: for these proposals alone, in place of the steps' duration and the round's due date for them. Without due_at the steps are due 7 calendar days from now, and lapse then like any other deadline, even a step that would otherwise have no deadline. Each proposal is completed as complete_workflow_step completes it on its page -- it must stand on the step, the caller must be allowed to act on it, and the step's gates must let the outcome through -- with the same notifications, each in its own transaction, so one refused does not undo the others. Each comes back decided, or refused with the reason, in the order named, as decide_workflow_steps reports them; of a proposal the caller may not act on only its id and the reason are told. The other proposals of the round stay where they are, and a later selection may be given another deadline. Only an assessment of the evaluation run on each proposal, not once per round, is completed this way, for at most 200 proposals per request.
+	ProposalProtectedCallsRoundsCompleteWorkflowStepForSelectionWithBody(ctx context.Context, uuid string, objUuid string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ProposalProtectedCallsRoundsCompleteWorkflowStepForSelection performs a POST /api/proposal-protected-calls/{uuid}/rounds/{obj_uuid}/complete_workflow_step_for_selection/ (the `ProposalProtectedCallsRoundsCompleteWorkflowStepForSelection` operationId) request.
+	// Takes a body of the `application/json` content type.
+	//
+	// Complete an assessment -- named by step_uuid or its key, such as scientific_review -- for a selection of the round's proposals, and start the steps each goes on to (the response to reviews, say) with the deadline due_at: for these proposals alone, in place of the steps' duration and the round's due date for them. Without due_at the steps are due 7 calendar days from now, and lapse then like any other deadline, even a step that would otherwise have no deadline. Each proposal is completed as complete_workflow_step completes it on its page -- it must stand on the step, the caller must be allowed to act on it, and the step's gates must let the outcome through -- with the same notifications, each in its own transaction, so one refused does not undo the others. Each comes back decided, or refused with the reason, in the order named, as decide_workflow_steps reports them; of a proposal the caller may not act on only its id and the reason are told. The other proposals of the round stay where they are, and a later selection may be given another deadline. Only an assessment of the evaluation run on each proposal, not once per round, is completed this way, for at most 200 proposals per request.
+	ProposalProtectedCallsRoundsCompleteWorkflowStepForSelection(ctx context.Context, uuid string, objUuid string, body ProposalProtectedCallsRoundsCompleteWorkflowStepForSelectionJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// ProposalProtectedCallsRoundsOpenWorkflowStepWithBody performs a POST /api/proposal-protected-calls/{uuid}/rounds/{obj_uuid}/open_workflow_step/ (the `ProposalProtectedCallsRoundsOpenWorkflowStep` operationId) request,
 	// with any type of body and a specified content type.
 	//
@@ -173792,6 +173909,24 @@ type ClientInterface interface {
 	//
 	// Corresponds with HEAD /api/users/me/ (the `UsersMeCount` operationId).
 	UsersMeCount(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UsersMeCookieConsentUpdateWithBody Record the current user's cookie consent
+	//
+	// Give, refuse or withdraw consent to the optional cookies. Only the user can, through their own sign-in. The decision is read back as cookie_consent on users/me/.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PUT /api/users/me/cookie-consent/ (the `UsersMeCookieConsentUpdate` operationId).
+	UsersMeCookieConsentUpdateWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UsersMeCookieConsentUpdate Record the current user's cookie consent
+	//
+	// Give, refuse or withdraw consent to the optional cookies. Only the user can, through their own sign-in. The decision is read back as cookie_consent on users/me/.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PUT /api/users/me/cookie-consent/ (the `UsersMeCookieConsentUpdate` operationId).
+	UsersMeCookieConsentUpdate(ctx context.Context, body UsersMeCookieConsentUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// UsersProfileCompletenessRetrieve Check profile completeness
 	//
@@ -236239,6 +236374,38 @@ func (c *Client) ProposalProtectedCallsRoundsCompleteWorkflowStep(ctx context.Co
 	return c.Client.Do(req)
 }
 
+// ProposalProtectedCallsRoundsCompleteWorkflowStepForSelectionWithBody performs a POST /api/proposal-protected-calls/{uuid}/rounds/{obj_uuid}/complete_workflow_step_for_selection/ (the `ProposalProtectedCallsRoundsCompleteWorkflowStepForSelection` operationId) request,
+// with any type of body and a specified content type.
+//
+// Complete an assessment -- named by step_uuid or its key, such as scientific_review -- for a selection of the round's proposals, and start the steps each goes on to (the response to reviews, say) with the deadline due_at: for these proposals alone, in place of the steps' duration and the round's due date for them. Without due_at the steps are due 7 calendar days from now, and lapse then like any other deadline, even a step that would otherwise have no deadline. Each proposal is completed as complete_workflow_step completes it on its page -- it must stand on the step, the caller must be allowed to act on it, and the step's gates must let the outcome through -- with the same notifications, each in its own transaction, so one refused does not undo the others. Each comes back decided, or refused with the reason, in the order named, as decide_workflow_steps reports them; of a proposal the caller may not act on only its id and the reason are told. The other proposals of the round stay where they are, and a later selection may be given another deadline. Only an assessment of the evaluation run on each proposal, not once per round, is completed this way, for at most 200 proposals per request.
+func (c *Client) ProposalProtectedCallsRoundsCompleteWorkflowStepForSelectionWithBody(ctx context.Context, uuid string, objUuid string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewProposalProtectedCallsRoundsCompleteWorkflowStepForSelectionRequestWithBody(c.Server, uuid, objUuid, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ProposalProtectedCallsRoundsCompleteWorkflowStepForSelection performs a POST /api/proposal-protected-calls/{uuid}/rounds/{obj_uuid}/complete_workflow_step_for_selection/ (the `ProposalProtectedCallsRoundsCompleteWorkflowStepForSelection` operationId) request.
+// Takes a body of the `application/json` content type.
+//
+// Complete an assessment -- named by step_uuid or its key, such as scientific_review -- for a selection of the round's proposals, and start the steps each goes on to (the response to reviews, say) with the deadline due_at: for these proposals alone, in place of the steps' duration and the round's due date for them. Without due_at the steps are due 7 calendar days from now, and lapse then like any other deadline, even a step that would otherwise have no deadline. Each proposal is completed as complete_workflow_step completes it on its page -- it must stand on the step, the caller must be allowed to act on it, and the step's gates must let the outcome through -- with the same notifications, each in its own transaction, so one refused does not undo the others. Each comes back decided, or refused with the reason, in the order named, as decide_workflow_steps reports them; of a proposal the caller may not act on only its id and the reason are told. The other proposals of the round stay where they are, and a later selection may be given another deadline. Only an assessment of the evaluation run on each proposal, not once per round, is completed this way, for at most 200 proposals per request.
+func (c *Client) ProposalProtectedCallsRoundsCompleteWorkflowStepForSelection(ctx context.Context, uuid string, objUuid string, body ProposalProtectedCallsRoundsCompleteWorkflowStepForSelectionJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewProposalProtectedCallsRoundsCompleteWorkflowStepForSelectionRequest(c.Server, uuid, objUuid, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // ProposalProtectedCallsRoundsOpenWorkflowStepWithBody performs a POST /api/proposal-protected-calls/{uuid}/rounds/{obj_uuid}/open_workflow_step/ (the `ProposalProtectedCallsRoundsOpenWorkflowStep` operationId) request,
 // with any type of body and a specified content type.
 //
@@ -248800,6 +248967,44 @@ func (c *Client) UsersMeRetrieve(ctx context.Context, params *UsersMeRetrievePar
 // Corresponds with HEAD /api/users/me/ (the `UsersMeCount` operationId).
 func (c *Client) UsersMeCount(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewUsersMeCountRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UsersMeCookieConsentUpdateWithBody Record the current user's cookie consent
+//
+// Give, refuse or withdraw consent to the optional cookies. Only the user can, through their own sign-in. The decision is read back as cookie_consent on users/me/.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PUT /api/users/me/cookie-consent/ (the `UsersMeCookieConsentUpdate` operationId).
+func (c *Client) UsersMeCookieConsentUpdateWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUsersMeCookieConsentUpdateRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UsersMeCookieConsentUpdate Record the current user's cookie consent
+//
+// Give, refuse or withdraw consent to the optional cookies. Only the user can, through their own sign-in. The decision is read back as cookie_consent on users/me/.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PUT /api/users/me/cookie-consent/ (the `UsersMeCookieConsentUpdate` operationId).
+func (c *Client) UsersMeCookieConsentUpdate(ctx context.Context, body UsersMeCookieConsentUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUsersMeCookieConsentUpdateRequest(c.Server, body)
 	if err != nil {
 		return nil, err
 	}
@@ -477315,6 +477520,60 @@ func NewProposalProtectedCallsRoundsCompleteWorkflowStepRequestWithBody(server s
 	return req, nil
 }
 
+// NewProposalProtectedCallsRoundsCompleteWorkflowStepForSelectionRequest calls the generic ProposalProtectedCallsRoundsCompleteWorkflowStepForSelection builder with application/json body
+func NewProposalProtectedCallsRoundsCompleteWorkflowStepForSelectionRequest(server string, uuid string, objUuid string, body ProposalProtectedCallsRoundsCompleteWorkflowStepForSelectionJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewProposalProtectedCallsRoundsCompleteWorkflowStepForSelectionRequestWithBody(server, uuid, objUuid, "application/json", bodyReader)
+}
+
+// NewProposalProtectedCallsRoundsCompleteWorkflowStepForSelectionRequestWithBody constructs an http.Request for the ProposalProtectedCallsRoundsCompleteWorkflowStepForSelection method, with any body, and a specified content type
+func NewProposalProtectedCallsRoundsCompleteWorkflowStepForSelectionRequestWithBody(server string, uuid string, objUuid string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "obj_uuid", objUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/proposal-protected-calls/%s/rounds/%s/complete_workflow_step_for_selection/", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewProposalProtectedCallsRoundsOpenWorkflowStepRequest calls the generic ProposalProtectedCallsRoundsOpenWorkflowStep builder with application/json body
 func NewProposalProtectedCallsRoundsOpenWorkflowStepRequest(server string, uuid string, objUuid string, body ProposalProtectedCallsRoundsOpenWorkflowStepJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
@@ -519687,6 +519946,46 @@ func NewUsersMeCountRequest(server string) (*http.Request, error) {
 	return req, nil
 }
 
+// NewUsersMeCookieConsentUpdateRequest calls the generic UsersMeCookieConsentUpdate builder with application/json body
+func NewUsersMeCookieConsentUpdateRequest(server string, body UsersMeCookieConsentUpdateJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewUsersMeCookieConsentUpdateRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewUsersMeCookieConsentUpdateRequestWithBody constructs an http.Request for the UsersMeCookieConsentUpdate method, with any body, and a specified content type
+func NewUsersMeCookieConsentUpdateRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/users/me/cookie-consent/")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewUsersProfileCompletenessRetrieveRequest constructs an http.Request for the UsersProfileCompletenessRetrieve method
 func NewUsersProfileCompletenessRetrieveRequest(server string) (*http.Request, error) {
 	var err error
@@ -556871,6 +557170,20 @@ type ClientWithResponsesInterface interface {
 	// Complete a call step -- named by step_uuid or its key -- with one outcome for every proposal of the round where that step is active, each as if completed on the proposal: same gates, notifications and ledger. Each proposal is committed on its own: one whose step cannot be completed, for whatever reason, is rolled back alone and listed in failed with the reason, and the rest of the round goes on. Proposals not at the step are listed in skipped. Running it again changes nothing for proposals already completed. The allocation decision is refused: it is completed on each proposal. Feedback per proposal is stored as its outcome reason for the step; on a step whose report is released to the applicant it is withheld until then, as when the step is completed on the proposal.
 	ProposalProtectedCallsRoundsCompleteWorkflowStepWithResponse(ctx context.Context, uuid string, objUuid string, body ProposalProtectedCallsRoundsCompleteWorkflowStepJSONRequestBody, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsRoundsCompleteWorkflowStepResponse, error)
 
+	// ProposalProtectedCallsRoundsCompleteWorkflowStepForSelectionWithBodyWithResponse performs a POST /api/proposal-protected-calls/{uuid}/rounds/{obj_uuid}/complete_workflow_step_for_selection/ (the `ProposalProtectedCallsRoundsCompleteWorkflowStepForSelection` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Complete an assessment -- named by step_uuid or its key, such as scientific_review -- for a selection of the round's proposals, and start the steps each goes on to (the response to reviews, say) with the deadline due_at: for these proposals alone, in place of the steps' duration and the round's due date for them. Without due_at the steps are due 7 calendar days from now, and lapse then like any other deadline, even a step that would otherwise have no deadline. Each proposal is completed as complete_workflow_step completes it on its page -- it must stand on the step, the caller must be allowed to act on it, and the step's gates must let the outcome through -- with the same notifications, each in its own transaction, so one refused does not undo the others. Each comes back decided, or refused with the reason, in the order named, as decide_workflow_steps reports them; of a proposal the caller may not act on only its id and the reason are told. The other proposals of the round stay where they are, and a later selection may be given another deadline. Only an assessment of the evaluation run on each proposal, not once per round, is completed this way, for at most 200 proposals per request.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	ProposalProtectedCallsRoundsCompleteWorkflowStepForSelectionWithBodyWithResponse(ctx context.Context, uuid string, objUuid string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsRoundsCompleteWorkflowStepForSelectionResponse, error)
+
+	// ProposalProtectedCallsRoundsCompleteWorkflowStepForSelectionWithResponse performs a POST /api/proposal-protected-calls/{uuid}/rounds/{obj_uuid}/complete_workflow_step_for_selection/ (the `ProposalProtectedCallsRoundsCompleteWorkflowStepForSelection` operationId) request.
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Complete an assessment -- named by step_uuid or its key, such as scientific_review -- for a selection of the round's proposals, and start the steps each goes on to (the response to reviews, say) with the deadline due_at: for these proposals alone, in place of the steps' duration and the round's due date for them. Without due_at the steps are due 7 calendar days from now, and lapse then like any other deadline, even a step that would otherwise have no deadline. Each proposal is completed as complete_workflow_step completes it on its page -- it must stand on the step, the caller must be allowed to act on it, and the step's gates must let the outcome through -- with the same notifications, each in its own transaction, so one refused does not undo the others. Each comes back decided, or refused with the reason, in the order named, as decide_workflow_steps reports them; of a proposal the caller may not act on only its id and the reason are told. The other proposals of the round stay where they are, and a later selection may be given another deadline. Only an assessment of the evaluation run on each proposal, not once per round, is completed this way, for at most 200 proposals per request.
+	ProposalProtectedCallsRoundsCompleteWorkflowStepForSelectionWithResponse(ctx context.Context, uuid string, objUuid string, body ProposalProtectedCallsRoundsCompleteWorkflowStepForSelectionJSONRequestBody, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsRoundsCompleteWorkflowStepForSelectionResponse, error)
+
 	// ProposalProtectedCallsRoundsOpenWorkflowStepWithBodyWithResponse performs a POST /api/proposal-protected-calls/{uuid}/rounds/{obj_uuid}/open_workflow_step/ (the `ProposalProtectedCallsRoundsOpenWorkflowStep` operationId) request,
 	// with any type of body and a specified content type.
 	//
@@ -562321,6 +562634,24 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with HEAD /api/users/me/ (the `UsersMeCount` operationId).
 	UsersMeCountWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*UsersMeCountResponse, error)
+
+	// UsersMeCookieConsentUpdateWithBodyWithResponse Record the current user's cookie consent
+	//
+	// Give, refuse or withdraw consent to the optional cookies. Only the user can, through their own sign-in. The decision is read back as cookie_consent on users/me/.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /api/users/me/cookie-consent/ (the `UsersMeCookieConsentUpdate` operationId).
+	UsersMeCookieConsentUpdateWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UsersMeCookieConsentUpdateResponse, error)
+
+	// UsersMeCookieConsentUpdateWithResponse Record the current user's cookie consent
+	//
+	// Give, refuse or withdraw consent to the optional cookies. Only the user can, through their own sign-in. The decision is read back as cookie_consent on users/me/.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /api/users/me/cookie-consent/ (the `UsersMeCookieConsentUpdate` operationId).
+	UsersMeCookieConsentUpdateWithResponse(ctx context.Context, body UsersMeCookieConsentUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*UsersMeCookieConsentUpdateResponse, error)
 
 	// UsersProfileCompletenessRetrieveWithResponse Check profile completeness
 	//
@@ -677303,6 +677634,47 @@ func (r ProposalProtectedCallsRoundsCompleteWorkflowStepResponse) ContentType() 
 	return ""
 }
 
+type ProposalProtectedCallsRoundsCompleteWorkflowStepForSelectionResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *CompleteStepForSelectionResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ProposalProtectedCallsRoundsCompleteWorkflowStepForSelectionResponse) GetJSON200() *CompleteStepForSelectionResponse {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r ProposalProtectedCallsRoundsCompleteWorkflowStepForSelectionResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ProposalProtectedCallsRoundsCompleteWorkflowStepForSelectionResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ProposalProtectedCallsRoundsCompleteWorkflowStepForSelectionResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ProposalProtectedCallsRoundsCompleteWorkflowStepForSelectionResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type ProposalProtectedCallsRoundsOpenWorkflowStepResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -701884,6 +702256,47 @@ func (r UsersMeCountResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r UsersMeCountResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type UsersMeCookieConsentUpdateResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *CookieConsent
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r UsersMeCookieConsentUpdateResponse) GetJSON200() *CookieConsent {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r UsersMeCookieConsentUpdateResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r UsersMeCookieConsentUpdateResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UsersMeCookieConsentUpdateResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r UsersMeCookieConsentUpdateResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -756743,6 +757156,32 @@ func (c *ClientWithResponses) ProposalProtectedCallsRoundsCompleteWorkflowStepWi
 	return ParseProposalProtectedCallsRoundsCompleteWorkflowStepResponse(rsp)
 }
 
+// ProposalProtectedCallsRoundsCompleteWorkflowStepForSelectionWithBodyWithResponse performs a POST /api/proposal-protected-calls/{uuid}/rounds/{obj_uuid}/complete_workflow_step_for_selection/ (the `ProposalProtectedCallsRoundsCompleteWorkflowStepForSelection` operationId) request,
+// with any type of body and a specified content type.
+//
+// Complete an assessment -- named by step_uuid or its key, such as scientific_review -- for a selection of the round's proposals, and start the steps each goes on to (the response to reviews, say) with the deadline due_at: for these proposals alone, in place of the steps' duration and the round's due date for them. Without due_at the steps are due 7 calendar days from now, and lapse then like any other deadline, even a step that would otherwise have no deadline. Each proposal is completed as complete_workflow_step completes it on its page -- it must stand on the step, the caller must be allowed to act on it, and the step's gates must let the outcome through -- with the same notifications, each in its own transaction, so one refused does not undo the others. Each comes back decided, or refused with the reason, in the order named, as decide_workflow_steps reports them; of a proposal the caller may not act on only its id and the reason are told. The other proposals of the round stay where they are, and a later selection may be given another deadline. Only an assessment of the evaluation run on each proposal, not once per round, is completed this way, for at most 200 proposals per request.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) ProposalProtectedCallsRoundsCompleteWorkflowStepForSelectionWithBodyWithResponse(ctx context.Context, uuid string, objUuid string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsRoundsCompleteWorkflowStepForSelectionResponse, error) {
+	rsp, err := c.ProposalProtectedCallsRoundsCompleteWorkflowStepForSelectionWithBody(ctx, uuid, objUuid, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseProposalProtectedCallsRoundsCompleteWorkflowStepForSelectionResponse(rsp)
+}
+
+// ProposalProtectedCallsRoundsCompleteWorkflowStepForSelectionWithResponse performs a POST /api/proposal-protected-calls/{uuid}/rounds/{obj_uuid}/complete_workflow_step_for_selection/ (the `ProposalProtectedCallsRoundsCompleteWorkflowStepForSelection` operationId) request.
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Complete an assessment -- named by step_uuid or its key, such as scientific_review -- for a selection of the round's proposals, and start the steps each goes on to (the response to reviews, say) with the deadline due_at: for these proposals alone, in place of the steps' duration and the round's due date for them. Without due_at the steps are due 7 calendar days from now, and lapse then like any other deadline, even a step that would otherwise have no deadline. Each proposal is completed as complete_workflow_step completes it on its page -- it must stand on the step, the caller must be allowed to act on it, and the step's gates must let the outcome through -- with the same notifications, each in its own transaction, so one refused does not undo the others. Each comes back decided, or refused with the reason, in the order named, as decide_workflow_steps reports them; of a proposal the caller may not act on only its id and the reason are told. The other proposals of the round stay where they are, and a later selection may be given another deadline. Only an assessment of the evaluation run on each proposal, not once per round, is completed this way, for at most 200 proposals per request.
+func (c *ClientWithResponses) ProposalProtectedCallsRoundsCompleteWorkflowStepForSelectionWithResponse(ctx context.Context, uuid string, objUuid string, body ProposalProtectedCallsRoundsCompleteWorkflowStepForSelectionJSONRequestBody, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsRoundsCompleteWorkflowStepForSelectionResponse, error) {
+	rsp, err := c.ProposalProtectedCallsRoundsCompleteWorkflowStepForSelection(ctx, uuid, objUuid, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseProposalProtectedCallsRoundsCompleteWorkflowStepForSelectionResponse(rsp)
+}
+
 // ProposalProtectedCallsRoundsOpenWorkflowStepWithBodyWithResponse performs a POST /api/proposal-protected-calls/{uuid}/rounds/{obj_uuid}/open_workflow_step/ (the `ProposalProtectedCallsRoundsOpenWorkflowStep` operationId) request,
 // with any type of body and a specified content type.
 //
@@ -767134,6 +767573,36 @@ func (c *ClientWithResponses) UsersMeCountWithResponse(ctx context.Context, reqE
 		return nil, err
 	}
 	return ParseUsersMeCountResponse(rsp)
+}
+
+// UsersMeCookieConsentUpdateWithBodyWithResponse Record the current user's cookie consent
+//
+// Give, refuse or withdraw consent to the optional cookies. Only the user can, through their own sign-in. The decision is read back as cookie_consent on users/me/.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /api/users/me/cookie-consent/ (the `UsersMeCookieConsentUpdate` operationId).
+func (c *ClientWithResponses) UsersMeCookieConsentUpdateWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UsersMeCookieConsentUpdateResponse, error) {
+	rsp, err := c.UsersMeCookieConsentUpdateWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUsersMeCookieConsentUpdateResponse(rsp)
+}
+
+// UsersMeCookieConsentUpdateWithResponse Record the current user's cookie consent
+//
+// Give, refuse or withdraw consent to the optional cookies. Only the user can, through their own sign-in. The decision is read back as cookie_consent on users/me/.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /api/users/me/cookie-consent/ (the `UsersMeCookieConsentUpdate` operationId).
+func (c *ClientWithResponses) UsersMeCookieConsentUpdateWithResponse(ctx context.Context, body UsersMeCookieConsentUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*UsersMeCookieConsentUpdateResponse, error) {
+	rsp, err := c.UsersMeCookieConsentUpdate(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUsersMeCookieConsentUpdateResponse(rsp)
 }
 
 // UsersProfileCompletenessRetrieveWithResponse Check profile completeness
@@ -841361,6 +841830,32 @@ func ParseProposalProtectedCallsRoundsCompleteWorkflowStepResponse(rsp *http.Res
 	return response, nil
 }
 
+// ParseProposalProtectedCallsRoundsCompleteWorkflowStepForSelectionResponse parses an HTTP response from a ProposalProtectedCallsRoundsCompleteWorkflowStepForSelectionWithResponse call
+func ParseProposalProtectedCallsRoundsCompleteWorkflowStepForSelectionResponse(rsp *http.Response) (*ProposalProtectedCallsRoundsCompleteWorkflowStepForSelectionResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ProposalProtectedCallsRoundsCompleteWorkflowStepForSelectionResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest CompleteStepForSelectionResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseProposalProtectedCallsRoundsOpenWorkflowStepResponse parses an HTTP response from a ProposalProtectedCallsRoundsOpenWorkflowStepWithResponse call
 func ParseProposalProtectedCallsRoundsOpenWorkflowStepResponse(rsp *http.Response) (*ProposalProtectedCallsRoundsOpenWorkflowStepResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -856838,6 +857333,32 @@ func ParseUsersMeCountResponse(rsp *http.Response) (*UsersMeCountResponse, error
 	response := &UsersMeCountResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParseUsersMeCookieConsentUpdateResponse parses an HTTP response from a UsersMeCookieConsentUpdateWithResponse call
+func ParseUsersMeCookieConsentUpdateResponse(rsp *http.Response) (*UsersMeCookieConsentUpdateResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UsersMeCookieConsentUpdateResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest CookieConsent
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
 	}
 
 	return response, nil
