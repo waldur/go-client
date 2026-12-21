@@ -16783,6 +16783,24 @@ func (e OfferingUserState) Valid() bool {
 	}
 }
 
+// Defines values for OnDeadlineEnum.
+const (
+	Hold  OnDeadlineEnum = "hold"
+	Lapse OnDeadlineEnum = "lapse"
+)
+
+// Valid indicates whether the value is a known member of the OnDeadlineEnum enum.
+func (e OnDeadlineEnum) Valid() bool {
+	switch e {
+	case Hold:
+		return true
+	case Lapse:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for OnDepletedEnum.
 const (
 	Decline OnDepletedEnum = "decline"
@@ -38500,7 +38518,7 @@ type CallOfferingComponentRequest struct {
 type CallPanel struct {
 	CallUuid *openapi_types.UUID `json:"call_uuid,omitempty"`
 
-	// Chair The panel's chair, one of its members.
+	// Chair The panel's chair for every round, one of its members. Empty on a call whose team is per round: see round_chairs.
 	Chair       *openapi_types.UUID `json:"chair,omitempty"`
 	ChairName   *string             `json:"chair_name,omitempty"`
 	Created     *time.Time          `json:"created,omitempty"`
@@ -38519,8 +38537,11 @@ type CallPanel struct {
 	Order *int `json:"order,omitempty"`
 
 	// ProposalsCount How many proposals of the call are routed to the panel.
-	ProposalsCount       *int               `json:"proposals_count,omitempty"`
-	ScienceDomainDetails *[]CallPanelDomain `json:"science_domain_details,omitempty"`
+	ProposalsCount *int `json:"proposals_count,omitempty"`
+
+	// RoundChairs On a call whose team is per round, the panel's chair in each round that names one.
+	RoundChairs          *[]CallPanelRoundChair `json:"round_chairs,omitempty"`
+	ScienceDomainDetails *[]CallPanelDomain     `json:"science_domain_details,omitempty"`
 
 	// ScienceDomains Proposals of these science domains go to the panel.
 	ScienceDomains          *[]openapi_types.UUID `json:"science_domains,omitempty"`
@@ -38546,7 +38567,7 @@ type CallPanelPerson struct {
 
 // CallPanelRequest defines model for CallPanelRequest.
 type CallPanelRequest struct {
-	// Chair The panel's chair, one of its members.
+	// Chair The panel's chair for every round, one of its members. Empty on a call whose team is per round: see round_chairs.
 	Chair       *openapi_types.UUID `json:"chair,omitempty"`
 	Description *string             `json:"description,omitempty"`
 
@@ -38565,6 +38586,14 @@ type CallPanelRequest struct {
 
 	// ScienceSubDomains Proposals of these science sub-domains go to the panel, whichever panel their domain maps to.
 	ScienceSubDomains *[]openapi_types.UUID `json:"science_sub_domains,omitempty"`
+}
+
+// CallPanelRoundChair defines model for CallPanelRoundChair.
+type CallPanelRoundChair struct {
+	ChairName string             `json:"chair_name"`
+	ChairUuid openapi_types.UUID `json:"chair_uuid"`
+	RoundName string             `json:"round_name"`
+	RoundUuid openapi_types.UUID `json:"round_uuid"`
 }
 
 // CallPerson defines model for CallPerson.
@@ -39187,6 +39216,9 @@ type CallWorkflowStep struct {
 	CompleterProposalRole     *openapi_types.UUID `json:"completer_proposal_role,omitempty"`
 	CompleterProposalRoleName *string             `json:"completer_proposal_role_name,omitempty"`
 
+	// CompletesOnContributions Complete the step by itself, with its one outcome, once its minimum of contributions is submitted and none is still open.
+	CompletesOnContributions *bool `json:"completes_on_contributions,omitempty"`
+
 	// ContributingUsers Who the contributor source names on the call: the holders of the call role it names, the reviewers who accepted to join the reviewer pool, or the managers of the offerings accepted into the call. Empty for an evaluator role, which is held per proposal.
 	ContributingUsers *[]WorkflowStepResponsibleUser `json:"contributing_users,omitempty"`
 
@@ -39266,6 +39298,9 @@ type CallWorkflowStep struct {
 	Modified          *time.Time                                `json:"modified,omitempty"`
 	Name              string                                    `json:"name"`
 	NotificationRules *[]CallWorkflowStepNotificationRuleNested `json:"notification_rules,omitempty"`
+
+	// OnDeadline What the step's deadline does while the step is open: lapse moves the proposal on to the next step; hold keeps it at the step, marked overdue, with its contributions still open.
+	OnDeadline *OnDeadlineEnum `json:"on_deadline,omitempty"`
 
 	// OnNegative What a negative outcome does to the proposal.
 	OnNegative *OnNegativeEnum `json:"on_negative,omitempty"`
@@ -39435,6 +39470,9 @@ type CallWorkflowStepRequest struct {
 	// CompleterProposalRole The call's evaluator role whose holders complete the step; required when the completer is proposal_role.
 	CompleterProposalRole *openapi_types.UUID `json:"completer_proposal_role,omitempty"`
 
+	// CompletesOnContributions Complete the step by itself, with its one outcome, once its minimum of contributions is submitted and none is still open.
+	CompletesOnContributions *bool `json:"completes_on_contributions,omitempty"`
+
 	// ContributorSource Who contributes to the step, each with a contribution of their own: none, requested_offering_team, assigned_reviewers, proposal_role:<id> or call_role:<call_manager|reviewer|panel_member>.
 	ContributorSource *string `json:"contributor_source,omitempty"`
 
@@ -39494,6 +39532,9 @@ type CallWorkflowStepRequest struct {
 	// MinScoreThreshold Minimum average score required before this step can complete with any outcome but declined (a completion gate; it does not auto-reject lower scores). A step with contributors scores its own submitted reviews. A step without contributors that reads input steps takes the score of the latest completed input step that has one: the average of its reviews, else of the rating answers in its checklists. Otherwise all the proposal's submitted reviews count.
 	MinScoreThreshold *string `json:"min_score_threshold,omitempty"`
 	Name              *string `json:"name,omitempty"`
+
+	// OnDeadline What the step's deadline does while the step is open: lapse moves the proposal on to the next step; hold keeps it at the step, marked overdue, with its contributions still open.
+	OnDeadline *OnDeadlineEnum `json:"on_deadline,omitempty"`
 
 	// OnNegative What a negative outcome does to the proposal.
 	OnNegative *OnNegativeEnum `json:"on_negative,omitempty"`
@@ -59437,6 +59478,9 @@ type OidcEndpoints struct {
 	UserinfoEndpoint string `json:"userinfo_endpoint"`
 }
 
+// OnDeadlineEnum defines model for OnDeadlineEnum.
+type OnDeadlineEnum string
+
 // OnDepletedEnum defines model for OnDepletedEnum.
 type OnDepletedEnum string
 
@@ -64053,7 +64097,7 @@ type PatchedCallOfferingComponentRequest struct {
 
 // PatchedCallPanelRequest defines model for PatchedCallPanelRequest.
 type PatchedCallPanelRequest struct {
-	// Chair The panel's chair, one of its members.
+	// Chair The panel's chair for every round, one of its members. Empty on a call whose team is per round: see round_chairs.
 	Chair       *openapi_types.UUID `json:"chair,omitempty"`
 	Description *string             `json:"description,omitempty"`
 
@@ -64196,6 +64240,9 @@ type PatchedCallWorkflowStepRequest struct {
 	// CompleterProposalRole The call's evaluator role whose holders complete the step; required when the completer is proposal_role.
 	CompleterProposalRole *openapi_types.UUID `json:"completer_proposal_role,omitempty"`
 
+	// CompletesOnContributions Complete the step by itself, with its one outcome, once its minimum of contributions is submitted and none is still open.
+	CompletesOnContributions *bool `json:"completes_on_contributions,omitempty"`
+
 	// ContributorSource Who contributes to the step, each with a contribution of their own: none, requested_offering_team, assigned_reviewers, proposal_role:<id> or call_role:<call_manager|reviewer|panel_member>.
 	ContributorSource *string `json:"contributor_source,omitempty"`
 
@@ -64249,6 +64296,9 @@ type PatchedCallWorkflowStepRequest struct {
 	// MinScoreThreshold Minimum average score required before this step can complete with any outcome but declined (a completion gate; it does not auto-reject lower scores). A step with contributors scores its own submitted reviews. A step without contributors that reads input steps takes the score of the latest completed input step that has one: the average of its reviews, else of the rating answers in its checklists. Otherwise all the proposal's submitted reviews count.
 	MinScoreThreshold *string `json:"min_score_threshold,omitempty"`
 	Name              *string `json:"name,omitempty"`
+
+	// OnDeadline What the step's deadline does while the step is open: lapse moves the proposal on to the next step; hold keeps it at the step, marked overdue, with its contributions still open.
+	OnDeadline *OnDeadlineEnum `json:"on_deadline,omitempty"`
 
 	// OnNegative What a negative outcome does to the proposal.
 	OnNegative *OnNegativeEnum `json:"on_negative,omitempty"`
@@ -70631,7 +70681,7 @@ type ProposalWorkflowStepInstance struct {
 	// IsAllocationDecision Whether this step settles the proposal's award.
 	IsAllocationDecision *bool `json:"is_allocation_decision,omitempty"`
 
-	// IsOverdue A final report past its due date, still to be submitted. Other steps lapse at their deadline instead.
+	// IsOverdue A step past its due date that still waits for its work: a final report still to be submitted, or a step set to hold the proposal when overdue. Other steps lapse at their deadline instead.
 	IsOverdue  *bool             `json:"is_overdue,omitempty"`
 	IsRequired *bool             `json:"is_required,omitempty"`
 	Kind       *CallStepKindEnum `json:"kind,omitempty"`
@@ -78081,6 +78131,15 @@ type RoundAdoptionRequest struct {
 	AdoptedAt        *openapi_types.Date `json:"adopted_at"`
 	AdoptionDocument *openapi_types.File `json:"adoption_document,omitempty"`
 	AdoptionNote     *string             `json:"adoption_note,omitempty"`
+}
+
+// RoundDomainPanelChairRequest defines model for RoundDomainPanelChairRequest.
+type RoundDomainPanelChairRequest struct {
+	// Chair One of the panel's members; null empties the seat.
+	Chair *openapi_types.UUID `json:"chair"`
+
+	// Panel A panel of the round's call.
+	Panel openapi_types.UUID `json:"panel"`
 }
 
 // RoundMeetingNote defines model for RoundMeetingNote.
@@ -88610,7 +88669,7 @@ type CustomersListParams struct {
 	Field              *[]CustomerFieldEnum `form:"field,omitempty" json:"field,omitempty"`
 
 	// HasResources Filter by customers with resources.
-	HasResources *string `form:"has_resources,omitempty" json:"has_resources,omitempty"`
+	HasResources *bool `form:"has_resources,omitempty" json:"has_resources,omitempty"`
 
 	// IsCallManagingOrganization Filter by customers that are call managing organizations.
 	IsCallManagingOrganization *bool `form:"is_call_managing_organization,omitempty" json:"is_call_managing_organization,omitempty"`
@@ -88680,7 +88739,7 @@ type CustomersCountParams struct {
 	CurrentUserHasRole *[]string `form:"current_user_has_role,omitempty" json:"current_user_has_role,omitempty"`
 
 	// HasResources Filter by customers with resources.
-	HasResources *string `form:"has_resources,omitempty" json:"has_resources,omitempty"`
+	HasResources *bool `form:"has_resources,omitempty" json:"has_resources,omitempty"`
 
 	// IsCallManagingOrganization Filter by customers that are call managing organizations.
 	IsCallManagingOrganization *bool `form:"is_call_managing_organization,omitempty" json:"is_call_managing_organization,omitempty"`
@@ -88750,7 +88809,7 @@ type CustomersCountriesListParams struct {
 	CurrentUserHasRole *[]string `form:"current_user_has_role,omitempty" json:"current_user_has_role,omitempty"`
 
 	// HasResources Filter by customers with resources.
-	HasResources *string `form:"has_resources,omitempty" json:"has_resources,omitempty"`
+	HasResources *bool `form:"has_resources,omitempty" json:"has_resources,omitempty"`
 
 	// IsCallManagingOrganization Filter by customers that are call managing organizations.
 	IsCallManagingOrganization *bool `form:"is_call_managing_organization,omitempty" json:"is_call_managing_organization,omitempty"`
@@ -88820,7 +88879,7 @@ type CustomersCountriesCountParams struct {
 	CurrentUserHasRole *[]string `form:"current_user_has_role,omitempty" json:"current_user_has_role,omitempty"`
 
 	// HasResources Filter by customers with resources.
-	HasResources *string `form:"has_resources,omitempty" json:"has_resources,omitempty"`
+	HasResources *bool `form:"has_resources,omitempty" json:"has_resources,omitempty"`
 
 	// IsCallManagingOrganization Filter by customers that are call managing organizations.
 	IsCallManagingOrganization *bool `form:"is_call_managing_organization,omitempty" json:"is_call_managing_organization,omitempty"`
@@ -89134,7 +89193,7 @@ type CustomersHistoryListParams struct {
 	CurrentUserHasRole *[]string `form:"current_user_has_role,omitempty" json:"current_user_has_role,omitempty"`
 
 	// HasResources Filter by customers with resources.
-	HasResources *string `form:"has_resources,omitempty" json:"has_resources,omitempty"`
+	HasResources *bool `form:"has_resources,omitempty" json:"has_resources,omitempty"`
 
 	// IsCallManagingOrganization Filter by customers that are call managing organizations.
 	IsCallManagingOrganization *bool `form:"is_call_managing_organization,omitempty" json:"is_call_managing_organization,omitempty"`
@@ -89295,7 +89354,7 @@ type CustomersProvidersListParams struct {
 	Field              *[]ServiceProviderFieldEnum `form:"field,omitempty" json:"field,omitempty"`
 
 	// HasResources Filter by customers with resources.
-	HasResources *string `form:"has_resources,omitempty" json:"has_resources,omitempty"`
+	HasResources *bool `form:"has_resources,omitempty" json:"has_resources,omitempty"`
 
 	// IsCallManagingOrganization Filter by customers that are call managing organizations.
 	IsCallManagingOrganization *bool `form:"is_call_managing_organization,omitempty" json:"is_call_managing_organization,omitempty"`
@@ -90307,6 +90366,15 @@ type FinancialReportsListParams struct {
 	// CustomerUuid Filter by customer UUID.
 	CustomerUuid *openapi_types.UUID `form:"customer_uuid,omitempty" json:"customer_uuid,omitempty"`
 
+	// HasResources Filter by customers with resources.
+	HasResources *bool `form:"has_resources,omitempty" json:"has_resources,omitempty"`
+
+	// IsCallManagingOrganization Filter by customers that are call managing organizations.
+	IsCallManagingOrganization *bool `form:"is_call_managing_organization,omitempty" json:"is_call_managing_organization,omitempty"`
+
+	// IsServiceProvider Filter by customers that are service providers.
+	IsServiceProvider *bool `form:"is_service_provider,omitempty" json:"is_service_provider,omitempty"`
+
 	// Month Filter by month.
 	Month *int `form:"month,omitempty" json:"month,omitempty"`
 
@@ -90340,6 +90408,9 @@ type FinancialReportsListParams struct {
 	// Query Filter by name, native name, abbreviation, domain, UUID, registration code or agreement number
 	Query            *string `form:"query,omitempty" json:"query,omitempty"`
 	RegistrationCode *string `form:"registration_code,omitempty" json:"registration_code,omitempty"`
+
+	// ServiceProviderUuid Filter by service provider UUID.
+	ServiceProviderUuid *openapi_types.UUID `form:"service_provider_uuid,omitempty" json:"service_provider_uuid,omitempty"`
 
 	// Slug Slug
 	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
@@ -90371,6 +90442,15 @@ type FinancialReportsCountParams struct {
 	// CustomerUuid Filter by customer UUID.
 	CustomerUuid *openapi_types.UUID `form:"customer_uuid,omitempty" json:"customer_uuid,omitempty"`
 
+	// HasResources Filter by customers with resources.
+	HasResources *bool `form:"has_resources,omitempty" json:"has_resources,omitempty"`
+
+	// IsCallManagingOrganization Filter by customers that are call managing organizations.
+	IsCallManagingOrganization *bool `form:"is_call_managing_organization,omitempty" json:"is_call_managing_organization,omitempty"`
+
+	// IsServiceProvider Filter by customers that are service providers.
+	IsServiceProvider *bool `form:"is_service_provider,omitempty" json:"is_service_provider,omitempty"`
+
 	// Month Filter by month.
 	Month *int `form:"month,omitempty" json:"month,omitempty"`
 
@@ -90404,6 +90484,9 @@ type FinancialReportsCountParams struct {
 	// Query Filter by name, native name, abbreviation, domain, UUID, registration code or agreement number
 	Query            *string `form:"query,omitempty" json:"query,omitempty"`
 	RegistrationCode *string `form:"registration_code,omitempty" json:"registration_code,omitempty"`
+
+	// ServiceProviderUuid Filter by service provider UUID.
+	ServiceProviderUuid *openapi_types.UUID `form:"service_provider_uuid,omitempty" json:"service_provider_uuid,omitempty"`
 
 	// Slug Slug
 	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
@@ -101089,6 +101172,15 @@ type MarketplaceServiceProvidersCustomersListParams struct {
 	CurrentUserHasRole *[]string                               `form:"current_user_has_role,omitempty" json:"current_user_has_role,omitempty"`
 	Field              *[]MarketplaceProviderCustomerFieldEnum `form:"field,omitempty" json:"field,omitempty"`
 
+	// HasResources Filter by customers with resources.
+	HasResources *bool `form:"has_resources,omitempty" json:"has_resources,omitempty"`
+
+	// IsCallManagingOrganization Filter by customers that are call managing organizations.
+	IsCallManagingOrganization *bool `form:"is_call_managing_organization,omitempty" json:"is_call_managing_organization,omitempty"`
+
+	// IsServiceProvider Filter by customers that are service providers.
+	IsServiceProvider *bool `form:"is_service_provider,omitempty" json:"is_service_provider,omitempty"`
+
 	// Name Name
 	Name *string `form:"name,omitempty" json:"name,omitempty"`
 
@@ -101116,6 +101208,9 @@ type MarketplaceServiceProvidersCustomersListParams struct {
 	// Query Filter by name, native name, abbreviation, domain, UUID, registration code or agreement number
 	Query            *string `form:"query,omitempty" json:"query,omitempty"`
 	RegistrationCode *string `form:"registration_code,omitempty" json:"registration_code,omitempty"`
+
+	// ServiceProviderUuid Filter by service provider UUID.
+	ServiceProviderUuid *openapi_types.UUID `form:"service_provider_uuid,omitempty" json:"service_provider_uuid,omitempty"`
 
 	// Slug Slug
 	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
@@ -101138,6 +101233,15 @@ type MarketplaceServiceProvidersCustomersCountParams struct {
 	// CurrentUserHasRole Multiple values may be separated by commas.
 	CurrentUserHasRole *[]string `form:"current_user_has_role,omitempty" json:"current_user_has_role,omitempty"`
 
+	// HasResources Filter by customers with resources.
+	HasResources *bool `form:"has_resources,omitempty" json:"has_resources,omitempty"`
+
+	// IsCallManagingOrganization Filter by customers that are call managing organizations.
+	IsCallManagingOrganization *bool `form:"is_call_managing_organization,omitempty" json:"is_call_managing_organization,omitempty"`
+
+	// IsServiceProvider Filter by customers that are service providers.
+	IsServiceProvider *bool `form:"is_service_provider,omitempty" json:"is_service_provider,omitempty"`
+
 	// Name Name
 	Name *string `form:"name,omitempty" json:"name,omitempty"`
 
@@ -101165,6 +101269,9 @@ type MarketplaceServiceProvidersCustomersCountParams struct {
 	// Query Filter by name, native name, abbreviation, domain, UUID, registration code or agreement number
 	Query            *string `form:"query,omitempty" json:"query,omitempty"`
 	RegistrationCode *string `form:"registration_code,omitempty" json:"registration_code,omitempty"`
+
+	// ServiceProviderUuid Filter by service provider UUID.
+	ServiceProviderUuid *openapi_types.UUID `form:"service_provider_uuid,omitempty" json:"service_provider_uuid,omitempty"`
 
 	// Slug Slug
 	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
@@ -102379,6 +102486,15 @@ type MarketplaceServiceProvidersUserCustomersListParams struct {
 	CurrentUserHasRole *[]string                               `form:"current_user_has_role,omitempty" json:"current_user_has_role,omitempty"`
 	Field              *[]MarketplaceProviderCustomerFieldEnum `form:"field,omitempty" json:"field,omitempty"`
 
+	// HasResources Filter by customers with resources.
+	HasResources *bool `form:"has_resources,omitempty" json:"has_resources,omitempty"`
+
+	// IsCallManagingOrganization Filter by customers that are call managing organizations.
+	IsCallManagingOrganization *bool `form:"is_call_managing_organization,omitempty" json:"is_call_managing_organization,omitempty"`
+
+	// IsServiceProvider Filter by customers that are service providers.
+	IsServiceProvider *bool `form:"is_service_provider,omitempty" json:"is_service_provider,omitempty"`
+
 	// Name Name
 	Name *string `form:"name,omitempty" json:"name,omitempty"`
 
@@ -102406,6 +102522,9 @@ type MarketplaceServiceProvidersUserCustomersListParams struct {
 	// Query Filter by name, native name, abbreviation, domain, UUID, registration code or agreement number
 	Query            *string `form:"query,omitempty" json:"query,omitempty"`
 	RegistrationCode *string `form:"registration_code,omitempty" json:"registration_code,omitempty"`
+
+	// ServiceProviderUuid Filter by service provider UUID.
+	ServiceProviderUuid *openapi_types.UUID `form:"service_provider_uuid,omitempty" json:"service_provider_uuid,omitempty"`
 
 	// Slug Slug
 	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
@@ -102431,6 +102550,15 @@ type MarketplaceServiceProvidersUserCustomersCountParams struct {
 	// CurrentUserHasRole Multiple values may be separated by commas.
 	CurrentUserHasRole *[]string `form:"current_user_has_role,omitempty" json:"current_user_has_role,omitempty"`
 
+	// HasResources Filter by customers with resources.
+	HasResources *bool `form:"has_resources,omitempty" json:"has_resources,omitempty"`
+
+	// IsCallManagingOrganization Filter by customers that are call managing organizations.
+	IsCallManagingOrganization *bool `form:"is_call_managing_organization,omitempty" json:"is_call_managing_organization,omitempty"`
+
+	// IsServiceProvider Filter by customers that are service providers.
+	IsServiceProvider *bool `form:"is_service_provider,omitempty" json:"is_service_provider,omitempty"`
+
 	// Name Name
 	Name *string `form:"name,omitempty" json:"name,omitempty"`
 
@@ -102458,6 +102586,9 @@ type MarketplaceServiceProvidersUserCustomersCountParams struct {
 	// Query Filter by name, native name, abbreviation, domain, UUID, registration code or agreement number
 	Query            *string `form:"query,omitempty" json:"query,omitempty"`
 	RegistrationCode *string `form:"registration_code,omitempty" json:"registration_code,omitempty"`
+
+	// ServiceProviderUuid Filter by service provider UUID.
+	ServiceProviderUuid *openapi_types.UUID `form:"service_provider_uuid,omitempty" json:"service_provider_uuid,omitempty"`
 
 	// Slug Slug
 	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
@@ -118833,6 +118964,9 @@ type CallRoundsCopyTeamJSONRequestBody = RoundTeamCopyRequest
 
 // CallRoundsDeleteUserJSONRequestBody defines body for CallRoundsDeleteUser for application/json ContentType.
 type CallRoundsDeleteUserJSONRequestBody = UserRoleDeleteRequest
+
+// CallRoundsSetDomainPanelChairJSONRequestBody defines body for CallRoundsSetDomainPanelChair for application/json ContentType.
+type CallRoundsSetDomainPanelChairJSONRequestBody = RoundDomainPanelChairRequest
 
 // CallRoundsSetPanelChairsJSONRequestBody defines body for CallRoundsSetPanelChairs for application/json ContentType.
 type CallRoundsSetPanelChairsJSONRequestBody = RoundPanelChairsRequest
@@ -147399,6 +147533,24 @@ type ClientInterface interface {
 	//
 	// Corresponds with GET /api/call-rounds/{uuid}/sent-emails/ (the `CallRoundsSentEmailsList` operationId).
 	CallRoundsSentEmailsList(ctx context.Context, uuid openapi_types.UUID, params *CallRoundsSentEmailsListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CallRoundsSetDomainPanelChairWithBody Set a domain panel's chair for the round
+	//
+	// On a call whose team is per round: who chairs one of the call's domain panels in this round. The chair is one of the panel's members holding the panel member role on the round -- on a call requiring expert contracts, under one signed for the round. Null empties the seat. A chair replaced loses the evaluator roles held as the panel's chair on the round's proposals.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/call-rounds/{uuid}/set_domain_panel_chair/ (the `CallRoundsSetDomainPanelChair` operationId).
+	CallRoundsSetDomainPanelChairWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CallRoundsSetDomainPanelChair Set a domain panel's chair for the round
+	//
+	// On a call whose team is per round: who chairs one of the call's domain panels in this round. The chair is one of the panel's members holding the panel member role on the round -- on a call requiring expert contracts, under one signed for the round. Null empties the seat. A chair replaced loses the evaluator roles held as the panel's chair on the round's proposals.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/call-rounds/{uuid}/set_domain_panel_chair/ (the `CallRoundsSetDomainPanelChair` operationId).
+	CallRoundsSetDomainPanelChair(ctx context.Context, uuid openapi_types.UUID, body CallRoundsSetDomainPanelChairJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CallRoundsSetPanelChairsWithBody Set the round's panel chair and vice-chair
 	//
@@ -179973,6 +180125,44 @@ func (c *Client) CallRoundsReviewersList(ctx context.Context, uuid openapi_types
 // Corresponds with GET /api/call-rounds/{uuid}/sent-emails/ (the `CallRoundsSentEmailsList` operationId).
 func (c *Client) CallRoundsSentEmailsList(ctx context.Context, uuid openapi_types.UUID, params *CallRoundsSentEmailsListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCallRoundsSentEmailsListRequest(c.Server, uuid, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CallRoundsSetDomainPanelChairWithBody Set a domain panel's chair for the round
+//
+// On a call whose team is per round: who chairs one of the call's domain panels in this round. The chair is one of the panel's members holding the panel member role on the round -- on a call requiring expert contracts, under one signed for the round. Null empties the seat. A chair replaced loses the evaluator roles held as the panel's chair on the round's proposals.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/call-rounds/{uuid}/set_domain_panel_chair/ (the `CallRoundsSetDomainPanelChair` operationId).
+func (c *Client) CallRoundsSetDomainPanelChairWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCallRoundsSetDomainPanelChairRequestWithBody(c.Server, uuid, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CallRoundsSetDomainPanelChair Set a domain panel's chair for the round
+//
+// On a call whose team is per round: who chairs one of the call's domain panels in this round. The chair is one of the panel's members holding the panel member role on the round -- on a call requiring expert contracts, under one signed for the round. Null empties the seat. A chair replaced loses the evaluator roles held as the panel's chair on the round's proposals.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/call-rounds/{uuid}/set_domain_panel_chair/ (the `CallRoundsSetDomainPanelChair` operationId).
+func (c *Client) CallRoundsSetDomainPanelChair(ctx context.Context, uuid openapi_types.UUID, body CallRoundsSetDomainPanelChairJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCallRoundsSetDomainPanelChairRequest(c.Server, uuid, body)
 	if err != nil {
 		return nil, err
 	}
@@ -271407,6 +271597,53 @@ func NewCallRoundsSentEmailsListRequest(server string, uuid openapi_types.UUID, 
 	return req, nil
 }
 
+// NewCallRoundsSetDomainPanelChairRequest calls the generic CallRoundsSetDomainPanelChair builder with application/json body
+func NewCallRoundsSetDomainPanelChairRequest(server string, uuid openapi_types.UUID, body CallRoundsSetDomainPanelChairJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewCallRoundsSetDomainPanelChairRequestWithBody(server, uuid, "application/json", bodyReader)
+}
+
+// NewCallRoundsSetDomainPanelChairRequestWithBody constructs an http.Request for the CallRoundsSetDomainPanelChair method, with any body, and a specified content type
+func NewCallRoundsSetDomainPanelChairRequestWithBody(server string, uuid openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/call-rounds/%s/set_domain_panel_chair/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewCallRoundsSetPanelChairsRequest calls the generic CallRoundsSetPanelChairs builder with application/json body
 func NewCallRoundsSetPanelChairsRequest(server string, uuid openapi_types.UUID, body CallRoundsSetPanelChairsJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
@@ -281302,7 +281539,7 @@ func NewCustomersListRequest(server string, params *CustomersListParams) (*http.
 
 		if params.HasResources != nil {
 
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "has_resources", *params.HasResources, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "has_resources", *params.HasResources, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -281644,7 +281881,7 @@ func NewCustomersCountRequest(server string, params *CustomersCountParams) (*htt
 
 		if params.HasResources != nil {
 
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "has_resources", *params.HasResources, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "has_resources", *params.HasResources, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -282037,7 +282274,7 @@ func NewCustomersCountriesListRequest(server string, params *CustomersCountriesL
 
 		if params.HasResources != nil {
 
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "has_resources", *params.HasResources, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "has_resources", *params.HasResources, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -282379,7 +282616,7 @@ func NewCustomersCountriesCountRequest(server string, params *CustomersCountries
 
 		if params.HasResources != nil {
 
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "has_resources", *params.HasResources, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "has_resources", *params.HasResources, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -284302,7 +284539,7 @@ func NewCustomersHistoryListRequest(server string, uuid openapi_types.UUID, para
 
 		if params.HasResources != nil {
 
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "has_resources", *params.HasResources, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "has_resources", *params.HasResources, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -285245,7 +285482,7 @@ func NewCustomersProvidersListRequest(server string, uuid openapi_types.UUID, pa
 
 		if params.HasResources != nil {
 
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "has_resources", *params.HasResources, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "has_resources", *params.HasResources, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -295465,6 +295702,42 @@ func NewFinancialReportsListRequest(server string, params *FinancialReportsListP
 
 		}
 
+		if params.HasResources != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "has_resources", *params.HasResources, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.IsCallManagingOrganization != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "is_call_managing_organization", *params.IsCallManagingOrganization, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.IsServiceProvider != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "is_service_provider", *params.IsServiceProvider, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.Month != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "month", *params.Month, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
@@ -295600,6 +295873,18 @@ func NewFinancialReportsListRequest(server string, params *FinancialReportsListP
 		if params.RegistrationCode != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "registration_code", *params.RegistrationCode, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ServiceProviderUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "service_provider_uuid", *params.ServiceProviderUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -295783,6 +296068,42 @@ func NewFinancialReportsCountRequest(server string, params *FinancialReportsCoun
 
 		}
 
+		if params.HasResources != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "has_resources", *params.HasResources, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.IsCallManagingOrganization != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "is_call_managing_organization", *params.IsCallManagingOrganization, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.IsServiceProvider != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "is_service_provider", *params.IsServiceProvider, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.Month != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "month", *params.Month, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
@@ -295918,6 +296239,18 @@ func NewFinancialReportsCountRequest(server string, params *FinancialReportsCoun
 		if params.RegistrationCode != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "registration_code", *params.RegistrationCode, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ServiceProviderUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "service_provider_uuid", *params.ServiceProviderUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -381546,6 +381879,42 @@ func NewMarketplaceServiceProvidersCustomersListRequest(server string, servicePr
 
 		}
 
+		if params.HasResources != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "has_resources", *params.HasResources, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.IsCallManagingOrganization != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "is_call_managing_organization", *params.IsCallManagingOrganization, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.IsServiceProvider != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "is_service_provider", *params.IsServiceProvider, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.Name != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "name", *params.Name, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
@@ -381657,6 +382026,18 @@ func NewMarketplaceServiceProvidersCustomersListRequest(server string, servicePr
 		if params.RegistrationCode != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "registration_code", *params.RegistrationCode, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ServiceProviderUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "service_provider_uuid", *params.ServiceProviderUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -381811,6 +382192,42 @@ func NewMarketplaceServiceProvidersCustomersCountRequest(server string, serviceP
 
 		}
 
+		if params.HasResources != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "has_resources", *params.HasResources, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.IsCallManagingOrganization != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "is_call_managing_organization", *params.IsCallManagingOrganization, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.IsServiceProvider != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "is_service_provider", *params.IsServiceProvider, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.Name != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "name", *params.Name, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
@@ -381922,6 +382339,18 @@ func NewMarketplaceServiceProvidersCustomersCountRequest(server string, serviceP
 		if params.RegistrationCode != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "registration_code", *params.RegistrationCode, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ServiceProviderUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "service_provider_uuid", *params.ServiceProviderUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -387501,6 +387930,42 @@ func NewMarketplaceServiceProvidersUserCustomersListRequest(server string, servi
 
 		}
 
+		if params.HasResources != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "has_resources", *params.HasResources, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.IsCallManagingOrganization != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "is_call_managing_organization", *params.IsCallManagingOrganization, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.IsServiceProvider != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "is_service_provider", *params.IsServiceProvider, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.Name != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "name", *params.Name, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
@@ -387612,6 +388077,18 @@ func NewMarketplaceServiceProvidersUserCustomersListRequest(server string, servi
 		if params.RegistrationCode != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "registration_code", *params.RegistrationCode, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ServiceProviderUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "service_provider_uuid", *params.ServiceProviderUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -387774,6 +388251,42 @@ func NewMarketplaceServiceProvidersUserCustomersCountRequest(server string, serv
 
 		}
 
+		if params.HasResources != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "has_resources", *params.HasResources, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.IsCallManagingOrganization != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "is_call_managing_organization", *params.IsCallManagingOrganization, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.IsServiceProvider != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "is_service_provider", *params.IsServiceProvider, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.Name != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "name", *params.Name, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
@@ -387885,6 +388398,18 @@ func NewMarketplaceServiceProvidersUserCustomersCountRequest(server string, serv
 		if params.RegistrationCode != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "registration_code", *params.RegistrationCode, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ServiceProviderUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "service_provider_uuid", *params.ServiceProviderUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -530090,6 +530615,24 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /api/call-rounds/{uuid}/sent-emails/ (the `CallRoundsSentEmailsList` operationId).
 	CallRoundsSentEmailsListWithResponse(ctx context.Context, uuid openapi_types.UUID, params *CallRoundsSentEmailsListParams, reqEditors ...RequestEditorFn) (*CallRoundsSentEmailsListResponse, error)
 
+	// CallRoundsSetDomainPanelChairWithBodyWithResponse Set a domain panel's chair for the round
+	//
+	// On a call whose team is per round: who chairs one of the call's domain panels in this round. The chair is one of the panel's members holding the panel member role on the round -- on a call requiring expert contracts, under one signed for the round. Null empties the seat. A chair replaced loses the evaluator roles held as the panel's chair on the round's proposals.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/call-rounds/{uuid}/set_domain_panel_chair/ (the `CallRoundsSetDomainPanelChair` operationId).
+	CallRoundsSetDomainPanelChairWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CallRoundsSetDomainPanelChairResponse, error)
+
+	// CallRoundsSetDomainPanelChairWithResponse Set a domain panel's chair for the round
+	//
+	// On a call whose team is per round: who chairs one of the call's domain panels in this round. The chair is one of the panel's members holding the panel member role on the round -- on a call requiring expert contracts, under one signed for the round. Null empties the seat. A chair replaced loses the evaluator roles held as the panel's chair on the round's proposals.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/call-rounds/{uuid}/set_domain_panel_chair/ (the `CallRoundsSetDomainPanelChair` operationId).
+	CallRoundsSetDomainPanelChairWithResponse(ctx context.Context, uuid openapi_types.UUID, body CallRoundsSetDomainPanelChairJSONRequestBody, reqEditors ...RequestEditorFn) (*CallRoundsSetDomainPanelChairResponse, error)
+
 	// CallRoundsSetPanelChairsWithBodyWithResponse Set the round's panel chair and vice-chair
 	//
 	// On a call whose team is per round: who of the round's panel members chairs its panel, and who deputises. A field left out keeps its seat; null empties it.
@@ -574006,6 +574549,47 @@ func (r CallRoundsSentEmailsListResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r CallRoundsSentEmailsListResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type CallRoundsSetDomainPanelChairResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *CallPanel
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r CallRoundsSetDomainPanelChairResponse) GetJSON200() *CallPanel {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r CallRoundsSetDomainPanelChairResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r CallRoundsSetDomainPanelChairResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CallRoundsSetDomainPanelChairResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CallRoundsSetDomainPanelChairResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -709307,6 +709891,36 @@ func (c *ClientWithResponses) CallRoundsSentEmailsListWithResponse(ctx context.C
 	return ParseCallRoundsSentEmailsListResponse(rsp)
 }
 
+// CallRoundsSetDomainPanelChairWithBodyWithResponse Set a domain panel's chair for the round
+//
+// On a call whose team is per round: who chairs one of the call's domain panels in this round. The chair is one of the panel's members holding the panel member role on the round -- on a call requiring expert contracts, under one signed for the round. Null empties the seat. A chair replaced loses the evaluator roles held as the panel's chair on the round's proposals.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/call-rounds/{uuid}/set_domain_panel_chair/ (the `CallRoundsSetDomainPanelChair` operationId).
+func (c *ClientWithResponses) CallRoundsSetDomainPanelChairWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CallRoundsSetDomainPanelChairResponse, error) {
+	rsp, err := c.CallRoundsSetDomainPanelChairWithBody(ctx, uuid, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCallRoundsSetDomainPanelChairResponse(rsp)
+}
+
+// CallRoundsSetDomainPanelChairWithResponse Set a domain panel's chair for the round
+//
+// On a call whose team is per round: who chairs one of the call's domain panels in this round. The chair is one of the panel's members holding the panel member role on the round -- on a call requiring expert contracts, under one signed for the round. Null empties the seat. A chair replaced loses the evaluator roles held as the panel's chair on the round's proposals.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/call-rounds/{uuid}/set_domain_panel_chair/ (the `CallRoundsSetDomainPanelChair` operationId).
+func (c *ClientWithResponses) CallRoundsSetDomainPanelChairWithResponse(ctx context.Context, uuid openapi_types.UUID, body CallRoundsSetDomainPanelChairJSONRequestBody, reqEditors ...RequestEditorFn) (*CallRoundsSetDomainPanelChairResponse, error) {
+	rsp, err := c.CallRoundsSetDomainPanelChair(ctx, uuid, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCallRoundsSetDomainPanelChairResponse(rsp)
+}
+
 // CallRoundsSetPanelChairsWithBodyWithResponse Set the round's panel chair and vice-chair
 //
 // On a call whose team is per round: who of the round's panel members chairs its panel, and who deputises. A field left out keeps its seat; null empties it.
@@ -774851,6 +775465,32 @@ func ParseCallRoundsSentEmailsListResponse(rsp *http.Response) (*CallRoundsSentE
 			headers.XResultCount = &value
 		}
 		response.Headers200 = &headers
+	}
+
+	return response, nil
+}
+
+// ParseCallRoundsSetDomainPanelChairResponse parses an HTTP response from a CallRoundsSetDomainPanelChairWithResponse call
+func ParseCallRoundsSetDomainPanelChairResponse(rsp *http.Response) (*CallRoundsSetDomainPanelChairResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CallRoundsSetDomainPanelChairResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest CallPanel
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
 	}
 
 	return response, nil
