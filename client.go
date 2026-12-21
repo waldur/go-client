@@ -931,6 +931,24 @@ func (e AnonymousChatInteractionOEnum) Valid() bool {
 	}
 }
 
+// Defines values for ApplicantResponseEnum.
+const (
+	ApplicantResponseEnumAccepted ApplicantResponseEnum = "accepted"
+	ApplicantResponseEnumDeclined ApplicantResponseEnum = "declined"
+)
+
+// Valid indicates whether the value is a known member of the ApplicantResponseEnum enum.
+func (e ApplicantResponseEnum) Valid() bool {
+	switch e {
+	case ApplicantResponseEnumAccepted:
+		return true
+	case ApplicantResponseEnumDeclined:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for ApplicantVisibilityTimingEnum.
 const (
 	AtResultsPublication ApplicantVisibilityTimingEnum = "at_results_publication"
@@ -4489,6 +4507,30 @@ func (e ContentTypeInputEnum) Valid() bool {
 	case ContentTypeInputEnumResource:
 		return true
 	case ContentTypeInputEnumResourceProject:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ContractStateEnum.
+const (
+	ContractStateEnumNone        ContractStateEnum = "none"
+	ContractStateEnumNotRequired ContractStateEnum = "not_required"
+	ContractStateEnumSent        ContractStateEnum = "sent"
+	ContractStateEnumSigned      ContractStateEnum = "signed"
+)
+
+// Valid indicates whether the value is a known member of the ContractStateEnum enum.
+func (e ContractStateEnum) Valid() bool {
+	switch e {
+	case ContractStateEnumNone:
+		return true
+	case ContractStateEnumNotRequired:
+		return true
+	case ContractStateEnumSent:
+		return true
+	case ContractStateEnumSigned:
 		return true
 	default:
 		return false
@@ -26686,6 +26728,24 @@ func (e ReportKeyEnum) Valid() bool {
 	}
 }
 
+// Defines values for ReportStateEnum.
+const (
+	ReportStateEnumDue       ReportStateEnum = "due"
+	ReportStateEnumSubmitted ReportStateEnum = "submitted"
+)
+
+// Valid indicates whether the value is a known member of the ReportStateEnum enum.
+func (e ReportStateEnum) Valid() bool {
+	switch e {
+	case ReportStateEnumDue:
+		return true
+	case ReportStateEnumSubmitted:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for RequestTypes.
 const (
 	RequestTypesCreate    RequestTypes = "Create"
@@ -35247,6 +35307,9 @@ type AnswerSubmitResponse struct {
 	Detail     string              `json:"detail"`
 }
 
+// ApplicantResponseEnum defines model for ApplicantResponseEnum.
+type ApplicantResponseEnum string
+
 // ApplicantVisibilityTimingEnum defines model for ApplicantVisibilityTimingEnum.
 type ApplicantVisibilityTimingEnum string
 
@@ -36707,13 +36770,15 @@ type AwardedProposal struct {
 
 // AwardedResource defines model for AwardedResource.
 type AwardedResource struct {
-	Attributes    *map[string]interface{} `json:"attributes,omitempty"`
-	Created       *time.Time              `json:"created,omitempty"`
-	CreatedBy     *openapi_types.UUID     `json:"created_by,omitempty"`
-	CreatedByName *string                 `json:"created_by_name,omitempty"`
-	Description   *string                 `json:"description,omitempty"`
-	Limits        *map[string]float64     `json:"limits,omitempty"`
-	Modified      *time.Time              `json:"modified,omitempty"`
+	// ApplicantResponse The applicant's answer to the item in the award response, when it is on an offering they may decline. Empty when nobody was asked. A declined item is not provisioned.
+	ApplicantResponse *ApplicantResponseEnum  `json:"applicant_response,omitempty"`
+	Attributes        *map[string]interface{} `json:"attributes,omitempty"`
+	Created           *time.Time              `json:"created,omitempty"`
+	CreatedBy         *openapi_types.UUID     `json:"created_by,omitempty"`
+	CreatedByName     *string                 `json:"created_by_name,omitempty"`
+	Description       *string                 `json:"description,omitempty"`
+	Limits            *map[string]float64     `json:"limits,omitempty"`
+	Modified          *time.Time              `json:"modified,omitempty"`
 
 	// ModifiedByName Who last changed the item; null if nobody did since it was made.
 	ModifiedByName *string `json:"modified_by_name,omitempty"`
@@ -37817,6 +37882,9 @@ type COIDisclosureForm struct {
 
 	// ValidUntil Typically 1 year from certification
 	ValidUntil openapi_types.Date `json:"valid_until"`
+
+	// WithdrawnAt When the expert withdrew the disclosure. A withdrawn disclosure is kept on record but no longer current.
+	WithdrawnAt *time.Time `json:"withdrawn_at,omitempty"`
 }
 
 // COIDisclosureFormOEnum defines model for COIDisclosureFormOEnum.
@@ -41077,6 +41145,9 @@ type CompleteWorkflowStepRequest struct {
 	// BudgetOverrideReason Why the budget is overridden; recorded on the proposal's log.
 	BudgetOverrideReason *string `json:"budget_override_reason,omitempty"`
 
+	// DeclinedAwardedResources Award response only, in accepting the award: the awarded items the applicant declines. Each must be on a call offering that applicants may decline (optional_to_accept); every other such item is accepted. A declined item is not provisioned.
+	DeclinedAwardedResources *[]openapi_types.UUID `json:"declined_awarded_resources,omitempty"`
+
 	// InternalNotes Internal notes captured by the call-management team. Stored on the step instance and never returned to applicants.
 	InternalNotes *string `json:"internal_notes,omitempty"`
 
@@ -43735,6 +43806,9 @@ type ContainerResource struct {
 
 // ContentTypeInputEnum defines model for ContentTypeInputEnum.
 type ContentTypeInputEnum string
+
+// ContractStateEnum defines model for ContractStateEnum.
+type ContractStateEnum string
 
 // ContributionDelegationCandidate defines model for ContributionDelegationCandidate.
 type ContributionDelegationCandidate struct {
@@ -56244,10 +56318,13 @@ type NestedRequestedOffering struct {
 	OfferingName             *string                 `json:"offering_name,omitempty"`
 	OfferingType             *string                 `json:"offering_type,omitempty"`
 	OfferingUuid             *openapi_types.UUID     `json:"offering_uuid,omitempty"`
-	Options                  *OfferingOptions        `json:"options,omitempty"`
-	Plan                     *string                 `json:"plan,omitempty"`
-	PlanDetails              *BasePublicPlan         `json:"plan_details,omitempty"`
-	ProviderName             *string                 `json:"provider_name,omitempty"`
+
+	// OptionalToAccept Whether an applicant may decline what is awarded on this offering while accepting the rest of the award, in the award response. A declined item is not provisioned.
+	OptionalToAccept *bool            `json:"optional_to_accept,omitempty"`
+	Options          *OfferingOptions `json:"options,omitempty"`
+	Plan             *string          `json:"plan,omitempty"`
+	PlanDetails      *BasePublicPlan  `json:"plan_details,omitempty"`
+	ProviderName     *string          `json:"provider_name,omitempty"`
 
 	// RequestChecklist The form asked on each resource request for this offering; null when the offering asks no questions of a request.
 	RequestChecklist     *openapi_types.UUID `json:"request_checklist,omitempty"`
@@ -62875,8 +62952,8 @@ type OrcidCallbackRequest struct {
 	// Code Authorization code from ORCID OAuth callback
 	Code string `json:"code"`
 
-	// State State token for CSRF protection
-	State *string `json:"state,omitempty"`
+	// State The state that connect-orcid put into the authorization URL; it binds the code to the caller and the profile.
+	State string `json:"state"`
 }
 
 // OrcidDisconnectResponse defines model for OrcidDisconnectResponse.
@@ -63541,17 +63618,20 @@ type PanelAssignmentSummaryConflict struct {
 type PanelAssignmentSummaryExpert struct {
 	Availability            *PanelAssignmentSummaryExpert_Availability `json:"availability"`
 	AvailabilitySetByOffice bool                                       `json:"availability_set_by_office"`
-	FullName                string                                     `json:"full_name"`
-	Holdings                []PanelAssignmentSummaryHolding            `json:"holdings"`
-	IsChair                 bool                                       `json:"is_chair"`
-	PanelName               string                                     `json:"panel_name"`
-	PanelUuid               openapi_types.UUID                         `json:"panel_uuid"`
-	RoundCount              int                                        `json:"round_count"`
-	RoundLeadCount          int                                        `json:"round_lead_count"`
-	RoundSecondCount        int                                        `json:"round_second_count"`
-	UserUuid                openapi_types.UUID                         `json:"user_uuid"`
-	WorkloadLimit           *int                                       `json:"workload_limit"`
-	WorkloadWarning         bool                                       `json:"workload_warning"`
+
+	// ContractState The expert's contract for the round, a contract for the whole call included: not_required on a call that requires none, else none, sent (recorded, not signed) or signed.
+	ContractState    ContractStateEnum               `json:"contract_state"`
+	FullName         string                          `json:"full_name"`
+	Holdings         []PanelAssignmentSummaryHolding `json:"holdings"`
+	IsChair          bool                            `json:"is_chair"`
+	PanelName        string                          `json:"panel_name"`
+	PanelUuid        openapi_types.UUID              `json:"panel_uuid"`
+	RoundCount       int                             `json:"round_count"`
+	RoundLeadCount   int                             `json:"round_lead_count"`
+	RoundSecondCount int                             `json:"round_second_count"`
+	UserUuid         openapi_types.UUID              `json:"user_uuid"`
+	WorkloadLimit    *int                            `json:"workload_limit"`
+	WorkloadWarning  bool                            `json:"workload_warning"`
 }
 
 // PanelAssignmentSummaryExpert_Availability defines model for PanelAssignmentSummaryExpert.Availability.
@@ -63585,12 +63665,23 @@ type PanelAssignmentSummaryHolding struct {
 	ProposalName  string                                      `json:"proposal_name"`
 	ProposalSlug  string                                      `json:"proposal_slug"`
 	ProposalUuid  openapi_types.UUID                          `json:"proposal_uuid"`
-	RoleName      string                                      `json:"role_name"`
-	RoleUuid      openapi_types.UUID                          `json:"role_uuid"`
+
+	// ReportDueAt When the report is due: the open contribution's due date, else its step's deadline. Null unless the report is due.
+	ReportDueAt *time.Time `json:"report_due_at"`
+
+	// ReportState The holder's report on the proposal, through this role since it was given to them: due while a contribution of theirs is open, submitted once one is in and none is open. Null before a step of the role starts, and for a holder with no contribution of their own on it (a second, on a step for the lead alone).
+	ReportState *PanelAssignmentSummaryHolding_ReportState `json:"report_state"`
+	RoleName    string                                     `json:"role_name"`
+	RoleUuid    openapi_types.UUID                         `json:"role_uuid"`
 }
 
 // PanelAssignmentSummaryHolding_ApprovalState defines model for PanelAssignmentSummaryHolding.ApprovalState.
 type PanelAssignmentSummaryHolding_ApprovalState struct {
+	union json.RawMessage
+}
+
+// PanelAssignmentSummaryHolding_ReportState The holder's report on the proposal, through this role since it was given to them: due while a contribution of theirs is open, submitted once one is in and none is open. Null before a step of the role starts, and for a holder with no contribution of their own on it (a second, on a step for the lead alone).
+type PanelAssignmentSummaryHolding_ReportState struct {
 	union json.RawMessage
 }
 
@@ -67032,7 +67123,10 @@ type PatchedRequestTypeAdminRequest struct {
 type PatchedRequestedOfferingRequest struct {
 	Attributes  *map[string]interface{} `json:"attributes,omitempty"`
 	Description *string                 `json:"description,omitempty"`
-	Plan        *string                 `json:"plan,omitempty"`
+
+	// OptionalToAccept Whether an applicant may decline what is awarded on this offering while accepting the rest of the award, in the award response. A declined item is not provisioned.
+	OptionalToAccept *bool   `json:"optional_to_accept,omitempty"`
+	Plan             *string `json:"plan,omitempty"`
 
 	// RequestChecklist The form asked on each resource request for this offering, a resource_request checklist; null asks nothing. Set or changed only while no proposal has a request on the offering.
 	RequestChecklist *openapi_types.UUID `json:"request_checklist,omitempty"`
@@ -70461,10 +70555,13 @@ type ProposalRoleCandidate struct {
 	ConflictType *ProposalRoleCandidate_ConflictType `json:"conflict_type"`
 
 	// Email Shown to staff and those overseeing the call only.
-	Email    *string `json:"email"`
-	FullName string  `json:"full_name"`
+	Email *string `json:"email"`
 
-	// HasRecordedConflict A conflict of interest is recorded for the user and the proposal; they cannot be assigned. Shown to staff and those overseeing the call only, null for anyone else.
+	// ExpertiseMatch How well the user's reviewer profile (expertise keywords, recent publications, biography) matches the proposal, from 0 to 1, by the call's matching configuration. Comparable between the candidates of one list only. Null without a reviewer profile, for a profile out of good standing, while reviewer profiles are turned off, and for a role any user may hold.
+	ExpertiseMatch *float64 `json:"expertise_match"`
+	FullName       string   `json:"full_name"`
+
+	// HasRecordedConflict A conflict of interest is recorded for the user and the proposal, not dismissed or waived; they cannot be assigned. Shown to whoever may assign the role -- a panel's chair included, without the conflict's type or evidence. For a role any user may hold, null for anyone but staff and those overseeing the call. Recorded conflicts only: detection runs again when the user is assigned.
 	HasRecordedConflict *bool `json:"has_recorded_conflict"`
 
 	// HasReviewerProfile Without a reviewer profile no conflict can be on record: the user is checked by their own declaration only.
@@ -71982,9 +72079,12 @@ type ProviderRequestedOffering struct {
 	OfferingName          *string             `json:"offering_name,omitempty"`
 	OfferingType          *string             `json:"offering_type,omitempty"`
 	OfferingUuid          *openapi_types.UUID `json:"offering_uuid,omitempty"`
-	Options               *OfferingOptions    `json:"options,omitempty"`
-	Plan                  *string             `json:"plan,omitempty"`
-	PlanDetails           *BasePublicPlan     `json:"plan_details,omitempty"`
+
+	// OptionalToAccept Whether an applicant may decline what is awarded on this offering while accepting the rest of the award, in the award response. A declined item is not provisioned.
+	OptionalToAccept *bool            `json:"optional_to_accept,omitempty"`
+	Options          *OfferingOptions `json:"options,omitempty"`
+	Plan             *string          `json:"plan,omitempty"`
+	PlanDetails      *BasePublicPlan  `json:"plan_details,omitempty"`
 
 	// Pools How much of each component the call awards, overall or per round.
 	Pools *[]CallPoolSummary `json:"pools,omitempty"`
@@ -75379,6 +75479,9 @@ type ReportSectionRequest struct {
 	Header string `json:"header"`
 }
 
+// ReportStateEnum defines model for ReportStateEnum.
+type ReportStateEnum string
+
 // RequestChangesRequest defines model for RequestChangesRequest.
 type RequestChangesRequest struct {
 	// DueAt When the changes are due. Past it, the request lapses and the step returns to its actor; nothing is decided for them.
@@ -75503,10 +75606,13 @@ type RequestedOffering struct {
 	OfferingName   *string                  `json:"offering_name,omitempty"`
 	OfferingType   *string                  `json:"offering_type,omitempty"`
 	OfferingUuid   *openapi_types.UUID      `json:"offering_uuid,omitempty"`
-	Options        *OfferingOptions         `json:"options,omitempty"`
-	Plan           *string                  `json:"plan,omitempty"`
-	PlanDetails    *BasePublicPlan          `json:"plan_details,omitempty"`
-	ProviderName   *string                  `json:"provider_name,omitempty"`
+
+	// OptionalToAccept Whether an applicant may decline what is awarded on this offering while accepting the rest of the award, in the award response. A declined item is not provisioned.
+	OptionalToAccept *bool            `json:"optional_to_accept,omitempty"`
+	Options          *OfferingOptions `json:"options,omitempty"`
+	Plan             *string          `json:"plan,omitempty"`
+	PlanDetails      *BasePublicPlan  `json:"plan_details,omitempty"`
+	ProviderName     *string          `json:"provider_name,omitempty"`
 
 	// RequestChecklist The form asked on each resource request for this offering, a resource_request checklist; null asks nothing. Set or changed only while no proposal has a request on the offering.
 	RequestChecklist     *openapi_types.UUID `json:"request_checklist,omitempty"`
@@ -75528,12 +75634,21 @@ type RequestedOffering struct {
 	Uuid        *openapi_types.UUID      `json:"uuid,omitempty"`
 }
 
+// RequestedOfferingOptionalToAcceptRequest defines model for RequestedOfferingOptionalToAcceptRequest.
+type RequestedOfferingOptionalToAcceptRequest struct {
+	// OptionalToAccept Whether an applicant may decline what is awarded on this offering while accepting the rest of the award, in the award response. A declined item is not provisioned.
+	OptionalToAccept bool `json:"optional_to_accept"`
+}
+
 // RequestedOfferingRequest defines model for RequestedOfferingRequest.
 type RequestedOfferingRequest struct {
 	Attributes  *map[string]interface{} `json:"attributes,omitempty"`
 	Description *string                 `json:"description,omitempty"`
 	Offering    string                  `json:"offering"`
-	Plan        *string                 `json:"plan,omitempty"`
+
+	// OptionalToAccept Whether an applicant may decline what is awarded on this offering while accepting the rest of the award, in the award response. A declined item is not provisioned.
+	OptionalToAccept *bool   `json:"optional_to_accept,omitempty"`
+	Plan             *string `json:"plan,omitempty"`
 
 	// RequestChecklist The form asked on each resource request for this offering, a resource_request checklist; null asks nothing. Set or changed only while no proposal has a request on the offering.
 	RequestChecklist *openapi_types.UUID `json:"request_checklist,omitempty"`
@@ -121794,6 +121909,9 @@ type ProposalProtectedCallsOfferingsPartialUpdateJSONRequestBody = PatchedReques
 // ProposalProtectedCallsOfferingsUpdateJSONRequestBody defines body for ProposalProtectedCallsOfferingsUpdate for application/json ContentType.
 type ProposalProtectedCallsOfferingsUpdateJSONRequestBody = RequestedOfferingRequest
 
+// ProposalProtectedCallsOfferingOptionalToAcceptJSONRequestBody defines body for ProposalProtectedCallsOfferingOptionalToAccept for application/json ContentType.
+type ProposalProtectedCallsOfferingOptionalToAcceptJSONRequestBody = RequestedOfferingOptionalToAcceptRequest
+
 // ProposalProtectedCallsOfferingRequestChecklistJSONRequestBody defines body for ProposalProtectedCallsOfferingRequestChecklist for application/json ContentType.
 type ProposalProtectedCallsOfferingRequestChecklistJSONRequestBody = RequestChecklistRequest
 
@@ -136979,6 +137097,68 @@ func (t *PanelAssignmentSummaryHolding_ApprovalState) UnmarshalJSON(b []byte) er
 	return err
 }
 
+// AsReportStateEnum returns the union data inside the PanelAssignmentSummaryHolding_ReportState as a ReportStateEnum
+func (t PanelAssignmentSummaryHolding_ReportState) AsReportStateEnum() (ReportStateEnum, error) {
+	var body ReportStateEnum
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromReportStateEnum overwrites any union data inside the PanelAssignmentSummaryHolding_ReportState as the provided ReportStateEnum
+func (t *PanelAssignmentSummaryHolding_ReportState) FromReportStateEnum(v ReportStateEnum) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeReportStateEnum performs a merge with any union data inside the PanelAssignmentSummaryHolding_ReportState, using the provided ReportStateEnum
+func (t *PanelAssignmentSummaryHolding_ReportState) MergeReportStateEnum(v ReportStateEnum) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsNullEnum returns the union data inside the PanelAssignmentSummaryHolding_ReportState as a NullEnum
+func (t PanelAssignmentSummaryHolding_ReportState) AsNullEnum() (NullEnum, error) {
+	var body NullEnum
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromNullEnum overwrites any union data inside the PanelAssignmentSummaryHolding_ReportState as the provided NullEnum
+func (t *PanelAssignmentSummaryHolding_ReportState) FromNullEnum(v NullEnum) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeNullEnum performs a merge with any union data inside the PanelAssignmentSummaryHolding_ReportState, using the provided NullEnum
+func (t *PanelAssignmentSummaryHolding_ReportState) MergeNullEnum(v NullEnum) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PanelAssignmentSummaryHolding_ReportState) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PanelAssignmentSummaryHolding_ReportState) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
 // AsAttachmentEnum returns the union data inside the PasskeyCredential_Attachment as a AttachmentEnum
 func (t PasskeyCredential_Attachment) AsAttachmentEnum() (AttachmentEnum, error) {
 	var body AttachmentEnum
@@ -148225,6 +148405,11 @@ type ClientInterface interface {
 
 	// CoiDisclosuresRetrieve performs a GET /api/coi-disclosures/{uuid}/ (the `CoiDisclosuresRetrieve` operationId) request.
 	CoiDisclosuresRetrieve(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CoiDisclosuresWithdraw performs a POST /api/coi-disclosures/{uuid}/withdraw/ (the `CoiDisclosuresWithdraw` operationId) request.
+	//
+	// Withdraw a disclosure the caller filed. It stays on record, with is_current false and withdrawn_at set, so it no longer counts as a current disclosure for the call. Recorded conflicts of interest and assignments are not affected.
+	CoiDisclosuresWithdraw(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ComponentUserUsageLimitsList List component usage limits for users
 	//
@@ -168003,7 +168188,7 @@ type ClientInterface interface {
 
 	// ProposalProposalsRoleAssignmentCandidatesList performs a GET /api/proposal-proposals/{uuid}/role_assignment_candidates/ (the `ProposalProposalsRoleAssignmentCandidatesList` operationId) request.
 	//
-	// Users who may hold the role on the proposal by its eligibility, at most 50 (10 for a role any user may hold), with whether they can be assigned: a conflict of interest on record or another evaluator role on the proposal rules them out, and to staff and those overseeing the call the conflict's type and evidence come with it (conflict_type, conflict_reason). On a call asking for available experts, a role held through the panel's members lists only the members available for the proposal's round. Each candidate comes with their availability for the round and how many proposals of the round they hold the role on, lead and second apart, against the call's workload limit. The applicant team is left out. Email, and whether a conflict is on record, are shown to staff and those overseeing the call only -- email for a role any user may hold to staff only; anyone else finds a user by email only by their whole address. For whoever may assign the role.
+	// Users who may hold the role on the proposal by its eligibility, at most 50 (10 for a role any user may hold), with whether they can be assigned: a conflict of interest on record or another evaluator role on the proposal rules them out, and to staff and those overseeing the call the conflict's type and evidence come with it (conflict_type, conflict_reason). On a call asking for available experts, a role held through the panel's members lists only the members available for the proposal's round. Each candidate comes with their availability for the round and how many proposals of the round they hold the role on, lead and second apart, against the call's workload limit. Listed best expertise match first (expertise_match, from the candidate's reviewer profile and the proposal), by name among equals, those without a reviewer profile last; a role any user may hold lists by name, unscored. The applicant team is left out. Email is shown to staff and those overseeing the call only -- for a role any user may hold to staff only; anyone else finds a user by email only by their whole address. Whether a conflict is on record is shown to whoever may assign the role, except for a role any user may hold, where it is for staff and those overseeing the call only. For whoever may assign the role.
 	ProposalProposalsRoleAssignmentCandidatesList(ctx context.Context, uuid openapi_types.UUID, params *ProposalProposalsRoleAssignmentCandidatesListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ProposalProposalsRoleAssignmentsList performs a GET /api/proposal-proposals/{uuid}/role_assignments/ (the `ProposalProposalsRoleAssignmentsList` operationId) request.
@@ -168890,6 +169075,18 @@ type ClientInterface interface {
 	// ProposalProtectedCallsOfferingsUpdate performs a PUT /api/proposal-protected-calls/{uuid}/offerings/{obj_uuid}/ (the `ProposalProtectedCallsOfferingsUpdate` operationId) request.
 	// Takes a body of the `application/json` content type.
 	ProposalProtectedCallsOfferingsUpdate(ctx context.Context, uuid string, objUuid string, body ProposalProtectedCallsOfferingsUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ProposalProtectedCallsOfferingOptionalToAcceptWithBody performs a POST /api/proposal-protected-calls/{uuid}/offerings/{obj_uuid}/optional_to_accept/ (the `ProposalProtectedCallsOfferingOptionalToAccept` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Choose whether applicants may decline what is awarded on a call offering while accepting the rest of their award, in any state of the offering. Read when an applicant answers the award.
+	ProposalProtectedCallsOfferingOptionalToAcceptWithBody(ctx context.Context, uuid string, objUuid string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ProposalProtectedCallsOfferingOptionalToAccept performs a POST /api/proposal-protected-calls/{uuid}/offerings/{obj_uuid}/optional_to_accept/ (the `ProposalProtectedCallsOfferingOptionalToAccept` operationId) request.
+	// Takes a body of the `application/json` content type.
+	//
+	// Choose whether applicants may decline what is awarded on a call offering while accepting the rest of their award, in any state of the offering. Read when an applicant answers the award.
+	ProposalProtectedCallsOfferingOptionalToAccept(ctx context.Context, uuid string, objUuid string, body ProposalProtectedCallsOfferingOptionalToAcceptJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ProposalProtectedCallsOfferingRequestChecklistWithBody performs a POST /api/proposal-protected-calls/{uuid}/offerings/{obj_uuid}/request_checklist/ (the `ProposalProtectedCallsOfferingRequestChecklist` operationId) request,
 	// with any type of body and a specified content type.
@@ -182125,6 +182322,21 @@ func (c *Client) CoiDisclosuresCreate(ctx context.Context, body CoiDisclosuresCr
 // CoiDisclosuresRetrieve performs a GET /api/coi-disclosures/{uuid}/ (the `CoiDisclosuresRetrieve` operationId) request.
 func (c *Client) CoiDisclosuresRetrieve(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCoiDisclosuresRetrieveRequest(c.Server, uuid)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CoiDisclosuresWithdraw performs a POST /api/coi-disclosures/{uuid}/withdraw/ (the `CoiDisclosuresWithdraw` operationId) request.
+//
+// Withdraw a disclosure the caller filed. It stays on record, with is_current false and withdrawn_at set, so it no longer counts as a current disclosure for the call. Recorded conflicts of interest and assignments are not affected.
+func (c *Client) CoiDisclosuresWithdraw(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCoiDisclosuresWithdrawRequest(c.Server, uuid)
 	if err != nil {
 		return nil, err
 	}
@@ -232395,7 +232607,7 @@ func (c *Client) ProposalProposalsRevokeRoleAssignment(ctx context.Context, uuid
 
 // ProposalProposalsRoleAssignmentCandidatesList performs a GET /api/proposal-proposals/{uuid}/role_assignment_candidates/ (the `ProposalProposalsRoleAssignmentCandidatesList` operationId) request.
 //
-// Users who may hold the role on the proposal by its eligibility, at most 50 (10 for a role any user may hold), with whether they can be assigned: a conflict of interest on record or another evaluator role on the proposal rules them out, and to staff and those overseeing the call the conflict's type and evidence come with it (conflict_type, conflict_reason). On a call asking for available experts, a role held through the panel's members lists only the members available for the proposal's round. Each candidate comes with their availability for the round and how many proposals of the round they hold the role on, lead and second apart, against the call's workload limit. The applicant team is left out. Email, and whether a conflict is on record, are shown to staff and those overseeing the call only -- email for a role any user may hold to staff only; anyone else finds a user by email only by their whole address. For whoever may assign the role.
+// Users who may hold the role on the proposal by its eligibility, at most 50 (10 for a role any user may hold), with whether they can be assigned: a conflict of interest on record or another evaluator role on the proposal rules them out, and to staff and those overseeing the call the conflict's type and evidence come with it (conflict_type, conflict_reason). On a call asking for available experts, a role held through the panel's members lists only the members available for the proposal's round. Each candidate comes with their availability for the round and how many proposals of the round they hold the role on, lead and second apart, against the call's workload limit. Listed best expertise match first (expertise_match, from the candidate's reviewer profile and the proposal), by name among equals, those without a reviewer profile last; a role any user may hold lists by name, unscored. The applicant team is left out. Email is shown to staff and those overseeing the call only -- for a role any user may hold to staff only; anyone else finds a user by email only by their whole address. Whether a conflict is on record is shown to whoever may assign the role, except for a role any user may hold, where it is for staff and those overseeing the call only. For whoever may assign the role.
 func (c *Client) ProposalProposalsRoleAssignmentCandidatesList(ctx context.Context, uuid openapi_types.UUID, params *ProposalProposalsRoleAssignmentCandidatesListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewProposalProposalsRoleAssignmentCandidatesListRequest(c.Server, uuid, params)
 	if err != nil {
@@ -234843,6 +235055,38 @@ func (c *Client) ProposalProtectedCallsOfferingsUpdateWithBody(ctx context.Conte
 // Takes a body of the `application/json` content type.
 func (c *Client) ProposalProtectedCallsOfferingsUpdate(ctx context.Context, uuid string, objUuid string, body ProposalProtectedCallsOfferingsUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewProposalProtectedCallsOfferingsUpdateRequest(c.Server, uuid, objUuid, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ProposalProtectedCallsOfferingOptionalToAcceptWithBody performs a POST /api/proposal-protected-calls/{uuid}/offerings/{obj_uuid}/optional_to_accept/ (the `ProposalProtectedCallsOfferingOptionalToAccept` operationId) request,
+// with any type of body and a specified content type.
+//
+// Choose whether applicants may decline what is awarded on a call offering while accepting the rest of their award, in any state of the offering. Read when an applicant answers the award.
+func (c *Client) ProposalProtectedCallsOfferingOptionalToAcceptWithBody(ctx context.Context, uuid string, objUuid string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewProposalProtectedCallsOfferingOptionalToAcceptRequestWithBody(c.Server, uuid, objUuid, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ProposalProtectedCallsOfferingOptionalToAccept performs a POST /api/proposal-protected-calls/{uuid}/offerings/{obj_uuid}/optional_to_accept/ (the `ProposalProtectedCallsOfferingOptionalToAccept` operationId) request.
+// Takes a body of the `application/json` content type.
+//
+// Choose whether applicants may decline what is awarded on a call offering while accepting the rest of their award, in any state of the offering. Read when an applicant answers the award.
+func (c *Client) ProposalProtectedCallsOfferingOptionalToAccept(ctx context.Context, uuid string, objUuid string, body ProposalProtectedCallsOfferingOptionalToAcceptJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewProposalProtectedCallsOfferingOptionalToAcceptRequest(c.Server, uuid, objUuid, body)
 	if err != nil {
 		return nil, err
 	}
@@ -277601,6 +277845,40 @@ func NewCoiDisclosuresRetrieveRequest(server string, uuid openapi_types.UUID) (*
 	}
 
 	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewCoiDisclosuresWithdrawRequest constructs an http.Request for the CoiDisclosuresWithdraw method
+func NewCoiDisclosuresWithdrawRequest(server string, uuid openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/coi-disclosures/%s/withdraw/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
 	if err != nil {
 		return nil, err
 	}
@@ -473231,6 +473509,60 @@ func NewProposalProtectedCallsOfferingsUpdateRequestWithBody(server string, uuid
 	return req, nil
 }
 
+// NewProposalProtectedCallsOfferingOptionalToAcceptRequest calls the generic ProposalProtectedCallsOfferingOptionalToAccept builder with application/json body
+func NewProposalProtectedCallsOfferingOptionalToAcceptRequest(server string, uuid string, objUuid string, body ProposalProtectedCallsOfferingOptionalToAcceptJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewProposalProtectedCallsOfferingOptionalToAcceptRequestWithBody(server, uuid, objUuid, "application/json", bodyReader)
+}
+
+// NewProposalProtectedCallsOfferingOptionalToAcceptRequestWithBody constructs an http.Request for the ProposalProtectedCallsOfferingOptionalToAccept method, with any body, and a specified content type
+func NewProposalProtectedCallsOfferingOptionalToAcceptRequestWithBody(server string, uuid string, objUuid string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "obj_uuid", objUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/proposal-protected-calls/%s/offerings/%s/optional_to_accept/", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewProposalProtectedCallsOfferingRequestChecklistRequest calls the generic ProposalProtectedCallsOfferingRequestChecklist builder with application/json body
 func NewProposalProtectedCallsOfferingRequestChecklistRequest(server string, uuid string, objUuid string, body ProposalProtectedCallsOfferingRequestChecklistJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
@@ -531483,6 +531815,13 @@ type ClientWithResponsesInterface interface {
 	// Returns a wrapper object for the known response body format(s).
 	CoiDisclosuresRetrieveWithResponse(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*CoiDisclosuresRetrieveResponse, error)
 
+	// CoiDisclosuresWithdrawWithResponse performs a POST /api/coi-disclosures/{uuid}/withdraw/ (the `CoiDisclosuresWithdraw` operationId) request.
+	//
+	// Withdraw a disclosure the caller filed. It stays on record, with is_current false and withdrawn_at set, so it no longer counts as a current disclosure for the call. Recorded conflicts of interest and assignments are not affected.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	CoiDisclosuresWithdrawWithResponse(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*CoiDisclosuresWithdrawResponse, error)
+
 	// ComponentUserUsageLimitsListWithResponse List component usage limits for users
 	//
 	// Returns a paginated list of usage limits set for specific users on resource components.
@@ -554954,7 +555293,7 @@ type ClientWithResponsesInterface interface {
 
 	// ProposalProposalsRoleAssignmentCandidatesListWithResponse performs a GET /api/proposal-proposals/{uuid}/role_assignment_candidates/ (the `ProposalProposalsRoleAssignmentCandidatesList` operationId) request.
 	//
-	// Users who may hold the role on the proposal by its eligibility, at most 50 (10 for a role any user may hold), with whether they can be assigned: a conflict of interest on record or another evaluator role on the proposal rules them out, and to staff and those overseeing the call the conflict's type and evidence come with it (conflict_type, conflict_reason). On a call asking for available experts, a role held through the panel's members lists only the members available for the proposal's round. Each candidate comes with their availability for the round and how many proposals of the round they hold the role on, lead and second apart, against the call's workload limit. The applicant team is left out. Email, and whether a conflict is on record, are shown to staff and those overseeing the call only -- email for a role any user may hold to staff only; anyone else finds a user by email only by their whole address. For whoever may assign the role.
+	// Users who may hold the role on the proposal by its eligibility, at most 50 (10 for a role any user may hold), with whether they can be assigned: a conflict of interest on record or another evaluator role on the proposal rules them out, and to staff and those overseeing the call the conflict's type and evidence come with it (conflict_type, conflict_reason). On a call asking for available experts, a role held through the panel's members lists only the members available for the proposal's round. Each candidate comes with their availability for the round and how many proposals of the round they hold the role on, lead and second apart, against the call's workload limit. Listed best expertise match first (expertise_match, from the candidate's reviewer profile and the proposal), by name among equals, those without a reviewer profile last; a role any user may hold lists by name, unscored. The applicant team is left out. Email is shown to staff and those overseeing the call only -- for a role any user may hold to staff only; anyone else finds a user by email only by their whole address. Whether a conflict is on record is shown to whoever may assign the role, except for a role any user may hold, where it is for staff and those overseeing the call only. For whoever may assign the role.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	ProposalProposalsRoleAssignmentCandidatesListWithResponse(ctx context.Context, uuid openapi_types.UUID, params *ProposalProposalsRoleAssignmentCandidatesListParams, reqEditors ...RequestEditorFn) (*ProposalProposalsRoleAssignmentCandidatesListResponse, error)
@@ -556041,6 +556380,20 @@ type ClientWithResponsesInterface interface {
 	// ProposalProtectedCallsOfferingsUpdateWithResponse performs a PUT /api/proposal-protected-calls/{uuid}/offerings/{obj_uuid}/ (the `ProposalProtectedCallsOfferingsUpdate` operationId) request.
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	ProposalProtectedCallsOfferingsUpdateWithResponse(ctx context.Context, uuid string, objUuid string, body ProposalProtectedCallsOfferingsUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsOfferingsUpdateResponse, error)
+
+	// ProposalProtectedCallsOfferingOptionalToAcceptWithBodyWithResponse performs a POST /api/proposal-protected-calls/{uuid}/offerings/{obj_uuid}/optional_to_accept/ (the `ProposalProtectedCallsOfferingOptionalToAccept` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Choose whether applicants may decline what is awarded on a call offering while accepting the rest of their award, in any state of the offering. Read when an applicant answers the award.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	ProposalProtectedCallsOfferingOptionalToAcceptWithBodyWithResponse(ctx context.Context, uuid string, objUuid string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsOfferingOptionalToAcceptResponse, error)
+
+	// ProposalProtectedCallsOfferingOptionalToAcceptWithResponse performs a POST /api/proposal-protected-calls/{uuid}/offerings/{obj_uuid}/optional_to_accept/ (the `ProposalProtectedCallsOfferingOptionalToAccept` operationId) request.
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Choose whether applicants may decline what is awarded on a call offering while accepting the rest of their award, in any state of the offering. Read when an applicant answers the award.
+	ProposalProtectedCallsOfferingOptionalToAcceptWithResponse(ctx context.Context, uuid string, objUuid string, body ProposalProtectedCallsOfferingOptionalToAcceptJSONRequestBody, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsOfferingOptionalToAcceptResponse, error)
 
 	// ProposalProtectedCallsOfferingRequestChecklistWithBodyWithResponse performs a POST /api/proposal-protected-calls/{uuid}/offerings/{obj_uuid}/request_checklist/ (the `ProposalProtectedCallsOfferingRequestChecklist` operationId) request,
 	// with any type of body and a specified content type.
@@ -578470,6 +578823,47 @@ func (r CoiDisclosuresRetrieveResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r CoiDisclosuresRetrieveResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type CoiDisclosuresWithdrawResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *COIDisclosureForm
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r CoiDisclosuresWithdrawResponse) GetJSON200() *COIDisclosureForm {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r CoiDisclosuresWithdrawResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r CoiDisclosuresWithdrawResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CoiDisclosuresWithdrawResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CoiDisclosuresWithdrawResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -674666,6 +675060,47 @@ func (r ProposalProtectedCallsOfferingsUpdateResponse) ContentType() string {
 	return ""
 }
 
+type ProposalProtectedCallsOfferingOptionalToAcceptResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *RequestedOffering
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ProposalProtectedCallsOfferingOptionalToAcceptResponse) GetJSON200() *RequestedOffering {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r ProposalProtectedCallsOfferingOptionalToAcceptResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ProposalProtectedCallsOfferingOptionalToAcceptResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ProposalProtectedCallsOfferingOptionalToAcceptResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ProposalProtectedCallsOfferingOptionalToAcceptResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type ProposalProtectedCallsOfferingRequestChecklistResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -711541,6 +711976,19 @@ func (c *ClientWithResponses) CoiDisclosuresRetrieveWithResponse(ctx context.Con
 		return nil, err
 	}
 	return ParseCoiDisclosuresRetrieveResponse(rsp)
+}
+
+// CoiDisclosuresWithdrawWithResponse performs a POST /api/coi-disclosures/{uuid}/withdraw/ (the `CoiDisclosuresWithdraw` operationId) request.
+//
+// Withdraw a disclosure the caller filed. It stays on record, with is_current false and withdrawn_at set, so it no longer counts as a current disclosure for the call. Recorded conflicts of interest and assignments are not affected.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) CoiDisclosuresWithdrawWithResponse(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*CoiDisclosuresWithdrawResponse, error) {
+	rsp, err := c.CoiDisclosuresWithdraw(ctx, uuid, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCoiDisclosuresWithdrawResponse(rsp)
 }
 
 // ComponentUserUsageLimitsListWithResponse List component usage limits for users
@@ -753301,7 +753749,7 @@ func (c *ClientWithResponses) ProposalProposalsRevokeRoleAssignmentWithResponse(
 
 // ProposalProposalsRoleAssignmentCandidatesListWithResponse performs a GET /api/proposal-proposals/{uuid}/role_assignment_candidates/ (the `ProposalProposalsRoleAssignmentCandidatesList` operationId) request.
 //
-// Users who may hold the role on the proposal by its eligibility, at most 50 (10 for a role any user may hold), with whether they can be assigned: a conflict of interest on record or another evaluator role on the proposal rules them out, and to staff and those overseeing the call the conflict's type and evidence come with it (conflict_type, conflict_reason). On a call asking for available experts, a role held through the panel's members lists only the members available for the proposal's round. Each candidate comes with their availability for the round and how many proposals of the round they hold the role on, lead and second apart, against the call's workload limit. The applicant team is left out. Email, and whether a conflict is on record, are shown to staff and those overseeing the call only -- email for a role any user may hold to staff only; anyone else finds a user by email only by their whole address. For whoever may assign the role.
+// Users who may hold the role on the proposal by its eligibility, at most 50 (10 for a role any user may hold), with whether they can be assigned: a conflict of interest on record or another evaluator role on the proposal rules them out, and to staff and those overseeing the call the conflict's type and evidence come with it (conflict_type, conflict_reason). On a call asking for available experts, a role held through the panel's members lists only the members available for the proposal's round. Each candidate comes with their availability for the round and how many proposals of the round they hold the role on, lead and second apart, against the call's workload limit. Listed best expertise match first (expertise_match, from the candidate's reviewer profile and the proposal), by name among equals, those without a reviewer profile last; a role any user may hold lists by name, unscored. The applicant team is left out. Email is shown to staff and those overseeing the call only -- for a role any user may hold to staff only; anyone else finds a user by email only by their whole address. Whether a conflict is on record is shown to whoever may assign the role, except for a role any user may hold, where it is for staff and those overseeing the call only. For whoever may assign the role.
 //
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) ProposalProposalsRoleAssignmentCandidatesListWithResponse(ctx context.Context, uuid openapi_types.UUID, params *ProposalProposalsRoleAssignmentCandidatesListParams, reqEditors ...RequestEditorFn) (*ProposalProposalsRoleAssignmentCandidatesListResponse, error) {
@@ -755329,6 +755777,32 @@ func (c *ClientWithResponses) ProposalProtectedCallsOfferingsUpdateWithResponse(
 		return nil, err
 	}
 	return ParseProposalProtectedCallsOfferingsUpdateResponse(rsp)
+}
+
+// ProposalProtectedCallsOfferingOptionalToAcceptWithBodyWithResponse performs a POST /api/proposal-protected-calls/{uuid}/offerings/{obj_uuid}/optional_to_accept/ (the `ProposalProtectedCallsOfferingOptionalToAccept` operationId) request,
+// with any type of body and a specified content type.
+//
+// Choose whether applicants may decline what is awarded on a call offering while accepting the rest of their award, in any state of the offering. Read when an applicant answers the award.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) ProposalProtectedCallsOfferingOptionalToAcceptWithBodyWithResponse(ctx context.Context, uuid string, objUuid string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsOfferingOptionalToAcceptResponse, error) {
+	rsp, err := c.ProposalProtectedCallsOfferingOptionalToAcceptWithBody(ctx, uuid, objUuid, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseProposalProtectedCallsOfferingOptionalToAcceptResponse(rsp)
+}
+
+// ProposalProtectedCallsOfferingOptionalToAcceptWithResponse performs a POST /api/proposal-protected-calls/{uuid}/offerings/{obj_uuid}/optional_to_accept/ (the `ProposalProtectedCallsOfferingOptionalToAccept` operationId) request.
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Choose whether applicants may decline what is awarded on a call offering while accepting the rest of their award, in any state of the offering. Read when an applicant answers the award.
+func (c *ClientWithResponses) ProposalProtectedCallsOfferingOptionalToAcceptWithResponse(ctx context.Context, uuid string, objUuid string, body ProposalProtectedCallsOfferingOptionalToAcceptJSONRequestBody, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsOfferingOptionalToAcceptResponse, error) {
+	rsp, err := c.ProposalProtectedCallsOfferingOptionalToAccept(ctx, uuid, objUuid, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseProposalProtectedCallsOfferingOptionalToAcceptResponse(rsp)
 }
 
 // ProposalProtectedCallsOfferingRequestChecklistWithBodyWithResponse performs a POST /api/proposal-protected-calls/{uuid}/offerings/{obj_uuid}/request_checklist/ (the `ProposalProtectedCallsOfferingRequestChecklist` operationId) request,
@@ -777937,6 +778411,32 @@ func ParseCoiDisclosuresRetrieveResponse(rsp *http.Response) (*CoiDisclosuresRet
 	}
 
 	response := &CoiDisclosuresRetrieveResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest COIDisclosureForm
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseCoiDisclosuresWithdrawResponse parses an HTTP response from a CoiDisclosuresWithdrawWithResponse call
+func ParseCoiDisclosuresWithdrawResponse(rsp *http.Response) (*CoiDisclosuresWithdrawResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CoiDisclosuresWithdrawResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
 	}
@@ -839339,6 +839839,32 @@ func ParseProposalProtectedCallsOfferingsUpdateResponse(rsp *http.Response) (*Pr
 	}
 
 	response := &ProposalProtectedCallsOfferingsUpdateResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest RequestedOffering
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseProposalProtectedCallsOfferingOptionalToAcceptResponse parses an HTTP response from a ProposalProtectedCallsOfferingOptionalToAcceptWithResponse call
+func ParseProposalProtectedCallsOfferingOptionalToAcceptResponse(rsp *http.Response) (*ProposalProtectedCallsOfferingOptionalToAcceptResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ProposalProtectedCallsOfferingOptionalToAcceptResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
 	}
