@@ -81684,13 +81684,19 @@ type StepContribution struct {
 	DelegationCandidates *[]ContributionDelegationCandidate `json:"delegation_candidates,omitempty"`
 
 	// DueAt When the contribution is due: its step's deadline, or a later date of its own the call's managers gave it.
-	DueAt            *time.Time          `json:"due_at"`
+	DueAt *time.Time `json:"due_at"`
+
+	// IsExtended Whether the call's managers gave the contribution more time: a due date of its own, later than its step's deadline. A date left behind by a step whose deadline moved without it is not an extension.
+	IsExtended       *bool               `json:"is_extended,omitempty"`
 	IsLead           bool                `json:"is_lead"`
 	IsPerOffering    bool                `json:"is_per_offering"`
 	OfferingName     *string             `json:"offering_name,omitempty"`
 	OfferingUuid     *openapi_types.UUID `json:"offering_uuid,omitempty"`
 	Outcome          string              `json:"outcome"`
 	ProposalStepUuid openapi_types.UUID  `json:"proposal_step_uuid"`
+
+	// RecommendableComponents The component types the offering's team may recommend an amount of, sorted: those the offering bills by the limit under the call's plan and the proposal requests an amount of. Null whenever recommended_limits is.
+	RecommendableComponents *[]string `json:"recommendable_components,omitempty"`
 
 	// RecommendedLimits Per-offering slot of a step collecting recommended amounts: the amounts its offering's team recommends of each component the proposal requests, {<component type>: amount}, in the units of the request's limits; recorded on submission. Null on any other slot, and for a reader who may not see them: the applicant team reads them only in a report released to it.
 	RecommendedLimits     *map[string]float64    `json:"recommended_limits,omitempty"`
@@ -81738,13 +81744,19 @@ type StepContributionWithAnswers struct {
 	DelegationCandidates *[]ContributionDelegationCandidate `json:"delegation_candidates,omitempty"`
 
 	// DueAt When the contribution is due: its step's deadline, or a later date of its own the call's managers gave it.
-	DueAt            *time.Time          `json:"due_at"`
+	DueAt *time.Time `json:"due_at"`
+
+	// IsExtended Whether the call's managers gave the contribution more time: a due date of its own, later than its step's deadline. A date left behind by a step whose deadline moved without it is not an extension.
+	IsExtended       *bool               `json:"is_extended,omitempty"`
 	IsLead           bool                `json:"is_lead"`
 	IsPerOffering    bool                `json:"is_per_offering"`
 	OfferingName     *string             `json:"offering_name,omitempty"`
 	OfferingUuid     *openapi_types.UUID `json:"offering_uuid,omitempty"`
 	Outcome          string              `json:"outcome"`
 	ProposalStepUuid openapi_types.UUID  `json:"proposal_step_uuid"`
+
+	// RecommendableComponents The component types the offering's team may recommend an amount of, sorted: those the offering bills by the limit under the call's plan and the proposal requests an amount of. Null whenever recommended_limits is.
+	RecommendableComponents *[]string `json:"recommendable_components,omitempty"`
 
 	// RecommendedLimits Per-offering slot of a step collecting recommended amounts: the amounts its offering's team recommends of each component the proposal requests, {<component type>: amount}, in the units of the request's limits; recorded on submission. Null on any other slot, and for a reader who may not see them: the applicant team reads them only in a report released to it.
 	RecommendedLimits     *map[string]float64    `json:"recommended_limits,omitempty"`
