@@ -33478,6 +33478,7 @@ func (e WorkflowScenarioStatus) Valid() bool {
 // Defines values for WorkflowVersionReason.
 const (
 	WorkflowVersionReasonActivated           WorkflowVersionReason = "activated"
+	WorkflowVersionReasonAppliedTemplate     WorkflowVersionReason = "applied_template"
 	WorkflowVersionReasonCreated             WorkflowVersionReason = "created"
 	WorkflowVersionReasonCreatedFromTemplate WorkflowVersionReason = "created_from_template"
 	WorkflowVersionReasonDuplicated          WorkflowVersionReason = "duplicated"
@@ -33489,6 +33490,8 @@ const (
 func (e WorkflowVersionReason) Valid() bool {
 	switch e {
 	case WorkflowVersionReasonActivated:
+		return true
+	case WorkflowVersionReasonAppliedTemplate:
 		return true
 	case WorkflowVersionReasonCreated:
 		return true
@@ -35438,6 +35441,31 @@ type ApplicantResponseEnum string
 
 // ApplicantVisibilityTimingEnum defines model for ApplicantVisibilityTimingEnum.
 type ApplicantVisibilityTimingEnum string
+
+// ApplyCallTemplateRequest defines model for ApplyCallTemplateRequest.
+type ApplyCallTemplateRequest struct {
+	// SetEvaluationStart Agree to have the call start evaluation at the cut-off when the template has steps run once per round, which need it. Without it such a template is refused on a call that starts evaluation on submission; other templates never change the setting.
+	SetEvaluationStart *bool `json:"set_evaluation_start,omitempty"`
+
+	// Template Published call template to take the workflow from.
+	Template openapi_types.UUID `json:"template"`
+}
+
+// ApplyCallTemplateResponse defines model for ApplyCallTemplateResponse.
+type ApplyCallTemplateResponse struct {
+	// EvaluationStartChanged Whether the call now starts evaluation at the cut-off instead.
+	EvaluationStartChanged bool `json:"evaluation_start_changed"`
+
+	// Panels The domain panels that differ from the template's, which stayed as they were: removed is one only the template has.
+	Panels []WorkflowEntityChange `json:"panels"`
+
+	// Settings The call's own settings that differ from the template's, which stayed as they were: old is the template's value, new the call's.
+	Settings        []WorkflowFieldChange `json:"settings"`
+	TemplateName    string                `json:"template_name"`
+	TemplateUuid    openapi_types.UUID    `json:"template_uuid"`
+	TemplateVersion int                   `json:"template_version"`
+	Warnings        []string              `json:"warnings"`
+}
 
 // ApplyComponentRequest defines model for ApplyComponentRequest.
 type ApplyComponentRequest struct {
@@ -56059,12 +56087,10 @@ type MyNotification struct {
 	// Redacted Whether a secret the notification carried (a password, a token, a link with one) was removed from the subject or a body stored here: the mail itself has it.
 	Redacted *bool `json:"redacted,omitempty"`
 
-	// ScopeType The type of the object the notification is about, as
-	// ``app_label.model``; null unless the caller may see the object.
+	// ScopeType The type of the object the notification is about, as ``app_label.model``; null unless the caller may see the object.
 	ScopeType *string `json:"scope_type,omitempty"`
 
-	// ScopeUuid The uuid of the object the notification is about; null unless the
-	// caller may see the object.
+	// ScopeUuid The uuid of the object the notification is about; null unless the caller may see the object.
 	ScopeUuid *openapi_types.UUID `json:"scope_uuid,omitempty"`
 	SeenAt    *time.Time          `json:"seen_at,omitempty"`
 
@@ -56892,12 +56918,10 @@ type NotificationDelivery struct {
 	// Redacted Whether a secret the notification carried (a password, a token, a link with one) was removed from the subject or a body stored here: the mail itself has it.
 	Redacted *bool `json:"redacted,omitempty"`
 
-	// ScopeType The type of the object the notification is about, as
-	// ``app_label.model``; null unless the caller may see the object.
+	// ScopeType The type of the object the notification is about, as ``app_label.model``; null unless the caller may see the object.
 	ScopeType *string `json:"scope_type,omitempty"`
 
-	// ScopeUuid The uuid of the object the notification is about; null unless the
-	// caller may see the object.
+	// ScopeUuid The uuid of the object the notification is about; null unless the caller may see the object.
 	ScopeUuid    *openapi_types.UUID             `json:"scope_uuid,omitempty"`
 	SeenAt       *time.Time                      `json:"seen_at,omitempty"`
 	Status       *NotificationDeliveryStatusEnum `json:"status,omitempty"`
@@ -71339,7 +71363,7 @@ type ProtectedCall struct {
 	TemplateName          *string             `json:"template_name,omitempty"`
 	TemplateUuid          *openapi_types.UUID `json:"template_uuid,omitempty"`
 
-	// TemplateVersion Version of the template the call was created from.
+	// TemplateVersion Version of the template the call was created from, or last given.
 	TemplateVersion *int `json:"template_version,omitempty"`
 
 	// UndecidedAtRoundCompletion What completing a round does with its proposals that still have no decision: refuse to complete the round, or reject them. A round may override it.
@@ -85550,7 +85574,7 @@ type WorkflowDiffTemplate struct {
 	Name          string             `json:"name"`
 	Uuid          openapi_types.UUID `json:"uuid"`
 
-	// Version The version the call was created from.
+	// Version The version the call was created from or last given.
 	Version *int `json:"version"`
 }
 
@@ -122219,6 +122243,9 @@ type ProposalProtectedCallsUpdateMultipartRequestBody = ProtectedCallRequestMult
 
 // ProposalProtectedCallsAddUserJSONRequestBody defines body for ProposalProtectedCallsAddUser for application/json ContentType.
 type ProposalProtectedCallsAddUserJSONRequestBody = UserRoleCreateRequest
+
+// ProposalProtectedCallsApplyTemplateJSONRequestBody defines body for ProposalProtectedCallsApplyTemplate for application/json ContentType.
+type ProposalProtectedCallsApplyTemplateJSONRequestBody = ApplyCallTemplateRequest
 
 // ProposalProtectedCallsArchiveJSONRequestBody defines body for ProposalProtectedCallsArchive for application/json ContentType.
 type ProposalProtectedCallsArchiveJSONRequestBody = ArchiveCallRequest
@@ -169035,6 +169062,24 @@ type ClientInterface interface {
 	//
 	// Get affinity matrix for reviewer-proposal matching.
 	ProposalProtectedCallsAffinityMatrixRetrieve(ctx context.Context, uuid openapi_types.UUID, params *ProposalProtectedCallsAffinityMatrixRetrieveParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ProposalProtectedCallsApplyTemplateWithBody Replace the call's workflow with a template's
+	//
+	// Replace the call's evaluator roles, workflow steps, their notification rules and the steps' forms with those of a call template, as creating a call from it does. The call's settings, rounds, offerings, documents, application form and team stay; the settings that differ from the template's are listed. A round's own dates stay for the steps the template has too. A form replaced is deleted when it was the call's own, nothing else uses it and it holds no answers. Refused on an archived call, once the call has any proposal, drafts included, and when an active call could not run with the template. Throttled per user together with imports.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/proposal-protected-calls/{uuid}/apply_template/ (the `ProposalProtectedCallsApplyTemplate` operationId).
+	ProposalProtectedCallsApplyTemplateWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ProposalProtectedCallsApplyTemplate Replace the call's workflow with a template's
+	//
+	// Replace the call's evaluator roles, workflow steps, their notification rules and the steps' forms with those of a call template, as creating a call from it does. The call's settings, rounds, offerings, documents, application form and team stay; the settings that differ from the template's are listed. A round's own dates stay for the steps the template has too. A form replaced is deleted when it was the call's own, nothing else uses it and it holds no answers. Refused on an archived call, once the call has any proposal, drafts included, and when an active call could not run with the template. Throttled per user together with imports.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/proposal-protected-calls/{uuid}/apply_template/ (the `ProposalProtectedCallsApplyTemplate` operationId).
+	ProposalProtectedCallsApplyTemplate(ctx context.Context, uuid openapi_types.UUID, body ProposalProtectedCallsApplyTemplateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ProposalProtectedCallsArchiveWithBody performs a POST /api/proposal-protected-calls/{uuid}/archive/ (the `ProposalProtectedCallsArchive` operationId) request,
 	// with any type of body and a specified content type.
@@ -234286,6 +234331,44 @@ func (c *Client) ProposalProtectedCallsAddUser(ctx context.Context, uuid openapi
 // Get affinity matrix for reviewer-proposal matching.
 func (c *Client) ProposalProtectedCallsAffinityMatrixRetrieve(ctx context.Context, uuid openapi_types.UUID, params *ProposalProtectedCallsAffinityMatrixRetrieveParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewProposalProtectedCallsAffinityMatrixRetrieveRequest(c.Server, uuid, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ProposalProtectedCallsApplyTemplateWithBody Replace the call's workflow with a template's
+//
+// Replace the call's evaluator roles, workflow steps, their notification rules and the steps' forms with those of a call template, as creating a call from it does. The call's settings, rounds, offerings, documents, application form and team stay; the settings that differ from the template's are listed. A round's own dates stay for the steps the template has too. A form replaced is deleted when it was the call's own, nothing else uses it and it holds no answers. Refused on an archived call, once the call has any proposal, drafts included, and when an active call could not run with the template. Throttled per user together with imports.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/proposal-protected-calls/{uuid}/apply_template/ (the `ProposalProtectedCallsApplyTemplate` operationId).
+func (c *Client) ProposalProtectedCallsApplyTemplateWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewProposalProtectedCallsApplyTemplateRequestWithBody(c.Server, uuid, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ProposalProtectedCallsApplyTemplate Replace the call's workflow with a template's
+//
+// Replace the call's evaluator roles, workflow steps, their notification rules and the steps' forms with those of a call template, as creating a call from it does. The call's settings, rounds, offerings, documents, application form and team stay; the settings that differ from the template's are listed. A round's own dates stay for the steps the template has too. A form replaced is deleted when it was the call's own, nothing else uses it and it holds no answers. Refused on an archived call, once the call has any proposal, drafts included, and when an active call could not run with the template. Throttled per user together with imports.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/proposal-protected-calls/{uuid}/apply_template/ (the `ProposalProtectedCallsApplyTemplate` operationId).
+func (c *Client) ProposalProtectedCallsApplyTemplate(ctx context.Context, uuid openapi_types.UUID, body ProposalProtectedCallsApplyTemplateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewProposalProtectedCallsApplyTemplateRequest(c.Server, uuid, body)
 	if err != nil {
 		return nil, err
 	}
@@ -470668,6 +470751,53 @@ func NewProposalProtectedCallsAffinityMatrixRetrieveRequest(server string, uuid 
 	return req, nil
 }
 
+// NewProposalProtectedCallsApplyTemplateRequest calls the generic ProposalProtectedCallsApplyTemplate builder with application/json body
+func NewProposalProtectedCallsApplyTemplateRequest(server string, uuid openapi_types.UUID, body ProposalProtectedCallsApplyTemplateJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewProposalProtectedCallsApplyTemplateRequestWithBody(server, uuid, "application/json", bodyReader)
+}
+
+// NewProposalProtectedCallsApplyTemplateRequestWithBody constructs an http.Request for the ProposalProtectedCallsApplyTemplate method, with any body, and a specified content type
+func NewProposalProtectedCallsApplyTemplateRequestWithBody(server string, uuid openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/proposal-protected-calls/%s/apply_template/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewProposalProtectedCallsArchiveRequest calls the generic ProposalProtectedCallsArchive builder with application/json body
 func NewProposalProtectedCallsArchiveRequest(server string, uuid openapi_types.UUID, body ProposalProtectedCallsArchiveJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
@@ -557053,6 +557183,24 @@ type ClientWithResponsesInterface interface {
 	//
 	// Returns a wrapper object for the known response body format(s).
 	ProposalProtectedCallsAffinityMatrixRetrieveWithResponse(ctx context.Context, uuid openapi_types.UUID, params *ProposalProtectedCallsAffinityMatrixRetrieveParams, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsAffinityMatrixRetrieveResponse, error)
+
+	// ProposalProtectedCallsApplyTemplateWithBodyWithResponse Replace the call's workflow with a template's
+	//
+	// Replace the call's evaluator roles, workflow steps, their notification rules and the steps' forms with those of a call template, as creating a call from it does. The call's settings, rounds, offerings, documents, application form and team stay; the settings that differ from the template's are listed. A round's own dates stay for the steps the template has too. A form replaced is deleted when it was the call's own, nothing else uses it and it holds no answers. Refused on an archived call, once the call has any proposal, drafts included, and when an active call could not run with the template. Throttled per user together with imports.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/proposal-protected-calls/{uuid}/apply_template/ (the `ProposalProtectedCallsApplyTemplate` operationId).
+	ProposalProtectedCallsApplyTemplateWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsApplyTemplateResponse, error)
+
+	// ProposalProtectedCallsApplyTemplateWithResponse Replace the call's workflow with a template's
+	//
+	// Replace the call's evaluator roles, workflow steps, their notification rules and the steps' forms with those of a call template, as creating a call from it does. The call's settings, rounds, offerings, documents, application form and team stay; the settings that differ from the template's are listed. A round's own dates stay for the steps the template has too. A form replaced is deleted when it was the call's own, nothing else uses it and it holds no answers. Refused on an archived call, once the call has any proposal, drafts included, and when an active call could not run with the template. Throttled per user together with imports.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/proposal-protected-calls/{uuid}/apply_template/ (the `ProposalProtectedCallsApplyTemplate` operationId).
+	ProposalProtectedCallsApplyTemplateWithResponse(ctx context.Context, uuid openapi_types.UUID, body ProposalProtectedCallsApplyTemplateJSONRequestBody, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsApplyTemplateResponse, error)
 
 	// ProposalProtectedCallsArchiveWithBodyWithResponse performs a POST /api/proposal-protected-calls/{uuid}/archive/ (the `ProposalProtectedCallsArchive` operationId) request,
 	// with any type of body and a specified content type.
@@ -674170,6 +674318,47 @@ func (r ProposalProtectedCallsAffinityMatrixRetrieveResponse) ContentType() stri
 	return ""
 }
 
+type ProposalProtectedCallsApplyTemplateResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ApplyCallTemplateResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ProposalProtectedCallsApplyTemplateResponse) GetJSON200() *ApplyCallTemplateResponse {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r ProposalProtectedCallsApplyTemplateResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ProposalProtectedCallsApplyTemplateResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ProposalProtectedCallsApplyTemplateResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ProposalProtectedCallsApplyTemplateResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type ProposalProtectedCallsArchiveResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -756301,6 +756490,36 @@ func (c *ClientWithResponses) ProposalProtectedCallsAffinityMatrixRetrieveWithRe
 		return nil, err
 	}
 	return ParseProposalProtectedCallsAffinityMatrixRetrieveResponse(rsp)
+}
+
+// ProposalProtectedCallsApplyTemplateWithBodyWithResponse Replace the call's workflow with a template's
+//
+// Replace the call's evaluator roles, workflow steps, their notification rules and the steps' forms with those of a call template, as creating a call from it does. The call's settings, rounds, offerings, documents, application form and team stay; the settings that differ from the template's are listed. A round's own dates stay for the steps the template has too. A form replaced is deleted when it was the call's own, nothing else uses it and it holds no answers. Refused on an archived call, once the call has any proposal, drafts included, and when an active call could not run with the template. Throttled per user together with imports.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/proposal-protected-calls/{uuid}/apply_template/ (the `ProposalProtectedCallsApplyTemplate` operationId).
+func (c *ClientWithResponses) ProposalProtectedCallsApplyTemplateWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsApplyTemplateResponse, error) {
+	rsp, err := c.ProposalProtectedCallsApplyTemplateWithBody(ctx, uuid, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseProposalProtectedCallsApplyTemplateResponse(rsp)
+}
+
+// ProposalProtectedCallsApplyTemplateWithResponse Replace the call's workflow with a template's
+//
+// Replace the call's evaluator roles, workflow steps, their notification rules and the steps' forms with those of a call template, as creating a call from it does. The call's settings, rounds, offerings, documents, application form and team stay; the settings that differ from the template's are listed. A round's own dates stay for the steps the template has too. A form replaced is deleted when it was the call's own, nothing else uses it and it holds no answers. Refused on an archived call, once the call has any proposal, drafts included, and when an active call could not run with the template. Throttled per user together with imports.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/proposal-protected-calls/{uuid}/apply_template/ (the `ProposalProtectedCallsApplyTemplate` operationId).
+func (c *ClientWithResponses) ProposalProtectedCallsApplyTemplateWithResponse(ctx context.Context, uuid openapi_types.UUID, body ProposalProtectedCallsApplyTemplateJSONRequestBody, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsApplyTemplateResponse, error) {
+	rsp, err := c.ProposalProtectedCallsApplyTemplate(ctx, uuid, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseProposalProtectedCallsApplyTemplateResponse(rsp)
 }
 
 // ProposalProtectedCallsArchiveWithBodyWithResponse performs a POST /api/proposal-protected-calls/{uuid}/archive/ (the `ProposalProtectedCallsArchive` operationId) request,
@@ -840157,6 +840376,32 @@ func ParseProposalProtectedCallsAffinityMatrixRetrieveResponse(rsp *http.Respons
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest AffinityMatrixResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseProposalProtectedCallsApplyTemplateResponse parses an HTTP response from a ProposalProtectedCallsApplyTemplateWithResponse call
+func ParseProposalProtectedCallsApplyTemplateResponse(rsp *http.Response) (*ProposalProtectedCallsApplyTemplateResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ProposalProtectedCallsApplyTemplateResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ApplyCallTemplateResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
