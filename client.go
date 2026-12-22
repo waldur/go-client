@@ -163757,7 +163757,7 @@ type ClientInterface interface {
 
 	// OpenportalUnmanagedProjectsRecoverWithBody Recover a soft-deleted project
 	//
-	// Recovers a soft-deleted (terminated) project, making it active again. Provides options to restore previous team members automatically (staff-only) or send them new invitations.
+	// Recovers a soft-deleted (terminated) project, making it active again. A project whose end date, with its grace period, has passed needs a later end_date. Provides options to restore previous team members automatically (staff-only) or send them new invitations.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -163766,7 +163766,7 @@ type ClientInterface interface {
 
 	// OpenportalUnmanagedProjectsRecover Recover a soft-deleted project
 	//
-	// Recovers a soft-deleted (terminated) project, making it active again. Provides options to restore previous team members automatically (staff-only) or send them new invitations.
+	// Recovers a soft-deleted (terminated) project, making it active again. A project whose end date, with its grace period, has passed needs a later end_date. Provides options to restore previous team members automatically (staff-only) or send them new invitations.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -167773,7 +167773,7 @@ type ClientInterface interface {
 
 	// ProjectsRecoverWithBody Recover a soft-deleted project
 	//
-	// Recovers a soft-deleted (terminated) project, making it active again. Provides options to restore previous team members automatically (staff-only) or send them new invitations.
+	// Recovers a soft-deleted (terminated) project, making it active again. A project whose end date, with its grace period, has passed needs a later end_date. Provides options to restore previous team members automatically (staff-only) or send them new invitations.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -167782,7 +167782,7 @@ type ClientInterface interface {
 
 	// ProjectsRecover Recover a soft-deleted project
 	//
-	// Recovers a soft-deleted (terminated) project, making it active again. Provides options to restore previous team members automatically (staff-only) or send them new invitations.
+	// Recovers a soft-deleted (terminated) project, making it active again. A project whose end date, with its grace period, has passed needs a later end_date. Provides options to restore previous team members automatically (staff-only) or send them new invitations.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -221223,7 +221223,7 @@ func (c *Client) OpenportalUnmanagedProjectsMoveProject(ctx context.Context, uui
 
 // OpenportalUnmanagedProjectsRecoverWithBody Recover a soft-deleted project
 //
-// Recovers a soft-deleted (terminated) project, making it active again. Provides options to restore previous team members automatically (staff-only) or send them new invitations.
+// Recovers a soft-deleted (terminated) project, making it active again. A project whose end date, with its grace period, has passed needs a later end_date. Provides options to restore previous team members automatically (staff-only) or send them new invitations.
 //
 // Takes any type of body and a specified content type.
 //
@@ -221242,7 +221242,7 @@ func (c *Client) OpenportalUnmanagedProjectsRecoverWithBody(ctx context.Context,
 
 // OpenportalUnmanagedProjectsRecover Recover a soft-deleted project
 //
-// Recovers a soft-deleted (terminated) project, making it active again. Provides options to restore previous team members automatically (staff-only) or send them new invitations.
+// Recovers a soft-deleted (terminated) project, making it active again. A project whose end date, with its grace period, has passed needs a later end_date. Provides options to restore previous team members automatically (staff-only) or send them new invitations.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -230741,7 +230741,7 @@ func (c *Client) ProjectsMoveProject(ctx context.Context, uuid openapi_types.UUI
 
 // ProjectsRecoverWithBody Recover a soft-deleted project
 //
-// Recovers a soft-deleted (terminated) project, making it active again. Provides options to restore previous team members automatically (staff-only) or send them new invitations.
+// Recovers a soft-deleted (terminated) project, making it active again. A project whose end date, with its grace period, has passed needs a later end_date. Provides options to restore previous team members automatically (staff-only) or send them new invitations.
 //
 // Takes any type of body and a specified content type.
 //
@@ -230760,7 +230760,7 @@ func (c *Client) ProjectsRecoverWithBody(ctx context.Context, uuid openapi_types
 
 // ProjectsRecover Recover a soft-deleted project
 //
-// Recovers a soft-deleted (terminated) project, making it active again. Provides options to restore previous team members automatically (staff-only) or send them new invitations.
+// Recovers a soft-deleted (terminated) project, making it active again. A project whose end date, with its grace period, has passed needs a later end_date. Provides options to restore previous team members automatically (staff-only) or send them new invitations.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -550978,7 +550978,7 @@ type ClientWithResponsesInterface interface {
 
 	// OpenportalUnmanagedProjectsRecoverWithBodyWithResponse Recover a soft-deleted project
 	//
-	// Recovers a soft-deleted (terminated) project, making it active again. Provides options to restore previous team members automatically (staff-only) or send them new invitations.
+	// Recovers a soft-deleted (terminated) project, making it active again. A project whose end date, with its grace period, has passed needs a later end_date. Provides options to restore previous team members automatically (staff-only) or send them new invitations.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -550987,7 +550987,7 @@ type ClientWithResponsesInterface interface {
 
 	// OpenportalUnmanagedProjectsRecoverWithResponse Recover a soft-deleted project
 	//
-	// Recovers a soft-deleted (terminated) project, making it active again. Provides options to restore previous team members automatically (staff-only) or send them new invitations.
+	// Recovers a soft-deleted (terminated) project, making it active again. A project whose end date, with its grace period, has passed needs a later end_date. Provides options to restore previous team members automatically (staff-only) or send them new invitations.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -555586,7 +555586,7 @@ type ClientWithResponsesInterface interface {
 
 	// ProjectsRecoverWithBodyWithResponse Recover a soft-deleted project
 	//
-	// Recovers a soft-deleted (terminated) project, making it active again. Provides options to restore previous team members automatically (staff-only) or send them new invitations.
+	// Recovers a soft-deleted (terminated) project, making it active again. A project whose end date, with its grace period, has passed needs a later end_date. Provides options to restore previous team members automatically (staff-only) or send them new invitations.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -555595,7 +555595,7 @@ type ClientWithResponsesInterface interface {
 
 	// ProjectsRecoverWithResponse Recover a soft-deleted project
 	//
-	// Recovers a soft-deleted (terminated) project, making it active again. Provides options to restore previous team members automatically (staff-only) or send them new invitations.
+	// Recovers a soft-deleted (terminated) project, making it active again. A project whose end date, with its grace period, has passed needs a later end_date. Provides options to restore previous team members automatically (staff-only) or send them new invitations.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -745592,7 +745592,7 @@ func (c *ClientWithResponses) OpenportalUnmanagedProjectsMoveProjectWithResponse
 
 // OpenportalUnmanagedProjectsRecoverWithBodyWithResponse Recover a soft-deleted project
 //
-// Recovers a soft-deleted (terminated) project, making it active again. Provides options to restore previous team members automatically (staff-only) or send them new invitations.
+// Recovers a soft-deleted (terminated) project, making it active again. A project whose end date, with its grace period, has passed needs a later end_date. Provides options to restore previous team members automatically (staff-only) or send them new invitations.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -745607,7 +745607,7 @@ func (c *ClientWithResponses) OpenportalUnmanagedProjectsRecoverWithBodyWithResp
 
 // OpenportalUnmanagedProjectsRecoverWithResponse Recover a soft-deleted project
 //
-// Recovers a soft-deleted (terminated) project, making it active again. Provides options to restore previous team members automatically (staff-only) or send them new invitations.
+// Recovers a soft-deleted (terminated) project, making it active again. A project whose end date, with its grace period, has passed needs a later end_date. Provides options to restore previous team members automatically (staff-only) or send them new invitations.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -753508,7 +753508,7 @@ func (c *ClientWithResponses) ProjectsMoveProjectWithResponse(ctx context.Contex
 
 // ProjectsRecoverWithBodyWithResponse Recover a soft-deleted project
 //
-// Recovers a soft-deleted (terminated) project, making it active again. Provides options to restore previous team members automatically (staff-only) or send them new invitations.
+// Recovers a soft-deleted (terminated) project, making it active again. A project whose end date, with its grace period, has passed needs a later end_date. Provides options to restore previous team members automatically (staff-only) or send them new invitations.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -753523,7 +753523,7 @@ func (c *ClientWithResponses) ProjectsRecoverWithBodyWithResponse(ctx context.Co
 
 // ProjectsRecoverWithResponse Recover a soft-deleted project
 //
-// Recovers a soft-deleted (terminated) project, making it active again. Provides options to restore previous team members automatically (staff-only) or send them new invitations.
+// Recovers a soft-deleted (terminated) project, making it active again. A project whose end date, with its grace period, has passed needs a later end_date. Provides options to restore previous team members automatically (staff-only) or send them new invitations.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
