@@ -11944,30 +11944,6 @@ func (e GenderEnum) Valid() bool {
 	}
 }
 
-// Defines values for GenerateSuggestionsRequestSourceEnum.
-const (
-	GenerateSuggestionsRequestSourceEnumAllProposals      GenerateSuggestionsRequestSourceEnum = "all_proposals"
-	GenerateSuggestionsRequestSourceEnumCallDescription   GenerateSuggestionsRequestSourceEnum = "call_description"
-	GenerateSuggestionsRequestSourceEnumCustomKeywords    GenerateSuggestionsRequestSourceEnum = "custom_keywords"
-	GenerateSuggestionsRequestSourceEnumSelectedProposals GenerateSuggestionsRequestSourceEnum = "selected_proposals"
-)
-
-// Valid indicates whether the value is a known member of the GenerateSuggestionsRequestSourceEnum enum.
-func (e GenerateSuggestionsRequestSourceEnum) Valid() bool {
-	switch e {
-	case GenerateSuggestionsRequestSourceEnumAllProposals:
-		return true
-	case GenerateSuggestionsRequestSourceEnumCallDescription:
-		return true
-	case GenerateSuggestionsRequestSourceEnumCustomKeywords:
-		return true
-	case GenerateSuggestionsRequestSourceEnumSelectedProposals:
-		return true
-	default:
-		return false
-	}
-}
-
 // Defines values for GlauthGroupKind.
 const (
 	GlauthGroupKindPersonal            GlauthGroupKind = "personal"
@@ -16581,26 +16557,35 @@ func (e OfferingTermsOfServiceOEnum) Valid() bool {
 
 // Defines values for OfferingTypeEnum.
 const (
-	OfferingTypeEnumMarketplaceBasic        OfferingTypeEnum = "Marketplace.Basic"
-	OfferingTypeEnumMarketplaceBooking      OfferingTypeEnum = "Marketplace.Booking"
-	OfferingTypeEnumMarketplaceRancher      OfferingTypeEnum = "Marketplace.Rancher"
-	OfferingTypeEnumMarketplaceScript       OfferingTypeEnum = "Marketplace.Script"
-	OfferingTypeEnumMarketplaceSiteAgent    OfferingTypeEnum = "Marketplace.SiteAgent"
-	OfferingTypeEnumMarketplaceSlurm        OfferingTypeEnum = "Marketplace.Slurm"
-	OfferingTypeEnumOpenStackInstance       OfferingTypeEnum = "OpenStack.Instance"
-	OfferingTypeEnumOpenStackTenant         OfferingTypeEnum = "OpenStack.Tenant"
-	OfferingTypeEnumOpenStackVolume         OfferingTypeEnum = "OpenStack.Volume"
-	OfferingTypeEnumSupportOfferingTemplate OfferingTypeEnum = "Support.OfferingTemplate"
-	OfferingTypeEnumVMwareVirtualMachine    OfferingTypeEnum = "VMware.VirtualMachine"
-	OfferingTypeEnumWaldurRemoteOffering    OfferingTypeEnum = "Waldur.RemoteOffering"
+	OfferingTypeEnumLEXIS                       OfferingTypeEnum = "LEXIS"
+	OfferingTypeEnumMarketplaceBasic            OfferingTypeEnum = "Marketplace.Basic"
+	OfferingTypeEnumMarketplaceBooking          OfferingTypeEnum = "Marketplace.Booking"
+	OfferingTypeEnumMarketplaceOpenPortal       OfferingTypeEnum = "Marketplace.OpenPortal"
+	OfferingTypeEnumMarketplaceOpenPortalRemote OfferingTypeEnum = "Marketplace.OpenPortalRemote"
+	OfferingTypeEnumMarketplaceRancher          OfferingTypeEnum = "Marketplace.Rancher"
+	OfferingTypeEnumMarketplaceScript           OfferingTypeEnum = "Marketplace.Script"
+	OfferingTypeEnumMarketplaceSiteAgent        OfferingTypeEnum = "Marketplace.SiteAgent"
+	OfferingTypeEnumMarketplaceSlurm            OfferingTypeEnum = "Marketplace.Slurm"
+	OfferingTypeEnumOpenStackInstance           OfferingTypeEnum = "OpenStack.Instance"
+	OfferingTypeEnumOpenStackTenant             OfferingTypeEnum = "OpenStack.Tenant"
+	OfferingTypeEnumOpenStackVolume             OfferingTypeEnum = "OpenStack.Volume"
+	OfferingTypeEnumSupportOfferingTemplate     OfferingTypeEnum = "Support.OfferingTemplate"
+	OfferingTypeEnumVMwareVirtualMachine        OfferingTypeEnum = "VMware.VirtualMachine"
+	OfferingTypeEnumWaldurRemoteOffering        OfferingTypeEnum = "Waldur.RemoteOffering"
 )
 
 // Valid indicates whether the value is a known member of the OfferingTypeEnum enum.
 func (e OfferingTypeEnum) Valid() bool {
 	switch e {
+	case OfferingTypeEnumLEXIS:
+		return true
 	case OfferingTypeEnumMarketplaceBasic:
 		return true
 	case OfferingTypeEnumMarketplaceBooking:
+		return true
+	case OfferingTypeEnumMarketplaceOpenPortal:
+		return true
+	case OfferingTypeEnumMarketplaceOpenPortalRemote:
 		return true
 	case OfferingTypeEnumMarketplaceRancher:
 		return true
@@ -29388,22 +29373,22 @@ func (e SoftwareVersionOEnum) Valid() bool {
 
 // Defines values for SourceTypeEnum.
 const (
-	SourceTypeEnumAllProposals      SourceTypeEnum = "all_proposals"
-	SourceTypeEnumCallDescription   SourceTypeEnum = "call_description"
-	SourceTypeEnumCustomKeywords    SourceTypeEnum = "custom_keywords"
-	SourceTypeEnumSelectedProposals SourceTypeEnum = "selected_proposals"
+	AllProposals      SourceTypeEnum = "all_proposals"
+	CallDescription   SourceTypeEnum = "call_description"
+	CustomKeywords    SourceTypeEnum = "custom_keywords"
+	SelectedProposals SourceTypeEnum = "selected_proposals"
 )
 
 // Valid indicates whether the value is a known member of the SourceTypeEnum enum.
 func (e SourceTypeEnum) Valid() bool {
 	switch e {
-	case SourceTypeEnumAllProposals:
+	case AllProposals:
 		return true
-	case SourceTypeEnumCallDescription:
+	case CallDescription:
 		return true
-	case SourceTypeEnumCustomKeywords:
+	case CustomKeywords:
 		return true
-	case SourceTypeEnumSelectedProposals:
+	case SelectedProposals:
 		return true
 	default:
 		return false
@@ -50555,11 +50540,8 @@ type GenerateSuggestionsRequestRequest struct {
 	ProposalUuids *[]openapi_types.UUID `json:"proposal_uuids,omitempty"`
 
 	// Source What content to match reviewers against
-	Source *GenerateSuggestionsRequestSourceEnum `json:"source,omitempty"`
+	Source *SourceTypeEnum `json:"source,omitempty"`
 }
-
-// GenerateSuggestionsRequestSourceEnum defines model for GenerateSuggestionsRequestSourceEnum.
-type GenerateSuggestionsRequestSourceEnum string
 
 // GenerateSuggestionsResponse defines model for GenerateSuggestionsResponse.
 type GenerateSuggestionsResponse struct {
@@ -52385,9 +52367,7 @@ type Invoice struct {
 	Url             *string             `json:"url,omitempty"`
 	Uuid            *openapi_types.UUID `json:"uuid,omitempty"`
 
-	// VolumeDiscounts What the volume discount lines take off, as a negative amount like
-	// `compensations`. Already part of `price` and `incurred_costs`; on an
-	// open invoice the lines are estimates.
+	// VolumeDiscounts What the volume discount lines take off, as a negative amount like `compensations`. Already part of `price` and `incurred_costs`; on an open invoice the lines are estimates.
 	VolumeDiscounts *float64 `json:"volume_discounts,omitempty"`
 	Year            *int     `json:"year,omitempty"`
 }
@@ -57333,13 +57313,19 @@ type OfferingAccountSettings struct {
 
 // OfferingAssessment defines model for OfferingAssessment.
 type OfferingAssessment struct {
-	CallStepUuid     openapi_types.UUID         `json:"call_step_uuid"`
-	Comment          string                     `json:"comment"`
-	Conditions       string                     `json:"conditions"`
-	ContributionUuid openapi_types.UUID         `json:"contribution_uuid"`
-	OfferingName     string                     `json:"offering_name"`
-	OfferingUuid     openapi_types.UUID         `json:"offering_uuid"`
-	Outcome          OfferingAssessment_Outcome `json:"outcome"`
+	CallStepUuid     openapi_types.UUID `json:"call_step_uuid"`
+	Comment          string             `json:"comment"`
+	Conditions       string             `json:"conditions"`
+	ContributionUuid openapi_types.UUID `json:"contribution_uuid"`
+
+	// ContributorFullName Who wrote the assessment. Null while nobody has, and for a reader who may not know who contributed.
+	ContributorFullName *string `json:"contributor_full_name,omitempty"`
+
+	// IsAdditional Whether this is a further assessment of an offering whose own slot holds another.
+	IsAdditional bool                       `json:"is_additional"`
+	OfferingName string                     `json:"offering_name"`
+	OfferingUuid openapi_types.UUID         `json:"offering_uuid"`
+	Outcome      OfferingAssessment_Outcome `json:"outcome"`
 
 	// RecommendedLimits The amounts the offering's team recommends of each component the proposal requests, {<component type>: amount}, in the units of the request's limits; empty when it recommended none. Null on a step not collecting recommended amounts, and for a reader who may not see them.
 	RecommendedLimits     *map[string]float64    `json:"recommended_limits,omitempty"`
@@ -81686,6 +81672,9 @@ type StepContribution struct {
 	// DueAt When the contribution is due: its step's deadline, or a later date of its own the call's managers gave it.
 	DueAt *time.Time `json:"due_at"`
 
+	// IsAdditional Whether this is a further assessment of an offering whose own slot holds another: shown with its author, it decides nothing.
+	IsAdditional bool `json:"is_additional"`
+
 	// IsExtended Whether the call's managers gave the contribution more time: a due date of its own, later than its step's deadline. A date left behind by a step whose deadline moved without it is not an extension.
 	IsExtended       *bool               `json:"is_extended,omitempty"`
 	IsLead           bool                `json:"is_lead"`
@@ -81745,6 +81734,9 @@ type StepContributionWithAnswers struct {
 
 	// DueAt When the contribution is due: its step's deadline, or a later date of its own the call's managers gave it.
 	DueAt *time.Time `json:"due_at"`
+
+	// IsAdditional Whether this is a further assessment of an offering whose own slot holds another: shown with its author, it decides nothing.
+	IsAdditional bool `json:"is_additional"`
 
 	// IsExtended Whether the call's managers gave the contribution more time: a due date of its own, later than its step's deadline. A date left behind by a step whose deadline moved without it is not an extension.
 	IsExtended       *bool               `json:"is_extended,omitempty"`
@@ -172331,7 +172323,7 @@ type ClientInterface interface {
 
 	// RolesHygieneReportRetrieve Role hygiene report
 	//
-	// Staff-only. Reports roles whose name is not a machine code, whose scope or organization binding is wrong, that are silently global, or that carry permissions inert for their scope. Read-only.
+	// Staff-only. Reports roles whose name is not a machine code, whose scope or organization binding is wrong, that are silently global, that carry permissions inert for their scope, or that can add people to a project but not grant the member role. Read-only.
 	//
 	// Corresponds with GET /api/roles/hygiene_report/ (the `RolesHygieneReportRetrieve` operationId).
 	RolesHygieneReportRetrieve(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -243955,7 +243947,7 @@ func (c *Client) RolesCreate(ctx context.Context, body RolesCreateJSONRequestBod
 
 // RolesHygieneReportRetrieve Role hygiene report
 //
-// Staff-only. Reports roles whose name is not a machine code, whose scope or organization binding is wrong, that are silently global, or that carry permissions inert for their scope. Read-only.
+// Staff-only. Reports roles whose name is not a machine code, whose scope or organization binding is wrong, that are silently global, that carry permissions inert for their scope, or that can add people to a project but not grant the member role. Read-only.
 //
 // Corresponds with GET /api/roles/hygiene_report/ (the `RolesHygieneReportRetrieve` operationId).
 func (c *Client) RolesHygieneReportRetrieve(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -561324,7 +561316,7 @@ type ClientWithResponsesInterface interface {
 
 	// RolesHygieneReportRetrieveWithResponse Role hygiene report
 	//
-	// Staff-only. Reports roles whose name is not a machine code, whose scope or organization binding is wrong, that are silently global, or that carry permissions inert for their scope. Read-only.
+	// Staff-only. Reports roles whose name is not a machine code, whose scope or organization binding is wrong, that are silently global, that carry permissions inert for their scope, or that can add people to a project but not grant the member role. Read-only.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -764442,7 +764434,7 @@ func (c *ClientWithResponses) RolesCreateWithResponse(ctx context.Context, body 
 
 // RolesHygieneReportRetrieveWithResponse Role hygiene report
 //
-// Staff-only. Reports roles whose name is not a machine code, whose scope or organization binding is wrong, that are silently global, or that carry permissions inert for their scope. Read-only.
+// Staff-only. Reports roles whose name is not a machine code, whose scope or organization binding is wrong, that are silently global, that carry permissions inert for their scope, or that can add people to a project but not grant the member role. Read-only.
 //
 // Returns a wrapper object for the known response body format(s).
 //
