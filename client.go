@@ -5664,29 +5664,30 @@ func (e CustomerCreditOEnum) Valid() bool {
 
 // Defines values for CustomerEstimatedCostPolicyFieldEnum.
 const (
-	CustomerEstimatedCostPolicyFieldEnumActions                CustomerEstimatedCostPolicyFieldEnum = "actions"
-	CustomerEstimatedCostPolicyFieldEnumAffectedResourcesCount CustomerEstimatedCostPolicyFieldEnum = "affected_resources_count"
-	CustomerEstimatedCostPolicyFieldEnumBillingPriceEstimate   CustomerEstimatedCostPolicyFieldEnum = "billing_price_estimate"
-	CustomerEstimatedCostPolicyFieldEnumCostBreakdown          CustomerEstimatedCostPolicyFieldEnum = "cost_breakdown"
-	CustomerEstimatedCostPolicyFieldEnumCreated                CustomerEstimatedCostPolicyFieldEnum = "created"
-	CustomerEstimatedCostPolicyFieldEnumCreatedByFullName      CustomerEstimatedCostPolicyFieldEnum = "created_by_full_name"
-	CustomerEstimatedCostPolicyFieldEnumCreatedByUsername      CustomerEstimatedCostPolicyFieldEnum = "created_by_username"
-	CustomerEstimatedCostPolicyFieldEnumCurrentCost            CustomerEstimatedCostPolicyFieldEnum = "current_cost"
-	CustomerEstimatedCostPolicyFieldEnumCustomerCredit         CustomerEstimatedCostPolicyFieldEnum = "customer_credit"
-	CustomerEstimatedCostPolicyFieldEnumEtaDate                CustomerEstimatedCostPolicyFieldEnum = "eta_date"
-	CustomerEstimatedCostPolicyFieldEnumEtaDays                CustomerEstimatedCostPolicyFieldEnum = "eta_days"
-	CustomerEstimatedCostPolicyFieldEnumFiredDatetime          CustomerEstimatedCostPolicyFieldEnum = "fired_datetime"
-	CustomerEstimatedCostPolicyFieldEnumHasFired               CustomerEstimatedCostPolicyFieldEnum = "has_fired"
-	CustomerEstimatedCostPolicyFieldEnumLimitCost              CustomerEstimatedCostPolicyFieldEnum = "limit_cost"
-	CustomerEstimatedCostPolicyFieldEnumOptions                CustomerEstimatedCostPolicyFieldEnum = "options"
-	CustomerEstimatedCostPolicyFieldEnumPeriod                 CustomerEstimatedCostPolicyFieldEnum = "period"
-	CustomerEstimatedCostPolicyFieldEnumPeriodName             CustomerEstimatedCostPolicyFieldEnum = "period_name"
-	CustomerEstimatedCostPolicyFieldEnumScope                  CustomerEstimatedCostPolicyFieldEnum = "scope"
-	CustomerEstimatedCostPolicyFieldEnumScopeName              CustomerEstimatedCostPolicyFieldEnum = "scope_name"
-	CustomerEstimatedCostPolicyFieldEnumScopeUuid              CustomerEstimatedCostPolicyFieldEnum = "scope_uuid"
-	CustomerEstimatedCostPolicyFieldEnumTriggerStatus          CustomerEstimatedCostPolicyFieldEnum = "trigger_status"
-	CustomerEstimatedCostPolicyFieldEnumUrl                    CustomerEstimatedCostPolicyFieldEnum = "url"
-	CustomerEstimatedCostPolicyFieldEnumUuid                   CustomerEstimatedCostPolicyFieldEnum = "uuid"
+	CustomerEstimatedCostPolicyFieldEnumActions                   CustomerEstimatedCostPolicyFieldEnum = "actions"
+	CustomerEstimatedCostPolicyFieldEnumAffectedResourcesCount    CustomerEstimatedCostPolicyFieldEnum = "affected_resources_count"
+	CustomerEstimatedCostPolicyFieldEnumBillingPriceEstimate      CustomerEstimatedCostPolicyFieldEnum = "billing_price_estimate"
+	CustomerEstimatedCostPolicyFieldEnumCostBreakdown             CustomerEstimatedCostPolicyFieldEnum = "cost_breakdown"
+	CustomerEstimatedCostPolicyFieldEnumCreated                   CustomerEstimatedCostPolicyFieldEnum = "created"
+	CustomerEstimatedCostPolicyFieldEnumCreatedByFullName         CustomerEstimatedCostPolicyFieldEnum = "created_by_full_name"
+	CustomerEstimatedCostPolicyFieldEnumCreatedByUsername         CustomerEstimatedCostPolicyFieldEnum = "created_by_username"
+	CustomerEstimatedCostPolicyFieldEnumCurrentCost               CustomerEstimatedCostPolicyFieldEnum = "current_cost"
+	CustomerEstimatedCostPolicyFieldEnumCustomerCredit            CustomerEstimatedCostPolicyFieldEnum = "customer_credit"
+	CustomerEstimatedCostPolicyFieldEnumEtaDate                   CustomerEstimatedCostPolicyFieldEnum = "eta_date"
+	CustomerEstimatedCostPolicyFieldEnumEtaDays                   CustomerEstimatedCostPolicyFieldEnum = "eta_days"
+	CustomerEstimatedCostPolicyFieldEnumFiredDatetime             CustomerEstimatedCostPolicyFieldEnum = "fired_datetime"
+	CustomerEstimatedCostPolicyFieldEnumHasFired                  CustomerEstimatedCostPolicyFieldEnum = "has_fired"
+	CustomerEstimatedCostPolicyFieldEnumLimitCost                 CustomerEstimatedCostPolicyFieldEnum = "limit_cost"
+	CustomerEstimatedCostPolicyFieldEnumOptions                   CustomerEstimatedCostPolicyFieldEnum = "options"
+	CustomerEstimatedCostPolicyFieldEnumPeriod                    CustomerEstimatedCostPolicyFieldEnum = "period"
+	CustomerEstimatedCostPolicyFieldEnumPeriodName                CustomerEstimatedCostPolicyFieldEnum = "period_name"
+	CustomerEstimatedCostPolicyFieldEnumScope                     CustomerEstimatedCostPolicyFieldEnum = "scope"
+	CustomerEstimatedCostPolicyFieldEnumScopeName                 CustomerEstimatedCostPolicyFieldEnum = "scope_name"
+	CustomerEstimatedCostPolicyFieldEnumScopeUuid                 CustomerEstimatedCostPolicyFieldEnum = "scope_uuid"
+	CustomerEstimatedCostPolicyFieldEnumTriggerStatus             CustomerEstimatedCostPolicyFieldEnum = "trigger_status"
+	CustomerEstimatedCostPolicyFieldEnumUnsupportedResourcesCount CustomerEstimatedCostPolicyFieldEnum = "unsupported_resources_count"
+	CustomerEstimatedCostPolicyFieldEnumUrl                       CustomerEstimatedCostPolicyFieldEnum = "url"
+	CustomerEstimatedCostPolicyFieldEnumUuid                      CustomerEstimatedCostPolicyFieldEnum = "uuid"
 )
 
 // Valid indicates whether the value is a known member of the CustomerEstimatedCostPolicyFieldEnum enum.
@@ -5733,6 +5734,8 @@ func (e CustomerEstimatedCostPolicyFieldEnum) Valid() bool {
 	case CustomerEstimatedCostPolicyFieldEnumScopeUuid:
 		return true
 	case CustomerEstimatedCostPolicyFieldEnumTriggerStatus:
+		return true
+	case CustomerEstimatedCostPolicyFieldEnumUnsupportedResourcesCount:
 		return true
 	case CustomerEstimatedCostPolicyFieldEnumUrl:
 		return true
@@ -8122,6 +8125,7 @@ const (
 	EventMetadataResponseEventGroupsPaymentAdded                                     EventMetadataResponseEventGroups = "payment_added"
 	EventMetadataResponseEventGroupsPaymentCreated                                   EventMetadataResponseEventGroups = "payment_created"
 	EventMetadataResponseEventGroupsPaymentRemoved                                   EventMetadataResponseEventGroups = "payment_removed"
+	EventMetadataResponseEventGroupsPolicyActionUnsupported                          EventMetadataResponseEventGroups = "policy_action_unsupported"
 	EventMetadataResponseEventGroupsPolicyCreated                                    EventMetadataResponseEventGroups = "policy_created"
 	EventMetadataResponseEventGroupsPolicyDeleted                                    EventMetadataResponseEventGroups = "policy_deleted"
 	EventMetadataResponseEventGroupsPolicyNotification                               EventMetadataResponseEventGroups = "policy_notification"
@@ -8991,6 +8995,8 @@ func (e EventMetadataResponseEventGroups) Valid() bool {
 		return true
 	case EventMetadataResponseEventGroupsPaymentRemoved:
 		return true
+	case EventMetadataResponseEventGroupsPolicyActionUnsupported:
+		return true
 	case EventMetadataResponseEventGroupsPolicyCreated:
 		return true
 	case EventMetadataResponseEventGroupsPolicyDeleted:
@@ -9778,6 +9784,7 @@ const (
 	EventTypesEnumPaymentAdded                                     EventTypesEnum = "payment_added"
 	EventTypesEnumPaymentCreated                                   EventTypesEnum = "payment_created"
 	EventTypesEnumPaymentRemoved                                   EventTypesEnum = "payment_removed"
+	EventTypesEnumPolicyActionUnsupported                          EventTypesEnum = "policy_action_unsupported"
 	EventTypesEnumPolicyCreated                                    EventTypesEnum = "policy_created"
 	EventTypesEnumPolicyDeleted                                    EventTypesEnum = "policy_deleted"
 	EventTypesEnumPolicyNotification                               EventTypesEnum = "policy_notification"
@@ -10646,6 +10653,8 @@ func (e EventTypesEnum) Valid() bool {
 	case EventTypesEnumPaymentCreated:
 		return true
 	case EventTypesEnumPaymentRemoved:
+		return true
+	case EventTypesEnumPolicyActionUnsupported:
 		return true
 	case EventTypesEnumPolicyCreated:
 		return true
@@ -15654,29 +15663,30 @@ func (e OfferingDependentChangeEnum) Valid() bool {
 
 // Defines values for OfferingEstimatedCostPolicyFieldEnum.
 const (
-	OfferingEstimatedCostPolicyFieldEnumActions                OfferingEstimatedCostPolicyFieldEnum = "actions"
-	OfferingEstimatedCostPolicyFieldEnumAffectedResourcesCount OfferingEstimatedCostPolicyFieldEnum = "affected_resources_count"
-	OfferingEstimatedCostPolicyFieldEnumApplyToAll             OfferingEstimatedCostPolicyFieldEnum = "apply_to_all"
-	OfferingEstimatedCostPolicyFieldEnumCostBreakdown          OfferingEstimatedCostPolicyFieldEnum = "cost_breakdown"
-	OfferingEstimatedCostPolicyFieldEnumCreated                OfferingEstimatedCostPolicyFieldEnum = "created"
-	OfferingEstimatedCostPolicyFieldEnumCreatedByFullName      OfferingEstimatedCostPolicyFieldEnum = "created_by_full_name"
-	OfferingEstimatedCostPolicyFieldEnumCreatedByUsername      OfferingEstimatedCostPolicyFieldEnum = "created_by_username"
-	OfferingEstimatedCostPolicyFieldEnumCurrentCost            OfferingEstimatedCostPolicyFieldEnum = "current_cost"
-	OfferingEstimatedCostPolicyFieldEnumEtaDate                OfferingEstimatedCostPolicyFieldEnum = "eta_date"
-	OfferingEstimatedCostPolicyFieldEnumEtaDays                OfferingEstimatedCostPolicyFieldEnum = "eta_days"
-	OfferingEstimatedCostPolicyFieldEnumFiredDatetime          OfferingEstimatedCostPolicyFieldEnum = "fired_datetime"
-	OfferingEstimatedCostPolicyFieldEnumHasFired               OfferingEstimatedCostPolicyFieldEnum = "has_fired"
-	OfferingEstimatedCostPolicyFieldEnumLimitCost              OfferingEstimatedCostPolicyFieldEnum = "limit_cost"
-	OfferingEstimatedCostPolicyFieldEnumOptions                OfferingEstimatedCostPolicyFieldEnum = "options"
-	OfferingEstimatedCostPolicyFieldEnumOrganizationGroups     OfferingEstimatedCostPolicyFieldEnum = "organization_groups"
-	OfferingEstimatedCostPolicyFieldEnumPeriod                 OfferingEstimatedCostPolicyFieldEnum = "period"
-	OfferingEstimatedCostPolicyFieldEnumPeriodName             OfferingEstimatedCostPolicyFieldEnum = "period_name"
-	OfferingEstimatedCostPolicyFieldEnumScope                  OfferingEstimatedCostPolicyFieldEnum = "scope"
-	OfferingEstimatedCostPolicyFieldEnumScopeName              OfferingEstimatedCostPolicyFieldEnum = "scope_name"
-	OfferingEstimatedCostPolicyFieldEnumScopeUuid              OfferingEstimatedCostPolicyFieldEnum = "scope_uuid"
-	OfferingEstimatedCostPolicyFieldEnumTriggerStatus          OfferingEstimatedCostPolicyFieldEnum = "trigger_status"
-	OfferingEstimatedCostPolicyFieldEnumUrl                    OfferingEstimatedCostPolicyFieldEnum = "url"
-	OfferingEstimatedCostPolicyFieldEnumUuid                   OfferingEstimatedCostPolicyFieldEnum = "uuid"
+	OfferingEstimatedCostPolicyFieldEnumActions                   OfferingEstimatedCostPolicyFieldEnum = "actions"
+	OfferingEstimatedCostPolicyFieldEnumAffectedResourcesCount    OfferingEstimatedCostPolicyFieldEnum = "affected_resources_count"
+	OfferingEstimatedCostPolicyFieldEnumApplyToAll                OfferingEstimatedCostPolicyFieldEnum = "apply_to_all"
+	OfferingEstimatedCostPolicyFieldEnumCostBreakdown             OfferingEstimatedCostPolicyFieldEnum = "cost_breakdown"
+	OfferingEstimatedCostPolicyFieldEnumCreated                   OfferingEstimatedCostPolicyFieldEnum = "created"
+	OfferingEstimatedCostPolicyFieldEnumCreatedByFullName         OfferingEstimatedCostPolicyFieldEnum = "created_by_full_name"
+	OfferingEstimatedCostPolicyFieldEnumCreatedByUsername         OfferingEstimatedCostPolicyFieldEnum = "created_by_username"
+	OfferingEstimatedCostPolicyFieldEnumCurrentCost               OfferingEstimatedCostPolicyFieldEnum = "current_cost"
+	OfferingEstimatedCostPolicyFieldEnumEtaDate                   OfferingEstimatedCostPolicyFieldEnum = "eta_date"
+	OfferingEstimatedCostPolicyFieldEnumEtaDays                   OfferingEstimatedCostPolicyFieldEnum = "eta_days"
+	OfferingEstimatedCostPolicyFieldEnumFiredDatetime             OfferingEstimatedCostPolicyFieldEnum = "fired_datetime"
+	OfferingEstimatedCostPolicyFieldEnumHasFired                  OfferingEstimatedCostPolicyFieldEnum = "has_fired"
+	OfferingEstimatedCostPolicyFieldEnumLimitCost                 OfferingEstimatedCostPolicyFieldEnum = "limit_cost"
+	OfferingEstimatedCostPolicyFieldEnumOptions                   OfferingEstimatedCostPolicyFieldEnum = "options"
+	OfferingEstimatedCostPolicyFieldEnumOrganizationGroups        OfferingEstimatedCostPolicyFieldEnum = "organization_groups"
+	OfferingEstimatedCostPolicyFieldEnumPeriod                    OfferingEstimatedCostPolicyFieldEnum = "period"
+	OfferingEstimatedCostPolicyFieldEnumPeriodName                OfferingEstimatedCostPolicyFieldEnum = "period_name"
+	OfferingEstimatedCostPolicyFieldEnumScope                     OfferingEstimatedCostPolicyFieldEnum = "scope"
+	OfferingEstimatedCostPolicyFieldEnumScopeName                 OfferingEstimatedCostPolicyFieldEnum = "scope_name"
+	OfferingEstimatedCostPolicyFieldEnumScopeUuid                 OfferingEstimatedCostPolicyFieldEnum = "scope_uuid"
+	OfferingEstimatedCostPolicyFieldEnumTriggerStatus             OfferingEstimatedCostPolicyFieldEnum = "trigger_status"
+	OfferingEstimatedCostPolicyFieldEnumUnsupportedResourcesCount OfferingEstimatedCostPolicyFieldEnum = "unsupported_resources_count"
+	OfferingEstimatedCostPolicyFieldEnumUrl                       OfferingEstimatedCostPolicyFieldEnum = "url"
+	OfferingEstimatedCostPolicyFieldEnumUuid                      OfferingEstimatedCostPolicyFieldEnum = "uuid"
 )
 
 // Valid indicates whether the value is a known member of the OfferingEstimatedCostPolicyFieldEnum enum.
@@ -15723,6 +15733,8 @@ func (e OfferingEstimatedCostPolicyFieldEnum) Valid() bool {
 	case OfferingEstimatedCostPolicyFieldEnumScopeUuid:
 		return true
 	case OfferingEstimatedCostPolicyFieldEnumTriggerStatus:
+		return true
+	case OfferingEstimatedCostPolicyFieldEnumUnsupportedResourcesCount:
 		return true
 	case OfferingEstimatedCostPolicyFieldEnumUrl:
 		return true
@@ -22806,33 +22818,34 @@ func (e ProjectCreditOEnum) Valid() bool {
 
 // Defines values for ProjectEstimatedCostPolicyFieldEnum.
 const (
-	ProjectEstimatedCostPolicyFieldEnumActions                ProjectEstimatedCostPolicyFieldEnum = "actions"
-	ProjectEstimatedCostPolicyFieldEnumAffectedResourcesCount ProjectEstimatedCostPolicyFieldEnum = "affected_resources_count"
-	ProjectEstimatedCostPolicyFieldEnumBillingPriceEstimate   ProjectEstimatedCostPolicyFieldEnum = "billing_price_estimate"
-	ProjectEstimatedCostPolicyFieldEnumCostBreakdown          ProjectEstimatedCostPolicyFieldEnum = "cost_breakdown"
-	ProjectEstimatedCostPolicyFieldEnumCreated                ProjectEstimatedCostPolicyFieldEnum = "created"
-	ProjectEstimatedCostPolicyFieldEnumCreatedByFullName      ProjectEstimatedCostPolicyFieldEnum = "created_by_full_name"
-	ProjectEstimatedCostPolicyFieldEnumCreatedByUsername      ProjectEstimatedCostPolicyFieldEnum = "created_by_username"
-	ProjectEstimatedCostPolicyFieldEnumCurrentCost            ProjectEstimatedCostPolicyFieldEnum = "current_cost"
-	ProjectEstimatedCostPolicyFieldEnumCustomerCredit         ProjectEstimatedCostPolicyFieldEnum = "customer_credit"
-	ProjectEstimatedCostPolicyFieldEnumEtaDate                ProjectEstimatedCostPolicyFieldEnum = "eta_date"
-	ProjectEstimatedCostPolicyFieldEnumEtaDays                ProjectEstimatedCostPolicyFieldEnum = "eta_days"
-	ProjectEstimatedCostPolicyFieldEnumFiredDatetime          ProjectEstimatedCostPolicyFieldEnum = "fired_datetime"
-	ProjectEstimatedCostPolicyFieldEnumHasFired               ProjectEstimatedCostPolicyFieldEnum = "has_fired"
-	ProjectEstimatedCostPolicyFieldEnumLimitCost              ProjectEstimatedCostPolicyFieldEnum = "limit_cost"
-	ProjectEstimatedCostPolicyFieldEnumOptions                ProjectEstimatedCostPolicyFieldEnum = "options"
-	ProjectEstimatedCostPolicyFieldEnumPeriod                 ProjectEstimatedCostPolicyFieldEnum = "period"
-	ProjectEstimatedCostPolicyFieldEnumPeriodName             ProjectEstimatedCostPolicyFieldEnum = "period_name"
-	ProjectEstimatedCostPolicyFieldEnumProjectCredit          ProjectEstimatedCostPolicyFieldEnum = "project_credit"
-	ProjectEstimatedCostPolicyFieldEnumResource               ProjectEstimatedCostPolicyFieldEnum = "resource"
-	ProjectEstimatedCostPolicyFieldEnumResourceName           ProjectEstimatedCostPolicyFieldEnum = "resource_name"
-	ProjectEstimatedCostPolicyFieldEnumScope                  ProjectEstimatedCostPolicyFieldEnum = "scope"
-	ProjectEstimatedCostPolicyFieldEnumScopeName              ProjectEstimatedCostPolicyFieldEnum = "scope_name"
-	ProjectEstimatedCostPolicyFieldEnumScopeUuid              ProjectEstimatedCostPolicyFieldEnum = "scope_uuid"
-	ProjectEstimatedCostPolicyFieldEnumTriggerStatus          ProjectEstimatedCostPolicyFieldEnum = "trigger_status"
-	ProjectEstimatedCostPolicyFieldEnumUrl                    ProjectEstimatedCostPolicyFieldEnum = "url"
-	ProjectEstimatedCostPolicyFieldEnumUseCredit              ProjectEstimatedCostPolicyFieldEnum = "use_credit"
-	ProjectEstimatedCostPolicyFieldEnumUuid                   ProjectEstimatedCostPolicyFieldEnum = "uuid"
+	ProjectEstimatedCostPolicyFieldEnumActions                   ProjectEstimatedCostPolicyFieldEnum = "actions"
+	ProjectEstimatedCostPolicyFieldEnumAffectedResourcesCount    ProjectEstimatedCostPolicyFieldEnum = "affected_resources_count"
+	ProjectEstimatedCostPolicyFieldEnumBillingPriceEstimate      ProjectEstimatedCostPolicyFieldEnum = "billing_price_estimate"
+	ProjectEstimatedCostPolicyFieldEnumCostBreakdown             ProjectEstimatedCostPolicyFieldEnum = "cost_breakdown"
+	ProjectEstimatedCostPolicyFieldEnumCreated                   ProjectEstimatedCostPolicyFieldEnum = "created"
+	ProjectEstimatedCostPolicyFieldEnumCreatedByFullName         ProjectEstimatedCostPolicyFieldEnum = "created_by_full_name"
+	ProjectEstimatedCostPolicyFieldEnumCreatedByUsername         ProjectEstimatedCostPolicyFieldEnum = "created_by_username"
+	ProjectEstimatedCostPolicyFieldEnumCurrentCost               ProjectEstimatedCostPolicyFieldEnum = "current_cost"
+	ProjectEstimatedCostPolicyFieldEnumCustomerCredit            ProjectEstimatedCostPolicyFieldEnum = "customer_credit"
+	ProjectEstimatedCostPolicyFieldEnumEtaDate                   ProjectEstimatedCostPolicyFieldEnum = "eta_date"
+	ProjectEstimatedCostPolicyFieldEnumEtaDays                   ProjectEstimatedCostPolicyFieldEnum = "eta_days"
+	ProjectEstimatedCostPolicyFieldEnumFiredDatetime             ProjectEstimatedCostPolicyFieldEnum = "fired_datetime"
+	ProjectEstimatedCostPolicyFieldEnumHasFired                  ProjectEstimatedCostPolicyFieldEnum = "has_fired"
+	ProjectEstimatedCostPolicyFieldEnumLimitCost                 ProjectEstimatedCostPolicyFieldEnum = "limit_cost"
+	ProjectEstimatedCostPolicyFieldEnumOptions                   ProjectEstimatedCostPolicyFieldEnum = "options"
+	ProjectEstimatedCostPolicyFieldEnumPeriod                    ProjectEstimatedCostPolicyFieldEnum = "period"
+	ProjectEstimatedCostPolicyFieldEnumPeriodName                ProjectEstimatedCostPolicyFieldEnum = "period_name"
+	ProjectEstimatedCostPolicyFieldEnumProjectCredit             ProjectEstimatedCostPolicyFieldEnum = "project_credit"
+	ProjectEstimatedCostPolicyFieldEnumResource                  ProjectEstimatedCostPolicyFieldEnum = "resource"
+	ProjectEstimatedCostPolicyFieldEnumResourceName              ProjectEstimatedCostPolicyFieldEnum = "resource_name"
+	ProjectEstimatedCostPolicyFieldEnumScope                     ProjectEstimatedCostPolicyFieldEnum = "scope"
+	ProjectEstimatedCostPolicyFieldEnumScopeName                 ProjectEstimatedCostPolicyFieldEnum = "scope_name"
+	ProjectEstimatedCostPolicyFieldEnumScopeUuid                 ProjectEstimatedCostPolicyFieldEnum = "scope_uuid"
+	ProjectEstimatedCostPolicyFieldEnumTriggerStatus             ProjectEstimatedCostPolicyFieldEnum = "trigger_status"
+	ProjectEstimatedCostPolicyFieldEnumUnsupportedResourcesCount ProjectEstimatedCostPolicyFieldEnum = "unsupported_resources_count"
+	ProjectEstimatedCostPolicyFieldEnumUrl                       ProjectEstimatedCostPolicyFieldEnum = "url"
+	ProjectEstimatedCostPolicyFieldEnumUseCredit                 ProjectEstimatedCostPolicyFieldEnum = "use_credit"
+	ProjectEstimatedCostPolicyFieldEnumUuid                      ProjectEstimatedCostPolicyFieldEnum = "uuid"
 )
 
 // Valid indicates whether the value is a known member of the ProjectEstimatedCostPolicyFieldEnum enum.
@@ -22885,6 +22898,8 @@ func (e ProjectEstimatedCostPolicyFieldEnum) Valid() bool {
 	case ProjectEstimatedCostPolicyFieldEnumScopeUuid:
 		return true
 	case ProjectEstimatedCostPolicyFieldEnumTriggerStatus:
+		return true
+	case ProjectEstimatedCostPolicyFieldEnumUnsupportedResourcesCount:
 		return true
 	case ProjectEstimatedCostPolicyFieldEnumUrl:
 		return true
@@ -45098,8 +45113,11 @@ type CustomerEstimatedCostPolicy struct {
 	ScopeName     *string                 `json:"scope_name,omitempty"`
 	ScopeUuid     *openapi_types.UUID     `json:"scope_uuid,omitempty"`
 	TriggerStatus *PolicyTriggerStatus    `json:"trigger_status,omitempty"`
-	Url           *string                 `json:"url,omitempty"`
-	Uuid          *openapi_types.UUID     `json:"uuid,omitempty"`
+
+	// UnsupportedResourcesCount How many resources the policy covers but cannot pause, downscale or restrict, because their offering supports none of the policy's actions. Counted whether or not the policy has fired, among the resources the user may see. 0 for a policy whose actions do not depend on the offering, such as notifications, and for one that also terminates resources.
+	UnsupportedResourcesCount *int                `json:"unsupported_resources_count,omitempty"`
+	Url                       *string             `json:"url,omitempty"`
+	Uuid                      *openapi_types.UUID `json:"uuid,omitempty"`
 }
 
 // CustomerEstimatedCostPolicyFieldEnum defines model for CustomerEstimatedCostPolicyFieldEnum.
@@ -57921,8 +57939,11 @@ type OfferingEstimatedCostPolicy struct {
 	ScopeName          *string                 `json:"scope_name,omitempty"`
 	ScopeUuid          *openapi_types.UUID     `json:"scope_uuid,omitempty"`
 	TriggerStatus      *PolicyTriggerStatus    `json:"trigger_status,omitempty"`
-	Url                *string                 `json:"url,omitempty"`
-	Uuid               *openapi_types.UUID     `json:"uuid,omitempty"`
+
+	// UnsupportedResourcesCount How many resources the policy covers but cannot pause, downscale or restrict, because their offering supports none of the policy's actions. Counted whether or not the policy has fired, among the resources the user may see. 0 for a policy whose actions do not depend on the offering, such as notifications, and for one that also terminates resources.
+	UnsupportedResourcesCount *int                `json:"unsupported_resources_count,omitempty"`
+	Url                       *string             `json:"url,omitempty"`
+	Uuid                      *openapi_types.UUID `json:"uuid,omitempty"`
 }
 
 // OfferingEstimatedCostPolicyFieldEnum defines model for OfferingEstimatedCostPolicyFieldEnum.
@@ -69680,9 +69701,12 @@ type ProjectEstimatedCostPolicy struct {
 	ScopeName     *string                 `json:"scope_name,omitempty"`
 	ScopeUuid     *openapi_types.UUID     `json:"scope_uuid,omitempty"`
 	TriggerStatus *PolicyTriggerStatus    `json:"trigger_status,omitempty"`
-	Url           *string                 `json:"url,omitempty"`
-	UseCredit     *bool                   `json:"use_credit,omitempty"`
-	Uuid          *openapi_types.UUID     `json:"uuid,omitempty"`
+
+	// UnsupportedResourcesCount How many resources the policy covers but cannot pause, downscale or restrict, because their offering supports none of the policy's actions. Counted whether or not the policy has fired, among the resources the user may see. 0 for a policy whose actions do not depend on the offering, such as notifications, and for one that also terminates resources.
+	UnsupportedResourcesCount *int                `json:"unsupported_resources_count,omitempty"`
+	Url                       *string             `json:"url,omitempty"`
+	UseCredit                 *bool               `json:"use_credit,omitempty"`
+	Uuid                      *openapi_types.UUID `json:"uuid,omitempty"`
 }
 
 // ProjectEstimatedCostPolicyFieldEnum defines model for ProjectEstimatedCostPolicyFieldEnum.
