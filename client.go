@@ -8167,6 +8167,7 @@ const (
 	EventMetadataResponseEventGroupsProposalRunClosed                                EventMetadataResponseEventGroups = "proposal_run_closed"
 	EventMetadataResponseEventGroupsProposalRunOpened                                EventMetadataResponseEventGroups = "proposal_run_opened"
 	EventMetadataResponseEventGroupsProposalStepCompleted                            EventMetadataResponseEventGroups = "proposal_step_completed"
+	EventMetadataResponseEventGroupsProposalStepRevised                              EventMetadataResponseEventGroups = "proposal_step_revised"
 	EventMetadataResponseEventGroupsProposalStepSkipped                              EventMetadataResponseEventGroups = "proposal_step_skipped"
 	EventMetadataResponseEventGroupsProposalStepStarted                              EventMetadataResponseEventGroups = "proposal_step_started"
 	EventMetadataResponseEventGroupsProposalStepWithdrawn                            EventMetadataResponseEventGroups = "proposal_step_withdrawn"
@@ -9080,6 +9081,8 @@ func (e EventMetadataResponseEventGroups) Valid() bool {
 		return true
 	case EventMetadataResponseEventGroupsProposalStepCompleted:
 		return true
+	case EventMetadataResponseEventGroupsProposalStepRevised:
+		return true
 	case EventMetadataResponseEventGroupsProposalStepSkipped:
 		return true
 	case EventMetadataResponseEventGroupsProposalStepStarted:
@@ -9820,6 +9823,7 @@ const (
 	EventTypesEnumProposalRunClosed                                EventTypesEnum = "proposal_run_closed"
 	EventTypesEnumProposalRunOpened                                EventTypesEnum = "proposal_run_opened"
 	EventTypesEnumProposalStepCompleted                            EventTypesEnum = "proposal_step_completed"
+	EventTypesEnumProposalStepRevised                              EventTypesEnum = "proposal_step_revised"
 	EventTypesEnumProposalStepSkipped                              EventTypesEnum = "proposal_step_skipped"
 	EventTypesEnumProposalStepStarted                              EventTypesEnum = "proposal_step_started"
 	EventTypesEnumProposalStepWithdrawn                            EventTypesEnum = "proposal_step_withdrawn"
@@ -10732,6 +10736,8 @@ func (e EventTypesEnum) Valid() bool {
 	case EventTypesEnumProposalRunOpened:
 		return true
 	case EventTypesEnumProposalStepCompleted:
+		return true
+	case EventTypesEnumProposalStepRevised:
 		return true
 	case EventTypesEnumProposalStepSkipped:
 		return true
@@ -23610,6 +23616,7 @@ const (
 	ProposalReviewFieldEnumProposalSlug                          ProposalReviewFieldEnum = "proposal_slug"
 	ProposalReviewFieldEnumProposalUuid                          ProposalReviewFieldEnum = "proposal_uuid"
 	ProposalReviewFieldEnumRejectionCause                        ProposalReviewFieldEnum = "rejection_cause"
+	ProposalReviewFieldEnumReopening                             ProposalReviewFieldEnum = "reopening"
 	ProposalReviewFieldEnumReviewEndDate                         ProposalReviewFieldEnum = "review_end_date"
 	ProposalReviewFieldEnumReviewer                              ProposalReviewFieldEnum = "reviewer"
 	ProposalReviewFieldEnumReviewerEmail                         ProposalReviewFieldEnum = "reviewer_email"
@@ -23622,12 +23629,14 @@ const (
 	ProposalReviewFieldEnumRoundSlug                             ProposalReviewFieldEnum = "round_slug"
 	ProposalReviewFieldEnumRoundStartTime                        ProposalReviewFieldEnum = "round_start_time"
 	ProposalReviewFieldEnumRoundUuid                             ProposalReviewFieldEnum = "round_uuid"
+	ProposalReviewFieldEnumScoreAggregation                      ProposalReviewFieldEnum = "score_aggregation"
 	ProposalReviewFieldEnumScoreScale                            ProposalReviewFieldEnum = "score_scale"
 	ProposalReviewFieldEnumState                                 ProposalReviewFieldEnum = "state"
 	ProposalReviewFieldEnumSubmittedAt                           ProposalReviewFieldEnum = "submitted_at"
 	ProposalReviewFieldEnumSummaryPrivateComment                 ProposalReviewFieldEnum = "summary_private_comment"
 	ProposalReviewFieldEnumSummaryPublicComment                  ProposalReviewFieldEnum = "summary_public_comment"
 	ProposalReviewFieldEnumSummaryScore                          ProposalReviewFieldEnum = "summary_score"
+	ProposalReviewFieldEnumSummaryScoreMax                       ProposalReviewFieldEnum = "summary_score_max"
 	ProposalReviewFieldEnumUrl                                   ProposalReviewFieldEnum = "url"
 	ProposalReviewFieldEnumUuid                                  ProposalReviewFieldEnum = "uuid"
 )
@@ -23689,6 +23698,8 @@ func (e ProposalReviewFieldEnum) Valid() bool {
 		return true
 	case ProposalReviewFieldEnumRejectionCause:
 		return true
+	case ProposalReviewFieldEnumReopening:
+		return true
 	case ProposalReviewFieldEnumReviewEndDate:
 		return true
 	case ProposalReviewFieldEnumReviewer:
@@ -23713,6 +23724,8 @@ func (e ProposalReviewFieldEnum) Valid() bool {
 		return true
 	case ProposalReviewFieldEnumRoundUuid:
 		return true
+	case ProposalReviewFieldEnumScoreAggregation:
+		return true
 	case ProposalReviewFieldEnumScoreScale:
 		return true
 	case ProposalReviewFieldEnumState:
@@ -23724,6 +23737,8 @@ func (e ProposalReviewFieldEnum) Valid() bool {
 	case ProposalReviewFieldEnumSummaryPublicComment:
 		return true
 	case ProposalReviewFieldEnumSummaryScore:
+		return true
+	case ProposalReviewFieldEnumSummaryScoreMax:
 		return true
 	case ProposalReviewFieldEnumUrl:
 		return true
@@ -23997,6 +24012,7 @@ const (
 	ProtectedCallFieldEnumRequiresExpertContract              ProtectedCallFieldEnum = "requires_expert_contract"
 	ProtectedCallFieldEnumResourceTemplateSelectionMode       ProtectedCallFieldEnum = "resource_template_selection_mode"
 	ProtectedCallFieldEnumResourceTemplates                   ProtectedCallFieldEnum = "resource_templates"
+	ProtectedCallFieldEnumReviewScoreAggregation              ProtectedCallFieldEnum = "review_score_aggregation"
 	ProtectedCallFieldEnumReviewScoreMax                      ProtectedCallFieldEnum = "review_score_max"
 	ProtectedCallFieldEnumReviewScoreMin                      ProtectedCallFieldEnum = "review_score_min"
 	ProtectedCallFieldEnumReviewScoreStep                     ProtectedCallFieldEnum = "review_score_step"
@@ -24142,6 +24158,8 @@ func (e ProtectedCallFieldEnum) Valid() bool {
 	case ProtectedCallFieldEnumResourceTemplateSelectionMode:
 		return true
 	case ProtectedCallFieldEnumResourceTemplates:
+		return true
+	case ProtectedCallFieldEnumReviewScoreAggregation:
 		return true
 	case ProtectedCallFieldEnumReviewScoreMax:
 		return true
@@ -27667,6 +27685,24 @@ func (e ResultNoticeEnum) Valid() bool {
 	case ResultNoticeEnumAwardResponse:
 		return true
 	case ResultNoticeEnumDecision:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ReviewScoreAggregationEnum.
+const (
+	ReviewScoreAggregationEnumMean ReviewScoreAggregationEnum = "mean"
+	ReviewScoreAggregationEnumSum  ReviewScoreAggregationEnum = "sum"
+)
+
+// Valid indicates whether the value is a known member of the ReviewScoreAggregationEnum enum.
+func (e ReviewScoreAggregationEnum) Valid() bool {
+	switch e {
+	case ReviewScoreAggregationEnumMean:
+		return true
+	case ReviewScoreAggregationEnumSum:
 		return true
 	default:
 		return false
@@ -39539,6 +39575,12 @@ type CallWorkflowStep struct {
 	// ParallelWithPrevious Start together with the step before it, as one stage: every step of a stage starts at once, and the next stage starts when all of them have ended.
 	ParallelWithPrevious *bool `json:"parallel_with_previous,omitempty"`
 
+	// PassingScorePerCriterion Passing line: the lowest score each criterion of the step, or each rating question of its form, may have, averaged over the step's submitted work. A proposal below it is marked for the call team; nothing is blocked or rejected.
+	PassingScorePerCriterion *string `json:"passing_score_per_criterion,omitempty"`
+
+	// PassingScoreTotal Passing line: the lowest score the step may give a proposal. A proposal below it is marked for the call team; nothing is blocked or rejected.
+	PassingScoreTotal *string `json:"passing_score_total,omitempty"`
+
 	// PerRequestedOffering One contribution per offering the proposal requests, which any member of that offering's team may fill.
 	PerRequestedOffering *bool `json:"per_requested_offering,omitempty"`
 
@@ -39775,6 +39817,12 @@ type CallWorkflowStepRequest struct {
 
 	// ParallelWithPrevious Start together with the step before it, as one stage: every step of a stage starts at once, and the next stage starts when all of them have ended.
 	ParallelWithPrevious *bool `json:"parallel_with_previous,omitempty"`
+
+	// PassingScorePerCriterion Passing line: the lowest score each criterion of the step, or each rating question of its form, may have, averaged over the step's submitted work. A proposal below it is marked for the call team; nothing is blocked or rejected.
+	PassingScorePerCriterion *string `json:"passing_score_per_criterion,omitempty"`
+
+	// PassingScoreTotal Passing line: the lowest score the step may give a proposal. A proposal below it is marked for the call team; nothing is blocked or rejected.
+	PassingScoreTotal *string `json:"passing_score_total,omitempty"`
 
 	// PerRequestedOffering One contribution per offering the proposal requests, which any member of that offering's team may fill.
 	PerRequestedOffering *bool `json:"per_requested_offering,omitempty"`
@@ -64041,6 +64089,16 @@ type PartitionSummary struct {
 	Uuid *openapi_types.UUID `json:"uuid,omitempty"`
 }
 
+// PassingLineFailure defines model for PassingLineFailure.
+type PassingLineFailure struct {
+	// Criterion The criterion, or rating question, scored too low; null when it is the step's score.
+	Criterion *string `json:"criterion"`
+
+	// Required The passing line.
+	Required float64 `json:"required"`
+	Score    float64 `json:"score"`
+}
+
 // PasskeyAssertionFinishRequest defines model for PasskeyAssertionFinishRequest.
 type PasskeyAssertionFinishRequest struct {
 	Ceremony   openapi_types.UUID     `json:"ceremony"`
@@ -64733,6 +64791,12 @@ type PatchedCallWorkflowStepRequest struct {
 
 	// ParallelWithPrevious Start together with the step before it, as one stage: every step of a stage starts at once, and the next stage starts when all of them have ended.
 	ParallelWithPrevious *bool `json:"parallel_with_previous,omitempty"`
+
+	// PassingScorePerCriterion Passing line: the lowest score each criterion of the step, or each rating question of its form, may have, averaged over the step's submitted work. A proposal below it is marked for the call team; nothing is blocked or rejected.
+	PassingScorePerCriterion *string `json:"passing_score_per_criterion,omitempty"`
+
+	// PassingScoreTotal Passing line: the lowest score the step may give a proposal. A proposal below it is marked for the call team; nothing is blocked or rejected.
+	PassingScoreTotal *string `json:"passing_score_total,omitempty"`
 
 	// PerRequestedOffering One contribution per offering the proposal requests, which any member of that offering's team may fill.
 	PerRequestedOffering *bool `json:"per_requested_offering,omitempty"`
@@ -66687,7 +66751,7 @@ type PatchedProposalReviewRequest struct {
 	CommentResourceRequests               *string `json:"comment_resource_requests,omitempty"`
 	CommentTeam                           *string `json:"comment_team,omitempty"`
 
-	// CriteriaScores Score per criterion, on score_scale, keyed by criterion UUID. Writing it replaces the scores, and summary_score becomes their weighted average, rounded half up to the nearest score of the scale.
+	// CriteriaScores Score per criterion, on score_scale, keyed by criterion UUID. Writing it replaces the scores, and summary_score becomes their weighted average, rounded half up to the nearest score of the scale, or their weighted sum on a call that sums them.
 	CriteriaScores *map[string]*float64 `json:"criteria_scores,omitempty"`
 
 	// OverrideWorkloadLimit Create the review even if this takes the reviewer above their maximum number of open assignments in the call's reviewer pool. The override is logged.
@@ -66695,7 +66759,7 @@ type PatchedProposalReviewRequest struct {
 	SummaryPrivateComment *string `json:"summary_private_comment,omitempty"`
 	SummaryPublicComment  *string `json:"summary_public_comment,omitempty"`
 
-	// SummaryScore The review's overall score, on score_scale; null until rated. When the step has criteria, it is their weighted average.
+	// SummaryScore The review's overall score, on score_scale; null until rated. When the step has criteria, it is their weighted average, or on a call that sums them their weighted sum, up to summary_score_max.
 	SummaryScore *float64 `json:"summary_score,omitempty"`
 }
 
@@ -66788,6 +66852,9 @@ type PatchedProtectedCallRequest struct {
 
 	// ResourceTemplateSelectionMode Whether a proposal may request several of the call's resource templates or at most one of them. Cannot be set to single while a draft proposal holds several resource requests.
 	ResourceTemplateSelectionMode *ResourceTemplateSelectionModeEnum `json:"resource_template_selection_mode,omitempty"`
+
+	// ReviewScoreAggregation How the scores of the criteria make a review's score, and those of the rating questions of a step's form the score of the form: mean for their weighted average, sum for their weighted sum, whose maximum is the highest score times the number of criteria. Locked with the scale: cannot be changed once the call has a score on it.
+	ReviewScoreAggregation *ReviewScoreAggregationEnum `json:"review_score_aggregation,omitempty"`
 
 	// ReviewScoreMax The highest score of the call's review scale. Cannot be changed once the call has a score on it: a scored review, or a rating on a step's form that takes the call's scale.
 	ReviewScoreMax *float64 `json:"review_score_max,omitempty"`
@@ -66923,6 +66990,9 @@ type PatchedProtectedCallRequestForm struct {
 	// ResourceTemplateSelectionMode Whether a proposal may request several of the call's resource templates or at most one of them. Cannot be set to single while a draft proposal holds several resource requests.
 	ResourceTemplateSelectionMode *ResourceTemplateSelectionModeEnum `json:"resource_template_selection_mode,omitempty"`
 
+	// ReviewScoreAggregation How the scores of the criteria make a review's score, and those of the rating questions of a step's form the score of the form: mean for their weighted average, sum for their weighted sum, whose maximum is the highest score times the number of criteria. Locked with the scale: cannot be changed once the call has a score on it.
+	ReviewScoreAggregation *ReviewScoreAggregationEnum `json:"review_score_aggregation,omitempty"`
+
 	// ReviewScoreMax The highest score of the call's review scale. Cannot be changed once the call has a score on it: a scored review, or a rating on a step's form that takes the call's scale.
 	ReviewScoreMax *float64 `json:"review_score_max,omitempty"`
 
@@ -67056,6 +67126,9 @@ type PatchedProtectedCallRequestMultipart struct {
 
 	// ResourceTemplateSelectionMode Whether a proposal may request several of the call's resource templates or at most one of them. Cannot be set to single while a draft proposal holds several resource requests.
 	ResourceTemplateSelectionMode *ResourceTemplateSelectionModeEnum `json:"resource_template_selection_mode,omitempty"`
+
+	// ReviewScoreAggregation How the scores of the criteria make a review's score, and those of the rating questions of a step's form the score of the form: mean for their weighted average, sum for their weighted sum, whose maximum is the highest score times the number of criteria. Locked with the scale: cannot be changed once the call has a score on it.
+	ReviewScoreAggregation *ReviewScoreAggregationEnum `json:"review_score_aggregation,omitempty"`
 
 	// ReviewScoreMax The highest score of the call's review scale. Cannot be changed once the call has a score on it: a scored review, or a rating on a step's form that takes the call's scale.
 	ReviewScoreMax *float64 `json:"review_score_max,omitempty"`
@@ -68759,6 +68832,9 @@ type PortfolioReportBlock struct {
 	// MeanScore Mean overall score of the submitted reviews, in points. Null when they were scored on calls with different scales.
 	MeanScore *float64 `json:"mean_score"`
 
+	// MeanScoreMax The highest mean_score could be; null when it is null.
+	MeanScoreMax *float64 `json:"mean_score_max"`
+
 	// MeanScorePercent Mean overall score of the submitted reviews, as a percentage of each review's call scale: 0 for the lowest score, 100 for the highest.
 	MeanScorePercent *float64 `json:"mean_score_percent"`
 
@@ -68800,6 +68876,9 @@ type PortfolioReportCall struct {
 
 	// MeanScore Mean overall score of the submitted reviews, in points. Null when they were scored on calls with different scales.
 	MeanScore *float64 `json:"mean_score"`
+
+	// MeanScoreMax The highest mean_score could be; null when it is null.
+	MeanScoreMax *float64 `json:"mean_score_max"`
 
 	// MeanScorePercent Mean overall score of the submitted reviews, as a percentage of each review's call scale: 0 for the lowest score, 100 for the highest.
 	MeanScorePercent *float64 `json:"mean_score_percent"`
@@ -68856,6 +68935,9 @@ type PortfolioReportRound struct {
 
 	// MeanScore Mean overall score of the submitted reviews, in points. Null when they were scored on calls with different scales.
 	MeanScore *float64 `json:"mean_score"`
+
+	// MeanScoreMax The highest mean_score could be; null when it is null.
+	MeanScoreMax *float64 `json:"mean_score_max"`
 
 	// MeanScorePercent Mean overall score of the submitted reviews, as a percentage of each review's call scale: 0 for the lowest score, 100 for the highest.
 	MeanScorePercent *float64 `json:"mean_score_percent"`
@@ -70411,7 +70493,7 @@ type ProposalChangeRequest struct {
 	ContributionUuid *openapi_types.UUID `json:"contribution_uuid,omitempty"`
 	Created          *time.Time          `json:"created,omitempty"`
 
-	// DueAt When the changes are due. Past it, the request lapses and the step returns to its actor.
+	// DueAt When the changes are due. Past it, a request to the applicant lapses and the step returns to its actor; a reopened contribution stays open.
 	DueAt  *time.Time `json:"due_at,omitempty"`
 	IsOpen *bool      `json:"is_open,omitempty"`
 
@@ -70587,7 +70669,10 @@ type ProposalRanking struct {
 	Round                      openapi_types.UUID     `json:"round"`
 	RoundName                  *string                `json:"round_name,omitempty"`
 	RoundUuid                  *openapi_types.UUID    `json:"round_uuid,omitempty"`
-	Uuid                       *openapi_types.UUID    `json:"uuid,omitempty"`
+
+	// StepScores What the call's assessment steps scored the proposal, and whether it is below a step's passing line. Listed on a call that sums its criteria, and for steps with a passing line; empty otherwise, and for readers outside the call team.
+	StepScores *[]StepScore        `json:"step_scores,omitempty"`
+	Uuid       *openapi_types.UUID `json:"uuid,omitempty"`
 }
 
 // ProposalRankingOEnum defines model for ProposalRankingOEnum.
@@ -70658,7 +70743,7 @@ type ProposalReview struct {
 	// Criteria The criteria of the step the review is given in, each rated on score_scale in criteria_scores and weighted in the summary_score. Empty when the step has none, and the review is then rated by its summary_score alone.
 	Criteria *[]ReviewCriterion `json:"criteria,omitempty"`
 
-	// CriteriaScores Score per criterion, on score_scale, keyed by criterion UUID. Writing it replaces the scores, and summary_score becomes their weighted average, rounded half up to the nearest score of the scale.
+	// CriteriaScores Score per criterion, on score_scale, keyed by criterion UUID. Writing it replaces the scores, and summary_score becomes their weighted average, rounded half up to the nearest score of the scale, or their weighted sum on a call that sums them.
 	CriteriaScores *map[string]*float64 `json:"criteria_scores,omitempty"`
 
 	// DeclineReason Why the reviewer sent the review back, as they gave it. For the call team only; empty when no reason was given, and on reviews that expired or were withdrawn.
@@ -70672,6 +70757,9 @@ type ProposalReview struct {
 	// RejectionCause Why a rejected review was closed: declined by the reviewer, expired at its deadline, withdrawn when the reviewer joined the proposal team, or closed when the proposal was decided. Empty on reviews not rejected, and on those rejected before this was recorded.
 	RejectionCause *ProposalReview_RejectionCause `json:"rejection_cause,omitempty"`
 
+	// Reopening The latest time the call's managers reopened the review for its reviewer, with what is to change. Null when they never did, and for a reader not told of it: the applicant team, and the other reviewers. While it is being revised, whoever reads it as an input of their own step reads no scores or comments.
+	Reopening *StepContributionReopening `json:"reopening,omitempty"`
+
 	// ReviewEndDate When the review is due, or None when nothing sets a deadline.
 	//
 	// The deadline of the step the review contributes to. A review whose
@@ -70680,6 +70768,9 @@ type ProposalReview struct {
 	// deadlines. A review created by accepting an assignment is also due no
 	// earlier than its assignment batch's deadline, so extending the batch
 	// deadline moves the deadline of the reviews accepted from it.
+	//
+	// A review reopened for its reviewer is due when it was reopened for,
+	// whatever its step's deadline was.
 	ReviewEndDate        *time.Time           `json:"review_end_date,omitempty"`
 	Reviewer             *string              `json:"reviewer,omitempty"`
 	ReviewerEmail        *openapi_types.Email `json:"reviewer_email,omitempty"`
@@ -70695,6 +70786,9 @@ type ProposalReview struct {
 	RoundStartTime  *time.Time          `json:"round_start_time,omitempty"`
 	RoundUuid       *openapi_types.UUID `json:"round_uuid,omitempty"`
 
+	// ScoreAggregation How criteria_scores make summary_score: their weighted average, or their weighted sum.
+	ScoreAggregation *ReviewScoreAggregationEnum `json:"score_aggregation,omitempty"`
+
 	// ScoreScale The scale the review is scored on, its call's: every score is a number from min to max in steps of step.
 	ScoreScale *ReviewScale             `json:"score_scale,omitempty"`
 	State      *ProposalReviewStateEnum `json:"state,omitempty"`
@@ -70704,10 +70798,13 @@ type ProposalReview struct {
 	SummaryPrivateComment *string    `json:"summary_private_comment,omitempty"`
 	SummaryPublicComment  *string    `json:"summary_public_comment,omitempty"`
 
-	// SummaryScore The review's overall score, on score_scale; null until rated. When the step has criteria, it is their weighted average.
-	SummaryScore *float64            `json:"summary_score,omitempty"`
-	Url          *string             `json:"url,omitempty"`
-	Uuid         *openapi_types.UUID `json:"uuid,omitempty"`
+	// SummaryScore The review's overall score, on score_scale; null until rated. When the step has criteria, it is their weighted average, or on a call that sums them their weighted sum, up to summary_score_max.
+	SummaryScore *float64 `json:"summary_score,omitempty"`
+
+	// SummaryScoreMax The highest summary_score the review can have: the scale's highest score, times the number of criteria where they are summed.
+	SummaryScoreMax *float64            `json:"summary_score_max,omitempty"`
+	Url             *string             `json:"url,omitempty"`
+	Uuid            *openapi_types.UUID `json:"uuid,omitempty"`
 }
 
 // ProposalReview_RejectionCause Why a rejected review was closed: declined by the reviewer, expired at its deadline, withdrawn when the reviewer joined the proposal team, or closed when the proposal was decided. Empty on reviews not rejected, and on those rejected before this was recorded.
@@ -70730,7 +70827,7 @@ type ProposalReviewRequest struct {
 	CommentResourceRequests               *string `json:"comment_resource_requests,omitempty"`
 	CommentTeam                           *string `json:"comment_team,omitempty"`
 
-	// CriteriaScores Score per criterion, on score_scale, keyed by criterion UUID. Writing it replaces the scores, and summary_score becomes their weighted average, rounded half up to the nearest score of the scale.
+	// CriteriaScores Score per criterion, on score_scale, keyed by criterion UUID. Writing it replaces the scores, and summary_score becomes their weighted average, rounded half up to the nearest score of the scale, or their weighted sum on a call that sums them.
 	CriteriaScores *map[string]*float64 `json:"criteria_scores,omitempty"`
 
 	// OverrideWorkloadLimit Create the review even if this takes the reviewer above their maximum number of open assignments in the call's reviewer pool. The override is logged.
@@ -70740,7 +70837,7 @@ type ProposalReviewRequest struct {
 	SummaryPrivateComment *string `json:"summary_private_comment,omitempty"`
 	SummaryPublicComment  *string `json:"summary_public_comment,omitempty"`
 
-	// SummaryScore The review's overall score, on score_scale; null until rated. When the step has criteria, it is their weighted average.
+	// SummaryScore The review's overall score, on score_scale; null until rated. When the step has criteria, it is their weighted average, or on a call that sums them their weighted sum, up to summary_score_max.
 	SummaryScore *float64 `json:"summary_score,omitempty"`
 }
 
@@ -71170,10 +71267,13 @@ type ProposalWorkflowStepInstance struct {
 	StatusLabel *string `json:"status_label,omitempty"`
 
 	// Step Key of the call step, copied from it.
-	Step            *string             `json:"step,omitempty"`
-	StepDescription *string             `json:"step_description,omitempty"`
-	StepName        *string             `json:"step_name,omitempty"`
-	Uuid            *openapi_types.UUID `json:"uuid,omitempty"`
+	Step            *string `json:"step,omitempty"`
+	StepDescription *string `json:"step_description,omitempty"`
+	StepName        *string `json:"step_name,omitempty"`
+
+	// StepScore What the assessment step's submitted work scored the proposal, out of what, and whether it is below the step's passing line. On a call that sums its criteria, and on a step with a passing line; null otherwise, while nothing is scored, and for readers outside the call team, the step's own evaluators included.
+	StepScore *StepScore          `json:"step_score,omitempty"`
+	Uuid      *openapi_types.UUID `json:"uuid,omitempty"`
 
 	// WaitingFor Why the active step cannot move on without someone being added or a call manager acting in another's place, with the way forward; null when its own people can move it, and for readers outside the call team.
 	WaitingFor *string `json:"waiting_for,omitempty"`
@@ -71335,6 +71435,9 @@ type ProtectedCall struct {
 	ResourceTemplateSelectionMode *ResourceTemplateSelectionModeEnum `json:"resource_template_selection_mode,omitempty"`
 	ResourceTemplates             *[]CallResourceTemplate            `json:"resource_templates,omitempty"`
 
+	// ReviewScoreAggregation How the scores of the criteria make a review's score, and those of the rating questions of a step's form the score of the form: mean for their weighted average, sum for their weighted sum, whose maximum is the highest score times the number of criteria. Locked with the scale: cannot be changed once the call has a score on it.
+	ReviewScoreAggregation *ReviewScoreAggregationEnum `json:"review_score_aggregation,omitempty"`
+
 	// ReviewScoreMax The highest score of the call's review scale. Cannot be changed once the call has a score on it: a scored review, or a rating on a step's form that takes the call's scale.
 	ReviewScoreMax *float64 `json:"review_score_max,omitempty"`
 
@@ -71489,6 +71592,9 @@ type ProtectedCallRequest struct {
 	// ResourceTemplateSelectionMode Whether a proposal may request several of the call's resource templates or at most one of them. Cannot be set to single while a draft proposal holds several resource requests.
 	ResourceTemplateSelectionMode *ResourceTemplateSelectionModeEnum `json:"resource_template_selection_mode,omitempty"`
 
+	// ReviewScoreAggregation How the scores of the criteria make a review's score, and those of the rating questions of a step's form the score of the form: mean for their weighted average, sum for their weighted sum, whose maximum is the highest score times the number of criteria. Locked with the scale: cannot be changed once the call has a score on it.
+	ReviewScoreAggregation *ReviewScoreAggregationEnum `json:"review_score_aggregation,omitempty"`
+
 	// ReviewScoreMax The highest score of the call's review scale. Cannot be changed once the call has a score on it: a scored review, or a rating on a step's form that takes the call's scale.
 	ReviewScoreMax *float64 `json:"review_score_max,omitempty"`
 
@@ -71624,6 +71730,9 @@ type ProtectedCallRequestForm struct {
 	// ResourceTemplateSelectionMode Whether a proposal may request several of the call's resource templates or at most one of them. Cannot be set to single while a draft proposal holds several resource requests.
 	ResourceTemplateSelectionMode *ResourceTemplateSelectionModeEnum `json:"resource_template_selection_mode,omitempty"`
 
+	// ReviewScoreAggregation How the scores of the criteria make a review's score, and those of the rating questions of a step's form the score of the form: mean for their weighted average, sum for their weighted sum, whose maximum is the highest score times the number of criteria. Locked with the scale: cannot be changed once the call has a score on it.
+	ReviewScoreAggregation *ReviewScoreAggregationEnum `json:"review_score_aggregation,omitempty"`
+
 	// ReviewScoreMax The highest score of the call's review scale. Cannot be changed once the call has a score on it: a scored review, or a rating on a step's form that takes the call's scale.
 	ReviewScoreMax *float64 `json:"review_score_max,omitempty"`
 
@@ -71758,6 +71867,9 @@ type ProtectedCallRequestMultipart struct {
 
 	// ResourceTemplateSelectionMode Whether a proposal may request several of the call's resource templates or at most one of them. Cannot be set to single while a draft proposal holds several resource requests.
 	ResourceTemplateSelectionMode *ResourceTemplateSelectionModeEnum `json:"resource_template_selection_mode,omitempty"`
+
+	// ReviewScoreAggregation How the scores of the criteria make a review's score, and those of the rating questions of a step's form the score of the form: mean for their weighted average, sum for their weighted sum, whose maximum is the highest score times the number of criteria. Locked with the scale: cannot be changed once the call has a score on it.
+	ReviewScoreAggregation *ReviewScoreAggregationEnum `json:"review_score_aggregation,omitempty"`
 
 	// ReviewScoreMax The highest score of the call's review scale. Cannot be changed once the call has a score on it: a scored review, or a rating on a step's form that takes the call's scale.
 	ReviewScoreMax *float64 `json:"review_score_max,omitempty"`
@@ -75737,10 +75849,17 @@ type RenewalTermEnum string
 
 // ReopenContributionRequest defines model for ReopenContributionRequest.
 type ReopenContributionRequest struct {
-	ContributionUuid openapi_types.UUID `json:"contribution_uuid"`
+	// ContributionUuid The contribution to reopen.
+	ContributionUuid *openapi_types.UUID `json:"contribution_uuid,omitempty"`
+
+	// DueAt When the revised contribution is due, in the future. By default with its step while that is active, else, and for a review, after the step's duration, counted from now.
+	DueAt *time.Time `json:"due_at,omitempty"`
 
 	// Message What is to change, for the contributor. Never shown to the applicant.
 	Message string `json:"message"`
+
+	// ReviewUuid The review to reopen, in place of its contribution_uuid.
+	ReviewUuid *openapi_types.UUID `json:"review_uuid,omitempty"`
 }
 
 // ReopenDecisionRequest defines model for ReopenDecisionRequest.
@@ -77437,6 +77556,9 @@ type ReviewScale struct {
 	Step *float64 `json:"step,omitempty"`
 }
 
+// ReviewScoreAggregationEnum defines model for ReviewScoreAggregationEnum.
+type ReviewScoreAggregationEnum string
+
 // ReviewSubmitRequest defines model for ReviewSubmitRequest.
 type ReviewSubmitRequest struct {
 	// CoiConfirmed Reviewer confirmed absence of conflict of interest with this proposal.
@@ -77447,7 +77569,7 @@ type ReviewSubmitRequest struct {
 	SummaryPrivateComment *string              `json:"summary_private_comment,omitempty"`
 	SummaryPublicComment  *string              `json:"summary_public_comment,omitempty"`
 
-	// SummaryScore The review's overall score, on the review's score_scale.
+	// SummaryScore The review's overall score, on the review's score_scale. Worked out from criteria_scores when the step has criteria.
 	SummaryScore *float64 `json:"summary_score,omitempty"`
 }
 
@@ -77806,6 +77928,9 @@ type ReviewerReportRow struct {
 	// MeanScore Mean overall score of the submitted reviews, in points. Null when the report covers calls with different scales.
 	MeanScore *float64 `json:"mean_score"`
 
+	// MeanScoreMax The highest mean_score could be; null when it is null.
+	MeanScoreMax *float64 `json:"mean_score_max"`
+
 	// MeanScorePercent Mean overall score of the submitted reviews, as a percentage of each review's call scale: 0 for the lowest score, 100 for the highest.
 	MeanScorePercent *float64 `json:"mean_score_percent"`
 
@@ -77903,6 +78028,9 @@ type ReviewerStats struct {
 
 	// AverageScoreGiven Mean overall score of the submitted reviews, in points. Null when they were scored on calls with different scales.
 	AverageScoreGiven *float64 `json:"average_score_given,omitempty"`
+
+	// AverageScoreGivenMax The highest average_score_given could be; null when it is null.
+	AverageScoreGivenMax *float64 `json:"average_score_given_max,omitempty"`
 
 	// AverageScoreGivenPercent Mean overall score of the submitted reviews, as a percentage of each review's call scale: 0 for the lowest score, 100 for the highest.
 	AverageScoreGivenPercent *float64 `json:"average_score_given_percent,omitempty"`
@@ -81760,10 +81888,13 @@ type StepContribution struct {
 	RecommendableComponents *[]string `json:"recommendable_components,omitempty"`
 
 	// RecommendedLimits Per-offering slot of a step collecting recommended amounts: the amounts its offering's team recommends of each component the proposal requests, {<component type>: amount}, in the units of the request's limits; recorded on submission. Null on any other slot, and for a reader who may not see them: the applicant team reads them only in a report released to it.
-	RecommendedLimits     *map[string]float64    `json:"recommended_limits,omitempty"`
-	RequestedOfferingUuid *openapi_types.UUID    `json:"requested_offering_uuid,omitempty"`
-	ReviewUuid            *openapi_types.UUID    `json:"review_uuid,omitempty"`
-	Status                StepContributionStatus `json:"status"`
+	RecommendedLimits *map[string]float64 `json:"recommended_limits,omitempty"`
+
+	// Reopening The latest time the call's managers reopened the contribution. Null when they never did, and for a reader not told of it: the applicant team, and its contributor's peers unless they work from it.
+	Reopening             *StepContributionReopening `json:"reopening,omitempty"`
+	RequestedOfferingUuid *openapi_types.UUID        `json:"requested_offering_uuid,omitempty"`
+	ReviewUuid            *openapi_types.UUID        `json:"review_uuid,omitempty"`
+	Status                StepContributionStatus     `json:"status"`
 
 	// StepDeadline The deadline of its step; due_at later than it is an extension.
 	StepDeadline            *time.Time         `json:"step_deadline"`
@@ -81771,6 +81902,25 @@ type StepContribution struct {
 	SubmittedAt             *time.Time         `json:"submitted_at"`
 	UnansweredRequiredCount *int               `json:"unanswered_required_count,omitempty"`
 	Uuid                    openapi_types.UUID `json:"uuid"`
+}
+
+// StepContributionReopening defines model for StepContributionReopening.
+type StepContributionReopening struct {
+	ChangeRequestUuid *openapi_types.UUID `json:"change_request_uuid,omitempty"`
+	DueAt             *time.Time          `json:"due_at,omitempty"`
+
+	// IsBeingRevised Whether it has not been submitted again since.
+	IsBeingRevised *bool `json:"is_being_revised,omitempty"`
+
+	// Message What is to change.
+	Message    *string    `json:"message,omitempty"`
+	ReopenedAt *time.Time `json:"reopened_at,omitempty"`
+
+	// ReopenedByName Who reopened it. Null for whoever reads it only as an input of their own step.
+	ReopenedByName *string `json:"reopened_by_name,omitempty"`
+
+	// ResubmittedAt When it was submitted again. Null while it is being revised, and when the reopening ended without that.
+	ResubmittedAt *time.Time `json:"resubmitted_at,omitempty"`
 }
 
 // StepContributionStatus defines model for StepContributionStatus.
@@ -81823,10 +81973,13 @@ type StepContributionWithAnswers struct {
 	RecommendableComponents *[]string `json:"recommendable_components,omitempty"`
 
 	// RecommendedLimits Per-offering slot of a step collecting recommended amounts: the amounts its offering's team recommends of each component the proposal requests, {<component type>: amount}, in the units of the request's limits; recorded on submission. Null on any other slot, and for a reader who may not see them: the applicant team reads them only in a report released to it.
-	RecommendedLimits     *map[string]float64    `json:"recommended_limits,omitempty"`
-	RequestedOfferingUuid *openapi_types.UUID    `json:"requested_offering_uuid,omitempty"`
-	ReviewUuid            *openapi_types.UUID    `json:"review_uuid,omitempty"`
-	Status                StepContributionStatus `json:"status"`
+	RecommendedLimits *map[string]float64 `json:"recommended_limits,omitempty"`
+
+	// Reopening The latest time the call's managers reopened the contribution. Null when they never did, and for a reader not told of it: the applicant team, and its contributor's peers unless they work from it.
+	Reopening             *StepContributionReopening `json:"reopening,omitempty"`
+	RequestedOfferingUuid *openapi_types.UUID        `json:"requested_offering_uuid,omitempty"`
+	ReviewUuid            *openapi_types.UUID        `json:"review_uuid,omitempty"`
+	Status                StepContributionStatus     `json:"status"`
 
 	// StepDeadline The deadline of its step; due_at later than it is an extension.
 	StepDeadline            *time.Time          `json:"step_deadline"`
@@ -81982,8 +82135,32 @@ type StepRunConditionRequest struct {
 	Step *string `json:"step,omitempty"`
 }
 
+// StepScore defines model for StepScore.
+type StepScore struct {
+	// BelowPassingLine Whether the proposal is below the step's passing line; null on a step without one. It blocks and rejects nothing.
+	BelowPassingLine *bool `json:"below_passing_line"`
+
+	// Failures What is below the passing line.
+	Failures []PassingLineFailure `json:"failures"`
+
+	// MaxScore The highest the score could be; null when a rating question sets none, or a mean is taken over different ones.
+	MaxScore                 *float64 `json:"max_score"`
+	PassingScorePerCriterion *float64 `json:"passing_score_per_criterion"`
+	PassingScoreTotal        *float64 `json:"passing_score_total"`
+
+	// Score The score the step's submitted work gave the proposal.
+	Score    float64 `json:"score"`
+	StepName string  `json:"step_name"`
+
+	// StepUuid UUID of the call's step.
+	StepUuid string `json:"step_uuid"`
+}
+
 // StepScoreGate defines model for StepScoreGate.
 type StepScoreGate struct {
+	// MaxScore The highest the score could be; null while there is no score, or when it averages scores with different maximums.
+	MaxScore *float64 `json:"max_score"`
+
 	// Passes Whether the step may be completed with an outcome other than declined.
 	Passes bool `json:"passes"`
 
@@ -85591,20 +85768,22 @@ type WorkflowDescriptionStep struct {
 	Enabled              bool                           `json:"enabled"`
 
 	// Extra Fields of features described by extensions.
-	Extra                map[string]interface{}       `json:"extra"`
-	IncludeAwardResponse bool                         `json:"include_award_response"`
-	InputSteps           []string                     `json:"input_steps"`
-	IsAllocationDecision bool                         `json:"is_allocation_decision"`
-	Key                  string                       `json:"key"`
-	Kind                 string                       `json:"kind"`
-	MinScoreThreshold    *string                      `json:"min_score_threshold"`
-	Name                 string                       `json:"name"`
-	Notifications        []WorkflowDescriptionRule    `json:"notifications"`
-	OnNegative           *string                      `json:"on_negative"`
-	Order                *int                         `json:"order"`
-	OutcomeSet           *string                      `json:"outcome_set"`
-	Outcomes             []WorkflowDescriptionOutcome `json:"outcomes"`
-	ParallelWithPrevious bool                         `json:"parallel_with_previous"`
+	Extra                    map[string]interface{}       `json:"extra"`
+	IncludeAwardResponse     bool                         `json:"include_award_response"`
+	InputSteps               []string                     `json:"input_steps"`
+	IsAllocationDecision     bool                         `json:"is_allocation_decision"`
+	Key                      string                       `json:"key"`
+	Kind                     string                       `json:"kind"`
+	MinScoreThreshold        *string                      `json:"min_score_threshold"`
+	Name                     string                       `json:"name"`
+	Notifications            []WorkflowDescriptionRule    `json:"notifications"`
+	OnNegative               *string                      `json:"on_negative"`
+	Order                    *int                         `json:"order"`
+	OutcomeSet               *string                      `json:"outcome_set"`
+	Outcomes                 []WorkflowDescriptionOutcome `json:"outcomes"`
+	ParallelWithPrevious     bool                         `json:"parallel_with_previous"`
+	PassingScorePerCriterion *string                      `json:"passing_score_per_criterion"`
+	PassingScoreTotal        *string                      `json:"passing_score_total"`
 
 	// Phase When the step runs: in the evaluation, or after the award in an extension or the closing.
 	Phase WorkflowPhaseEnum `json:"phase"`
@@ -168586,13 +168765,13 @@ type ClientInterface interface {
 	// ProposalProposalsReopenContributionWithBody performs a POST /api/proposal-proposals/{uuid}/reopen_contribution/ (the `ProposalProposalsReopenContribution` operationId) request,
 	// with any type of body and a specified content type.
 	//
-	// Reopen a submitted contribution -- one offering's technical assessment, say -- for its contributor to revise and submit again. While its step is active, or completed with the proposal waiting to be advanced by hand, in which case the step becomes active again. Its answers are kept; its outcome counts again once resubmitted. Not for reviews. For the call's managers and organizers, and staff. The applicant is not told.
+	// Reopen a submitted contribution -- one offering's technical assessment, say -- for its contributor to revise and submit again, by due_at. While its step is active, or completed with the proposal waiting to be advanced by hand, in which case the step becomes active again; or completed with the proposal past it, until the allocation decision is made: the step then stays completed and the proposal where it is, and a change of the step's outcome is recorded once the contribution is resubmitted. Its answers are kept; its outcome counts again once resubmitted. Still open when the decision is made, it stands as it was submitted. A review is named by review_uuid, or by its contribution: it returns to in_review with its scores and comments kept, and its reviewer submits it as before. For the call's managers and organizers, and staff. The applicant is not told.
 	ProposalProposalsReopenContributionWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ProposalProposalsReopenContribution performs a POST /api/proposal-proposals/{uuid}/reopen_contribution/ (the `ProposalProposalsReopenContribution` operationId) request.
 	// Takes a body of the `application/json` content type.
 	//
-	// Reopen a submitted contribution -- one offering's technical assessment, say -- for its contributor to revise and submit again. While its step is active, or completed with the proposal waiting to be advanced by hand, in which case the step becomes active again. Its answers are kept; its outcome counts again once resubmitted. Not for reviews. For the call's managers and organizers, and staff. The applicant is not told.
+	// Reopen a submitted contribution -- one offering's technical assessment, say -- for its contributor to revise and submit again, by due_at. While its step is active, or completed with the proposal waiting to be advanced by hand, in which case the step becomes active again; or completed with the proposal past it, until the allocation decision is made: the step then stays completed and the proposal where it is, and a change of the step's outcome is recorded once the contribution is resubmitted. Its answers are kept; its outcome counts again once resubmitted. Still open when the decision is made, it stands as it was submitted. A review is named by review_uuid, or by its contribution: it returns to in_review with its scores and comments kept, and its reviewer submits it as before. For the call's managers and organizers, and staff. The applicant is not told.
 	ProposalProposalsReopenContribution(ctx context.Context, uuid openapi_types.UUID, body ProposalProposalsReopenContributionJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ProposalProposalsReopenDecisionWithBody performs a POST /api/proposal-proposals/{uuid}/reopen_decision/ (the `ProposalProposalsReopenDecision` operationId) request,
@@ -170306,7 +170485,7 @@ type ClientInterface interface {
 
 	// ProposalProtectedCallsWorkflowStepsList performs a GET /api/proposal-protected-calls/{uuid}/workflow_steps/ (the `ProposalProtectedCallsWorkflowStepsList` operationId) request.
 	//
-	// List workflow steps for a call. Who holds each step's completer role, its notification rules, status labels, run condition and score threshold are the call team's: anyone else with a role on the call reads them empty.
+	// List workflow steps for a call. Who holds each step's completer role, its notification rules, status labels, run condition and score thresholds are the call team's: anyone else with a role on the call reads them empty.
 	ProposalProtectedCallsWorkflowStepsList(ctx context.Context, uuid openapi_types.UUID, params *ProposalProtectedCallsWorkflowStepsListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ProposalProtectedCallsWorkflowStepsSetWithBody performs a POST /api/proposal-protected-calls/{uuid}/workflow_steps/ (the `ProposalProtectedCallsWorkflowStepsSet` operationId) request,
@@ -232864,7 +233043,7 @@ func (c *Client) ProposalProposalsReleasedReportsList(ctx context.Context, uuid 
 // ProposalProposalsReopenContributionWithBody performs a POST /api/proposal-proposals/{uuid}/reopen_contribution/ (the `ProposalProposalsReopenContribution` operationId) request,
 // with any type of body and a specified content type.
 //
-// Reopen a submitted contribution -- one offering's technical assessment, say -- for its contributor to revise and submit again. While its step is active, or completed with the proposal waiting to be advanced by hand, in which case the step becomes active again. Its answers are kept; its outcome counts again once resubmitted. Not for reviews. For the call's managers and organizers, and staff. The applicant is not told.
+// Reopen a submitted contribution -- one offering's technical assessment, say -- for its contributor to revise and submit again, by due_at. While its step is active, or completed with the proposal waiting to be advanced by hand, in which case the step becomes active again; or completed with the proposal past it, until the allocation decision is made: the step then stays completed and the proposal where it is, and a change of the step's outcome is recorded once the contribution is resubmitted. Its answers are kept; its outcome counts again once resubmitted. Still open when the decision is made, it stands as it was submitted. A review is named by review_uuid, or by its contribution: it returns to in_review with its scores and comments kept, and its reviewer submits it as before. For the call's managers and organizers, and staff. The applicant is not told.
 func (c *Client) ProposalProposalsReopenContributionWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewProposalProposalsReopenContributionRequestWithBody(c.Server, uuid, contentType, body)
 	if err != nil {
@@ -232880,7 +233059,7 @@ func (c *Client) ProposalProposalsReopenContributionWithBody(ctx context.Context
 // ProposalProposalsReopenContribution performs a POST /api/proposal-proposals/{uuid}/reopen_contribution/ (the `ProposalProposalsReopenContribution` operationId) request.
 // Takes a body of the `application/json` content type.
 //
-// Reopen a submitted contribution -- one offering's technical assessment, say -- for its contributor to revise and submit again. While its step is active, or completed with the proposal waiting to be advanced by hand, in which case the step becomes active again. Its answers are kept; its outcome counts again once resubmitted. Not for reviews. For the call's managers and organizers, and staff. The applicant is not told.
+// Reopen a submitted contribution -- one offering's technical assessment, say -- for its contributor to revise and submit again, by due_at. While its step is active, or completed with the proposal waiting to be advanced by hand, in which case the step becomes active again; or completed with the proposal past it, until the allocation decision is made: the step then stays completed and the proposal where it is, and a change of the step's outcome is recorded once the contribution is resubmitted. Its answers are kept; its outcome counts again once resubmitted. Still open when the decision is made, it stands as it was submitted. A review is named by review_uuid, or by its contribution: it returns to in_review with its scores and comments kept, and its reviewer submits it as before. For the call's managers and organizers, and staff. The applicant is not told.
 func (c *Client) ProposalProposalsReopenContribution(ctx context.Context, uuid openapi_types.UUID, body ProposalProposalsReopenContributionJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewProposalProposalsReopenContributionRequest(c.Server, uuid, body)
 	if err != nil {
@@ -237664,7 +237843,7 @@ func (c *Client) ProposalProtectedCallsWorkflowVersionsRetrieve(ctx context.Cont
 
 // ProposalProtectedCallsWorkflowStepsList performs a GET /api/proposal-protected-calls/{uuid}/workflow_steps/ (the `ProposalProtectedCallsWorkflowStepsList` operationId) request.
 //
-// List workflow steps for a call. Who holds each step's completer role, its notification rules, status labels, run condition and score threshold are the call team's: anyone else with a role on the call reads them empty.
+// List workflow steps for a call. Who holds each step's completer role, its notification rules, status labels, run condition and score thresholds are the call team's: anyone else with a role on the call reads them empty.
 func (c *Client) ProposalProtectedCallsWorkflowStepsList(ctx context.Context, uuid openapi_types.UUID, params *ProposalProtectedCallsWorkflowStepsListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewProposalProtectedCallsWorkflowStepsListRequest(c.Server, uuid, params)
 	if err != nil {
@@ -556577,7 +556756,7 @@ type ClientWithResponsesInterface interface {
 	// ProposalProposalsReopenContributionWithBodyWithResponse performs a POST /api/proposal-proposals/{uuid}/reopen_contribution/ (the `ProposalProposalsReopenContribution` operationId) request,
 	// with any type of body and a specified content type.
 	//
-	// Reopen a submitted contribution -- one offering's technical assessment, say -- for its contributor to revise and submit again. While its step is active, or completed with the proposal waiting to be advanced by hand, in which case the step becomes active again. Its answers are kept; its outcome counts again once resubmitted. Not for reviews. For the call's managers and organizers, and staff. The applicant is not told.
+	// Reopen a submitted contribution -- one offering's technical assessment, say -- for its contributor to revise and submit again, by due_at. While its step is active, or completed with the proposal waiting to be advanced by hand, in which case the step becomes active again; or completed with the proposal past it, until the allocation decision is made: the step then stays completed and the proposal where it is, and a change of the step's outcome is recorded once the contribution is resubmitted. Its answers are kept; its outcome counts again once resubmitted. Still open when the decision is made, it stands as it was submitted. A review is named by review_uuid, or by its contribution: it returns to in_review with its scores and comments kept, and its reviewer submits it as before. For the call's managers and organizers, and staff. The applicant is not told.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	ProposalProposalsReopenContributionWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ProposalProposalsReopenContributionResponse, error)
@@ -556585,7 +556764,7 @@ type ClientWithResponsesInterface interface {
 	// ProposalProposalsReopenContributionWithResponse performs a POST /api/proposal-proposals/{uuid}/reopen_contribution/ (the `ProposalProposalsReopenContribution` operationId) request.
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
-	// Reopen a submitted contribution -- one offering's technical assessment, say -- for its contributor to revise and submit again. While its step is active, or completed with the proposal waiting to be advanced by hand, in which case the step becomes active again. Its answers are kept; its outcome counts again once resubmitted. Not for reviews. For the call's managers and organizers, and staff. The applicant is not told.
+	// Reopen a submitted contribution -- one offering's technical assessment, say -- for its contributor to revise and submit again, by due_at. While its step is active, or completed with the proposal waiting to be advanced by hand, in which case the step becomes active again; or completed with the proposal past it, until the allocation decision is made: the step then stays completed and the proposal where it is, and a change of the step's outcome is recorded once the contribution is resubmitted. Its answers are kept; its outcome counts again once resubmitted. Still open when the decision is made, it stands as it was submitted. A review is named by review_uuid, or by its contribution: it returns to in_review with its scores and comments kept, and its reviewer submits it as before. For the call's managers and organizers, and staff. The applicant is not told.
 	ProposalProposalsReopenContributionWithResponse(ctx context.Context, uuid openapi_types.UUID, body ProposalProposalsReopenContributionJSONRequestBody, reqEditors ...RequestEditorFn) (*ProposalProposalsReopenContributionResponse, error)
 
 	// ProposalProposalsReopenDecisionWithBodyWithResponse performs a POST /api/proposal-proposals/{uuid}/reopen_decision/ (the `ProposalProposalsReopenDecision` operationId) request,
@@ -558687,7 +558866,7 @@ type ClientWithResponsesInterface interface {
 
 	// ProposalProtectedCallsWorkflowStepsListWithResponse performs a GET /api/proposal-protected-calls/{uuid}/workflow_steps/ (the `ProposalProtectedCallsWorkflowStepsList` operationId) request.
 	//
-	// List workflow steps for a call. Who holds each step's completer role, its notification rules, status labels, run condition and score threshold are the call team's: anyone else with a role on the call reads them empty.
+	// List workflow steps for a call. Who holds each step's completer role, its notification rules, status labels, run condition and score thresholds are the call team's: anyone else with a role on the call reads them empty.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	ProposalProtectedCallsWorkflowStepsListWithResponse(ctx context.Context, uuid openapi_types.UUID, params *ProposalProtectedCallsWorkflowStepsListParams, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsWorkflowStepsListResponse, error)
@@ -755285,7 +755464,7 @@ func (c *ClientWithResponses) ProposalProposalsReleasedReportsListWithResponse(c
 // ProposalProposalsReopenContributionWithBodyWithResponse performs a POST /api/proposal-proposals/{uuid}/reopen_contribution/ (the `ProposalProposalsReopenContribution` operationId) request,
 // with any type of body and a specified content type.
 //
-// Reopen a submitted contribution -- one offering's technical assessment, say -- for its contributor to revise and submit again. While its step is active, or completed with the proposal waiting to be advanced by hand, in which case the step becomes active again. Its answers are kept; its outcome counts again once resubmitted. Not for reviews. For the call's managers and organizers, and staff. The applicant is not told.
+// Reopen a submitted contribution -- one offering's technical assessment, say -- for its contributor to revise and submit again, by due_at. While its step is active, or completed with the proposal waiting to be advanced by hand, in which case the step becomes active again; or completed with the proposal past it, until the allocation decision is made: the step then stays completed and the proposal where it is, and a change of the step's outcome is recorded once the contribution is resubmitted. Its answers are kept; its outcome counts again once resubmitted. Still open when the decision is made, it stands as it was submitted. A review is named by review_uuid, or by its contribution: it returns to in_review with its scores and comments kept, and its reviewer submits it as before. For the call's managers and organizers, and staff. The applicant is not told.
 //
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) ProposalProposalsReopenContributionWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ProposalProposalsReopenContributionResponse, error) {
@@ -755299,7 +755478,7 @@ func (c *ClientWithResponses) ProposalProposalsReopenContributionWithBodyWithRes
 // ProposalProposalsReopenContributionWithResponse performs a POST /api/proposal-proposals/{uuid}/reopen_contribution/ (the `ProposalProposalsReopenContribution` operationId) request.
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
-// Reopen a submitted contribution -- one offering's technical assessment, say -- for its contributor to revise and submit again. While its step is active, or completed with the proposal waiting to be advanced by hand, in which case the step becomes active again. Its answers are kept; its outcome counts again once resubmitted. Not for reviews. For the call's managers and organizers, and staff. The applicant is not told.
+// Reopen a submitted contribution -- one offering's technical assessment, say -- for its contributor to revise and submit again, by due_at. While its step is active, or completed with the proposal waiting to be advanced by hand, in which case the step becomes active again; or completed with the proposal past it, until the allocation decision is made: the step then stays completed and the proposal where it is, and a change of the step's outcome is recorded once the contribution is resubmitted. Its answers are kept; its outcome counts again once resubmitted. Still open when the decision is made, it stands as it was submitted. A review is named by review_uuid, or by its contribution: it returns to in_review with its scores and comments kept, and its reviewer submits it as before. For the call's managers and organizers, and staff. The applicant is not told.
 func (c *ClientWithResponses) ProposalProposalsReopenContributionWithResponse(ctx context.Context, uuid openapi_types.UUID, body ProposalProposalsReopenContributionJSONRequestBody, reqEditors ...RequestEditorFn) (*ProposalProposalsReopenContributionResponse, error) {
 	rsp, err := c.ProposalProposalsReopenContribution(ctx, uuid, body, reqEditors...)
 	if err != nil {
@@ -759243,7 +759422,7 @@ func (c *ClientWithResponses) ProposalProtectedCallsWorkflowVersionsRetrieveWith
 
 // ProposalProtectedCallsWorkflowStepsListWithResponse performs a GET /api/proposal-protected-calls/{uuid}/workflow_steps/ (the `ProposalProtectedCallsWorkflowStepsList` operationId) request.
 //
-// List workflow steps for a call. Who holds each step's completer role, its notification rules, status labels, run condition and score threshold are the call team's: anyone else with a role on the call reads them empty.
+// List workflow steps for a call. Who holds each step's completer role, its notification rules, status labels, run condition and score thresholds are the call team's: anyone else with a role on the call reads them empty.
 //
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) ProposalProtectedCallsWorkflowStepsListWithResponse(ctx context.Context, uuid openapi_types.UUID, params *ProposalProtectedCallsWorkflowStepsListParams, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsWorkflowStepsListResponse, error) {
