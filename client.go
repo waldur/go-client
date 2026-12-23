@@ -67250,6 +67250,9 @@ type PatchedQuestionAdminRequest struct {
 	// Parent Repeating group the question belongs to; its answers are kept per row in the group's answer.
 	Parent *openapi_types.UUID `json:"parent,omitempty"`
 
+	// PrefillFrom Question of an earlier step's form whose answer this question starts from while it has none. The step must be among the inputs of the step this question is asked at.
+	PrefillFrom *openapi_types.UUID `json:"prefill_from,omitempty"`
+
 	// QuestionType Type of question and expected answer format
 	QuestionType *QuestionTypeEnum `json:"question_type,omitempty"`
 	Required     *bool             `json:"required,omitempty"`
@@ -73274,7 +73277,10 @@ type Question struct {
 	Order    *int               `json:"order,omitempty"`
 
 	// Parent Repeating group the question belongs to; its answers are kept per row in the group's answer.
-	Parent          *openapi_types.UUID `json:"parent,omitempty"`
+	Parent *openapi_types.UUID `json:"parent,omitempty"`
+
+	// PrefillFrom Question of an earlier step's form whose answer this question starts from while it has none. The step must be among the inputs of the step this question is asked at.
+	PrefillFrom     *openapi_types.UUID `json:"prefill_from,omitempty"`
 	QuestionOptions *[]QuestionOptions  `json:"question_options,omitempty"`
 
 	// QuestionType Type of question and expected answer format
@@ -73438,7 +73444,10 @@ type QuestionAdmin struct {
 	Order    *int                    `json:"order,omitempty"`
 
 	// Parent Repeating group the question belongs to; its answers are kept per row in the group's answer.
-	Parent          *openapi_types.UUID     `json:"parent,omitempty"`
+	Parent *openapi_types.UUID `json:"parent,omitempty"`
+
+	// PrefillFrom Question of an earlier step's form whose answer this question starts from while it has none. The step must be among the inputs of the step this question is asked at.
+	PrefillFrom     *openapi_types.UUID     `json:"prefill_from,omitempty"`
 	QuestionOptions *[]QuestionOptionsAdmin `json:"question_options,omitempty"`
 
 	// QuestionType Type of question and expected answer format
@@ -73599,6 +73608,9 @@ type QuestionAdminRequest struct {
 	// Parent Repeating group the question belongs to; its answers are kept per row in the group's answer.
 	Parent *openapi_types.UUID `json:"parent,omitempty"`
 
+	// PrefillFrom Question of an earlier step's form whose answer this question starts from while it has none. The step must be among the inputs of the step this question is asked at.
+	PrefillFrom *openapi_types.UUID `json:"prefill_from,omitempty"`
+
 	// QuestionType Type of question and expected answer format
 	QuestionType *QuestionTypeEnum `json:"question_type,omitempty"`
 	Required     *bool             `json:"required,omitempty"`
@@ -73684,13 +73696,19 @@ type QuestionAnswer struct {
 
 // QuestionCondition defines model for QuestionCondition.
 type QuestionCondition struct {
+	// IsMet Whether a condition on a question of another form, an earlier step's, is met: that form's answers are not in this response. Null for a question of this form, whose answers decide.
+	IsMet *bool `json:"is_met"`
+
+	// Operator Empty for a condition on a question of another form.
 	Operator string `json:"operator"`
 
-	// QuestionDescription Description of the question this condition depends on, for display.
+	// QuestionDescription Description of the question this condition depends on, for display. Empty for a question of another form.
 	QuestionDescription string `json:"question_description"`
 
 	// QuestionUuid UUID (hex) of the question this condition depends on. Match the parent by it: descriptions need not be unique.
-	QuestionUuid  openapi_types.UUID     `json:"question_uuid"`
+	QuestionUuid openapi_types.UUID `json:"question_uuid"`
+
+	// RequiredValue Null for a condition on a question of another form.
 	RequiredValue map[string]interface{} `json:"required_value"`
 }
 
@@ -73751,6 +73769,15 @@ type QuestionPlacementRequest struct {
 
 	// Uuid A top-level question of the form.
 	Uuid openapi_types.UUID `json:"uuid"`
+}
+
+// QuestionPrefill defines model for QuestionPrefill.
+type QuestionPrefill struct {
+	// AnswerData The answer to start from, as the question's own answer is stored.
+	AnswerData map[string]interface{} `json:"answer_data"`
+
+	// StepName Name of the earlier step the answer was given at.
+	StepName string `json:"step_name"`
 }
 
 // QuestionTypeEnum defines model for QuestionTypeEnum.
@@ -73834,9 +73861,12 @@ type QuestionWithAnswer struct {
 	MinSelections *int `json:"min_selections,omitempty"`
 
 	// MinValue Minimum value allowed for NUMBER, YEAR, and RATING type questions
-	MinValue        *string        `json:"min_value,omitempty"`
-	Order           *int           `json:"order,omitempty"`
-	QuestionOptions *[]interface{} `json:"question_options,omitempty"`
+	MinValue *string `json:"min_value,omitempty"`
+	Order    *int    `json:"order,omitempty"`
+
+	// Prefill The answer an earlier step gave, to start this question from. Null unless the question is set to be pre-filled, has no answer yet and the requesting user fills in the form.
+	Prefill         *QuestionPrefill `json:"prefill,omitempty"`
+	QuestionOptions *[]interface{}   `json:"question_options,omitempty"`
 
 	// QuestionType Type of question and expected answer format
 	QuestionType *QuestionTypeEnum `json:"question_type,omitempty"`
@@ -73956,10 +73986,13 @@ type QuestionWithAnswerReviewer struct {
 	MinSelections *int `json:"min_selections,omitempty"`
 
 	// MinValue Minimum value allowed for NUMBER, YEAR, and RATING type questions
-	MinValue        *string                              `json:"min_value,omitempty"`
-	Operator        *QuestionWithAnswerReviewer_Operator `json:"operator,omitempty"`
-	Order           *int                                 `json:"order,omitempty"`
-	QuestionOptions *[]interface{}                       `json:"question_options,omitempty"`
+	MinValue *string                              `json:"min_value,omitempty"`
+	Operator *QuestionWithAnswerReviewer_Operator `json:"operator,omitempty"`
+	Order    *int                                 `json:"order,omitempty"`
+
+	// Prefill The answer an earlier step gave, to start this question from. Null unless the question is set to be pre-filled, has no answer yet and the requesting user fills in the form.
+	Prefill         *QuestionPrefill `json:"prefill,omitempty"`
+	QuestionOptions *[]interface{}   `json:"question_options,omitempty"`
 
 	// QuestionType Type of question and expected answer format
 	QuestionType *QuestionTypeEnum `json:"question_type,omitempty"`
