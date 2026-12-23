@@ -19,33 +19,6 @@ import (
 	openapi_types "github.com/oapi-codegen/runtime/types"
 )
 
-// Defines values for AIASSISTANTENABLEDROLESEnum.
-const (
-	AIASSISTANTENABLEDROLESEnumAll             AIASSISTANTENABLEDROLESEnum = "all"
-	AIASSISTANTENABLEDROLESEnumAnonymous       AIASSISTANTENABLEDROLESEnum = "anonymous"
-	AIASSISTANTENABLEDROLESEnumDisabled        AIASSISTANTENABLEDROLESEnum = "disabled"
-	AIASSISTANTENABLEDROLESEnumStaff           AIASSISTANTENABLEDROLESEnum = "staff"
-	AIASSISTANTENABLEDROLESEnumStaffAndSupport AIASSISTANTENABLEDROLESEnum = "staff_and_support"
-)
-
-// Valid indicates whether the value is a known member of the AIASSISTANTENABLEDROLESEnum enum.
-func (e AIASSISTANTENABLEDROLESEnum) Valid() bool {
-	switch e {
-	case AIASSISTANTENABLEDROLESEnumAll:
-		return true
-	case AIASSISTANTENABLEDROLESEnumAnonymous:
-		return true
-	case AIASSISTANTENABLEDROLESEnumDisabled:
-		return true
-	case AIASSISTANTENABLEDROLESEnumStaff:
-		return true
-	case AIASSISTANTENABLEDROLESEnumStaffAndSupport:
-		return true
-	default:
-		return false
-	}
-}
-
 // Defines values for AccessSubnetImpactAddressSourceEnum.
 const (
 	AccessSubnetImpactAddressSourceEnumOrganization    AccessSubnetImpactAddressSourceEnum = "organization"
@@ -655,6 +628,33 @@ func (e AgreementTypeEnum) Valid() bool {
 	case PP:
 		return true
 	case TOS:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AiAssistantEnabledRolesEnum.
+const (
+	AiAssistantEnabledRolesEnumAll             AiAssistantEnabledRolesEnum = "all"
+	AiAssistantEnabledRolesEnumAnonymous       AiAssistantEnabledRolesEnum = "anonymous"
+	AiAssistantEnabledRolesEnumDisabled        AiAssistantEnabledRolesEnum = "disabled"
+	AiAssistantEnabledRolesEnumStaff           AiAssistantEnabledRolesEnum = "staff"
+	AiAssistantEnabledRolesEnumStaffAndSupport AiAssistantEnabledRolesEnum = "staff_and_support"
+)
+
+// Valid indicates whether the value is a known member of the AiAssistantEnabledRolesEnum enum.
+func (e AiAssistantEnabledRolesEnum) Valid() bool {
+	switch e {
+	case AiAssistantEnabledRolesEnumAll:
+		return true
+	case AiAssistantEnabledRolesEnumAnonymous:
+		return true
+	case AiAssistantEnabledRolesEnumDisabled:
+		return true
+	case AiAssistantEnabledRolesEnumStaff:
+		return true
+	case AiAssistantEnabledRolesEnumStaffAndSupport:
 		return true
 	default:
 		return false
@@ -6100,27 +6100,6 @@ func (e CustomerUserOEnum) Valid() bool {
 	}
 }
 
-// Defines values for DEFAULTIDPEnum.
-const (
-	Eduteams DEFAULTIDPEnum = "eduteams"
-	Keycloak DEFAULTIDPEnum = "keycloak"
-	Tara     DEFAULTIDPEnum = "tara"
-)
-
-// Valid indicates whether the value is a known member of the DEFAULTIDPEnum enum.
-func (e DEFAULTIDPEnum) Valid() bool {
-	switch e {
-	case Eduteams:
-		return true
-	case Keycloak:
-		return true
-	case Tara:
-		return true
-	default:
-		return false
-	}
-}
-
 // Defines values for DRCheckVerdictEnum.
 const (
 	DRCheckVerdictEnumFailed       DRCheckVerdictEnum = "failed"
@@ -6823,6 +6802,27 @@ func (e DefaultExternalNetworkSourceEnum) Valid() bool {
 	}
 }
 
+// Defines values for DefaultIdpEnum.
+const (
+	Eduteams DefaultIdpEnum = "eduteams"
+	Keycloak DefaultIdpEnum = "keycloak"
+	Tara     DefaultIdpEnum = "tara"
+)
+
+// Valid indicates whether the value is a known member of the DefaultIdpEnum enum.
+func (e DefaultIdpEnum) Valid() bool {
+	switch e {
+	case Eduteams:
+		return true
+	case Keycloak:
+		return true
+	case Tara:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for DefaultPermissionEnum.
 const (
 	N2770 DefaultPermissionEnum = "2770"
@@ -7384,123 +7384,6 @@ func (e DryRunTypeEnum) Valid() bool {
 	case DryRunTypeEnumTerminate:
 		return true
 	case DryRunTypeEnumUpdate:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for ENABLEDREPORTINGSCREENSEnum.
-const (
-	ENABLEDREPORTINGSCREENSEnumCallReports                      ENABLEDREPORTINGSCREENSEnum = "call-reports"
-	ENABLEDREPORTINGSCREENSEnumCapacity                         ENABLEDREPORTINGSCREENSEnum = "capacity"
-	ENABLEDREPORTINGSCREENSEnumGrowth                           ENABLEDREPORTINGSCREENSEnum = "growth"
-	ENABLEDREPORTINGSCREENSEnumMaintenanceOverview              ENABLEDREPORTINGSCREENSEnum = "maintenance-overview"
-	ENABLEDREPORTINGSCREENSEnumOfferingCosts                    ENABLEDREPORTINGSCREENSEnum = "offering-costs"
-	ENABLEDREPORTINGSCREENSEnumOfferingUsage                    ENABLEDREPORTINGSCREENSEnum = "offering-usage"
-	ENABLEDREPORTINGSCREENSEnumOpenstackInstances               ENABLEDREPORTINGSCREENSEnum = "openstack-instances"
-	ENABLEDREPORTINGSCREENSEnumOrders                           ENABLEDREPORTINGSCREENSEnum = "orders"
-	ENABLEDREPORTINGSCREENSEnumOrganizationSummary              ENABLEDREPORTINGSCREENSEnum = "organization-summary"
-	ENABLEDREPORTINGSCREENSEnumPricelist                        ENABLEDREPORTINGSCREENSEnum = "pricelist"
-	ENABLEDREPORTINGSCREENSEnumProjectClassification            ENABLEDREPORTINGSCREENSEnum = "project-classification"
-	ENABLEDREPORTINGSCREENSEnumProjectDetail                    ENABLEDREPORTINGSCREENSEnum = "project-detail"
-	ENABLEDREPORTINGSCREENSEnumProjectsByAffiliatedOrganization ENABLEDREPORTINGSCREENSEnum = "projects-by-affiliated-organization"
-	ENABLEDREPORTINGSCREENSEnumProviderCustomers                ENABLEDREPORTINGSCREENSEnum = "provider-customers"
-	ENABLEDREPORTINGSCREENSEnumProviderOfferings                ENABLEDREPORTINGSCREENSEnum = "provider-offerings"
-	ENABLEDREPORTINGSCREENSEnumProviderOrders                   ENABLEDREPORTINGSCREENSEnum = "provider-orders"
-	ENABLEDREPORTINGSCREENSEnumProviderOverview                 ENABLEDREPORTINGSCREENSEnum = "provider-overview"
-	ENABLEDREPORTINGSCREENSEnumProviderResources                ENABLEDREPORTINGSCREENSEnum = "provider-resources"
-	ENABLEDREPORTINGSCREENSEnumProviderRevenue                  ENABLEDREPORTINGSCREENSEnum = "provider-revenue"
-	ENABLEDREPORTINGSCREENSEnumProvisioningStats                ENABLEDREPORTINGSCREENSEnum = "provisioning-stats"
-	ENABLEDREPORTINGSCREENSEnumQuotas                           ENABLEDREPORTINGSCREENSEnum = "quotas"
-	ENABLEDREPORTINGSCREENSEnumResourceUsage                    ENABLEDREPORTINGSCREENSEnum = "resource-usage"
-	ENABLEDREPORTINGSCREENSEnumResourcesGeography               ENABLEDREPORTINGSCREENSEnum = "resources-geography"
-	ENABLEDREPORTINGSCREENSEnumRevenue                          ENABLEDREPORTINGSCREENSEnum = "revenue"
-	ENABLEDREPORTINGSCREENSEnumUsageByCreator                   ENABLEDREPORTINGSCREENSEnum = "usage-by-creator"
-	ENABLEDREPORTINGSCREENSEnumUsageByCustomer                  ENABLEDREPORTINGSCREENSEnum = "usage-by-customer"
-	ENABLEDREPORTINGSCREENSEnumUsageByOrgType                   ENABLEDREPORTINGSCREENSEnum = "usage-by-org-type"
-	ENABLEDREPORTINGSCREENSEnumUsageMonitoring                  ENABLEDREPORTINGSCREENSEnum = "usage-monitoring"
-	ENABLEDREPORTINGSCREENSEnumUsageTrends                      ENABLEDREPORTINGSCREENSEnum = "usage-trends"
-	ENABLEDREPORTINGSCREENSEnumUserAffiliations                 ENABLEDREPORTINGSCREENSEnum = "user-affiliations"
-	ENABLEDREPORTINGSCREENSEnumUserAnalytics                    ENABLEDREPORTINGSCREENSEnum = "user-analytics"
-	ENABLEDREPORTINGSCREENSEnumUserDemographics                 ENABLEDREPORTINGSCREENSEnum = "user-demographics"
-	ENABLEDREPORTINGSCREENSEnumUserOrganizations                ENABLEDREPORTINGSCREENSEnum = "user-organizations"
-	ENABLEDREPORTINGSCREENSEnumUserRoles                        ENABLEDREPORTINGSCREENSEnum = "user-roles"
-	ENABLEDREPORTINGSCREENSEnumUserUsage                        ENABLEDREPORTINGSCREENSEnum = "user-usage"
-)
-
-// Valid indicates whether the value is a known member of the ENABLEDREPORTINGSCREENSEnum enum.
-func (e ENABLEDREPORTINGSCREENSEnum) Valid() bool {
-	switch e {
-	case ENABLEDREPORTINGSCREENSEnumCallReports:
-		return true
-	case ENABLEDREPORTINGSCREENSEnumCapacity:
-		return true
-	case ENABLEDREPORTINGSCREENSEnumGrowth:
-		return true
-	case ENABLEDREPORTINGSCREENSEnumMaintenanceOverview:
-		return true
-	case ENABLEDREPORTINGSCREENSEnumOfferingCosts:
-		return true
-	case ENABLEDREPORTINGSCREENSEnumOfferingUsage:
-		return true
-	case ENABLEDREPORTINGSCREENSEnumOpenstackInstances:
-		return true
-	case ENABLEDREPORTINGSCREENSEnumOrders:
-		return true
-	case ENABLEDREPORTINGSCREENSEnumOrganizationSummary:
-		return true
-	case ENABLEDREPORTINGSCREENSEnumPricelist:
-		return true
-	case ENABLEDREPORTINGSCREENSEnumProjectClassification:
-		return true
-	case ENABLEDREPORTINGSCREENSEnumProjectDetail:
-		return true
-	case ENABLEDREPORTINGSCREENSEnumProjectsByAffiliatedOrganization:
-		return true
-	case ENABLEDREPORTINGSCREENSEnumProviderCustomers:
-		return true
-	case ENABLEDREPORTINGSCREENSEnumProviderOfferings:
-		return true
-	case ENABLEDREPORTINGSCREENSEnumProviderOrders:
-		return true
-	case ENABLEDREPORTINGSCREENSEnumProviderOverview:
-		return true
-	case ENABLEDREPORTINGSCREENSEnumProviderResources:
-		return true
-	case ENABLEDREPORTINGSCREENSEnumProviderRevenue:
-		return true
-	case ENABLEDREPORTINGSCREENSEnumProvisioningStats:
-		return true
-	case ENABLEDREPORTINGSCREENSEnumQuotas:
-		return true
-	case ENABLEDREPORTINGSCREENSEnumResourceUsage:
-		return true
-	case ENABLEDREPORTINGSCREENSEnumResourcesGeography:
-		return true
-	case ENABLEDREPORTINGSCREENSEnumRevenue:
-		return true
-	case ENABLEDREPORTINGSCREENSEnumUsageByCreator:
-		return true
-	case ENABLEDREPORTINGSCREENSEnumUsageByCustomer:
-		return true
-	case ENABLEDREPORTINGSCREENSEnumUsageByOrgType:
-		return true
-	case ENABLEDREPORTINGSCREENSEnumUsageMonitoring:
-		return true
-	case ENABLEDREPORTINGSCREENSEnumUsageTrends:
-		return true
-	case ENABLEDREPORTINGSCREENSEnumUserAffiliations:
-		return true
-	case ENABLEDREPORTINGSCREENSEnumUserAnalytics:
-		return true
-	case ENABLEDREPORTINGSCREENSEnumUserDemographics:
-		return true
-	case ENABLEDREPORTINGSCREENSEnumUserOrganizations:
-		return true
-	case ENABLEDREPORTINGSCREENSEnumUserRoles:
-		return true
-	case ENABLEDREPORTINGSCREENSEnumUserUsage:
 		return true
 	default:
 		return false
@@ -11425,42 +11308,6 @@ func (e ExternalNetworkFieldEnum) Valid() bool {
 	}
 }
 
-// Defines values for FEDERATEDIDENTITYDEACTIVATIONPOLICYEnum.
-const (
-	AllIsdsRemoved FEDERATEDIDENTITYDEACTIVATIONPOLICYEnum = "all_isds_removed"
-	AnyIsdRemoved  FEDERATEDIDENTITYDEACTIVATIONPOLICYEnum = "any_isd_removed"
-)
-
-// Valid indicates whether the value is a known member of the FEDERATEDIDENTITYDEACTIVATIONPOLICYEnum enum.
-func (e FEDERATEDIDENTITYDEACTIVATIONPOLICYEnum) Valid() bool {
-	switch e {
-	case AllIsdsRemoved:
-		return true
-	case AnyIsdRemoved:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for FONTFAMILYEnum.
-const (
-	Inter    FONTFAMILYEnum = "Inter"
-	MavenPro FONTFAMILYEnum = "Maven Pro"
-)
-
-// Valid indicates whether the value is a known member of the FONTFAMILYEnum enum.
-func (e FONTFAMILYEnum) Valid() bool {
-	switch e {
-	case Inter:
-		return true
-	case MavenPro:
-		return true
-	default:
-		return false
-	}
-}
-
 // Defines values for FeatureScopeEnum.
 const (
 	FeatureScopeEnumDeployment FeatureScopeEnum = "deployment"
@@ -11896,6 +11743,45 @@ func (e FinancialReportOEnum) Valid() bool {
 	case FinancialReportOEnumRegistrationCode:
 		return true
 	case FinancialReportOEnumTotalCost:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for FindingSeverityEnum.
+const (
+	FindingSeverityEnumError   FindingSeverityEnum = "error"
+	FindingSeverityEnumInfo    FindingSeverityEnum = "info"
+	FindingSeverityEnumWarning FindingSeverityEnum = "warning"
+)
+
+// Valid indicates whether the value is a known member of the FindingSeverityEnum enum.
+func (e FindingSeverityEnum) Valid() bool {
+	switch e {
+	case FindingSeverityEnumError:
+		return true
+	case FindingSeverityEnumInfo:
+		return true
+	case FindingSeverityEnumWarning:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for FontFamilyEnum.
+const (
+	Inter    FontFamilyEnum = "Inter"
+	MavenPro FontFamilyEnum = "Maven Pro"
+)
+
+// Valid indicates whether the value is a known member of the FontFamilyEnum enum.
+func (e FontFamilyEnum) Valid() bool {
+	switch e {
+	case Inter:
+		return true
+	case MavenPro:
 		return true
 	default:
 		return false
@@ -12637,6 +12523,24 @@ func (e IdentityBridgeRequestGenderEnum) Valid() bool {
 	case IdentityBridgeRequestGenderEnumMale:
 		return true
 	case IdentityBridgeRequestGenderEnumUnknown:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for IdentityDeactivationPolicyEnum.
+const (
+	AllIsdsRemoved IdentityDeactivationPolicyEnum = "all_isds_removed"
+	AnyIsdRemoved  IdentityDeactivationPolicyEnum = "any_isd_removed"
+)
+
+// Valid indicates whether the value is a known member of the IdentityDeactivationPolicyEnum enum.
+func (e IdentityDeactivationPolicyEnum) Valid() bool {
+	switch e {
+	case AllIsdsRemoved:
+		return true
+	case AnyIsdRemoved:
 		return true
 	default:
 		return false
@@ -13645,90 +13549,6 @@ func (e KeywordSearchModeEnum) Valid() bool {
 	}
 }
 
-// Defines values for LOGINPAGELAYOUTEnum.
-const (
-	LOGINPAGELAYOUTEnumAnimatedGradient LOGINPAGELAYOUTEnum = "animated-gradient"
-	LOGINPAGELAYOUTEnumBottomSheet      LOGINPAGELAYOUTEnum = "bottom-sheet"
-	LOGINPAGELAYOUTEnumBrandPattern     LOGINPAGELAYOUTEnum = "brand-pattern"
-	LOGINPAGELAYOUTEnumCarousel         LOGINPAGELAYOUTEnum = "carousel"
-	LOGINPAGELAYOUTEnumCenteredCard     LOGINPAGELAYOUTEnum = "centered-card"
-	LOGINPAGELAYOUTEnumDiagonal         LOGINPAGELAYOUTEnum = "diagonal"
-	LOGINPAGELAYOUTEnumDuotone          LOGINPAGELAYOUTEnum = "duotone"
-	LOGINPAGELAYOUTEnumFullHero         LOGINPAGELAYOUTEnum = "full-hero"
-	LOGINPAGELAYOUTEnumGlassmorphism    LOGINPAGELAYOUTEnum = "glassmorphism"
-	LOGINPAGELAYOUTEnumGradient         LOGINPAGELAYOUTEnum = "gradient"
-	LOGINPAGELAYOUTEnumLogoWatermark    LOGINPAGELAYOUTEnum = "logo-watermark"
-	LOGINPAGELAYOUTEnumMinimal          LOGINPAGELAYOUTEnum = "minimal"
-	LOGINPAGELAYOUTEnumNeumorphism      LOGINPAGELAYOUTEnum = "neumorphism"
-	LOGINPAGELAYOUTEnumNews             LOGINPAGELAYOUTEnum = "news"
-	LOGINPAGELAYOUTEnumRightSplit       LOGINPAGELAYOUTEnum = "right-split"
-	LOGINPAGELAYOUTEnumSeasonal         LOGINPAGELAYOUTEnum = "seasonal"
-	LOGINPAGELAYOUTEnumSplitScreen      LOGINPAGELAYOUTEnum = "split-screen"
-	LOGINPAGELAYOUTEnumStacked          LOGINPAGELAYOUTEnum = "stacked"
-	LOGINPAGELAYOUTEnumStats            LOGINPAGELAYOUTEnum = "stats"
-	LOGINPAGELAYOUTEnumTabbed           LOGINPAGELAYOUTEnum = "tabbed"
-	LOGINPAGELAYOUTEnumTimeBased        LOGINPAGELAYOUTEnum = "time-based"
-	LOGINPAGELAYOUTEnumVideoBackground  LOGINPAGELAYOUTEnum = "video-background"
-	LOGINPAGELAYOUTEnumWeather          LOGINPAGELAYOUTEnum = "weather"
-	LOGINPAGELAYOUTEnumWizard           LOGINPAGELAYOUTEnum = "wizard"
-)
-
-// Valid indicates whether the value is a known member of the LOGINPAGELAYOUTEnum enum.
-func (e LOGINPAGELAYOUTEnum) Valid() bool {
-	switch e {
-	case LOGINPAGELAYOUTEnumAnimatedGradient:
-		return true
-	case LOGINPAGELAYOUTEnumBottomSheet:
-		return true
-	case LOGINPAGELAYOUTEnumBrandPattern:
-		return true
-	case LOGINPAGELAYOUTEnumCarousel:
-		return true
-	case LOGINPAGELAYOUTEnumCenteredCard:
-		return true
-	case LOGINPAGELAYOUTEnumDiagonal:
-		return true
-	case LOGINPAGELAYOUTEnumDuotone:
-		return true
-	case LOGINPAGELAYOUTEnumFullHero:
-		return true
-	case LOGINPAGELAYOUTEnumGlassmorphism:
-		return true
-	case LOGINPAGELAYOUTEnumGradient:
-		return true
-	case LOGINPAGELAYOUTEnumLogoWatermark:
-		return true
-	case LOGINPAGELAYOUTEnumMinimal:
-		return true
-	case LOGINPAGELAYOUTEnumNeumorphism:
-		return true
-	case LOGINPAGELAYOUTEnumNews:
-		return true
-	case LOGINPAGELAYOUTEnumRightSplit:
-		return true
-	case LOGINPAGELAYOUTEnumSeasonal:
-		return true
-	case LOGINPAGELAYOUTEnumSplitScreen:
-		return true
-	case LOGINPAGELAYOUTEnumStacked:
-		return true
-	case LOGINPAGELAYOUTEnumStats:
-		return true
-	case LOGINPAGELAYOUTEnumTabbed:
-		return true
-	case LOGINPAGELAYOUTEnumTimeBased:
-		return true
-	case LOGINPAGELAYOUTEnumVideoBackground:
-		return true
-	case LOGINPAGELAYOUTEnumWeather:
-		return true
-	case LOGINPAGELAYOUTEnumWizard:
-		return true
-	default:
-		return false
-	}
-}
-
 // Defines values for LabelKindEnum.
 const (
 	LabelKindEnumAwaitingResponse LabelKindEnum = "awaiting_response"
@@ -13978,45 +13798,84 @@ func (e LoadBalancerProtocolEnum) Valid() bool {
 	}
 }
 
-// Defines values for MARKETPLACECARDSTYLEEnum.
+// Defines values for LoginPageLayoutEnum.
 const (
-	MARKETPLACECARDSTYLEEnumCompact  MARKETPLACECARDSTYLEEnum = "compact"
-	MARKETPLACECARDSTYLEEnumDetailed MARKETPLACECARDSTYLEEnum = "detailed"
-	MARKETPLACECARDSTYLEEnumList     MARKETPLACECARDSTYLEEnum = "list"
-	MARKETPLACECARDSTYLEEnumMinimal  MARKETPLACECARDSTYLEEnum = "minimal"
+	LoginPageLayoutEnumAnimatedGradient LoginPageLayoutEnum = "animated-gradient"
+	LoginPageLayoutEnumBottomSheet      LoginPageLayoutEnum = "bottom-sheet"
+	LoginPageLayoutEnumBrandPattern     LoginPageLayoutEnum = "brand-pattern"
+	LoginPageLayoutEnumCarousel         LoginPageLayoutEnum = "carousel"
+	LoginPageLayoutEnumCenteredCard     LoginPageLayoutEnum = "centered-card"
+	LoginPageLayoutEnumDiagonal         LoginPageLayoutEnum = "diagonal"
+	LoginPageLayoutEnumDuotone          LoginPageLayoutEnum = "duotone"
+	LoginPageLayoutEnumFullHero         LoginPageLayoutEnum = "full-hero"
+	LoginPageLayoutEnumGlassmorphism    LoginPageLayoutEnum = "glassmorphism"
+	LoginPageLayoutEnumGradient         LoginPageLayoutEnum = "gradient"
+	LoginPageLayoutEnumLogoWatermark    LoginPageLayoutEnum = "logo-watermark"
+	LoginPageLayoutEnumMinimal          LoginPageLayoutEnum = "minimal"
+	LoginPageLayoutEnumNeumorphism      LoginPageLayoutEnum = "neumorphism"
+	LoginPageLayoutEnumNews             LoginPageLayoutEnum = "news"
+	LoginPageLayoutEnumRightSplit       LoginPageLayoutEnum = "right-split"
+	LoginPageLayoutEnumSeasonal         LoginPageLayoutEnum = "seasonal"
+	LoginPageLayoutEnumSplitScreen      LoginPageLayoutEnum = "split-screen"
+	LoginPageLayoutEnumStacked          LoginPageLayoutEnum = "stacked"
+	LoginPageLayoutEnumStats            LoginPageLayoutEnum = "stats"
+	LoginPageLayoutEnumTabbed           LoginPageLayoutEnum = "tabbed"
+	LoginPageLayoutEnumTimeBased        LoginPageLayoutEnum = "time-based"
+	LoginPageLayoutEnumVideoBackground  LoginPageLayoutEnum = "video-background"
+	LoginPageLayoutEnumWeather          LoginPageLayoutEnum = "weather"
+	LoginPageLayoutEnumWizard           LoginPageLayoutEnum = "wizard"
 )
 
-// Valid indicates whether the value is a known member of the MARKETPLACECARDSTYLEEnum enum.
-func (e MARKETPLACECARDSTYLEEnum) Valid() bool {
+// Valid indicates whether the value is a known member of the LoginPageLayoutEnum enum.
+func (e LoginPageLayoutEnum) Valid() bool {
 	switch e {
-	case MARKETPLACECARDSTYLEEnumCompact:
+	case LoginPageLayoutEnumAnimatedGradient:
 		return true
-	case MARKETPLACECARDSTYLEEnumDetailed:
+	case LoginPageLayoutEnumBottomSheet:
 		return true
-	case MARKETPLACECARDSTYLEEnumList:
+	case LoginPageLayoutEnumBrandPattern:
 		return true
-	case MARKETPLACECARDSTYLEEnumMinimal:
+	case LoginPageLayoutEnumCarousel:
 		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for MARKETPLACELAYOUTMODEEnum.
-const (
-	MARKETPLACELAYOUTMODEEnumCarousel MARKETPLACELAYOUTMODEEnum = "carousel"
-	MARKETPLACELAYOUTMODEEnumClassic  MARKETPLACELAYOUTMODEEnum = "classic"
-	MARKETPLACELAYOUTMODEEnumSidebar  MARKETPLACELAYOUTMODEEnum = "sidebar"
-)
-
-// Valid indicates whether the value is a known member of the MARKETPLACELAYOUTMODEEnum enum.
-func (e MARKETPLACELAYOUTMODEEnum) Valid() bool {
-	switch e {
-	case MARKETPLACELAYOUTMODEEnumCarousel:
+	case LoginPageLayoutEnumCenteredCard:
 		return true
-	case MARKETPLACELAYOUTMODEEnumClassic:
+	case LoginPageLayoutEnumDiagonal:
 		return true
-	case MARKETPLACELAYOUTMODEEnumSidebar:
+	case LoginPageLayoutEnumDuotone:
+		return true
+	case LoginPageLayoutEnumFullHero:
+		return true
+	case LoginPageLayoutEnumGlassmorphism:
+		return true
+	case LoginPageLayoutEnumGradient:
+		return true
+	case LoginPageLayoutEnumLogoWatermark:
+		return true
+	case LoginPageLayoutEnumMinimal:
+		return true
+	case LoginPageLayoutEnumNeumorphism:
+		return true
+	case LoginPageLayoutEnumNews:
+		return true
+	case LoginPageLayoutEnumRightSplit:
+		return true
+	case LoginPageLayoutEnumSeasonal:
+		return true
+	case LoginPageLayoutEnumSplitScreen:
+		return true
+	case LoginPageLayoutEnumStacked:
+		return true
+	case LoginPageLayoutEnumStats:
+		return true
+	case LoginPageLayoutEnumTabbed:
+		return true
+	case LoginPageLayoutEnumTimeBased:
+		return true
+	case LoginPageLayoutEnumVideoBackground:
+		return true
+	case LoginPageLayoutEnumWeather:
+		return true
+	case LoginPageLayoutEnumWizard:
 		return true
 	default:
 		return false
@@ -14185,6 +14044,51 @@ func (e ManagedProjectAuditEntryEventTypeEnum) Valid() bool {
 	}
 }
 
+// Defines values for ManagerMessageRecipientsEnum.
+const (
+	ManagerMessageRecipientsEnumApplicant ManagerMessageRecipientsEnum = "applicant"
+	ManagerMessageRecipientsEnumReviewers ManagerMessageRecipientsEnum = "reviewers"
+	ManagerMessageRecipientsEnumTeam      ManagerMessageRecipientsEnum = "team"
+)
+
+// Valid indicates whether the value is a known member of the ManagerMessageRecipientsEnum enum.
+func (e ManagerMessageRecipientsEnum) Valid() bool {
+	switch e {
+	case ManagerMessageRecipientsEnumApplicant:
+		return true
+	case ManagerMessageRecipientsEnumReviewers:
+		return true
+	case ManagerMessageRecipientsEnumTeam:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for MarketplaceCardStyleEnum.
+const (
+	MarketplaceCardStyleEnumCompact  MarketplaceCardStyleEnum = "compact"
+	MarketplaceCardStyleEnumDetailed MarketplaceCardStyleEnum = "detailed"
+	MarketplaceCardStyleEnumList     MarketplaceCardStyleEnum = "list"
+	MarketplaceCardStyleEnumMinimal  MarketplaceCardStyleEnum = "minimal"
+)
+
+// Valid indicates whether the value is a known member of the MarketplaceCardStyleEnum enum.
+func (e MarketplaceCardStyleEnum) Valid() bool {
+	switch e {
+	case MarketplaceCardStyleEnumCompact:
+		return true
+	case MarketplaceCardStyleEnumDetailed:
+		return true
+	case MarketplaceCardStyleEnumList:
+		return true
+	case MarketplaceCardStyleEnumMinimal:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for MarketplaceCategoryFieldEnum.
 const (
 	MarketplaceCategoryFieldEnumArticles                MarketplaceCategoryFieldEnum = "articles"
@@ -14233,6 +14137,27 @@ func (e MarketplaceCategoryFieldEnum) Valid() bool {
 	case MarketplaceCategoryFieldEnumUrl:
 		return true
 	case MarketplaceCategoryFieldEnumUuid:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for MarketplaceLayoutModeEnum.
+const (
+	MarketplaceLayoutModeEnumCarousel MarketplaceLayoutModeEnum = "carousel"
+	MarketplaceLayoutModeEnumClassic  MarketplaceLayoutModeEnum = "classic"
+	MarketplaceLayoutModeEnumSidebar  MarketplaceLayoutModeEnum = "sidebar"
+)
+
+// Valid indicates whether the value is a known member of the MarketplaceLayoutModeEnum enum.
+func (e MarketplaceLayoutModeEnum) Valid() bool {
+	switch e {
+	case MarketplaceLayoutModeEnumCarousel:
+		return true
+	case MarketplaceLayoutModeEnumClassic:
+		return true
+	case MarketplaceLayoutModeEnumSidebar:
 		return true
 	default:
 		return false
@@ -15454,57 +15379,6 @@ func (e NotifySystemEnum) Valid() bool {
 	case NotifySystemEnumAdminAnnouncement:
 		return true
 	case NotifySystemEnumBroadcastMessage:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for OPENPORTALMEMBERSHIPSYNCMODEEnum.
-const (
-	OPENPORTALMEMBERSHIPSYNCMODEEnumDirect     OPENPORTALMEMBERSHIPSYNCMODEEnum = "direct"
-	OPENPORTALMEMBERSHIPSYNCMODEEnumInvitation OPENPORTALMEMBERSHIPSYNCMODEEnum = "invitation"
-)
-
-// Valid indicates whether the value is a known member of the OPENPORTALMEMBERSHIPSYNCMODEEnum enum.
-func (e OPENPORTALMEMBERSHIPSYNCMODEEnum) Valid() bool {
-	switch e {
-	case OPENPORTALMEMBERSHIPSYNCMODEEnumDirect:
-		return true
-	case OPENPORTALMEMBERSHIPSYNCMODEEnumInvitation:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for OPERATORREPORTDAYOFWEEKEnum.
-const (
-	Friday    OPERATORREPORTDAYOFWEEKEnum = "friday"
-	Monday    OPERATORREPORTDAYOFWEEKEnum = "monday"
-	Saturday  OPERATORREPORTDAYOFWEEKEnum = "saturday"
-	Sunday    OPERATORREPORTDAYOFWEEKEnum = "sunday"
-	Thursday  OPERATORREPORTDAYOFWEEKEnum = "thursday"
-	Tuesday   OPERATORREPORTDAYOFWEEKEnum = "tuesday"
-	Wednesday OPERATORREPORTDAYOFWEEKEnum = "wednesday"
-)
-
-// Valid indicates whether the value is a known member of the OPERATORREPORTDAYOFWEEKEnum enum.
-func (e OPERATORREPORTDAYOFWEEKEnum) Valid() bool {
-	switch e {
-	case Friday:
-		return true
-	case Monday:
-		return true
-	case Saturday:
-		return true
-	case Sunday:
-		return true
-	case Thursday:
-		return true
-	case Tuesday:
-		return true
-	case Wednesday:
 		return true
 	default:
 		return false
@@ -16930,6 +16804,30 @@ func (e OfferingUserState) Valid() bool {
 	}
 }
 
+// Defines values for OfferingVisibilityModeEnum.
+const (
+	HideInaccessible       OfferingVisibilityModeEnum = "hide_inaccessible"
+	RequireMembership      OfferingVisibilityModeEnum = "require_membership"
+	ShowAll                OfferingVisibilityModeEnum = "show_all"
+	ShowRestrictedDisabled OfferingVisibilityModeEnum = "show_restricted_disabled"
+)
+
+// Valid indicates whether the value is a known member of the OfferingVisibilityModeEnum enum.
+func (e OfferingVisibilityModeEnum) Valid() bool {
+	switch e {
+	case HideInaccessible:
+		return true
+	case RequireMembership:
+		return true
+	case ShowAll:
+		return true
+	case ShowRestrictedDisabled:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for OnDeadlineEnum.
 const (
 	Hold  OnDeadlineEnum = "hold"
@@ -17194,6 +17092,24 @@ func (e OnboardingVerificationValidationMethodEnum) Valid() bool {
 	case NorwegianBusinessRegisterBrreg:
 		return true
 	case SwedishBusinessRegisterBolagsverket:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for OpenPortalMembershipSyncModeEnum.
+const (
+	OpenPortalMembershipSyncModeEnumDirect     OpenPortalMembershipSyncModeEnum = "direct"
+	OpenPortalMembershipSyncModeEnumInvitation OpenPortalMembershipSyncModeEnum = "invitation"
+)
+
+// Valid indicates whether the value is a known member of the OpenPortalMembershipSyncModeEnum enum.
+func (e OpenPortalMembershipSyncModeEnum) Valid() bool {
+	switch e {
+	case OpenPortalMembershipSyncModeEnumDirect:
+		return true
+	case OpenPortalMembershipSyncModeEnumInvitation:
 		return true
 	default:
 		return false
@@ -20116,6 +20032,39 @@ func (e OperationEnum) Valid() bool {
 	case OperationEnumRecover:
 		return true
 	case OperationEnumValidate:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for OperatorReportDayOfWeekEnum.
+const (
+	Friday    OperatorReportDayOfWeekEnum = "friday"
+	Monday    OperatorReportDayOfWeekEnum = "monday"
+	Saturday  OperatorReportDayOfWeekEnum = "saturday"
+	Sunday    OperatorReportDayOfWeekEnum = "sunday"
+	Thursday  OperatorReportDayOfWeekEnum = "thursday"
+	Tuesday   OperatorReportDayOfWeekEnum = "tuesday"
+	Wednesday OperatorReportDayOfWeekEnum = "wednesday"
+)
+
+// Valid indicates whether the value is a known member of the OperatorReportDayOfWeekEnum enum.
+func (e OperatorReportDayOfWeekEnum) Valid() bool {
+	switch e {
+	case Friday:
+		return true
+	case Monday:
+		return true
+	case Saturday:
+		return true
+	case Sunday:
+		return true
+	case Thursday:
+		return true
+	case Tuesday:
+		return true
+	case Wednesday:
 		return true
 	default:
 		return false
@@ -25435,30 +25384,6 @@ func (e QueueKindEnum) Valid() bool {
 	}
 }
 
-// Defines values for RESTRICTEDOFFERINGVISIBILITYMODEEnum.
-const (
-	HideInaccessible       RESTRICTEDOFFERINGVISIBILITYMODEEnum = "hide_inaccessible"
-	RequireMembership      RESTRICTEDOFFERINGVISIBILITYMODEEnum = "require_membership"
-	ShowAll                RESTRICTEDOFFERINGVISIBILITYMODEEnum = "show_all"
-	ShowRestrictedDisabled RESTRICTEDOFFERINGVISIBILITYMODEEnum = "show_restricted_disabled"
-)
-
-// Valid indicates whether the value is a known member of the RESTRICTEDOFFERINGVISIBILITYMODEEnum enum.
-func (e RESTRICTEDOFFERINGVISIBILITYMODEEnum) Valid() bool {
-	switch e {
-	case HideInaccessible:
-		return true
-	case RequireMembership:
-		return true
-	case ShowAll:
-		return true
-	case ShowRestrictedDisabled:
-		return true
-	default:
-		return false
-	}
-}
-
 // Defines values for RancherApplicationFieldEnum.
 const (
 	RancherApplicationFieldEnumAccessUrl                        RancherApplicationFieldEnum = "access_url"
@@ -26332,27 +26257,6 @@ func (e RecipientEnum) Valid() bool {
 	}
 }
 
-// Defines values for RecipientsEnum.
-const (
-	RecipientsEnumApplicant RecipientsEnum = "applicant"
-	RecipientsEnumReviewers RecipientsEnum = "reviewers"
-	RecipientsEnumTeam      RecipientsEnum = "team"
-)
-
-// Valid indicates whether the value is a known member of the RecipientsEnum enum.
-func (e RecipientsEnum) Valid() bool {
-	switch e {
-	case RecipientsEnumApplicant:
-		return true
-	case RecipientsEnumReviewers:
-		return true
-	case RecipientsEnumTeam:
-		return true
-	default:
-		return false
-	}
-}
-
 // Defines values for RegistrationSourceEnum.
 const (
 	RegistrationSourceEnumCimd   RegistrationSourceEnum = "cimd"
@@ -26836,6 +26740,123 @@ func (e ReportStateEnum) Valid() bool {
 	case ReportStateEnumDue:
 		return true
 	case ReportStateEnumSubmitted:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ReportingScreenEnum.
+const (
+	ReportingScreenEnumCallReports                      ReportingScreenEnum = "call-reports"
+	ReportingScreenEnumCapacity                         ReportingScreenEnum = "capacity"
+	ReportingScreenEnumGrowth                           ReportingScreenEnum = "growth"
+	ReportingScreenEnumMaintenanceOverview              ReportingScreenEnum = "maintenance-overview"
+	ReportingScreenEnumOfferingCosts                    ReportingScreenEnum = "offering-costs"
+	ReportingScreenEnumOfferingUsage                    ReportingScreenEnum = "offering-usage"
+	ReportingScreenEnumOpenstackInstances               ReportingScreenEnum = "openstack-instances"
+	ReportingScreenEnumOrders                           ReportingScreenEnum = "orders"
+	ReportingScreenEnumOrganizationSummary              ReportingScreenEnum = "organization-summary"
+	ReportingScreenEnumPricelist                        ReportingScreenEnum = "pricelist"
+	ReportingScreenEnumProjectClassification            ReportingScreenEnum = "project-classification"
+	ReportingScreenEnumProjectDetail                    ReportingScreenEnum = "project-detail"
+	ReportingScreenEnumProjectsByAffiliatedOrganization ReportingScreenEnum = "projects-by-affiliated-organization"
+	ReportingScreenEnumProviderCustomers                ReportingScreenEnum = "provider-customers"
+	ReportingScreenEnumProviderOfferings                ReportingScreenEnum = "provider-offerings"
+	ReportingScreenEnumProviderOrders                   ReportingScreenEnum = "provider-orders"
+	ReportingScreenEnumProviderOverview                 ReportingScreenEnum = "provider-overview"
+	ReportingScreenEnumProviderResources                ReportingScreenEnum = "provider-resources"
+	ReportingScreenEnumProviderRevenue                  ReportingScreenEnum = "provider-revenue"
+	ReportingScreenEnumProvisioningStats                ReportingScreenEnum = "provisioning-stats"
+	ReportingScreenEnumQuotas                           ReportingScreenEnum = "quotas"
+	ReportingScreenEnumResourceUsage                    ReportingScreenEnum = "resource-usage"
+	ReportingScreenEnumResourcesGeography               ReportingScreenEnum = "resources-geography"
+	ReportingScreenEnumRevenue                          ReportingScreenEnum = "revenue"
+	ReportingScreenEnumUsageByCreator                   ReportingScreenEnum = "usage-by-creator"
+	ReportingScreenEnumUsageByCustomer                  ReportingScreenEnum = "usage-by-customer"
+	ReportingScreenEnumUsageByOrgType                   ReportingScreenEnum = "usage-by-org-type"
+	ReportingScreenEnumUsageMonitoring                  ReportingScreenEnum = "usage-monitoring"
+	ReportingScreenEnumUsageTrends                      ReportingScreenEnum = "usage-trends"
+	ReportingScreenEnumUserAffiliations                 ReportingScreenEnum = "user-affiliations"
+	ReportingScreenEnumUserAnalytics                    ReportingScreenEnum = "user-analytics"
+	ReportingScreenEnumUserDemographics                 ReportingScreenEnum = "user-demographics"
+	ReportingScreenEnumUserOrganizations                ReportingScreenEnum = "user-organizations"
+	ReportingScreenEnumUserRoles                        ReportingScreenEnum = "user-roles"
+	ReportingScreenEnumUserUsage                        ReportingScreenEnum = "user-usage"
+)
+
+// Valid indicates whether the value is a known member of the ReportingScreenEnum enum.
+func (e ReportingScreenEnum) Valid() bool {
+	switch e {
+	case ReportingScreenEnumCallReports:
+		return true
+	case ReportingScreenEnumCapacity:
+		return true
+	case ReportingScreenEnumGrowth:
+		return true
+	case ReportingScreenEnumMaintenanceOverview:
+		return true
+	case ReportingScreenEnumOfferingCosts:
+		return true
+	case ReportingScreenEnumOfferingUsage:
+		return true
+	case ReportingScreenEnumOpenstackInstances:
+		return true
+	case ReportingScreenEnumOrders:
+		return true
+	case ReportingScreenEnumOrganizationSummary:
+		return true
+	case ReportingScreenEnumPricelist:
+		return true
+	case ReportingScreenEnumProjectClassification:
+		return true
+	case ReportingScreenEnumProjectDetail:
+		return true
+	case ReportingScreenEnumProjectsByAffiliatedOrganization:
+		return true
+	case ReportingScreenEnumProviderCustomers:
+		return true
+	case ReportingScreenEnumProviderOfferings:
+		return true
+	case ReportingScreenEnumProviderOrders:
+		return true
+	case ReportingScreenEnumProviderOverview:
+		return true
+	case ReportingScreenEnumProviderResources:
+		return true
+	case ReportingScreenEnumProviderRevenue:
+		return true
+	case ReportingScreenEnumProvisioningStats:
+		return true
+	case ReportingScreenEnumQuotas:
+		return true
+	case ReportingScreenEnumResourceUsage:
+		return true
+	case ReportingScreenEnumResourcesGeography:
+		return true
+	case ReportingScreenEnumRevenue:
+		return true
+	case ReportingScreenEnumUsageByCreator:
+		return true
+	case ReportingScreenEnumUsageByCustomer:
+		return true
+	case ReportingScreenEnumUsageByOrgType:
+		return true
+	case ReportingScreenEnumUsageMonitoring:
+		return true
+	case ReportingScreenEnumUsageTrends:
+		return true
+	case ReportingScreenEnumUserAffiliations:
+		return true
+	case ReportingScreenEnumUserAnalytics:
+		return true
+	case ReportingScreenEnumUserDemographics:
+		return true
+	case ReportingScreenEnumUserOrganizations:
+		return true
+	case ReportingScreenEnumUserRoles:
+		return true
+	case ReportingScreenEnumUserUsage:
 		return true
 	default:
 		return false
@@ -28099,27 +28120,6 @@ func (e RoleDetailsOEnum) Valid() bool {
 	}
 }
 
-// Defines values for RoleHygieneFindingSeverityEnum.
-const (
-	RoleHygieneFindingSeverityEnumError   RoleHygieneFindingSeverityEnum = "error"
-	RoleHygieneFindingSeverityEnumInfo    RoleHygieneFindingSeverityEnum = "info"
-	RoleHygieneFindingSeverityEnumWarning RoleHygieneFindingSeverityEnum = "warning"
-)
-
-// Valid indicates whether the value is a known member of the RoleHygieneFindingSeverityEnum enum.
-func (e RoleHygieneFindingSeverityEnum) Valid() bool {
-	switch e {
-	case RoleHygieneFindingSeverityEnumError:
-		return true
-	case RoleHygieneFindingSeverityEnumInfo:
-		return true
-	case RoleHygieneFindingSeverityEnumWarning:
-		return true
-	default:
-		return false
-	}
-}
-
 // Defines values for RoleTemplateOEnum.
 const (
 	RoleTemplateOEnumMinusName      RoleTemplateOEnum = "-name"
@@ -28498,129 +28498,6 @@ func (e S3VersioningStatusEnum) Valid() bool {
 	}
 }
 
-// Defines values for SCIMUSERMATCHWALDURATTRIBUTEEnum.
-const (
-	SCIMUSERMATCHWALDURATTRIBUTEEnumCivilNumber SCIMUSERMATCHWALDURATTRIBUTEEnum = "civil_number"
-	SCIMUSERMATCHWALDURATTRIBUTEEnumEmail       SCIMUSERMATCHWALDURATTRIBUTEEnum = "email"
-	SCIMUSERMATCHWALDURATTRIBUTEEnumUsername    SCIMUSERMATCHWALDURATTRIBUTEEnum = "username"
-)
-
-// Valid indicates whether the value is a known member of the SCIMUSERMATCHWALDURATTRIBUTEEnum enum.
-func (e SCIMUSERMATCHWALDURATTRIBUTEEnum) Valid() bool {
-	switch e {
-	case SCIMUSERMATCHWALDURATTRIBUTEEnumCivilNumber:
-		return true
-	case SCIMUSERMATCHWALDURATTRIBUTEEnumEmail:
-		return true
-	case SCIMUSERMATCHWALDURATTRIBUTEEnumUsername:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for SCRIPTRUNMODEEnum.
-const (
-	Docker SCRIPTRUNMODEEnum = "docker"
-	K8s    SCRIPTRUNMODEEnum = "k8s"
-)
-
-// Valid indicates whether the value is a known member of the SCRIPTRUNMODEEnum enum.
-func (e SCRIPTRUNMODEEnum) Valid() bool {
-	switch e {
-	case Docker:
-		return true
-	case K8s:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for SERVICEACCESSMODEEnum.
-const (
-	SERVICEACCESSMODEEnumBoth        SERVICEACCESSMODEEnum = "both"
-	SERVICEACCESSMODEEnumCalls       SERVICEACCESSMODEEnum = "calls"
-	SERVICEACCESSMODEEnumMarketplace SERVICEACCESSMODEEnum = "marketplace"
-)
-
-// Valid indicates whether the value is a known member of the SERVICEACCESSMODEEnum enum.
-func (e SERVICEACCESSMODEEnum) Valid() bool {
-	switch e {
-	case SERVICEACCESSMODEEnumBoth:
-		return true
-	case SERVICEACCESSMODEEnumCalls:
-		return true
-	case SERVICEACCESSMODEEnumMarketplace:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for SIDEBARSTYLEEnum.
-const (
-	SIDEBARSTYLEEnumAccent      SIDEBARSTYLEEnum = "accent"
-	SIDEBARSTYLEEnumAccentLight SIDEBARSTYLEEnum = "accent-light"
-	SIDEBARSTYLEEnumAuto        SIDEBARSTYLEEnum = "auto"
-	SIDEBARSTYLEEnumDark        SIDEBARSTYLEEnum = "dark"
-	SIDEBARSTYLEEnumLight       SIDEBARSTYLEEnum = "light"
-	SIDEBARSTYLEEnumPrimary     SIDEBARSTYLEEnum = "primary"
-)
-
-// Valid indicates whether the value is a known member of the SIDEBARSTYLEEnum enum.
-func (e SIDEBARSTYLEEnum) Valid() bool {
-	switch e {
-	case SIDEBARSTYLEEnumAccent:
-		return true
-	case SIDEBARSTYLEEnumAccentLight:
-		return true
-	case SIDEBARSTYLEEnumAuto:
-		return true
-	case SIDEBARSTYLEEnumDark:
-		return true
-	case SIDEBARSTYLEEnumLight:
-		return true
-	case SIDEBARSTYLEEnumPrimary:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for SSHKEYALLOWEDTYPESEnum.
-const (
-	EcdsaSha2Nistp256             SSHKEYALLOWEDTYPESEnum = "ecdsa-sha2-nistp256"
-	EcdsaSha2Nistp384             SSHKEYALLOWEDTYPESEnum = "ecdsa-sha2-nistp384"
-	EcdsaSha2Nistp521             SSHKEYALLOWEDTYPESEnum = "ecdsa-sha2-nistp521"
-	SkEcdsaSha2Nistp256OpensshCom SSHKEYALLOWEDTYPESEnum = "sk-ecdsa-sha2-nistp256@openssh.com"
-	SkSshEd25519OpensshCom        SSHKEYALLOWEDTYPESEnum = "sk-ssh-ed25519@openssh.com"
-	SshEd25519                    SSHKEYALLOWEDTYPESEnum = "ssh-ed25519"
-	SshRsa                        SSHKEYALLOWEDTYPESEnum = "ssh-rsa"
-)
-
-// Valid indicates whether the value is a known member of the SSHKEYALLOWEDTYPESEnum enum.
-func (e SSHKEYALLOWEDTYPESEnum) Valid() bool {
-	switch e {
-	case EcdsaSha2Nistp256:
-		return true
-	case EcdsaSha2Nistp384:
-		return true
-	case EcdsaSha2Nistp521:
-		return true
-	case SkEcdsaSha2Nistp256OpensshCom:
-		return true
-	case SkSshEd25519OpensshCom:
-		return true
-	case SshEd25519:
-		return true
-	case SshRsa:
-		return true
-	default:
-		return false
-	}
-}
-
 // Defines values for ScienceDomainOEnum.
 const (
 	ScienceDomainOEnumCode      ScienceDomainOEnum = "code"
@@ -28675,6 +28552,45 @@ func (e ScienceSubDomainOEnum) Valid() bool {
 	case ScienceSubDomainOEnumName:
 		return true
 	case ScienceSubDomainOEnumProjectsCount:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ScimUserMatchAttributeEnum.
+const (
+	ScimUserMatchAttributeEnumCivilNumber ScimUserMatchAttributeEnum = "civil_number"
+	ScimUserMatchAttributeEnumEmail       ScimUserMatchAttributeEnum = "email"
+	ScimUserMatchAttributeEnumUsername    ScimUserMatchAttributeEnum = "username"
+)
+
+// Valid indicates whether the value is a known member of the ScimUserMatchAttributeEnum enum.
+func (e ScimUserMatchAttributeEnum) Valid() bool {
+	switch e {
+	case ScimUserMatchAttributeEnumCivilNumber:
+		return true
+	case ScimUserMatchAttributeEnumEmail:
+		return true
+	case ScimUserMatchAttributeEnumUsername:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ScriptRunModeEnum.
+const (
+	Docker ScriptRunModeEnum = "docker"
+	K8s    ScriptRunModeEnum = "k8s"
+)
+
+// Valid indicates whether the value is a known member of the ScriptRunModeEnum enum.
+func (e ScriptRunModeEnum) Valid() bool {
+	switch e {
+	case Docker:
+		return true
+	case K8s:
 		return true
 	default:
 		return false
@@ -28762,6 +28678,27 @@ func (e SentimentEnum) Valid() bool {
 	case SentimentEnumNegative:
 		return true
 	case SentimentEnumPositive:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ServiceAccessModeEnum.
+const (
+	ServiceAccessModeEnumBoth        ServiceAccessModeEnum = "both"
+	ServiceAccessModeEnumCalls       ServiceAccessModeEnum = "calls"
+	ServiceAccessModeEnumMarketplace ServiceAccessModeEnum = "marketplace"
+)
+
+// Valid indicates whether the value is a known member of the ServiceAccessModeEnum enum.
+func (e ServiceAccessModeEnum) Valid() bool {
+	switch e {
+	case ServiceAccessModeEnumBoth:
+		return true
+	case ServiceAccessModeEnumCalls:
+		return true
+	case ServiceAccessModeEnumMarketplace:
 		return true
 	default:
 		return false
@@ -29131,6 +29068,36 @@ func (e SettingSourceSourceEnum) Valid() bool {
 	case SettingSourceSourceEnumDeployment:
 		return true
 	case SettingSourceSourceEnumMigration:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SidebarStyleEnum.
+const (
+	SidebarStyleEnumAccent      SidebarStyleEnum = "accent"
+	SidebarStyleEnumAccentLight SidebarStyleEnum = "accent-light"
+	SidebarStyleEnumAuto        SidebarStyleEnum = "auto"
+	SidebarStyleEnumDark        SidebarStyleEnum = "dark"
+	SidebarStyleEnumLight       SidebarStyleEnum = "light"
+	SidebarStyleEnumPrimary     SidebarStyleEnum = "primary"
+)
+
+// Valid indicates whether the value is a known member of the SidebarStyleEnum enum.
+func (e SidebarStyleEnum) Valid() bool {
+	switch e {
+	case SidebarStyleEnumAccent:
+		return true
+	case SidebarStyleEnumAccentLight:
+		return true
+	case SidebarStyleEnumAuto:
+		return true
+	case SidebarStyleEnumDark:
+		return true
+	case SidebarStyleEnumLight:
+		return true
+	case SidebarStyleEnumPrimary:
 		return true
 	default:
 		return false
@@ -29563,6 +29530,39 @@ func (e SshKeyOEnum) Valid() bool {
 	}
 }
 
+// Defines values for SshKeyTypeEnum.
+const (
+	EcdsaSha2Nistp256             SshKeyTypeEnum = "ecdsa-sha2-nistp256"
+	EcdsaSha2Nistp384             SshKeyTypeEnum = "ecdsa-sha2-nistp384"
+	EcdsaSha2Nistp521             SshKeyTypeEnum = "ecdsa-sha2-nistp521"
+	SkEcdsaSha2Nistp256OpensshCom SshKeyTypeEnum = "sk-ecdsa-sha2-nistp256@openssh.com"
+	SkSshEd25519OpensshCom        SshKeyTypeEnum = "sk-ssh-ed25519@openssh.com"
+	SshEd25519                    SshKeyTypeEnum = "ssh-ed25519"
+	SshRsa                        SshKeyTypeEnum = "ssh-rsa"
+)
+
+// Valid indicates whether the value is a known member of the SshKeyTypeEnum enum.
+func (e SshKeyTypeEnum) Valid() bool {
+	switch e {
+	case EcdsaSha2Nistp256:
+		return true
+	case EcdsaSha2Nistp384:
+		return true
+	case EcdsaSha2Nistp521:
+		return true
+	case SkEcdsaSha2Nistp256OpensshCom:
+		return true
+	case SkSshEd25519OpensshCom:
+		return true
+	case SshEd25519:
+		return true
+	case SshRsa:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for StartApplicationFormSourceEnum.
 const (
 	StartApplicationFormSourceEnumBlank    StartApplicationFormSourceEnum = "blank"
@@ -29782,6 +29782,30 @@ func (e SuggestedReviewerInvitationOutcomeEnum) Valid() bool {
 	case SuggestedReviewerInvitationOutcomeEnumRefused:
 		return true
 	case SuggestedReviewerInvitationOutcomeEnumResent:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SupportBackendTypeEnum.
+const (
+	SupportBackendTypeEnumAtlassian SupportBackendTypeEnum = "atlassian"
+	SupportBackendTypeEnumBasic     SupportBackendTypeEnum = "basic"
+	SupportBackendTypeEnumSmax      SupportBackendTypeEnum = "smax"
+	SupportBackendTypeEnumZammad    SupportBackendTypeEnum = "zammad"
+)
+
+// Valid indicates whether the value is a known member of the SupportBackendTypeEnum enum.
+func (e SupportBackendTypeEnum) Valid() bool {
+	switch e {
+	case SupportBackendTypeEnumAtlassian:
+		return true
+	case SupportBackendTypeEnumBasic:
+		return true
+	case SupportBackendTypeEnumSmax:
+		return true
+	case SupportBackendTypeEnumZammad:
 		return true
 	default:
 		return false
@@ -33103,30 +33127,6 @@ func (e VolumeTypeEnum) Valid() bool {
 	}
 }
 
-// Defines values for WALDURSUPPORTACTIVEBACKENDTYPEEnum.
-const (
-	WALDURSUPPORTACTIVEBACKENDTYPEEnumAtlassian WALDURSUPPORTACTIVEBACKENDTYPEEnum = "atlassian"
-	WALDURSUPPORTACTIVEBACKENDTYPEEnumBasic     WALDURSUPPORTACTIVEBACKENDTYPEEnum = "basic"
-	WALDURSUPPORTACTIVEBACKENDTYPEEnumSmax      WALDURSUPPORTACTIVEBACKENDTYPEEnum = "smax"
-	WALDURSUPPORTACTIVEBACKENDTYPEEnumZammad    WALDURSUPPORTACTIVEBACKENDTYPEEnum = "zammad"
-)
-
-// Valid indicates whether the value is a known member of the WALDURSUPPORTACTIVEBACKENDTYPEEnum enum.
-func (e WALDURSUPPORTACTIVEBACKENDTYPEEnum) Valid() bool {
-	switch e {
-	case WALDURSUPPORTACTIVEBACKENDTYPEEnumAtlassian:
-		return true
-	case WALDURSUPPORTACTIVEBACKENDTYPEEnumBasic:
-		return true
-	case WALDURSUPPORTACTIVEBACKENDTYPEEnumSmax:
-		return true
-	case WALDURSUPPORTACTIVEBACKENDTYPEEnumZammad:
-		return true
-	default:
-		return false
-	}
-}
-
 // Defines values for WarningsEnum.
 const (
 	WarningsEnumError              WarningsEnum = "error"
@@ -33265,27 +33265,6 @@ func (e WorkflowChangeType) Valid() bool {
 	case WorkflowChangeTypeMoved:
 		return true
 	case WorkflowChangeTypeRemoved:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for WorkflowCheckSeverity.
-const (
-	WorkflowCheckSeverityError   WorkflowCheckSeverity = "error"
-	WorkflowCheckSeverityInfo    WorkflowCheckSeverity = "info"
-	WorkflowCheckSeverityWarning WorkflowCheckSeverity = "warning"
-)
-
-// Valid indicates whether the value is a known member of the WorkflowCheckSeverity enum.
-func (e WorkflowCheckSeverity) Valid() bool {
-	switch e {
-	case WorkflowCheckSeverityError:
-		return true
-	case WorkflowCheckSeverityInfo:
-		return true
-	case WorkflowCheckSeverityWarning:
 		return true
 	default:
 		return false
@@ -33511,48 +33490,48 @@ func (e YAxisEnum) Valid() bool {
 	}
 }
 
-// Defines values for ZAMMADARTICLETYPEEnum.
+// Defines values for ZammadArticleTypeEnum.
 const (
-	ZAMMADARTICLETYPEEnumChat                    ZAMMADARTICLETYPEEnum = "chat"
-	ZAMMADARTICLETYPEEnumEmail                   ZAMMADARTICLETYPEEnum = "email"
-	ZAMMADARTICLETYPEEnumFacebookFeedComment     ZAMMADARTICLETYPEEnum = "facebook feed comment"
-	ZAMMADARTICLETYPEEnumFacebookFeedPost        ZAMMADARTICLETYPEEnum = "facebook feed post"
-	ZAMMADARTICLETYPEEnumFax                     ZAMMADARTICLETYPEEnum = "fax"
-	ZAMMADARTICLETYPEEnumNote                    ZAMMADARTICLETYPEEnum = "note"
-	ZAMMADARTICLETYPEEnumPhone                   ZAMMADARTICLETYPEEnum = "phone"
-	ZAMMADARTICLETYPEEnumSms                     ZAMMADARTICLETYPEEnum = "sms"
-	ZAMMADARTICLETYPEEnumTelegramPersonalMessage ZAMMADARTICLETYPEEnum = "telegram personal-message"
-	ZAMMADARTICLETYPEEnumTwitterDirectMessage    ZAMMADARTICLETYPEEnum = "twitter direct-message"
-	ZAMMADARTICLETYPEEnumTwitterStatus           ZAMMADARTICLETYPEEnum = "twitter status"
-	ZAMMADARTICLETYPEEnumWeb                     ZAMMADARTICLETYPEEnum = "web"
+	ZammadArticleTypeEnumChat                    ZammadArticleTypeEnum = "chat"
+	ZammadArticleTypeEnumEmail                   ZammadArticleTypeEnum = "email"
+	ZammadArticleTypeEnumFacebookFeedComment     ZammadArticleTypeEnum = "facebook feed comment"
+	ZammadArticleTypeEnumFacebookFeedPost        ZammadArticleTypeEnum = "facebook feed post"
+	ZammadArticleTypeEnumFax                     ZammadArticleTypeEnum = "fax"
+	ZammadArticleTypeEnumNote                    ZammadArticleTypeEnum = "note"
+	ZammadArticleTypeEnumPhone                   ZammadArticleTypeEnum = "phone"
+	ZammadArticleTypeEnumSms                     ZammadArticleTypeEnum = "sms"
+	ZammadArticleTypeEnumTelegramPersonalMessage ZammadArticleTypeEnum = "telegram personal-message"
+	ZammadArticleTypeEnumTwitterDirectMessage    ZammadArticleTypeEnum = "twitter direct-message"
+	ZammadArticleTypeEnumTwitterStatus           ZammadArticleTypeEnum = "twitter status"
+	ZammadArticleTypeEnumWeb                     ZammadArticleTypeEnum = "web"
 )
 
-// Valid indicates whether the value is a known member of the ZAMMADARTICLETYPEEnum enum.
-func (e ZAMMADARTICLETYPEEnum) Valid() bool {
+// Valid indicates whether the value is a known member of the ZammadArticleTypeEnum enum.
+func (e ZammadArticleTypeEnum) Valid() bool {
 	switch e {
-	case ZAMMADARTICLETYPEEnumChat:
+	case ZammadArticleTypeEnumChat:
 		return true
-	case ZAMMADARTICLETYPEEnumEmail:
+	case ZammadArticleTypeEnumEmail:
 		return true
-	case ZAMMADARTICLETYPEEnumFacebookFeedComment:
+	case ZammadArticleTypeEnumFacebookFeedComment:
 		return true
-	case ZAMMADARTICLETYPEEnumFacebookFeedPost:
+	case ZammadArticleTypeEnumFacebookFeedPost:
 		return true
-	case ZAMMADARTICLETYPEEnumFax:
+	case ZammadArticleTypeEnumFax:
 		return true
-	case ZAMMADARTICLETYPEEnumNote:
+	case ZammadArticleTypeEnumNote:
 		return true
-	case ZAMMADARTICLETYPEEnumPhone:
+	case ZammadArticleTypeEnumPhone:
 		return true
-	case ZAMMADARTICLETYPEEnumSms:
+	case ZammadArticleTypeEnumSms:
 		return true
-	case ZAMMADARTICLETYPEEnumTelegramPersonalMessage:
+	case ZammadArticleTypeEnumTelegramPersonalMessage:
 		return true
-	case ZAMMADARTICLETYPEEnumTwitterDirectMessage:
+	case ZammadArticleTypeEnumTwitterDirectMessage:
 		return true
-	case ZAMMADARTICLETYPEEnumTwitterStatus:
+	case ZammadArticleTypeEnumTwitterStatus:
 		return true
-	case ZAMMADARTICLETYPEEnumWeb:
+	case ZammadArticleTypeEnumWeb:
 		return true
 	default:
 		return false
@@ -33660,9 +33639,6 @@ func (e MatrixExportsDownloadRetrieveParamsKind) Valid() bool {
 		return false
 	}
 }
-
-// AIASSISTANTENABLEDROLESEnum defines model for AIASSISTANTENABLEDROLESEnum.
-type AIASSISTANTENABLEDROLESEnum string
 
 // AcceptStepContributionRequest defines model for AcceptStepContributionRequest.
 type AcceptStepContributionRequest struct {
@@ -34817,6 +34793,9 @@ type AggregatedUsageTrend struct {
 
 // AgreementTypeEnum defines model for AgreementTypeEnum.
 type AgreementTypeEnum string
+
+// AiAssistantEnabledRolesEnum defines model for AiAssistantEnabledRolesEnum.
+type AiAssistantEnabledRolesEnum string
 
 // AllocateInSubmissionOrderRequest defines model for AllocateInSubmissionOrderRequest.
 type AllocateInSubmissionOrderRequest struct {
@@ -42078,7 +42057,7 @@ type ConstanceSettings struct {
 	AIASSISTANTBACKENDTYPE                           *string                                                          `json:"AI_ASSISTANT_BACKEND_TYPE,omitempty"`
 	AIASSISTANTCOMPLETIONKWARGS                      *string                                                          `json:"AI_ASSISTANT_COMPLETION_KWARGS,omitempty"`
 	AIASSISTANTENABLED                               *bool                                                            `json:"AI_ASSISTANT_ENABLED,omitempty"`
-	AIASSISTANTENABLEDROLES                          *AIASSISTANTENABLEDROLESEnum                                     `json:"AI_ASSISTANT_ENABLED_ROLES,omitempty"`
+	AIASSISTANTENABLEDROLES                          *AiAssistantEnabledRolesEnum                                     `json:"AI_ASSISTANT_ENABLED_ROLES,omitempty"`
 	AIASSISTANTGLOBALDAILYTOKENBUDGET                *int                                                             `json:"AI_ASSISTANT_GLOBAL_DAILY_TOKEN_BUDGET,omitempty"`
 	AIASSISTANTGLOBALREQUESTSPERMINUTE               *int                                                             `json:"AI_ASSISTANT_GLOBAL_REQUESTS_PER_MINUTE,omitempty"`
 	AIASSISTANTHISTORYLIMIT                          *int                                                             `json:"AI_ASSISTANT_HISTORY_LIMIT,omitempty"`
@@ -42190,13 +42169,13 @@ type ConstanceSettings struct {
 	EVENTCONSUMEREPHEMERALIDLEHOURS                  *int                                                             `json:"EVENT_CONSUMER_EPHEMERAL_IDLE_HOURS,omitempty"`
 	FAVICON                                          *string                                                          `json:"FAVICON,omitempty"`
 	FEDERATEDIDENTITYAUTHORITATIVEISD                *string                                                          `json:"FEDERATED_IDENTITY_AUTHORITATIVE_ISD,omitempty"`
-	FEDERATEDIDENTITYDEACTIVATIONPOLICY              *FEDERATEDIDENTITYDEACTIVATIONPOLICYEnum                         `json:"FEDERATED_IDENTITY_DEACTIVATION_POLICY,omitempty"`
+	FEDERATEDIDENTITYDEACTIVATIONPOLICY              *IdentityDeactivationPolicyEnum                                  `json:"FEDERATED_IDENTITY_DEACTIVATION_POLICY,omitempty"`
 	FEDERATEDIDENTITYLOCKEDFIELDS                    *[]ConstanceSettings_FEDERATEDIDENTITYLOCKEDFIELDS_Item          `json:"FEDERATED_IDENTITY_LOCKED_FIELDS,omitempty"`
 	FEDERATEDIDENTITYSYNCALLOWEDATTRIBUTES           *[]ConstanceSettings_FEDERATEDIDENTITYSYNCALLOWEDATTRIBUTES_Item `json:"FEDERATED_IDENTITY_SYNC_ALLOWED_ATTRIBUTES,omitempty"`
 	FEDERATEDIDENTITYSYNCENABLED                     *bool                                                            `json:"FEDERATED_IDENTITY_SYNC_ENABLED,omitempty"`
 	FEEDBACKSCREENSHOTRETENTIONDAYS                  *int                                                             `json:"FEEDBACK_SCREENSHOT_RETENTION_DAYS,omitempty"`
 	FIRECRESTALLOWEDAPIURLS                          *string                                                          `json:"FIRECREST_ALLOWED_API_URLS,omitempty"`
-	FONTFAMILY                                       *FONTFAMILYEnum                                                  `json:"FONT_FAMILY,omitempty"`
+	FONTFAMILY                                       *FontFamilyEnum                                                  `json:"FONT_FAMILY,omitempty"`
 	FREEIPABLACKLISTEDUSERNAMES                      *[]string                                                        `json:"FREEIPA_BLACKLISTED_USERNAMES,omitempty"`
 	FREEIPAENABLED                                   *bool                                                            `json:"FREEIPA_ENABLED,omitempty"`
 	FREEIPAGROUPNAMEPREFIX                           *string                                                          `json:"FREEIPA_GROUPNAME_PREFIX,omitempty"`
@@ -42225,7 +42204,7 @@ type ConstanceSettings struct {
 	LOGINLOGODARK                                    *string                                                          `json:"LOGIN_LOGO_DARK,omitempty"`
 	LOGINLOGOMULTILINGUAL                            *map[string]*string                                              `json:"LOGIN_LOGO_MULTILINGUAL,omitempty"`
 	LOGINPAGECAROUSELSLIDES                          *[]interface{}                                                   `json:"LOGIN_PAGE_CAROUSEL_SLIDES,omitempty"`
-	LOGINPAGELAYOUT                                  *LOGINPAGELAYOUTEnum                                             `json:"LOGIN_PAGE_LAYOUT,omitempty"`
+	LOGINPAGELAYOUT                                  *LoginPageLayoutEnum                                             `json:"LOGIN_PAGE_LAYOUT,omitempty"`
 	LOGINPAGENEWS                                    *[]interface{}                                                   `json:"LOGIN_PAGE_NEWS,omitempty"`
 	LOGINPAGESTATS                                   *[]interface{}                                                   `json:"LOGIN_PAGE_STATS,omitempty"`
 	LOGINPAGEVIDEOURL                                *string                                                          `json:"LOGIN_PAGE_VIDEO_URL,omitempty"`
@@ -42234,10 +42213,10 @@ type ConstanceSettings struct {
 	MAINTENANCEANNOUNCEMENTTRAILINGBUFFERMINUTES     *int                                                             `json:"MAINTENANCE_ANNOUNCEMENT_TRAILING_BUFFER_MINUTES,omitempty"`
 	MANDATORYUSERATTRIBUTES                          *[]ConstanceSettings_MANDATORYUSERATTRIBUTES_Item                `json:"MANDATORY_USER_ATTRIBUTES,omitempty"`
 	MARKDOWNIMAGEMAXSIZEMB                           *int                                                             `json:"MARKDOWN_IMAGE_MAX_SIZE_MB,omitempty"`
-	MARKETPLACECARDSTYLE                             *MARKETPLACECARDSTYLEEnum                                        `json:"MARKETPLACE_CARD_STYLE,omitempty"`
+	MARKETPLACECARDSTYLE                             *MarketplaceCardStyleEnum                                        `json:"MARKETPLACE_CARD_STYLE,omitempty"`
 	MARKETPLACEHEROIMAGE                             *string                                                          `json:"MARKETPLACE_HERO_IMAGE,omitempty"`
 	MARKETPLACELANDINGPAGE                           *string                                                          `json:"MARKETPLACE_LANDING_PAGE,omitempty"`
-	MARKETPLACELAYOUTMODE                            *MARKETPLACELAYOUTMODEEnum                                       `json:"MARKETPLACE_LAYOUT_MODE,omitempty"`
+	MARKETPLACELAYOUTMODE                            *MarketplaceLayoutModeEnum                                       `json:"MARKETPLACE_LAYOUT_MODE,omitempty"`
 	MATRIXAPPSERVICEASTOKEN                          *string                                                          `json:"MATRIX_APPSERVICE_AS_TOKEN,omitempty"`
 	MATRIXAPPSERVICEHSTOKEN                          *string                                                          `json:"MATRIX_APPSERVICE_HS_TOKEN,omitempty"`
 	MATRIXAPPSERVICESENDERLOCALPART                  *string                                                          `json:"MATRIX_APPSERVICE_SENDER_LOCALPART,omitempty"`
@@ -42310,10 +42289,10 @@ type ConstanceSettings struct {
 	ONBOARDINGWICOAPIURL                             *string                                                          `json:"ONBOARDING_WICO_API_URL,omitempty"`
 	ONBOARDINGWICOTOKEN                              *string                                                          `json:"ONBOARDING_WICO_TOKEN,omitempty"`
 	ONLYONEPROJECTMANAGER                            *bool                                                            `json:"ONLY_ONE_PROJECT_MANAGER,omitempty"`
-	OPENPORTALMEMBERSHIPSYNCMODE                     *OPENPORTALMEMBERSHIPSYNCMODEEnum                                `json:"OPENPORTAL_MEMBERSHIP_SYNC_MODE,omitempty"`
+	OPENPORTALMEMBERSHIPSYNCMODE                     *OpenPortalMembershipSyncModeEnum                                `json:"OPENPORTAL_MEMBERSHIP_SYNC_MODE,omitempty"`
 	OPENSTACKLOGCALLSENABLED                         *bool                                                            `json:"OPENSTACK_LOG_CALLS_ENABLED,omitempty"`
 	OPENSTACKLOGCALLSTHRESHOLDMS                     *int                                                             `json:"OPENSTACK_LOG_CALLS_THRESHOLD_MS,omitempty"`
-	OPERATORREPORTDAYOFWEEK                          *OPERATORREPORTDAYOFWEEKEnum                                     `json:"OPERATOR_REPORT_DAY_OF_WEEK,omitempty"`
+	OPERATORREPORTDAYOFWEEK                          *OperatorReportDayOfWeekEnum                                     `json:"OPERATOR_REPORT_DAY_OF_WEEK,omitempty"`
 	OPERATORREPORTEMAILS                             *string                                                          `json:"OPERATOR_REPORT_EMAILS,omitempty"`
 	OPERATORREPORTMAXEMAILSIZEMB                     *int                                                             `json:"OPERATOR_REPORT_MAX_EMAIL_SIZE_MB,omitempty"`
 	ORCIDAPIURL                                      *string                                                          `json:"ORCID_API_URL,omitempty"`
@@ -42342,7 +42321,7 @@ type ConstanceSettings struct {
 	REAUTHENTICATIONREVEALREUSESECONDS               *int                                                             `json:"REAUTHENTICATION_REVEAL_REUSE_SECONDS,omitempty"`
 	REMOTEEDUTEAMSREFRESHTOKEN                       *string                                                          `json:"REMOTE_EDUTEAMS_REFRESH_TOKEN,omitempty"`
 	RESOURCEENDINGEMAILREMINDERS                     *[]string                                                        `json:"RESOURCE_ENDING_EMAIL_REMINDERS,omitempty"`
-	RESTRICTEDOFFERINGVISIBILITYMODE                 *RESTRICTEDOFFERINGVISIBILITYMODEEnum                            `json:"RESTRICTED_OFFERING_VISIBILITY_MODE,omitempty"`
+	RESTRICTEDOFFERINGVISIBILITYMODE                 *OfferingVisibilityModeEnum                                      `json:"RESTRICTED_OFFERING_VISIBILITY_MODE,omitempty"`
 	REVIEWERPROFILESENABLED                          *bool                                                            `json:"REVIEWER_PROFILES_ENABLED,omitempty"`
 	REVIEWERPUBLICATIONREQUIRESAPPROVAL              *bool                                                            `json:"REVIEWER_PUBLICATION_REQUIRES_APPROVAL,omitempty"`
 	S3BROWSERALLOWEDENDPOINTS                        *string                                                          `json:"S3_BROWSER_ALLOWED_ENDPOINTS,omitempty"`
@@ -42360,18 +42339,18 @@ type ConstanceSettings struct {
 	SCIMPULLSOURCENAME                               *string                                                          `json:"SCIM_PULL_SOURCE_NAME,omitempty"`
 	SCIMURNNAMESPACE                                 *string                                                          `json:"SCIM_URN_NAMESPACE,omitempty"`
 	SCIMUSERMATCHSCIMATTRIBUTE                       *string                                                          `json:"SCIM_USER_MATCH_SCIM_ATTRIBUTE,omitempty"`
-	SCIMUSERMATCHWALDURATTRIBUTE                     *SCIMUSERMATCHWALDURATTRIBUTEEnum                                `json:"SCIM_USER_MATCH_WALDUR_ATTRIBUTE,omitempty"`
+	SCIMUSERMATCHWALDURATTRIBUTE                     *ScimUserMatchAttributeEnum                                      `json:"SCIM_USER_MATCH_WALDUR_ATTRIBUTE,omitempty"`
 	SCRIPTPULLMININTERVAL                            *int                                                             `json:"SCRIPT_PULL_MIN_INTERVAL,omitempty"`
-	SCRIPTRUNMODE                                    *SCRIPTRUNMODEEnum                                               `json:"SCRIPT_RUN_MODE,omitempty"`
+	SCRIPTRUNMODE                                    *ScriptRunModeEnum                                               `json:"SCRIPT_RUN_MODE,omitempty"`
 	SEMANTICSCHOLARAPIKEY                            *string                                                          `json:"SEMANTIC_SCHOLAR_API_KEY,omitempty"`
 	SENDINVOICESONFINALIZATION                       *bool                                                            `json:"SEND_INVOICES_ON_FINALIZATION,omitempty"`
-	SERVICEACCESSMODE                                *SERVICEACCESSMODEEnum                                           `json:"SERVICE_ACCESS_MODE,omitempty"`
+	SERVICEACCESSMODE                                *ServiceAccessModeEnum                                           `json:"SERVICE_ACCESS_MODE,omitempty"`
 	SHORTPAGETITLE                                   *string                                                          `json:"SHORT_PAGE_TITLE,omitempty"`
 	SHOWOFFERINGCOVERIMAGE                           *bool                                                            `json:"SHOW_OFFERING_COVER_IMAGE,omitempty"`
 	SIDEBARLOGO                                      *string                                                          `json:"SIDEBAR_LOGO,omitempty"`
 	SIDEBARLOGODARK                                  *string                                                          `json:"SIDEBAR_LOGO_DARK,omitempty"`
 	SIDEBARLOGOMOBILE                                *string                                                          `json:"SIDEBAR_LOGO_MOBILE,omitempty"`
-	SIDEBARSTYLE                                     *SIDEBARSTYLEEnum                                                `json:"SIDEBAR_STYLE,omitempty"`
+	SIDEBARSTYLE                                     *SidebarStyleEnum                                                `json:"SIDEBAR_STYLE,omitempty"`
 	SITEADDRESS                                      *string                                                          `json:"SITE_ADDRESS,omitempty"`
 	SITEAGENTLOGMAXROWSPERIDENTITY                   *int                                                             `json:"SITE_AGENT_LOG_MAX_ROWS_PER_IDENTITY,omitempty"`
 	SITEDESCRIPTION                                  *string                                                          `json:"SITE_DESCRIPTION,omitempty"`
@@ -42441,7 +42420,7 @@ type ConstanceSettings struct {
 	VATTAXATIONENABLED                               *bool                                                            `json:"VAT_TAXATION_ENABLED,omitempty"`
 	VERSIONUPDATENOTIFICATIONEMAILS                  *string                                                          `json:"VERSION_UPDATE_NOTIFICATION_EMAILS,omitempty"`
 	WALDURAUTHSOCIALROLECLAIM                        *string                                                          `json:"WALDUR_AUTH_SOCIAL_ROLE_CLAIM,omitempty"`
-	WALDURSUPPORTACTIVEBACKENDTYPE                   *WALDURSUPPORTACTIVEBACKENDTYPEEnum                              `json:"WALDUR_SUPPORT_ACTIVE_BACKEND_TYPE,omitempty"`
+	WALDURSUPPORTACTIVEBACKENDTYPE                   *SupportBackendTypeEnum                                          `json:"WALDUR_SUPPORT_ACTIVE_BACKEND_TYPE,omitempty"`
 	WALDURSUPPORTAUTOASSIGN                          *bool                                                            `json:"WALDUR_SUPPORT_AUTO_ASSIGN,omitempty"`
 	WALDURSUPPORTAUTOASSIGNSTRATEGY                  *string                                                          `json:"WALDUR_SUPPORT_AUTO_ASSIGN_STRATEGY,omitempty"`
 	WALDURSUPPORTDISPLAYREQUESTTYPE                  *bool                                                            `json:"WALDUR_SUPPORT_DISPLAY_REQUEST_TYPE,omitempty"`
@@ -42452,7 +42431,7 @@ type ConstanceSettings struct {
 	WALDURSUPPORTSLARESOLUTIONHOURS                  *int                                                             `json:"WALDUR_SUPPORT_SLA_RESOLUTION_HOURS,omitempty"`
 	WALDURSUPPORTSLARESPONSEHOURS                    *int                                                             `json:"WALDUR_SUPPORT_SLA_RESPONSE_HOURS,omitempty"`
 	ZAMMADAPIURL                                     *string                                                          `json:"ZAMMAD_API_URL,omitempty"`
-	ZAMMADARTICLETYPE                                *ZAMMADARTICLETYPEEnum                                           `json:"ZAMMAD_ARTICLE_TYPE,omitempty"`
+	ZAMMADARTICLETYPE                                *ZammadArticleTypeEnum                                           `json:"ZAMMAD_ARTICLE_TYPE,omitempty"`
 	ZAMMADCOMMENTCOOLDOWNDURATION                    *int                                                             `json:"ZAMMAD_COMMENT_COOLDOWN_DURATION,omitempty"`
 	ZAMMADCOMMENTMARKER                              *string                                                          `json:"ZAMMAD_COMMENT_MARKER,omitempty"`
 	ZAMMADCOMMENTPREFIX                              *string                                                          `json:"ZAMMAD_COMMENT_PREFIX,omitempty"`
@@ -42552,7 +42531,7 @@ type ConstanceSettingsRequest struct {
 	AIASSISTANTBACKENDTYPE                           *string                                                                 `json:"AI_ASSISTANT_BACKEND_TYPE,omitempty"`
 	AIASSISTANTCOMPLETIONKWARGS                      *string                                                                 `json:"AI_ASSISTANT_COMPLETION_KWARGS,omitempty"`
 	AIASSISTANTENABLED                               *bool                                                                   `json:"AI_ASSISTANT_ENABLED,omitempty"`
-	AIASSISTANTENABLEDROLES                          *AIASSISTANTENABLEDROLESEnum                                            `json:"AI_ASSISTANT_ENABLED_ROLES,omitempty"`
+	AIASSISTANTENABLEDROLES                          *AiAssistantEnabledRolesEnum                                            `json:"AI_ASSISTANT_ENABLED_ROLES,omitempty"`
 	AIASSISTANTGLOBALDAILYTOKENBUDGET                *int                                                                    `json:"AI_ASSISTANT_GLOBAL_DAILY_TOKEN_BUDGET,omitempty"`
 	AIASSISTANTGLOBALREQUESTSPERMINUTE               *int                                                                    `json:"AI_ASSISTANT_GLOBAL_REQUESTS_PER_MINUTE,omitempty"`
 	AIASSISTANTHISTORYLIMIT                          *int                                                                    `json:"AI_ASSISTANT_HISTORY_LIMIT,omitempty"`
@@ -42664,13 +42643,13 @@ type ConstanceSettingsRequest struct {
 	EVENTCONSUMEREPHEMERALIDLEHOURS                  *int                                                                    `json:"EVENT_CONSUMER_EPHEMERAL_IDLE_HOURS,omitempty"`
 	FAVICON                                          *openapi_types.File                                                     `json:"FAVICON,omitempty"`
 	FEDERATEDIDENTITYAUTHORITATIVEISD                *string                                                                 `json:"FEDERATED_IDENTITY_AUTHORITATIVE_ISD,omitempty"`
-	FEDERATEDIDENTITYDEACTIVATIONPOLICY              *FEDERATEDIDENTITYDEACTIVATIONPOLICYEnum                                `json:"FEDERATED_IDENTITY_DEACTIVATION_POLICY,omitempty"`
+	FEDERATEDIDENTITYDEACTIVATIONPOLICY              *IdentityDeactivationPolicyEnum                                         `json:"FEDERATED_IDENTITY_DEACTIVATION_POLICY,omitempty"`
 	FEDERATEDIDENTITYLOCKEDFIELDS                    *[]ConstanceSettingsRequest_FEDERATEDIDENTITYLOCKEDFIELDS_Item          `json:"FEDERATED_IDENTITY_LOCKED_FIELDS,omitempty"`
 	FEDERATEDIDENTITYSYNCALLOWEDATTRIBUTES           *[]ConstanceSettingsRequest_FEDERATEDIDENTITYSYNCALLOWEDATTRIBUTES_Item `json:"FEDERATED_IDENTITY_SYNC_ALLOWED_ATTRIBUTES,omitempty"`
 	FEDERATEDIDENTITYSYNCENABLED                     *bool                                                                   `json:"FEDERATED_IDENTITY_SYNC_ENABLED,omitempty"`
 	FEEDBACKSCREENSHOTRETENTIONDAYS                  *int                                                                    `json:"FEEDBACK_SCREENSHOT_RETENTION_DAYS,omitempty"`
 	FIRECRESTALLOWEDAPIURLS                          *string                                                                 `json:"FIRECREST_ALLOWED_API_URLS,omitempty"`
-	FONTFAMILY                                       *FONTFAMILYEnum                                                         `json:"FONT_FAMILY,omitempty"`
+	FONTFAMILY                                       *FontFamilyEnum                                                         `json:"FONT_FAMILY,omitempty"`
 	FREEIPABLACKLISTEDUSERNAMES                      *[]string                                                               `json:"FREEIPA_BLACKLISTED_USERNAMES,omitempty"`
 	FREEIPAENABLED                                   *bool                                                                   `json:"FREEIPA_ENABLED,omitempty"`
 	FREEIPAGROUPNAMEPREFIX                           *string                                                                 `json:"FREEIPA_GROUPNAME_PREFIX,omitempty"`
@@ -42699,7 +42678,7 @@ type ConstanceSettingsRequest struct {
 	LOGINLOGODARK                                    *openapi_types.File                                                     `json:"LOGIN_LOGO_DARK,omitempty"`
 	LOGINLOGOMULTILINGUAL                            *map[string]*openapi_types.File                                         `json:"LOGIN_LOGO_MULTILINGUAL,omitempty"`
 	LOGINPAGECAROUSELSLIDES                          *[]interface{}                                                          `json:"LOGIN_PAGE_CAROUSEL_SLIDES,omitempty"`
-	LOGINPAGELAYOUT                                  *LOGINPAGELAYOUTEnum                                                    `json:"LOGIN_PAGE_LAYOUT,omitempty"`
+	LOGINPAGELAYOUT                                  *LoginPageLayoutEnum                                                    `json:"LOGIN_PAGE_LAYOUT,omitempty"`
 	LOGINPAGENEWS                                    *[]interface{}                                                          `json:"LOGIN_PAGE_NEWS,omitempty"`
 	LOGINPAGESTATS                                   *[]interface{}                                                          `json:"LOGIN_PAGE_STATS,omitempty"`
 	LOGINPAGEVIDEOURL                                *string                                                                 `json:"LOGIN_PAGE_VIDEO_URL,omitempty"`
@@ -42708,10 +42687,10 @@ type ConstanceSettingsRequest struct {
 	MAINTENANCEANNOUNCEMENTTRAILINGBUFFERMINUTES     *int                                                                    `json:"MAINTENANCE_ANNOUNCEMENT_TRAILING_BUFFER_MINUTES,omitempty"`
 	MANDATORYUSERATTRIBUTES                          *[]ConstanceSettingsRequest_MANDATORYUSERATTRIBUTES_Item                `json:"MANDATORY_USER_ATTRIBUTES,omitempty"`
 	MARKDOWNIMAGEMAXSIZEMB                           *int                                                                    `json:"MARKDOWN_IMAGE_MAX_SIZE_MB,omitempty"`
-	MARKETPLACECARDSTYLE                             *MARKETPLACECARDSTYLEEnum                                               `json:"MARKETPLACE_CARD_STYLE,omitempty"`
+	MARKETPLACECARDSTYLE                             *MarketplaceCardStyleEnum                                               `json:"MARKETPLACE_CARD_STYLE,omitempty"`
 	MARKETPLACEHEROIMAGE                             *openapi_types.File                                                     `json:"MARKETPLACE_HERO_IMAGE,omitempty"`
 	MARKETPLACELANDINGPAGE                           *string                                                                 `json:"MARKETPLACE_LANDING_PAGE,omitempty"`
-	MARKETPLACELAYOUTMODE                            *MARKETPLACELAYOUTMODEEnum                                              `json:"MARKETPLACE_LAYOUT_MODE,omitempty"`
+	MARKETPLACELAYOUTMODE                            *MarketplaceLayoutModeEnum                                              `json:"MARKETPLACE_LAYOUT_MODE,omitempty"`
 	MATRIXAPPSERVICEASTOKEN                          *string                                                                 `json:"MATRIX_APPSERVICE_AS_TOKEN,omitempty"`
 	MATRIXAPPSERVICEHSTOKEN                          *string                                                                 `json:"MATRIX_APPSERVICE_HS_TOKEN,omitempty"`
 	MATRIXAPPSERVICESENDERLOCALPART                  *string                                                                 `json:"MATRIX_APPSERVICE_SENDER_LOCALPART,omitempty"`
@@ -42784,10 +42763,10 @@ type ConstanceSettingsRequest struct {
 	ONBOARDINGWICOAPIURL                             *string                                                                 `json:"ONBOARDING_WICO_API_URL,omitempty"`
 	ONBOARDINGWICOTOKEN                              *string                                                                 `json:"ONBOARDING_WICO_TOKEN,omitempty"`
 	ONLYONEPROJECTMANAGER                            *bool                                                                   `json:"ONLY_ONE_PROJECT_MANAGER,omitempty"`
-	OPENPORTALMEMBERSHIPSYNCMODE                     *OPENPORTALMEMBERSHIPSYNCMODEEnum                                       `json:"OPENPORTAL_MEMBERSHIP_SYNC_MODE,omitempty"`
+	OPENPORTALMEMBERSHIPSYNCMODE                     *OpenPortalMembershipSyncModeEnum                                       `json:"OPENPORTAL_MEMBERSHIP_SYNC_MODE,omitempty"`
 	OPENSTACKLOGCALLSENABLED                         *bool                                                                   `json:"OPENSTACK_LOG_CALLS_ENABLED,omitempty"`
 	OPENSTACKLOGCALLSTHRESHOLDMS                     *int                                                                    `json:"OPENSTACK_LOG_CALLS_THRESHOLD_MS,omitempty"`
-	OPERATORREPORTDAYOFWEEK                          *OPERATORREPORTDAYOFWEEKEnum                                            `json:"OPERATOR_REPORT_DAY_OF_WEEK,omitempty"`
+	OPERATORREPORTDAYOFWEEK                          *OperatorReportDayOfWeekEnum                                            `json:"OPERATOR_REPORT_DAY_OF_WEEK,omitempty"`
 	OPERATORREPORTEMAILS                             *string                                                                 `json:"OPERATOR_REPORT_EMAILS,omitempty"`
 	OPERATORREPORTMAXEMAILSIZEMB                     *int                                                                    `json:"OPERATOR_REPORT_MAX_EMAIL_SIZE_MB,omitempty"`
 	ORCIDAPIURL                                      *string                                                                 `json:"ORCID_API_URL,omitempty"`
@@ -42816,7 +42795,7 @@ type ConstanceSettingsRequest struct {
 	REAUTHENTICATIONREVEALREUSESECONDS               *int                                                                    `json:"REAUTHENTICATION_REVEAL_REUSE_SECONDS,omitempty"`
 	REMOTEEDUTEAMSREFRESHTOKEN                       *string                                                                 `json:"REMOTE_EDUTEAMS_REFRESH_TOKEN,omitempty"`
 	RESOURCEENDINGEMAILREMINDERS                     *[]string                                                               `json:"RESOURCE_ENDING_EMAIL_REMINDERS,omitempty"`
-	RESTRICTEDOFFERINGVISIBILITYMODE                 *RESTRICTEDOFFERINGVISIBILITYMODEEnum                                   `json:"RESTRICTED_OFFERING_VISIBILITY_MODE,omitempty"`
+	RESTRICTEDOFFERINGVISIBILITYMODE                 *OfferingVisibilityModeEnum                                             `json:"RESTRICTED_OFFERING_VISIBILITY_MODE,omitempty"`
 	REVIEWERPROFILESENABLED                          *bool                                                                   `json:"REVIEWER_PROFILES_ENABLED,omitempty"`
 	REVIEWERPUBLICATIONREQUIRESAPPROVAL              *bool                                                                   `json:"REVIEWER_PUBLICATION_REQUIRES_APPROVAL,omitempty"`
 	S3BROWSERALLOWEDENDPOINTS                        *string                                                                 `json:"S3_BROWSER_ALLOWED_ENDPOINTS,omitempty"`
@@ -42834,18 +42813,18 @@ type ConstanceSettingsRequest struct {
 	SCIMPULLSOURCENAME                               *string                                                                 `json:"SCIM_PULL_SOURCE_NAME,omitempty"`
 	SCIMURNNAMESPACE                                 *string                                                                 `json:"SCIM_URN_NAMESPACE,omitempty"`
 	SCIMUSERMATCHSCIMATTRIBUTE                       *string                                                                 `json:"SCIM_USER_MATCH_SCIM_ATTRIBUTE,omitempty"`
-	SCIMUSERMATCHWALDURATTRIBUTE                     *SCIMUSERMATCHWALDURATTRIBUTEEnum                                       `json:"SCIM_USER_MATCH_WALDUR_ATTRIBUTE,omitempty"`
+	SCIMUSERMATCHWALDURATTRIBUTE                     *ScimUserMatchAttributeEnum                                             `json:"SCIM_USER_MATCH_WALDUR_ATTRIBUTE,omitempty"`
 	SCRIPTPULLMININTERVAL                            *int                                                                    `json:"SCRIPT_PULL_MIN_INTERVAL,omitempty"`
-	SCRIPTRUNMODE                                    *SCRIPTRUNMODEEnum                                                      `json:"SCRIPT_RUN_MODE,omitempty"`
+	SCRIPTRUNMODE                                    *ScriptRunModeEnum                                                      `json:"SCRIPT_RUN_MODE,omitempty"`
 	SEMANTICSCHOLARAPIKEY                            *string                                                                 `json:"SEMANTIC_SCHOLAR_API_KEY,omitempty"`
 	SENDINVOICESONFINALIZATION                       *bool                                                                   `json:"SEND_INVOICES_ON_FINALIZATION,omitempty"`
-	SERVICEACCESSMODE                                *SERVICEACCESSMODEEnum                                                  `json:"SERVICE_ACCESS_MODE,omitempty"`
+	SERVICEACCESSMODE                                *ServiceAccessModeEnum                                                  `json:"SERVICE_ACCESS_MODE,omitempty"`
 	SHORTPAGETITLE                                   *string                                                                 `json:"SHORT_PAGE_TITLE,omitempty"`
 	SHOWOFFERINGCOVERIMAGE                           *bool                                                                   `json:"SHOW_OFFERING_COVER_IMAGE,omitempty"`
 	SIDEBARLOGO                                      *openapi_types.File                                                     `json:"SIDEBAR_LOGO,omitempty"`
 	SIDEBARLOGODARK                                  *openapi_types.File                                                     `json:"SIDEBAR_LOGO_DARK,omitempty"`
 	SIDEBARLOGOMOBILE                                *openapi_types.File                                                     `json:"SIDEBAR_LOGO_MOBILE,omitempty"`
-	SIDEBARSTYLE                                     *SIDEBARSTYLEEnum                                                       `json:"SIDEBAR_STYLE,omitempty"`
+	SIDEBARSTYLE                                     *SidebarStyleEnum                                                       `json:"SIDEBAR_STYLE,omitempty"`
 	SITEADDRESS                                      *string                                                                 `json:"SITE_ADDRESS,omitempty"`
 	SITEAGENTLOGMAXROWSPERIDENTITY                   *int                                                                    `json:"SITE_AGENT_LOG_MAX_ROWS_PER_IDENTITY,omitempty"`
 	SITEDESCRIPTION                                  *string                                                                 `json:"SITE_DESCRIPTION,omitempty"`
@@ -42915,7 +42894,7 @@ type ConstanceSettingsRequest struct {
 	VATTAXATIONENABLED                               *bool                                                                   `json:"VAT_TAXATION_ENABLED,omitempty"`
 	VERSIONUPDATENOTIFICATIONEMAILS                  *string                                                                 `json:"VERSION_UPDATE_NOTIFICATION_EMAILS,omitempty"`
 	WALDURAUTHSOCIALROLECLAIM                        *string                                                                 `json:"WALDUR_AUTH_SOCIAL_ROLE_CLAIM,omitempty"`
-	WALDURSUPPORTACTIVEBACKENDTYPE                   *WALDURSUPPORTACTIVEBACKENDTYPEEnum                                     `json:"WALDUR_SUPPORT_ACTIVE_BACKEND_TYPE,omitempty"`
+	WALDURSUPPORTACTIVEBACKENDTYPE                   *SupportBackendTypeEnum                                                 `json:"WALDUR_SUPPORT_ACTIVE_BACKEND_TYPE,omitempty"`
 	WALDURSUPPORTAUTOASSIGN                          *bool                                                                   `json:"WALDUR_SUPPORT_AUTO_ASSIGN,omitempty"`
 	WALDURSUPPORTAUTOASSIGNSTRATEGY                  *string                                                                 `json:"WALDUR_SUPPORT_AUTO_ASSIGN_STRATEGY,omitempty"`
 	WALDURSUPPORTDISPLAYREQUESTTYPE                  *bool                                                                   `json:"WALDUR_SUPPORT_DISPLAY_REQUEST_TYPE,omitempty"`
@@ -42926,7 +42905,7 @@ type ConstanceSettingsRequest struct {
 	WALDURSUPPORTSLARESOLUTIONHOURS                  *int                                                                    `json:"WALDUR_SUPPORT_SLA_RESOLUTION_HOURS,omitempty"`
 	WALDURSUPPORTSLARESPONSEHOURS                    *int                                                                    `json:"WALDUR_SUPPORT_SLA_RESPONSE_HOURS,omitempty"`
 	ZAMMADAPIURL                                     *string                                                                 `json:"ZAMMAD_API_URL,omitempty"`
-	ZAMMADARTICLETYPE                                *ZAMMADARTICLETYPEEnum                                                  `json:"ZAMMAD_ARTICLE_TYPE,omitempty"`
+	ZAMMADARTICLETYPE                                *ZammadArticleTypeEnum                                                  `json:"ZAMMAD_ARTICLE_TYPE,omitempty"`
 	ZAMMADCOMMENTCOOLDOWNDURATION                    *int                                                                    `json:"ZAMMAD_COMMENT_COOLDOWN_DURATION,omitempty"`
 	ZAMMADCOMMENTMARKER                              *string                                                                 `json:"ZAMMAD_COMMENT_MARKER,omitempty"`
 	ZAMMADCOMMENTPREFIX                              *string                                                                 `json:"ZAMMAD_COMMENT_PREFIX,omitempty"`
@@ -43026,7 +43005,7 @@ type ConstanceSettingsRequestForm struct {
 	AIASSISTANTBACKENDTYPE                           *string                                                                     `json:"AI_ASSISTANT_BACKEND_TYPE,omitempty"`
 	AIASSISTANTCOMPLETIONKWARGS                      *string                                                                     `json:"AI_ASSISTANT_COMPLETION_KWARGS,omitempty"`
 	AIASSISTANTENABLED                               *bool                                                                       `json:"AI_ASSISTANT_ENABLED,omitempty"`
-	AIASSISTANTENABLEDROLES                          *AIASSISTANTENABLEDROLESEnum                                                `json:"AI_ASSISTANT_ENABLED_ROLES,omitempty"`
+	AIASSISTANTENABLEDROLES                          *AiAssistantEnabledRolesEnum                                                `json:"AI_ASSISTANT_ENABLED_ROLES,omitempty"`
 	AIASSISTANTGLOBALDAILYTOKENBUDGET                *int                                                                        `json:"AI_ASSISTANT_GLOBAL_DAILY_TOKEN_BUDGET,omitempty"`
 	AIASSISTANTGLOBALREQUESTSPERMINUTE               *int                                                                        `json:"AI_ASSISTANT_GLOBAL_REQUESTS_PER_MINUTE,omitempty"`
 	AIASSISTANTHISTORYLIMIT                          *int                                                                        `json:"AI_ASSISTANT_HISTORY_LIMIT,omitempty"`
@@ -43138,13 +43117,13 @@ type ConstanceSettingsRequestForm struct {
 	EVENTCONSUMEREPHEMERALIDLEHOURS                  *int                                                                        `json:"EVENT_CONSUMER_EPHEMERAL_IDLE_HOURS,omitempty"`
 	FAVICON                                          *openapi_types.File                                                         `json:"FAVICON,omitempty"`
 	FEDERATEDIDENTITYAUTHORITATIVEISD                *string                                                                     `json:"FEDERATED_IDENTITY_AUTHORITATIVE_ISD,omitempty"`
-	FEDERATEDIDENTITYDEACTIVATIONPOLICY              *FEDERATEDIDENTITYDEACTIVATIONPOLICYEnum                                    `json:"FEDERATED_IDENTITY_DEACTIVATION_POLICY,omitempty"`
+	FEDERATEDIDENTITYDEACTIVATIONPOLICY              *IdentityDeactivationPolicyEnum                                             `json:"FEDERATED_IDENTITY_DEACTIVATION_POLICY,omitempty"`
 	FEDERATEDIDENTITYLOCKEDFIELDS                    *[]ConstanceSettingsRequestForm_FEDERATEDIDENTITYLOCKEDFIELDS_Item          `json:"FEDERATED_IDENTITY_LOCKED_FIELDS,omitempty"`
 	FEDERATEDIDENTITYSYNCALLOWEDATTRIBUTES           *[]ConstanceSettingsRequestForm_FEDERATEDIDENTITYSYNCALLOWEDATTRIBUTES_Item `json:"FEDERATED_IDENTITY_SYNC_ALLOWED_ATTRIBUTES,omitempty"`
 	FEDERATEDIDENTITYSYNCENABLED                     *bool                                                                       `json:"FEDERATED_IDENTITY_SYNC_ENABLED,omitempty"`
 	FEEDBACKSCREENSHOTRETENTIONDAYS                  *int                                                                        `json:"FEEDBACK_SCREENSHOT_RETENTION_DAYS,omitempty"`
 	FIRECRESTALLOWEDAPIURLS                          *string                                                                     `json:"FIRECREST_ALLOWED_API_URLS,omitempty"`
-	FONTFAMILY                                       *FONTFAMILYEnum                                                             `json:"FONT_FAMILY,omitempty"`
+	FONTFAMILY                                       *FontFamilyEnum                                                             `json:"FONT_FAMILY,omitempty"`
 	FREEIPABLACKLISTEDUSERNAMES                      *[]string                                                                   `json:"FREEIPA_BLACKLISTED_USERNAMES,omitempty"`
 	FREEIPAENABLED                                   *bool                                                                       `json:"FREEIPA_ENABLED,omitempty"`
 	FREEIPAGROUPNAMEPREFIX                           *string                                                                     `json:"FREEIPA_GROUPNAME_PREFIX,omitempty"`
@@ -43173,7 +43152,7 @@ type ConstanceSettingsRequestForm struct {
 	LOGINLOGODARK                                    *openapi_types.File                                                         `json:"LOGIN_LOGO_DARK,omitempty"`
 	LOGINLOGOMULTILINGUAL                            *map[string]*openapi_types.File                                             `json:"LOGIN_LOGO_MULTILINGUAL,omitempty"`
 	LOGINPAGECAROUSELSLIDES                          *[]interface{}                                                              `json:"LOGIN_PAGE_CAROUSEL_SLIDES,omitempty"`
-	LOGINPAGELAYOUT                                  *LOGINPAGELAYOUTEnum                                                        `json:"LOGIN_PAGE_LAYOUT,omitempty"`
+	LOGINPAGELAYOUT                                  *LoginPageLayoutEnum                                                        `json:"LOGIN_PAGE_LAYOUT,omitempty"`
 	LOGINPAGENEWS                                    *[]interface{}                                                              `json:"LOGIN_PAGE_NEWS,omitempty"`
 	LOGINPAGESTATS                                   *[]interface{}                                                              `json:"LOGIN_PAGE_STATS,omitempty"`
 	LOGINPAGEVIDEOURL                                *string                                                                     `json:"LOGIN_PAGE_VIDEO_URL,omitempty"`
@@ -43182,10 +43161,10 @@ type ConstanceSettingsRequestForm struct {
 	MAINTENANCEANNOUNCEMENTTRAILINGBUFFERMINUTES     *int                                                                        `json:"MAINTENANCE_ANNOUNCEMENT_TRAILING_BUFFER_MINUTES,omitempty"`
 	MANDATORYUSERATTRIBUTES                          *[]ConstanceSettingsRequestForm_MANDATORYUSERATTRIBUTES_Item                `json:"MANDATORY_USER_ATTRIBUTES,omitempty"`
 	MARKDOWNIMAGEMAXSIZEMB                           *int                                                                        `json:"MARKDOWN_IMAGE_MAX_SIZE_MB,omitempty"`
-	MARKETPLACECARDSTYLE                             *MARKETPLACECARDSTYLEEnum                                                   `json:"MARKETPLACE_CARD_STYLE,omitempty"`
+	MARKETPLACECARDSTYLE                             *MarketplaceCardStyleEnum                                                   `json:"MARKETPLACE_CARD_STYLE,omitempty"`
 	MARKETPLACEHEROIMAGE                             *openapi_types.File                                                         `json:"MARKETPLACE_HERO_IMAGE,omitempty"`
 	MARKETPLACELANDINGPAGE                           *string                                                                     `json:"MARKETPLACE_LANDING_PAGE,omitempty"`
-	MARKETPLACELAYOUTMODE                            *MARKETPLACELAYOUTMODEEnum                                                  `json:"MARKETPLACE_LAYOUT_MODE,omitempty"`
+	MARKETPLACELAYOUTMODE                            *MarketplaceLayoutModeEnum                                                  `json:"MARKETPLACE_LAYOUT_MODE,omitempty"`
 	MATRIXAPPSERVICEASTOKEN                          *string                                                                     `json:"MATRIX_APPSERVICE_AS_TOKEN,omitempty"`
 	MATRIXAPPSERVICEHSTOKEN                          *string                                                                     `json:"MATRIX_APPSERVICE_HS_TOKEN,omitempty"`
 	MATRIXAPPSERVICESENDERLOCALPART                  *string                                                                     `json:"MATRIX_APPSERVICE_SENDER_LOCALPART,omitempty"`
@@ -43258,10 +43237,10 @@ type ConstanceSettingsRequestForm struct {
 	ONBOARDINGWICOAPIURL                             *string                                                                     `json:"ONBOARDING_WICO_API_URL,omitempty"`
 	ONBOARDINGWICOTOKEN                              *string                                                                     `json:"ONBOARDING_WICO_TOKEN,omitempty"`
 	ONLYONEPROJECTMANAGER                            *bool                                                                       `json:"ONLY_ONE_PROJECT_MANAGER,omitempty"`
-	OPENPORTALMEMBERSHIPSYNCMODE                     *OPENPORTALMEMBERSHIPSYNCMODEEnum                                           `json:"OPENPORTAL_MEMBERSHIP_SYNC_MODE,omitempty"`
+	OPENPORTALMEMBERSHIPSYNCMODE                     *OpenPortalMembershipSyncModeEnum                                           `json:"OPENPORTAL_MEMBERSHIP_SYNC_MODE,omitempty"`
 	OPENSTACKLOGCALLSENABLED                         *bool                                                                       `json:"OPENSTACK_LOG_CALLS_ENABLED,omitempty"`
 	OPENSTACKLOGCALLSTHRESHOLDMS                     *int                                                                        `json:"OPENSTACK_LOG_CALLS_THRESHOLD_MS,omitempty"`
-	OPERATORREPORTDAYOFWEEK                          *OPERATORREPORTDAYOFWEEKEnum                                                `json:"OPERATOR_REPORT_DAY_OF_WEEK,omitempty"`
+	OPERATORREPORTDAYOFWEEK                          *OperatorReportDayOfWeekEnum                                                `json:"OPERATOR_REPORT_DAY_OF_WEEK,omitempty"`
 	OPERATORREPORTEMAILS                             *string                                                                     `json:"OPERATOR_REPORT_EMAILS,omitempty"`
 	OPERATORREPORTMAXEMAILSIZEMB                     *int                                                                        `json:"OPERATOR_REPORT_MAX_EMAIL_SIZE_MB,omitempty"`
 	ORCIDAPIURL                                      *string                                                                     `json:"ORCID_API_URL,omitempty"`
@@ -43290,7 +43269,7 @@ type ConstanceSettingsRequestForm struct {
 	REAUTHENTICATIONREVEALREUSESECONDS               *int                                                                        `json:"REAUTHENTICATION_REVEAL_REUSE_SECONDS,omitempty"`
 	REMOTEEDUTEAMSREFRESHTOKEN                       *string                                                                     `json:"REMOTE_EDUTEAMS_REFRESH_TOKEN,omitempty"`
 	RESOURCEENDINGEMAILREMINDERS                     *[]string                                                                   `json:"RESOURCE_ENDING_EMAIL_REMINDERS,omitempty"`
-	RESTRICTEDOFFERINGVISIBILITYMODE                 *RESTRICTEDOFFERINGVISIBILITYMODEEnum                                       `json:"RESTRICTED_OFFERING_VISIBILITY_MODE,omitempty"`
+	RESTRICTEDOFFERINGVISIBILITYMODE                 *OfferingVisibilityModeEnum                                                 `json:"RESTRICTED_OFFERING_VISIBILITY_MODE,omitempty"`
 	REVIEWERPROFILESENABLED                          *bool                                                                       `json:"REVIEWER_PROFILES_ENABLED,omitempty"`
 	REVIEWERPUBLICATIONREQUIRESAPPROVAL              *bool                                                                       `json:"REVIEWER_PUBLICATION_REQUIRES_APPROVAL,omitempty"`
 	S3BROWSERALLOWEDENDPOINTS                        *string                                                                     `json:"S3_BROWSER_ALLOWED_ENDPOINTS,omitempty"`
@@ -43308,18 +43287,18 @@ type ConstanceSettingsRequestForm struct {
 	SCIMPULLSOURCENAME                               *string                                                                     `json:"SCIM_PULL_SOURCE_NAME,omitempty"`
 	SCIMURNNAMESPACE                                 *string                                                                     `json:"SCIM_URN_NAMESPACE,omitempty"`
 	SCIMUSERMATCHSCIMATTRIBUTE                       *string                                                                     `json:"SCIM_USER_MATCH_SCIM_ATTRIBUTE,omitempty"`
-	SCIMUSERMATCHWALDURATTRIBUTE                     *SCIMUSERMATCHWALDURATTRIBUTEEnum                                           `json:"SCIM_USER_MATCH_WALDUR_ATTRIBUTE,omitempty"`
+	SCIMUSERMATCHWALDURATTRIBUTE                     *ScimUserMatchAttributeEnum                                                 `json:"SCIM_USER_MATCH_WALDUR_ATTRIBUTE,omitempty"`
 	SCRIPTPULLMININTERVAL                            *int                                                                        `json:"SCRIPT_PULL_MIN_INTERVAL,omitempty"`
-	SCRIPTRUNMODE                                    *SCRIPTRUNMODEEnum                                                          `json:"SCRIPT_RUN_MODE,omitempty"`
+	SCRIPTRUNMODE                                    *ScriptRunModeEnum                                                          `json:"SCRIPT_RUN_MODE,omitempty"`
 	SEMANTICSCHOLARAPIKEY                            *string                                                                     `json:"SEMANTIC_SCHOLAR_API_KEY,omitempty"`
 	SENDINVOICESONFINALIZATION                       *bool                                                                       `json:"SEND_INVOICES_ON_FINALIZATION,omitempty"`
-	SERVICEACCESSMODE                                *SERVICEACCESSMODEEnum                                                      `json:"SERVICE_ACCESS_MODE,omitempty"`
+	SERVICEACCESSMODE                                *ServiceAccessModeEnum                                                      `json:"SERVICE_ACCESS_MODE,omitempty"`
 	SHORTPAGETITLE                                   *string                                                                     `json:"SHORT_PAGE_TITLE,omitempty"`
 	SHOWOFFERINGCOVERIMAGE                           *bool                                                                       `json:"SHOW_OFFERING_COVER_IMAGE,omitempty"`
 	SIDEBARLOGO                                      *openapi_types.File                                                         `json:"SIDEBAR_LOGO,omitempty"`
 	SIDEBARLOGODARK                                  *openapi_types.File                                                         `json:"SIDEBAR_LOGO_DARK,omitempty"`
 	SIDEBARLOGOMOBILE                                *openapi_types.File                                                         `json:"SIDEBAR_LOGO_MOBILE,omitempty"`
-	SIDEBARSTYLE                                     *SIDEBARSTYLEEnum                                                           `json:"SIDEBAR_STYLE,omitempty"`
+	SIDEBARSTYLE                                     *SidebarStyleEnum                                                           `json:"SIDEBAR_STYLE,omitempty"`
 	SITEADDRESS                                      *string                                                                     `json:"SITE_ADDRESS,omitempty"`
 	SITEAGENTLOGMAXROWSPERIDENTITY                   *int                                                                        `json:"SITE_AGENT_LOG_MAX_ROWS_PER_IDENTITY,omitempty"`
 	SITEDESCRIPTION                                  *string                                                                     `json:"SITE_DESCRIPTION,omitempty"`
@@ -43389,7 +43368,7 @@ type ConstanceSettingsRequestForm struct {
 	VATTAXATIONENABLED                               *bool                                                                       `json:"VAT_TAXATION_ENABLED,omitempty"`
 	VERSIONUPDATENOTIFICATIONEMAILS                  *string                                                                     `json:"VERSION_UPDATE_NOTIFICATION_EMAILS,omitempty"`
 	WALDURAUTHSOCIALROLECLAIM                        *string                                                                     `json:"WALDUR_AUTH_SOCIAL_ROLE_CLAIM,omitempty"`
-	WALDURSUPPORTACTIVEBACKENDTYPE                   *WALDURSUPPORTACTIVEBACKENDTYPEEnum                                         `json:"WALDUR_SUPPORT_ACTIVE_BACKEND_TYPE,omitempty"`
+	WALDURSUPPORTACTIVEBACKENDTYPE                   *SupportBackendTypeEnum                                                     `json:"WALDUR_SUPPORT_ACTIVE_BACKEND_TYPE,omitempty"`
 	WALDURSUPPORTAUTOASSIGN                          *bool                                                                       `json:"WALDUR_SUPPORT_AUTO_ASSIGN,omitempty"`
 	WALDURSUPPORTAUTOASSIGNSTRATEGY                  *string                                                                     `json:"WALDUR_SUPPORT_AUTO_ASSIGN_STRATEGY,omitempty"`
 	WALDURSUPPORTDISPLAYREQUESTTYPE                  *bool                                                                       `json:"WALDUR_SUPPORT_DISPLAY_REQUEST_TYPE,omitempty"`
@@ -43400,7 +43379,7 @@ type ConstanceSettingsRequestForm struct {
 	WALDURSUPPORTSLARESOLUTIONHOURS                  *int                                                                        `json:"WALDUR_SUPPORT_SLA_RESOLUTION_HOURS,omitempty"`
 	WALDURSUPPORTSLARESPONSEHOURS                    *int                                                                        `json:"WALDUR_SUPPORT_SLA_RESPONSE_HOURS,omitempty"`
 	ZAMMADAPIURL                                     *string                                                                     `json:"ZAMMAD_API_URL,omitempty"`
-	ZAMMADARTICLETYPE                                *ZAMMADARTICLETYPEEnum                                                      `json:"ZAMMAD_ARTICLE_TYPE,omitempty"`
+	ZAMMADARTICLETYPE                                *ZammadArticleTypeEnum                                                      `json:"ZAMMAD_ARTICLE_TYPE,omitempty"`
 	ZAMMADCOMMENTCOOLDOWNDURATION                    *int                                                                        `json:"ZAMMAD_COMMENT_COOLDOWN_DURATION,omitempty"`
 	ZAMMADCOMMENTMARKER                              *string                                                                     `json:"ZAMMAD_COMMENT_MARKER,omitempty"`
 	ZAMMADCOMMENTPREFIX                              *string                                                                     `json:"ZAMMAD_COMMENT_PREFIX,omitempty"`
@@ -43500,7 +43479,7 @@ type ConstanceSettingsRequestMultipart struct {
 	AIASSISTANTBACKENDTYPE                           *string                                                                          `json:"AI_ASSISTANT_BACKEND_TYPE,omitempty"`
 	AIASSISTANTCOMPLETIONKWARGS                      *string                                                                          `json:"AI_ASSISTANT_COMPLETION_KWARGS,omitempty"`
 	AIASSISTANTENABLED                               *bool                                                                            `json:"AI_ASSISTANT_ENABLED,omitempty"`
-	AIASSISTANTENABLEDROLES                          *AIASSISTANTENABLEDROLESEnum                                                     `json:"AI_ASSISTANT_ENABLED_ROLES,omitempty"`
+	AIASSISTANTENABLEDROLES                          *AiAssistantEnabledRolesEnum                                                     `json:"AI_ASSISTANT_ENABLED_ROLES,omitempty"`
 	AIASSISTANTGLOBALDAILYTOKENBUDGET                *int                                                                             `json:"AI_ASSISTANT_GLOBAL_DAILY_TOKEN_BUDGET,omitempty"`
 	AIASSISTANTGLOBALREQUESTSPERMINUTE               *int                                                                             `json:"AI_ASSISTANT_GLOBAL_REQUESTS_PER_MINUTE,omitempty"`
 	AIASSISTANTHISTORYLIMIT                          *int                                                                             `json:"AI_ASSISTANT_HISTORY_LIMIT,omitempty"`
@@ -43612,13 +43591,13 @@ type ConstanceSettingsRequestMultipart struct {
 	EVENTCONSUMEREPHEMERALIDLEHOURS                  *int                                                                             `json:"EVENT_CONSUMER_EPHEMERAL_IDLE_HOURS,omitempty"`
 	FAVICON                                          *openapi_types.File                                                              `json:"FAVICON,omitempty"`
 	FEDERATEDIDENTITYAUTHORITATIVEISD                *string                                                                          `json:"FEDERATED_IDENTITY_AUTHORITATIVE_ISD,omitempty"`
-	FEDERATEDIDENTITYDEACTIVATIONPOLICY              *FEDERATEDIDENTITYDEACTIVATIONPOLICYEnum                                         `json:"FEDERATED_IDENTITY_DEACTIVATION_POLICY,omitempty"`
+	FEDERATEDIDENTITYDEACTIVATIONPOLICY              *IdentityDeactivationPolicyEnum                                                  `json:"FEDERATED_IDENTITY_DEACTIVATION_POLICY,omitempty"`
 	FEDERATEDIDENTITYLOCKEDFIELDS                    *[]ConstanceSettingsRequestMultipart_FEDERATEDIDENTITYLOCKEDFIELDS_Item          `json:"FEDERATED_IDENTITY_LOCKED_FIELDS,omitempty"`
 	FEDERATEDIDENTITYSYNCALLOWEDATTRIBUTES           *[]ConstanceSettingsRequestMultipart_FEDERATEDIDENTITYSYNCALLOWEDATTRIBUTES_Item `json:"FEDERATED_IDENTITY_SYNC_ALLOWED_ATTRIBUTES,omitempty"`
 	FEDERATEDIDENTITYSYNCENABLED                     *bool                                                                            `json:"FEDERATED_IDENTITY_SYNC_ENABLED,omitempty"`
 	FEEDBACKSCREENSHOTRETENTIONDAYS                  *int                                                                             `json:"FEEDBACK_SCREENSHOT_RETENTION_DAYS,omitempty"`
 	FIRECRESTALLOWEDAPIURLS                          *string                                                                          `json:"FIRECREST_ALLOWED_API_URLS,omitempty"`
-	FONTFAMILY                                       *FONTFAMILYEnum                                                                  `json:"FONT_FAMILY,omitempty"`
+	FONTFAMILY                                       *FontFamilyEnum                                                                  `json:"FONT_FAMILY,omitempty"`
 	FREEIPABLACKLISTEDUSERNAMES                      *[]string                                                                        `json:"FREEIPA_BLACKLISTED_USERNAMES,omitempty"`
 	FREEIPAENABLED                                   *bool                                                                            `json:"FREEIPA_ENABLED,omitempty"`
 	FREEIPAGROUPNAMEPREFIX                           *string                                                                          `json:"FREEIPA_GROUPNAME_PREFIX,omitempty"`
@@ -43647,7 +43626,7 @@ type ConstanceSettingsRequestMultipart struct {
 	LOGINLOGODARK                                    *openapi_types.File                                                              `json:"LOGIN_LOGO_DARK,omitempty"`
 	LOGINLOGOMULTILINGUAL                            *map[string]*openapi_types.File                                                  `json:"LOGIN_LOGO_MULTILINGUAL,omitempty"`
 	LOGINPAGECAROUSELSLIDES                          *[]interface{}                                                                   `json:"LOGIN_PAGE_CAROUSEL_SLIDES,omitempty"`
-	LOGINPAGELAYOUT                                  *LOGINPAGELAYOUTEnum                                                             `json:"LOGIN_PAGE_LAYOUT,omitempty"`
+	LOGINPAGELAYOUT                                  *LoginPageLayoutEnum                                                             `json:"LOGIN_PAGE_LAYOUT,omitempty"`
 	LOGINPAGENEWS                                    *[]interface{}                                                                   `json:"LOGIN_PAGE_NEWS,omitempty"`
 	LOGINPAGESTATS                                   *[]interface{}                                                                   `json:"LOGIN_PAGE_STATS,omitempty"`
 	LOGINPAGEVIDEOURL                                *string                                                                          `json:"LOGIN_PAGE_VIDEO_URL,omitempty"`
@@ -43656,10 +43635,10 @@ type ConstanceSettingsRequestMultipart struct {
 	MAINTENANCEANNOUNCEMENTTRAILINGBUFFERMINUTES     *int                                                                             `json:"MAINTENANCE_ANNOUNCEMENT_TRAILING_BUFFER_MINUTES,omitempty"`
 	MANDATORYUSERATTRIBUTES                          *[]ConstanceSettingsRequestMultipart_MANDATORYUSERATTRIBUTES_Item                `json:"MANDATORY_USER_ATTRIBUTES,omitempty"`
 	MARKDOWNIMAGEMAXSIZEMB                           *int                                                                             `json:"MARKDOWN_IMAGE_MAX_SIZE_MB,omitempty"`
-	MARKETPLACECARDSTYLE                             *MARKETPLACECARDSTYLEEnum                                                        `json:"MARKETPLACE_CARD_STYLE,omitempty"`
+	MARKETPLACECARDSTYLE                             *MarketplaceCardStyleEnum                                                        `json:"MARKETPLACE_CARD_STYLE,omitempty"`
 	MARKETPLACEHEROIMAGE                             *openapi_types.File                                                              `json:"MARKETPLACE_HERO_IMAGE,omitempty"`
 	MARKETPLACELANDINGPAGE                           *string                                                                          `json:"MARKETPLACE_LANDING_PAGE,omitempty"`
-	MARKETPLACELAYOUTMODE                            *MARKETPLACELAYOUTMODEEnum                                                       `json:"MARKETPLACE_LAYOUT_MODE,omitempty"`
+	MARKETPLACELAYOUTMODE                            *MarketplaceLayoutModeEnum                                                       `json:"MARKETPLACE_LAYOUT_MODE,omitempty"`
 	MATRIXAPPSERVICEASTOKEN                          *string                                                                          `json:"MATRIX_APPSERVICE_AS_TOKEN,omitempty"`
 	MATRIXAPPSERVICEHSTOKEN                          *string                                                                          `json:"MATRIX_APPSERVICE_HS_TOKEN,omitempty"`
 	MATRIXAPPSERVICESENDERLOCALPART                  *string                                                                          `json:"MATRIX_APPSERVICE_SENDER_LOCALPART,omitempty"`
@@ -43732,10 +43711,10 @@ type ConstanceSettingsRequestMultipart struct {
 	ONBOARDINGWICOAPIURL                             *string                                                                          `json:"ONBOARDING_WICO_API_URL,omitempty"`
 	ONBOARDINGWICOTOKEN                              *string                                                                          `json:"ONBOARDING_WICO_TOKEN,omitempty"`
 	ONLYONEPROJECTMANAGER                            *bool                                                                            `json:"ONLY_ONE_PROJECT_MANAGER,omitempty"`
-	OPENPORTALMEMBERSHIPSYNCMODE                     *OPENPORTALMEMBERSHIPSYNCMODEEnum                                                `json:"OPENPORTAL_MEMBERSHIP_SYNC_MODE,omitempty"`
+	OPENPORTALMEMBERSHIPSYNCMODE                     *OpenPortalMembershipSyncModeEnum                                                `json:"OPENPORTAL_MEMBERSHIP_SYNC_MODE,omitempty"`
 	OPENSTACKLOGCALLSENABLED                         *bool                                                                            `json:"OPENSTACK_LOG_CALLS_ENABLED,omitempty"`
 	OPENSTACKLOGCALLSTHRESHOLDMS                     *int                                                                             `json:"OPENSTACK_LOG_CALLS_THRESHOLD_MS,omitempty"`
-	OPERATORREPORTDAYOFWEEK                          *OPERATORREPORTDAYOFWEEKEnum                                                     `json:"OPERATOR_REPORT_DAY_OF_WEEK,omitempty"`
+	OPERATORREPORTDAYOFWEEK                          *OperatorReportDayOfWeekEnum                                                     `json:"OPERATOR_REPORT_DAY_OF_WEEK,omitempty"`
 	OPERATORREPORTEMAILS                             *string                                                                          `json:"OPERATOR_REPORT_EMAILS,omitempty"`
 	OPERATORREPORTMAXEMAILSIZEMB                     *int                                                                             `json:"OPERATOR_REPORT_MAX_EMAIL_SIZE_MB,omitempty"`
 	ORCIDAPIURL                                      *string                                                                          `json:"ORCID_API_URL,omitempty"`
@@ -43764,7 +43743,7 @@ type ConstanceSettingsRequestMultipart struct {
 	REAUTHENTICATIONREVEALREUSESECONDS               *int                                                                             `json:"REAUTHENTICATION_REVEAL_REUSE_SECONDS,omitempty"`
 	REMOTEEDUTEAMSREFRESHTOKEN                       *string                                                                          `json:"REMOTE_EDUTEAMS_REFRESH_TOKEN,omitempty"`
 	RESOURCEENDINGEMAILREMINDERS                     *[]string                                                                        `json:"RESOURCE_ENDING_EMAIL_REMINDERS,omitempty"`
-	RESTRICTEDOFFERINGVISIBILITYMODE                 *RESTRICTEDOFFERINGVISIBILITYMODEEnum                                            `json:"RESTRICTED_OFFERING_VISIBILITY_MODE,omitempty"`
+	RESTRICTEDOFFERINGVISIBILITYMODE                 *OfferingVisibilityModeEnum                                                      `json:"RESTRICTED_OFFERING_VISIBILITY_MODE,omitempty"`
 	REVIEWERPROFILESENABLED                          *bool                                                                            `json:"REVIEWER_PROFILES_ENABLED,omitempty"`
 	REVIEWERPUBLICATIONREQUIRESAPPROVAL              *bool                                                                            `json:"REVIEWER_PUBLICATION_REQUIRES_APPROVAL,omitempty"`
 	S3BROWSERALLOWEDENDPOINTS                        *string                                                                          `json:"S3_BROWSER_ALLOWED_ENDPOINTS,omitempty"`
@@ -43782,18 +43761,18 @@ type ConstanceSettingsRequestMultipart struct {
 	SCIMPULLSOURCENAME                               *string                                                                          `json:"SCIM_PULL_SOURCE_NAME,omitempty"`
 	SCIMURNNAMESPACE                                 *string                                                                          `json:"SCIM_URN_NAMESPACE,omitempty"`
 	SCIMUSERMATCHSCIMATTRIBUTE                       *string                                                                          `json:"SCIM_USER_MATCH_SCIM_ATTRIBUTE,omitempty"`
-	SCIMUSERMATCHWALDURATTRIBUTE                     *SCIMUSERMATCHWALDURATTRIBUTEEnum                                                `json:"SCIM_USER_MATCH_WALDUR_ATTRIBUTE,omitempty"`
+	SCIMUSERMATCHWALDURATTRIBUTE                     *ScimUserMatchAttributeEnum                                                      `json:"SCIM_USER_MATCH_WALDUR_ATTRIBUTE,omitempty"`
 	SCRIPTPULLMININTERVAL                            *int                                                                             `json:"SCRIPT_PULL_MIN_INTERVAL,omitempty"`
-	SCRIPTRUNMODE                                    *SCRIPTRUNMODEEnum                                                               `json:"SCRIPT_RUN_MODE,omitempty"`
+	SCRIPTRUNMODE                                    *ScriptRunModeEnum                                                               `json:"SCRIPT_RUN_MODE,omitempty"`
 	SEMANTICSCHOLARAPIKEY                            *string                                                                          `json:"SEMANTIC_SCHOLAR_API_KEY,omitempty"`
 	SENDINVOICESONFINALIZATION                       *bool                                                                            `json:"SEND_INVOICES_ON_FINALIZATION,omitempty"`
-	SERVICEACCESSMODE                                *SERVICEACCESSMODEEnum                                                           `json:"SERVICE_ACCESS_MODE,omitempty"`
+	SERVICEACCESSMODE                                *ServiceAccessModeEnum                                                           `json:"SERVICE_ACCESS_MODE,omitempty"`
 	SHORTPAGETITLE                                   *string                                                                          `json:"SHORT_PAGE_TITLE,omitempty"`
 	SHOWOFFERINGCOVERIMAGE                           *bool                                                                            `json:"SHOW_OFFERING_COVER_IMAGE,omitempty"`
 	SIDEBARLOGO                                      *openapi_types.File                                                              `json:"SIDEBAR_LOGO,omitempty"`
 	SIDEBARLOGODARK                                  *openapi_types.File                                                              `json:"SIDEBAR_LOGO_DARK,omitempty"`
 	SIDEBARLOGOMOBILE                                *openapi_types.File                                                              `json:"SIDEBAR_LOGO_MOBILE,omitempty"`
-	SIDEBARSTYLE                                     *SIDEBARSTYLEEnum                                                                `json:"SIDEBAR_STYLE,omitempty"`
+	SIDEBARSTYLE                                     *SidebarStyleEnum                                                                `json:"SIDEBAR_STYLE,omitempty"`
 	SITEADDRESS                                      *string                                                                          `json:"SITE_ADDRESS,omitempty"`
 	SITEAGENTLOGMAXROWSPERIDENTITY                   *int                                                                             `json:"SITE_AGENT_LOG_MAX_ROWS_PER_IDENTITY,omitempty"`
 	SITEDESCRIPTION                                  *string                                                                          `json:"SITE_DESCRIPTION,omitempty"`
@@ -43863,7 +43842,7 @@ type ConstanceSettingsRequestMultipart struct {
 	VATTAXATIONENABLED                               *bool                                                                            `json:"VAT_TAXATION_ENABLED,omitempty"`
 	VERSIONUPDATENOTIFICATIONEMAILS                  *string                                                                          `json:"VERSION_UPDATE_NOTIFICATION_EMAILS,omitempty"`
 	WALDURAUTHSOCIALROLECLAIM                        *string                                                                          `json:"WALDUR_AUTH_SOCIAL_ROLE_CLAIM,omitempty"`
-	WALDURSUPPORTACTIVEBACKENDTYPE                   *WALDURSUPPORTACTIVEBACKENDTYPEEnum                                              `json:"WALDUR_SUPPORT_ACTIVE_BACKEND_TYPE,omitempty"`
+	WALDURSUPPORTACTIVEBACKENDTYPE                   *SupportBackendTypeEnum                                                          `json:"WALDUR_SUPPORT_ACTIVE_BACKEND_TYPE,omitempty"`
 	WALDURSUPPORTAUTOASSIGN                          *bool                                                                            `json:"WALDUR_SUPPORT_AUTO_ASSIGN,omitempty"`
 	WALDURSUPPORTAUTOASSIGNSTRATEGY                  *string                                                                          `json:"WALDUR_SUPPORT_AUTO_ASSIGN_STRATEGY,omitempty"`
 	WALDURSUPPORTDISPLAYREQUESTTYPE                  *bool                                                                            `json:"WALDUR_SUPPORT_DISPLAY_REQUEST_TYPE,omitempty"`
@@ -43874,7 +43853,7 @@ type ConstanceSettingsRequestMultipart struct {
 	WALDURSUPPORTSLARESOLUTIONHOURS                  *int                                                                             `json:"WALDUR_SUPPORT_SLA_RESOLUTION_HOURS,omitempty"`
 	WALDURSUPPORTSLARESPONSEHOURS                    *int                                                                             `json:"WALDUR_SUPPORT_SLA_RESPONSE_HOURS,omitempty"`
 	ZAMMADAPIURL                                     *string                                                                          `json:"ZAMMAD_API_URL,omitempty"`
-	ZAMMADARTICLETYPE                                *ZAMMADARTICLETYPEEnum                                                           `json:"ZAMMAD_ARTICLE_TYPE,omitempty"`
+	ZAMMADARTICLETYPE                                *ZammadArticleTypeEnum                                                           `json:"ZAMMAD_ARTICLE_TYPE,omitempty"`
 	ZAMMADCOMMENTCOOLDOWNDURATION                    *int                                                                             `json:"ZAMMAD_COMMENT_COOLDOWN_DURATION,omitempty"`
 	ZAMMADCOMMENTMARKER                              *string                                                                          `json:"ZAMMAD_COMMENT_MARKER,omitempty"`
 	ZAMMADCOMMENTPREFIX                              *string                                                                          `json:"ZAMMAD_COMMENT_PREFIX,omitempty"`
@@ -45558,9 +45537,6 @@ type CustomerUserFieldEnum string
 // CustomerUserOEnum defines model for CustomerUserOEnum.
 type CustomerUserOEnum string
 
-// DEFAULTIDPEnum defines model for DEFAULTIDPEnum.
-type DEFAULTIDPEnum string
-
 // DLQQueue defines model for DLQQueue.
 type DLQQueue struct {
 	// Consumers Number of consumers attached; null when unknown because RabbitMQ keeps no statistics (management_agent.disable_metrics_collector, on in the official rabbitmq image)
@@ -46005,9 +45981,9 @@ type DRPlanFinding struct {
 	Code DRPlanFindingCodeEnum `json:"code"`
 
 	// Gate The uuid of the gate it is about, if any.
-	Gate     *string                        `json:"gate"`
-	Message  string                         `json:"message"`
-	Severity RoleHygieneFindingSeverityEnum `json:"severity"`
+	Gate     *string             `json:"gate"`
+	Message  string              `json:"message"`
+	Severity FindingSeverityEnum `json:"severity"`
 }
 
 // DRPlanFindingCodeEnum defines model for DRPlanFindingCodeEnum.
@@ -46834,6 +46810,9 @@ type DedicatedUserTokenCreated struct {
 
 // DefaultExternalNetworkSourceEnum defines model for DefaultExternalNetworkSourceEnum.
 type DefaultExternalNetworkSourceEnum string
+
+// DefaultIdpEnum defines model for DefaultIdpEnum.
+type DefaultIdpEnum string
 
 // DefaultPermissionEnum defines model for DefaultPermissionEnum.
 type DefaultPermissionEnum string
@@ -48233,9 +48212,6 @@ type DuplicateOfferingGroup struct {
 	// Warnings What that merge would ask staff to acknowledge.
 	Warnings []OfferingMergeIssue `json:"warnings"`
 }
-
-// ENABLEDREPORTINGSCREENSEnum defines model for ENABLEDREPORTINGSCREENSEnum.
-type ENABLEDREPORTINGSCREENSEnum string
 
 // EarlierInvoiceMonth defines model for EarlierInvoiceMonth.
 type EarlierInvoiceMonth struct {
@@ -49707,12 +49683,6 @@ type ExternalSubnet_GatewayIp struct {
 	union json.RawMessage
 }
 
-// FEDERATEDIDENTITYDEACTIVATIONPOLICYEnum defines model for FEDERATEDIDENTITYDEACTIVATIONPOLICYEnum.
-type FEDERATEDIDENTITYDEACTIVATIONPOLICYEnum string
-
-// FONTFAMILYEnum defines model for FONTFAMILYEnum.
-type FONTFAMILYEnum string
-
 // Facet defines model for Facet.
 type Facet struct {
 	Name string `json:"name"`
@@ -50440,6 +50410,9 @@ type FinancialReportEmailRequest struct {
 // FinancialReportOEnum defines model for FinancialReportOEnum.
 type FinancialReportOEnum string
 
+// FindingSeverityEnum defines model for FindingSeverityEnum.
+type FindingSeverityEnum string
+
 // Fingerprint defines model for Fingerprint.
 type Fingerprint struct {
 	// Md5 MD5 fingerprint of SSH key
@@ -50463,6 +50436,9 @@ type FlavorResponse struct {
 	Ram   int `json:"ram"`
 	Vcpus int `json:"vcpus"`
 }
+
+// FontFamilyEnum defines model for FontFamilyEnum.
+type FontFamilyEnum string
 
 // ForceAcceptPoolRequest defines model for ForceAcceptPoolRequest.
 type ForceAcceptPoolRequest struct {
@@ -51584,6 +51560,9 @@ type IdentityBridgeUserStatus struct {
 	ManagedIsds           []string                         `json:"managed_isds"`
 	StaleAttributes       []string                         `json:"stale_attributes"`
 }
+
+// IdentityDeactivationPolicyEnum defines model for IdentityDeactivationPolicyEnum.
+type IdentityDeactivationPolicyEnum string
 
 // IdentityManager defines model for IdentityManager.
 type IdentityManager struct {
@@ -53156,9 +53135,6 @@ type KeycloakUserGroupMembershipState string
 // KeywordSearchModeEnum defines model for KeywordSearchModeEnum.
 type KeywordSearchModeEnum string
 
-// LOGINPAGELAYOUTEnum defines model for LOGINPAGELAYOUTEnum.
-type LOGINPAGELAYOUTEnum string
-
 // LabelKindEnum defines model for LabelKindEnum.
 type LabelKindEnum string
 
@@ -53453,17 +53429,14 @@ type LockStats struct {
 	WaitingLocks *int `json:"waiting_locks,omitempty"`
 }
 
+// LoginPageLayoutEnum defines model for LoginPageLayoutEnum.
+type LoginPageLayoutEnum string
+
 // Logout defines model for Logout.
 type Logout struct {
 	// LogoutUrl URL to redirect to after logout
 	LogoutUrl *string `json:"logout_url,omitempty"`
 }
-
-// MARKETPLACECARDSTYLEEnum defines model for MARKETPLACECARDSTYLEEnum.
-type MARKETPLACECARDSTYLEEnum string
-
-// MARKETPLACELAYOUTMODEEnum defines model for MARKETPLACELAYOUTMODEEnum.
-type MARKETPLACELAYOUTMODEEnum string
 
 // MaintenanceActionResponse defines model for MaintenanceActionResponse.
 type MaintenanceActionResponse struct {
@@ -53833,6 +53806,9 @@ type ManagedRancherCreateNodeRequest struct {
 	Tenant           *string              `json:"tenant,omitempty"`
 }
 
+// ManagerMessageRecipientsEnum defines model for ManagerMessageRecipientsEnum.
+type ManagerMessageRecipientsEnum string
+
 // Mapping defines model for Mapping.
 type Mapping struct {
 	Networks             *[]openapi_types.UUID `json:"networks,omitempty"`
@@ -53871,6 +53847,9 @@ type MarkdownImageUploadResponse struct {
 	// Url Absolute URL of the uploaded image for markdown embedding.
 	Url string `json:"url"`
 }
+
+// MarketplaceCardStyleEnum defines model for MarketplaceCardStyleEnum.
+type MarketplaceCardStyleEnum string
 
 // MarketplaceCategory defines model for MarketplaceCategory.
 type MarketplaceCategory struct {
@@ -53950,6 +53929,9 @@ type MarketplaceCustomerStats struct {
 	// Uuid UUID from the record
 	Uuid *string `json:"uuid,omitempty"`
 }
+
+// MarketplaceLayoutModeEnum defines model for MarketplaceLayoutModeEnum.
+type MarketplaceLayoutModeEnum string
 
 // MarketplaceOpenPortalCreateOrderAttributes defines model for MarketplaceOpenPortalCreateOrderAttributes.
 type MarketplaceOpenPortalCreateOrderAttributes struct {
@@ -57084,8 +57066,8 @@ type NotifyProposalsRequest struct {
 	ProposalUuids []openapi_types.UUID `json:"proposal_uuids"`
 
 	// Recipients Who receives the message on each proposal
-	Recipients *RecipientsEnum `json:"recipients,omitempty"`
-	Subject    string          `json:"subject"`
+	Recipients *ManagerMessageRecipientsEnum `json:"recipients,omitempty"`
+	Subject    string                        `json:"subject"`
 }
 
 // NotifyProposalsResponse defines model for NotifyProposalsResponse.
@@ -57101,12 +57083,6 @@ type NotifySystemEnum string
 
 // NullEnum defines model for NullEnum.
 type NullEnum = interface{}
-
-// OPENPORTALMEMBERSHIPSYNCMODEEnum defines model for OPENPORTALMEMBERSHIPSYNCMODEEnum.
-type OPENPORTALMEMBERSHIPSYNCMODEEnum string
-
-// OPERATORREPORTDAYOFWEEKEnum defines model for OPERATORREPORTDAYOFWEEKEnum.
-type OPERATORREPORTDAYOFWEEKEnum string
 
 // ObservableObjectTypeEnum defines model for ObservableObjectTypeEnum.
 type ObservableObjectTypeEnum string
@@ -59844,6 +59820,9 @@ type OfferingUserWarnings struct {
 	Resources               []ResourceWarning      `json:"resources"`
 }
 
+// OfferingVisibilityModeEnum defines model for OfferingVisibilityModeEnum.
+type OfferingVisibilityModeEnum string
+
 // OidcEndpoints defines model for OidcEndpoints.
 type OidcEndpoints struct {
 	// AuthorizationEndpoint OIDC authorization endpoint
@@ -60107,6 +60086,9 @@ type OnboardingVerificationStatusEnum1 string
 
 // OnboardingVerificationValidationMethodEnum defines model for OnboardingVerificationValidationMethodEnum.
 type OnboardingVerificationValidationMethodEnum string
+
+// OpenPortalMembershipSyncModeEnum defines model for OpenPortalMembershipSyncModeEnum.
+type OpenPortalMembershipSyncModeEnum string
 
 // OpenPortalQuota defines model for OpenPortalQuota.
 type OpenPortalQuota struct {
@@ -62774,6 +62756,9 @@ type OpenStepDiscussionRequest struct {
 
 // OperationEnum defines model for OperationEnum.
 type OperationEnum string
+
+// OperatorReportDayOfWeekEnum defines model for OperatorReportDayOfWeekEnum.
+type OperatorReportDayOfWeekEnum string
 
 // OptionDefaultConfigs defines model for OptionDefaultConfigs.
 type OptionDefaultConfigs struct {
@@ -74082,9 +74067,6 @@ type QuoteComponent struct {
 	Uuid               string           `json:"uuid"`
 }
 
-// RESTRICTEDOFFERINGVISIBILITYMODEEnum defines model for RESTRICTEDOFFERINGVISIBILITYMODEEnum.
-type RESTRICTEDOFFERINGVISIBILITYMODEEnum string
-
 // RancherApplication defines model for RancherApplication.
 type RancherApplication struct {
 	AccessUrl                        *RancherApplication_AccessUrl `json:"access_url,omitempty"`
@@ -75074,9 +75056,6 @@ type RecentTicket struct {
 // RecipientEnum defines model for RecipientEnum.
 type RecipientEnum string
 
-// RecipientsEnum defines model for RecipientsEnum.
-type RecipientsEnum string
-
 // RecommendedComponent defines model for RecommendedComponent.
 type RecommendedComponent struct {
 	Amount       float64 `json:"amount"`
@@ -75803,6 +75782,9 @@ type ReportSectionRequest struct {
 
 // ReportStateEnum defines model for ReportStateEnum.
 type ReportStateEnum string
+
+// ReportingScreenEnum defines model for ReportingScreenEnum.
+type ReportingScreenEnum string
 
 // RequestChangesRequest defines model for RequestChangesRequest.
 type RequestChangesRequest struct {
@@ -78483,24 +78465,21 @@ type RoleDetailsOEnum string
 
 // RoleHygieneFinding defines model for RoleHygieneFinding.
 type RoleHygieneFinding struct {
-	Check           string                         `json:"check"`
-	Details         map[string]interface{}         `json:"details"`
-	IsSystemRole    bool                           `json:"is_system_role"`
-	Message         string                         `json:"message"`
-	RoleDescription string                         `json:"role_description"`
-	RoleName        string                         `json:"role_name"`
-	RoleUuid        string                         `json:"role_uuid"`
-	ScopeType       *RoleHygieneFinding_ScopeType  `json:"scope_type"`
-	Severity        RoleHygieneFindingSeverityEnum `json:"severity"`
+	Check           string                        `json:"check"`
+	Details         map[string]interface{}        `json:"details"`
+	IsSystemRole    bool                          `json:"is_system_role"`
+	Message         string                        `json:"message"`
+	RoleDescription string                        `json:"role_description"`
+	RoleName        string                        `json:"role_name"`
+	RoleUuid        string                        `json:"role_uuid"`
+	ScopeType       *RoleHygieneFinding_ScopeType `json:"scope_type"`
+	Severity        FindingSeverityEnum           `json:"severity"`
 }
 
 // RoleHygieneFinding_ScopeType defines model for RoleHygieneFinding.ScopeType.
 type RoleHygieneFinding_ScopeType struct {
 	union json.RawMessage
 }
-
-// RoleHygieneFindingSeverityEnum defines model for RoleHygieneFindingSeverityEnum.
-type RoleHygieneFindingSeverityEnum string
 
 // RoleHygieneReport defines model for RoleHygieneReport.
 type RoleHygieneReport struct {
@@ -79404,21 +79383,6 @@ type S3Versioning struct {
 // S3VersioningStatusEnum defines model for S3VersioningStatusEnum.
 type S3VersioningStatusEnum string
 
-// SCIMUSERMATCHWALDURATTRIBUTEEnum defines model for SCIMUSERMATCHWALDURATTRIBUTEEnum.
-type SCIMUSERMATCHWALDURATTRIBUTEEnum string
-
-// SCRIPTRUNMODEEnum defines model for SCRIPTRUNMODEEnum.
-type SCRIPTRUNMODEEnum string
-
-// SERVICEACCESSMODEEnum defines model for SERVICEACCESSMODEEnum.
-type SERVICEACCESSMODEEnum string
-
-// SIDEBARSTYLEEnum defines model for SIDEBARSTYLEEnum.
-type SIDEBARSTYLEEnum string
-
-// SSHKEYALLOWEDTYPESEnum defines model for SSHKEYALLOWEDTYPESEnum.
-type SSHKEYALLOWEDTYPESEnum string
-
 // Saml2Login defines model for Saml2Login.
 type Saml2Login struct {
 	Idp string `json:"idp"`
@@ -79632,6 +79596,9 @@ type ScimSyncAllResponse struct {
 	Detail string `json:"detail"`
 }
 
+// ScimUserMatchAttributeEnum defines model for ScimUserMatchAttributeEnum.
+type ScimUserMatchAttributeEnum string
+
 // ScopedOffering defines model for ScopedOffering.
 type ScopedOffering struct {
 	HasLiveResources bool   `json:"has_live_resources"`
@@ -79697,6 +79664,9 @@ type ScriptEnvVarRequest struct {
 	Name  string `json:"name"`
 	Value string `json:"value"`
 }
+
+// ScriptRunModeEnum defines model for ScriptRunModeEnum.
+type ScriptRunModeEnum string
 
 // Secret defines model for Secret.
 type Secret struct {
@@ -79840,6 +79810,9 @@ type ServerInfo struct {
 	ProjectName        string `json:"project_name"`
 	UserDomainName     string `json:"user_domain_name"`
 }
+
+// ServiceAccessModeEnum defines model for ServiceAccessModeEnum.
+type ServiceAccessModeEnum string
 
 // ServiceAccountState defines model for ServiceAccountState.
 type ServiceAccountState string
@@ -80505,6 +80478,9 @@ type SeverityByDaySeries struct {
 	MEDIUM   []int `json:"MEDIUM"`
 	NONE     []int `json:"NONE"`
 }
+
+// SidebarStyleEnum defines model for SidebarStyleEnum.
+type SidebarStyleEnum string
 
 // SilenceActionRequest defines model for SilenceActionRequest.
 type SilenceActionRequest struct {
@@ -81511,6 +81487,9 @@ type SshKeyRequest struct {
 	PublicKey string  `json:"public_key"`
 }
 
+// SshKeyTypeEnum defines model for SshKeyTypeEnum.
+type SshKeyTypeEnum string
+
 // StartApplicationFormRequest defines model for StartApplicationFormRequest.
 type StartApplicationFormRequest struct {
 	// Call The call whose application form is copied, with source=call: one the user may update.
@@ -82229,6 +82208,9 @@ type SupplierDetails struct {
 	// VatCode VAT number
 	VatCode *string `json:"vat_code,omitempty"`
 }
+
+// SupportBackendTypeEnum defines model for SupportBackendTypeEnum.
+type SupportBackendTypeEnum string
 
 // SupportEnum defines model for SupportEnum.
 type SupportEnum string
@@ -84994,9 +84976,6 @@ type VolumeTypeResponse struct {
 	Name        string  `json:"name"`
 }
 
-// WALDURSUPPORTACTIVEBACKENDTYPEEnum defines model for WALDURSUPPORTACTIVEBACKENDTYPEEnum.
-type WALDURSUPPORTACTIVEBACKENDTYPEEnum string
-
 // WaldurCustomerBrief defines model for WaldurCustomerBrief.
 type WaldurCustomerBrief struct {
 	Abbreviation *string            `json:"abbreviation,omitempty"`
@@ -85172,8 +85151,8 @@ type WorkflowCheckFinding struct {
 	Question *string `json:"question"`
 
 	// QuestionUuid UUID of the question; null unless about one question of a call's form. A template's forms have no question UUIDs.
-	QuestionUuid *string               `json:"question_uuid"`
-	Severity     WorkflowCheckSeverity `json:"severity"`
+	QuestionUuid *string             `json:"question_uuid"`
+	Severity     FindingSeverityEnum `json:"severity"`
 
 	// Step Key of the step; null for the call.
 	Step     *string `json:"step"`
@@ -85182,9 +85161,6 @@ type WorkflowCheckFinding struct {
 	// Title The rule's name in a few words, for a list of findings.
 	Title string `json:"title"`
 }
-
-// WorkflowCheckSeverity defines model for WorkflowCheckSeverity.
-type WorkflowCheckSeverity string
 
 // WorkflowCheckSummary defines model for WorkflowCheckSummary.
 type WorkflowCheckSummary struct {
@@ -85983,8 +85959,8 @@ type WorkingCalendar struct {
 // YAxisEnum defines model for YAxisEnum.
 type YAxisEnum string
 
-// ZAMMADARTICLETYPEEnum defines model for ZAMMADARTICLETYPEEnum.
-type ZAMMADARTICLETYPEEnum string
+// ZammadArticleTypeEnum defines model for ZammadArticleTypeEnum.
+type ZammadArticleTypeEnum string
 
 // UnderscoreNamedSummary defines model for _NamedSummary.
 type UnderscoreNamedSummary struct {
@@ -117065,9 +117041,9 @@ type SupportUsersListParams struct {
 
 	// BackendName Helpdesk
 	//
-	BackendName *WALDURSUPPORTACTIVEBACKENDTYPEEnum `form:"backend_name,omitempty" json:"backend_name,omitempty"`
-	IsActive    *bool                               `form:"is_active,omitempty" json:"is_active,omitempty"`
-	Name        *string                             `form:"name,omitempty" json:"name,omitempty"`
+	BackendName *SupportBackendTypeEnum `form:"backend_name,omitempty" json:"backend_name,omitempty"`
+	IsActive    *bool                   `form:"is_active,omitempty" json:"is_active,omitempty"`
+	Name        *string                 `form:"name,omitempty" json:"name,omitempty"`
 
 	// O Ordering
 	//
@@ -117090,9 +117066,9 @@ type SupportUsersCountParams struct {
 
 	// BackendName Helpdesk
 	//
-	BackendName *WALDURSUPPORTACTIVEBACKENDTYPEEnum `form:"backend_name,omitempty" json:"backend_name,omitempty"`
-	IsActive    *bool                               `form:"is_active,omitempty" json:"is_active,omitempty"`
-	Name        *string                             `form:"name,omitempty" json:"name,omitempty"`
+	BackendName *SupportBackendTypeEnum `form:"backend_name,omitempty" json:"backend_name,omitempty"`
+	IsActive    *bool                   `form:"is_active,omitempty" json:"is_active,omitempty"`
+	Name        *string                 `form:"name,omitempty" json:"name,omitempty"`
 
 	// O Ordering
 	//
@@ -125388,22 +125364,22 @@ func (t *ConstanceSettings_DEFAULTCALLUSERATTRIBUTES_Item) UnmarshalJSON(b []byt
 	return err
 }
 
-// AsDEFAULTIDPEnum returns the union data inside the ConstanceSettings_DEFAULTIDP as a DEFAULTIDPEnum
-func (t ConstanceSettings_DEFAULTIDP) AsDEFAULTIDPEnum() (DEFAULTIDPEnum, error) {
-	var body DEFAULTIDPEnum
+// AsDefaultIdpEnum returns the union data inside the ConstanceSettings_DEFAULTIDP as a DefaultIdpEnum
+func (t ConstanceSettings_DEFAULTIDP) AsDefaultIdpEnum() (DefaultIdpEnum, error) {
+	var body DefaultIdpEnum
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromDEFAULTIDPEnum overwrites any union data inside the ConstanceSettings_DEFAULTIDP as the provided DEFAULTIDPEnum
-func (t *ConstanceSettings_DEFAULTIDP) FromDEFAULTIDPEnum(v DEFAULTIDPEnum) error {
+// FromDefaultIdpEnum overwrites any union data inside the ConstanceSettings_DEFAULTIDP as the provided DefaultIdpEnum
+func (t *ConstanceSettings_DEFAULTIDP) FromDefaultIdpEnum(v DefaultIdpEnum) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeDEFAULTIDPEnum performs a merge with any union data inside the ConstanceSettings_DEFAULTIDP, using the provided DEFAULTIDPEnum
-func (t *ConstanceSettings_DEFAULTIDP) MergeDEFAULTIDPEnum(v DEFAULTIDPEnum) error {
+// MergeDefaultIdpEnum performs a merge with any union data inside the ConstanceSettings_DEFAULTIDP, using the provided DefaultIdpEnum
+func (t *ConstanceSettings_DEFAULTIDP) MergeDefaultIdpEnum(v DefaultIdpEnum) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -125698,22 +125674,22 @@ func (t *ConstanceSettings_DISABLEDOFFERINGTYPES_Item) UnmarshalJSON(b []byte) e
 	return err
 }
 
-// AsENABLEDREPORTINGSCREENSEnum returns the union data inside the ConstanceSettings_ENABLEDREPORTINGSCREENS_Item as a ENABLEDREPORTINGSCREENSEnum
-func (t ConstanceSettings_ENABLEDREPORTINGSCREENS_Item) AsENABLEDREPORTINGSCREENSEnum() (ENABLEDREPORTINGSCREENSEnum, error) {
-	var body ENABLEDREPORTINGSCREENSEnum
+// AsReportingScreenEnum returns the union data inside the ConstanceSettings_ENABLEDREPORTINGSCREENS_Item as a ReportingScreenEnum
+func (t ConstanceSettings_ENABLEDREPORTINGSCREENS_Item) AsReportingScreenEnum() (ReportingScreenEnum, error) {
+	var body ReportingScreenEnum
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromENABLEDREPORTINGSCREENSEnum overwrites any union data inside the ConstanceSettings_ENABLEDREPORTINGSCREENS_Item as the provided ENABLEDREPORTINGSCREENSEnum
-func (t *ConstanceSettings_ENABLEDREPORTINGSCREENS_Item) FromENABLEDREPORTINGSCREENSEnum(v ENABLEDREPORTINGSCREENSEnum) error {
+// FromReportingScreenEnum overwrites any union data inside the ConstanceSettings_ENABLEDREPORTINGSCREENS_Item as the provided ReportingScreenEnum
+func (t *ConstanceSettings_ENABLEDREPORTINGSCREENS_Item) FromReportingScreenEnum(v ReportingScreenEnum) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeENABLEDREPORTINGSCREENSEnum performs a merge with any union data inside the ConstanceSettings_ENABLEDREPORTINGSCREENS_Item, using the provided ENABLEDREPORTINGSCREENSEnum
-func (t *ConstanceSettings_ENABLEDREPORTINGSCREENS_Item) MergeENABLEDREPORTINGSCREENSEnum(v ENABLEDREPORTINGSCREENSEnum) error {
+// MergeReportingScreenEnum performs a merge with any union data inside the ConstanceSettings_ENABLEDREPORTINGSCREENS_Item, using the provided ReportingScreenEnum
+func (t *ConstanceSettings_ENABLEDREPORTINGSCREENS_Item) MergeReportingScreenEnum(v ReportingScreenEnum) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -126256,22 +126232,22 @@ func (t *ConstanceSettings_SCIMINBOUNDALLOWEDATTRIBUTES_Item) UnmarshalJSON(b []
 	return err
 }
 
-// AsSSHKEYALLOWEDTYPESEnum returns the union data inside the ConstanceSettings_SSHKEYALLOWEDTYPES_Item as a SSHKEYALLOWEDTYPESEnum
-func (t ConstanceSettings_SSHKEYALLOWEDTYPES_Item) AsSSHKEYALLOWEDTYPESEnum() (SSHKEYALLOWEDTYPESEnum, error) {
-	var body SSHKEYALLOWEDTYPESEnum
+// AsSshKeyTypeEnum returns the union data inside the ConstanceSettings_SSHKEYALLOWEDTYPES_Item as a SshKeyTypeEnum
+func (t ConstanceSettings_SSHKEYALLOWEDTYPES_Item) AsSshKeyTypeEnum() (SshKeyTypeEnum, error) {
+	var body SshKeyTypeEnum
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromSSHKEYALLOWEDTYPESEnum overwrites any union data inside the ConstanceSettings_SSHKEYALLOWEDTYPES_Item as the provided SSHKEYALLOWEDTYPESEnum
-func (t *ConstanceSettings_SSHKEYALLOWEDTYPES_Item) FromSSHKEYALLOWEDTYPESEnum(v SSHKEYALLOWEDTYPESEnum) error {
+// FromSshKeyTypeEnum overwrites any union data inside the ConstanceSettings_SSHKEYALLOWEDTYPES_Item as the provided SshKeyTypeEnum
+func (t *ConstanceSettings_SSHKEYALLOWEDTYPES_Item) FromSshKeyTypeEnum(v SshKeyTypeEnum) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeSSHKEYALLOWEDTYPESEnum performs a merge with any union data inside the ConstanceSettings_SSHKEYALLOWEDTYPES_Item, using the provided SSHKEYALLOWEDTYPESEnum
-func (t *ConstanceSettings_SSHKEYALLOWEDTYPES_Item) MergeSSHKEYALLOWEDTYPESEnum(v SSHKEYALLOWEDTYPESEnum) error {
+// MergeSshKeyTypeEnum performs a merge with any union data inside the ConstanceSettings_SSHKEYALLOWEDTYPES_Item, using the provided SshKeyTypeEnum
+func (t *ConstanceSettings_SSHKEYALLOWEDTYPES_Item) MergeSshKeyTypeEnum(v SshKeyTypeEnum) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -126380,22 +126356,22 @@ func (t *ConstanceSettingsRequest_DEFAULTCALLUSERATTRIBUTES_Item) UnmarshalJSON(
 	return err
 }
 
-// AsDEFAULTIDPEnum returns the union data inside the ConstanceSettingsRequest_DEFAULTIDP as a DEFAULTIDPEnum
-func (t ConstanceSettingsRequest_DEFAULTIDP) AsDEFAULTIDPEnum() (DEFAULTIDPEnum, error) {
-	var body DEFAULTIDPEnum
+// AsDefaultIdpEnum returns the union data inside the ConstanceSettingsRequest_DEFAULTIDP as a DefaultIdpEnum
+func (t ConstanceSettingsRequest_DEFAULTIDP) AsDefaultIdpEnum() (DefaultIdpEnum, error) {
+	var body DefaultIdpEnum
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromDEFAULTIDPEnum overwrites any union data inside the ConstanceSettingsRequest_DEFAULTIDP as the provided DEFAULTIDPEnum
-func (t *ConstanceSettingsRequest_DEFAULTIDP) FromDEFAULTIDPEnum(v DEFAULTIDPEnum) error {
+// FromDefaultIdpEnum overwrites any union data inside the ConstanceSettingsRequest_DEFAULTIDP as the provided DefaultIdpEnum
+func (t *ConstanceSettingsRequest_DEFAULTIDP) FromDefaultIdpEnum(v DefaultIdpEnum) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeDEFAULTIDPEnum performs a merge with any union data inside the ConstanceSettingsRequest_DEFAULTIDP, using the provided DEFAULTIDPEnum
-func (t *ConstanceSettingsRequest_DEFAULTIDP) MergeDEFAULTIDPEnum(v DEFAULTIDPEnum) error {
+// MergeDefaultIdpEnum performs a merge with any union data inside the ConstanceSettingsRequest_DEFAULTIDP, using the provided DefaultIdpEnum
+func (t *ConstanceSettingsRequest_DEFAULTIDP) MergeDefaultIdpEnum(v DefaultIdpEnum) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -126690,22 +126666,22 @@ func (t *ConstanceSettingsRequest_DISABLEDOFFERINGTYPES_Item) UnmarshalJSON(b []
 	return err
 }
 
-// AsENABLEDREPORTINGSCREENSEnum returns the union data inside the ConstanceSettingsRequest_ENABLEDREPORTINGSCREENS_Item as a ENABLEDREPORTINGSCREENSEnum
-func (t ConstanceSettingsRequest_ENABLEDREPORTINGSCREENS_Item) AsENABLEDREPORTINGSCREENSEnum() (ENABLEDREPORTINGSCREENSEnum, error) {
-	var body ENABLEDREPORTINGSCREENSEnum
+// AsReportingScreenEnum returns the union data inside the ConstanceSettingsRequest_ENABLEDREPORTINGSCREENS_Item as a ReportingScreenEnum
+func (t ConstanceSettingsRequest_ENABLEDREPORTINGSCREENS_Item) AsReportingScreenEnum() (ReportingScreenEnum, error) {
+	var body ReportingScreenEnum
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromENABLEDREPORTINGSCREENSEnum overwrites any union data inside the ConstanceSettingsRequest_ENABLEDREPORTINGSCREENS_Item as the provided ENABLEDREPORTINGSCREENSEnum
-func (t *ConstanceSettingsRequest_ENABLEDREPORTINGSCREENS_Item) FromENABLEDREPORTINGSCREENSEnum(v ENABLEDREPORTINGSCREENSEnum) error {
+// FromReportingScreenEnum overwrites any union data inside the ConstanceSettingsRequest_ENABLEDREPORTINGSCREENS_Item as the provided ReportingScreenEnum
+func (t *ConstanceSettingsRequest_ENABLEDREPORTINGSCREENS_Item) FromReportingScreenEnum(v ReportingScreenEnum) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeENABLEDREPORTINGSCREENSEnum performs a merge with any union data inside the ConstanceSettingsRequest_ENABLEDREPORTINGSCREENS_Item, using the provided ENABLEDREPORTINGSCREENSEnum
-func (t *ConstanceSettingsRequest_ENABLEDREPORTINGSCREENS_Item) MergeENABLEDREPORTINGSCREENSEnum(v ENABLEDREPORTINGSCREENSEnum) error {
+// MergeReportingScreenEnum performs a merge with any union data inside the ConstanceSettingsRequest_ENABLEDREPORTINGSCREENS_Item, using the provided ReportingScreenEnum
+func (t *ConstanceSettingsRequest_ENABLEDREPORTINGSCREENS_Item) MergeReportingScreenEnum(v ReportingScreenEnum) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -127248,22 +127224,22 @@ func (t *ConstanceSettingsRequest_SCIMINBOUNDALLOWEDATTRIBUTES_Item) UnmarshalJS
 	return err
 }
 
-// AsSSHKEYALLOWEDTYPESEnum returns the union data inside the ConstanceSettingsRequest_SSHKEYALLOWEDTYPES_Item as a SSHKEYALLOWEDTYPESEnum
-func (t ConstanceSettingsRequest_SSHKEYALLOWEDTYPES_Item) AsSSHKEYALLOWEDTYPESEnum() (SSHKEYALLOWEDTYPESEnum, error) {
-	var body SSHKEYALLOWEDTYPESEnum
+// AsSshKeyTypeEnum returns the union data inside the ConstanceSettingsRequest_SSHKEYALLOWEDTYPES_Item as a SshKeyTypeEnum
+func (t ConstanceSettingsRequest_SSHKEYALLOWEDTYPES_Item) AsSshKeyTypeEnum() (SshKeyTypeEnum, error) {
+	var body SshKeyTypeEnum
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromSSHKEYALLOWEDTYPESEnum overwrites any union data inside the ConstanceSettingsRequest_SSHKEYALLOWEDTYPES_Item as the provided SSHKEYALLOWEDTYPESEnum
-func (t *ConstanceSettingsRequest_SSHKEYALLOWEDTYPES_Item) FromSSHKEYALLOWEDTYPESEnum(v SSHKEYALLOWEDTYPESEnum) error {
+// FromSshKeyTypeEnum overwrites any union data inside the ConstanceSettingsRequest_SSHKEYALLOWEDTYPES_Item as the provided SshKeyTypeEnum
+func (t *ConstanceSettingsRequest_SSHKEYALLOWEDTYPES_Item) FromSshKeyTypeEnum(v SshKeyTypeEnum) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeSSHKEYALLOWEDTYPESEnum performs a merge with any union data inside the ConstanceSettingsRequest_SSHKEYALLOWEDTYPES_Item, using the provided SSHKEYALLOWEDTYPESEnum
-func (t *ConstanceSettingsRequest_SSHKEYALLOWEDTYPES_Item) MergeSSHKEYALLOWEDTYPESEnum(v SSHKEYALLOWEDTYPESEnum) error {
+// MergeSshKeyTypeEnum performs a merge with any union data inside the ConstanceSettingsRequest_SSHKEYALLOWEDTYPES_Item, using the provided SshKeyTypeEnum
+func (t *ConstanceSettingsRequest_SSHKEYALLOWEDTYPES_Item) MergeSshKeyTypeEnum(v SshKeyTypeEnum) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -127372,22 +127348,22 @@ func (t *ConstanceSettingsRequestForm_DEFAULTCALLUSERATTRIBUTES_Item) UnmarshalJ
 	return err
 }
 
-// AsDEFAULTIDPEnum returns the union data inside the ConstanceSettingsRequestForm_DEFAULTIDP as a DEFAULTIDPEnum
-func (t ConstanceSettingsRequestForm_DEFAULTIDP) AsDEFAULTIDPEnum() (DEFAULTIDPEnum, error) {
-	var body DEFAULTIDPEnum
+// AsDefaultIdpEnum returns the union data inside the ConstanceSettingsRequestForm_DEFAULTIDP as a DefaultIdpEnum
+func (t ConstanceSettingsRequestForm_DEFAULTIDP) AsDefaultIdpEnum() (DefaultIdpEnum, error) {
+	var body DefaultIdpEnum
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromDEFAULTIDPEnum overwrites any union data inside the ConstanceSettingsRequestForm_DEFAULTIDP as the provided DEFAULTIDPEnum
-func (t *ConstanceSettingsRequestForm_DEFAULTIDP) FromDEFAULTIDPEnum(v DEFAULTIDPEnum) error {
+// FromDefaultIdpEnum overwrites any union data inside the ConstanceSettingsRequestForm_DEFAULTIDP as the provided DefaultIdpEnum
+func (t *ConstanceSettingsRequestForm_DEFAULTIDP) FromDefaultIdpEnum(v DefaultIdpEnum) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeDEFAULTIDPEnum performs a merge with any union data inside the ConstanceSettingsRequestForm_DEFAULTIDP, using the provided DEFAULTIDPEnum
-func (t *ConstanceSettingsRequestForm_DEFAULTIDP) MergeDEFAULTIDPEnum(v DEFAULTIDPEnum) error {
+// MergeDefaultIdpEnum performs a merge with any union data inside the ConstanceSettingsRequestForm_DEFAULTIDP, using the provided DefaultIdpEnum
+func (t *ConstanceSettingsRequestForm_DEFAULTIDP) MergeDefaultIdpEnum(v DefaultIdpEnum) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -127682,22 +127658,22 @@ func (t *ConstanceSettingsRequestForm_DISABLEDOFFERINGTYPES_Item) UnmarshalJSON(
 	return err
 }
 
-// AsENABLEDREPORTINGSCREENSEnum returns the union data inside the ConstanceSettingsRequestForm_ENABLEDREPORTINGSCREENS_Item as a ENABLEDREPORTINGSCREENSEnum
-func (t ConstanceSettingsRequestForm_ENABLEDREPORTINGSCREENS_Item) AsENABLEDREPORTINGSCREENSEnum() (ENABLEDREPORTINGSCREENSEnum, error) {
-	var body ENABLEDREPORTINGSCREENSEnum
+// AsReportingScreenEnum returns the union data inside the ConstanceSettingsRequestForm_ENABLEDREPORTINGSCREENS_Item as a ReportingScreenEnum
+func (t ConstanceSettingsRequestForm_ENABLEDREPORTINGSCREENS_Item) AsReportingScreenEnum() (ReportingScreenEnum, error) {
+	var body ReportingScreenEnum
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromENABLEDREPORTINGSCREENSEnum overwrites any union data inside the ConstanceSettingsRequestForm_ENABLEDREPORTINGSCREENS_Item as the provided ENABLEDREPORTINGSCREENSEnum
-func (t *ConstanceSettingsRequestForm_ENABLEDREPORTINGSCREENS_Item) FromENABLEDREPORTINGSCREENSEnum(v ENABLEDREPORTINGSCREENSEnum) error {
+// FromReportingScreenEnum overwrites any union data inside the ConstanceSettingsRequestForm_ENABLEDREPORTINGSCREENS_Item as the provided ReportingScreenEnum
+func (t *ConstanceSettingsRequestForm_ENABLEDREPORTINGSCREENS_Item) FromReportingScreenEnum(v ReportingScreenEnum) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeENABLEDREPORTINGSCREENSEnum performs a merge with any union data inside the ConstanceSettingsRequestForm_ENABLEDREPORTINGSCREENS_Item, using the provided ENABLEDREPORTINGSCREENSEnum
-func (t *ConstanceSettingsRequestForm_ENABLEDREPORTINGSCREENS_Item) MergeENABLEDREPORTINGSCREENSEnum(v ENABLEDREPORTINGSCREENSEnum) error {
+// MergeReportingScreenEnum performs a merge with any union data inside the ConstanceSettingsRequestForm_ENABLEDREPORTINGSCREENS_Item, using the provided ReportingScreenEnum
+func (t *ConstanceSettingsRequestForm_ENABLEDREPORTINGSCREENS_Item) MergeReportingScreenEnum(v ReportingScreenEnum) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -128240,22 +128216,22 @@ func (t *ConstanceSettingsRequestForm_SCIMINBOUNDALLOWEDATTRIBUTES_Item) Unmarsh
 	return err
 }
 
-// AsSSHKEYALLOWEDTYPESEnum returns the union data inside the ConstanceSettingsRequestForm_SSHKEYALLOWEDTYPES_Item as a SSHKEYALLOWEDTYPESEnum
-func (t ConstanceSettingsRequestForm_SSHKEYALLOWEDTYPES_Item) AsSSHKEYALLOWEDTYPESEnum() (SSHKEYALLOWEDTYPESEnum, error) {
-	var body SSHKEYALLOWEDTYPESEnum
+// AsSshKeyTypeEnum returns the union data inside the ConstanceSettingsRequestForm_SSHKEYALLOWEDTYPES_Item as a SshKeyTypeEnum
+func (t ConstanceSettingsRequestForm_SSHKEYALLOWEDTYPES_Item) AsSshKeyTypeEnum() (SshKeyTypeEnum, error) {
+	var body SshKeyTypeEnum
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromSSHKEYALLOWEDTYPESEnum overwrites any union data inside the ConstanceSettingsRequestForm_SSHKEYALLOWEDTYPES_Item as the provided SSHKEYALLOWEDTYPESEnum
-func (t *ConstanceSettingsRequestForm_SSHKEYALLOWEDTYPES_Item) FromSSHKEYALLOWEDTYPESEnum(v SSHKEYALLOWEDTYPESEnum) error {
+// FromSshKeyTypeEnum overwrites any union data inside the ConstanceSettingsRequestForm_SSHKEYALLOWEDTYPES_Item as the provided SshKeyTypeEnum
+func (t *ConstanceSettingsRequestForm_SSHKEYALLOWEDTYPES_Item) FromSshKeyTypeEnum(v SshKeyTypeEnum) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeSSHKEYALLOWEDTYPESEnum performs a merge with any union data inside the ConstanceSettingsRequestForm_SSHKEYALLOWEDTYPES_Item, using the provided SSHKEYALLOWEDTYPESEnum
-func (t *ConstanceSettingsRequestForm_SSHKEYALLOWEDTYPES_Item) MergeSSHKEYALLOWEDTYPESEnum(v SSHKEYALLOWEDTYPESEnum) error {
+// MergeSshKeyTypeEnum performs a merge with any union data inside the ConstanceSettingsRequestForm_SSHKEYALLOWEDTYPES_Item, using the provided SshKeyTypeEnum
+func (t *ConstanceSettingsRequestForm_SSHKEYALLOWEDTYPES_Item) MergeSshKeyTypeEnum(v SshKeyTypeEnum) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -128364,22 +128340,22 @@ func (t *ConstanceSettingsRequestMultipart_DEFAULTCALLUSERATTRIBUTES_Item) Unmar
 	return err
 }
 
-// AsDEFAULTIDPEnum returns the union data inside the ConstanceSettingsRequestMultipart_DEFAULTIDP as a DEFAULTIDPEnum
-func (t ConstanceSettingsRequestMultipart_DEFAULTIDP) AsDEFAULTIDPEnum() (DEFAULTIDPEnum, error) {
-	var body DEFAULTIDPEnum
+// AsDefaultIdpEnum returns the union data inside the ConstanceSettingsRequestMultipart_DEFAULTIDP as a DefaultIdpEnum
+func (t ConstanceSettingsRequestMultipart_DEFAULTIDP) AsDefaultIdpEnum() (DefaultIdpEnum, error) {
+	var body DefaultIdpEnum
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromDEFAULTIDPEnum overwrites any union data inside the ConstanceSettingsRequestMultipart_DEFAULTIDP as the provided DEFAULTIDPEnum
-func (t *ConstanceSettingsRequestMultipart_DEFAULTIDP) FromDEFAULTIDPEnum(v DEFAULTIDPEnum) error {
+// FromDefaultIdpEnum overwrites any union data inside the ConstanceSettingsRequestMultipart_DEFAULTIDP as the provided DefaultIdpEnum
+func (t *ConstanceSettingsRequestMultipart_DEFAULTIDP) FromDefaultIdpEnum(v DefaultIdpEnum) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeDEFAULTIDPEnum performs a merge with any union data inside the ConstanceSettingsRequestMultipart_DEFAULTIDP, using the provided DEFAULTIDPEnum
-func (t *ConstanceSettingsRequestMultipart_DEFAULTIDP) MergeDEFAULTIDPEnum(v DEFAULTIDPEnum) error {
+// MergeDefaultIdpEnum performs a merge with any union data inside the ConstanceSettingsRequestMultipart_DEFAULTIDP, using the provided DefaultIdpEnum
+func (t *ConstanceSettingsRequestMultipart_DEFAULTIDP) MergeDefaultIdpEnum(v DefaultIdpEnum) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -128674,22 +128650,22 @@ func (t *ConstanceSettingsRequestMultipart_DISABLEDOFFERINGTYPES_Item) Unmarshal
 	return err
 }
 
-// AsENABLEDREPORTINGSCREENSEnum returns the union data inside the ConstanceSettingsRequestMultipart_ENABLEDREPORTINGSCREENS_Item as a ENABLEDREPORTINGSCREENSEnum
-func (t ConstanceSettingsRequestMultipart_ENABLEDREPORTINGSCREENS_Item) AsENABLEDREPORTINGSCREENSEnum() (ENABLEDREPORTINGSCREENSEnum, error) {
-	var body ENABLEDREPORTINGSCREENSEnum
+// AsReportingScreenEnum returns the union data inside the ConstanceSettingsRequestMultipart_ENABLEDREPORTINGSCREENS_Item as a ReportingScreenEnum
+func (t ConstanceSettingsRequestMultipart_ENABLEDREPORTINGSCREENS_Item) AsReportingScreenEnum() (ReportingScreenEnum, error) {
+	var body ReportingScreenEnum
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromENABLEDREPORTINGSCREENSEnum overwrites any union data inside the ConstanceSettingsRequestMultipart_ENABLEDREPORTINGSCREENS_Item as the provided ENABLEDREPORTINGSCREENSEnum
-func (t *ConstanceSettingsRequestMultipart_ENABLEDREPORTINGSCREENS_Item) FromENABLEDREPORTINGSCREENSEnum(v ENABLEDREPORTINGSCREENSEnum) error {
+// FromReportingScreenEnum overwrites any union data inside the ConstanceSettingsRequestMultipart_ENABLEDREPORTINGSCREENS_Item as the provided ReportingScreenEnum
+func (t *ConstanceSettingsRequestMultipart_ENABLEDREPORTINGSCREENS_Item) FromReportingScreenEnum(v ReportingScreenEnum) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeENABLEDREPORTINGSCREENSEnum performs a merge with any union data inside the ConstanceSettingsRequestMultipart_ENABLEDREPORTINGSCREENS_Item, using the provided ENABLEDREPORTINGSCREENSEnum
-func (t *ConstanceSettingsRequestMultipart_ENABLEDREPORTINGSCREENS_Item) MergeENABLEDREPORTINGSCREENSEnum(v ENABLEDREPORTINGSCREENSEnum) error {
+// MergeReportingScreenEnum performs a merge with any union data inside the ConstanceSettingsRequestMultipart_ENABLEDREPORTINGSCREENS_Item, using the provided ReportingScreenEnum
+func (t *ConstanceSettingsRequestMultipart_ENABLEDREPORTINGSCREENS_Item) MergeReportingScreenEnum(v ReportingScreenEnum) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -129232,22 +129208,22 @@ func (t *ConstanceSettingsRequestMultipart_SCIMINBOUNDALLOWEDATTRIBUTES_Item) Un
 	return err
 }
 
-// AsSSHKEYALLOWEDTYPESEnum returns the union data inside the ConstanceSettingsRequestMultipart_SSHKEYALLOWEDTYPES_Item as a SSHKEYALLOWEDTYPESEnum
-func (t ConstanceSettingsRequestMultipart_SSHKEYALLOWEDTYPES_Item) AsSSHKEYALLOWEDTYPESEnum() (SSHKEYALLOWEDTYPESEnum, error) {
-	var body SSHKEYALLOWEDTYPESEnum
+// AsSshKeyTypeEnum returns the union data inside the ConstanceSettingsRequestMultipart_SSHKEYALLOWEDTYPES_Item as a SshKeyTypeEnum
+func (t ConstanceSettingsRequestMultipart_SSHKEYALLOWEDTYPES_Item) AsSshKeyTypeEnum() (SshKeyTypeEnum, error) {
+	var body SshKeyTypeEnum
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromSSHKEYALLOWEDTYPESEnum overwrites any union data inside the ConstanceSettingsRequestMultipart_SSHKEYALLOWEDTYPES_Item as the provided SSHKEYALLOWEDTYPESEnum
-func (t *ConstanceSettingsRequestMultipart_SSHKEYALLOWEDTYPES_Item) FromSSHKEYALLOWEDTYPESEnum(v SSHKEYALLOWEDTYPESEnum) error {
+// FromSshKeyTypeEnum overwrites any union data inside the ConstanceSettingsRequestMultipart_SSHKEYALLOWEDTYPES_Item as the provided SshKeyTypeEnum
+func (t *ConstanceSettingsRequestMultipart_SSHKEYALLOWEDTYPES_Item) FromSshKeyTypeEnum(v SshKeyTypeEnum) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeSSHKEYALLOWEDTYPESEnum performs a merge with any union data inside the ConstanceSettingsRequestMultipart_SSHKEYALLOWEDTYPES_Item, using the provided SSHKEYALLOWEDTYPESEnum
-func (t *ConstanceSettingsRequestMultipart_SSHKEYALLOWEDTYPES_Item) MergeSSHKEYALLOWEDTYPESEnum(v SSHKEYALLOWEDTYPESEnum) error {
+// MergeSshKeyTypeEnum performs a merge with any union data inside the ConstanceSettingsRequestMultipart_SSHKEYALLOWEDTYPES_Item, using the provided SshKeyTypeEnum
+func (t *ConstanceSettingsRequestMultipart_SSHKEYALLOWEDTYPES_Item) MergeSshKeyTypeEnum(v SshKeyTypeEnum) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
