@@ -13805,6 +13805,7 @@ const (
 	LoginPageLayoutEnumBrandPattern     LoginPageLayoutEnum = "brand-pattern"
 	LoginPageLayoutEnumCarousel         LoginPageLayoutEnum = "carousel"
 	LoginPageLayoutEnumCenteredCard     LoginPageLayoutEnum = "centered-card"
+	LoginPageLayoutEnumChristmas        LoginPageLayoutEnum = "christmas"
 	LoginPageLayoutEnumDiagonal         LoginPageLayoutEnum = "diagonal"
 	LoginPageLayoutEnumDuotone          LoginPageLayoutEnum = "duotone"
 	LoginPageLayoutEnumFullHero         LoginPageLayoutEnum = "full-hero"
@@ -13838,6 +13839,8 @@ func (e LoginPageLayoutEnum) Valid() bool {
 	case LoginPageLayoutEnumCarousel:
 		return true
 	case LoginPageLayoutEnumCenteredCard:
+		return true
+	case LoginPageLayoutEnumChristmas:
 		return true
 	case LoginPageLayoutEnumDiagonal:
 		return true
@@ -25288,6 +25291,7 @@ func (e QueryFileFormatEnum) Valid() bool {
 // Defines values for QuestionTypeEnum.
 const (
 	QuestionTypeEnumBoolean        QuestionTypeEnum = "boolean"
+	QuestionTypeEnumConfirmation   QuestionTypeEnum = "confirmation"
 	QuestionTypeEnumCountry        QuestionTypeEnum = "country"
 	QuestionTypeEnumDate           QuestionTypeEnum = "date"
 	QuestionTypeEnumDatetime       QuestionTypeEnum = "datetime"
@@ -25315,6 +25319,8 @@ const (
 func (e QuestionTypeEnum) Valid() bool {
 	switch e {
 	case QuestionTypeEnumBoolean:
+		return true
+	case QuestionTypeEnumConfirmation:
 		return true
 	case QuestionTypeEnumCountry:
 		return true
@@ -29908,6 +29914,7 @@ func (e SupportingDocumentationTypesEnum) Valid() bool {
 // Defines values for SurveyQuestionTypeEnum.
 const (
 	SurveyQuestionTypeEnumBoolean        SurveyQuestionTypeEnum = "boolean"
+	SurveyQuestionTypeEnumConfirmation   SurveyQuestionTypeEnum = "confirmation"
 	SurveyQuestionTypeEnumCountry        SurveyQuestionTypeEnum = "country"
 	SurveyQuestionTypeEnumDate           SurveyQuestionTypeEnum = "date"
 	SurveyQuestionTypeEnumDatetime       SurveyQuestionTypeEnum = "datetime"
@@ -29930,6 +29937,8 @@ const (
 func (e SurveyQuestionTypeEnum) Valid() bool {
 	switch e {
 	case SurveyQuestionTypeEnumBoolean:
+		return true
+	case SurveyQuestionTypeEnumConfirmation:
 		return true
 	case SurveyQuestionTypeEnumCountry:
 		return true
