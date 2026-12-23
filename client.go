@@ -27535,6 +27535,30 @@ func (e ResourceState) Valid() bool {
 	}
 }
 
+// Defines values for ResourceSyncProgressStatusEnum.
+const (
+	Behind    ResourceSyncProgressStatusEnum = "behind"
+	NotServed ResourceSyncProgressStatusEnum = "not_served"
+	Stalled   ResourceSyncProgressStatusEnum = "stalled"
+	UpToDate  ResourceSyncProgressStatusEnum = "up_to_date"
+)
+
+// Valid indicates whether the value is a known member of the ResourceSyncProgressStatusEnum enum.
+func (e ResourceSyncProgressStatusEnum) Valid() bool {
+	switch e {
+	case Behind:
+		return true
+	case NotServed:
+		return true
+	case Stalled:
+		return true
+	case UpToDate:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for ResourceTeamMemberFieldEnum.
 const (
 	ResourceTeamMemberFieldEnumEmail            ResourceTeamMemberFieldEnum = "email"
@@ -57736,6 +57760,9 @@ type OfferingDeliveryHealth struct {
 	OfferingName  string `json:"offering_name"`
 	OfferingUuid  string `json:"offering_uuid"`
 
+	// Sync Progress of the periodic sync of the offering's resources.
+	Sync ResourceSyncProgress `json:"sync"`
+
 	// TakesResourceMessages Whether a site agent of the offering is on a queue that resource messages reach, so that a pull of one of its resources is heard.
 	TakesResourceMessages bool `json:"takes_resource_messages"`
 
@@ -77144,6 +77171,30 @@ type ResourceSwitchReleaseRequest struct {
 	ReleaseVersion string  `json:"release_version"`
 	RequestComment *string `json:"request_comment,omitempty"`
 }
+
+// ResourceSyncProgress defines model for ResourceSyncProgress.
+type ResourceSyncProgress struct {
+	// Due Resources the next periodic runs will ask about.
+	Due             int                            `json:"due"`
+	LastRequestedAt *time.Time                     `json:"last_requested_at"`
+	LastSyncedAt    *time.Time                     `json:"last_synced_at"`
+	Status          ResourceSyncProgressStatusEnum `json:"status"`
+
+	// Synced Resources synced, or created, within the last two hours.
+	Synced int `json:"synced"`
+
+	// SyncedLastHour Resources the site agent synced within the last hour.
+	SyncedLastHour int `json:"synced_last_hour"`
+
+	// Total Resources kept in sync.
+	Total int `json:"total"`
+
+	// Unconfirmed Resources the site agent was asked to sync and has not confirmed yet.
+	Unconfirmed int `json:"unconfirmed"`
+}
+
+// ResourceSyncProgressStatusEnum defines model for ResourceSyncProgressStatusEnum.
+type ResourceSyncProgressStatusEnum string
 
 // ResourceTeamMember defines model for ResourceTeamMember.
 type ResourceTeamMember struct {
@@ -160882,7 +160933,7 @@ type ClientInterface interface {
 
 	// MarketplaceSiteAgentDeliveryHealthList Site agent delivery health per offering
 	//
-	// For each site agent offering: resources whose reported QoS disagrees with their pause or downscale, resources that never confirm the syncs asked of them, paused or downscaled resources that cannot be checked, and its agents with their version and last run. Read from what agents report; nothing is changed. Staff and support only.
+	// For each site agent offering: resources whose reported QoS disagrees with their pause or downscale, resources that never confirm the syncs asked of them, paused or downscaled resources that cannot be checked, the progress of the periodic resync, and its agents with their version and last run. Read from what agents report; nothing is changed. Staff and support only.
 	//
 	// Corresponds with GET /api/marketplace-site-agent-delivery-health/ (the `MarketplaceSiteAgentDeliveryHealthList` operationId).
 	MarketplaceSiteAgentDeliveryHealthList(ctx context.Context, params *MarketplaceSiteAgentDeliveryHealthListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -213088,7 +213139,7 @@ func (c *Client) MarketplaceSiteAgentConnectionStatsRetrieve(ctx context.Context
 
 // MarketplaceSiteAgentDeliveryHealthList Site agent delivery health per offering
 //
-// For each site agent offering: resources whose reported QoS disagrees with their pause or downscale, resources that never confirm the syncs asked of them, paused or downscaled resources that cannot be checked, and its agents with their version and last run. Read from what agents report; nothing is changed. Staff and support only.
+// For each site agent offering: resources whose reported QoS disagrees with their pause or downscale, resources that never confirm the syncs asked of them, paused or downscaled resources that cannot be checked, the progress of the periodic resync, and its agents with their version and last run. Read from what agents report; nothing is changed. Staff and support only.
 //
 // Corresponds with GET /api/marketplace-site-agent-delivery-health/ (the `MarketplaceSiteAgentDeliveryHealthList` operationId).
 func (c *Client) MarketplaceSiteAgentDeliveryHealthList(ctx context.Context, params *MarketplaceSiteAgentDeliveryHealthListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -547313,7 +547364,7 @@ type ClientWithResponsesInterface interface {
 
 	// MarketplaceSiteAgentDeliveryHealthListWithResponse Site agent delivery health per offering
 	//
-	// For each site agent offering: resources whose reported QoS disagrees with their pause or downscale, resources that never confirm the syncs asked of them, paused or downscaled resources that cannot be checked, and its agents with their version and last run. Read from what agents report; nothing is changed. Staff and support only.
+	// For each site agent offering: resources whose reported QoS disagrees with their pause or downscale, resources that never confirm the syncs asked of them, paused or downscaled resources that cannot be checked, the progress of the periodic resync, and its agents with their version and last run. Read from what agents report; nothing is changed. Staff and support only.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -738770,7 +738821,7 @@ func (c *ClientWithResponses) MarketplaceSiteAgentConnectionStatsRetrieveWithRes
 
 // MarketplaceSiteAgentDeliveryHealthListWithResponse Site agent delivery health per offering
 //
-// For each site agent offering: resources whose reported QoS disagrees with their pause or downscale, resources that never confirm the syncs asked of them, paused or downscaled resources that cannot be checked, and its agents with their version and last run. Read from what agents report; nothing is changed. Staff and support only.
+// For each site agent offering: resources whose reported QoS disagrees with their pause or downscale, resources that never confirm the syncs asked of them, paused or downscaled resources that cannot be checked, the progress of the periodic resync, and its agents with their version and last run. Read from what agents report; nothing is changed. Staff and support only.
 //
 // Returns a wrapper object for the known response body format(s).
 //
