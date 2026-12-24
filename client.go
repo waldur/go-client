@@ -7858,6 +7858,7 @@ const (
 	EventMetadataResponseEventGroupsAutomaticCreditAdjustment                        EventMetadataResponseEventGroups = "automatic_credit_adjustment"
 	EventMetadataResponseEventGroupsBlockCreationOfNewResources                      EventMetadataResponseEventGroups = "block_creation_of_new_resources"
 	EventMetadataResponseEventGroupsBlockModificationOfExistingResources             EventMetadataResponseEventGroups = "block_modification_of_existing_resources"
+	EventMetadataResponseEventGroupsCallContactChanged                               EventMetadataResponseEventGroups = "call_contact_changed"
 	EventMetadataResponseEventGroupsCallDocumentAdded                                EventMetadataResponseEventGroups = "call_document_added"
 	EventMetadataResponseEventGroupsCallDocumentRemoved                              EventMetadataResponseEventGroups = "call_document_removed"
 	EventMetadataResponseEventGroupsChatAccessExplained                              EventMetadataResponseEventGroups = "chat_access_explained"
@@ -8190,12 +8191,14 @@ const (
 	EventMetadataResponseEventGroupsProposalDocumentRemoved                          EventMetadataResponseEventGroups = "proposal_document_removed"
 	EventMetadataResponseEventGroupsProposalDraftCarriedOver                         EventMetadataResponseEventGroups = "proposal_draft_carried_over"
 	EventMetadataResponseEventGroupsProposalEditedForApplicant                       EventMetadataResponseEventGroups = "proposal_edited_for_applicant"
+	EventMetadataResponseEventGroupsProposalEvaluationTrackChanged                   EventMetadataResponseEventGroups = "proposal_evaluation_track_changed"
 	EventMetadataResponseEventGroupsProposalEvaluatorAssigned                        EventMetadataResponseEventGroups = "proposal_evaluator_assigned"
 	EventMetadataResponseEventGroupsProposalEvaluatorRevoked                         EventMetadataResponseEventGroups = "proposal_evaluator_revoked"
 	EventMetadataResponseEventGroupsProposalNotificationSent                         EventMetadataResponseEventGroups = "proposal_notification_sent"
 	EventMetadataResponseEventGroupsProposalPanelChanged                             EventMetadataResponseEventGroups = "proposal_panel_changed"
 	EventMetadataResponseEventGroupsProposalRejectedAtRoundCompletion                EventMetadataResponseEventGroups = "proposal_rejected_at_round_completion"
 	EventMetadataResponseEventGroupsProposalReportReleased                           EventMetadataResponseEventGroups = "proposal_report_released"
+	EventMetadataResponseEventGroupsProposalResubmissionReviewed                     EventMetadataResponseEventGroups = "proposal_resubmission_reviewed"
 	EventMetadataResponseEventGroupsProposalReviewersNotified                        EventMetadataResponseEventGroups = "proposal_reviewers_notified"
 	EventMetadataResponseEventGroupsProposalRunClosed                                EventMetadataResponseEventGroups = "proposal_run_closed"
 	EventMetadataResponseEventGroupsProposalRunOpened                                EventMetadataResponseEventGroups = "proposal_run_opened"
@@ -8443,6 +8446,8 @@ func (e EventMetadataResponseEventGroups) Valid() bool {
 	case EventMetadataResponseEventGroupsBlockCreationOfNewResources:
 		return true
 	case EventMetadataResponseEventGroupsBlockModificationOfExistingResources:
+		return true
+	case EventMetadataResponseEventGroupsCallContactChanged:
 		return true
 	case EventMetadataResponseEventGroupsCallDocumentAdded:
 		return true
@@ -9108,6 +9113,8 @@ func (e EventMetadataResponseEventGroups) Valid() bool {
 		return true
 	case EventMetadataResponseEventGroupsProposalEditedForApplicant:
 		return true
+	case EventMetadataResponseEventGroupsProposalEvaluationTrackChanged:
+		return true
 	case EventMetadataResponseEventGroupsProposalEvaluatorAssigned:
 		return true
 	case EventMetadataResponseEventGroupsProposalEvaluatorRevoked:
@@ -9119,6 +9126,8 @@ func (e EventMetadataResponseEventGroups) Valid() bool {
 	case EventMetadataResponseEventGroupsProposalRejectedAtRoundCompletion:
 		return true
 	case EventMetadataResponseEventGroupsProposalReportReleased:
+		return true
+	case EventMetadataResponseEventGroupsProposalResubmissionReviewed:
 		return true
 	case EventMetadataResponseEventGroupsProposalReviewersNotified:
 		return true
@@ -9538,6 +9547,7 @@ const (
 	EventTypesEnumAutomaticCreditAdjustment                        EventTypesEnum = "automatic_credit_adjustment"
 	EventTypesEnumBlockCreationOfNewResources                      EventTypesEnum = "block_creation_of_new_resources"
 	EventTypesEnumBlockModificationOfExistingResources             EventTypesEnum = "block_modification_of_existing_resources"
+	EventTypesEnumCallContactChanged                               EventTypesEnum = "call_contact_changed"
 	EventTypesEnumCallDocumentAdded                                EventTypesEnum = "call_document_added"
 	EventTypesEnumCallDocumentRemoved                              EventTypesEnum = "call_document_removed"
 	EventTypesEnumChatAccessExplained                              EventTypesEnum = "chat_access_explained"
@@ -9870,12 +9880,14 @@ const (
 	EventTypesEnumProposalDocumentRemoved                          EventTypesEnum = "proposal_document_removed"
 	EventTypesEnumProposalDraftCarriedOver                         EventTypesEnum = "proposal_draft_carried_over"
 	EventTypesEnumProposalEditedForApplicant                       EventTypesEnum = "proposal_edited_for_applicant"
+	EventTypesEnumProposalEvaluationTrackChanged                   EventTypesEnum = "proposal_evaluation_track_changed"
 	EventTypesEnumProposalEvaluatorAssigned                        EventTypesEnum = "proposal_evaluator_assigned"
 	EventTypesEnumProposalEvaluatorRevoked                         EventTypesEnum = "proposal_evaluator_revoked"
 	EventTypesEnumProposalNotificationSent                         EventTypesEnum = "proposal_notification_sent"
 	EventTypesEnumProposalPanelChanged                             EventTypesEnum = "proposal_panel_changed"
 	EventTypesEnumProposalRejectedAtRoundCompletion                EventTypesEnum = "proposal_rejected_at_round_completion"
 	EventTypesEnumProposalReportReleased                           EventTypesEnum = "proposal_report_released"
+	EventTypesEnumProposalResubmissionReviewed                     EventTypesEnum = "proposal_resubmission_reviewed"
 	EventTypesEnumProposalReviewersNotified                        EventTypesEnum = "proposal_reviewers_notified"
 	EventTypesEnumProposalRunClosed                                EventTypesEnum = "proposal_run_closed"
 	EventTypesEnumProposalRunOpened                                EventTypesEnum = "proposal_run_opened"
@@ -10123,6 +10135,8 @@ func (e EventTypesEnum) Valid() bool {
 	case EventTypesEnumBlockCreationOfNewResources:
 		return true
 	case EventTypesEnumBlockModificationOfExistingResources:
+		return true
+	case EventTypesEnumCallContactChanged:
 		return true
 	case EventTypesEnumCallDocumentAdded:
 		return true
@@ -10788,6 +10802,8 @@ func (e EventTypesEnum) Valid() bool {
 		return true
 	case EventTypesEnumProposalEditedForApplicant:
 		return true
+	case EventTypesEnumProposalEvaluationTrackChanged:
+		return true
 	case EventTypesEnumProposalEvaluatorAssigned:
 		return true
 	case EventTypesEnumProposalEvaluatorRevoked:
@@ -10799,6 +10815,8 @@ func (e EventTypesEnum) Valid() bool {
 	case EventTypesEnumProposalRejectedAtRoundCompletion:
 		return true
 	case EventTypesEnumProposalReportReleased:
+		return true
+	case EventTypesEnumProposalResubmissionReviewed:
 		return true
 	case EventTypesEnumProposalReviewersNotified:
 		return true
@@ -13993,6 +14011,120 @@ func (e LoginPageLayoutEnum) Valid() bool {
 	case LoginPageLayoutEnumWeather:
 		return true
 	case LoginPageLayoutEnumWizard:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for MailTypeEnum.
+const (
+	MailTypeEnumAssignmentBatchExpired                MailTypeEnum = "assignment_batch_expired"
+	MailTypeEnumAssignmentExpiryReminder              MailTypeEnum = "assignment_expiry_reminder"
+	MailTypeEnumAwardConditions                       MailTypeEnum = "award_conditions"
+	MailTypeEnumAwardItemsDeclined                    MailTypeEnum = "award_items_declined"
+	MailTypeEnumAwardProvisionFailed                  MailTypeEnum = "award_provision_failed"
+	MailTypeEnumCallOfferingTermsChanged              MailTypeEnum = "call_offering_terms_changed"
+	MailTypeEnumConflictReported                      MailTypeEnum = "conflict_reported"
+	MailTypeEnumContributionDelegated                 MailTypeEnum = "contribution_delegated"
+	MailTypeEnumExpertAssignmentsActivated            MailTypeEnum = "expert_assignments_activated"
+	MailTypeEnumNewProposalSubmitted                  MailTypeEnum = "new_proposal_submitted"
+	MailTypeEnumNewReviewSubmitted                    MailTypeEnum = "new_review_submitted"
+	MailTypeEnumOfferingRoundOpened                   MailTypeEnum = "offering_round_opened"
+	MailTypeEnumProposalCancelled                     MailTypeEnum = "proposal_cancelled"
+	MailTypeEnumProposalDecisionForReviewer           MailTypeEnum = "proposal_decision_for_reviewer"
+	MailTypeEnumProposalDraftCarriedOver              MailTypeEnum = "proposal_draft_carried_over"
+	MailTypeEnumProposalRoleAssigned                  MailTypeEnum = "proposal_role_assigned"
+	MailTypeEnumProposalRoleRevoked                   MailTypeEnum = "proposal_role_revoked"
+	MailTypeEnumProposalStateChanged                  MailTypeEnum = "proposal_state_changed"
+	MailTypeEnumProposalSubmissionDeadlineApproaching MailTypeEnum = "proposal_submission_deadline_approaching"
+	MailTypeEnumProposalWithdrawn                     MailTypeEnum = "proposal_withdrawn"
+	MailTypeEnumRequestedOfferingCreated              MailTypeEnum = "requested_offering_created"
+	MailTypeEnumRequestedOfferingDecision             MailTypeEnum = "requested_offering_decision"
+	MailTypeEnumReviewAssigned                        MailTypeEnum = "review_assigned"
+	MailTypeEnumReviewDeadlineApproaching             MailTypeEnum = "review_deadline_approaching"
+	MailTypeEnumReviewRejected                        MailTypeEnum = "review_rejected"
+	MailTypeEnumReviewerAssignmentInvitation          MailTypeEnum = "reviewer_assignment_invitation"
+	MailTypeEnumReviewerInvitation                    MailTypeEnum = "reviewer_invitation"
+	MailTypeEnumReviewerPoolInvitationExpired         MailTypeEnum = "reviewer_pool_invitation_expired"
+	MailTypeEnumReviewsComplete                       MailTypeEnum = "reviews_complete"
+	MailTypeEnumRoundClosingForManagers               MailTypeEnum = "round_closing_for_managers"
+	MailTypeEnumRoundOpeningForReviewers              MailTypeEnum = "round_opening_for_reviewers"
+	MailTypeEnumRoundReportRequested                  MailTypeEnum = "round_report_requested"
+	MailTypeEnumRoundResultsAdopted                   MailTypeEnum = "round_results_adopted"
+	MailTypeEnumRoundStepOpened                       MailTypeEnum = "round_step_opened"
+)
+
+// Valid indicates whether the value is a known member of the MailTypeEnum enum.
+func (e MailTypeEnum) Valid() bool {
+	switch e {
+	case MailTypeEnumAssignmentBatchExpired:
+		return true
+	case MailTypeEnumAssignmentExpiryReminder:
+		return true
+	case MailTypeEnumAwardConditions:
+		return true
+	case MailTypeEnumAwardItemsDeclined:
+		return true
+	case MailTypeEnumAwardProvisionFailed:
+		return true
+	case MailTypeEnumCallOfferingTermsChanged:
+		return true
+	case MailTypeEnumConflictReported:
+		return true
+	case MailTypeEnumContributionDelegated:
+		return true
+	case MailTypeEnumExpertAssignmentsActivated:
+		return true
+	case MailTypeEnumNewProposalSubmitted:
+		return true
+	case MailTypeEnumNewReviewSubmitted:
+		return true
+	case MailTypeEnumOfferingRoundOpened:
+		return true
+	case MailTypeEnumProposalCancelled:
+		return true
+	case MailTypeEnumProposalDecisionForReviewer:
+		return true
+	case MailTypeEnumProposalDraftCarriedOver:
+		return true
+	case MailTypeEnumProposalRoleAssigned:
+		return true
+	case MailTypeEnumProposalRoleRevoked:
+		return true
+	case MailTypeEnumProposalStateChanged:
+		return true
+	case MailTypeEnumProposalSubmissionDeadlineApproaching:
+		return true
+	case MailTypeEnumProposalWithdrawn:
+		return true
+	case MailTypeEnumRequestedOfferingCreated:
+		return true
+	case MailTypeEnumRequestedOfferingDecision:
+		return true
+	case MailTypeEnumReviewAssigned:
+		return true
+	case MailTypeEnumReviewDeadlineApproaching:
+		return true
+	case MailTypeEnumReviewRejected:
+		return true
+	case MailTypeEnumReviewerAssignmentInvitation:
+		return true
+	case MailTypeEnumReviewerInvitation:
+		return true
+	case MailTypeEnumReviewerPoolInvitationExpired:
+		return true
+	case MailTypeEnumReviewsComplete:
+		return true
+	case MailTypeEnumRoundClosingForManagers:
+		return true
+	case MailTypeEnumRoundOpeningForReviewers:
+		return true
+	case MailTypeEnumRoundReportRequested:
+		return true
+	case MailTypeEnumRoundResultsAdopted:
+		return true
+	case MailTypeEnumRoundStepOpened:
 		return true
 	default:
 		return false
@@ -23392,6 +23524,8 @@ const (
 	ProposalFieldEnumCreatedByUuid                     ProposalFieldEnum = "created_by_uuid"
 	ProposalFieldEnumDecisionHeld                      ProposalFieldEnum = "decision_held"
 	ProposalFieldEnumDescription                       ProposalFieldEnum = "description"
+	ProposalFieldEnumEvaluationTrack                   ProposalFieldEnum = "evaluation_track"
+	ProposalFieldEnumEvaluationTrackName               ProposalFieldEnum = "evaluation_track_name"
 	ProposalFieldEnumExtensionRequestableUntil         ProposalFieldEnum = "extension_requestable_until"
 	ProposalFieldEnumFinalReportOpenable               ProposalFieldEnum = "final_report_openable"
 	ProposalFieldEnumName                              ProposalFieldEnum = "name"
@@ -23410,6 +23544,9 @@ const (
 	ProposalFieldEnumProjectSummary                    ProposalFieldEnum = "project_summary"
 	ProposalFieldEnumReadsOwnOfferingsOnly             ProposalFieldEnum = "reads_own_offerings_only"
 	ProposalFieldEnumRequestedDurationMonths           ProposalFieldEnum = "requested_duration_months"
+	ProposalFieldEnumResubmissionConfirmedAt           ProposalFieldEnum = "resubmission_confirmed_at"
+	ProposalFieldEnumResubmissionOf                    ProposalFieldEnum = "resubmission_of"
+	ProposalFieldEnumResubmissionReviewable            ProposalFieldEnum = "resubmission_reviewable"
 	ProposalFieldEnumRound                             ProposalFieldEnum = "round"
 	ProposalFieldEnumRoundUuid                         ProposalFieldEnum = "round_uuid"
 	ProposalFieldEnumScienceFields                     ProposalFieldEnum = "science_fields"
@@ -23518,6 +23655,10 @@ func (e ProposalFieldEnum) Valid() bool {
 		return true
 	case ProposalFieldEnumDescription:
 		return true
+	case ProposalFieldEnumEvaluationTrack:
+		return true
+	case ProposalFieldEnumEvaluationTrackName:
+		return true
 	case ProposalFieldEnumExtensionRequestableUntil:
 		return true
 	case ProposalFieldEnumFinalReportOpenable:
@@ -23553,6 +23694,12 @@ func (e ProposalFieldEnum) Valid() bool {
 	case ProposalFieldEnumReadsOwnOfferingsOnly:
 		return true
 	case ProposalFieldEnumRequestedDurationMonths:
+		return true
+	case ProposalFieldEnumResubmissionConfirmedAt:
+		return true
+	case ProposalFieldEnumResubmissionOf:
+		return true
+	case ProposalFieldEnumResubmissionReviewable:
 		return true
 	case ProposalFieldEnumRound:
 		return true
@@ -24067,6 +24214,7 @@ const (
 	ProtectedCallFieldEnumComplianceChecklistName             ProtectedCallFieldEnum = "compliance_checklist_name"
 	ProtectedCallFieldEnumComplianceChecklistShared           ProtectedCallFieldEnum = "compliance_checklist_shared"
 	ProtectedCallFieldEnumComponentRules                      ProtectedCallFieldEnum = "component_rules"
+	ProtectedCallFieldEnumContactEmail                        ProtectedCallFieldEnum = "contact_email"
 	ProtectedCallFieldEnumCreated                             ProtectedCallFieldEnum = "created"
 	ProtectedCallFieldEnumCreatedBy                           ProtectedCallFieldEnum = "created_by"
 	ProtectedCallFieldEnumCustomerName                        ProtectedCallFieldEnum = "customer_name"
@@ -24101,6 +24249,8 @@ const (
 	ProtectedCallFieldEnumPanelViceChair                      ProtectedCallFieldEnum = "panel_vice_chair"
 	ProtectedCallFieldEnumPanelViceChairName                  ProtectedCallFieldEnum = "panel_vice_chair_name"
 	ProtectedCallFieldEnumPanelViceChairUuid                  ProtectedCallFieldEnum = "panel_vice_chair_uuid"
+	ProtectedCallFieldEnumPredecessorCallNames                ProtectedCallFieldEnum = "predecessor_call_names"
+	ProtectedCallFieldEnumPredecessorCalls                    ProtectedCallFieldEnum = "predecessor_calls"
 	ProtectedCallFieldEnumProjectDescriptionTemplate          ProtectedCallFieldEnum = "project_description_template"
 	ProtectedCallFieldEnumProjectNameTemplate                 ProtectedCallFieldEnum = "project_name_template"
 	ProtectedCallFieldEnumProposalFieldConfig                 ProtectedCallFieldEnum = "proposal_field_config"
@@ -24170,6 +24320,8 @@ func (e ProtectedCallFieldEnum) Valid() bool {
 		return true
 	case ProtectedCallFieldEnumComponentRules:
 		return true
+	case ProtectedCallFieldEnumContactEmail:
+		return true
 	case ProtectedCallFieldEnumCreated:
 		return true
 	case ProtectedCallFieldEnumCreatedBy:
@@ -24237,6 +24389,10 @@ func (e ProtectedCallFieldEnum) Valid() bool {
 	case ProtectedCallFieldEnumPanelViceChairName:
 		return true
 	case ProtectedCallFieldEnumPanelViceChairUuid:
+		return true
+	case ProtectedCallFieldEnumPredecessorCallNames:
+		return true
+	case ProtectedCallFieldEnumPredecessorCalls:
 		return true
 	case ProtectedCallFieldEnumProjectDescriptionTemplate:
 		return true
@@ -38036,6 +38192,9 @@ type BulkStepDecision struct {
 	DryRun       bool   `json:"dry_run"`
 	ErrorMessage string `json:"error_message"`
 
+	// EvaluationTrack The evaluation track the proposals take; empty for the default.
+	EvaluationTrack string `json:"evaluation_track"`
+
 	// Modified When the run last recorded a proposal.
 	Modified      *time.Time                `json:"modified"`
 	Outcome       string                    `json:"outcome"`
@@ -38089,6 +38248,9 @@ type BulkStepDecisionSummary struct {
 	// DryRun A preview: nothing is decided, each result tells what would be.
 	DryRun       bool   `json:"dry_run"`
 	ErrorMessage string `json:"error_message"`
+
+	// EvaluationTrack The evaluation track the proposals take; empty for the default.
+	EvaluationTrack string `json:"evaluation_track"`
 
 	// Modified When the run last recorded a proposal.
 	Modified      *time.Time                `json:"modified"`
@@ -38827,6 +38989,28 @@ type CallNotificationOverrideRequest struct {
 	Step    *string `json:"step,omitempty"`
 	Subject string  `json:"subject"`
 	Variant *string `json:"variant,omitempty"`
+}
+
+// CallNotificationSetting defines model for CallNotificationSetting.
+type CallNotificationSetting struct {
+	Audience *string `json:"audience,omitempty"`
+
+	// EnabledByPortal Whether the mail is switched on for the whole portal. One switched off there is not sent, whatever the call says.
+	EnabledByPortal *bool `json:"enabled_by_portal,omitempty"`
+
+	// IsEnabled Whether the call leaves the mail switched on.
+	IsEnabled     bool         `json:"is_enabled"`
+	Label         *string      `json:"label,omitempty"`
+	MailType      MailTypeEnum `json:"mail_type"`
+	Modified      *time.Time   `json:"modified,omitempty"`
+	UpdatedByName *string      `json:"updated_by_name,omitempty"`
+}
+
+// CallNotificationSettingRequest defines model for CallNotificationSettingRequest.
+type CallNotificationSettingRequest struct {
+	// IsEnabled Whether the call leaves the mail switched on.
+	IsEnabled bool         `json:"is_enabled"`
+	MailType  MailTypeEnum `json:"mail_type"`
 }
 
 // CallOfferingComponent defines model for CallOfferingComponent.
@@ -39643,6 +39827,9 @@ type CallWorkflowStep struct {
 	// DurationInDays Duration in days. Used to calculate deadlines.
 	DurationInDays *int `json:"duration_in_days,omitempty"`
 
+	// EvaluationTracks The evaluation tracks this decision step gives proposals: whoever completes it picks one, else the default applies. Later steps run on some of them through their run condition. One step of a call assigns tracks. A track a proposal takes cannot be removed.
+	EvaluationTracks *[]EvaluationTrack `json:"evaluation_tracks,omitempty"`
+
 	// HasDiscussion The step's contributors and completer may open a tracked discussion: an encrypted Matrix room, one per proposal, or for a step run once per round one per round and panel. Its history is exported to the step's record when the step ends. Only while Matrix chat is enabled; never on a blind or an applicant step.
 	HasDiscussion *bool `json:"has_discussion,omitempty"`
 
@@ -39729,6 +39916,9 @@ type CallWorkflowStep struct {
 
 	// RunConditionStepName Name of the step the run condition names, for display; null without a condition.
 	RunConditionStepName *string `json:"run_condition_step_name,omitempty"`
+
+	// StartsFromResubmission Assessment step with one report: on a proposal confirmed to resubmit an earlier one, its form starts from the report this step gave the earlier proposal. A call with such a step asks its applicants which proposal they resubmit.
+	StartsFromResubmission *bool `json:"starts_from_resubmission,omitempty"`
 
 	// StatusLabels What each audience's dashboard calls the step, as entered: per audience, while active, once completed, per outcome and while changes are requested. Left out, the computed label stays.
 	StatusLabels *StepStatusLabels `json:"status_labels,omitempty"`
@@ -39896,6 +40086,9 @@ type CallWorkflowStepRequest struct {
 	// DurationInDays Duration in days. Used to calculate deadlines.
 	DurationInDays *int `json:"duration_in_days,omitempty"`
 
+	// EvaluationTracks The evaluation tracks this decision step gives proposals: whoever completes it picks one, else the default applies. Later steps run on some of them through their run condition. One step of a call assigns tracks. A track a proposal takes cannot be removed.
+	EvaluationTracks *[]EvaluationTrackRequest `json:"evaluation_tracks,omitempty"`
+
 	// HasDiscussion The step's contributors and completer may open a tracked discussion: an encrypted Matrix room, one per proposal, or for a step run once per round one per round and panel. Its history is exported to the step's record when the step ends. Only while Matrix chat is enabled; never on a blind or an applicant step.
 	HasDiscussion *bool `json:"has_discussion,omitempty"`
 
@@ -39974,6 +40167,9 @@ type CallWorkflowStepRequest struct {
 
 	// RunCondition When the step runs: empty to run on every proposal; the key of an earlier step and the outcomes of it, or of its contributions, on which it runs; or the key of an earlier step and "score_spread_above": the points by which the highest and lowest scores its contributions gave must differ for the step to run. A proposal on which it does not hold skips the step. Fixed for a proposal when it is submitted.
 	RunCondition *StepRunConditionRequest `json:"run_condition,omitempty"`
+
+	// StartsFromResubmission Assessment step with one report: on a proposal confirmed to resubmit an earlier one, its form starts from the report this step gave the earlier proposal. A call with such a step asks its applicants which proposal they resubmit.
+	StartsFromResubmission *bool `json:"starts_from_resubmission,omitempty"`
 
 	// StatusLabels What each audience's dashboard calls the step, as entered: per audience, while active, once completed, per outcome and while changes are requested. Left out, the computed label stays.
 	StatusLabels *StepStatusLabelsRequest `json:"status_labels,omitempty"`
@@ -41530,6 +41726,9 @@ type CompleteWorkflowStepRequest struct {
 
 	// DeclinedAwardedResources Award response only, in accepting the award: the awarded items the applicant declines. Each must be on a call offering that applicants may decline (optional_to_accept); every other such item is accepted. A declined item is not provisioned.
 	DeclinedAwardedResources *[]openapi_types.UUID `json:"declined_awarded_resources,omitempty"`
+
+	// EvaluationTrack On a step that assigns evaluation tracks: key of the one the proposal takes. The default track when left out.
+	EvaluationTrack *string `json:"evaluation_track,omitempty"`
 
 	// GateOverrideReason Completes the step without all the contributions it asks for, or without the approvals of its contribution, for this reason; reviews still open are closed. For the call's managers and organizers, and staff. Ignored when nothing is missing.
 	GateOverrideReason *string `json:"gate_override_reason,omitempty"`
@@ -46930,6 +47129,12 @@ type DecidableWorkflowStep struct {
 	AllowedOutcomes []string           `json:"allowed_outcomes"`
 	CallStepUuid    openapi_types.UUID `json:"call_step_uuid"`
 
+	// ContinuesOnNegative Whether the proposal goes on after a negative outcome.
+	ContinuesOnNegative bool `json:"continues_on_negative"`
+
+	// EvaluationTracks The evaluation tracks the step gives proposals.
+	EvaluationTracks []EvaluationTrack `json:"evaluation_tracks"`
+
 	// ProposalUuids The selected proposals standing on the step.
 	ProposalUuids []openapi_types.UUID `json:"proposal_uuids"`
 	StepName      string               `json:"step_name"`
@@ -46948,6 +47153,9 @@ type DecideWorkflowStepsRequest struct {
 
 	// DryRun Check every proposal as the run would, and write nothing: the result tells which would be decided and why the others would be refused.
 	DryRun *bool `json:"dry_run,omitempty"`
+
+	// EvaluationTrack On a step that assigns evaluation tracks: key of the one every proposal takes. The default track when left out.
+	EvaluationTrack *string `json:"evaluation_track,omitempty"`
 
 	// Outcome The outcome every proposal is decided with.
 	Outcome OutcomeEnum `json:"outcome"`
@@ -48147,6 +48355,9 @@ type DryRunActionRequest struct {
 	Scores        *[]int  `json:"scores,omitempty"`
 	Step          *string `json:"step,omitempty"`
 	SubmitChanges *bool   `json:"submit_changes,omitempty"`
+
+	// Track With an outcome of a step that assigns evaluation tracks: key of the one the proposal takes, the default when left out.
+	Track *string `json:"track,omitempty"`
 }
 
 // DryRunAudience defines model for DryRunAudience.
@@ -48229,17 +48440,23 @@ type DryRunNext struct {
 
 // DryRunNextStep defines model for DryRunNextStep.
 type DryRunNextStep struct {
-	CanCancelChanges     bool     `json:"can_cancel_changes"`
-	CanDelegate          bool     `json:"can_delegate"`
-	CanExpire            bool     `json:"can_expire"`
-	CanReject            bool     `json:"can_reject"`
-	CanRelease           bool     `json:"can_release"`
-	CanReopen            []int    `json:"can_reopen"`
-	CanRequestChanges    bool     `json:"can_request_changes"`
+	CanCancelChanges  bool  `json:"can_cancel_changes"`
+	CanDelegate       bool  `json:"can_delegate"`
+	CanExpire         bool  `json:"can_expire"`
+	CanReject         bool  `json:"can_reject"`
+	CanRelease        bool  `json:"can_release"`
+	CanReopen         []int `json:"can_reopen"`
+	CanRequestChanges bool  `json:"can_request_changes"`
+
+	// ContinuesOnNegative Whether the proposal goes on after a negative outcome.
+	ContinuesOnNegative  bool     `json:"continues_on_negative"`
 	ContributionOutcomes []string `json:"contribution_outcomes"`
-	Name                 string   `json:"name"`
-	OpenSlots            []int    `json:"open_slots"`
-	Outcomes             []string `json:"outcomes"`
+
+	// EvaluationTracks The evaluation tracks the step gives proposals.
+	EvaluationTracks []EvaluationTrack `json:"evaluation_tracks"`
+	Name             string            `json:"name"`
+	OpenSlots        []int             `json:"open_slots"`
+	Outcomes         []string          `json:"outcomes"`
 
 	// RoundStep Run once per round: taken with a round_step action.
 	RoundStep bool   `json:"round_step"`
@@ -48460,6 +48677,22 @@ type EarlierInvoicePayment struct {
 	Period       openapi_types.Date  `json:"period"`
 	ResourceName *string             `json:"resource_name"`
 	ResourceUuid *openapi_types.UUID `json:"resource_uuid"`
+}
+
+// EarlierReport defines model for EarlierReport.
+type EarlierReport struct {
+	// Answers The earlier report's answers, files left out; empty when it had none.
+	Answers *[]TechnicalAssessmentAnswer `json:"answers,omitempty"`
+
+	// CompletedOn The day the earlier step was completed.
+	CompletedOn *openapi_types.Date `json:"completed_on,omitempty"`
+
+	// DecisionFeedback The feedback given with the earlier decision.
+	DecisionFeedback *string `json:"decision_feedback,omitempty"`
+
+	// DecisionOutcome How the earlier proposal was decided.
+	DecisionOutcome *string `json:"decision_outcome,omitempty"`
+	StepName        string  `json:"step_name"`
 }
 
 // EffectiveRoute defines model for EffectiveRoute.
@@ -48967,6 +49200,32 @@ type EthertypeEnum string
 
 // EvaluationStartEnum defines model for EvaluationStartEnum.
 type EvaluationStartEnum string
+
+// EvaluationTrack defines model for EvaluationTrack.
+type EvaluationTrack struct {
+	// ForResubmissions The track of a proposal nobody picks one for, once it is confirmed to resubmit an earlier one.
+	ForResubmissions *bool `json:"for_resubmissions,omitempty"`
+
+	// IsDefault The track of a proposal nobody picks one for.
+	IsDefault *bool `json:"is_default,omitempty"`
+
+	// Key Identifier of the track; derived from its name when left out.
+	Key  *string `json:"key,omitempty"`
+	Name string  `json:"name"`
+}
+
+// EvaluationTrackRequest defines model for EvaluationTrackRequest.
+type EvaluationTrackRequest struct {
+	// ForResubmissions The track of a proposal nobody picks one for, once it is confirmed to resubmit an earlier one.
+	ForResubmissions *bool `json:"for_resubmissions,omitempty"`
+
+	// IsDefault The track of a proposal nobody picks one for.
+	IsDefault *bool `json:"is_default,omitempty"`
+
+	// Key Identifier of the track; derived from its name when left out.
+	Key  *string `json:"key,omitempty"`
+	Name string  `json:"name"`
+}
 
 // Event defines model for Event.
 type Event struct {
@@ -53708,6 +53967,9 @@ type Logout struct {
 	// LogoutUrl URL to redirect to after logout
 	LogoutUrl *string `json:"logout_url,omitempty"`
 }
+
+// MailTypeEnum defines model for MailTypeEnum.
+type MailTypeEnum string
 
 // MaintenanceActionResponse defines model for MaintenanceActionResponse.
 type MaintenanceActionResponse struct {
@@ -64951,6 +65213,9 @@ type PatchedCallWorkflowStepRequest struct {
 	// DurationInDays Duration in days. Used to calculate deadlines.
 	DurationInDays *int `json:"duration_in_days,omitempty"`
 
+	// EvaluationTracks The evaluation tracks this decision step gives proposals: whoever completes it picks one, else the default applies. Later steps run on some of them through their run condition. One step of a call assigns tracks. A track a proposal takes cannot be removed.
+	EvaluationTracks *[]EvaluationTrackRequest `json:"evaluation_tracks,omitempty"`
+
 	// HasDiscussion The step's contributors and completer may open a tracked discussion: an encrypted Matrix room, one per proposal, or for a step run once per round one per round and panel. Its history is exported to the step's record when the step ends. Only while Matrix chat is enabled; never on a blind or an applicant step.
 	HasDiscussion *bool `json:"has_discussion,omitempty"`
 
@@ -65023,6 +65288,9 @@ type PatchedCallWorkflowStepRequest struct {
 
 	// RunCondition When the step runs: empty to run on every proposal; the key of an earlier step and the outcomes of it, or of its contributions, on which it runs; or the key of an earlier step and "score_spread_above": the points by which the highest and lowest scores its contributions gave must differ for the step to run. A proposal on which it does not hold skips the step. Fixed for a proposal when it is submitted.
 	RunCondition *StepRunConditionRequest `json:"run_condition,omitempty"`
+
+	// StartsFromResubmission Assessment step with one report: on a proposal confirmed to resubmit an earlier one, its form starts from the report this step gave the earlier proposal. A call with such a step asks its applicants which proposal they resubmit.
+	StartsFromResubmission *bool `json:"starts_from_resubmission,omitempty"`
 
 	// StatusLabels What each audience's dashboard calls the step, as entered: per audience, while active, once completed, per outcome and while changes are requested. Left out, the computed label stays.
 	StatusLabels *StepStatusLabelsRequest `json:"status_labels,omitempty"`
@@ -67000,8 +67268,11 @@ type PatchedProtectedCallRequest struct {
 
 	// ComplianceChecklist Compliance checklist that proposals must complete before submission
 	ComplianceChecklist *openapi_types.UUID `json:"compliance_checklist,omitempty"`
-	CreatedBy           *string             `json:"created_by,omitempty"`
-	Description         *string             `json:"description,omitempty"`
+
+	// ContactEmail The mailbox of the office running the call, copied (Cc) on the mail about the conditions of an award. Empty copies nobody.
+	ContactEmail *openapi_types.Email `json:"contact_email,omitempty"`
+	CreatedBy    *string              `json:"created_by,omitempty"`
+	Description  *string              `json:"description,omitempty"`
 
 	// EvaluationStart When a submitted proposal's evaluation starts: on submission, or for all proposals of a round together at its cut-off. Cannot be changed while the call has proposals submitted or in review.
 	EvaluationStart *EvaluationStartEnum `json:"evaluation_start,omitempty"`
@@ -67034,6 +67305,9 @@ type PatchedProtectedCallRequest struct {
 	// PanelReads Which proposals a panel member reads as the panel: every submitted proposal of the rounds they sit for, or only those routed to a panel they sit on. The panel chair and vice-chair seats read every proposal of their round either way.
 	PanelReads     *PanelReadsEnum     `json:"panel_reads,omitempty"`
 	PanelViceChair *openapi_types.UUID `json:"panel_vice_chair,omitempty"`
+
+	// PredecessorCalls Earlier calls whose proposals can be resubmitted to this one, besides its own. Of the calls the caller may configure. Shown to those managing the call; empty for everyone else.
+	PredecessorCalls *[]openapi_types.UUID `json:"predecessor_calls,omitempty"`
 
 	// ProjectDescriptionTemplate Description given to the project an accepted proposal creates. Placeholders: {proposal_name}, {proposal_slug}, {call_prefix}, {call_slug}, {call_name}, {round_start}, {round_slug}, {org_slug}, {year}, {proposal_summary}, {proposal_description}. Empty means no description. The project description is not as private as the proposal: project members, organization owners and the service providers of the project's resources see it, and it is shared with external portals the project is connected to. {proposal_description} copies the full proposal text there; use {proposal_summary} unless that is intended.
 	ProjectDescriptionTemplate *string `json:"project_description_template,omitempty"`
@@ -67137,8 +67411,11 @@ type PatchedProtectedCallRequestForm struct {
 
 	// ComplianceChecklist Compliance checklist that proposals must complete before submission
 	ComplianceChecklist *openapi_types.UUID `json:"compliance_checklist,omitempty"`
-	CreatedBy           *string             `json:"created_by,omitempty"`
-	Description         *string             `json:"description,omitempty"`
+
+	// ContactEmail The mailbox of the office running the call, copied (Cc) on the mail about the conditions of an award. Empty copies nobody.
+	ContactEmail *openapi_types.Email `json:"contact_email,omitempty"`
+	CreatedBy    *string              `json:"created_by,omitempty"`
+	Description  *string              `json:"description,omitempty"`
 
 	// EvaluationStart When a submitted proposal's evaluation starts: on submission, or for all proposals of a round together at its cut-off. Cannot be changed while the call has proposals submitted or in review.
 	EvaluationStart *EvaluationStartEnum `json:"evaluation_start,omitempty"`
@@ -67171,6 +67448,9 @@ type PatchedProtectedCallRequestForm struct {
 	// PanelReads Which proposals a panel member reads as the panel: every submitted proposal of the rounds they sit for, or only those routed to a panel they sit on. The panel chair and vice-chair seats read every proposal of their round either way.
 	PanelReads     *PanelReadsEnum     `json:"panel_reads,omitempty"`
 	PanelViceChair *openapi_types.UUID `json:"panel_vice_chair,omitempty"`
+
+	// PredecessorCalls Earlier calls whose proposals can be resubmitted to this one, besides its own. Of the calls the caller may configure. Shown to those managing the call; empty for everyone else.
+	PredecessorCalls *[]openapi_types.UUID `json:"predecessor_calls,omitempty"`
 
 	// ProjectDescriptionTemplate Description given to the project an accepted proposal creates. Placeholders: {proposal_name}, {proposal_slug}, {call_prefix}, {call_slug}, {call_name}, {round_start}, {round_slug}, {org_slug}, {year}, {proposal_summary}, {proposal_description}. Empty means no description. The project description is not as private as the proposal: project members, organization owners and the service providers of the project's resources see it, and it is shared with external portals the project is connected to. {proposal_description} copies the full proposal text there; use {proposal_summary} unless that is intended.
 	ProjectDescriptionTemplate *string `json:"project_description_template,omitempty"`
@@ -67274,8 +67554,11 @@ type PatchedProtectedCallRequestMultipart struct {
 
 	// ComplianceChecklist Compliance checklist that proposals must complete before submission
 	ComplianceChecklist *openapi_types.UUID `json:"compliance_checklist,omitempty"`
-	CreatedBy           *string             `json:"created_by,omitempty"`
-	Description         *string             `json:"description,omitempty"`
+
+	// ContactEmail The mailbox of the office running the call, copied (Cc) on the mail about the conditions of an award. Empty copies nobody.
+	ContactEmail *openapi_types.Email `json:"contact_email,omitempty"`
+	CreatedBy    *string              `json:"created_by,omitempty"`
+	Description  *string              `json:"description,omitempty"`
 
 	// EvaluationStart When a submitted proposal's evaluation starts: on submission, or for all proposals of a round together at its cut-off. Cannot be changed while the call has proposals submitted or in review.
 	EvaluationStart *EvaluationStartEnum `json:"evaluation_start,omitempty"`
@@ -67308,6 +67591,9 @@ type PatchedProtectedCallRequestMultipart struct {
 	// PanelReads Which proposals a panel member reads as the panel: every submitted proposal of the rounds they sit for, or only those routed to a panel they sit on. The panel chair and vice-chair seats read every proposal of their round either way.
 	PanelReads     *PanelReadsEnum     `json:"panel_reads,omitempty"`
 	PanelViceChair *openapi_types.UUID `json:"panel_vice_chair,omitempty"`
+
+	// PredecessorCalls Earlier calls whose proposals can be resubmitted to this one, besides its own. Of the calls the caller may configure. Shown to those managing the call; empty for everyone else.
+	PredecessorCalls *[]openapi_types.UUID `json:"predecessor_calls,omitempty"`
 
 	// ProjectDescriptionTemplate Description given to the project an accepted proposal creates. Placeholders: {proposal_name}, {proposal_slug}, {call_prefix}, {call_slug}, {call_name}, {round_start}, {round_slug}, {org_slug}, {year}, {proposal_summary}, {proposal_description}. Empty means no description. The project description is not as private as the proposal: project members, organization owners and the service providers of the project's resources see it, and it is shared with external portals the project is connected to. {proposal_description} copies the full proposal text there; use {proposal_summary} unless that is intended.
 	ProjectDescriptionTemplate *string `json:"project_description_template,omitempty"`
@@ -67739,8 +68025,11 @@ type PatchedRequestTypeAdminRequest struct {
 
 // PatchedRequestedOfferingRequest defines model for PatchedRequestedOfferingRequest.
 type PatchedRequestedOfferingRequest struct {
-	Attributes  *map[string]interface{} `json:"attributes,omitempty"`
-	Description *string                 `json:"description,omitempty"`
+	Attributes *map[string]interface{} `json:"attributes,omitempty"`
+
+	// ContactEmail Where the provider is reached about awards on this offering, such as the conditions it accepted a proposal under. The offering's managers when empty.
+	ContactEmail *openapi_types.Email `json:"contact_email,omitempty"`
+	Description  *string              `json:"description,omitempty"`
 
 	// OptionalToAccept Whether an applicant may decline what is awarded on this offering while accepting the rest of the award, in the award response. A declined item is not provisioned.
 	OptionalToAccept *bool   `json:"optional_to_accept,omitempty"`
@@ -70553,6 +70842,12 @@ type Proposal struct {
 	DecisionHeld  *bool               `json:"decision_held,omitempty"`
 	Description   *string             `json:"description,omitempty"`
 
+	// EvaluationTrack Key of the evaluation track the proposal takes; null before it has one, and for whoever may not know it, the applicant team always.
+	EvaluationTrack *string `json:"evaluation_track,omitempty"`
+
+	// EvaluationTrackName The name of the evaluation track, as evaluation_track is shown.
+	EvaluationTrackName *string `json:"evaluation_track_name,omitempty"`
+
 	// ExtensionRequestableUntil The last day an extension can be requested; null when the call takes no extension requests or the project has no end date.
 	ExtensionRequestableUntil *openapi_types.Date `json:"extension_requestable_until,omitempty"`
 
@@ -70591,8 +70886,17 @@ type Proposal struct {
 	ReadsOwnOfferingsOnly *bool `json:"reads_own_offerings_only,omitempty"`
 
 	// RequestedDurationMonths The project length the applicant chose from the call's allowed_duration_months. Written through update_project_details.
-	RequestedDurationMonths *int         `json:"requested_duration_months,omitempty"`
-	Round                   *NestedRound `json:"round,omitempty"`
+	RequestedDurationMonths *int `json:"requested_duration_months,omitempty"`
+
+	// ResubmissionConfirmedAt When the call's managers confirmed the resubmission; null before, and for whoever does not read resubmission_of.
+	ResubmissionConfirmedAt *time.Time `json:"resubmission_confirmed_at,omitempty"`
+
+	// ResubmissionOf The earlier proposal the applicant says this one resubmits. For the applicant team and those managing the call; null for its evaluators.
+	ResubmissionOf *ResubmittedProposal `json:"resubmission_of,omitempty"`
+
+	// ResubmissionReviewable Whether the caller may confirm or clear the resubmission now. False in a list.
+	ResubmissionReviewable *bool        `json:"resubmission_reviewable,omitempty"`
+	Round                  *NestedRound `json:"round,omitempty"`
 
 	// ScienceFields The research fields the proposal names, each a science sub-domain with a share, in the applicant's order.
 	ScienceFields *[]ProposalScienceField `json:"science_fields,omitempty"`
@@ -71052,6 +71356,15 @@ type ProposalReviewRequest struct {
 	SummaryScore *float64 `json:"summary_score,omitempty"`
 }
 
+// ProposalReviewResubmissionRequest defines model for ProposalReviewResubmissionRequest.
+type ProposalReviewResubmissionRequest struct {
+	// Confirmed True to confirm the link, false to clear it.
+	Confirmed bool `json:"confirmed"`
+
+	// Reason Recorded on the proposal's log.
+	Reason *string `json:"reason,omitempty"`
+}
+
 // ProposalReviewStateEnum defines model for ProposalReviewStateEnum.
 type ProposalReviewStateEnum string
 
@@ -71319,10 +71632,25 @@ type ProposalScienceFieldRequest struct {
 	SubDomain openapi_types.UUID `json:"sub_domain"`
 }
 
+// ProposalSetEvaluationTrackRequest defines model for ProposalSetEvaluationTrackRequest.
+type ProposalSetEvaluationTrackRequest struct {
+	// Reason Why the track changes; recorded on the proposal's log.
+	Reason string `json:"reason"`
+
+	// Track Key of the evaluation track the proposal takes from now on.
+	Track string `json:"track"`
+}
+
 // ProposalSetPanelRequest defines model for ProposalSetPanelRequest.
 type ProposalSetPanelRequest struct {
 	// Panel The panel of the proposal's call that evaluates it from now on; null takes it off any panel.
 	Panel *openapi_types.UUID `json:"panel"`
+}
+
+// ProposalSetResubmissionRequest defines model for ProposalSetResubmissionRequest.
+type ProposalSetResubmissionRequest struct {
+	// ResubmissionOf The earlier proposal, one of resubmission_candidates; null when the proposal resubmits none.
+	ResubmissionOf *openapi_types.UUID `json:"resubmission_of"`
 }
 
 // ProposalStates defines model for ProposalStates.
@@ -71419,6 +71747,12 @@ type ProposalWorkflowStepInstance struct {
 	Discussion     *StepDiscussionViewer `json:"discussion,omitempty"`
 	DurationInDays *int                  `json:"duration_in_days,omitempty"`
 
+	// EvaluationTrackChangeable On the completed step that assigned the proposal's evaluation track: whether the caller may still change it.
+	EvaluationTrackChangeable *bool `json:"evaluation_track_changeable,omitempty"`
+
+	// EvaluationTracks The evaluation tracks the step gives proposals, for whoever may complete it or oversees the call; empty for everyone else, and on a step that assigns none.
+	EvaluationTracks *[]EvaluationTrack `json:"evaluation_tracks,omitempty"`
+
 	// GateOverrideDetail What was missing when they did; null on the same terms.
 	GateOverrideDetail *string `json:"gate_override_detail,omitempty"`
 
@@ -71483,8 +71817,11 @@ type ProposalWorkflowStepInstance struct {
 	Stage *int `json:"stage,omitempty"`
 
 	// StartedAt When this step became active.
-	StartedAt *time.Time                              `json:"started_at,omitempty"`
-	Status    *ProposalWorkflowStepInstanceStatusEnum `json:"status,omitempty"`
+	StartedAt *time.Time `json:"started_at,omitempty"`
+
+	// StartsFromResubmission Whether the step's report starts from the one on the earlier proposal (earlier_reports): the call sets it so, and the proposal is confirmed to resubmit one. False for whoever does not read the step's inputs.
+	StartsFromResubmission *bool                                   `json:"starts_from_resubmission,omitempty"`
+	Status                 *ProposalWorkflowStepInstanceStatusEnum `json:"status,omitempty"`
 
 	// StatusLabel What the call configured the caller's dashboard to call the step in its state: the applicant team's labels on a step visible to them and on the allocation decision, else the evaluators'. Null to fall back to the computed label.
 	StatusLabel *string `json:"status_label,omitempty"`
@@ -71495,8 +71832,11 @@ type ProposalWorkflowStepInstance struct {
 	StepName        *string `json:"step_name,omitempty"`
 
 	// StepScore What the assessment step's submitted work scored the proposal, out of what, and whether it is below the step's passing line. On a call that sums its criteria, and on a step with a passing line; null otherwise, while nothing is scored, and for readers outside the call team, the step's own evaluators included.
-	StepScore *StepScore          `json:"step_score,omitempty"`
-	Uuid      *openapi_types.UUID `json:"uuid,omitempty"`
+	StepScore *StepScore `json:"step_score,omitempty"`
+
+	// SuggestedEvaluationTrack The one of evaluation_tracks the proposal takes when nobody picks one: the track it has, the one for resubmissions when it is confirmed to resubmit a proposal with a report to start from, else the default. Null once the step has ended, and where evaluation_tracks is empty.
+	SuggestedEvaluationTrack *string             `json:"suggested_evaluation_track,omitempty"`
+	Uuid                     *openapi_types.UUID `json:"uuid,omitempty"`
 
 	// WaitingFor Why the active step cannot move on without someone being added or a call manager acting in another's place, with the way forward; null when its own people can move it, and for readers outside the call team.
 	WaitingFor *string `json:"waiting_for,omitempty"`
@@ -71573,13 +71913,16 @@ type ProtectedCall struct {
 
 	// ComponentRules What a proposal may request of each component of the call's accepted offerings, in the component's unit and per its limit period.
 	ComponentRules *[]CallOfferingComponentBounds `json:"component_rules,omitempty"`
-	Created        *time.Time                     `json:"created,omitempty"`
-	CreatedBy      *string                        `json:"created_by,omitempty"`
-	CustomerName   *string                        `json:"customer_name,omitempty"`
-	CustomerUuid   *openapi_types.UUID            `json:"customer_uuid,omitempty"`
-	Description    *string                        `json:"description,omitempty"`
-	Documents      *[]CallDocument                `json:"documents,omitempty"`
-	EndDate        *time.Time                     `json:"end_date,omitempty"`
+
+	// ContactEmail The mailbox of the office running the call, copied (Cc) on the mail about the conditions of an award. Empty copies nobody.
+	ContactEmail *openapi_types.Email `json:"contact_email,omitempty"`
+	Created      *time.Time           `json:"created,omitempty"`
+	CreatedBy    *string              `json:"created_by,omitempty"`
+	CustomerName *string              `json:"customer_name,omitempty"`
+	CustomerUuid *openapi_types.UUID  `json:"customer_uuid,omitempty"`
+	Description  *string              `json:"description,omitempty"`
+	Documents    *[]CallDocument      `json:"documents,omitempty"`
+	EndDate      *time.Time           `json:"end_date,omitempty"`
 
 	// EvaluationStart When a submitted proposal's evaluation starts: on submission, or for all proposals of a round together at its cut-off. Cannot be changed while the call has proposals submitted or in review.
 	EvaluationStart *EvaluationStartEnum `json:"evaluation_start,omitempty"`
@@ -71633,6 +71976,12 @@ type ProtectedCall struct {
 	PanelViceChair     *openapi_types.UUID `json:"panel_vice_chair,omitempty"`
 	PanelViceChairName *string             `json:"panel_vice_chair_name,omitempty"`
 	PanelViceChairUuid *openapi_types.UUID `json:"panel_vice_chair_uuid,omitempty"`
+
+	// PredecessorCallNames The names of predecessor_calls, in the same order.
+	PredecessorCallNames *[]string `json:"predecessor_call_names,omitempty"`
+
+	// PredecessorCalls Earlier calls whose proposals can be resubmitted to this one, besides its own. Of the calls the caller may configure. Shown to those managing the call; empty for everyone else.
+	PredecessorCalls *[]openapi_types.UUID `json:"predecessor_calls,omitempty"`
 
 	// ProjectDescriptionTemplate Description given to the project an accepted proposal creates. Placeholders: {proposal_name}, {proposal_slug}, {call_prefix}, {call_slug}, {call_name}, {round_start}, {round_slug}, {org_slug}, {year}, {proposal_summary}, {proposal_description}. Empty means no description. The project description is not as private as the proposal: project members, organization owners and the service providers of the project's resources see it, and it is shared with external portals the project is connected to. {proposal_description} copies the full proposal text there; use {proposal_summary} unless that is intended.
 	ProjectDescriptionTemplate *string `json:"project_description_template,omitempty"`
@@ -71759,8 +72108,11 @@ type ProtectedCallRequest struct {
 
 	// ComplianceChecklist Compliance checklist that proposals must complete before submission
 	ComplianceChecklist *openapi_types.UUID `json:"compliance_checklist,omitempty"`
-	CreatedBy           *string             `json:"created_by,omitempty"`
-	Description         *string             `json:"description,omitempty"`
+
+	// ContactEmail The mailbox of the office running the call, copied (Cc) on the mail about the conditions of an award. Empty copies nobody.
+	ContactEmail *openapi_types.Email `json:"contact_email,omitempty"`
+	CreatedBy    *string              `json:"created_by,omitempty"`
+	Description  *string              `json:"description,omitempty"`
 
 	// EvaluationStart When a submitted proposal's evaluation starts: on submission, or for all proposals of a round together at its cut-off. Cannot be changed while the call has proposals submitted or in review.
 	EvaluationStart *EvaluationStartEnum `json:"evaluation_start,omitempty"`
@@ -71794,6 +72146,9 @@ type ProtectedCallRequest struct {
 	// PanelReads Which proposals a panel member reads as the panel: every submitted proposal of the rounds they sit for, or only those routed to a panel they sit on. The panel chair and vice-chair seats read every proposal of their round either way.
 	PanelReads     *PanelReadsEnum     `json:"panel_reads,omitempty"`
 	PanelViceChair *openapi_types.UUID `json:"panel_vice_chair,omitempty"`
+
+	// PredecessorCalls Earlier calls whose proposals can be resubmitted to this one, besides its own. Of the calls the caller may configure. Shown to those managing the call; empty for everyone else.
+	PredecessorCalls *[]openapi_types.UUID `json:"predecessor_calls,omitempty"`
 
 	// ProjectDescriptionTemplate Description given to the project an accepted proposal creates. Placeholders: {proposal_name}, {proposal_slug}, {call_prefix}, {call_slug}, {call_name}, {round_start}, {round_slug}, {org_slug}, {year}, {proposal_summary}, {proposal_description}. Empty means no description. The project description is not as private as the proposal: project members, organization owners and the service providers of the project's resources see it, and it is shared with external portals the project is connected to. {proposal_description} copies the full proposal text there; use {proposal_summary} unless that is intended.
 	ProjectDescriptionTemplate *string `json:"project_description_template,omitempty"`
@@ -71897,8 +72252,11 @@ type ProtectedCallRequestForm struct {
 
 	// ComplianceChecklist Compliance checklist that proposals must complete before submission
 	ComplianceChecklist *openapi_types.UUID `json:"compliance_checklist,omitempty"`
-	CreatedBy           *string             `json:"created_by,omitempty"`
-	Description         *string             `json:"description,omitempty"`
+
+	// ContactEmail The mailbox of the office running the call, copied (Cc) on the mail about the conditions of an award. Empty copies nobody.
+	ContactEmail *openapi_types.Email `json:"contact_email,omitempty"`
+	CreatedBy    *string              `json:"created_by,omitempty"`
+	Description  *string              `json:"description,omitempty"`
 
 	// EvaluationStart When a submitted proposal's evaluation starts: on submission, or for all proposals of a round together at its cut-off. Cannot be changed while the call has proposals submitted or in review.
 	EvaluationStart *EvaluationStartEnum `json:"evaluation_start,omitempty"`
@@ -71932,6 +72290,9 @@ type ProtectedCallRequestForm struct {
 	// PanelReads Which proposals a panel member reads as the panel: every submitted proposal of the rounds they sit for, or only those routed to a panel they sit on. The panel chair and vice-chair seats read every proposal of their round either way.
 	PanelReads     *PanelReadsEnum     `json:"panel_reads,omitempty"`
 	PanelViceChair *openapi_types.UUID `json:"panel_vice_chair,omitempty"`
+
+	// PredecessorCalls Earlier calls whose proposals can be resubmitted to this one, besides its own. Of the calls the caller may configure. Shown to those managing the call; empty for everyone else.
+	PredecessorCalls *[]openapi_types.UUID `json:"predecessor_calls,omitempty"`
 
 	// ProjectDescriptionTemplate Description given to the project an accepted proposal creates. Placeholders: {proposal_name}, {proposal_slug}, {call_prefix}, {call_slug}, {call_name}, {round_start}, {round_slug}, {org_slug}, {year}, {proposal_summary}, {proposal_description}. Empty means no description. The project description is not as private as the proposal: project members, organization owners and the service providers of the project's resources see it, and it is shared with external portals the project is connected to. {proposal_description} copies the full proposal text there; use {proposal_summary} unless that is intended.
 	ProjectDescriptionTemplate *string `json:"project_description_template,omitempty"`
@@ -72035,8 +72396,11 @@ type ProtectedCallRequestMultipart struct {
 
 	// ComplianceChecklist Compliance checklist that proposals must complete before submission
 	ComplianceChecklist *openapi_types.UUID `json:"compliance_checklist,omitempty"`
-	CreatedBy           *string             `json:"created_by,omitempty"`
-	Description         *string             `json:"description,omitempty"`
+
+	// ContactEmail The mailbox of the office running the call, copied (Cc) on the mail about the conditions of an award. Empty copies nobody.
+	ContactEmail *openapi_types.Email `json:"contact_email,omitempty"`
+	CreatedBy    *string              `json:"created_by,omitempty"`
+	Description  *string              `json:"description,omitempty"`
 
 	// EvaluationStart When a submitted proposal's evaluation starts: on submission, or for all proposals of a round together at its cut-off. Cannot be changed while the call has proposals submitted or in review.
 	EvaluationStart *EvaluationStartEnum `json:"evaluation_start,omitempty"`
@@ -72070,6 +72434,9 @@ type ProtectedCallRequestMultipart struct {
 	// PanelReads Which proposals a panel member reads as the panel: every submitted proposal of the rounds they sit for, or only those routed to a panel they sit on. The panel chair and vice-chair seats read every proposal of their round either way.
 	PanelReads     *PanelReadsEnum     `json:"panel_reads,omitempty"`
 	PanelViceChair *openapi_types.UUID `json:"panel_vice_chair,omitempty"`
+
+	// PredecessorCalls Earlier calls whose proposals can be resubmitted to this one, besides its own. Of the calls the caller may configure. Shown to those managing the call; empty for everyone else.
+	PredecessorCalls *[]openapi_types.UUID `json:"predecessor_calls,omitempty"`
 
 	// ProjectDescriptionTemplate Description given to the project an accepted proposal creates. Placeholders: {proposal_name}, {proposal_slug}, {call_prefix}, {call_slug}, {call_name}, {round_start}, {round_slug}, {org_slug}, {year}, {proposal_summary}, {proposal_description}. Empty means no description. The project description is not as private as the proposal: project members, organization owners and the service providers of the project's resources see it, and it is shared with external portals the project is connected to. {proposal_description} copies the full proposal text there; use {proposal_summary} unless that is intended.
 	ProjectDescriptionTemplate *string `json:"project_description_template,omitempty"`
@@ -72733,9 +73100,12 @@ type ProviderRequestedOffering struct {
 	// ComponentRules What a proposal may request of each component: what the provider commits to by accepting.
 	ComponentRules *[]CallOfferingComponentBounds `json:"component_rules,omitempty"`
 	Components     *[]OfferingComponent           `json:"components,omitempty"`
-	Created        *time.Time                     `json:"created,omitempty"`
-	CreatedByEmail *openapi_types.Email           `json:"created_by_email,omitempty"`
-	CreatedByName  *string                        `json:"created_by_name,omitempty"`
+
+	// ContactEmail Where the provider is reached about awards on this offering, such as the conditions it accepted a proposal under. The offering's managers when empty.
+	ContactEmail   *openapi_types.Email `json:"contact_email,omitempty"`
+	Created        *time.Time           `json:"created,omitempty"`
+	CreatedByEmail *openapi_types.Email `json:"created_by_email,omitempty"`
+	CreatedByName  *string              `json:"created_by_name,omitempty"`
 
 	// CurrentRound The call's round that matters now: the open one, else the next to open, else the one that ended last.
 	CurrentRound        *NestedRound        `json:"current_round,omitempty"`
@@ -74235,7 +74605,7 @@ type QuestionWithAnswer struct {
 	MinValue *string `json:"min_value,omitempty"`
 	Order    *int    `json:"order,omitempty"`
 
-	// Prefill The answer an earlier step gave, to start this question from. Null unless the question is set to be pre-filled, has no answer yet and the requesting user fills in the form.
+	// Prefill The answer an earlier step gave, to start this question from. Null unless an earlier answer is set to start the question, it has no answer yet and the requesting user fills in the form.
 	Prefill         *QuestionPrefill `json:"prefill,omitempty"`
 	QuestionOptions *[]interface{}   `json:"question_options,omitempty"`
 
@@ -74361,7 +74731,7 @@ type QuestionWithAnswerReviewer struct {
 	Operator *QuestionWithAnswerReviewer_Operator `json:"operator,omitempty"`
 	Order    *int                                 `json:"order,omitempty"`
 
-	// Prefill The answer an earlier step gave, to start this question from. Null unless the question is set to be pre-filled, has no answer yet and the requesting user fills in the form.
+	// Prefill The answer an earlier step gave, to start this question from. Null unless an earlier answer is set to start the question, it has no answer yet and the requesting user fills in the form.
 	Prefill         *QuestionPrefill `json:"prefill,omitempty"`
 	QuestionOptions *[]interface{}   `json:"question_options,omitempty"`
 
@@ -76313,14 +76683,17 @@ type RequestedOffering struct {
 	// ComponentRules What a proposal may request of each component of the offering.
 	ComponentRules *[]CallOfferingComponent `json:"component_rules,omitempty"`
 	Components     *[]OfferingComponent     `json:"components,omitempty"`
-	Created        *time.Time               `json:"created,omitempty"`
-	CreatedBy      *string                  `json:"created_by,omitempty"`
-	CreatedByName  *string                  `json:"created_by_name,omitempty"`
-	Description    *string                  `json:"description,omitempty"`
-	Offering       string                   `json:"offering"`
-	OfferingName   *string                  `json:"offering_name,omitempty"`
-	OfferingType   *string                  `json:"offering_type,omitempty"`
-	OfferingUuid   *openapi_types.UUID      `json:"offering_uuid,omitempty"`
+
+	// ContactEmail Where the provider is reached about awards on this offering, such as the conditions it accepted a proposal under. The offering's managers when empty.
+	ContactEmail  *openapi_types.Email `json:"contact_email,omitempty"`
+	Created       *time.Time           `json:"created,omitempty"`
+	CreatedBy     *string              `json:"created_by,omitempty"`
+	CreatedByName *string              `json:"created_by_name,omitempty"`
+	Description   *string              `json:"description,omitempty"`
+	Offering      string               `json:"offering"`
+	OfferingName  *string              `json:"offering_name,omitempty"`
+	OfferingType  *string              `json:"offering_type,omitempty"`
+	OfferingUuid  *openapi_types.UUID  `json:"offering_uuid,omitempty"`
 
 	// OptionalToAccept Whether an applicant may decline what is awarded on this offering while accepting the rest of the award, in the award response. A declined item is not provisioned.
 	OptionalToAccept *bool            `json:"optional_to_accept,omitempty"`
@@ -76349,6 +76722,12 @@ type RequestedOffering struct {
 	Uuid        *openapi_types.UUID      `json:"uuid,omitempty"`
 }
 
+// RequestedOfferingContactEmailRequest defines model for RequestedOfferingContactEmailRequest.
+type RequestedOfferingContactEmailRequest struct {
+	// ContactEmail Where the provider is reached about awards on this offering, such as the conditions it accepted a proposal under. The offering's managers when empty.
+	ContactEmail openapi_types.Email `json:"contact_email"`
+}
+
 // RequestedOfferingOptionalToAcceptRequest defines model for RequestedOfferingOptionalToAcceptRequest.
 type RequestedOfferingOptionalToAcceptRequest struct {
 	// OptionalToAccept Whether an applicant may decline what is awarded on this offering while accepting the rest of the award, in the award response. A declined item is not provisioned.
@@ -76357,9 +76736,12 @@ type RequestedOfferingOptionalToAcceptRequest struct {
 
 // RequestedOfferingRequest defines model for RequestedOfferingRequest.
 type RequestedOfferingRequest struct {
-	Attributes  *map[string]interface{} `json:"attributes,omitempty"`
-	Description *string                 `json:"description,omitempty"`
-	Offering    string                  `json:"offering"`
+	Attributes *map[string]interface{} `json:"attributes,omitempty"`
+
+	// ContactEmail Where the provider is reached about awards on this offering, such as the conditions it accepted a proposal under. The offering's managers when empty.
+	ContactEmail *openapi_types.Email `json:"contact_email,omitempty"`
+	Description  *string              `json:"description,omitempty"`
+	Offering     string               `json:"offering"`
 
 	// OptionalToAccept Whether an applicant may decline what is awarded on this offering while accepting the rest of the award, in the award response. A declined item is not provisioned.
 	OptionalToAccept *bool   `json:"optional_to_accept,omitempty"`
@@ -77291,8 +77673,10 @@ type ResourceProvisioningStats struct {
 
 // ResourceReallocateLimitsRequest defines model for ResourceReallocateLimitsRequest.
 type ResourceReallocateLimitsRequest struct {
-	Limits  map[string]float64                `json:"limits"`
-	Targets []ResourceReallocateTargetRequest `json:"targets"`
+	// AcceptingTermsOfService Records the caller's consent to the offering's active Terms of Service. Send true only when the user has seen and accepted them, never as a default of a client or integration: the action does not need it.
+	AcceptingTermsOfService *bool                             `json:"accepting_terms_of_service,omitempty"`
+	Limits                  map[string]float64                `json:"limits"`
+	Targets                 []ResourceReallocateTargetRequest `json:"targets"`
 }
 
 // ResourceReallocateLimitsResponse defines model for ResourceReallocateLimitsResponse.
@@ -77406,6 +77790,9 @@ type ResourceReleaseTargets struct {
 
 // ResourceRenewRequest defines model for ResourceRenewRequest.
 type ResourceRenewRequest struct {
+	// AcceptingTermsOfService Records the caller's consent to the offering's active Terms of Service. Send true only when the user has seen and accepted them, never as a default of a client or integration: the action does not need it.
+	AcceptingTermsOfService *bool `json:"accepting_terms_of_service,omitempty"`
+
 	// Attachment Optional PDF attachment for the renewal request.
 	Attachment *openapi_types.File `json:"attachment,omitempty"`
 
@@ -77421,6 +77808,9 @@ type ResourceRenewRequest struct {
 
 // ResourceRenewRequestForm defines model for ResourceRenewRequestForm.
 type ResourceRenewRequestForm struct {
+	// AcceptingTermsOfService Records the caller's consent to the offering's active Terms of Service. Send true only when the user has seen and accepted them, never as a default of a client or integration: the action does not need it.
+	AcceptingTermsOfService *bool `json:"accepting_terms_of_service,omitempty"`
+
 	// Attachment Optional PDF attachment for the renewal request.
 	Attachment *openapi_types.File `json:"attachment,omitempty"`
 
@@ -77436,6 +77826,9 @@ type ResourceRenewRequestForm struct {
 
 // ResourceRenewRequestMultipart defines model for ResourceRenewRequestMultipart.
 type ResourceRenewRequestMultipart struct {
+	// AcceptingTermsOfService Records the caller's consent to the offering's active Terms of Service. Send true only when the user has seen and accepted them, never as a default of a client or integration: the action does not need it.
+	AcceptingTermsOfService *bool `json:"accepting_terms_of_service,omitempty"`
+
 	// Attachment Optional PDF attachment for the renewal request.
 	Attachment *openapi_types.File `json:"attachment,omitempty"`
 
@@ -77454,19 +77847,10 @@ type ResourceReportRequest struct {
 	Report []ReportSectionRequest `json:"report"`
 }
 
-// ResourceRequest defines model for ResourceRequest.
-type ResourceRequest struct {
-	Downscaled *bool `json:"downscaled,omitempty"`
-
-	// EndDate The resource is scheduled for termination on this date, so the day before is the last full day of use.
-	EndDate  *openapi_types.Date `json:"end_date,omitempty"`
-	Name     string              `json:"name"`
-	Offering string              `json:"offering"`
-	Paused   *bool               `json:"paused,omitempty"`
-	Plan     *string             `json:"plan,omitempty"`
-
-	// Slug URL-friendly identifier. Only editable by staff users.
-	Slug *string `json:"slug,omitempty"`
+// ResourceRestoreRequest defines model for ResourceRestoreRequest.
+type ResourceRestoreRequest struct {
+	// AcceptingTermsOfService Records the caller's consent to the offering's active Terms of Service. Send true only when the user has seen and accepted them, never as a default of a client or integration: the action does not need it.
+	AcceptingTermsOfService *bool `json:"accepting_terms_of_service,omitempty"`
 }
 
 // ResourceRestrictMemberAccessRequest defines model for ResourceRestrictMemberAccessRequest.
@@ -77504,11 +77888,16 @@ type ResourceSuggestNameRequest struct {
 
 // ResourceSwitchPlanRequest defines model for ResourceSwitchPlanRequest.
 type ResourceSwitchPlanRequest struct {
-	Plan string `json:"plan"`
+	// AcceptingTermsOfService Records the caller's consent to the offering's active Terms of Service. Send true only when the user has seen and accepted them, never as a default of a client or integration: the action does not need it.
+	AcceptingTermsOfService *bool  `json:"accepting_terms_of_service,omitempty"`
+	Plan                    string `json:"plan"`
 }
 
 // ResourceSwitchReleaseRequest defines model for ResourceSwitchReleaseRequest.
 type ResourceSwitchReleaseRequest struct {
+	// AcceptingTermsOfService Records the caller's consent to the offering's active Terms of Service. Send true only when the user has seen and accepted them, never as a default of a client or integration: the action does not need it.
+	AcceptingTermsOfService *bool `json:"accepting_terms_of_service,omitempty"`
+
 	// ReleaseVersion Version of the release to move the resource to.
 	ReleaseVersion string  `json:"release_version"`
 	RequestComment *string `json:"request_comment,omitempty"`
@@ -77563,6 +77952,9 @@ type ResourceTemplateSelectionModeEnum string
 
 // ResourceTerminateRequest defines model for ResourceTerminateRequest.
 type ResourceTerminateRequest struct {
+	// AcceptingTermsOfService Records the caller's consent to the offering's active Terms of Service. Send true only when the user has seen and accepted them, never as a default of a client or integration: the action does not need it.
+	AcceptingTermsOfService *bool `json:"accepting_terms_of_service,omitempty"`
+
 	// Attributes Optional attributes/parameters to pass to the termination operation
 	Attributes *map[string]interface{} `json:"attributes,omitempty"`
 }
@@ -77578,6 +77970,9 @@ type ResourceUpdate struct {
 
 // ResourceUpdateLimitsRequest defines model for ResourceUpdateLimitsRequest.
 type ResourceUpdateLimitsRequest struct {
+	// AcceptingTermsOfService Records the caller's consent to the offering's active Terms of Service. Send true only when the user has seen and accepted them, never as a default of a client or integration: the action does not need it.
+	AcceptingTermsOfService *bool `json:"accepting_terms_of_service,omitempty"`
+
 	// Attachment Optional PDF attachment for the limit update request.
 	Attachment     *openapi_types.File `json:"attachment,omitempty"`
 	Limits         map[string]float64  `json:"limits"`
@@ -77586,6 +77981,9 @@ type ResourceUpdateLimitsRequest struct {
 
 // ResourceUpdateLimitsRequestForm defines model for ResourceUpdateLimitsRequestForm.
 type ResourceUpdateLimitsRequestForm struct {
+	// AcceptingTermsOfService Records the caller's consent to the offering's active Terms of Service. Send true only when the user has seen and accepted them, never as a default of a client or integration: the action does not need it.
+	AcceptingTermsOfService *bool `json:"accepting_terms_of_service,omitempty"`
+
 	// Attachment Optional PDF attachment for the limit update request.
 	Attachment     *openapi_types.File `json:"attachment,omitempty"`
 	Limits         map[string]float64  `json:"limits"`
@@ -77594,10 +77992,20 @@ type ResourceUpdateLimitsRequestForm struct {
 
 // ResourceUpdateLimitsRequestMultipart defines model for ResourceUpdateLimitsRequestMultipart.
 type ResourceUpdateLimitsRequestMultipart struct {
+	// AcceptingTermsOfService Records the caller's consent to the offering's active Terms of Service. Send true only when the user has seen and accepted them, never as a default of a client or integration: the action does not need it.
+	AcceptingTermsOfService *bool `json:"accepting_terms_of_service,omitempty"`
+
 	// Attachment Optional PDF attachment for the limit update request.
 	Attachment     *openapi_types.File `json:"attachment,omitempty"`
 	Limits         map[string]float64  `json:"limits"`
 	RequestComment *string             `json:"request_comment,omitempty"`
+}
+
+// ResourceUpdateOptionsRequest defines model for ResourceUpdateOptionsRequest.
+type ResourceUpdateOptionsRequest struct {
+	// AcceptingTermsOfService Records the caller's consent to the offering's active Terms of Service. Send true only when the user has seen and accepted them, never as a default of a client or integration: the action does not need it.
+	AcceptingTermsOfService *bool                   `json:"accepting_terms_of_service,omitempty"`
+	Options                 *map[string]interface{} `json:"options,omitempty"`
 }
 
 // ResourceUpdateRequest defines model for ResourceUpdateRequest.
@@ -77720,6 +78128,16 @@ type ResourcesLimits struct {
 
 // ResponsibleRoleEnum defines model for ResponsibleRoleEnum.
 type ResponsibleRoleEnum string
+
+// ResubmittedProposal defines model for ResubmittedProposal.
+type ResubmittedProposal struct {
+	CallName    *string             `json:"call_name,omitempty"`
+	Name        *string             `json:"name,omitempty"`
+	RoundName   *string             `json:"round_name,omitempty"`
+	Slug        *string             `json:"slug,omitempty"`
+	SubmittedAt *time.Time          `json:"submitted_at,omitempty"`
+	Uuid        *openapi_types.UUID `json:"uuid,omitempty"`
+}
 
 // ResultNoticeEnum defines model for ResultNoticeEnum.
 type ResultNoticeEnum string
@@ -80729,6 +81147,12 @@ type SetAllowedAddressPairsRequest struct {
 	AllowedAddressPairs []AllowedAddressPairEntryRequest `json:"allowed_address_pairs"`
 }
 
+// SetAllowedDestinationsRequest defines model for SetAllowedDestinationsRequest.
+type SetAllowedDestinationsRequest struct {
+	// AllowedDestinations Comma-separated patterns, such as 'brics.aip1.*'. Null or an empty string lifts the restriction.
+	AllowedDestinations *string `json:"allowed_destinations"`
+}
+
 // SetAllowedDomainsRequest defines model for SetAllowedDomainsRequest.
 type SetAllowedDomainsRequest struct {
 	AllowedDomains *[]string `json:"allowed_domains"`
@@ -80825,6 +81249,12 @@ type SetOfferingsUsernameRequest struct {
 type SetPartitionQoSRequest struct {
 	PartitionUuid *openapi_types.UUID       `json:"partition_uuid,omitempty"`
 	QosOptions    []PartitionQoSItemRequest `json:"qos_options"`
+}
+
+// SetProjectShortnameRequest defines model for SetProjectShortnameRequest.
+type SetProjectShortnameRequest struct {
+	// Shortname A short, unique name for the project. It will be used to form the local username of any users in the project on any systems. Should only contain lower-case letters and digits and must start with a letter.
+	Shortname string `json:"shortname"`
 }
 
 // SetResourceSpendingLimits defines model for SetResourceSpendingLimits.
@@ -82399,6 +82829,9 @@ type StepRunCondition struct {
 
 	// Step Key of the earlier step whose outcome or scores decide.
 	Step *string `json:"step,omitempty"`
+
+	// Tracks In place of outcomes: keys of the evaluation tracks that step assigns on which this step runs.
+	Tracks *[]string `json:"tracks,omitempty"`
 }
 
 // StepRunConditionRequest defines model for StepRunConditionRequest.
@@ -82411,6 +82844,9 @@ type StepRunConditionRequest struct {
 
 	// Step Key of the earlier step whose outcome or scores decide.
 	Step *string `json:"step,omitempty"`
+
+	// Tracks In place of outcomes: keys of the evaluation tracks that step assigns on which this step runs.
+	Tracks *[]string `json:"tracks,omitempty"`
 }
 
 // StepScore defines model for StepScore.
@@ -82450,6 +82886,9 @@ type StepScoreGate struct {
 
 	// Threshold The step's minimum score.
 	Threshold float64 `json:"threshold"`
+
+	// Waived Whether the minimum does not apply: the proposal's evaluation track skipped every step that would have scored it.
+	Waived bool `json:"waived"`
 }
 
 // StepStatusLabels defines model for StepStatusLabels.
@@ -85771,7 +86210,10 @@ type WorkflowDescriptionAlwaysSent struct {
 
 	// MailTypes Keys of the mail types a call may word for this mail.
 	MailTypes []string `json:"mail_types"`
-	Task      string   `json:"task"`
+
+	// SwitchedOff Those of the mail types the call switched off.
+	SwitchedOff []string `json:"switched_off"`
+	Task        string   `json:"task"`
 }
 
 // WorkflowDescriptionApplicant defines model for WorkflowDescriptionApplicant.
@@ -85991,6 +86433,9 @@ type WorkflowDescriptionRunCondition struct {
 	// ScoreSpreadAbove Runs only when the scores the step's contributions gave lie more than this many points apart; null on an outcome condition.
 	ScoreSpreadAbove *float64 `json:"score_spread_above"`
 	Step             string   `json:"step"`
+
+	// Tracks The evaluation tracks it runs on; empty on another condition.
+	Tracks []string `json:"tracks"`
 }
 
 // WorkflowDescriptionSchedule defines model for WorkflowDescriptionSchedule.
@@ -86051,6 +86496,9 @@ type WorkflowDescriptionStep struct {
 	DurationInDays       *int                           `json:"duration_in_days"`
 	Enabled              bool                           `json:"enabled"`
 
+	// EvaluationTracks The evaluation tracks the step gives proposals.
+	EvaluationTracks []EvaluationTrack `json:"evaluation_tracks"`
+
 	// Extra Fields of features described by extensions.
 	Extra                    map[string]interface{}       `json:"extra"`
 	IncludeAwardResponse     bool                         `json:"include_award_response"`
@@ -86079,6 +86527,9 @@ type WorkflowDescriptionStep struct {
 	Roles                   []WorkflowDescriptionRoleCell    `json:"roles"`
 	RunCondition            *WorkflowDescriptionRunCondition `json:"run_condition"`
 	Stage                   int                              `json:"stage"`
+
+	// StartsFromResubmission Whether the step's report on a resubmission starts from the one on the earlier proposal.
+	StartsFromResubmission bool `json:"starts_from_resubmission"`
 
 	// StatusLabels The step's status labels as configured, for both audiences.
 	StatusLabels   StepStatusLabels `json:"status_labels"`
@@ -86517,6 +86968,28 @@ type YAxisEnum string
 
 // ZammadArticleTypeEnum defines model for ZammadArticleTypeEnum.
 type ZammadArticleTypeEnum string
+
+// ZammadTicketReference defines model for ZammadTicketReference.
+type ZammadTicketReference struct {
+	// Id ID of the ticket in Zammad.
+	Id string `json:"id"`
+}
+
+// ZammadTicketReferenceRequest defines model for ZammadTicketReferenceRequest.
+type ZammadTicketReferenceRequest struct {
+	// Id ID of the ticket in Zammad.
+	Id string `json:"id"`
+}
+
+// ZammadWebHookReceiver defines model for ZammadWebHookReceiver.
+type ZammadWebHookReceiver struct {
+	Ticket ZammadTicketReference `json:"ticket"`
+}
+
+// ZammadWebHookReceiverRequest defines model for ZammadWebHookReceiverRequest.
+type ZammadWebHookReceiverRequest struct {
+	Ticket ZammadTicketReferenceRequest `json:"ticket"`
+}
 
 // UnderscoreNamedSummary defines model for _NamedSummary.
 type UnderscoreNamedSummary struct {
@@ -91131,7 +91604,7 @@ type FeatureRulesCountParams struct {
 }
 
 // FeatureValuesJSONBody defines parameters for FeatureValues.
-type FeatureValuesJSONBody map[string]interface{}
+type FeatureValuesJSONBody map[string]map[string]bool
 
 // FeedbackCollectorsListParams defines parameters for FeedbackCollectorsList.
 type FeedbackCollectorsListParams struct {
@@ -112255,9 +112728,12 @@ type ProposalProposalsListParams struct {
 	CallUuid *openapi_types.UUID  `form:"call_uuid,omitempty" json:"call_uuid,omitempty"`
 
 	// ChangesRequested Only proposals waiting on changes asked of their applicant
-	ChangesRequested *bool                `form:"changes_requested,omitempty" json:"changes_requested,omitempty"`
-	CreatedByUuid    *openapi_types.UUID  `form:"created_by_uuid,omitempty" json:"created_by_uuid,omitempty"`
-	Field            *[]ProposalFieldEnum `form:"field,omitempty" json:"field,omitempty"`
+	ChangesRequested *bool               `form:"changes_requested,omitempty" json:"changes_requested,omitempty"`
+	CreatedByUuid    *openapi_types.UUID `form:"created_by_uuid,omitempty" json:"created_by_uuid,omitempty"`
+
+	// EvaluationTrack Key of the evaluation track the proposal takes
+	EvaluationTrack *string              `form:"evaluation_track,omitempty" json:"evaluation_track,omitempty"`
+	Field           *[]ProposalFieldEnum `form:"field,omitempty" json:"field,omitempty"`
 
 	// FinalReportOverdue Only proposals whose final report is past its due date
 	FinalReportOverdue *bool `form:"final_report_overdue,omitempty" json:"final_report_overdue,omitempty"`
@@ -112323,6 +112799,9 @@ type ProposalProposalsCountParams struct {
 	ChangesRequested *bool               `form:"changes_requested,omitempty" json:"changes_requested,omitempty"`
 	CreatedByUuid    *openapi_types.UUID `form:"created_by_uuid,omitempty" json:"created_by_uuid,omitempty"`
 
+	// EvaluationTrack Key of the evaluation track the proposal takes
+	EvaluationTrack *string `form:"evaluation_track,omitempty" json:"evaluation_track,omitempty"`
+
 	// FinalReportOverdue Only proposals whose final report is past its due date
 	FinalReportOverdue *bool `form:"final_report_overdue,omitempty" json:"final_report_overdue,omitempty"`
 
@@ -112386,6 +112865,9 @@ type ProposalProposalsFacetsListParams struct {
 	// ChangesRequested Only proposals waiting on changes asked of their applicant
 	ChangesRequested *bool               `form:"changes_requested,omitempty" json:"changes_requested,omitempty"`
 	CreatedByUuid    *openapi_types.UUID `form:"created_by_uuid,omitempty" json:"created_by_uuid,omitempty"`
+
+	// EvaluationTrack Key of the evaluation track the proposal takes
+	EvaluationTrack *string `form:"evaluation_track,omitempty" json:"evaluation_track,omitempty"`
 
 	// Facet Comma-separated facet names to compute; all by default.
 	Facet *string `form:"facet,omitempty" json:"facet,omitempty"`
@@ -112458,6 +112940,9 @@ type ProposalProposalsAdministrativeChecksListParams struct {
 	// ChangesRequested Only proposals waiting on changes asked of their applicant
 	ChangesRequested *bool               `form:"changes_requested,omitempty" json:"changes_requested,omitempty"`
 	CreatedByUuid    *openapi_types.UUID `form:"created_by_uuid,omitempty" json:"created_by_uuid,omitempty"`
+
+	// EvaluationTrack Key of the evaluation track the proposal takes
+	EvaluationTrack *string `form:"evaluation_track,omitempty" json:"evaluation_track,omitempty"`
 
 	// FinalReportOverdue Only proposals whose final report is past its due date
 	FinalReportOverdue *bool `form:"final_report_overdue,omitempty" json:"final_report_overdue,omitempty"`
@@ -112532,6 +113017,9 @@ type ProposalProposalsChangeRequestsListParams struct {
 	ChangesRequested *bool               `form:"changes_requested,omitempty" json:"changes_requested,omitempty"`
 	CreatedByUuid    *openapi_types.UUID `form:"created_by_uuid,omitempty" json:"created_by_uuid,omitempty"`
 
+	// EvaluationTrack Key of the evaluation track the proposal takes
+	EvaluationTrack *string `form:"evaluation_track,omitempty" json:"evaluation_track,omitempty"`
+
 	// FinalReportOverdue Only proposals whose final report is past its due date
 	FinalReportOverdue *bool `form:"final_report_overdue,omitempty" json:"final_report_overdue,omitempty"`
 
@@ -112602,6 +113090,9 @@ type ProposalProposalsContributionsListParams struct {
 	ChangesRequested *bool               `form:"changes_requested,omitempty" json:"changes_requested,omitempty"`
 	CreatedByUuid    *openapi_types.UUID `form:"created_by_uuid,omitempty" json:"created_by_uuid,omitempty"`
 
+	// EvaluationTrack Key of the evaluation track the proposal takes
+	EvaluationTrack *string `form:"evaluation_track,omitempty" json:"evaluation_track,omitempty"`
+
 	// FinalReportOverdue Only proposals whose final report is past its due date
 	FinalReportOverdue *bool `form:"final_report_overdue,omitempty" json:"final_report_overdue,omitempty"`
 
@@ -112669,6 +113160,9 @@ type ProposalProposalsDiscardSuggestedReviewersParams struct {
 	ChangesRequested *bool               `form:"changes_requested,omitempty" json:"changes_requested,omitempty"`
 	CreatedByUuid    *openapi_types.UUID `form:"created_by_uuid,omitempty" json:"created_by_uuid,omitempty"`
 
+	// EvaluationTrack Key of the evaluation track the proposal takes
+	EvaluationTrack *string `form:"evaluation_track,omitempty" json:"evaluation_track,omitempty"`
+
 	// FinalReportOverdue Only proposals whose final report is past its due date
 	FinalReportOverdue *bool `form:"final_report_overdue,omitempty" json:"final_report_overdue,omitempty"`
 
@@ -112717,6 +113211,70 @@ type ProposalProposalsDiscardSuggestedReviewersParams struct {
 	// Slug Slug
 	Slug  *string           `form:"slug,omitempty" json:"slug,omitempty"`
 	State *[]ProposalStates `form:"state,omitempty" json:"state,omitempty"`
+
+	// WorkflowStep Multiple values may be separated by commas.
+	WorkflowStep *[]string `form:"workflow_step,omitempty" json:"workflow_step,omitempty"`
+}
+
+// ProposalProposalsEarlierReportsListParams defines parameters for ProposalProposalsEarlierReportsList.
+type ProposalProposalsEarlierReportsListParams struct {
+	// AsRole Only proposals the current user holds this role on
+	//
+	AsRole   *ResponsibleRoleEnum `form:"as_role,omitempty" json:"as_role,omitempty"`
+	CallUuid *openapi_types.UUID  `form:"call_uuid,omitempty" json:"call_uuid,omitempty"`
+
+	// ChangesRequested Only proposals waiting on changes asked of their applicant
+	ChangesRequested *bool               `form:"changes_requested,omitempty" json:"changes_requested,omitempty"`
+	CreatedByUuid    *openapi_types.UUID `form:"created_by_uuid,omitempty" json:"created_by_uuid,omitempty"`
+
+	// EvaluationTrack Key of the evaluation track the proposal takes
+	EvaluationTrack *string `form:"evaluation_track,omitempty" json:"evaluation_track,omitempty"`
+
+	// FinalReportOverdue Only proposals whose final report is past its due date
+	FinalReportOverdue *bool `form:"final_report_overdue,omitempty" json:"final_report_overdue,omitempty"`
+
+	// Involved Only proposals the current user takes part in, leaving out those read only through staff or support access
+	Involved    *bool   `form:"involved,omitempty" json:"involved,omitempty"`
+	MyProposals *bool   `form:"my_proposals,omitempty" json:"my_proposals,omitempty"`
+	Name        *string `form:"name,omitempty" json:"name,omitempty"`
+
+	// O Ordering
+	//
+	O                *[]ProposalOEnum    `form:"o,omitempty" json:"o,omitempty"`
+	OrganizationUuid *openapi_types.UUID `form:"organization_uuid,omitempty" json:"organization_uuid,omitempty"`
+
+	// PanelUuid Panel UUID
+	PanelUuid *openapi_types.UUID `form:"panel_uuid,omitempty" json:"panel_uuid,omitempty"`
+
+	// PostAwardStatus Where an accepted proposal's extension or final report stands
+	//
+	PostAwardStatus *[]PostAwardStatusEnum `form:"post_award_status,omitempty" json:"post_award_status,omitempty"`
+
+	// Query Part of the proposal's name or of its ID
+	Query     *string             `form:"query,omitempty" json:"query,omitempty"`
+	Round     *openapi_types.UUID `form:"round,omitempty" json:"round,omitempty"`
+	RoundUuid *openapi_types.UUID `form:"round_uuid,omitempty" json:"round_uuid,omitempty"`
+
+	// RunPhase Only proposals with a run of this phase
+	//
+	RunPhase *ProposalRunPhaseEnum `form:"run_phase,omitempty" json:"run_phase,omitempty"`
+
+	// RunState Only proposals with a run in this state
+	//
+	RunState *ProposalRunStateEnum `form:"run_state,omitempty" json:"run_state,omitempty"`
+
+	// ScienceDomainUuid Only proposals naming a science field in this domain
+	ScienceDomainUuid *openapi_types.UUID `form:"science_domain_uuid,omitempty" json:"science_domain_uuid,omitempty"`
+
+	// ScienceSubDomainUuid Only proposals naming this science sub-domain as one of their fields
+	ScienceSubDomainUuid *openapi_types.UUID `form:"science_sub_domain_uuid,omitempty" json:"science_sub_domain_uuid,omitempty"`
+
+	// Slug Slug
+	Slug  *string           `form:"slug,omitempty" json:"slug,omitempty"`
+	State *[]ProposalStates `form:"state,omitempty" json:"state,omitempty"`
+
+	// StepUuid UUID of the call step whose earlier report is read.
+	StepUuid openapi_types.UUID `form:"step_uuid" json:"step_uuid"`
 
 	// WorkflowStep Multiple values may be separated by commas.
 	WorkflowStep *[]string `form:"workflow_step,omitempty" json:"workflow_step,omitempty"`
@@ -112826,6 +113384,9 @@ type ProposalProposalsOfferingAssessmentsListParams struct {
 	ChangesRequested *bool               `form:"changes_requested,omitempty" json:"changes_requested,omitempty"`
 	CreatedByUuid    *openapi_types.UUID `form:"created_by_uuid,omitempty" json:"created_by_uuid,omitempty"`
 
+	// EvaluationTrack Key of the evaluation track the proposal takes
+	EvaluationTrack *string `form:"evaluation_track,omitempty" json:"evaluation_track,omitempty"`
+
 	// FinalReportOverdue Only proposals whose final report is past its due date
 	FinalReportOverdue *bool `form:"final_report_overdue,omitempty" json:"final_report_overdue,omitempty"`
 
@@ -112899,6 +113460,9 @@ type ProposalProposalsReleasedReportsListParams struct {
 	ChangesRequested *bool               `form:"changes_requested,omitempty" json:"changes_requested,omitempty"`
 	CreatedByUuid    *openapi_types.UUID `form:"created_by_uuid,omitempty" json:"created_by_uuid,omitempty"`
 
+	// EvaluationTrack Key of the evaluation track the proposal takes
+	EvaluationTrack *string `form:"evaluation_track,omitempty" json:"evaluation_track,omitempty"`
+
 	// FinalReportOverdue Only proposals whose final report is past its due date
 	FinalReportOverdue *bool `form:"final_report_overdue,omitempty" json:"final_report_overdue,omitempty"`
 
@@ -112970,6 +113534,67 @@ type ProposalProposalsResourceChecklistRetrieveParams struct {
 // ProposalProposalsResourceSubmitAnswersJSONBody defines parameters for ProposalProposalsResourceSubmitAnswers.
 type ProposalProposalsResourceSubmitAnswersJSONBody = []AnswerSubmitRequest
 
+// ProposalProposalsResubmissionCandidatesListParams defines parameters for ProposalProposalsResubmissionCandidatesList.
+type ProposalProposalsResubmissionCandidatesListParams struct {
+	// AsRole Only proposals the current user holds this role on
+	//
+	AsRole   *ResponsibleRoleEnum `form:"as_role,omitempty" json:"as_role,omitempty"`
+	CallUuid *openapi_types.UUID  `form:"call_uuid,omitempty" json:"call_uuid,omitempty"`
+
+	// ChangesRequested Only proposals waiting on changes asked of their applicant
+	ChangesRequested *bool               `form:"changes_requested,omitempty" json:"changes_requested,omitempty"`
+	CreatedByUuid    *openapi_types.UUID `form:"created_by_uuid,omitempty" json:"created_by_uuid,omitempty"`
+
+	// EvaluationTrack Key of the evaluation track the proposal takes
+	EvaluationTrack *string `form:"evaluation_track,omitempty" json:"evaluation_track,omitempty"`
+
+	// FinalReportOverdue Only proposals whose final report is past its due date
+	FinalReportOverdue *bool `form:"final_report_overdue,omitempty" json:"final_report_overdue,omitempty"`
+
+	// Involved Only proposals the current user takes part in, leaving out those read only through staff or support access
+	Involved    *bool   `form:"involved,omitempty" json:"involved,omitempty"`
+	MyProposals *bool   `form:"my_proposals,omitempty" json:"my_proposals,omitempty"`
+	Name        *string `form:"name,omitempty" json:"name,omitempty"`
+
+	// O Ordering
+	//
+	O                *[]ProposalOEnum    `form:"o,omitempty" json:"o,omitempty"`
+	OrganizationUuid *openapi_types.UUID `form:"organization_uuid,omitempty" json:"organization_uuid,omitempty"`
+
+	// PanelUuid Panel UUID
+	PanelUuid *openapi_types.UUID `form:"panel_uuid,omitempty" json:"panel_uuid,omitempty"`
+
+	// PostAwardStatus Where an accepted proposal's extension or final report stands
+	//
+	PostAwardStatus *[]PostAwardStatusEnum `form:"post_award_status,omitempty" json:"post_award_status,omitempty"`
+
+	// Query Part of the proposal's name or of its ID
+	Query     *string             `form:"query,omitempty" json:"query,omitempty"`
+	Round     *openapi_types.UUID `form:"round,omitempty" json:"round,omitempty"`
+	RoundUuid *openapi_types.UUID `form:"round_uuid,omitempty" json:"round_uuid,omitempty"`
+
+	// RunPhase Only proposals with a run of this phase
+	//
+	RunPhase *ProposalRunPhaseEnum `form:"run_phase,omitempty" json:"run_phase,omitempty"`
+
+	// RunState Only proposals with a run in this state
+	//
+	RunState *ProposalRunStateEnum `form:"run_state,omitempty" json:"run_state,omitempty"`
+
+	// ScienceDomainUuid Only proposals naming a science field in this domain
+	ScienceDomainUuid *openapi_types.UUID `form:"science_domain_uuid,omitempty" json:"science_domain_uuid,omitempty"`
+
+	// ScienceSubDomainUuid Only proposals naming this science sub-domain as one of their fields
+	ScienceSubDomainUuid *openapi_types.UUID `form:"science_sub_domain_uuid,omitempty" json:"science_sub_domain_uuid,omitempty"`
+
+	// Slug Slug
+	Slug  *string           `form:"slug,omitempty" json:"slug,omitempty"`
+	State *[]ProposalStates `form:"state,omitempty" json:"state,omitempty"`
+
+	// WorkflowStep Multiple values may be separated by commas.
+	WorkflowStep *[]string `form:"workflow_step,omitempty" json:"workflow_step,omitempty"`
+}
+
 // ProposalProposalsReviewerSuggestionCandidatesListParams defines parameters for ProposalProposalsReviewerSuggestionCandidatesList.
 type ProposalProposalsReviewerSuggestionCandidatesListParams struct {
 	// Page A page number within the paginated result set.
@@ -113028,6 +113653,9 @@ type ProposalProposalsStepChecklistResponsesListParams struct {
 	// ChangesRequested Only proposals waiting on changes asked of their applicant
 	ChangesRequested *bool               `form:"changes_requested,omitempty" json:"changes_requested,omitempty"`
 	CreatedByUuid    *openapi_types.UUID `form:"created_by_uuid,omitempty" json:"created_by_uuid,omitempty"`
+
+	// EvaluationTrack Key of the evaluation track the proposal takes
+	EvaluationTrack *string `form:"evaluation_track,omitempty" json:"evaluation_track,omitempty"`
 
 	// FinalReportOverdue Only proposals whose final report is past its due date
 	FinalReportOverdue *bool `form:"final_report_overdue,omitempty" json:"final_report_overdue,omitempty"`
@@ -113114,6 +113742,9 @@ type ProposalProposalsStepInputsListParams struct {
 	ChangesRequested *bool               `form:"changes_requested,omitempty" json:"changes_requested,omitempty"`
 	CreatedByUuid    *openapi_types.UUID `form:"created_by_uuid,omitempty" json:"created_by_uuid,omitempty"`
 
+	// EvaluationTrack Key of the evaluation track the proposal takes
+	EvaluationTrack *string `form:"evaluation_track,omitempty" json:"evaluation_track,omitempty"`
+
 	// FinalReportOverdue Only proposals whose final report is past its due date
 	FinalReportOverdue *bool `form:"final_report_overdue,omitempty" json:"final_report_overdue,omitempty"`
 
@@ -113198,6 +113829,9 @@ type ProposalProposalsSubmitChangesParams struct {
 	// ChangesRequested Only proposals waiting on changes asked of their applicant
 	ChangesRequested *bool               `form:"changes_requested,omitempty" json:"changes_requested,omitempty"`
 	CreatedByUuid    *openapi_types.UUID `form:"created_by_uuid,omitempty" json:"created_by_uuid,omitempty"`
+
+	// EvaluationTrack Key of the evaluation track the proposal takes
+	EvaluationTrack *string `form:"evaluation_track,omitempty" json:"evaluation_track,omitempty"`
 
 	// FinalReportOverdue Only proposals whose final report is past its due date
 	FinalReportOverdue *bool `form:"final_report_overdue,omitempty" json:"final_report_overdue,omitempty"`
@@ -113299,6 +113933,9 @@ type ProposalProposalsWorkflowStatesListParams struct {
 	// ChangesRequested Only proposals waiting on changes asked of their applicant
 	ChangesRequested *bool               `form:"changes_requested,omitempty" json:"changes_requested,omitempty"`
 	CreatedByUuid    *openapi_types.UUID `form:"created_by_uuid,omitempty" json:"created_by_uuid,omitempty"`
+
+	// EvaluationTrack Key of the evaluation track the proposal takes
+	EvaluationTrack *string `form:"evaluation_track,omitempty" json:"evaluation_track,omitempty"`
 
 	// FinalReportOverdue Only proposals whose final report is past its due date
 	FinalReportOverdue *bool `form:"final_report_overdue,omitempty" json:"final_report_overdue,omitempty"`
@@ -114009,6 +114646,15 @@ type ProposalProtectedCallsNotificationPreviewRetrieveParams struct {
 	Variant *string             `form:"variant,omitempty" json:"variant,omitempty"`
 }
 
+// ProposalProtectedCallsNotificationSettingsListParams defines parameters for ProposalProtectedCallsNotificationSettingsList.
+type ProposalProtectedCallsNotificationSettingsListParams struct {
+	// Page A page number within the paginated result set.
+	Page *Page `form:"page,omitempty" json:"page,omitempty"`
+
+	// PageSize Number of results to return per page.
+	PageSize *PageSize `form:"page_size,omitempty" json:"page_size,omitempty"`
+}
+
 // ProposalProtectedCallsOfferingComponentsListParams defines parameters for ProposalProtectedCallsOfferingComponentsList.
 type ProposalProtectedCallsOfferingComponentsListParams struct {
 	// Page A page number within the paginated result set.
@@ -114319,6 +114965,15 @@ type ProposalProtectedCallsRoundsListParams struct {
 
 	// PageSize Number of results to return per page.
 	PageSize *PageSize `form:"page_size,omitempty" json:"page_size,omitempty"`
+}
+
+// ProposalProtectedCallsRoundsSetParams defines parameters for ProposalProtectedCallsRoundsSet.
+type ProposalProtectedCallsRoundsSetParams struct {
+	// Count How many rounds to create when repeat is true.
+	Count *int `form:"count,omitempty" json:"count,omitempty"`
+
+	// Repeat When true and count > 1, create several rounds back to back, each as long as the one in the body (which needs a cut-off); the response is then a list of rounds.
+	Repeat *bool `form:"repeat,omitempty" json:"repeat,omitempty"`
 }
 
 // ProposalProtectedCallsRoundsSetWorkflowStepDueDateParams defines parameters for ProposalProtectedCallsRoundsSetWorkflowStepDueDate.
@@ -121405,7 +122060,7 @@ type MarketplaceProviderResourcesDeleteUserJSONRequestBody = UserRoleDeleteReque
 type MarketplaceProviderResourcesMoveResourceJSONRequestBody = MoveResourceRequest
 
 // MarketplaceProviderResourcesRestoreJSONRequestBody defines body for MarketplaceProviderResourcesRestore for application/json ContentType.
-type MarketplaceProviderResourcesRestoreJSONRequestBody = ResourceRequest
+type MarketplaceProviderResourcesRestoreJSONRequestBody = ResourceRestoreRequest
 
 // MarketplaceProviderResourcesRevealOptionSecretJSONRequestBody defines body for MarketplaceProviderResourcesRevealOptionSecret for application/json ContentType.
 type MarketplaceProviderResourcesRevealOptionSecretJSONRequestBody = ResourceOptionSecretNameRequest
@@ -121466,7 +122121,7 @@ type MarketplaceProviderResourcesSubmitReportJSONRequestBody = ResourceReportReq
 type MarketplaceProviderResourcesTerminateJSONRequestBody = ResourceTerminateRequest
 
 // MarketplaceProviderResourcesUpdateOptionsJSONRequestBody defines body for MarketplaceProviderResourcesUpdateOptions for application/json ContentType.
-type MarketplaceProviderResourcesUpdateOptionsJSONRequestBody = ResourceOptionsRequest
+type MarketplaceProviderResourcesUpdateOptionsJSONRequestBody = ResourceUpdateOptionsRequest
 
 // MarketplaceProviderResourcesUpdateOptionsDirectJSONRequestBody defines body for MarketplaceProviderResourcesUpdateOptionsDirect for application/json ContentType.
 type MarketplaceProviderResourcesUpdateOptionsDirectJSONRequestBody = ResourceOptionsRequest
@@ -121604,7 +122259,7 @@ type MarketplaceResourcesRenewFormdataRequestBody = ResourceRenewRequestForm
 type MarketplaceResourcesRenewMultipartRequestBody = ResourceRenewRequestMultipart
 
 // MarketplaceResourcesRestoreJSONRequestBody defines body for MarketplaceResourcesRestore for application/json ContentType.
-type MarketplaceResourcesRestoreJSONRequestBody = ResourceRequest
+type MarketplaceResourcesRestoreJSONRequestBody = ResourceRestoreRequest
 
 // MarketplaceResourcesRevealOptionSecretJSONRequestBody defines body for MarketplaceResourcesRevealOptionSecret for application/json ContentType.
 type MarketplaceResourcesRevealOptionSecretJSONRequestBody = ResourceOptionSecretNameRequest
@@ -121654,7 +122309,7 @@ type MarketplaceResourcesUpdateLimitsFormdataRequestBody = ResourceUpdateLimitsR
 type MarketplaceResourcesUpdateLimitsMultipartRequestBody = ResourceUpdateLimitsRequestMultipart
 
 // MarketplaceResourcesUpdateOptionsJSONRequestBody defines body for MarketplaceResourcesUpdateOptions for application/json ContentType.
-type MarketplaceResourcesUpdateOptionsJSONRequestBody = ResourceOptionsRequest
+type MarketplaceResourcesUpdateOptionsJSONRequestBody = ResourceUpdateOptionsRequest
 
 // MarketplaceResourcesUpdateUserJSONRequestBody defines body for MarketplaceResourcesUpdateUser for application/json ContentType.
 type MarketplaceResourcesUpdateUserJSONRequestBody = UserRoleUpdateRequest
@@ -122028,10 +122683,10 @@ type OpenportalProjectinfoPartialUpdateJSONRequestBody = PatchedProjectInfoReque
 type OpenportalProjectinfoUpdateJSONRequestBody = ProjectInfoRequest
 
 // OpenportalProjectinfoSetAllowedDestinationsUpdateJSONRequestBody defines body for OpenportalProjectinfoSetAllowedDestinationsUpdate for application/json ContentType.
-type OpenportalProjectinfoSetAllowedDestinationsUpdateJSONRequestBody = ProjectInfoRequest
+type OpenportalProjectinfoSetAllowedDestinationsUpdateJSONRequestBody = SetAllowedDestinationsRequest
 
 // OpenportalProjectinfoSetShortnameUpdateJSONRequestBody defines body for OpenportalProjectinfoSetShortnameUpdate for application/json ContentType.
-type OpenportalProjectinfoSetShortnameUpdateJSONRequestBody = ProjectInfoRequest
+type OpenportalProjectinfoSetShortnameUpdateJSONRequestBody = SetProjectShortnameRequest
 
 // OpenportalRemoteAllocationsCreateJSONRequestBody defines body for OpenportalRemoteAllocationsCreate for application/json ContentType.
 type OpenportalRemoteAllocationsCreateJSONRequestBody = RemoteAllocationRequest
@@ -122728,6 +123383,9 @@ type ProposalProposalsResourceUploadAnswerFileMultipartRequestBody = AnswerFileU
 // ProposalProposalsReturnContributionJSONRequestBody defines body for ProposalProposalsReturnContribution for application/json ContentType.
 type ProposalProposalsReturnContributionJSONRequestBody = ReturnContributionRequest
 
+// ProposalProposalsReviewResubmissionJSONRequestBody defines body for ProposalProposalsReviewResubmission for application/json ContentType.
+type ProposalProposalsReviewResubmissionJSONRequestBody = ProposalReviewResubmissionRequest
+
 // ProposalProposalsRevokeRoleAssignmentJSONRequestBody defines body for ProposalProposalsRevokeRoleAssignment for application/json ContentType.
 type ProposalProposalsRevokeRoleAssignmentJSONRequestBody = ProposalRoleAssignmentActionRequest
 
@@ -122740,8 +123398,14 @@ type ProposalProposalsRunsPartialUpdateJSONRequestBody = PatchedProposalRunUpdat
 // ProposalProposalsSetAwardedDurationJSONRequestBody defines body for ProposalProposalsSetAwardedDuration for application/json ContentType.
 type ProposalProposalsSetAwardedDurationJSONRequestBody = ProposalAwardedDurationRequest
 
+// ProposalProposalsSetEvaluationTrackJSONRequestBody defines body for ProposalProposalsSetEvaluationTrack for application/json ContentType.
+type ProposalProposalsSetEvaluationTrackJSONRequestBody = ProposalSetEvaluationTrackRequest
+
 // ProposalProposalsSetPanelJSONRequestBody defines body for ProposalProposalsSetPanel for application/json ContentType.
 type ProposalProposalsSetPanelJSONRequestBody = ProposalSetPanelRequest
+
+// ProposalProposalsSetResubmissionJSONRequestBody defines body for ProposalProposalsSetResubmission for application/json ContentType.
+type ProposalProposalsSetResubmissionJSONRequestBody = ProposalSetResubmissionRequest
 
 // ProposalProposalsSetRoleLeadJSONRequestBody defines body for ProposalProposalsSetRoleLead for application/json ContentType.
 type ProposalProposalsSetRoleLeadJSONRequestBody = ProposalRoleAssignmentActionRequest
@@ -122887,6 +123551,9 @@ type ProposalProtectedCallsNotificationPreviewDraftJSONRequestBody = Notificatio
 // ProposalProtectedCallsNotificationPreviewSendJSONRequestBody defines body for ProposalProtectedCallsNotificationPreviewSend for application/json ContentType.
 type ProposalProtectedCallsNotificationPreviewSendJSONRequestBody = NotificationPreviewSendRequest
 
+// ProposalProtectedCallsNotificationSettingsSetJSONRequestBody defines body for ProposalProtectedCallsNotificationSettingsSet for application/json ContentType.
+type ProposalProtectedCallsNotificationSettingsSetJSONRequestBody = CallNotificationSettingRequest
+
 // ProposalProtectedCallsNotifyProposalsJSONRequestBody defines body for ProposalProtectedCallsNotifyProposals for application/json ContentType.
 type ProposalProtectedCallsNotifyProposalsJSONRequestBody = NotifyProposalsRequest
 
@@ -122907,6 +123574,9 @@ type ProposalProtectedCallsOfferingsPartialUpdateJSONRequestBody = PatchedReques
 
 // ProposalProtectedCallsOfferingsUpdateJSONRequestBody defines body for ProposalProtectedCallsOfferingsUpdate for application/json ContentType.
 type ProposalProtectedCallsOfferingsUpdateJSONRequestBody = RequestedOfferingRequest
+
+// ProposalProtectedCallsOfferingContactEmailJSONRequestBody defines body for ProposalProtectedCallsOfferingContactEmail for application/json ContentType.
+type ProposalProtectedCallsOfferingContactEmailJSONRequestBody = RequestedOfferingContactEmailRequest
 
 // ProposalProtectedCallsOfferingOptionalToAcceptJSONRequestBody defines body for ProposalProtectedCallsOfferingOptionalToAccept for application/json ContentType.
 type ProposalProtectedCallsOfferingOptionalToAcceptJSONRequestBody = RequestedOfferingOptionalToAcceptRequest
@@ -123564,6 +124234,9 @@ type SupportUsersUpdateJSONRequestBody = SupportUserRequest
 
 // SupportUsersMergeJSONRequestBody defines body for SupportUsersMerge for application/json ContentType.
 type SupportUsersMergeJSONRequestBody = SupportUserMergeRequest
+
+// SupportZammadWebhookJSONRequestBody defines body for SupportZammadWebhook for application/json ContentType.
+type SupportZammadWebhookJSONRequestBody = ZammadWebHookReceiverRequest
 
 // SupportSettingsAtlassianDiscoverCustomFieldsJSONRequestBody defines body for SupportSettingsAtlassianDiscoverCustomFields for application/json ContentType.
 type SupportSettingsAtlassianDiscoverCustomFieldsJSONRequestBody = DiscoverCustomFieldsRequestRequest
@@ -168725,6 +169398,11 @@ type ClientInterface interface {
 	// Set suggested reviewers aside, unless already invited.
 	ProposalProposalsDiscardSuggestedReviewers(ctx context.Context, uuid openapi_types.UUID, params *ProposalProposalsDiscardSuggestedReviewersParams, body ProposalProposalsDiscardSuggestedReviewersJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// ProposalProposalsEarlierReportsList performs a GET /api/proposal-proposals/{uuid}/earlier_reports/ (the `ProposalProposalsEarlierReportsList` operationId) request.
+	//
+	// The report one of the proposal's workflow steps gave the earlier proposal this one resubmits, with the feedback of the earlier decision: one, or none when the step starts from none, the call's managers have not confirmed the resubmission or the earlier evaluation did not come to the step. For whoever holds the step's work once it has started and for those overseeing the call. Neither the earlier proposal nor its evaluators are named.
+	ProposalProposalsEarlierReportsList(ctx context.Context, uuid openapi_types.UUID, params *ProposalProposalsEarlierReportsListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// ProposalProposalsExtendContributionWithBody performs a POST /api/proposal-proposals/{uuid}/extend_contribution/ (the `ProposalProposalsExtendContribution` operationId) request,
 	// with any type of body and a specified content type.
 	//
@@ -169037,6 +169715,11 @@ type ClientInterface interface {
 	// Upload one file for a file question the call offering asks of this resource request, apart from the answers, for resource_submit_answers to name by the stored_file_id returned. Open to whoever may answer the questions.
 	ProposalProposalsResourceUploadAnswerFileWithBody(ctx context.Context, uuid string, objUuid string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// ProposalProposalsResubmissionCandidatesList performs a GET /api/proposal-proposals/{uuid}/resubmission_candidates/ (the `ProposalProposalsResubmissionCandidatesList` operationId) request.
+	//
+	// The earlier proposals the caller may name as the one this draft resubmits: those they manage, of the same call or one of its predecessors, whose evaluation ended without an award and whose result is out. Empty on a call no step of which starts from an earlier report.
+	ProposalProposalsResubmissionCandidatesList(ctx context.Context, uuid openapi_types.UUID, params *ProposalProposalsResubmissionCandidatesListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// ProposalProposalsReturnContributionWithBody performs a POST /api/proposal-proposals/{uuid}/return_contribution/ (the `ProposalProposalsReturnContribution` operationId) request,
 	// with any type of body and a specified content type.
 	//
@@ -169048,6 +169731,18 @@ type ClientInterface interface {
 	//
 	// Return the submitted contribution of a step others approve to its author, saying what to change. Its answers are kept; once it is submitted again everyone is asked to approve it anew. For whoever may approve it.
 	ProposalProposalsReturnContribution(ctx context.Context, uuid openapi_types.UUID, body ProposalProposalsReturnContributionJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ProposalProposalsReviewResubmissionWithBody performs a POST /api/proposal-proposals/{uuid}/review_resubmission/ (the `ProposalProposalsReviewResubmission` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Confirm that the proposal resubmits the earlier one its applicant names, or clear the link. For those who manage the call, until the report that starts from the earlier one is submitted. Logged on the proposal's event feed, which the applicant team does not read.
+	ProposalProposalsReviewResubmissionWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ProposalProposalsReviewResubmission performs a POST /api/proposal-proposals/{uuid}/review_resubmission/ (the `ProposalProposalsReviewResubmission` operationId) request.
+	// Takes a body of the `application/json` content type.
+	//
+	// Confirm that the proposal resubmits the earlier one its applicant names, or clear the link. For those who manage the call, until the report that starts from the earlier one is submitted. Logged on the proposal's event feed, which the applicant team does not read.
+	ProposalProposalsReviewResubmission(ctx context.Context, uuid openapi_types.UUID, body ProposalProposalsReviewResubmissionJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ProposalProposalsReviewerSuggestionCandidatesList performs a GET /api/proposal-proposals/{uuid}/reviewer_suggestion_candidates/ (the `ProposalProposalsReviewerSuggestionCandidatesList` operationId) request.
 	//
@@ -169129,6 +169824,18 @@ type ClientInterface interface {
 	// Set the project length the award grants, from the call's allowed_duration_months. Call managers only, while the allocation decision is in progress.
 	ProposalProposalsSetAwardedDuration(ctx context.Context, uuid openapi_types.UUID, body ProposalProposalsSetAwardedDurationJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// ProposalProposalsSetEvaluationTrackWithBody performs a POST /api/proposal-proposals/{uuid}/set_evaluation_track/ (the `ProposalProposalsSetEvaluationTrack` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Move the proposal to another evaluation track of its call, with a reason. For those who manage the call, while the stage after the step that assigned the track runs. Steps of that stage the new track leaves out are skipped, and the reviews being written on them closed; those it adds start. Refused once work on a step it leaves out is submitted. Logged on the proposal's event feed, which the applicant team does not read.
+	ProposalProposalsSetEvaluationTrackWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ProposalProposalsSetEvaluationTrack performs a POST /api/proposal-proposals/{uuid}/set_evaluation_track/ (the `ProposalProposalsSetEvaluationTrack` operationId) request.
+	// Takes a body of the `application/json` content type.
+	//
+	// Move the proposal to another evaluation track of its call, with a reason. For those who manage the call, while the stage after the step that assigned the track runs. Steps of that stage the new track leaves out are skipped, and the reviews being written on them closed; those it adds start. Refused once work on a step it leaves out is submitted. Logged on the proposal's event feed, which the applicant team does not read.
+	ProposalProposalsSetEvaluationTrack(ctx context.Context, uuid openapi_types.UUID, body ProposalProposalsSetEvaluationTrackJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// ProposalProposalsSetPanelWithBody performs a POST /api/proposal-proposals/{uuid}/set_panel/ (the `ProposalProposalsSetPanel` operationId) request,
 	// with any type of body and a specified content type.
 	//
@@ -169140,6 +169847,18 @@ type ClientInterface interface {
 	//
 	// Move the proposal to another panel of its call, or off any panel. For those who manage the call and the completer of the proposal's running assignment step that assigns a role held through its panel. The chair the workflow assigned from the old panel, who has done nothing on the proposal yet, is revoked with the move; any other holder of a role held through the panel refuses it: revoke them first. When the proposal's assignment step is running, the new panel's chair takes the roles held by the panel's chair. Logged on the proposal's event feed, which the applicant team does not read.
 	ProposalProposalsSetPanel(ctx context.Context, uuid openapi_types.UUID, body ProposalProposalsSetPanelJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ProposalProposalsSetResubmissionWithBody performs a POST /api/proposal-proposals/{uuid}/set_resubmission/ (the `ProposalProposalsSetResubmission` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Name the earlier proposal this draft resubmits, or none. The call's managers confirm it before the evaluation reads the earlier report.
+	ProposalProposalsSetResubmissionWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ProposalProposalsSetResubmission performs a POST /api/proposal-proposals/{uuid}/set_resubmission/ (the `ProposalProposalsSetResubmission` operationId) request.
+	// Takes a body of the `application/json` content type.
+	//
+	// Name the earlier proposal this draft resubmits, or none. The call's managers confirm it before the evaluation reads the earlier report.
+	ProposalProposalsSetResubmission(ctx context.Context, uuid openapi_types.UUID, body ProposalProposalsSetResubmissionJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ProposalProposalsSetRoleLeadWithBody performs a POST /api/proposal-proposals/{uuid}/set_role_lead/ (the `ProposalProposalsSetRoleLead` operationId) request,
 	// with any type of body and a specified content type.
@@ -169896,6 +170615,23 @@ type ClientInterface interface {
 	// Corresponds with POST /api/proposal-protected-calls/{uuid}/notification_preview_send/ (the `ProposalProtectedCallsNotificationPreviewSend` operationId).
 	ProposalProtectedCallsNotificationPreviewSend(ctx context.Context, uuid openapi_types.UUID, body ProposalProtectedCallsNotificationPreviewSendJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// ProposalProtectedCallsNotificationSettingsList performs a GET /api/proposal-protected-calls/{uuid}/notification_settings/ (the `ProposalProtectedCallsNotificationSettingsList` operationId) request.
+	//
+	// Every mail the call may switch off, and whether it is sent. The mail of the workflow's steps is not listed: each notification rule of a step has its own switch. For those who configure the call, staff and support.
+	ProposalProtectedCallsNotificationSettingsList(ctx context.Context, uuid openapi_types.UUID, params *ProposalProtectedCallsNotificationSettingsListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ProposalProtectedCallsNotificationSettingsSetWithBody performs a PUT /api/proposal-protected-calls/{uuid}/notification_settings/ (the `ProposalProtectedCallsNotificationSettingsSet` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Switch one mail of the call off, or on again. A mail switched off is not sent to anyone, on this call only, and keeps its wording. A mail switched off for the whole portal stays off.
+	ProposalProtectedCallsNotificationSettingsSetWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ProposalProtectedCallsNotificationSettingsSet performs a PUT /api/proposal-protected-calls/{uuid}/notification_settings/ (the `ProposalProtectedCallsNotificationSettingsSet` operationId) request.
+	// Takes a body of the `application/json` content type.
+	//
+	// Switch one mail of the call off, or on again. A mail switched off is not sent to anyone, on this call only, and keeps its wording. A mail switched off for the whole portal stays off.
+	ProposalProtectedCallsNotificationSettingsSet(ctx context.Context, uuid openapi_types.UUID, body ProposalProtectedCallsNotificationSettingsSetJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// ProposalProtectedCallsNotifyProposalsWithBody performs a POST /api/proposal-protected-calls/{uuid}/notify-proposals/ (the `ProposalProtectedCallsNotifyProposals` operationId) request,
 	// with any type of body and a specified content type.
 	//
@@ -169985,6 +170721,18 @@ type ClientInterface interface {
 	// ProposalProtectedCallsOfferingsUpdate performs a PUT /api/proposal-protected-calls/{uuid}/offerings/{obj_uuid}/ (the `ProposalProtectedCallsOfferingsUpdate` operationId) request.
 	// Takes a body of the `application/json` content type.
 	ProposalProtectedCallsOfferingsUpdate(ctx context.Context, uuid string, objUuid string, body ProposalProtectedCallsOfferingsUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ProposalProtectedCallsOfferingContactEmailWithBody performs a POST /api/proposal-protected-calls/{uuid}/offerings/{obj_uuid}/contact_email/ (the `ProposalProtectedCallsOfferingContactEmail` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Set where the provider of a call offering is reached about its awards, in any state of the offering; empty for the offering's managers. It receives the mail about the conditions of an award.
+	ProposalProtectedCallsOfferingContactEmailWithBody(ctx context.Context, uuid string, objUuid string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ProposalProtectedCallsOfferingContactEmail performs a POST /api/proposal-protected-calls/{uuid}/offerings/{obj_uuid}/contact_email/ (the `ProposalProtectedCallsOfferingContactEmail` operationId) request.
+	// Takes a body of the `application/json` content type.
+	//
+	// Set where the provider of a call offering is reached about its awards, in any state of the offering; empty for the offering's managers. It receives the mail about the conditions of an award.
+	ProposalProtectedCallsOfferingContactEmail(ctx context.Context, uuid string, objUuid string, body ProposalProtectedCallsOfferingContactEmailJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ProposalProtectedCallsOfferingOptionalToAcceptWithBody performs a POST /api/proposal-protected-calls/{uuid}/offerings/{obj_uuid}/optional_to_accept/ (the `ProposalProtectedCallsOfferingOptionalToAccept` operationId) request,
 	// with any type of body and a specified content type.
@@ -170282,13 +171030,13 @@ type ClientInterface interface {
 	// with any type of body and a specified content type.
 	//
 	// Create a round for a call.
-	ProposalProtectedCallsRoundsSetWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	ProposalProtectedCallsRoundsSetWithBody(ctx context.Context, uuid openapi_types.UUID, params *ProposalProtectedCallsRoundsSetParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ProposalProtectedCallsRoundsSet performs a POST /api/proposal-protected-calls/{uuid}/rounds/ (the `ProposalProtectedCallsRoundsSet` operationId) request.
 	// Takes a body of the `application/json` content type.
 	//
 	// Create a round for a call.
-	ProposalProtectedCallsRoundsSet(ctx context.Context, uuid openapi_types.UUID, body ProposalProtectedCallsRoundsSetJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	ProposalProtectedCallsRoundsSet(ctx context.Context, uuid openapi_types.UUID, params *ProposalProtectedCallsRoundsSetParams, body ProposalProtectedCallsRoundsSetJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ProposalProtectedCallsRoundsDestroy performs a DELETE /api/proposal-protected-calls/{uuid}/rounds/{obj_uuid}/ (the `ProposalProtectedCallsRoundsDestroy` operationId) request.
 	ProposalProtectedCallsRoundsDestroy(ctx context.Context, uuid string, objUuid string, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -173921,8 +174669,13 @@ type ClientInterface interface {
 	// Takes a body of the `application/json` content type.
 	SupportUsersMerge(ctx context.Context, uuid openapi_types.UUID, body SupportUsersMergeJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// SupportZammadWebhookWithBody performs a POST /api/support-zammad-webhook/ (the `SupportZammadWebhook` operationId) request,
+	// with any type of body and a specified content type.
+	SupportZammadWebhookWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// SupportZammadWebhook performs a POST /api/support-zammad-webhook/ (the `SupportZammadWebhook` operationId) request.
-	SupportZammadWebhook(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+	// Takes a body of the `application/json` content type.
+	SupportZammadWebhook(ctx context.Context, body SupportZammadWebhookJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// SupportSettingsAtlassianCurrentSettingsRetrieve performs a GET /api/support/settings/atlassian/current_settings/ (the `SupportSettingsAtlassianCurrentSettingsRetrieve` operationId) request.
 	//
@@ -232927,6 +233680,21 @@ func (c *Client) ProposalProposalsDiscardSuggestedReviewers(ctx context.Context,
 	return c.Client.Do(req)
 }
 
+// ProposalProposalsEarlierReportsList performs a GET /api/proposal-proposals/{uuid}/earlier_reports/ (the `ProposalProposalsEarlierReportsList` operationId) request.
+//
+// The report one of the proposal's workflow steps gave the earlier proposal this one resubmits, with the feedback of the earlier decision: one, or none when the step starts from none, the call's managers have not confirmed the resubmission or the earlier evaluation did not come to the step. For whoever holds the step's work once it has started and for those overseeing the call. Neither the earlier proposal nor its evaluators are named.
+func (c *Client) ProposalProposalsEarlierReportsList(ctx context.Context, uuid openapi_types.UUID, params *ProposalProposalsEarlierReportsListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewProposalProposalsEarlierReportsListRequest(c.Server, uuid, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // ProposalProposalsExtendContributionWithBody performs a POST /api/proposal-proposals/{uuid}/extend_contribution/ (the `ProposalProposalsExtendContribution` operationId) request,
 // with any type of body and a specified content type.
 //
@@ -233779,6 +234547,21 @@ func (c *Client) ProposalProposalsResourceUploadAnswerFileWithBody(ctx context.C
 	return c.Client.Do(req)
 }
 
+// ProposalProposalsResubmissionCandidatesList performs a GET /api/proposal-proposals/{uuid}/resubmission_candidates/ (the `ProposalProposalsResubmissionCandidatesList` operationId) request.
+//
+// The earlier proposals the caller may name as the one this draft resubmits: those they manage, of the same call or one of its predecessors, whose evaluation ended without an award and whose result is out. Empty on a call no step of which starts from an earlier report.
+func (c *Client) ProposalProposalsResubmissionCandidatesList(ctx context.Context, uuid openapi_types.UUID, params *ProposalProposalsResubmissionCandidatesListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewProposalProposalsResubmissionCandidatesListRequest(c.Server, uuid, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // ProposalProposalsReturnContributionWithBody performs a POST /api/proposal-proposals/{uuid}/return_contribution/ (the `ProposalProposalsReturnContribution` operationId) request,
 // with any type of body and a specified content type.
 //
@@ -233801,6 +234584,38 @@ func (c *Client) ProposalProposalsReturnContributionWithBody(ctx context.Context
 // Return the submitted contribution of a step others approve to its author, saying what to change. Its answers are kept; once it is submitted again everyone is asked to approve it anew. For whoever may approve it.
 func (c *Client) ProposalProposalsReturnContribution(ctx context.Context, uuid openapi_types.UUID, body ProposalProposalsReturnContributionJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewProposalProposalsReturnContributionRequest(c.Server, uuid, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ProposalProposalsReviewResubmissionWithBody performs a POST /api/proposal-proposals/{uuid}/review_resubmission/ (the `ProposalProposalsReviewResubmission` operationId) request,
+// with any type of body and a specified content type.
+//
+// Confirm that the proposal resubmits the earlier one its applicant names, or clear the link. For those who manage the call, until the report that starts from the earlier one is submitted. Logged on the proposal's event feed, which the applicant team does not read.
+func (c *Client) ProposalProposalsReviewResubmissionWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewProposalProposalsReviewResubmissionRequestWithBody(c.Server, uuid, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ProposalProposalsReviewResubmission performs a POST /api/proposal-proposals/{uuid}/review_resubmission/ (the `ProposalProposalsReviewResubmission` operationId) request.
+// Takes a body of the `application/json` content type.
+//
+// Confirm that the proposal resubmits the earlier one its applicant names, or clear the link. For those who manage the call, until the report that starts from the earlier one is submitted. Logged on the proposal's event feed, which the applicant team does not read.
+func (c *Client) ProposalProposalsReviewResubmission(ctx context.Context, uuid openapi_types.UUID, body ProposalProposalsReviewResubmissionJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewProposalProposalsReviewResubmissionRequest(c.Server, uuid, body)
 	if err != nil {
 		return nil, err
 	}
@@ -234031,6 +234846,38 @@ func (c *Client) ProposalProposalsSetAwardedDuration(ctx context.Context, uuid o
 	return c.Client.Do(req)
 }
 
+// ProposalProposalsSetEvaluationTrackWithBody performs a POST /api/proposal-proposals/{uuid}/set_evaluation_track/ (the `ProposalProposalsSetEvaluationTrack` operationId) request,
+// with any type of body and a specified content type.
+//
+// Move the proposal to another evaluation track of its call, with a reason. For those who manage the call, while the stage after the step that assigned the track runs. Steps of that stage the new track leaves out are skipped, and the reviews being written on them closed; those it adds start. Refused once work on a step it leaves out is submitted. Logged on the proposal's event feed, which the applicant team does not read.
+func (c *Client) ProposalProposalsSetEvaluationTrackWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewProposalProposalsSetEvaluationTrackRequestWithBody(c.Server, uuid, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ProposalProposalsSetEvaluationTrack performs a POST /api/proposal-proposals/{uuid}/set_evaluation_track/ (the `ProposalProposalsSetEvaluationTrack` operationId) request.
+// Takes a body of the `application/json` content type.
+//
+// Move the proposal to another evaluation track of its call, with a reason. For those who manage the call, while the stage after the step that assigned the track runs. Steps of that stage the new track leaves out are skipped, and the reviews being written on them closed; those it adds start. Refused once work on a step it leaves out is submitted. Logged on the proposal's event feed, which the applicant team does not read.
+func (c *Client) ProposalProposalsSetEvaluationTrack(ctx context.Context, uuid openapi_types.UUID, body ProposalProposalsSetEvaluationTrackJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewProposalProposalsSetEvaluationTrackRequest(c.Server, uuid, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // ProposalProposalsSetPanelWithBody performs a POST /api/proposal-proposals/{uuid}/set_panel/ (the `ProposalProposalsSetPanel` operationId) request,
 // with any type of body and a specified content type.
 //
@@ -234053,6 +234900,38 @@ func (c *Client) ProposalProposalsSetPanelWithBody(ctx context.Context, uuid ope
 // Move the proposal to another panel of its call, or off any panel. For those who manage the call and the completer of the proposal's running assignment step that assigns a role held through its panel. The chair the workflow assigned from the old panel, who has done nothing on the proposal yet, is revoked with the move; any other holder of a role held through the panel refuses it: revoke them first. When the proposal's assignment step is running, the new panel's chair takes the roles held by the panel's chair. Logged on the proposal's event feed, which the applicant team does not read.
 func (c *Client) ProposalProposalsSetPanel(ctx context.Context, uuid openapi_types.UUID, body ProposalProposalsSetPanelJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewProposalProposalsSetPanelRequest(c.Server, uuid, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ProposalProposalsSetResubmissionWithBody performs a POST /api/proposal-proposals/{uuid}/set_resubmission/ (the `ProposalProposalsSetResubmission` operationId) request,
+// with any type of body and a specified content type.
+//
+// Name the earlier proposal this draft resubmits, or none. The call's managers confirm it before the evaluation reads the earlier report.
+func (c *Client) ProposalProposalsSetResubmissionWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewProposalProposalsSetResubmissionRequestWithBody(c.Server, uuid, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ProposalProposalsSetResubmission performs a POST /api/proposal-proposals/{uuid}/set_resubmission/ (the `ProposalProposalsSetResubmission` operationId) request.
+// Takes a body of the `application/json` content type.
+//
+// Name the earlier proposal this draft resubmits, or none. The call's managers confirm it before the evaluation reads the earlier report.
+func (c *Client) ProposalProposalsSetResubmission(ctx context.Context, uuid openapi_types.UUID, body ProposalProposalsSetResubmissionJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewProposalProposalsSetResubmissionRequest(c.Server, uuid, body)
 	if err != nil {
 		return nil, err
 	}
@@ -236098,6 +236977,53 @@ func (c *Client) ProposalProtectedCallsNotificationPreviewSend(ctx context.Conte
 	return c.Client.Do(req)
 }
 
+// ProposalProtectedCallsNotificationSettingsList performs a GET /api/proposal-protected-calls/{uuid}/notification_settings/ (the `ProposalProtectedCallsNotificationSettingsList` operationId) request.
+//
+// Every mail the call may switch off, and whether it is sent. The mail of the workflow's steps is not listed: each notification rule of a step has its own switch. For those who configure the call, staff and support.
+func (c *Client) ProposalProtectedCallsNotificationSettingsList(ctx context.Context, uuid openapi_types.UUID, params *ProposalProtectedCallsNotificationSettingsListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewProposalProtectedCallsNotificationSettingsListRequest(c.Server, uuid, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ProposalProtectedCallsNotificationSettingsSetWithBody performs a PUT /api/proposal-protected-calls/{uuid}/notification_settings/ (the `ProposalProtectedCallsNotificationSettingsSet` operationId) request,
+// with any type of body and a specified content type.
+//
+// Switch one mail of the call off, or on again. A mail switched off is not sent to anyone, on this call only, and keeps its wording. A mail switched off for the whole portal stays off.
+func (c *Client) ProposalProtectedCallsNotificationSettingsSetWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewProposalProtectedCallsNotificationSettingsSetRequestWithBody(c.Server, uuid, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ProposalProtectedCallsNotificationSettingsSet performs a PUT /api/proposal-protected-calls/{uuid}/notification_settings/ (the `ProposalProtectedCallsNotificationSettingsSet` operationId) request.
+// Takes a body of the `application/json` content type.
+//
+// Switch one mail of the call off, or on again. A mail switched off is not sent to anyone, on this call only, and keeps its wording. A mail switched off for the whole portal stays off.
+func (c *Client) ProposalProtectedCallsNotificationSettingsSet(ctx context.Context, uuid openapi_types.UUID, body ProposalProtectedCallsNotificationSettingsSetJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewProposalProtectedCallsNotificationSettingsSetRequest(c.Server, uuid, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // ProposalProtectedCallsNotifyProposalsWithBody performs a POST /api/proposal-protected-calls/{uuid}/notify-proposals/ (the `ProposalProtectedCallsNotifyProposals` operationId) request,
 // with any type of body and a specified content type.
 //
@@ -236378,6 +237304,38 @@ func (c *Client) ProposalProtectedCallsOfferingsUpdateWithBody(ctx context.Conte
 // Takes a body of the `application/json` content type.
 func (c *Client) ProposalProtectedCallsOfferingsUpdate(ctx context.Context, uuid string, objUuid string, body ProposalProtectedCallsOfferingsUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewProposalProtectedCallsOfferingsUpdateRequest(c.Server, uuid, objUuid, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ProposalProtectedCallsOfferingContactEmailWithBody performs a POST /api/proposal-protected-calls/{uuid}/offerings/{obj_uuid}/contact_email/ (the `ProposalProtectedCallsOfferingContactEmail` operationId) request,
+// with any type of body and a specified content type.
+//
+// Set where the provider of a call offering is reached about its awards, in any state of the offering; empty for the offering's managers. It receives the mail about the conditions of an award.
+func (c *Client) ProposalProtectedCallsOfferingContactEmailWithBody(ctx context.Context, uuid string, objUuid string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewProposalProtectedCallsOfferingContactEmailRequestWithBody(c.Server, uuid, objUuid, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ProposalProtectedCallsOfferingContactEmail performs a POST /api/proposal-protected-calls/{uuid}/offerings/{obj_uuid}/contact_email/ (the `ProposalProtectedCallsOfferingContactEmail` operationId) request.
+// Takes a body of the `application/json` content type.
+//
+// Set where the provider of a call offering is reached about its awards, in any state of the offering; empty for the offering's managers. It receives the mail about the conditions of an award.
+func (c *Client) ProposalProtectedCallsOfferingContactEmail(ctx context.Context, uuid string, objUuid string, body ProposalProtectedCallsOfferingContactEmailJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewProposalProtectedCallsOfferingContactEmailRequest(c.Server, uuid, objUuid, body)
 	if err != nil {
 		return nil, err
 	}
@@ -237284,8 +238242,8 @@ func (c *Client) ProposalProtectedCallsRoundsList(ctx context.Context, uuid open
 // with any type of body and a specified content type.
 //
 // Create a round for a call.
-func (c *Client) ProposalProtectedCallsRoundsSetWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewProposalProtectedCallsRoundsSetRequestWithBody(c.Server, uuid, contentType, body)
+func (c *Client) ProposalProtectedCallsRoundsSetWithBody(ctx context.Context, uuid openapi_types.UUID, params *ProposalProtectedCallsRoundsSetParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewProposalProtectedCallsRoundsSetRequestWithBody(c.Server, uuid, params, contentType, body)
 	if err != nil {
 		return nil, err
 	}
@@ -237300,8 +238258,8 @@ func (c *Client) ProposalProtectedCallsRoundsSetWithBody(ctx context.Context, uu
 // Takes a body of the `application/json` content type.
 //
 // Create a round for a call.
-func (c *Client) ProposalProtectedCallsRoundsSet(ctx context.Context, uuid openapi_types.UUID, body ProposalProtectedCallsRoundsSetJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewProposalProtectedCallsRoundsSetRequest(c.Server, uuid, body)
+func (c *Client) ProposalProtectedCallsRoundsSet(ctx context.Context, uuid openapi_types.UUID, params *ProposalProtectedCallsRoundsSetParams, body ProposalProtectedCallsRoundsSetJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewProposalProtectedCallsRoundsSetRequest(c.Server, uuid, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -248189,9 +249147,24 @@ func (c *Client) SupportUsersMerge(ctx context.Context, uuid openapi_types.UUID,
 	return c.Client.Do(req)
 }
 
+// SupportZammadWebhookWithBody performs a POST /api/support-zammad-webhook/ (the `SupportZammadWebhook` operationId) request,
+// with any type of body and a specified content type.
+func (c *Client) SupportZammadWebhookWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSupportZammadWebhookRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // SupportZammadWebhook performs a POST /api/support-zammad-webhook/ (the `SupportZammadWebhook` operationId) request.
-func (c *Client) SupportZammadWebhook(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewSupportZammadWebhookRequest(c.Server)
+// Takes a body of the `application/json` content type.
+func (c *Client) SupportZammadWebhook(ctx context.Context, body SupportZammadWebhookJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSupportZammadWebhookRequest(c.Server, body)
 	if err != nil {
 		return nil, err
 	}
@@ -459923,6 +460896,18 @@ func NewProposalProposalsListRequest(server string, params *ProposalProposalsLis
 
 		}
 
+		if params.EvaluationTrack != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "evaluation_track", *params.EvaluationTrack, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.Field != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "field", *params.Field, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
@@ -460256,6 +461241,18 @@ func NewProposalProposalsCountRequest(server string, params *ProposalProposalsCo
 		if params.CreatedByUuid != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "created_by_uuid", *params.CreatedByUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.EvaluationTrack != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "evaluation_track", *params.EvaluationTrack, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -460653,6 +461650,18 @@ func NewProposalProposalsFacetsListRequest(server string, params *ProposalPropos
 		if params.CreatedByUuid != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "created_by_uuid", *params.CreatedByUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.EvaluationTrack != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "evaluation_track", *params.EvaluationTrack, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -461238,6 +462247,18 @@ func NewProposalProposalsAdministrativeChecksListRequest(server string, uuid ope
 		if params.CreatedByUuid != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "created_by_uuid", *params.CreatedByUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.EvaluationTrack != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "evaluation_track", *params.EvaluationTrack, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -462161,6 +463182,18 @@ func NewProposalProposalsChangeRequestsListRequest(server string, uuid openapi_t
 
 		}
 
+		if params.EvaluationTrack != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "evaluation_track", *params.EvaluationTrack, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.FinalReportOverdue != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "final_report_overdue", *params.FinalReportOverdue, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
@@ -462699,6 +463732,18 @@ func NewProposalProposalsContributionsListRequest(server string, uuid openapi_ty
 		if params.CreatedByUuid != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "created_by_uuid", *params.CreatedByUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.EvaluationTrack != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "evaluation_track", *params.EvaluationTrack, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -463256,6 +464301,18 @@ func NewProposalProposalsDiscardSuggestedReviewersRequestWithBody(server string,
 
 		}
 
+		if params.EvaluationTrack != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "evaluation_track", *params.EvaluationTrack, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.FinalReportOverdue != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "final_report_overdue", *params.FinalReportOverdue, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
@@ -463508,6 +464565,339 @@ func NewProposalProposalsDiscardSuggestedReviewersRequestWithBody(server string,
 	}
 
 	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewProposalProposalsEarlierReportsListRequest constructs an http.Request for the ProposalProposalsEarlierReportsList method
+func NewProposalProposalsEarlierReportsListRequest(server string, uuid openapi_types.UUID, params *ProposalProposalsEarlierReportsListParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/proposal-proposals/%s/earlier_reports/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.AsRole != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "as_role", *params.AsRole, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.CallUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "call_uuid", *params.CallUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ChangesRequested != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "changes_requested", *params.ChangesRequested, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.CreatedByUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "created_by_uuid", *params.CreatedByUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.EvaluationTrack != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "evaluation_track", *params.EvaluationTrack, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.FinalReportOverdue != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "final_report_overdue", *params.FinalReportOverdue, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Involved != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "involved", *params.Involved, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.MyProposals != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "my_proposals", *params.MyProposals, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Name != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "name", *params.Name, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.O != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", false, "o", *params.O, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.OrganizationUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "organization_uuid", *params.OrganizationUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PanelUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "panel_uuid", *params.PanelUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PostAwardStatus != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "post_award_status", *params.PostAwardStatus, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Query != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "query", *params.Query, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Round != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "round", *params.Round, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.RoundUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "round_uuid", *params.RoundUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.RunPhase != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "run_phase", *params.RunPhase, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.RunState != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "run_state", *params.RunState, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ScienceDomainUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "science_domain_uuid", *params.ScienceDomainUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ScienceSubDomainUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "science_sub_domain_uuid", *params.ScienceSubDomainUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Slug != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "slug", *params.Slug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.State != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "state", *params.State, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "step_uuid", params.StepUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
+		}
+
+		if params.WorkflowStep != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", false, "workflow_step", *params.WorkflowStep, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
 
 	return req, nil
 }
@@ -464257,6 +465647,18 @@ func NewProposalProposalsOfferingAssessmentsListRequest(server string, uuid open
 		if params.CreatedByUuid != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "created_by_uuid", *params.CreatedByUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.EvaluationTrack != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "evaluation_track", *params.EvaluationTrack, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -465017,6 +466419,18 @@ func NewProposalProposalsReleasedReportsListRequest(server string, uuid openapi_
 		if params.CreatedByUuid != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "created_by_uuid", *params.CreatedByUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.EvaluationTrack != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "evaluation_track", *params.EvaluationTrack, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -466090,6 +467504,331 @@ func NewProposalProposalsResourceUploadAnswerFileRequestWithBody(server string, 
 	return req, nil
 }
 
+// NewProposalProposalsResubmissionCandidatesListRequest constructs an http.Request for the ProposalProposalsResubmissionCandidatesList method
+func NewProposalProposalsResubmissionCandidatesListRequest(server string, uuid openapi_types.UUID, params *ProposalProposalsResubmissionCandidatesListParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/proposal-proposals/%s/resubmission_candidates/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.AsRole != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "as_role", *params.AsRole, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.CallUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "call_uuid", *params.CallUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ChangesRequested != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "changes_requested", *params.ChangesRequested, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.CreatedByUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "created_by_uuid", *params.CreatedByUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.EvaluationTrack != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "evaluation_track", *params.EvaluationTrack, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.FinalReportOverdue != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "final_report_overdue", *params.FinalReportOverdue, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Involved != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "involved", *params.Involved, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.MyProposals != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "my_proposals", *params.MyProposals, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Name != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "name", *params.Name, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.O != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", false, "o", *params.O, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.OrganizationUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "organization_uuid", *params.OrganizationUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PanelUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "panel_uuid", *params.PanelUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PostAwardStatus != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "post_award_status", *params.PostAwardStatus, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Query != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "query", *params.Query, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Round != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "round", *params.Round, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.RoundUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "round_uuid", *params.RoundUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.RunPhase != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "run_phase", *params.RunPhase, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.RunState != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "run_state", *params.RunState, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ScienceDomainUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "science_domain_uuid", *params.ScienceDomainUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ScienceSubDomainUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "science_sub_domain_uuid", *params.ScienceSubDomainUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Slug != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "slug", *params.Slug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.State != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "state", *params.State, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.WorkflowStep != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", false, "workflow_step", *params.WorkflowStep, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewProposalProposalsReturnContributionRequest calls the generic ProposalProposalsReturnContribution builder with application/json body
 func NewProposalProposalsReturnContributionRequest(server string, uuid openapi_types.UUID, body ProposalProposalsReturnContributionJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
@@ -466118,6 +467857,53 @@ func NewProposalProposalsReturnContributionRequestWithBody(server string, uuid o
 	}
 
 	operationPath := fmt.Sprintf("/api/proposal-proposals/%s/return_contribution/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewProposalProposalsReviewResubmissionRequest calls the generic ProposalProposalsReviewResubmission builder with application/json body
+func NewProposalProposalsReviewResubmissionRequest(server string, uuid openapi_types.UUID, body ProposalProposalsReviewResubmissionJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewProposalProposalsReviewResubmissionRequestWithBody(server, uuid, "application/json", bodyReader)
+}
+
+// NewProposalProposalsReviewResubmissionRequestWithBody constructs an http.Request for the ProposalProposalsReviewResubmission method, with any body, and a specified content type
+func NewProposalProposalsReviewResubmissionRequestWithBody(server string, uuid openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/proposal-proposals/%s/review_resubmission/", pathParam0)
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -466739,6 +468525,53 @@ func NewProposalProposalsSetAwardedDurationRequestWithBody(server string, uuid o
 	return req, nil
 }
 
+// NewProposalProposalsSetEvaluationTrackRequest calls the generic ProposalProposalsSetEvaluationTrack builder with application/json body
+func NewProposalProposalsSetEvaluationTrackRequest(server string, uuid openapi_types.UUID, body ProposalProposalsSetEvaluationTrackJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewProposalProposalsSetEvaluationTrackRequestWithBody(server, uuid, "application/json", bodyReader)
+}
+
+// NewProposalProposalsSetEvaluationTrackRequestWithBody constructs an http.Request for the ProposalProposalsSetEvaluationTrack method, with any body, and a specified content type
+func NewProposalProposalsSetEvaluationTrackRequestWithBody(server string, uuid openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/proposal-proposals/%s/set_evaluation_track/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewProposalProposalsSetPanelRequest calls the generic ProposalProposalsSetPanel builder with application/json body
 func NewProposalProposalsSetPanelRequest(server string, uuid openapi_types.UUID, body ProposalProposalsSetPanelJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
@@ -466767,6 +468600,53 @@ func NewProposalProposalsSetPanelRequestWithBody(server string, uuid openapi_typ
 	}
 
 	operationPath := fmt.Sprintf("/api/proposal-proposals/%s/set_panel/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewProposalProposalsSetResubmissionRequest calls the generic ProposalProposalsSetResubmission builder with application/json body
+func NewProposalProposalsSetResubmissionRequest(server string, uuid openapi_types.UUID, body ProposalProposalsSetResubmissionJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewProposalProposalsSetResubmissionRequestWithBody(server, uuid, "application/json", bodyReader)
+}
+
+// NewProposalProposalsSetResubmissionRequestWithBody constructs an http.Request for the ProposalProposalsSetResubmission method, with any body, and a specified content type
+func NewProposalProposalsSetResubmissionRequestWithBody(server string, uuid openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/proposal-proposals/%s/set_resubmission/", pathParam0)
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -466907,6 +468787,18 @@ func NewProposalProposalsStepChecklistResponsesListRequest(server string, uuid o
 		if params.CreatedByUuid != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "created_by_uuid", *params.CreatedByUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.EvaluationTrack != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "evaluation_track", *params.EvaluationTrack, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -467365,6 +469257,18 @@ func NewProposalProposalsStepInputsListRequest(server string, uuid openapi_types
 		if params.CreatedByUuid != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "created_by_uuid", *params.CreatedByUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.EvaluationTrack != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "evaluation_track", *params.EvaluationTrack, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -467889,6 +469793,18 @@ func NewProposalProposalsSubmitChangesRequest(server string, uuid openapi_types.
 		if params.CreatedByUuid != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "created_by_uuid", *params.CreatedByUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.EvaluationTrack != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "evaluation_track", *params.EvaluationTrack, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -468884,6 +470800,18 @@ func NewProposalProposalsWorkflowStatesListRequest(server string, uuid openapi_t
 		if params.CreatedByUuid != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "created_by_uuid", *params.CreatedByUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.EvaluationTrack != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "evaluation_track", *params.EvaluationTrack, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -475135,6 +477063,126 @@ func NewProposalProtectedCallsNotificationPreviewSendRequestWithBody(server stri
 	return req, nil
 }
 
+// NewProposalProtectedCallsNotificationSettingsListRequest constructs an http.Request for the ProposalProtectedCallsNotificationSettingsList method
+func NewProposalProtectedCallsNotificationSettingsListRequest(server string, uuid openapi_types.UUID, params *ProposalProtectedCallsNotificationSettingsListParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/proposal-protected-calls/%s/notification_settings/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Page != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page", *params.Page, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PageSize != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page_size", *params.PageSize, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewProposalProtectedCallsNotificationSettingsSetRequest calls the generic ProposalProtectedCallsNotificationSettingsSet builder with application/json body
+func NewProposalProtectedCallsNotificationSettingsSetRequest(server string, uuid openapi_types.UUID, body ProposalProtectedCallsNotificationSettingsSetJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewProposalProtectedCallsNotificationSettingsSetRequestWithBody(server, uuid, "application/json", bodyReader)
+}
+
+// NewProposalProtectedCallsNotificationSettingsSetRequestWithBody constructs an http.Request for the ProposalProtectedCallsNotificationSettingsSet method, with any body, and a specified content type
+func NewProposalProtectedCallsNotificationSettingsSetRequestWithBody(server string, uuid openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/proposal-protected-calls/%s/notification_settings/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewProposalProtectedCallsNotifyProposalsRequest calls the generic ProposalProtectedCallsNotifyProposals builder with application/json body
 func NewProposalProtectedCallsNotifyProposalsRequest(server string, uuid openapi_types.UUID, body ProposalProtectedCallsNotifyProposalsJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
@@ -475805,6 +477853,60 @@ func NewProposalProtectedCallsOfferingsUpdateRequestWithBody(server string, uuid
 	}
 
 	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewProposalProtectedCallsOfferingContactEmailRequest calls the generic ProposalProtectedCallsOfferingContactEmail builder with application/json body
+func NewProposalProtectedCallsOfferingContactEmailRequest(server string, uuid string, objUuid string, body ProposalProtectedCallsOfferingContactEmailJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewProposalProtectedCallsOfferingContactEmailRequestWithBody(server, uuid, objUuid, "application/json", bodyReader)
+}
+
+// NewProposalProtectedCallsOfferingContactEmailRequestWithBody constructs an http.Request for the ProposalProtectedCallsOfferingContactEmail method, with any body, and a specified content type
+func NewProposalProtectedCallsOfferingContactEmailRequestWithBody(server string, uuid string, objUuid string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "obj_uuid", objUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/proposal-protected-calls/%s/offerings/%s/contact_email/", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
 	if err != nil {
 		return nil, err
 	}
@@ -479075,18 +481177,18 @@ func NewProposalProtectedCallsRoundsListRequest(server string, uuid openapi_type
 }
 
 // NewProposalProtectedCallsRoundsSetRequest calls the generic ProposalProtectedCallsRoundsSet builder with application/json body
-func NewProposalProtectedCallsRoundsSetRequest(server string, uuid openapi_types.UUID, body ProposalProtectedCallsRoundsSetJSONRequestBody) (*http.Request, error) {
+func NewProposalProtectedCallsRoundsSetRequest(server string, uuid openapi_types.UUID, params *ProposalProtectedCallsRoundsSetParams, body ProposalProtectedCallsRoundsSetJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	buf, err := json.Marshal(body)
 	if err != nil {
 		return nil, err
 	}
 	bodyReader = bytes.NewReader(buf)
-	return NewProposalProtectedCallsRoundsSetRequestWithBody(server, uuid, "application/json", bodyReader)
+	return NewProposalProtectedCallsRoundsSetRequestWithBody(server, uuid, params, "application/json", bodyReader)
 }
 
 // NewProposalProtectedCallsRoundsSetRequestWithBody constructs an http.Request for the ProposalProtectedCallsRoundsSet method, with any body, and a specified content type
-func NewProposalProtectedCallsRoundsSetRequestWithBody(server string, uuid openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+func NewProposalProtectedCallsRoundsSetRequestWithBody(server string, uuid openapi_types.UUID, params *ProposalProtectedCallsRoundsSetParams, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -479109,6 +481211,45 @@ func NewProposalProtectedCallsRoundsSetRequestWithBody(server string, uuid opena
 	queryURL, err := serverURL.Parse(operationPath)
 	if err != nil {
 		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Count != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "count", *params.Count, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Repeat != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "repeat", *params.Repeat, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
 	}
 
 	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
@@ -515116,8 +517257,19 @@ func NewSupportUsersMergeRequestWithBody(server string, uuid openapi_types.UUID,
 	return req, nil
 }
 
-// NewSupportZammadWebhookRequest constructs an http.Request for the SupportZammadWebhook method
-func NewSupportZammadWebhookRequest(server string) (*http.Request, error) {
+// NewSupportZammadWebhookRequest calls the generic SupportZammadWebhook builder with application/json body
+func NewSupportZammadWebhookRequest(server string, body SupportZammadWebhookJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewSupportZammadWebhookRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewSupportZammadWebhookRequestWithBody constructs an http.Request for the SupportZammadWebhook method, with any body, and a specified content type
+func NewSupportZammadWebhookRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	serverURL, err := url.Parse(server)
@@ -515135,10 +517287,12 @@ func NewSupportZammadWebhookRequest(server string) (*http.Request, error) {
 		return nil, err
 	}
 
-	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
 	if err != nil {
 		return nil, err
 	}
+
+	req.Header.Add("Content-Type", contentType)
 
 	return req, nil
 }
@@ -557420,6 +559574,13 @@ type ClientWithResponsesInterface interface {
 	// Set suggested reviewers aside, unless already invited.
 	ProposalProposalsDiscardSuggestedReviewersWithResponse(ctx context.Context, uuid openapi_types.UUID, params *ProposalProposalsDiscardSuggestedReviewersParams, body ProposalProposalsDiscardSuggestedReviewersJSONRequestBody, reqEditors ...RequestEditorFn) (*ProposalProposalsDiscardSuggestedReviewersResponse, error)
 
+	// ProposalProposalsEarlierReportsListWithResponse performs a GET /api/proposal-proposals/{uuid}/earlier_reports/ (the `ProposalProposalsEarlierReportsList` operationId) request.
+	//
+	// The report one of the proposal's workflow steps gave the earlier proposal this one resubmits, with the feedback of the earlier decision: one, or none when the step starts from none, the call's managers have not confirmed the resubmission or the earlier evaluation did not come to the step. For whoever holds the step's work once it has started and for those overseeing the call. Neither the earlier proposal nor its evaluators are named.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	ProposalProposalsEarlierReportsListWithResponse(ctx context.Context, uuid openapi_types.UUID, params *ProposalProposalsEarlierReportsListParams, reqEditors ...RequestEditorFn) (*ProposalProposalsEarlierReportsListResponse, error)
+
 	// ProposalProposalsExtendContributionWithBodyWithResponse performs a POST /api/proposal-proposals/{uuid}/extend_contribution/ (the `ProposalProposalsExtendContribution` operationId) request,
 	// with any type of body and a specified content type.
 	//
@@ -557798,6 +559959,13 @@ type ClientWithResponsesInterface interface {
 	// Returns a wrapper object for the known response body format(s).
 	ProposalProposalsResourceUploadAnswerFileWithBodyWithResponse(ctx context.Context, uuid string, objUuid string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ProposalProposalsResourceUploadAnswerFileResponse, error)
 
+	// ProposalProposalsResubmissionCandidatesListWithResponse performs a GET /api/proposal-proposals/{uuid}/resubmission_candidates/ (the `ProposalProposalsResubmissionCandidatesList` operationId) request.
+	//
+	// The earlier proposals the caller may name as the one this draft resubmits: those they manage, of the same call or one of its predecessors, whose evaluation ended without an award and whose result is out. Empty on a call no step of which starts from an earlier report.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	ProposalProposalsResubmissionCandidatesListWithResponse(ctx context.Context, uuid openapi_types.UUID, params *ProposalProposalsResubmissionCandidatesListParams, reqEditors ...RequestEditorFn) (*ProposalProposalsResubmissionCandidatesListResponse, error)
+
 	// ProposalProposalsReturnContributionWithBodyWithResponse performs a POST /api/proposal-proposals/{uuid}/return_contribution/ (the `ProposalProposalsReturnContribution` operationId) request,
 	// with any type of body and a specified content type.
 	//
@@ -557811,6 +559979,20 @@ type ClientWithResponsesInterface interface {
 	//
 	// Return the submitted contribution of a step others approve to its author, saying what to change. Its answers are kept; once it is submitted again everyone is asked to approve it anew. For whoever may approve it.
 	ProposalProposalsReturnContributionWithResponse(ctx context.Context, uuid openapi_types.UUID, body ProposalProposalsReturnContributionJSONRequestBody, reqEditors ...RequestEditorFn) (*ProposalProposalsReturnContributionResponse, error)
+
+	// ProposalProposalsReviewResubmissionWithBodyWithResponse performs a POST /api/proposal-proposals/{uuid}/review_resubmission/ (the `ProposalProposalsReviewResubmission` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Confirm that the proposal resubmits the earlier one its applicant names, or clear the link. For those who manage the call, until the report that starts from the earlier one is submitted. Logged on the proposal's event feed, which the applicant team does not read.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	ProposalProposalsReviewResubmissionWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ProposalProposalsReviewResubmissionResponse, error)
+
+	// ProposalProposalsReviewResubmissionWithResponse performs a POST /api/proposal-proposals/{uuid}/review_resubmission/ (the `ProposalProposalsReviewResubmission` operationId) request.
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Confirm that the proposal resubmits the earlier one its applicant names, or clear the link. For those who manage the call, until the report that starts from the earlier one is submitted. Logged on the proposal's event feed, which the applicant team does not read.
+	ProposalProposalsReviewResubmissionWithResponse(ctx context.Context, uuid openapi_types.UUID, body ProposalProposalsReviewResubmissionJSONRequestBody, reqEditors ...RequestEditorFn) (*ProposalProposalsReviewResubmissionResponse, error)
 
 	// ProposalProposalsReviewerSuggestionCandidatesListWithResponse performs a GET /api/proposal-proposals/{uuid}/reviewer_suggestion_candidates/ (the `ProposalProposalsReviewerSuggestionCandidatesList` operationId) request.
 	//
@@ -557912,6 +560094,20 @@ type ClientWithResponsesInterface interface {
 	// Set the project length the award grants, from the call's allowed_duration_months. Call managers only, while the allocation decision is in progress.
 	ProposalProposalsSetAwardedDurationWithResponse(ctx context.Context, uuid openapi_types.UUID, body ProposalProposalsSetAwardedDurationJSONRequestBody, reqEditors ...RequestEditorFn) (*ProposalProposalsSetAwardedDurationResponse, error)
 
+	// ProposalProposalsSetEvaluationTrackWithBodyWithResponse performs a POST /api/proposal-proposals/{uuid}/set_evaluation_track/ (the `ProposalProposalsSetEvaluationTrack` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Move the proposal to another evaluation track of its call, with a reason. For those who manage the call, while the stage after the step that assigned the track runs. Steps of that stage the new track leaves out are skipped, and the reviews being written on them closed; those it adds start. Refused once work on a step it leaves out is submitted. Logged on the proposal's event feed, which the applicant team does not read.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	ProposalProposalsSetEvaluationTrackWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ProposalProposalsSetEvaluationTrackResponse, error)
+
+	// ProposalProposalsSetEvaluationTrackWithResponse performs a POST /api/proposal-proposals/{uuid}/set_evaluation_track/ (the `ProposalProposalsSetEvaluationTrack` operationId) request.
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Move the proposal to another evaluation track of its call, with a reason. For those who manage the call, while the stage after the step that assigned the track runs. Steps of that stage the new track leaves out are skipped, and the reviews being written on them closed; those it adds start. Refused once work on a step it leaves out is submitted. Logged on the proposal's event feed, which the applicant team does not read.
+	ProposalProposalsSetEvaluationTrackWithResponse(ctx context.Context, uuid openapi_types.UUID, body ProposalProposalsSetEvaluationTrackJSONRequestBody, reqEditors ...RequestEditorFn) (*ProposalProposalsSetEvaluationTrackResponse, error)
+
 	// ProposalProposalsSetPanelWithBodyWithResponse performs a POST /api/proposal-proposals/{uuid}/set_panel/ (the `ProposalProposalsSetPanel` operationId) request,
 	// with any type of body and a specified content type.
 	//
@@ -557925,6 +560121,20 @@ type ClientWithResponsesInterface interface {
 	//
 	// Move the proposal to another panel of its call, or off any panel. For those who manage the call and the completer of the proposal's running assignment step that assigns a role held through its panel. The chair the workflow assigned from the old panel, who has done nothing on the proposal yet, is revoked with the move; any other holder of a role held through the panel refuses it: revoke them first. When the proposal's assignment step is running, the new panel's chair takes the roles held by the panel's chair. Logged on the proposal's event feed, which the applicant team does not read.
 	ProposalProposalsSetPanelWithResponse(ctx context.Context, uuid openapi_types.UUID, body ProposalProposalsSetPanelJSONRequestBody, reqEditors ...RequestEditorFn) (*ProposalProposalsSetPanelResponse, error)
+
+	// ProposalProposalsSetResubmissionWithBodyWithResponse performs a POST /api/proposal-proposals/{uuid}/set_resubmission/ (the `ProposalProposalsSetResubmission` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Name the earlier proposal this draft resubmits, or none. The call's managers confirm it before the evaluation reads the earlier report.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	ProposalProposalsSetResubmissionWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ProposalProposalsSetResubmissionResponse, error)
+
+	// ProposalProposalsSetResubmissionWithResponse performs a POST /api/proposal-proposals/{uuid}/set_resubmission/ (the `ProposalProposalsSetResubmission` operationId) request.
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Name the earlier proposal this draft resubmits, or none. The call's managers confirm it before the evaluation reads the earlier report.
+	ProposalProposalsSetResubmissionWithResponse(ctx context.Context, uuid openapi_types.UUID, body ProposalProposalsSetResubmissionJSONRequestBody, reqEditors ...RequestEditorFn) (*ProposalProposalsSetResubmissionResponse, error)
 
 	// ProposalProposalsSetRoleLeadWithBodyWithResponse performs a POST /api/proposal-proposals/{uuid}/set_role_lead/ (the `ProposalProposalsSetRoleLead` operationId) request,
 	// with any type of body and a specified content type.
@@ -558839,6 +561049,27 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /api/proposal-protected-calls/{uuid}/notification_preview_send/ (the `ProposalProtectedCallsNotificationPreviewSend` operationId).
 	ProposalProtectedCallsNotificationPreviewSendWithResponse(ctx context.Context, uuid openapi_types.UUID, body ProposalProtectedCallsNotificationPreviewSendJSONRequestBody, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsNotificationPreviewSendResponse, error)
 
+	// ProposalProtectedCallsNotificationSettingsListWithResponse performs a GET /api/proposal-protected-calls/{uuid}/notification_settings/ (the `ProposalProtectedCallsNotificationSettingsList` operationId) request.
+	//
+	// Every mail the call may switch off, and whether it is sent. The mail of the workflow's steps is not listed: each notification rule of a step has its own switch. For those who configure the call, staff and support.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	ProposalProtectedCallsNotificationSettingsListWithResponse(ctx context.Context, uuid openapi_types.UUID, params *ProposalProtectedCallsNotificationSettingsListParams, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsNotificationSettingsListResponse, error)
+
+	// ProposalProtectedCallsNotificationSettingsSetWithBodyWithResponse performs a PUT /api/proposal-protected-calls/{uuid}/notification_settings/ (the `ProposalProtectedCallsNotificationSettingsSet` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Switch one mail of the call off, or on again. A mail switched off is not sent to anyone, on this call only, and keeps its wording. A mail switched off for the whole portal stays off.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	ProposalProtectedCallsNotificationSettingsSetWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsNotificationSettingsSetResponse, error)
+
+	// ProposalProtectedCallsNotificationSettingsSetWithResponse performs a PUT /api/proposal-protected-calls/{uuid}/notification_settings/ (the `ProposalProtectedCallsNotificationSettingsSet` operationId) request.
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Switch one mail of the call off, or on again. A mail switched off is not sent to anyone, on this call only, and keeps its wording. A mail switched off for the whole portal stays off.
+	ProposalProtectedCallsNotificationSettingsSetWithResponse(ctx context.Context, uuid openapi_types.UUID, body ProposalProtectedCallsNotificationSettingsSetJSONRequestBody, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsNotificationSettingsSetResponse, error)
+
 	// ProposalProtectedCallsNotifyProposalsWithBodyWithResponse performs a POST /api/proposal-protected-calls/{uuid}/notify-proposals/ (the `ProposalProtectedCallsNotifyProposals` operationId) request,
 	// with any type of body and a specified content type.
 	//
@@ -558954,6 +561185,20 @@ type ClientWithResponsesInterface interface {
 	// ProposalProtectedCallsOfferingsUpdateWithResponse performs a PUT /api/proposal-protected-calls/{uuid}/offerings/{obj_uuid}/ (the `ProposalProtectedCallsOfferingsUpdate` operationId) request.
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	ProposalProtectedCallsOfferingsUpdateWithResponse(ctx context.Context, uuid string, objUuid string, body ProposalProtectedCallsOfferingsUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsOfferingsUpdateResponse, error)
+
+	// ProposalProtectedCallsOfferingContactEmailWithBodyWithResponse performs a POST /api/proposal-protected-calls/{uuid}/offerings/{obj_uuid}/contact_email/ (the `ProposalProtectedCallsOfferingContactEmail` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Set where the provider of a call offering is reached about its awards, in any state of the offering; empty for the offering's managers. It receives the mail about the conditions of an award.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	ProposalProtectedCallsOfferingContactEmailWithBodyWithResponse(ctx context.Context, uuid string, objUuid string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsOfferingContactEmailResponse, error)
+
+	// ProposalProtectedCallsOfferingContactEmailWithResponse performs a POST /api/proposal-protected-calls/{uuid}/offerings/{obj_uuid}/contact_email/ (the `ProposalProtectedCallsOfferingContactEmail` operationId) request.
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Set where the provider of a call offering is reached about its awards, in any state of the offering; empty for the offering's managers. It receives the mail about the conditions of an award.
+	ProposalProtectedCallsOfferingContactEmailWithResponse(ctx context.Context, uuid string, objUuid string, body ProposalProtectedCallsOfferingContactEmailJSONRequestBody, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsOfferingContactEmailResponse, error)
 
 	// ProposalProtectedCallsOfferingOptionalToAcceptWithBodyWithResponse performs a POST /api/proposal-protected-calls/{uuid}/offerings/{obj_uuid}/optional_to_accept/ (the `ProposalProtectedCallsOfferingOptionalToAccept` operationId) request,
 	// with any type of body and a specified content type.
@@ -559337,13 +561582,13 @@ type ClientWithResponsesInterface interface {
 	// Create a round for a call.
 	//
 	// Returns a wrapper object for the known response body format(s).
-	ProposalProtectedCallsRoundsSetWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsRoundsSetResponse, error)
+	ProposalProtectedCallsRoundsSetWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, params *ProposalProtectedCallsRoundsSetParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsRoundsSetResponse, error)
 
 	// ProposalProtectedCallsRoundsSetWithResponse performs a POST /api/proposal-protected-calls/{uuid}/rounds/ (the `ProposalProtectedCallsRoundsSet` operationId) request.
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Create a round for a call.
-	ProposalProtectedCallsRoundsSetWithResponse(ctx context.Context, uuid openapi_types.UUID, body ProposalProtectedCallsRoundsSetJSONRequestBody, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsRoundsSetResponse, error)
+	ProposalProtectedCallsRoundsSetWithResponse(ctx context.Context, uuid openapi_types.UUID, params *ProposalProtectedCallsRoundsSetParams, body ProposalProtectedCallsRoundsSetJSONRequestBody, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsRoundsSetResponse, error)
 
 	// ProposalProtectedCallsRoundsDestroyWithResponse performs a DELETE /api/proposal-protected-calls/{uuid}/rounds/{obj_uuid}/ (the `ProposalProtectedCallsRoundsDestroy` operationId) request.
 	//
@@ -563974,10 +566219,15 @@ type ClientWithResponsesInterface interface {
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	SupportUsersMergeWithResponse(ctx context.Context, uuid openapi_types.UUID, body SupportUsersMergeJSONRequestBody, reqEditors ...RequestEditorFn) (*SupportUsersMergeResponse, error)
 
-	// SupportZammadWebhookWithResponse performs a POST /api/support-zammad-webhook/ (the `SupportZammadWebhook` operationId) request.
+	// SupportZammadWebhookWithBodyWithResponse performs a POST /api/support-zammad-webhook/ (the `SupportZammadWebhook` operationId) request,
+	// with any type of body and a specified content type.
 	//
 	// Returns a wrapper object for the known response body format(s).
-	SupportZammadWebhookWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*SupportZammadWebhookResponse, error)
+	SupportZammadWebhookWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SupportZammadWebhookResponse, error)
+
+	// SupportZammadWebhookWithResponse performs a POST /api/support-zammad-webhook/ (the `SupportZammadWebhook` operationId) request.
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	SupportZammadWebhookWithResponse(ctx context.Context, body SupportZammadWebhookJSONRequestBody, reqEditors ...RequestEditorFn) (*SupportZammadWebhookResponse, error)
 
 	// SupportSettingsAtlassianCurrentSettingsRetrieveWithResponse performs a GET /api/support/settings/atlassian/current_settings/ (the `SupportSettingsAtlassianCurrentSettingsRetrieve` operationId) request.
 	//
@@ -672011,6 +674261,54 @@ func (r ProposalProposalsDiscardSuggestedReviewersResponse) ContentType() string
 	return ""
 }
 
+// ProposalProposalsEarlierReportsListResponse200Headers the declared response headers of an HTTP 200 response for ProposalProposalsEarlierReportsList
+type ProposalProposalsEarlierReportsListResponse200Headers struct {
+	XResultCount *int
+}
+
+type ProposalProposalsEarlierReportsListResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *[]EarlierReport
+	// Headers200 the parsed response headers for an HTTP 200 response
+	Headers200 *ProposalProposalsEarlierReportsListResponse200Headers
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ProposalProposalsEarlierReportsListResponse) GetJSON200() *[]EarlierReport {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r ProposalProposalsEarlierReportsListResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ProposalProposalsEarlierReportsListResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ProposalProposalsEarlierReportsListResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ProposalProposalsEarlierReportsListResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type ProposalProposalsExtendContributionResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -673482,6 +675780,54 @@ func (r ProposalProposalsResourceUploadAnswerFileResponse) ContentType() string 
 	return ""
 }
 
+// ProposalProposalsResubmissionCandidatesListResponse200Headers the declared response headers of an HTTP 200 response for ProposalProposalsResubmissionCandidatesList
+type ProposalProposalsResubmissionCandidatesListResponse200Headers struct {
+	XResultCount *int
+}
+
+type ProposalProposalsResubmissionCandidatesListResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *[]ResubmittedProposal
+	// Headers200 the parsed response headers for an HTTP 200 response
+	Headers200 *ProposalProposalsResubmissionCandidatesListResponse200Headers
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ProposalProposalsResubmissionCandidatesListResponse) GetJSON200() *[]ResubmittedProposal {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r ProposalProposalsResubmissionCandidatesListResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ProposalProposalsResubmissionCandidatesListResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ProposalProposalsResubmissionCandidatesListResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ProposalProposalsResubmissionCandidatesListResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type ProposalProposalsReturnContributionResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -673517,6 +675863,47 @@ func (r ProposalProposalsReturnContributionResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r ProposalProposalsReturnContributionResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ProposalProposalsReviewResubmissionResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *Proposal
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ProposalProposalsReviewResubmissionResponse) GetJSON200() *Proposal {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r ProposalProposalsReviewResubmissionResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ProposalProposalsReviewResubmissionResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ProposalProposalsReviewResubmissionResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ProposalProposalsReviewResubmissionResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -673961,6 +676348,47 @@ func (r ProposalProposalsSetAwardedDurationResponse) ContentType() string {
 	return ""
 }
 
+type ProposalProposalsSetEvaluationTrackResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *Proposal
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ProposalProposalsSetEvaluationTrackResponse) GetJSON200() *Proposal {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r ProposalProposalsSetEvaluationTrackResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ProposalProposalsSetEvaluationTrackResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ProposalProposalsSetEvaluationTrackResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ProposalProposalsSetEvaluationTrackResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type ProposalProposalsSetPanelResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -673996,6 +676424,47 @@ func (r ProposalProposalsSetPanelResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r ProposalProposalsSetPanelResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ProposalProposalsSetResubmissionResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *Proposal
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ProposalProposalsSetResubmissionResponse) GetJSON200() *Proposal {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r ProposalProposalsSetResubmissionResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ProposalProposalsSetResubmissionResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ProposalProposalsSetResubmissionResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ProposalProposalsSetResubmissionResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -677611,6 +680080,95 @@ func (r ProposalProtectedCallsNotificationPreviewSendResponse) ContentType() str
 	return ""
 }
 
+// ProposalProtectedCallsNotificationSettingsListResponse200Headers the declared response headers of an HTTP 200 response for ProposalProtectedCallsNotificationSettingsList
+type ProposalProtectedCallsNotificationSettingsListResponse200Headers struct {
+	XResultCount *int
+}
+
+type ProposalProtectedCallsNotificationSettingsListResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *[]CallNotificationSetting
+	// Headers200 the parsed response headers for an HTTP 200 response
+	Headers200 *ProposalProtectedCallsNotificationSettingsListResponse200Headers
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ProposalProtectedCallsNotificationSettingsListResponse) GetJSON200() *[]CallNotificationSetting {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r ProposalProtectedCallsNotificationSettingsListResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ProposalProtectedCallsNotificationSettingsListResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ProposalProtectedCallsNotificationSettingsListResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ProposalProtectedCallsNotificationSettingsListResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ProposalProtectedCallsNotificationSettingsSetResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *CallNotificationSetting
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ProposalProtectedCallsNotificationSettingsSetResponse) GetJSON200() *CallNotificationSetting {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r ProposalProtectedCallsNotificationSettingsSetResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ProposalProtectedCallsNotificationSettingsSetResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ProposalProtectedCallsNotificationSettingsSetResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ProposalProtectedCallsNotificationSettingsSetResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type ProposalProtectedCallsNotifyProposalsResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -678152,6 +680710,47 @@ func (r ProposalProtectedCallsOfferingsUpdateResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r ProposalProtectedCallsOfferingsUpdateResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ProposalProtectedCallsOfferingContactEmailResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *RequestedOffering
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ProposalProtectedCallsOfferingContactEmailResponse) GetJSON200() *RequestedOffering {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r ProposalProtectedCallsOfferingContactEmailResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ProposalProtectedCallsOfferingContactEmailResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ProposalProtectedCallsOfferingContactEmailResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ProposalProtectedCallsOfferingContactEmailResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -685866,8 +688465,6 @@ type RabbitmqStatsResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *RmqPurgeResponse
-	// JSON400 the response for an HTTP 400 `application/json` response
-	JSON400 *RmqStatsError
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *RmqStatsError
 	// JSON503 the response for an HTTP 503 `application/json` response
@@ -685877,11 +688474,6 @@ type RabbitmqStatsResponse struct {
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r RabbitmqStatsResponse) GetJSON200() *RmqPurgeResponse {
 	return r.JSON200
-}
-
-// GetJSON400 returns the response for an HTTP 400 `application/json` response
-func (r RabbitmqStatsResponse) GetJSON400() *RmqStatsError {
-	return r.JSON400
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -701605,6 +704197,13 @@ func (r SupportUsersMergeResponse) ContentType() string {
 type SupportZammadWebhookResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ZammadWebHookReceiver
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r SupportZammadWebhookResponse) GetJSON200() *ZammadWebHookReceiver {
+	return r.JSON200
 }
 
 // GetBody returns the raw response body bytes
@@ -756417,6 +759016,19 @@ func (c *ClientWithResponses) ProposalProposalsDiscardSuggestedReviewersWithResp
 	return ParseProposalProposalsDiscardSuggestedReviewersResponse(rsp)
 }
 
+// ProposalProposalsEarlierReportsListWithResponse performs a GET /api/proposal-proposals/{uuid}/earlier_reports/ (the `ProposalProposalsEarlierReportsList` operationId) request.
+//
+// The report one of the proposal's workflow steps gave the earlier proposal this one resubmits, with the feedback of the earlier decision: one, or none when the step starts from none, the call's managers have not confirmed the resubmission or the earlier evaluation did not come to the step. For whoever holds the step's work once it has started and for those overseeing the call. Neither the earlier proposal nor its evaluators are named.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) ProposalProposalsEarlierReportsListWithResponse(ctx context.Context, uuid openapi_types.UUID, params *ProposalProposalsEarlierReportsListParams, reqEditors ...RequestEditorFn) (*ProposalProposalsEarlierReportsListResponse, error) {
+	rsp, err := c.ProposalProposalsEarlierReportsList(ctx, uuid, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseProposalProposalsEarlierReportsListResponse(rsp)
+}
+
 // ProposalProposalsExtendContributionWithBodyWithResponse performs a POST /api/proposal-proposals/{uuid}/extend_contribution/ (the `ProposalProposalsExtendContribution` operationId) request,
 // with any type of body and a specified content type.
 //
@@ -757119,6 +759731,19 @@ func (c *ClientWithResponses) ProposalProposalsResourceUploadAnswerFileWithBodyW
 	return ParseProposalProposalsResourceUploadAnswerFileResponse(rsp)
 }
 
+// ProposalProposalsResubmissionCandidatesListWithResponse performs a GET /api/proposal-proposals/{uuid}/resubmission_candidates/ (the `ProposalProposalsResubmissionCandidatesList` operationId) request.
+//
+// The earlier proposals the caller may name as the one this draft resubmits: those they manage, of the same call or one of its predecessors, whose evaluation ended without an award and whose result is out. Empty on a call no step of which starts from an earlier report.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) ProposalProposalsResubmissionCandidatesListWithResponse(ctx context.Context, uuid openapi_types.UUID, params *ProposalProposalsResubmissionCandidatesListParams, reqEditors ...RequestEditorFn) (*ProposalProposalsResubmissionCandidatesListResponse, error) {
+	rsp, err := c.ProposalProposalsResubmissionCandidatesList(ctx, uuid, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseProposalProposalsResubmissionCandidatesListResponse(rsp)
+}
+
 // ProposalProposalsReturnContributionWithBodyWithResponse performs a POST /api/proposal-proposals/{uuid}/return_contribution/ (the `ProposalProposalsReturnContribution` operationId) request,
 // with any type of body and a specified content type.
 //
@@ -757143,6 +759768,32 @@ func (c *ClientWithResponses) ProposalProposalsReturnContributionWithResponse(ct
 		return nil, err
 	}
 	return ParseProposalProposalsReturnContributionResponse(rsp)
+}
+
+// ProposalProposalsReviewResubmissionWithBodyWithResponse performs a POST /api/proposal-proposals/{uuid}/review_resubmission/ (the `ProposalProposalsReviewResubmission` operationId) request,
+// with any type of body and a specified content type.
+//
+// Confirm that the proposal resubmits the earlier one its applicant names, or clear the link. For those who manage the call, until the report that starts from the earlier one is submitted. Logged on the proposal's event feed, which the applicant team does not read.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) ProposalProposalsReviewResubmissionWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ProposalProposalsReviewResubmissionResponse, error) {
+	rsp, err := c.ProposalProposalsReviewResubmissionWithBody(ctx, uuid, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseProposalProposalsReviewResubmissionResponse(rsp)
+}
+
+// ProposalProposalsReviewResubmissionWithResponse performs a POST /api/proposal-proposals/{uuid}/review_resubmission/ (the `ProposalProposalsReviewResubmission` operationId) request.
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Confirm that the proposal resubmits the earlier one its applicant names, or clear the link. For those who manage the call, until the report that starts from the earlier one is submitted. Logged on the proposal's event feed, which the applicant team does not read.
+func (c *ClientWithResponses) ProposalProposalsReviewResubmissionWithResponse(ctx context.Context, uuid openapi_types.UUID, body ProposalProposalsReviewResubmissionJSONRequestBody, reqEditors ...RequestEditorFn) (*ProposalProposalsReviewResubmissionResponse, error) {
+	rsp, err := c.ProposalProposalsReviewResubmission(ctx, uuid, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseProposalProposalsReviewResubmissionResponse(rsp)
 }
 
 // ProposalProposalsReviewerSuggestionCandidatesListWithResponse performs a GET /api/proposal-proposals/{uuid}/reviewer_suggestion_candidates/ (the `ProposalProposalsReviewerSuggestionCandidatesList` operationId) request.
@@ -757329,6 +759980,32 @@ func (c *ClientWithResponses) ProposalProposalsSetAwardedDurationWithResponse(ct
 	return ParseProposalProposalsSetAwardedDurationResponse(rsp)
 }
 
+// ProposalProposalsSetEvaluationTrackWithBodyWithResponse performs a POST /api/proposal-proposals/{uuid}/set_evaluation_track/ (the `ProposalProposalsSetEvaluationTrack` operationId) request,
+// with any type of body and a specified content type.
+//
+// Move the proposal to another evaluation track of its call, with a reason. For those who manage the call, while the stage after the step that assigned the track runs. Steps of that stage the new track leaves out are skipped, and the reviews being written on them closed; those it adds start. Refused once work on a step it leaves out is submitted. Logged on the proposal's event feed, which the applicant team does not read.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) ProposalProposalsSetEvaluationTrackWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ProposalProposalsSetEvaluationTrackResponse, error) {
+	rsp, err := c.ProposalProposalsSetEvaluationTrackWithBody(ctx, uuid, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseProposalProposalsSetEvaluationTrackResponse(rsp)
+}
+
+// ProposalProposalsSetEvaluationTrackWithResponse performs a POST /api/proposal-proposals/{uuid}/set_evaluation_track/ (the `ProposalProposalsSetEvaluationTrack` operationId) request.
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Move the proposal to another evaluation track of its call, with a reason. For those who manage the call, while the stage after the step that assigned the track runs. Steps of that stage the new track leaves out are skipped, and the reviews being written on them closed; those it adds start. Refused once work on a step it leaves out is submitted. Logged on the proposal's event feed, which the applicant team does not read.
+func (c *ClientWithResponses) ProposalProposalsSetEvaluationTrackWithResponse(ctx context.Context, uuid openapi_types.UUID, body ProposalProposalsSetEvaluationTrackJSONRequestBody, reqEditors ...RequestEditorFn) (*ProposalProposalsSetEvaluationTrackResponse, error) {
+	rsp, err := c.ProposalProposalsSetEvaluationTrack(ctx, uuid, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseProposalProposalsSetEvaluationTrackResponse(rsp)
+}
+
 // ProposalProposalsSetPanelWithBodyWithResponse performs a POST /api/proposal-proposals/{uuid}/set_panel/ (the `ProposalProposalsSetPanel` operationId) request,
 // with any type of body and a specified content type.
 //
@@ -757353,6 +760030,32 @@ func (c *ClientWithResponses) ProposalProposalsSetPanelWithResponse(ctx context.
 		return nil, err
 	}
 	return ParseProposalProposalsSetPanelResponse(rsp)
+}
+
+// ProposalProposalsSetResubmissionWithBodyWithResponse performs a POST /api/proposal-proposals/{uuid}/set_resubmission/ (the `ProposalProposalsSetResubmission` operationId) request,
+// with any type of body and a specified content type.
+//
+// Name the earlier proposal this draft resubmits, or none. The call's managers confirm it before the evaluation reads the earlier report.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) ProposalProposalsSetResubmissionWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ProposalProposalsSetResubmissionResponse, error) {
+	rsp, err := c.ProposalProposalsSetResubmissionWithBody(ctx, uuid, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseProposalProposalsSetResubmissionResponse(rsp)
+}
+
+// ProposalProposalsSetResubmissionWithResponse performs a POST /api/proposal-proposals/{uuid}/set_resubmission/ (the `ProposalProposalsSetResubmission` operationId) request.
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Name the earlier proposal this draft resubmits, or none. The call's managers confirm it before the evaluation reads the earlier report.
+func (c *ClientWithResponses) ProposalProposalsSetResubmissionWithResponse(ctx context.Context, uuid openapi_types.UUID, body ProposalProposalsSetResubmissionJSONRequestBody, reqEditors ...RequestEditorFn) (*ProposalProposalsSetResubmissionResponse, error) {
+	rsp, err := c.ProposalProposalsSetResubmission(ctx, uuid, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseProposalProposalsSetResubmissionResponse(rsp)
 }
 
 // ProposalProposalsSetRoleLeadWithBodyWithResponse performs a POST /api/proposal-proposals/{uuid}/set_role_lead/ (the `ProposalProposalsSetRoleLead` operationId) request,
@@ -759036,6 +761739,45 @@ func (c *ClientWithResponses) ProposalProtectedCallsNotificationPreviewSendWithR
 	return ParseProposalProtectedCallsNotificationPreviewSendResponse(rsp)
 }
 
+// ProposalProtectedCallsNotificationSettingsListWithResponse performs a GET /api/proposal-protected-calls/{uuid}/notification_settings/ (the `ProposalProtectedCallsNotificationSettingsList` operationId) request.
+//
+// Every mail the call may switch off, and whether it is sent. The mail of the workflow's steps is not listed: each notification rule of a step has its own switch. For those who configure the call, staff and support.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) ProposalProtectedCallsNotificationSettingsListWithResponse(ctx context.Context, uuid openapi_types.UUID, params *ProposalProtectedCallsNotificationSettingsListParams, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsNotificationSettingsListResponse, error) {
+	rsp, err := c.ProposalProtectedCallsNotificationSettingsList(ctx, uuid, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseProposalProtectedCallsNotificationSettingsListResponse(rsp)
+}
+
+// ProposalProtectedCallsNotificationSettingsSetWithBodyWithResponse performs a PUT /api/proposal-protected-calls/{uuid}/notification_settings/ (the `ProposalProtectedCallsNotificationSettingsSet` operationId) request,
+// with any type of body and a specified content type.
+//
+// Switch one mail of the call off, or on again. A mail switched off is not sent to anyone, on this call only, and keeps its wording. A mail switched off for the whole portal stays off.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) ProposalProtectedCallsNotificationSettingsSetWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsNotificationSettingsSetResponse, error) {
+	rsp, err := c.ProposalProtectedCallsNotificationSettingsSetWithBody(ctx, uuid, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseProposalProtectedCallsNotificationSettingsSetResponse(rsp)
+}
+
+// ProposalProtectedCallsNotificationSettingsSetWithResponse performs a PUT /api/proposal-protected-calls/{uuid}/notification_settings/ (the `ProposalProtectedCallsNotificationSettingsSet` operationId) request.
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Switch one mail of the call off, or on again. A mail switched off is not sent to anyone, on this call only, and keeps its wording. A mail switched off for the whole portal stays off.
+func (c *ClientWithResponses) ProposalProtectedCallsNotificationSettingsSetWithResponse(ctx context.Context, uuid openapi_types.UUID, body ProposalProtectedCallsNotificationSettingsSetJSONRequestBody, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsNotificationSettingsSetResponse, error) {
+	rsp, err := c.ProposalProtectedCallsNotificationSettingsSet(ctx, uuid, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseProposalProtectedCallsNotificationSettingsSetResponse(rsp)
+}
+
 // ProposalProtectedCallsNotifyProposalsWithBodyWithResponse performs a POST /api/proposal-protected-calls/{uuid}/notify-proposals/ (the `ProposalProtectedCallsNotifyProposals` operationId) request,
 // with any type of body and a specified content type.
 //
@@ -759270,6 +762012,32 @@ func (c *ClientWithResponses) ProposalProtectedCallsOfferingsUpdateWithResponse(
 		return nil, err
 	}
 	return ParseProposalProtectedCallsOfferingsUpdateResponse(rsp)
+}
+
+// ProposalProtectedCallsOfferingContactEmailWithBodyWithResponse performs a POST /api/proposal-protected-calls/{uuid}/offerings/{obj_uuid}/contact_email/ (the `ProposalProtectedCallsOfferingContactEmail` operationId) request,
+// with any type of body and a specified content type.
+//
+// Set where the provider of a call offering is reached about its awards, in any state of the offering; empty for the offering's managers. It receives the mail about the conditions of an award.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) ProposalProtectedCallsOfferingContactEmailWithBodyWithResponse(ctx context.Context, uuid string, objUuid string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsOfferingContactEmailResponse, error) {
+	rsp, err := c.ProposalProtectedCallsOfferingContactEmailWithBody(ctx, uuid, objUuid, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseProposalProtectedCallsOfferingContactEmailResponse(rsp)
+}
+
+// ProposalProtectedCallsOfferingContactEmailWithResponse performs a POST /api/proposal-protected-calls/{uuid}/offerings/{obj_uuid}/contact_email/ (the `ProposalProtectedCallsOfferingContactEmail` operationId) request.
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Set where the provider of a call offering is reached about its awards, in any state of the offering; empty for the offering's managers. It receives the mail about the conditions of an award.
+func (c *ClientWithResponses) ProposalProtectedCallsOfferingContactEmailWithResponse(ctx context.Context, uuid string, objUuid string, body ProposalProtectedCallsOfferingContactEmailJSONRequestBody, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsOfferingContactEmailResponse, error) {
+	rsp, err := c.ProposalProtectedCallsOfferingContactEmail(ctx, uuid, objUuid, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseProposalProtectedCallsOfferingContactEmailResponse(rsp)
 }
 
 // ProposalProtectedCallsOfferingOptionalToAcceptWithBodyWithResponse performs a POST /api/proposal-protected-calls/{uuid}/offerings/{obj_uuid}/optional_to_accept/ (the `ProposalProtectedCallsOfferingOptionalToAccept` operationId) request,
@@ -760014,8 +762782,8 @@ func (c *ClientWithResponses) ProposalProtectedCallsRoundsListWithResponse(ctx c
 // Create a round for a call.
 //
 // Returns a wrapper object for the known response body format(s).
-func (c *ClientWithResponses) ProposalProtectedCallsRoundsSetWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsRoundsSetResponse, error) {
-	rsp, err := c.ProposalProtectedCallsRoundsSetWithBody(ctx, uuid, contentType, body, reqEditors...)
+func (c *ClientWithResponses) ProposalProtectedCallsRoundsSetWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, params *ProposalProtectedCallsRoundsSetParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsRoundsSetResponse, error) {
+	rsp, err := c.ProposalProtectedCallsRoundsSetWithBody(ctx, uuid, params, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -760026,8 +762794,8 @@ func (c *ClientWithResponses) ProposalProtectedCallsRoundsSetWithBodyWithRespons
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Create a round for a call.
-func (c *ClientWithResponses) ProposalProtectedCallsRoundsSetWithResponse(ctx context.Context, uuid openapi_types.UUID, body ProposalProtectedCallsRoundsSetJSONRequestBody, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsRoundsSetResponse, error) {
-	rsp, err := c.ProposalProtectedCallsRoundsSet(ctx, uuid, body, reqEditors...)
+func (c *ClientWithResponses) ProposalProtectedCallsRoundsSetWithResponse(ctx context.Context, uuid openapi_types.UUID, params *ProposalProtectedCallsRoundsSetParams, body ProposalProtectedCallsRoundsSetJSONRequestBody, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsRoundsSetResponse, error) {
+	rsp, err := c.ProposalProtectedCallsRoundsSet(ctx, uuid, params, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -769013,11 +771781,22 @@ func (c *ClientWithResponses) SupportUsersMergeWithResponse(ctx context.Context,
 	return ParseSupportUsersMergeResponse(rsp)
 }
 
-// SupportZammadWebhookWithResponse performs a POST /api/support-zammad-webhook/ (the `SupportZammadWebhook` operationId) request.
+// SupportZammadWebhookWithBodyWithResponse performs a POST /api/support-zammad-webhook/ (the `SupportZammadWebhook` operationId) request,
+// with any type of body and a specified content type.
 //
 // Returns a wrapper object for the known response body format(s).
-func (c *ClientWithResponses) SupportZammadWebhookWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*SupportZammadWebhookResponse, error) {
-	rsp, err := c.SupportZammadWebhook(ctx, reqEditors...)
+func (c *ClientWithResponses) SupportZammadWebhookWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SupportZammadWebhookResponse, error) {
+	rsp, err := c.SupportZammadWebhookWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSupportZammadWebhookResponse(rsp)
+}
+
+// SupportZammadWebhookWithResponse performs a POST /api/support-zammad-webhook/ (the `SupportZammadWebhook` operationId) request.
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) SupportZammadWebhookWithResponse(ctx context.Context, body SupportZammadWebhookJSONRequestBody, reqEditors ...RequestEditorFn) (*SupportZammadWebhookResponse, error) {
+	rsp, err := c.SupportZammadWebhook(ctx, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -839664,6 +842443,45 @@ func ParseProposalProposalsDiscardSuggestedReviewersResponse(rsp *http.Response)
 	return response, nil
 }
 
+// ParseProposalProposalsEarlierReportsListResponse parses an HTTP response from a ProposalProposalsEarlierReportsListWithResponse call
+func ParseProposalProposalsEarlierReportsListResponse(rsp *http.Response) (*ProposalProposalsEarlierReportsListResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ProposalProposalsEarlierReportsListResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest []EarlierReport
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 200:
+		var headers ProposalProposalsEarlierReportsListResponse200Headers
+		if values := rsp.Header.Values("x-result-count"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "x-result-count", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XResultCount = &value
+		}
+		response.Headers200 = &headers
+	}
+
+	return response, nil
+}
+
 // ParseProposalProposalsExtendContributionResponse parses an HTTP response from a ProposalProposalsExtendContributionWithResponse call
 func ParseProposalProposalsExtendContributionResponse(rsp *http.Response) (*ProposalProposalsExtendContributionResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -840652,6 +843470,45 @@ func ParseProposalProposalsResourceUploadAnswerFileResponse(rsp *http.Response) 
 	return response, nil
 }
 
+// ParseProposalProposalsResubmissionCandidatesListResponse parses an HTTP response from a ProposalProposalsResubmissionCandidatesListWithResponse call
+func ParseProposalProposalsResubmissionCandidatesListResponse(rsp *http.Response) (*ProposalProposalsResubmissionCandidatesListResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ProposalProposalsResubmissionCandidatesListResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest []ResubmittedProposal
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 200:
+		var headers ProposalProposalsResubmissionCandidatesListResponse200Headers
+		if values := rsp.Header.Values("x-result-count"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "x-result-count", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XResultCount = &value
+		}
+		response.Headers200 = &headers
+	}
+
+	return response, nil
+}
+
 // ParseProposalProposalsReturnContributionResponse parses an HTTP response from a ProposalProposalsReturnContributionWithResponse call
 func ParseProposalProposalsReturnContributionResponse(rsp *http.Response) (*ProposalProposalsReturnContributionResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -840668,6 +843525,32 @@ func ParseProposalProposalsReturnContributionResponse(rsp *http.Response) (*Prop
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest ContributionApprovalResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseProposalProposalsReviewResubmissionResponse parses an HTTP response from a ProposalProposalsReviewResubmissionWithResponse call
+func ParseProposalProposalsReviewResubmissionResponse(rsp *http.Response) (*ProposalProposalsReviewResubmissionResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ProposalProposalsReviewResubmissionResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest Proposal
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -840990,6 +843873,32 @@ func ParseProposalProposalsSetAwardedDurationResponse(rsp *http.Response) (*Prop
 	return response, nil
 }
 
+// ParseProposalProposalsSetEvaluationTrackResponse parses an HTTP response from a ProposalProposalsSetEvaluationTrackWithResponse call
+func ParseProposalProposalsSetEvaluationTrackResponse(rsp *http.Response) (*ProposalProposalsSetEvaluationTrackResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ProposalProposalsSetEvaluationTrackResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest Proposal
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseProposalProposalsSetPanelResponse parses an HTTP response from a ProposalProposalsSetPanelWithResponse call
 func ParseProposalProposalsSetPanelResponse(rsp *http.Response) (*ProposalProposalsSetPanelResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -840999,6 +843908,32 @@ func ParseProposalProposalsSetPanelResponse(rsp *http.Response) (*ProposalPropos
 	}
 
 	response := &ProposalProposalsSetPanelResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest Proposal
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseProposalProposalsSetResubmissionResponse parses an HTTP response from a ProposalProposalsSetResubmissionWithResponse call
+func ParseProposalProposalsSetResubmissionResponse(rsp *http.Response) (*ProposalProposalsSetResubmissionResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ProposalProposalsSetResubmissionResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
 	}
@@ -843356,6 +846291,71 @@ func ParseProposalProtectedCallsNotificationPreviewSendResponse(rsp *http.Respon
 	return response, nil
 }
 
+// ParseProposalProtectedCallsNotificationSettingsListResponse parses an HTTP response from a ProposalProtectedCallsNotificationSettingsListWithResponse call
+func ParseProposalProtectedCallsNotificationSettingsListResponse(rsp *http.Response) (*ProposalProtectedCallsNotificationSettingsListResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ProposalProtectedCallsNotificationSettingsListResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest []CallNotificationSetting
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 200:
+		var headers ProposalProtectedCallsNotificationSettingsListResponse200Headers
+		if values := rsp.Header.Values("x-result-count"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "x-result-count", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XResultCount = &value
+		}
+		response.Headers200 = &headers
+	}
+
+	return response, nil
+}
+
+// ParseProposalProtectedCallsNotificationSettingsSetResponse parses an HTTP response from a ProposalProtectedCallsNotificationSettingsSetWithResponse call
+func ParseProposalProtectedCallsNotificationSettingsSetResponse(rsp *http.Response) (*ProposalProtectedCallsNotificationSettingsSetResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ProposalProtectedCallsNotificationSettingsSetResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest CallNotificationSetting
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseProposalProtectedCallsNotifyProposalsResponse parses an HTTP response from a ProposalProtectedCallsNotifyProposalsWithResponse call
 func ParseProposalProtectedCallsNotifyProposalsResponse(rsp *http.Response) (*ProposalProtectedCallsNotifyProposalsResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -843703,6 +846703,32 @@ func ParseProposalProtectedCallsOfferingsUpdateResponse(rsp *http.Response) (*Pr
 	}
 
 	response := &ProposalProtectedCallsOfferingsUpdateResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest RequestedOffering
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseProposalProtectedCallsOfferingContactEmailResponse parses an HTTP response from a ProposalProtectedCallsOfferingContactEmailWithResponse call
+func ParseProposalProtectedCallsOfferingContactEmailResponse(rsp *http.Response) (*ProposalProtectedCallsOfferingContactEmailResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ProposalProtectedCallsOfferingContactEmailResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
 	}
@@ -848767,13 +851793,6 @@ func ParseRabbitmqStatsResponse(rsp *http.Response) (*RabbitmqStatsResponse, err
 			return nil, err
 		}
 		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
-		var dest RmqStatsError
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON400 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest RmqStatsError
@@ -858649,6 +861668,16 @@ func ParseSupportZammadWebhookResponse(rsp *http.Response) (*SupportZammadWebhoo
 	response := &SupportZammadWebhookResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ZammadWebHookReceiver
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
 	}
 
 	return response, nil
