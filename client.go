@@ -1977,22 +1977,22 @@ func (e BasisEnum) Valid() bool {
 
 // Defines values for BidEnum.
 const (
-	Conflict   BidEnum = "conflict"
-	Eager      BidEnum = "eager"
-	NotWilling BidEnum = "not_willing"
-	Willing    BidEnum = "willing"
+	BidEnumConflict   BidEnum = "conflict"
+	BidEnumEager      BidEnum = "eager"
+	BidEnumNotWilling BidEnum = "not_willing"
+	BidEnumWilling    BidEnum = "willing"
 )
 
 // Valid indicates whether the value is a known member of the BidEnum enum.
 func (e BidEnum) Valid() bool {
 	switch e {
-	case Conflict:
+	case BidEnumConflict:
 		return true
-	case Eager:
+	case BidEnumEager:
 		return true
-	case NotWilling:
+	case BidEnumNotWilling:
 		return true
-	case Willing:
+	case BidEnumWilling:
 		return true
 	default:
 		return false
@@ -4531,6 +4531,30 @@ func (e ContractStateEnum) Valid() bool {
 	case ContractStateEnumSent:
 		return true
 	case ContractStateEnumSigned:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ContributionApprovalStatusEnum.
+const (
+	ContributionApprovalStatusEnumApproved   ContributionApprovalStatusEnum = "approved"
+	ContributionApprovalStatusEnumPending    ContributionApprovalStatusEnum = "pending"
+	ContributionApprovalStatusEnumReturned   ContributionApprovalStatusEnum = "returned"
+	ContributionApprovalStatusEnumSuperseded ContributionApprovalStatusEnum = "superseded"
+)
+
+// Valid indicates whether the value is a known member of the ContributionApprovalStatusEnum enum.
+func (e ContributionApprovalStatusEnum) Valid() bool {
+	switch e {
+	case ContributionApprovalStatusEnumApproved:
+		return true
+	case ContributionApprovalStatusEnumPending:
+		return true
+	case ContributionApprovalStatusEnumReturned:
+		return true
+	case ContributionApprovalStatusEnumSuperseded:
 		return true
 	default:
 		return false
@@ -7891,6 +7915,7 @@ const (
 	EventMetadataResponseEventGroupsFeatureRuleCreated                               EventMetadataResponseEventGroups = "feature_rule_created"
 	EventMetadataResponseEventGroupsFeatureRuleDeleted                               EventMetadataResponseEventGroups = "feature_rule_deleted"
 	EventMetadataResponseEventGroupsFeatureRuleUpdated                               EventMetadataResponseEventGroups = "feature_rule_updated"
+	EventMetadataResponseEventGroupsFeedbackReportBackendIdSet                       EventMetadataResponseEventGroups = "feedback_report_backend_id_set"
 	EventMetadataResponseEventGroupsFeedbackReportCreated                            EventMetadataResponseEventGroups = "feedback_report_created"
 	EventMetadataResponseEventGroupsFeedbackReportDeleted                            EventMetadataResponseEventGroups = "feedback_report_deleted"
 	EventMetadataResponseEventGroupsFeedbackReportsExported                          EventMetadataResponseEventGroups = "feedback_reports_exported"
@@ -8151,8 +8176,11 @@ const (
 	EventMetadataResponseEventGroupsProposalChangeRequestClosed                      EventMetadataResponseEventGroups = "proposal_change_request_closed"
 	EventMetadataResponseEventGroupsProposalChangesRequested                         EventMetadataResponseEventGroups = "proposal_changes_requested"
 	EventMetadataResponseEventGroupsProposalChangesSubmitted                         EventMetadataResponseEventGroups = "proposal_changes_submitted"
+	EventMetadataResponseEventGroupsProposalContributionApprovalExtended             EventMetadataResponseEventGroups = "proposal_contribution_approval_extended"
+	EventMetadataResponseEventGroupsProposalContributionApproved                     EventMetadataResponseEventGroups = "proposal_contribution_approved"
 	EventMetadataResponseEventGroupsProposalContributionDeadlineExtended             EventMetadataResponseEventGroups = "proposal_contribution_deadline_extended"
 	EventMetadataResponseEventGroupsProposalContributionReopened                     EventMetadataResponseEventGroups = "proposal_contribution_reopened"
+	EventMetadataResponseEventGroupsProposalContributionReturned                     EventMetadataResponseEventGroups = "proposal_contribution_returned"
 	EventMetadataResponseEventGroupsProposalContributionSubmitted                    EventMetadataResponseEventGroups = "proposal_contribution_submitted"
 	EventMetadataResponseEventGroupsProposalCreated                                  EventMetadataResponseEventGroups = "proposal_created"
 	EventMetadataResponseEventGroupsProposalDecisionHeld                             EventMetadataResponseEventGroups = "proposal_decision_held"
@@ -8172,6 +8200,7 @@ const (
 	EventMetadataResponseEventGroupsProposalRunClosed                                EventMetadataResponseEventGroups = "proposal_run_closed"
 	EventMetadataResponseEventGroupsProposalRunOpened                                EventMetadataResponseEventGroups = "proposal_run_opened"
 	EventMetadataResponseEventGroupsProposalStepCompleted                            EventMetadataResponseEventGroups = "proposal_step_completed"
+	EventMetadataResponseEventGroupsProposalStepGateOverridden                       EventMetadataResponseEventGroups = "proposal_step_gate_overridden"
 	EventMetadataResponseEventGroupsProposalStepRevised                              EventMetadataResponseEventGroups = "proposal_step_revised"
 	EventMetadataResponseEventGroupsProposalStepSkipped                              EventMetadataResponseEventGroups = "proposal_step_skipped"
 	EventMetadataResponseEventGroupsProposalStepStarted                              EventMetadataResponseEventGroups = "proposal_step_started"
@@ -8318,6 +8347,7 @@ const (
 	EventMetadataResponseEventGroupsRoundResultsPublished                            EventMetadataResponseEventGroups = "round_results_published"
 	EventMetadataResponseEventGroupsRoundStepOpened                                  EventMetadataResponseEventGroups = "round_step_opened"
 	EventMetadataResponseEventGroupsRoundUndecidedProposalsRejected                  EventMetadataResponseEventGroups = "round_undecided_proposals_rejected"
+	EventMetadataResponseEventGroupsServiceAccountApiKeyRotated                      EventMetadataResponseEventGroups = "service_account_api_key_rotated"
 	EventMetadataResponseEventGroupsServiceAccountCreated                            EventMetadataResponseEventGroups = "service_account_created"
 	EventMetadataResponseEventGroupsServiceAccountDeleted                            EventMetadataResponseEventGroups = "service_account_deleted"
 	EventMetadataResponseEventGroupsServiceAccountSignedIn                           EventMetadataResponseEventGroups = "service_account_signed_in"
@@ -8527,6 +8557,8 @@ func (e EventMetadataResponseEventGroups) Valid() bool {
 	case EventMetadataResponseEventGroupsFeatureRuleDeleted:
 		return true
 	case EventMetadataResponseEventGroupsFeatureRuleUpdated:
+		return true
+	case EventMetadataResponseEventGroupsFeedbackReportBackendIdSet:
 		return true
 	case EventMetadataResponseEventGroupsFeedbackReportCreated:
 		return true
@@ -9048,9 +9080,15 @@ func (e EventMetadataResponseEventGroups) Valid() bool {
 		return true
 	case EventMetadataResponseEventGroupsProposalChangesSubmitted:
 		return true
+	case EventMetadataResponseEventGroupsProposalContributionApprovalExtended:
+		return true
+	case EventMetadataResponseEventGroupsProposalContributionApproved:
+		return true
 	case EventMetadataResponseEventGroupsProposalContributionDeadlineExtended:
 		return true
 	case EventMetadataResponseEventGroupsProposalContributionReopened:
+		return true
+	case EventMetadataResponseEventGroupsProposalContributionReturned:
 		return true
 	case EventMetadataResponseEventGroupsProposalContributionSubmitted:
 		return true
@@ -9089,6 +9127,8 @@ func (e EventMetadataResponseEventGroups) Valid() bool {
 	case EventMetadataResponseEventGroupsProposalRunOpened:
 		return true
 	case EventMetadataResponseEventGroupsProposalStepCompleted:
+		return true
+	case EventMetadataResponseEventGroupsProposalStepGateOverridden:
 		return true
 	case EventMetadataResponseEventGroupsProposalStepRevised:
 		return true
@@ -9382,6 +9422,8 @@ func (e EventMetadataResponseEventGroups) Valid() bool {
 		return true
 	case EventMetadataResponseEventGroupsRoundUndecidedProposalsRejected:
 		return true
+	case EventMetadataResponseEventGroupsServiceAccountApiKeyRotated:
+		return true
 	case EventMetadataResponseEventGroupsServiceAccountCreated:
 		return true
 	case EventMetadataResponseEventGroupsServiceAccountDeleted:
@@ -9553,6 +9595,7 @@ const (
 	EventTypesEnumFeatureRuleCreated                               EventTypesEnum = "feature_rule_created"
 	EventTypesEnumFeatureRuleDeleted                               EventTypesEnum = "feature_rule_deleted"
 	EventTypesEnumFeatureRuleUpdated                               EventTypesEnum = "feature_rule_updated"
+	EventTypesEnumFeedbackReportBackendIdSet                       EventTypesEnum = "feedback_report_backend_id_set"
 	EventTypesEnumFeedbackReportCreated                            EventTypesEnum = "feedback_report_created"
 	EventTypesEnumFeedbackReportDeleted                            EventTypesEnum = "feedback_report_deleted"
 	EventTypesEnumFeedbackReportsExported                          EventTypesEnum = "feedback_reports_exported"
@@ -9813,8 +9856,11 @@ const (
 	EventTypesEnumProposalChangeRequestClosed                      EventTypesEnum = "proposal_change_request_closed"
 	EventTypesEnumProposalChangesRequested                         EventTypesEnum = "proposal_changes_requested"
 	EventTypesEnumProposalChangesSubmitted                         EventTypesEnum = "proposal_changes_submitted"
+	EventTypesEnumProposalContributionApprovalExtended             EventTypesEnum = "proposal_contribution_approval_extended"
+	EventTypesEnumProposalContributionApproved                     EventTypesEnum = "proposal_contribution_approved"
 	EventTypesEnumProposalContributionDeadlineExtended             EventTypesEnum = "proposal_contribution_deadline_extended"
 	EventTypesEnumProposalContributionReopened                     EventTypesEnum = "proposal_contribution_reopened"
+	EventTypesEnumProposalContributionReturned                     EventTypesEnum = "proposal_contribution_returned"
 	EventTypesEnumProposalContributionSubmitted                    EventTypesEnum = "proposal_contribution_submitted"
 	EventTypesEnumProposalCreated                                  EventTypesEnum = "proposal_created"
 	EventTypesEnumProposalDecisionHeld                             EventTypesEnum = "proposal_decision_held"
@@ -9834,6 +9880,7 @@ const (
 	EventTypesEnumProposalRunClosed                                EventTypesEnum = "proposal_run_closed"
 	EventTypesEnumProposalRunOpened                                EventTypesEnum = "proposal_run_opened"
 	EventTypesEnumProposalStepCompleted                            EventTypesEnum = "proposal_step_completed"
+	EventTypesEnumProposalStepGateOverridden                       EventTypesEnum = "proposal_step_gate_overridden"
 	EventTypesEnumProposalStepRevised                              EventTypesEnum = "proposal_step_revised"
 	EventTypesEnumProposalStepSkipped                              EventTypesEnum = "proposal_step_skipped"
 	EventTypesEnumProposalStepStarted                              EventTypesEnum = "proposal_step_started"
@@ -9980,6 +10027,7 @@ const (
 	EventTypesEnumRoundResultsPublished                            EventTypesEnum = "round_results_published"
 	EventTypesEnumRoundStepOpened                                  EventTypesEnum = "round_step_opened"
 	EventTypesEnumRoundUndecidedProposalsRejected                  EventTypesEnum = "round_undecided_proposals_rejected"
+	EventTypesEnumServiceAccountApiKeyRotated                      EventTypesEnum = "service_account_api_key_rotated"
 	EventTypesEnumServiceAccountCreated                            EventTypesEnum = "service_account_created"
 	EventTypesEnumServiceAccountDeleted                            EventTypesEnum = "service_account_deleted"
 	EventTypesEnumServiceAccountSignedIn                           EventTypesEnum = "service_account_signed_in"
@@ -10189,6 +10237,8 @@ func (e EventTypesEnum) Valid() bool {
 	case EventTypesEnumFeatureRuleDeleted:
 		return true
 	case EventTypesEnumFeatureRuleUpdated:
+		return true
+	case EventTypesEnumFeedbackReportBackendIdSet:
 		return true
 	case EventTypesEnumFeedbackReportCreated:
 		return true
@@ -10710,9 +10760,15 @@ func (e EventTypesEnum) Valid() bool {
 		return true
 	case EventTypesEnumProposalChangesSubmitted:
 		return true
+	case EventTypesEnumProposalContributionApprovalExtended:
+		return true
+	case EventTypesEnumProposalContributionApproved:
+		return true
 	case EventTypesEnumProposalContributionDeadlineExtended:
 		return true
 	case EventTypesEnumProposalContributionReopened:
+		return true
+	case EventTypesEnumProposalContributionReturned:
 		return true
 	case EventTypesEnumProposalContributionSubmitted:
 		return true
@@ -10751,6 +10807,8 @@ func (e EventTypesEnum) Valid() bool {
 	case EventTypesEnumProposalRunOpened:
 		return true
 	case EventTypesEnumProposalStepCompleted:
+		return true
+	case EventTypesEnumProposalStepGateOverridden:
 		return true
 	case EventTypesEnumProposalStepRevised:
 		return true
@@ -11043,6 +11101,8 @@ func (e EventTypesEnum) Valid() bool {
 	case EventTypesEnumRoundStepOpened:
 		return true
 	case EventTypesEnumRoundUndecidedProposalsRejected:
+		return true
+	case EventTypesEnumServiceAccountApiKeyRotated:
 		return true
 	case EventTypesEnumServiceAccountCreated:
 		return true
@@ -11518,14 +11578,43 @@ func (e FeedbackExportTriageFieldEnum) Valid() bool {
 	}
 }
 
+// Defines values for FeedbackReportBackendIdImportRowResultStatusEnum.
+const (
+	FeedbackReportBackendIdImportRowResultStatusEnumConflict  FeedbackReportBackendIdImportRowResultStatusEnum = "conflict"
+	FeedbackReportBackendIdImportRowResultStatusEnumInvalid   FeedbackReportBackendIdImportRowResultStatusEnum = "invalid"
+	FeedbackReportBackendIdImportRowResultStatusEnumSet       FeedbackReportBackendIdImportRowResultStatusEnum = "set"
+	FeedbackReportBackendIdImportRowResultStatusEnumUnchanged FeedbackReportBackendIdImportRowResultStatusEnum = "unchanged"
+	FeedbackReportBackendIdImportRowResultStatusEnumUnknown   FeedbackReportBackendIdImportRowResultStatusEnum = "unknown"
+)
+
+// Valid indicates whether the value is a known member of the FeedbackReportBackendIdImportRowResultStatusEnum enum.
+func (e FeedbackReportBackendIdImportRowResultStatusEnum) Valid() bool {
+	switch e {
+	case FeedbackReportBackendIdImportRowResultStatusEnumConflict:
+		return true
+	case FeedbackReportBackendIdImportRowResultStatusEnumInvalid:
+		return true
+	case FeedbackReportBackendIdImportRowResultStatusEnumSet:
+		return true
+	case FeedbackReportBackendIdImportRowResultStatusEnumUnchanged:
+		return true
+	case FeedbackReportBackendIdImportRowResultStatusEnumUnknown:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for FeedbackReportStaffOEnum.
 const (
 	FeedbackReportStaffOEnumAssigneeFullName      FeedbackReportStaffOEnum = "assignee_full_name"
+	FeedbackReportStaffOEnumBackendId             FeedbackReportStaffOEnum = "backend_id"
 	FeedbackReportStaffOEnumBackendVersion        FeedbackReportStaffOEnum = "backend_version"
 	FeedbackReportStaffOEnumClosedAt              FeedbackReportStaffOEnum = "closed_at"
 	FeedbackReportStaffOEnumCollectorName         FeedbackReportStaffOEnum = "collector_name"
 	FeedbackReportStaffOEnumCreated               FeedbackReportStaffOEnum = "created"
 	FeedbackReportStaffOEnumMinusAssigneeFullName FeedbackReportStaffOEnum = "-assignee_full_name"
+	FeedbackReportStaffOEnumMinusBackendId        FeedbackReportStaffOEnum = "-backend_id"
 	FeedbackReportStaffOEnumMinusBackendVersion   FeedbackReportStaffOEnum = "-backend_version"
 	FeedbackReportStaffOEnumMinusClosedAt         FeedbackReportStaffOEnum = "-closed_at"
 	FeedbackReportStaffOEnumMinusCollectorName    FeedbackReportStaffOEnum = "-collector_name"
@@ -11545,6 +11634,8 @@ func (e FeedbackReportStaffOEnum) Valid() bool {
 	switch e {
 	case FeedbackReportStaffOEnumAssigneeFullName:
 		return true
+	case FeedbackReportStaffOEnumBackendId:
+		return true
 	case FeedbackReportStaffOEnumBackendVersion:
 		return true
 	case FeedbackReportStaffOEnumClosedAt:
@@ -11554,6 +11645,8 @@ func (e FeedbackReportStaffOEnum) Valid() bool {
 	case FeedbackReportStaffOEnumCreated:
 		return true
 	case FeedbackReportStaffOEnumMinusAssigneeFullName:
+		return true
+	case FeedbackReportStaffOEnumMinusBackendId:
 		return true
 	case FeedbackReportStaffOEnumMinusBackendVersion:
 		return true
@@ -15162,6 +15255,7 @@ const (
 	NeededEnumAnswerAssignment      NeededEnum = "answer_assignment"
 	NeededEnumAnswerInvitation      NeededEnum = "answer_invitation"
 	NeededEnumAnswerOfferingRequest NeededEnum = "answer_offering_request"
+	NeededEnumApprove               NeededEnum = "approve"
 	NeededEnumAssign                NeededEnum = "assign"
 	NeededEnumComplete              NeededEnum = "complete"
 	NeededEnumCompleteRoundStep     NeededEnum = "complete_round_step"
@@ -15190,6 +15284,8 @@ func (e NeededEnum) Valid() bool {
 	case NeededEnumAnswerInvitation:
 		return true
 	case NeededEnumAnswerOfferingRequest:
+		return true
+	case NeededEnumApprove:
 		return true
 	case NeededEnumAssign:
 		return true
@@ -15385,24 +15481,6 @@ func (e NotificationSourceEnum) Valid() bool {
 	case NotificationSourceEnumEmailLog:
 		return true
 	case NotificationSourceEnumRecord:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for NotifySystemEnum.
-const (
-	NotifySystemEnumAdminAnnouncement NotifySystemEnum = "AdminAnnouncement"
-	NotifySystemEnumBroadcastMessage  NotifySystemEnum = "BroadcastMessage"
-)
-
-// Valid indicates whether the value is a known member of the NotifySystemEnum enum.
-func (e NotifySystemEnum) Valid() bool {
-	switch e {
-	case NotifySystemEnumAdminAnnouncement:
-		return true
-	case NotifySystemEnumBroadcastMessage:
 		return true
 	default:
 		return false
@@ -26328,6 +26406,7 @@ const (
 	RejectionCauseEnumDeclined        RejectionCauseEnum = "declined"
 	RejectionCauseEnumExpired         RejectionCauseEnum = "expired"
 	RejectionCauseEnumProposalDecided RejectionCauseEnum = "proposal_decided"
+	RejectionCauseEnumStepCompleted   RejectionCauseEnum = "step_completed"
 	RejectionCauseEnumWithdrawn       RejectionCauseEnum = "withdrawn"
 )
 
@@ -26339,6 +26418,8 @@ func (e RejectionCauseEnum) Valid() bool {
 	case RejectionCauseEnumExpired:
 		return true
 	case RejectionCauseEnumProposalDecided:
+		return true
+	case RejectionCauseEnumStepCompleted:
 		return true
 	case RejectionCauseEnumWithdrawn:
 		return true
@@ -30690,40 +30771,40 @@ func (e TriggerCOIDetectionJobTypeEnum) Valid() bool {
 
 // Defines values for TriggerEnum.
 const (
-	ChangesRequested      TriggerEnum = "changes_requested"
-	ChangesSubmitted      TriggerEnum = "changes_submitted"
-	ContributionDeclined  TriggerEnum = "contribution_declined"
-	ContributionReopened  TriggerEnum = "contribution_reopened"
-	ContributionSubmitted TriggerEnum = "contribution_submitted"
-	DeadlineApproaching   TriggerEnum = "deadline_approaching"
-	StepCompleted         TriggerEnum = "step_completed"
-	StepExpired           TriggerEnum = "step_expired"
-	StepRejected          TriggerEnum = "step_rejected"
-	StepStarted           TriggerEnum = "step_started"
+	TriggerEnumChangesRequested      TriggerEnum = "changes_requested"
+	TriggerEnumChangesSubmitted      TriggerEnum = "changes_submitted"
+	TriggerEnumContributionDeclined  TriggerEnum = "contribution_declined"
+	TriggerEnumContributionReopened  TriggerEnum = "contribution_reopened"
+	TriggerEnumContributionSubmitted TriggerEnum = "contribution_submitted"
+	TriggerEnumDeadlineApproaching   TriggerEnum = "deadline_approaching"
+	TriggerEnumStepCompleted         TriggerEnum = "step_completed"
+	TriggerEnumStepExpired           TriggerEnum = "step_expired"
+	TriggerEnumStepRejected          TriggerEnum = "step_rejected"
+	TriggerEnumStepStarted           TriggerEnum = "step_started"
 )
 
 // Valid indicates whether the value is a known member of the TriggerEnum enum.
 func (e TriggerEnum) Valid() bool {
 	switch e {
-	case ChangesRequested:
+	case TriggerEnumChangesRequested:
 		return true
-	case ChangesSubmitted:
+	case TriggerEnumChangesSubmitted:
 		return true
-	case ContributionDeclined:
+	case TriggerEnumContributionDeclined:
 		return true
-	case ContributionReopened:
+	case TriggerEnumContributionReopened:
 		return true
-	case ContributionSubmitted:
+	case TriggerEnumContributionSubmitted:
 		return true
-	case DeadlineApproaching:
+	case TriggerEnumDeadlineApproaching:
 		return true
-	case StepCompleted:
+	case TriggerEnumStepCompleted:
 		return true
-	case StepExpired:
+	case TriggerEnumStepExpired:
 		return true
-	case StepRejected:
+	case TriggerEnumStepRejected:
 		return true
-	case StepStarted:
+	case TriggerEnumStepStarted:
 		return true
 	default:
 		return false
@@ -35540,6 +35621,12 @@ type ApplyRoundScheduleResponse struct {
 	Schedule RoundSchedule `json:"schedule"`
 }
 
+// ApproveContributionRequest defines model for ApproveContributionRequest.
+type ApproveContributionRequest struct {
+	// ContributionUuid The submitted contribution to approve.
+	ContributionUuid openapi_types.UUID `json:"contribution_uuid"`
+}
+
 // ArchiveCallRequest defines model for ArchiveCallRequest.
 type ArchiveCallRequest struct {
 	// Confirm Archive even though proposals are still in evaluation.
@@ -39468,6 +39555,10 @@ type CallWorkflowStep struct {
 	// ApplicantVisible Whether the applicant can see step details (not just status).
 	ApplicantVisible *bool `json:"applicant_visible,omitempty"`
 
+	// ApprovedByStep One of the input steps, whose contributors, other than the author, approve this step's contribution or return it to be revised before the step completes. The step takes one contribution, written by a person.
+	ApprovedByStep     *openapi_types.UUID `json:"approved_by_step,omitempty"`
+	ApprovedByStepName *string             `json:"approved_by_step_name,omitempty"`
+
 	// AssignsRoles Assignment step: the call's evaluator roles whose holders the completer picks, such as a lead and a second rapporteur.
 	AssignsRoles      *[]openapi_types.UUID `json:"assigns_roles,omitempty"`
 	AssignsRolesNames *[]string             `json:"assigns_roles_names,omitempty"`
@@ -39744,6 +39835,9 @@ type CallWorkflowStepRequest struct {
 
 	// ApplicantVisible Whether the applicant can see step details (not just status).
 	ApplicantVisible *bool `json:"applicant_visible,omitempty"`
+
+	// ApprovedByStep One of the input steps, whose contributors, other than the author, approve this step's contribution or return it to be revised before the step completes. The step takes one contribution, written by a person.
+	ApprovedByStep *openapi_types.UUID `json:"approved_by_step,omitempty"`
 
 	// AssignsRoles Assignment step: the call's evaluator roles whose holders the completer picks, such as a lead and a second rapporteur.
 	AssignsRoles *[]openapi_types.UUID `json:"assigns_roles,omitempty"`
@@ -41395,6 +41489,9 @@ type CompleteStepForSelectionRequest struct {
 	// DueAt When the steps the proposals go on to are due, for these proposals alone: in place of the steps' duration and the round's due date for them. Left out, they are due 7 calendar days from now, and lapse then like any other deadline -- even a step that would otherwise have no deadline at all.
 	DueAt *time.Time `json:"due_at,omitempty"`
 
+	// GateOverrideReason Completes the step also on proposals without all the contributions or approvals it asks for, for this reason, recorded on each. A proposal with no work submitted is still refused.
+	GateOverrideReason *string `json:"gate_override_reason,omitempty"`
+
 	// Outcome The outcome every proposal is completed with; may be left out when the step has only one.
 	Outcome *OutcomeEnum `json:"outcome,omitempty"`
 
@@ -41433,6 +41530,9 @@ type CompleteWorkflowStepRequest struct {
 
 	// DeclinedAwardedResources Award response only, in accepting the award: the awarded items the applicant declines. Each must be on a call offering that applicants may decline (optional_to_accept); every other such item is accepted. A declined item is not provisioned.
 	DeclinedAwardedResources *[]openapi_types.UUID `json:"declined_awarded_resources,omitempty"`
+
+	// GateOverrideReason Completes the step without all the contributions it asks for, or without the approvals of its contribution, for this reason; reviews still open are closed. For the call's managers and organizers, and staff. Ignored when nothing is missing.
+	GateOverrideReason *string `json:"gate_override_reason,omitempty"`
 
 	// InternalNotes Internal notes captured by the call-management team. Stored on the step instance and never returned to applicants.
 	InternalNotes *string `json:"internal_notes,omitempty"`
@@ -42193,13 +42293,9 @@ type ConstanceSettings struct {
 	ANONYMOUSCHATREVIEWENABLED                       *bool                                                            `json:"ANONYMOUS_CHAT_REVIEW_ENABLED,omitempty"`
 	ANONYMOUSCHATUSERSLUGSALT                        *string                                                          `json:"ANONYMOUS_CHAT_USER_SLUG_SALT,omitempty"`
 	ANONYMOUSUSERCANVIEWOFFERINGS                    *bool                                                            `json:"ANONYMOUS_USER_CAN_VIEW_OFFERINGS,omitempty"`
-	ANONYMOUSUSERCANVIEWPLANS                        *bool                                                            `json:"ANONYMOUS_USER_CAN_VIEW_PLANS,omitempty"`
 	APITOKENMAXLIFETIMEMINUTES                       *int                                                             `json:"API_TOKEN_MAX_LIFETIME_MINUTES,omitempty"`
 	ARROWAUTORECONCILIATION                          *bool                                                            `json:"ARROW_AUTO_RECONCILIATION,omitempty"`
-	ARROWBILLINGCHECKINTERVALHOURS                   *int                                                             `json:"ARROW_BILLING_CHECK_INTERVAL_HOURS,omitempty"`
 	ARROWCONSUMPTIONSYNCENABLED                      *bool                                                            `json:"ARROW_CONSUMPTION_SYNC_ENABLED,omitempty"`
-	ARROWCONSUMPTIONSYNCINTERVALHOURS                *int                                                             `json:"ARROW_CONSUMPTION_SYNC_INTERVAL_HOURS,omitempty"`
-	ARROWSYNCINTERVALHOURS                           *int                                                             `json:"ARROW_SYNC_INTERVAL_HOURS,omitempty"`
 	ATLASSIANAFFECTEDRESOURCEFIELD                   *string                                                          `json:"ATLASSIAN_AFFECTED_RESOURCE_FIELD,omitempty"`
 	ATLASSIANAPIURL                                  *string                                                          `json:"ATLASSIAN_API_URL,omitempty"`
 	ATLASSIANCALLERFIELD                             *string                                                          `json:"ATLASSIAN_CALLER_FIELD,omitempty"`
@@ -42238,11 +42334,8 @@ type ConstanceSettings struct {
 	BRANDCOLOR                                       *string                                                          `json:"BRAND_COLOR,omitempty"`
 	CALLMANAGEMENTHEROIMAGE                          *string                                                          `json:"CALL_MANAGEMENT_HERO_IMAGE,omitempty"`
 	CHECKFORUPDATES                                  *bool                                                            `json:"CHECK_FOR_UPDATES,omitempty"`
-	COICOAUTHORSHIPLOOKBACKYEARS                     *int                                                             `json:"COI_COAUTHORSHIP_LOOKBACK_YEARS,omitempty"`
-	COICOAUTHORSHIPTHRESHOLDPAPERS                   *int                                                             `json:"COI_COAUTHORSHIP_THRESHOLD_PAPERS,omitempty"`
 	COIDETECTIONENABLED                              *bool                                                            `json:"COI_DETECTION_ENABLED,omitempty"`
 	COIDISCLOSUREREQUIRED                            *bool                                                            `json:"COI_DISCLOSURE_REQUIRED,omitempty"`
-	COIINSTITUTIONALLOOKBACKYEARS                    *int                                                             `json:"COI_INSTITUTIONAL_LOOKBACK_YEARS,omitempty"`
 	COMMONFOOTERHTML                                 *string                                                          `json:"COMMON_FOOTER_HTML,omitempty"`
 	COMMONFOOTERTEXT                                 *string                                                          `json:"COMMON_FOOTER_TEXT,omitempty"`
 	COUNTRIES                                        *[]string                                                        `json:"COUNTRIES,omitempty"`
@@ -42263,8 +42356,6 @@ type ConstanceSettings struct {
 	DOCKERIMAGES                                     *string                                                          `json:"DOCKER_IMAGES,omitempty"`
 	DOCKERREMOVECONTAINER                            *bool                                                            `json:"DOCKER_REMOVE_CONTAINER,omitempty"`
 	DOCKERRUNOPTIONS                                 *string                                                          `json:"DOCKER_RUN_OPTIONS,omitempty"`
-	DOCKERSCRIPTDIR                                  *string                                                          `json:"DOCKER_SCRIPT_DIR,omitempty"`
-	DOCKERVOLUMENAME                                 *string                                                          `json:"DOCKER_VOLUME_NAME,omitempty"`
 	DOCSSEARCHENABLED                                *bool                                                            `json:"DOCS_SEARCH_ENABLED,omitempty"`
 	DOCSURL                                          *string                                                          `json:"DOCS_URL,omitempty"`
 	ENABLEDREPORTINGSCREENS                          *[]ConstanceSettings_ENABLEDREPORTINGSCREENS_Item                `json:"ENABLED_REPORTING_SCREENS,omitempty"`
@@ -42323,7 +42414,6 @@ type ConstanceSettings struct {
 	LOGINPAGESTATS                                   *[]interface{}                                                   `json:"LOGIN_PAGE_STATS,omitempty"`
 	LOGINPAGEVIDEOURL                                *string                                                          `json:"LOGIN_PAGE_VIDEO_URL,omitempty"`
 	MAINTENANCEANNOUNCEMENTNOTIFYBEFOREMINUTES       *int                                                             `json:"MAINTENANCE_ANNOUNCEMENT_NOTIFY_BEFORE_MINUTES,omitempty"`
-	MAINTENANCEANNOUNCEMENTNOTIFYSYSTEM              *[]ConstanceSettings_MAINTENANCEANNOUNCEMENTNOTIFYSYSTEM_Item    `json:"MAINTENANCE_ANNOUNCEMENT_NOTIFY_SYSTEM,omitempty"`
 	MAINTENANCEANNOUNCEMENTTRAILINGBUFFERMINUTES     *int                                                             `json:"MAINTENANCE_ANNOUNCEMENT_TRAILING_BUFFER_MINUTES,omitempty"`
 	MANDATORYUSERATTRIBUTES                          *[]ConstanceSettings_MANDATORYUSERATTRIBUTES_Item                `json:"MANDATORY_USER_ATTRIBUTES,omitempty"`
 	MARKDOWNIMAGEMAXSIZEMB                           *int                                                             `json:"MARKDOWN_IMAGE_MAX_SIZE_MB,omitempty"`
@@ -42370,7 +42460,6 @@ type ConstanceSettings struct {
 	OFFERINGUSERSTUCKAFTERHOURS                      *int                                                             `json:"OFFERING_USER_STUCK_AFTER_HOURS,omitempty"`
 	OIDCACCESSTOKENENABLED                           *bool                                                            `json:"OIDC_ACCESS_TOKEN_ENABLED,omitempty"`
 	OIDCALLOWEDUSEREMAILPATTERNS                     *[]string                                                        `json:"OIDC_ALLOWED_USER_EMAIL_PATTERNS,omitempty"`
-	OIDCAUTHURL                                      *string                                                          `json:"OIDC_AUTH_URL,omitempty"`
 	OIDCBLOCKEDLOGINRESPONSEMESSAGE                  *string                                                          `json:"OIDC_BLOCKED_LOGIN_RESPONSE_MESSAGE,omitempty"`
 	OIDCBLOCKCREATIONOFUNINVITEDUSERS                *bool                                                            `json:"OIDC_BLOCK_CREATION_OF_UNINVITED_USERS,omitempty"`
 	OIDCBLOCKCREATIONOFUNINVITEDUSERSRESPONSEMESSAGE *string                                                          `json:"OIDC_BLOCK_CREATION_OF_UNINVITED_USERS_RESPONSE_MESSAGE,omitempty"`
@@ -42465,7 +42554,6 @@ type ConstanceSettings struct {
 	SIDEBARLOGODARK                                  *string                                                          `json:"SIDEBAR_LOGO_DARK,omitempty"`
 	SIDEBARLOGOMOBILE                                *string                                                          `json:"SIDEBAR_LOGO_MOBILE,omitempty"`
 	SIDEBARSTYLE                                     *SidebarStyleEnum                                                `json:"SIDEBAR_STYLE,omitempty"`
-	SITEADDRESS                                      *string                                                          `json:"SITE_ADDRESS,omitempty"`
 	SITEAGENTLOGMAXROWSPERIDENTITY                   *int                                                             `json:"SITE_AGENT_LOG_MAX_ROWS_PER_IDENTITY,omitempty"`
 	SITEDESCRIPTION                                  *string                                                          `json:"SITE_DESCRIPTION,omitempty"`
 	SITEEMAIL                                        *string                                                          `json:"SITE_EMAIL,omitempty"`
@@ -42609,11 +42697,6 @@ type ConstanceSettings_INVITATIONALLOWEDFIELDS_Item struct {
 	union json.RawMessage
 }
 
-// ConstanceSettings_MAINTENANCEANNOUNCEMENTNOTIFYSYSTEM_Item defines model for ConstanceSettings.MAINTENANCE_ANNOUNCEMENT_NOTIFY_SYSTEM.Item.
-type ConstanceSettings_MAINTENANCEANNOUNCEMENTNOTIFYSYSTEM_Item struct {
-	union json.RawMessage
-}
-
 // ConstanceSettings_MANDATORYUSERATTRIBUTES_Item defines model for ConstanceSettings.MANDATORY_USER_ATTRIBUTES.Item.
 type ConstanceSettings_MANDATORYUSERATTRIBUTES_Item struct {
 	union json.RawMessage
@@ -42667,13 +42750,9 @@ type ConstanceSettingsRequest struct {
 	ANONYMOUSCHATREVIEWENABLED                       *bool                                                                   `json:"ANONYMOUS_CHAT_REVIEW_ENABLED,omitempty"`
 	ANONYMOUSCHATUSERSLUGSALT                        *string                                                                 `json:"ANONYMOUS_CHAT_USER_SLUG_SALT,omitempty"`
 	ANONYMOUSUSERCANVIEWOFFERINGS                    *bool                                                                   `json:"ANONYMOUS_USER_CAN_VIEW_OFFERINGS,omitempty"`
-	ANONYMOUSUSERCANVIEWPLANS                        *bool                                                                   `json:"ANONYMOUS_USER_CAN_VIEW_PLANS,omitempty"`
 	APITOKENMAXLIFETIMEMINUTES                       *int                                                                    `json:"API_TOKEN_MAX_LIFETIME_MINUTES,omitempty"`
 	ARROWAUTORECONCILIATION                          *bool                                                                   `json:"ARROW_AUTO_RECONCILIATION,omitempty"`
-	ARROWBILLINGCHECKINTERVALHOURS                   *int                                                                    `json:"ARROW_BILLING_CHECK_INTERVAL_HOURS,omitempty"`
 	ARROWCONSUMPTIONSYNCENABLED                      *bool                                                                   `json:"ARROW_CONSUMPTION_SYNC_ENABLED,omitempty"`
-	ARROWCONSUMPTIONSYNCINTERVALHOURS                *int                                                                    `json:"ARROW_CONSUMPTION_SYNC_INTERVAL_HOURS,omitempty"`
-	ARROWSYNCINTERVALHOURS                           *int                                                                    `json:"ARROW_SYNC_INTERVAL_HOURS,omitempty"`
 	ATLASSIANAFFECTEDRESOURCEFIELD                   *string                                                                 `json:"ATLASSIAN_AFFECTED_RESOURCE_FIELD,omitempty"`
 	ATLASSIANAPIURL                                  *string                                                                 `json:"ATLASSIAN_API_URL,omitempty"`
 	ATLASSIANCALLERFIELD                             *string                                                                 `json:"ATLASSIAN_CALLER_FIELD,omitempty"`
@@ -42712,11 +42791,8 @@ type ConstanceSettingsRequest struct {
 	BRANDCOLOR                                       *string                                                                 `json:"BRAND_COLOR,omitempty"`
 	CALLMANAGEMENTHEROIMAGE                          *openapi_types.File                                                     `json:"CALL_MANAGEMENT_HERO_IMAGE,omitempty"`
 	CHECKFORUPDATES                                  *bool                                                                   `json:"CHECK_FOR_UPDATES,omitempty"`
-	COICOAUTHORSHIPLOOKBACKYEARS                     *int                                                                    `json:"COI_COAUTHORSHIP_LOOKBACK_YEARS,omitempty"`
-	COICOAUTHORSHIPTHRESHOLDPAPERS                   *int                                                                    `json:"COI_COAUTHORSHIP_THRESHOLD_PAPERS,omitempty"`
 	COIDETECTIONENABLED                              *bool                                                                   `json:"COI_DETECTION_ENABLED,omitempty"`
 	COIDISCLOSUREREQUIRED                            *bool                                                                   `json:"COI_DISCLOSURE_REQUIRED,omitempty"`
-	COIINSTITUTIONALLOOKBACKYEARS                    *int                                                                    `json:"COI_INSTITUTIONAL_LOOKBACK_YEARS,omitempty"`
 	COMMONFOOTERHTML                                 *string                                                                 `json:"COMMON_FOOTER_HTML,omitempty"`
 	COMMONFOOTERTEXT                                 *string                                                                 `json:"COMMON_FOOTER_TEXT,omitempty"`
 	COUNTRIES                                        *[]string                                                               `json:"COUNTRIES,omitempty"`
@@ -42737,8 +42813,6 @@ type ConstanceSettingsRequest struct {
 	DOCKERIMAGES                                     *string                                                                 `json:"DOCKER_IMAGES,omitempty"`
 	DOCKERREMOVECONTAINER                            *bool                                                                   `json:"DOCKER_REMOVE_CONTAINER,omitempty"`
 	DOCKERRUNOPTIONS                                 *string                                                                 `json:"DOCKER_RUN_OPTIONS,omitempty"`
-	DOCKERSCRIPTDIR                                  *string                                                                 `json:"DOCKER_SCRIPT_DIR,omitempty"`
-	DOCKERVOLUMENAME                                 *string                                                                 `json:"DOCKER_VOLUME_NAME,omitempty"`
 	DOCSSEARCHENABLED                                *bool                                                                   `json:"DOCS_SEARCH_ENABLED,omitempty"`
 	DOCSURL                                          *string                                                                 `json:"DOCS_URL,omitempty"`
 	ENABLEDREPORTINGSCREENS                          *[]ConstanceSettingsRequest_ENABLEDREPORTINGSCREENS_Item                `json:"ENABLED_REPORTING_SCREENS,omitempty"`
@@ -42797,7 +42871,6 @@ type ConstanceSettingsRequest struct {
 	LOGINPAGESTATS                                   *[]interface{}                                                          `json:"LOGIN_PAGE_STATS,omitempty"`
 	LOGINPAGEVIDEOURL                                *string                                                                 `json:"LOGIN_PAGE_VIDEO_URL,omitempty"`
 	MAINTENANCEANNOUNCEMENTNOTIFYBEFOREMINUTES       *int                                                                    `json:"MAINTENANCE_ANNOUNCEMENT_NOTIFY_BEFORE_MINUTES,omitempty"`
-	MAINTENANCEANNOUNCEMENTNOTIFYSYSTEM              *[]ConstanceSettingsRequest_MAINTENANCEANNOUNCEMENTNOTIFYSYSTEM_Item    `json:"MAINTENANCE_ANNOUNCEMENT_NOTIFY_SYSTEM,omitempty"`
 	MAINTENANCEANNOUNCEMENTTRAILINGBUFFERMINUTES     *int                                                                    `json:"MAINTENANCE_ANNOUNCEMENT_TRAILING_BUFFER_MINUTES,omitempty"`
 	MANDATORYUSERATTRIBUTES                          *[]ConstanceSettingsRequest_MANDATORYUSERATTRIBUTES_Item                `json:"MANDATORY_USER_ATTRIBUTES,omitempty"`
 	MARKDOWNIMAGEMAXSIZEMB                           *int                                                                    `json:"MARKDOWN_IMAGE_MAX_SIZE_MB,omitempty"`
@@ -42844,7 +42917,6 @@ type ConstanceSettingsRequest struct {
 	OFFERINGUSERSTUCKAFTERHOURS                      *int                                                                    `json:"OFFERING_USER_STUCK_AFTER_HOURS,omitempty"`
 	OIDCACCESSTOKENENABLED                           *bool                                                                   `json:"OIDC_ACCESS_TOKEN_ENABLED,omitempty"`
 	OIDCALLOWEDUSEREMAILPATTERNS                     *[]string                                                               `json:"OIDC_ALLOWED_USER_EMAIL_PATTERNS,omitempty"`
-	OIDCAUTHURL                                      *string                                                                 `json:"OIDC_AUTH_URL,omitempty"`
 	OIDCBLOCKEDLOGINRESPONSEMESSAGE                  *string                                                                 `json:"OIDC_BLOCKED_LOGIN_RESPONSE_MESSAGE,omitempty"`
 	OIDCBLOCKCREATIONOFUNINVITEDUSERS                *bool                                                                   `json:"OIDC_BLOCK_CREATION_OF_UNINVITED_USERS,omitempty"`
 	OIDCBLOCKCREATIONOFUNINVITEDUSERSRESPONSEMESSAGE *string                                                                 `json:"OIDC_BLOCK_CREATION_OF_UNINVITED_USERS_RESPONSE_MESSAGE,omitempty"`
@@ -42939,7 +43011,6 @@ type ConstanceSettingsRequest struct {
 	SIDEBARLOGODARK                                  *openapi_types.File                                                     `json:"SIDEBAR_LOGO_DARK,omitempty"`
 	SIDEBARLOGOMOBILE                                *openapi_types.File                                                     `json:"SIDEBAR_LOGO_MOBILE,omitempty"`
 	SIDEBARSTYLE                                     *SidebarStyleEnum                                                       `json:"SIDEBAR_STYLE,omitempty"`
-	SITEADDRESS                                      *string                                                                 `json:"SITE_ADDRESS,omitempty"`
 	SITEAGENTLOGMAXROWSPERIDENTITY                   *int                                                                    `json:"SITE_AGENT_LOG_MAX_ROWS_PER_IDENTITY,omitempty"`
 	SITEDESCRIPTION                                  *string                                                                 `json:"SITE_DESCRIPTION,omitempty"`
 	SITEEMAIL                                        *string                                                                 `json:"SITE_EMAIL,omitempty"`
@@ -43083,11 +43154,6 @@ type ConstanceSettingsRequest_INVITATIONALLOWEDFIELDS_Item struct {
 	union json.RawMessage
 }
 
-// ConstanceSettingsRequest_MAINTENANCEANNOUNCEMENTNOTIFYSYSTEM_Item defines model for ConstanceSettingsRequest.MAINTENANCE_ANNOUNCEMENT_NOTIFY_SYSTEM.Item.
-type ConstanceSettingsRequest_MAINTENANCEANNOUNCEMENTNOTIFYSYSTEM_Item struct {
-	union json.RawMessage
-}
-
 // ConstanceSettingsRequest_MANDATORYUSERATTRIBUTES_Item defines model for ConstanceSettingsRequest.MANDATORY_USER_ATTRIBUTES.Item.
 type ConstanceSettingsRequest_MANDATORYUSERATTRIBUTES_Item struct {
 	union json.RawMessage
@@ -43141,13 +43207,9 @@ type ConstanceSettingsRequestForm struct {
 	ANONYMOUSCHATREVIEWENABLED                       *bool                                                                       `json:"ANONYMOUS_CHAT_REVIEW_ENABLED,omitempty"`
 	ANONYMOUSCHATUSERSLUGSALT                        *string                                                                     `json:"ANONYMOUS_CHAT_USER_SLUG_SALT,omitempty"`
 	ANONYMOUSUSERCANVIEWOFFERINGS                    *bool                                                                       `json:"ANONYMOUS_USER_CAN_VIEW_OFFERINGS,omitempty"`
-	ANONYMOUSUSERCANVIEWPLANS                        *bool                                                                       `json:"ANONYMOUS_USER_CAN_VIEW_PLANS,omitempty"`
 	APITOKENMAXLIFETIMEMINUTES                       *int                                                                        `json:"API_TOKEN_MAX_LIFETIME_MINUTES,omitempty"`
 	ARROWAUTORECONCILIATION                          *bool                                                                       `json:"ARROW_AUTO_RECONCILIATION,omitempty"`
-	ARROWBILLINGCHECKINTERVALHOURS                   *int                                                                        `json:"ARROW_BILLING_CHECK_INTERVAL_HOURS,omitempty"`
 	ARROWCONSUMPTIONSYNCENABLED                      *bool                                                                       `json:"ARROW_CONSUMPTION_SYNC_ENABLED,omitempty"`
-	ARROWCONSUMPTIONSYNCINTERVALHOURS                *int                                                                        `json:"ARROW_CONSUMPTION_SYNC_INTERVAL_HOURS,omitempty"`
-	ARROWSYNCINTERVALHOURS                           *int                                                                        `json:"ARROW_SYNC_INTERVAL_HOURS,omitempty"`
 	ATLASSIANAFFECTEDRESOURCEFIELD                   *string                                                                     `json:"ATLASSIAN_AFFECTED_RESOURCE_FIELD,omitempty"`
 	ATLASSIANAPIURL                                  *string                                                                     `json:"ATLASSIAN_API_URL,omitempty"`
 	ATLASSIANCALLERFIELD                             *string                                                                     `json:"ATLASSIAN_CALLER_FIELD,omitempty"`
@@ -43186,11 +43248,8 @@ type ConstanceSettingsRequestForm struct {
 	BRANDCOLOR                                       *string                                                                     `json:"BRAND_COLOR,omitempty"`
 	CALLMANAGEMENTHEROIMAGE                          *openapi_types.File                                                         `json:"CALL_MANAGEMENT_HERO_IMAGE,omitempty"`
 	CHECKFORUPDATES                                  *bool                                                                       `json:"CHECK_FOR_UPDATES,omitempty"`
-	COICOAUTHORSHIPLOOKBACKYEARS                     *int                                                                        `json:"COI_COAUTHORSHIP_LOOKBACK_YEARS,omitempty"`
-	COICOAUTHORSHIPTHRESHOLDPAPERS                   *int                                                                        `json:"COI_COAUTHORSHIP_THRESHOLD_PAPERS,omitempty"`
 	COIDETECTIONENABLED                              *bool                                                                       `json:"COI_DETECTION_ENABLED,omitempty"`
 	COIDISCLOSUREREQUIRED                            *bool                                                                       `json:"COI_DISCLOSURE_REQUIRED,omitempty"`
-	COIINSTITUTIONALLOOKBACKYEARS                    *int                                                                        `json:"COI_INSTITUTIONAL_LOOKBACK_YEARS,omitempty"`
 	COMMONFOOTERHTML                                 *string                                                                     `json:"COMMON_FOOTER_HTML,omitempty"`
 	COMMONFOOTERTEXT                                 *string                                                                     `json:"COMMON_FOOTER_TEXT,omitempty"`
 	COUNTRIES                                        *[]string                                                                   `json:"COUNTRIES,omitempty"`
@@ -43211,8 +43270,6 @@ type ConstanceSettingsRequestForm struct {
 	DOCKERIMAGES                                     *string                                                                     `json:"DOCKER_IMAGES,omitempty"`
 	DOCKERREMOVECONTAINER                            *bool                                                                       `json:"DOCKER_REMOVE_CONTAINER,omitempty"`
 	DOCKERRUNOPTIONS                                 *string                                                                     `json:"DOCKER_RUN_OPTIONS,omitempty"`
-	DOCKERSCRIPTDIR                                  *string                                                                     `json:"DOCKER_SCRIPT_DIR,omitempty"`
-	DOCKERVOLUMENAME                                 *string                                                                     `json:"DOCKER_VOLUME_NAME,omitempty"`
 	DOCSSEARCHENABLED                                *bool                                                                       `json:"DOCS_SEARCH_ENABLED,omitempty"`
 	DOCSURL                                          *string                                                                     `json:"DOCS_URL,omitempty"`
 	ENABLEDREPORTINGSCREENS                          *[]ConstanceSettingsRequestForm_ENABLEDREPORTINGSCREENS_Item                `json:"ENABLED_REPORTING_SCREENS,omitempty"`
@@ -43271,7 +43328,6 @@ type ConstanceSettingsRequestForm struct {
 	LOGINPAGESTATS                                   *[]interface{}                                                              `json:"LOGIN_PAGE_STATS,omitempty"`
 	LOGINPAGEVIDEOURL                                *string                                                                     `json:"LOGIN_PAGE_VIDEO_URL,omitempty"`
 	MAINTENANCEANNOUNCEMENTNOTIFYBEFOREMINUTES       *int                                                                        `json:"MAINTENANCE_ANNOUNCEMENT_NOTIFY_BEFORE_MINUTES,omitempty"`
-	MAINTENANCEANNOUNCEMENTNOTIFYSYSTEM              *[]ConstanceSettingsRequestForm_MAINTENANCEANNOUNCEMENTNOTIFYSYSTEM_Item    `json:"MAINTENANCE_ANNOUNCEMENT_NOTIFY_SYSTEM,omitempty"`
 	MAINTENANCEANNOUNCEMENTTRAILINGBUFFERMINUTES     *int                                                                        `json:"MAINTENANCE_ANNOUNCEMENT_TRAILING_BUFFER_MINUTES,omitempty"`
 	MANDATORYUSERATTRIBUTES                          *[]ConstanceSettingsRequestForm_MANDATORYUSERATTRIBUTES_Item                `json:"MANDATORY_USER_ATTRIBUTES,omitempty"`
 	MARKDOWNIMAGEMAXSIZEMB                           *int                                                                        `json:"MARKDOWN_IMAGE_MAX_SIZE_MB,omitempty"`
@@ -43318,7 +43374,6 @@ type ConstanceSettingsRequestForm struct {
 	OFFERINGUSERSTUCKAFTERHOURS                      *int                                                                        `json:"OFFERING_USER_STUCK_AFTER_HOURS,omitempty"`
 	OIDCACCESSTOKENENABLED                           *bool                                                                       `json:"OIDC_ACCESS_TOKEN_ENABLED,omitempty"`
 	OIDCALLOWEDUSEREMAILPATTERNS                     *[]string                                                                   `json:"OIDC_ALLOWED_USER_EMAIL_PATTERNS,omitempty"`
-	OIDCAUTHURL                                      *string                                                                     `json:"OIDC_AUTH_URL,omitempty"`
 	OIDCBLOCKEDLOGINRESPONSEMESSAGE                  *string                                                                     `json:"OIDC_BLOCKED_LOGIN_RESPONSE_MESSAGE,omitempty"`
 	OIDCBLOCKCREATIONOFUNINVITEDUSERS                *bool                                                                       `json:"OIDC_BLOCK_CREATION_OF_UNINVITED_USERS,omitempty"`
 	OIDCBLOCKCREATIONOFUNINVITEDUSERSRESPONSEMESSAGE *string                                                                     `json:"OIDC_BLOCK_CREATION_OF_UNINVITED_USERS_RESPONSE_MESSAGE,omitempty"`
@@ -43413,7 +43468,6 @@ type ConstanceSettingsRequestForm struct {
 	SIDEBARLOGODARK                                  *openapi_types.File                                                         `json:"SIDEBAR_LOGO_DARK,omitempty"`
 	SIDEBARLOGOMOBILE                                *openapi_types.File                                                         `json:"SIDEBAR_LOGO_MOBILE,omitempty"`
 	SIDEBARSTYLE                                     *SidebarStyleEnum                                                           `json:"SIDEBAR_STYLE,omitempty"`
-	SITEADDRESS                                      *string                                                                     `json:"SITE_ADDRESS,omitempty"`
 	SITEAGENTLOGMAXROWSPERIDENTITY                   *int                                                                        `json:"SITE_AGENT_LOG_MAX_ROWS_PER_IDENTITY,omitempty"`
 	SITEDESCRIPTION                                  *string                                                                     `json:"SITE_DESCRIPTION,omitempty"`
 	SITEEMAIL                                        *string                                                                     `json:"SITE_EMAIL,omitempty"`
@@ -43557,11 +43611,6 @@ type ConstanceSettingsRequestForm_INVITATIONALLOWEDFIELDS_Item struct {
 	union json.RawMessage
 }
 
-// ConstanceSettingsRequestForm_MAINTENANCEANNOUNCEMENTNOTIFYSYSTEM_Item defines model for ConstanceSettingsRequestForm.MAINTENANCE_ANNOUNCEMENT_NOTIFY_SYSTEM.Item.
-type ConstanceSettingsRequestForm_MAINTENANCEANNOUNCEMENTNOTIFYSYSTEM_Item struct {
-	union json.RawMessage
-}
-
 // ConstanceSettingsRequestForm_MANDATORYUSERATTRIBUTES_Item defines model for ConstanceSettingsRequestForm.MANDATORY_USER_ATTRIBUTES.Item.
 type ConstanceSettingsRequestForm_MANDATORYUSERATTRIBUTES_Item struct {
 	union json.RawMessage
@@ -43615,13 +43664,9 @@ type ConstanceSettingsRequestMultipart struct {
 	ANONYMOUSCHATREVIEWENABLED                       *bool                                                                            `json:"ANONYMOUS_CHAT_REVIEW_ENABLED,omitempty"`
 	ANONYMOUSCHATUSERSLUGSALT                        *string                                                                          `json:"ANONYMOUS_CHAT_USER_SLUG_SALT,omitempty"`
 	ANONYMOUSUSERCANVIEWOFFERINGS                    *bool                                                                            `json:"ANONYMOUS_USER_CAN_VIEW_OFFERINGS,omitempty"`
-	ANONYMOUSUSERCANVIEWPLANS                        *bool                                                                            `json:"ANONYMOUS_USER_CAN_VIEW_PLANS,omitempty"`
 	APITOKENMAXLIFETIMEMINUTES                       *int                                                                             `json:"API_TOKEN_MAX_LIFETIME_MINUTES,omitempty"`
 	ARROWAUTORECONCILIATION                          *bool                                                                            `json:"ARROW_AUTO_RECONCILIATION,omitempty"`
-	ARROWBILLINGCHECKINTERVALHOURS                   *int                                                                             `json:"ARROW_BILLING_CHECK_INTERVAL_HOURS,omitempty"`
 	ARROWCONSUMPTIONSYNCENABLED                      *bool                                                                            `json:"ARROW_CONSUMPTION_SYNC_ENABLED,omitempty"`
-	ARROWCONSUMPTIONSYNCINTERVALHOURS                *int                                                                             `json:"ARROW_CONSUMPTION_SYNC_INTERVAL_HOURS,omitempty"`
-	ARROWSYNCINTERVALHOURS                           *int                                                                             `json:"ARROW_SYNC_INTERVAL_HOURS,omitempty"`
 	ATLASSIANAFFECTEDRESOURCEFIELD                   *string                                                                          `json:"ATLASSIAN_AFFECTED_RESOURCE_FIELD,omitempty"`
 	ATLASSIANAPIURL                                  *string                                                                          `json:"ATLASSIAN_API_URL,omitempty"`
 	ATLASSIANCALLERFIELD                             *string                                                                          `json:"ATLASSIAN_CALLER_FIELD,omitempty"`
@@ -43660,11 +43705,8 @@ type ConstanceSettingsRequestMultipart struct {
 	BRANDCOLOR                                       *string                                                                          `json:"BRAND_COLOR,omitempty"`
 	CALLMANAGEMENTHEROIMAGE                          *openapi_types.File                                                              `json:"CALL_MANAGEMENT_HERO_IMAGE,omitempty"`
 	CHECKFORUPDATES                                  *bool                                                                            `json:"CHECK_FOR_UPDATES,omitempty"`
-	COICOAUTHORSHIPLOOKBACKYEARS                     *int                                                                             `json:"COI_COAUTHORSHIP_LOOKBACK_YEARS,omitempty"`
-	COICOAUTHORSHIPTHRESHOLDPAPERS                   *int                                                                             `json:"COI_COAUTHORSHIP_THRESHOLD_PAPERS,omitempty"`
 	COIDETECTIONENABLED                              *bool                                                                            `json:"COI_DETECTION_ENABLED,omitempty"`
 	COIDISCLOSUREREQUIRED                            *bool                                                                            `json:"COI_DISCLOSURE_REQUIRED,omitempty"`
-	COIINSTITUTIONALLOOKBACKYEARS                    *int                                                                             `json:"COI_INSTITUTIONAL_LOOKBACK_YEARS,omitempty"`
 	COMMONFOOTERHTML                                 *string                                                                          `json:"COMMON_FOOTER_HTML,omitempty"`
 	COMMONFOOTERTEXT                                 *string                                                                          `json:"COMMON_FOOTER_TEXT,omitempty"`
 	COUNTRIES                                        *[]string                                                                        `json:"COUNTRIES,omitempty"`
@@ -43685,8 +43727,6 @@ type ConstanceSettingsRequestMultipart struct {
 	DOCKERIMAGES                                     *string                                                                          `json:"DOCKER_IMAGES,omitempty"`
 	DOCKERREMOVECONTAINER                            *bool                                                                            `json:"DOCKER_REMOVE_CONTAINER,omitempty"`
 	DOCKERRUNOPTIONS                                 *string                                                                          `json:"DOCKER_RUN_OPTIONS,omitempty"`
-	DOCKERSCRIPTDIR                                  *string                                                                          `json:"DOCKER_SCRIPT_DIR,omitempty"`
-	DOCKERVOLUMENAME                                 *string                                                                          `json:"DOCKER_VOLUME_NAME,omitempty"`
 	DOCSSEARCHENABLED                                *bool                                                                            `json:"DOCS_SEARCH_ENABLED,omitempty"`
 	DOCSURL                                          *string                                                                          `json:"DOCS_URL,omitempty"`
 	ENABLEDREPORTINGSCREENS                          *[]ConstanceSettingsRequestMultipart_ENABLEDREPORTINGSCREENS_Item                `json:"ENABLED_REPORTING_SCREENS,omitempty"`
@@ -43745,7 +43785,6 @@ type ConstanceSettingsRequestMultipart struct {
 	LOGINPAGESTATS                                   *[]interface{}                                                                   `json:"LOGIN_PAGE_STATS,omitempty"`
 	LOGINPAGEVIDEOURL                                *string                                                                          `json:"LOGIN_PAGE_VIDEO_URL,omitempty"`
 	MAINTENANCEANNOUNCEMENTNOTIFYBEFOREMINUTES       *int                                                                             `json:"MAINTENANCE_ANNOUNCEMENT_NOTIFY_BEFORE_MINUTES,omitempty"`
-	MAINTENANCEANNOUNCEMENTNOTIFYSYSTEM              *[]ConstanceSettingsRequestMultipart_MAINTENANCEANNOUNCEMENTNOTIFYSYSTEM_Item    `json:"MAINTENANCE_ANNOUNCEMENT_NOTIFY_SYSTEM,omitempty"`
 	MAINTENANCEANNOUNCEMENTTRAILINGBUFFERMINUTES     *int                                                                             `json:"MAINTENANCE_ANNOUNCEMENT_TRAILING_BUFFER_MINUTES,omitempty"`
 	MANDATORYUSERATTRIBUTES                          *[]ConstanceSettingsRequestMultipart_MANDATORYUSERATTRIBUTES_Item                `json:"MANDATORY_USER_ATTRIBUTES,omitempty"`
 	MARKDOWNIMAGEMAXSIZEMB                           *int                                                                             `json:"MARKDOWN_IMAGE_MAX_SIZE_MB,omitempty"`
@@ -43792,7 +43831,6 @@ type ConstanceSettingsRequestMultipart struct {
 	OFFERINGUSERSTUCKAFTERHOURS                      *int                                                                             `json:"OFFERING_USER_STUCK_AFTER_HOURS,omitempty"`
 	OIDCACCESSTOKENENABLED                           *bool                                                                            `json:"OIDC_ACCESS_TOKEN_ENABLED,omitempty"`
 	OIDCALLOWEDUSEREMAILPATTERNS                     *[]string                                                                        `json:"OIDC_ALLOWED_USER_EMAIL_PATTERNS,omitempty"`
-	OIDCAUTHURL                                      *string                                                                          `json:"OIDC_AUTH_URL,omitempty"`
 	OIDCBLOCKEDLOGINRESPONSEMESSAGE                  *string                                                                          `json:"OIDC_BLOCKED_LOGIN_RESPONSE_MESSAGE,omitempty"`
 	OIDCBLOCKCREATIONOFUNINVITEDUSERS                *bool                                                                            `json:"OIDC_BLOCK_CREATION_OF_UNINVITED_USERS,omitempty"`
 	OIDCBLOCKCREATIONOFUNINVITEDUSERSRESPONSEMESSAGE *string                                                                          `json:"OIDC_BLOCK_CREATION_OF_UNINVITED_USERS_RESPONSE_MESSAGE,omitempty"`
@@ -43887,7 +43925,6 @@ type ConstanceSettingsRequestMultipart struct {
 	SIDEBARLOGODARK                                  *openapi_types.File                                                              `json:"SIDEBAR_LOGO_DARK,omitempty"`
 	SIDEBARLOGOMOBILE                                *openapi_types.File                                                              `json:"SIDEBAR_LOGO_MOBILE,omitempty"`
 	SIDEBARSTYLE                                     *SidebarStyleEnum                                                                `json:"SIDEBAR_STYLE,omitempty"`
-	SITEADDRESS                                      *string                                                                          `json:"SITE_ADDRESS,omitempty"`
 	SITEAGENTLOGMAXROWSPERIDENTITY                   *int                                                                             `json:"SITE_AGENT_LOG_MAX_ROWS_PER_IDENTITY,omitempty"`
 	SITEDESCRIPTION                                  *string                                                                          `json:"SITE_DESCRIPTION,omitempty"`
 	SITEEMAIL                                        *string                                                                          `json:"SITE_EMAIL,omitempty"`
@@ -44031,11 +44068,6 @@ type ConstanceSettingsRequestMultipart_INVITATIONALLOWEDFIELDS_Item struct {
 	union json.RawMessage
 }
 
-// ConstanceSettingsRequestMultipart_MAINTENANCEANNOUNCEMENTNOTIFYSYSTEM_Item defines model for ConstanceSettingsRequestMultipart.MAINTENANCE_ANNOUNCEMENT_NOTIFY_SYSTEM.Item.
-type ConstanceSettingsRequestMultipart_MAINTENANCEANNOUNCEMENTNOTIFYSYSTEM_Item struct {
-	union json.RawMessage
-}
-
 // ConstanceSettingsRequestMultipart_MANDATORYUSERATTRIBUTES_Item defines model for ConstanceSettingsRequestMultipart.MANDATORY_USER_ATTRIBUTES.Item.
 type ConstanceSettingsRequestMultipart_MANDATORYUSERATTRIBUTES_Item struct {
 	union json.RawMessage
@@ -44096,6 +44128,47 @@ type ContentTypeInputEnum string
 // ContractStateEnum defines model for ContractStateEnum.
 type ContractStateEnum string
 
+// ContributionApproval defines model for ContributionApproval.
+type ContributionApproval struct {
+	// ApproverName The approver's name, or the label their evaluation goes by for whoever may not know who they are.
+	ApproverName *string `json:"approver_name,omitempty"`
+
+	// ApproverUuid Null for whoever may not know who the approver is.
+	ApproverUuid *openapi_types.UUID `json:"approver_uuid,omitempty"`
+
+	// Comment What is to change, on a returned one.
+	Comment   string     `json:"comment"`
+	DecidedAt *time.Time `json:"decided_at"`
+	DueAt     *time.Time `json:"due_at"`
+
+	// IsCurrent Whether it is about the contribution as it stands, rather than a version since returned.
+	IsCurrent *bool `json:"is_current,omitempty"`
+
+	// IsOwn Whether the caller is the approver.
+	IsOwn *bool `json:"is_own,omitempty"`
+
+	// QuestionComments Comments on single questions of the form, on a returned one.
+	QuestionComments *[]ContributionQuestionComment `json:"question_comments,omitempty"`
+	Status           ContributionApprovalStatusEnum `json:"status"`
+
+	// SubmittedAt When the version it is about was submitted.
+	SubmittedAt *time.Time         `json:"submitted_at,omitempty"`
+	Uuid        openapi_types.UUID `json:"uuid"`
+}
+
+// ContributionApprovalResponse defines model for ContributionApprovalResponse.
+type ContributionApprovalResponse struct {
+	// Contribution Null once the caller no longer reads it: it was returned.
+	Contribution *StepContribution `json:"contribution"`
+	Detail       string            `json:"detail"`
+
+	// StepCompleted Whether this approval completed the step.
+	StepCompleted bool `json:"step_completed"`
+}
+
+// ContributionApprovalStatusEnum defines model for ContributionApprovalStatusEnum.
+type ContributionApprovalStatusEnum string
+
 // ContributionDelegationCandidate defines model for ContributionDelegationCandidate.
 type ContributionDelegationCandidate struct {
 	FullName string             `json:"full_name"`
@@ -44104,6 +44177,22 @@ type ContributionDelegationCandidate struct {
 
 // ContributionOutcomeEnum defines model for ContributionOutcomeEnum.
 type ContributionOutcomeEnum string
+
+// ContributionQuestionComment defines model for ContributionQuestionComment.
+type ContributionQuestionComment struct {
+	Comment string `json:"comment"`
+
+	// QuestionUuid A question of the step's form.
+	QuestionUuid openapi_types.UUID `json:"question_uuid"`
+}
+
+// ContributionQuestionCommentRequest defines model for ContributionQuestionCommentRequest.
+type ContributionQuestionCommentRequest struct {
+	Comment string `json:"comment"`
+
+	// QuestionUuid A question of the step's form.
+	QuestionUuid openapi_types.UUID `json:"question_uuid"`
+}
 
 // CookieConsent defines model for CookieConsent.
 type CookieConsent struct {
@@ -48036,7 +48125,10 @@ type DryRunActionRequest struct {
 	Outcome     *string `json:"outcome,omitempty"`
 
 	// OverrideBudget With an outcome: approve past the budget, for this reason.
-	OverrideBudget *string            `json:"override_budget,omitempty"`
+	OverrideBudget *string `json:"override_budget,omitempty"`
+
+	// OverrideGates With an outcome: complete the step without the last of its required reviews, or without the approvals of its contribution, for this reason.
+	OverrideGates  *string            `json:"override_gates,omitempty"`
 	Parts          *[]string          `json:"parts,omitempty"`
 	Publish        *bool              `json:"publish,omitempty"`
 	Reason         *string            `json:"reason,omitempty"`
@@ -48044,6 +48136,9 @@ type DryRunActionRequest struct {
 	Release        *bool              `json:"release,omitempty"`
 	Reopen         *DryRunSlotRequest `json:"reopen,omitempty"`
 	RequestChanges *bool              `json:"request_changes,omitempty"`
+
+	// ReturnContribution The step's contribution is submitted, and returned by one of those asked to approve it with this comment.
+	ReturnContribution *string `json:"return_contribution,omitempty"`
 
 	// RoundStep Open the step run once per round for the round, have its round reports written and complete it: with ``outcome`` for a decision.
 	RoundStep *bool `json:"round_step,omitempty"`
@@ -49631,6 +49726,15 @@ type ExportTypeCompatibility struct {
 // ExportTypeEnum defines model for ExportTypeEnum.
 type ExportTypeEnum string
 
+// ExtendContributionApprovalRequest defines model for ExtendContributionApprovalRequest.
+type ExtendContributionApprovalRequest struct {
+	// ApprovalUuid The pending approval to give another due date.
+	ApprovalUuid openapi_types.UUID `json:"approval_uuid"`
+
+	// DueAt When the approver is to answer by, in the future.
+	DueAt time.Time `json:"due_at"`
+}
+
 // ExtendContributionRequest defines model for ExtendContributionRequest.
 type ExtendContributionRequest struct {
 	// ContributionUuid The open contribution of the proposal to give more time.
@@ -50169,6 +50273,54 @@ type FeedbackReport struct {
 	Uuid              *openapi_types.UUID      `json:"uuid,omitempty"`
 }
 
+// FeedbackReportBackendIdImportRequest defines model for FeedbackReportBackendIdImportRequest.
+type FeedbackReportBackendIdImportRequest struct {
+	DryRun *bool `json:"dry_run,omitempty"`
+
+	// Overwrite Replace a different id a report already has.
+	Overwrite *bool                               `json:"overwrite,omitempty"`
+	Rows      []FeedbackReportBackendIdRowRequest `json:"rows"`
+}
+
+// FeedbackReportBackendIdImportResult defines model for FeedbackReportBackendIdImportResult.
+type FeedbackReportBackendIdImportResult struct {
+	// Counts Number of rows per status.
+	Counts map[string]int                           `json:"counts"`
+	DryRun bool                                     `json:"dry_run"`
+	Rows   []FeedbackReportBackendIdImportRowResult `json:"rows"`
+}
+
+// FeedbackReportBackendIdImportRowResult defines model for FeedbackReportBackendIdImportRowResult.
+type FeedbackReportBackendIdImportRowResult struct {
+	Applied   bool   `json:"applied"`
+	BackendId string `json:"backend_id"`
+
+	// CurrentBackendId The report's id before the import.
+	CurrentBackendId string `json:"current_backend_id"`
+	Error            string `json:"error"`
+
+	// Index The row's position, from 0.
+	Index  int                                              `json:"index"`
+	Status FeedbackReportBackendIdImportRowResultStatusEnum `json:"status"`
+	Uuid   string                                           `json:"uuid"`
+}
+
+// FeedbackReportBackendIdImportRowResultStatusEnum defines model for FeedbackReportBackendIdImportRowResultStatusEnum.
+type FeedbackReportBackendIdImportRowResultStatusEnum string
+
+// FeedbackReportBackendIdRequest defines model for FeedbackReportBackendIdRequest.
+type FeedbackReportBackendIdRequest struct {
+	// BackendId The vendor's ticket id; blank clears it.
+	BackendId string `json:"backend_id"`
+}
+
+// FeedbackReportBackendIdRowRequest defines model for FeedbackReportBackendIdRowRequest.
+type FeedbackReportBackendIdRowRequest struct {
+	// BackendId Blank leaves the report as it is.
+	BackendId string             `json:"backend_id"`
+	Uuid      openapi_types.UUID `json:"uuid"`
+}
+
 // FeedbackReportBulkDeleteRequest defines model for FeedbackReportBulkDeleteRequest.
 type FeedbackReportBulkDeleteRequest struct {
 	Uuids []openapi_types.UUID `json:"uuids"`
@@ -50231,6 +50383,7 @@ type FeedbackReportRequestMultipart struct {
 type FeedbackReportStaff struct {
 	Assignee          *openapi_types.UUID     `json:"assignee,omitempty"`
 	AssigneeFullName  *string                 `json:"assignee_full_name,omitempty"`
+	BackendId         *string                 `json:"backend_id,omitempty"`
 	BackendVersion    *string                 `json:"backend_version,omitempty"`
 	ClosedAt          *time.Time              `json:"closed_at,omitempty"`
 	CollectorName     *string                 `json:"collector_name,omitempty"`
@@ -50270,6 +50423,7 @@ type FeedbackReportStateEnum string
 type FeedbackReportTriage struct {
 	Assignee          *openapi_types.UUID     `json:"assignee,omitempty"`
 	AssigneeFullName  *string                 `json:"assignee_full_name,omitempty"`
+	BackendId         *string                 `json:"backend_id,omitempty"`
 	BackendVersion    *string                 `json:"backend_version,omitempty"`
 	ClosedAt          *time.Time              `json:"closed_at,omitempty"`
 	CollectorName     *string                 `json:"collector_name,omitempty"`
@@ -57194,9 +57348,6 @@ type NotifyProposalsResponse struct {
 	// SkippedProposals Requested proposals not written to, with the reason: not part of this call, or nobody it is addressed to receives mail
 	SkippedProposals []SkippedProposal `json:"skipped_proposals"`
 }
-
-// NotifySystemEnum defines model for NotifySystemEnum.
-type NotifySystemEnum string
 
 // NullEnum defines model for NullEnum.
 type NullEnum = interface{}
@@ -64740,6 +64891,9 @@ type PatchedCallWorkflowStepRequest struct {
 	// ApplicantVisible Whether the applicant can see step details (not just status).
 	ApplicantVisible *bool `json:"applicant_visible,omitempty"`
 
+	// ApprovedByStep One of the input steps, whose contributors, other than the author, approve this step's contribution or return it to be revised before the step completes. The step takes one contribution, written by a person.
+	ApprovedByStep *openapi_types.UUID `json:"approved_by_step,omitempty"`
+
 	// AssignsRoles Assignment step: the call's evaluator roles whose holders the completer picks, such as a lead and a second rapporteur.
 	AssignsRoles *[]openapi_types.UUID `json:"assigns_roles,omitempty"`
 
@@ -71215,6 +71369,9 @@ type ProposalWorkflowStepInstance struct {
 	ApplicantVisibilityTiming *ApplicantVisibilityTimingEnum `json:"applicant_visibility_timing,omitempty"`
 	ApplicantVisible          *bool                          `json:"applicant_visible,omitempty"`
 
+	// ApprovedByStepUuid The call's step whose contributors approve this step's contribution before it completes; null when nobody does.
+	ApprovedByStepUuid *openapi_types.UUID `json:"approved_by_step_uuid,omitempty"`
+
 	// AwaitingLead Why the active step waits for the lead of its evaluator role, when only the lead contributes and none can; null otherwise, and for readers outside the call team.
 	AwaitingLead *string             `json:"awaiting_lead,omitempty"`
 	CallStepUuid *openapi_types.UUID `json:"call_step_uuid,omitempty"`
@@ -71261,8 +71418,14 @@ type ProposalWorkflowStepInstance struct {
 	// Discussion The step's discussion, for a step that has one, as the viewer sees it: on a step run once per round the round's discussion of the proposal's panel. Null when the step has none, or the viewer neither takes part in it nor oversees the call.
 	Discussion     *StepDiscussionViewer `json:"discussion,omitempty"`
 	DurationInDays *int                  `json:"duration_in_days,omitempty"`
-	InputStepUuids *[]openapi_types.UUID `json:"input_step_uuids,omitempty"`
-	InternalNotes  *string               `json:"internal_notes,omitempty"`
+
+	// GateOverrideDetail What was missing when they did; null on the same terms.
+	GateOverrideDetail *string `json:"gate_override_detail,omitempty"`
+
+	// GateOverrideReason Why the call's managers completed the step without all of its work or approvals; null for readers outside the call team.
+	GateOverrideReason *string               `json:"gate_override_reason,omitempty"`
+	InputStepUuids     *[]openapi_types.UUID `json:"input_step_uuids,omitempty"`
+	InternalNotes      *string               `json:"internal_notes,omitempty"`
 
 	// IsAllocationDecision Whether this step settles the proposal's award.
 	IsAllocationDecision *bool `json:"is_allocation_decision,omitempty"`
@@ -71283,7 +71446,10 @@ type ProposalWorkflowStepInstance struct {
 	OutcomeReason *string `json:"outcome_reason,omitempty"`
 
 	// OutcomeSet Outcomes the step can be completed with.
-	OutcomeSet           *OutcomeSetEnum    `json:"outcome_set,omitempty"`
+	OutcomeSet *OutcomeSetEnum `json:"outcome_set,omitempty"`
+
+	// OverrideNeeded What the active step lacks that the caller may complete it without by giving gate_override_reason, e.g. '2 of 3 required reviews submitted'. Null when it lacks nothing of the kind, when no work is in yet, and for anyone but the call's managers and organizers, and staff.
+	OverrideNeeded       *string            `json:"override_needed,omitempty"`
 	PerRequestedOffering *bool              `json:"per_requested_offering,omitempty"`
 	Phase                *WorkflowPhaseEnum `json:"phase,omitempty"`
 
@@ -77577,6 +77743,18 @@ type RetentionPolicyRequest struct {
 	RawDays    *int   `json:"raw_days,omitempty"`
 }
 
+// ReturnContributionRequest defines model for ReturnContributionRequest.
+type ReturnContributionRequest struct {
+	// Comment What is to change, for its author. Never shown to the applicant.
+	Comment string `json:"comment"`
+
+	// ContributionUuid The submitted contribution to return.
+	ContributionUuid openapi_types.UUID `json:"contribution_uuid"`
+
+	// QuestionComments Comments on single questions of the step's form.
+	QuestionComments *[]ContributionQuestionCommentRequest `json:"question_comments,omitempty"`
+}
+
 // ReviewCommentRequest defines model for ReviewCommentRequest.
 type ReviewCommentRequest struct {
 	// Comment Optional comment for review
@@ -78003,7 +78181,7 @@ type ReviewerReportRow struct {
 	ReviewerUuid    *openapi_types.UUID `json:"reviewer_uuid"`
 	ReviewsAssigned int                 `json:"reviews_assigned"`
 
-	// ReviewsClosedOnDecision Closed unsubmitted when the proposal was accepted, rejected or canceled.
+	// ReviewsClosedOnDecision Closed unsubmitted when the proposal was accepted, rejected or canceled, or when its step was completed without them.
 	ReviewsClosedOnDecision int `json:"reviews_closed_on_decision"`
 	ReviewsDeclined         int `json:"reviews_declined"`
 
@@ -78048,7 +78226,7 @@ type ReviewerReportTotals struct {
 	Reviewers            int `json:"reviewers"`
 	ReviewsAssigned      int `json:"reviews_assigned"`
 
-	// ReviewsClosedOnDecision Closed unsubmitted when the proposal was accepted, rejected or canceled.
+	// ReviewsClosedOnDecision Closed unsubmitted when the proposal was accepted, rejected or canceled, or when its step was completed without them.
 	ReviewsClosedOnDecision int `json:"reviews_closed_on_decision"`
 	ReviewsDeclined         int `json:"reviews_declined"`
 
@@ -81901,13 +82079,18 @@ type StepChecklistStatus struct {
 
 // StepContribution defines model for StepContribution.
 type StepContribution struct {
-	CallStepUuid openapi_types.UUID `json:"call_step_uuid"`
+	// Approvals Who approves the contribution before its step completes, and their word on it, earlier versions' included. Empty on a step whose contribution nobody approves, and for a reader who is neither its author, nor an approver, nor of the call team.
+	Approvals    *[]ContributionApproval `json:"approvals,omitempty"`
+	CallStepUuid openapi_types.UUID      `json:"call_step_uuid"`
 
 	// CanAccept Whether the slot is handed to the caller, who has yet to accept it.
 	CanAccept *bool `json:"can_accept,omitempty"`
 
 	// CanAddAssessment On an offering's own slot: whether the caller may add an assessment of their own beside it.
 	CanAddAssessment *bool `json:"can_add_assessment,omitempty"`
+
+	// CanApprove Whether the caller may approve the contribution, or return it, now.
+	CanApprove *bool `json:"can_approve,omitempty"`
 
 	// CanDelegate Whether the caller may hand the slot to someone, or take it back.
 	CanDelegate *bool `json:"can_delegate,omitempty"`
@@ -82001,14 +82184,20 @@ type StepContributionStatus string
 
 // StepContributionWithAnswers defines model for StepContributionWithAnswers.
 type StepContributionWithAnswers struct {
-	Answers      *[]TechnicalAssessmentAnswer `json:"answers,omitempty"`
-	CallStepUuid openapi_types.UUID           `json:"call_step_uuid"`
+	Answers *[]TechnicalAssessmentAnswer `json:"answers,omitempty"`
+
+	// Approvals Who approves the contribution before its step completes, and their word on it, earlier versions' included. Empty on a step whose contribution nobody approves, and for a reader who is neither its author, nor an approver, nor of the call team.
+	Approvals    *[]ContributionApproval `json:"approvals,omitempty"`
+	CallStepUuid openapi_types.UUID      `json:"call_step_uuid"`
 
 	// CanAccept Whether the slot is handed to the caller, who has yet to accept it.
 	CanAccept *bool `json:"can_accept,omitempty"`
 
 	// CanAddAssessment On an offering's own slot: whether the caller may add an assessment of their own beside it.
 	CanAddAssessment *bool `json:"can_add_assessment,omitempty"`
+
+	// CanApprove Whether the caller may approve the contribution, or return it, now.
+	CanApprove *bool `json:"can_approve,omitempty"`
 
 	// CanDelegate Whether the caller may hand the slot to someone, or take it back.
 	CanDelegate *bool `json:"can_delegate,omitempty"`
@@ -85833,7 +86022,10 @@ type WorkflowDescriptionStep struct {
 	AllowsChangeRequests        bool                         `json:"allows_change_requests"`
 	AllowsConditionalAcceptance bool                         `json:"allows_conditional_acceptance"`
 	Applicant                   WorkflowDescriptionApplicant `json:"applicant"`
-	AssignsRoles                []string                     `json:"assigns_roles"`
+
+	// ApprovedByStep The input step whose contributors approve this step's contribution before it completes; null when nobody does.
+	ApprovedByStep *string  `json:"approved_by_step"`
+	AssignsRoles   []string `json:"assigns_roles"`
 
 	// AutomaticDecisionGuard What stops an unsuitable proposal before the automatic decision awards it; null unless the step decides automatically.
 	AutomaticDecisionGuard *WorkflowDescriptionStep_AutomaticDecisionGuard `json:"automatic_decision_guard"`
@@ -90982,6 +91174,7 @@ type FeedbackCollectorsCheckUserRetrieveParams struct {
 // FeedbackReportsListParams defines parameters for FeedbackReportsList.
 type FeedbackReportsListParams struct {
 	AssigneeUuid   *openapi_types.UUID `form:"assignee_uuid,omitempty" json:"assignee_uuid,omitempty"`
+	BackendId      *string             `form:"backend_id,omitempty" json:"backend_id,omitempty"`
 	BackendVersion *[]string           `form:"backend_version,omitempty" json:"backend_version,omitempty"`
 	CollectorUuid  *openapi_types.UUID `form:"collector_uuid,omitempty" json:"collector_uuid,omitempty"`
 	CreatedAfter   *openapi_types.Date `form:"created_after,omitempty" json:"created_after,omitempty"`
@@ -90991,6 +91184,7 @@ type FeedbackReportsListParams struct {
 	// DuplicateOfUuid Multiple values may be separated by commas.
 	DuplicateOfUuid *[]openapi_types.UUID `form:"duplicate_of_uuid,omitempty" json:"duplicate_of_uuid,omitempty"`
 	FrontendVersion *[]string             `form:"frontend_version,omitempty" json:"frontend_version,omitempty"`
+	HasBackendId    *bool                 `form:"has_backend_id,omitempty" json:"has_backend_id,omitempty"`
 	HasScreenshot   *bool                 `form:"has_screenshot,omitempty" json:"has_screenshot,omitempty"`
 	MicroApp        *string               `form:"micro_app,omitempty" json:"micro_app,omitempty"`
 
@@ -91015,6 +91209,7 @@ type FeedbackReportsListParams struct {
 // FeedbackReportsCountParams defines parameters for FeedbackReportsCount.
 type FeedbackReportsCountParams struct {
 	AssigneeUuid   *openapi_types.UUID `form:"assignee_uuid,omitempty" json:"assignee_uuid,omitempty"`
+	BackendId      *string             `form:"backend_id,omitempty" json:"backend_id,omitempty"`
 	BackendVersion *[]string           `form:"backend_version,omitempty" json:"backend_version,omitempty"`
 	CollectorUuid  *openapi_types.UUID `form:"collector_uuid,omitempty" json:"collector_uuid,omitempty"`
 	CreatedAfter   *openapi_types.Date `form:"created_after,omitempty" json:"created_after,omitempty"`
@@ -91024,6 +91219,7 @@ type FeedbackReportsCountParams struct {
 	// DuplicateOfUuid Multiple values may be separated by commas.
 	DuplicateOfUuid *[]openapi_types.UUID `form:"duplicate_of_uuid,omitempty" json:"duplicate_of_uuid,omitempty"`
 	FrontendVersion *[]string             `form:"frontend_version,omitempty" json:"frontend_version,omitempty"`
+	HasBackendId    *bool                 `form:"has_backend_id,omitempty" json:"has_backend_id,omitempty"`
 	HasScreenshot   *bool                 `form:"has_screenshot,omitempty" json:"has_screenshot,omitempty"`
 	MicroApp        *string               `form:"micro_app,omitempty" json:"micro_app,omitempty"`
 
@@ -91048,6 +91244,7 @@ type FeedbackReportsCountParams struct {
 // FeedbackReportsExportParams defines parameters for FeedbackReportsExport.
 type FeedbackReportsExportParams struct {
 	AssigneeUuid   *openapi_types.UUID `form:"assignee_uuid,omitempty" json:"assignee_uuid,omitempty"`
+	BackendId      *string             `form:"backend_id,omitempty" json:"backend_id,omitempty"`
 	BackendVersion *[]string           `form:"backend_version,omitempty" json:"backend_version,omitempty"`
 	CollectorUuid  *openapi_types.UUID `form:"collector_uuid,omitempty" json:"collector_uuid,omitempty"`
 	CreatedAfter   *openapi_types.Date `form:"created_after,omitempty" json:"created_after,omitempty"`
@@ -91057,6 +91254,7 @@ type FeedbackReportsExportParams struct {
 	// DuplicateOfUuid Multiple values may be separated by commas.
 	DuplicateOfUuid *[]openapi_types.UUID `form:"duplicate_of_uuid,omitempty" json:"duplicate_of_uuid,omitempty"`
 	FrontendVersion *[]string             `form:"frontend_version,omitempty" json:"frontend_version,omitempty"`
+	HasBackendId    *bool                 `form:"has_backend_id,omitempty" json:"has_backend_id,omitempty"`
 	HasScreenshot   *bool                 `form:"has_screenshot,omitempty" json:"has_screenshot,omitempty"`
 	MicroApp        *string               `form:"micro_app,omitempty" json:"micro_app,omitempty"`
 
@@ -91075,6 +91273,7 @@ type FeedbackReportsExportParams struct {
 // FeedbackReportsFacetsListParams defines parameters for FeedbackReportsFacetsList.
 type FeedbackReportsFacetsListParams struct {
 	AssigneeUuid   *openapi_types.UUID `form:"assignee_uuid,omitempty" json:"assignee_uuid,omitempty"`
+	BackendId      *string             `form:"backend_id,omitempty" json:"backend_id,omitempty"`
 	BackendVersion *[]string           `form:"backend_version,omitempty" json:"backend_version,omitempty"`
 	CollectorUuid  *openapi_types.UUID `form:"collector_uuid,omitempty" json:"collector_uuid,omitempty"`
 	CreatedAfter   *openapi_types.Date `form:"created_after,omitempty" json:"created_after,omitempty"`
@@ -91093,6 +91292,7 @@ type FeedbackReportsFacetsListParams struct {
 	// FacetQ Keep only values whose label contains this text (at most 100 characters).
 	FacetQ          *string   `form:"facet_q,omitempty" json:"facet_q,omitempty"`
 	FrontendVersion *[]string `form:"frontend_version,omitempty" json:"frontend_version,omitempty"`
+	HasBackendId    *bool     `form:"has_backend_id,omitempty" json:"has_backend_id,omitempty"`
 	HasScreenshot   *bool     `form:"has_screenshot,omitempty" json:"has_screenshot,omitempty"`
 	MicroApp        *string   `form:"micro_app,omitempty" json:"micro_app,omitempty"`
 
@@ -120166,8 +120366,14 @@ type FeedbackReportsBulkDeleteJSONRequestBody = FeedbackReportBulkDeleteRequest
 // FeedbackReportsExportJSONRequestBody defines body for FeedbackReportsExport for application/json ContentType.
 type FeedbackReportsExportJSONRequestBody = FeedbackReportExportRequest
 
+// FeedbackReportsImportBackendIdsJSONRequestBody defines body for FeedbackReportsImportBackendIds for application/json ContentType.
+type FeedbackReportsImportBackendIdsJSONRequestBody = FeedbackReportBackendIdImportRequest
+
 // FeedbackReportsPartialUpdateJSONRequestBody defines body for FeedbackReportsPartialUpdate for application/json ContentType.
 type FeedbackReportsPartialUpdateJSONRequestBody = PatchedFeedbackReportTriageRequest
+
+// FeedbackReportsSetBackendIdJSONRequestBody defines body for FeedbackReportsSetBackendId for application/json ContentType.
+type FeedbackReportsSetBackendIdJSONRequestBody = FeedbackReportBackendIdRequest
 
 // FeedbackRequestsLaterJSONRequestBody defines body for FeedbackRequestsLater for application/json ContentType.
 type FeedbackRequestsLaterJSONRequestBody = FeedbackRequestsLaterJSONBody
@@ -122408,6 +122614,9 @@ type ProposalProposalsAddAssessmentJSONRequestBody = AddAssessmentRequest
 // ProposalProposalsAddUserJSONRequestBody defines body for ProposalProposalsAddUser for application/json ContentType.
 type ProposalProposalsAddUserJSONRequestBody = UserRoleCreateRequest
 
+// ProposalProposalsApproveContributionJSONRequestBody defines body for ProposalProposalsApproveContribution for application/json ContentType.
+type ProposalProposalsApproveContributionJSONRequestBody = ApproveContributionRequest
+
 // ProposalProposalsApproveRoleAssignmentJSONRequestBody defines body for ProposalProposalsApproveRoleAssignment for application/json ContentType.
 type ProposalProposalsApproveRoleAssignmentJSONRequestBody = ProposalRoleAssignmentActionRequest
 
@@ -122452,6 +122661,9 @@ type ProposalProposalsDiscardSuggestedReviewersJSONRequestBody = SuggestedReview
 
 // ProposalProposalsExtendContributionJSONRequestBody defines body for ProposalProposalsExtendContribution for application/json ContentType.
 type ProposalProposalsExtendContributionJSONRequestBody = ExtendContributionRequest
+
+// ProposalProposalsExtendContributionApprovalJSONRequestBody defines body for ProposalProposalsExtendContributionApproval for application/json ContentType.
+type ProposalProposalsExtendContributionApprovalJSONRequestBody = ExtendContributionApprovalRequest
 
 // ProposalProposalsInviteSuggestedReviewersJSONRequestBody defines body for ProposalProposalsInviteSuggestedReviewers for application/json ContentType.
 type ProposalProposalsInviteSuggestedReviewersJSONRequestBody = SuggestedReviewersActionRequest
@@ -122512,6 +122724,9 @@ type ProposalProposalsResourceSubmitAnswersJSONRequestBody = ProposalProposalsRe
 
 // ProposalProposalsResourceUploadAnswerFileMultipartRequestBody defines body for ProposalProposalsResourceUploadAnswerFile for multipart/form-data ContentType.
 type ProposalProposalsResourceUploadAnswerFileMultipartRequestBody = AnswerFileUploadRequest
+
+// ProposalProposalsReturnContributionJSONRequestBody defines body for ProposalProposalsReturnContribution for application/json ContentType.
+type ProposalProposalsReturnContributionJSONRequestBody = ReturnContributionRequest
 
 // ProposalProposalsRevokeRoleAssignmentJSONRequestBody defines body for ProposalProposalsRevokeRoleAssignment for application/json ContentType.
 type ProposalProposalsRevokeRoleAssignmentJSONRequestBody = ProposalRoleAssignmentActionRequest
@@ -126354,68 +126569,6 @@ func (t *ConstanceSettings_INVITATIONALLOWEDFIELDS_Item) UnmarshalJSON(b []byte)
 	return err
 }
 
-// AsNotifySystemEnum returns the union data inside the ConstanceSettings_MAINTENANCEANNOUNCEMENTNOTIFYSYSTEM_Item as a NotifySystemEnum
-func (t ConstanceSettings_MAINTENANCEANNOUNCEMENTNOTIFYSYSTEM_Item) AsNotifySystemEnum() (NotifySystemEnum, error) {
-	var body NotifySystemEnum
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromNotifySystemEnum overwrites any union data inside the ConstanceSettings_MAINTENANCEANNOUNCEMENTNOTIFYSYSTEM_Item as the provided NotifySystemEnum
-func (t *ConstanceSettings_MAINTENANCEANNOUNCEMENTNOTIFYSYSTEM_Item) FromNotifySystemEnum(v NotifySystemEnum) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeNotifySystemEnum performs a merge with any union data inside the ConstanceSettings_MAINTENANCEANNOUNCEMENTNOTIFYSYSTEM_Item, using the provided NotifySystemEnum
-func (t *ConstanceSettings_MAINTENANCEANNOUNCEMENTNOTIFYSYSTEM_Item) MergeNotifySystemEnum(v NotifySystemEnum) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsBlankEnum returns the union data inside the ConstanceSettings_MAINTENANCEANNOUNCEMENTNOTIFYSYSTEM_Item as a BlankEnum
-func (t ConstanceSettings_MAINTENANCEANNOUNCEMENTNOTIFYSYSTEM_Item) AsBlankEnum() (BlankEnum, error) {
-	var body BlankEnum
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromBlankEnum overwrites any union data inside the ConstanceSettings_MAINTENANCEANNOUNCEMENTNOTIFYSYSTEM_Item as the provided BlankEnum
-func (t *ConstanceSettings_MAINTENANCEANNOUNCEMENTNOTIFYSYSTEM_Item) FromBlankEnum(v BlankEnum) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeBlankEnum performs a merge with any union data inside the ConstanceSettings_MAINTENANCEANNOUNCEMENTNOTIFYSYSTEM_Item, using the provided BlankEnum
-func (t *ConstanceSettings_MAINTENANCEANNOUNCEMENTNOTIFYSYSTEM_Item) MergeBlankEnum(v BlankEnum) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t ConstanceSettings_MAINTENANCEANNOUNCEMENTNOTIFYSYSTEM_Item) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *ConstanceSettings_MAINTENANCEANNOUNCEMENTNOTIFYSYSTEM_Item) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
 // AsUserAttributeEnum returns the union data inside the ConstanceSettings_MANDATORYUSERATTRIBUTES_Item as a UserAttributeEnum
 func (t ConstanceSettings_MANDATORYUSERATTRIBUTES_Item) AsUserAttributeEnum() (UserAttributeEnum, error) {
 	var body UserAttributeEnum
@@ -127342,68 +127495,6 @@ func (t ConstanceSettingsRequest_INVITATIONALLOWEDFIELDS_Item) MarshalJSON() ([]
 }
 
 func (t *ConstanceSettingsRequest_INVITATIONALLOWEDFIELDS_Item) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsNotifySystemEnum returns the union data inside the ConstanceSettingsRequest_MAINTENANCEANNOUNCEMENTNOTIFYSYSTEM_Item as a NotifySystemEnum
-func (t ConstanceSettingsRequest_MAINTENANCEANNOUNCEMENTNOTIFYSYSTEM_Item) AsNotifySystemEnum() (NotifySystemEnum, error) {
-	var body NotifySystemEnum
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromNotifySystemEnum overwrites any union data inside the ConstanceSettingsRequest_MAINTENANCEANNOUNCEMENTNOTIFYSYSTEM_Item as the provided NotifySystemEnum
-func (t *ConstanceSettingsRequest_MAINTENANCEANNOUNCEMENTNOTIFYSYSTEM_Item) FromNotifySystemEnum(v NotifySystemEnum) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeNotifySystemEnum performs a merge with any union data inside the ConstanceSettingsRequest_MAINTENANCEANNOUNCEMENTNOTIFYSYSTEM_Item, using the provided NotifySystemEnum
-func (t *ConstanceSettingsRequest_MAINTENANCEANNOUNCEMENTNOTIFYSYSTEM_Item) MergeNotifySystemEnum(v NotifySystemEnum) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsBlankEnum returns the union data inside the ConstanceSettingsRequest_MAINTENANCEANNOUNCEMENTNOTIFYSYSTEM_Item as a BlankEnum
-func (t ConstanceSettingsRequest_MAINTENANCEANNOUNCEMENTNOTIFYSYSTEM_Item) AsBlankEnum() (BlankEnum, error) {
-	var body BlankEnum
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromBlankEnum overwrites any union data inside the ConstanceSettingsRequest_MAINTENANCEANNOUNCEMENTNOTIFYSYSTEM_Item as the provided BlankEnum
-func (t *ConstanceSettingsRequest_MAINTENANCEANNOUNCEMENTNOTIFYSYSTEM_Item) FromBlankEnum(v BlankEnum) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeBlankEnum performs a merge with any union data inside the ConstanceSettingsRequest_MAINTENANCEANNOUNCEMENTNOTIFYSYSTEM_Item, using the provided BlankEnum
-func (t *ConstanceSettingsRequest_MAINTENANCEANNOUNCEMENTNOTIFYSYSTEM_Item) MergeBlankEnum(v BlankEnum) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t ConstanceSettingsRequest_MAINTENANCEANNOUNCEMENTNOTIFYSYSTEM_Item) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *ConstanceSettingsRequest_MAINTENANCEANNOUNCEMENTNOTIFYSYSTEM_Item) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
@@ -128338,68 +128429,6 @@ func (t *ConstanceSettingsRequestForm_INVITATIONALLOWEDFIELDS_Item) UnmarshalJSO
 	return err
 }
 
-// AsNotifySystemEnum returns the union data inside the ConstanceSettingsRequestForm_MAINTENANCEANNOUNCEMENTNOTIFYSYSTEM_Item as a NotifySystemEnum
-func (t ConstanceSettingsRequestForm_MAINTENANCEANNOUNCEMENTNOTIFYSYSTEM_Item) AsNotifySystemEnum() (NotifySystemEnum, error) {
-	var body NotifySystemEnum
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromNotifySystemEnum overwrites any union data inside the ConstanceSettingsRequestForm_MAINTENANCEANNOUNCEMENTNOTIFYSYSTEM_Item as the provided NotifySystemEnum
-func (t *ConstanceSettingsRequestForm_MAINTENANCEANNOUNCEMENTNOTIFYSYSTEM_Item) FromNotifySystemEnum(v NotifySystemEnum) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeNotifySystemEnum performs a merge with any union data inside the ConstanceSettingsRequestForm_MAINTENANCEANNOUNCEMENTNOTIFYSYSTEM_Item, using the provided NotifySystemEnum
-func (t *ConstanceSettingsRequestForm_MAINTENANCEANNOUNCEMENTNOTIFYSYSTEM_Item) MergeNotifySystemEnum(v NotifySystemEnum) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsBlankEnum returns the union data inside the ConstanceSettingsRequestForm_MAINTENANCEANNOUNCEMENTNOTIFYSYSTEM_Item as a BlankEnum
-func (t ConstanceSettingsRequestForm_MAINTENANCEANNOUNCEMENTNOTIFYSYSTEM_Item) AsBlankEnum() (BlankEnum, error) {
-	var body BlankEnum
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromBlankEnum overwrites any union data inside the ConstanceSettingsRequestForm_MAINTENANCEANNOUNCEMENTNOTIFYSYSTEM_Item as the provided BlankEnum
-func (t *ConstanceSettingsRequestForm_MAINTENANCEANNOUNCEMENTNOTIFYSYSTEM_Item) FromBlankEnum(v BlankEnum) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeBlankEnum performs a merge with any union data inside the ConstanceSettingsRequestForm_MAINTENANCEANNOUNCEMENTNOTIFYSYSTEM_Item, using the provided BlankEnum
-func (t *ConstanceSettingsRequestForm_MAINTENANCEANNOUNCEMENTNOTIFYSYSTEM_Item) MergeBlankEnum(v BlankEnum) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t ConstanceSettingsRequestForm_MAINTENANCEANNOUNCEMENTNOTIFYSYSTEM_Item) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *ConstanceSettingsRequestForm_MAINTENANCEANNOUNCEMENTNOTIFYSYSTEM_Item) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
 // AsUserAttributeEnum returns the union data inside the ConstanceSettingsRequestForm_MANDATORYUSERATTRIBUTES_Item as a UserAttributeEnum
 func (t ConstanceSettingsRequestForm_MANDATORYUSERATTRIBUTES_Item) AsUserAttributeEnum() (UserAttributeEnum, error) {
 	var body UserAttributeEnum
@@ -129326,68 +129355,6 @@ func (t ConstanceSettingsRequestMultipart_INVITATIONALLOWEDFIELDS_Item) MarshalJ
 }
 
 func (t *ConstanceSettingsRequestMultipart_INVITATIONALLOWEDFIELDS_Item) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsNotifySystemEnum returns the union data inside the ConstanceSettingsRequestMultipart_MAINTENANCEANNOUNCEMENTNOTIFYSYSTEM_Item as a NotifySystemEnum
-func (t ConstanceSettingsRequestMultipart_MAINTENANCEANNOUNCEMENTNOTIFYSYSTEM_Item) AsNotifySystemEnum() (NotifySystemEnum, error) {
-	var body NotifySystemEnum
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromNotifySystemEnum overwrites any union data inside the ConstanceSettingsRequestMultipart_MAINTENANCEANNOUNCEMENTNOTIFYSYSTEM_Item as the provided NotifySystemEnum
-func (t *ConstanceSettingsRequestMultipart_MAINTENANCEANNOUNCEMENTNOTIFYSYSTEM_Item) FromNotifySystemEnum(v NotifySystemEnum) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeNotifySystemEnum performs a merge with any union data inside the ConstanceSettingsRequestMultipart_MAINTENANCEANNOUNCEMENTNOTIFYSYSTEM_Item, using the provided NotifySystemEnum
-func (t *ConstanceSettingsRequestMultipart_MAINTENANCEANNOUNCEMENTNOTIFYSYSTEM_Item) MergeNotifySystemEnum(v NotifySystemEnum) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsBlankEnum returns the union data inside the ConstanceSettingsRequestMultipart_MAINTENANCEANNOUNCEMENTNOTIFYSYSTEM_Item as a BlankEnum
-func (t ConstanceSettingsRequestMultipart_MAINTENANCEANNOUNCEMENTNOTIFYSYSTEM_Item) AsBlankEnum() (BlankEnum, error) {
-	var body BlankEnum
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromBlankEnum overwrites any union data inside the ConstanceSettingsRequestMultipart_MAINTENANCEANNOUNCEMENTNOTIFYSYSTEM_Item as the provided BlankEnum
-func (t *ConstanceSettingsRequestMultipart_MAINTENANCEANNOUNCEMENTNOTIFYSYSTEM_Item) FromBlankEnum(v BlankEnum) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeBlankEnum performs a merge with any union data inside the ConstanceSettingsRequestMultipart_MAINTENANCEANNOUNCEMENTNOTIFYSYSTEM_Item, using the provided BlankEnum
-func (t *ConstanceSettingsRequestMultipart_MAINTENANCEANNOUNCEMENTNOTIFYSYSTEM_Item) MergeBlankEnum(v BlankEnum) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t ConstanceSettingsRequestMultipart_MAINTENANCEANNOUNCEMENTNOTIFYSYSTEM_Item) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *ConstanceSettingsRequestMultipart_MAINTENANCEANNOUNCEMENTNOTIFYSYSTEM_Item) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
@@ -150920,6 +150887,18 @@ type ClientInterface interface {
 	// Corresponds with GET /api/feedback-reports/facets/ (the `FeedbackReportsFacetsList` operationId).
 	FeedbackReportsFacetsList(ctx context.Context, params *FeedbackReportsFacetsListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// FeedbackReportsImportBackendIdsWithBody performs a POST /api/feedback-reports/import_backend_ids/ (the `FeedbackReportsImportBackendIds` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Set vendor ticket ids from a list of rows. Each row gets a status: set, unchanged, conflict (the report has a different id), unknown (no such report) or invalid. A dry run changes nothing; otherwise set rows, and conflict rows with overwrite, are applied together.
+	FeedbackReportsImportBackendIdsWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// FeedbackReportsImportBackendIds performs a POST /api/feedback-reports/import_backend_ids/ (the `FeedbackReportsImportBackendIds` operationId) request.
+	// Takes a body of the `application/json` content type.
+	//
+	// Set vendor ticket ids from a list of rows. Each row gets a status: set, unchanged, conflict (the report has a different id), unknown (no such report) or invalid. A dry run changes nothing; otherwise set rows, and conflict rows with overwrite, are applied together.
+	FeedbackReportsImportBackendIds(ctx context.Context, body FeedbackReportsImportBackendIdsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// FeedbackReportsDestroy performs a DELETE /api/feedback-reports/{uuid}/ (the `FeedbackReportsDestroy` operationId) request.
 	FeedbackReportsDestroy(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -150938,6 +150917,18 @@ type ClientInterface interface {
 	//
 	// Create a support request from the report, with the author as caller and the screenshot attached, and link it to the report.
 	FeedbackReportsEscalate(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// FeedbackReportsSetBackendIdWithBody performs a POST /api/feedback-reports/{uuid}/set_backend_id/ (the `FeedbackReportsSetBackendId` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Set the id of the ticket a vendor opened for the report. A blank id clears it.
+	FeedbackReportsSetBackendIdWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// FeedbackReportsSetBackendId performs a POST /api/feedback-reports/{uuid}/set_backend_id/ (the `FeedbackReportsSetBackendId` operationId) request.
+	// Takes a body of the `application/json` content type.
+	//
+	// Set the id of the ticket a vendor opened for the report. A blank id clears it.
+	FeedbackReportsSetBackendId(ctx context.Context, uuid openapi_types.UUID, body FeedbackReportsSetBackendIdJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// FeedbackRequestsList performs a GET /api/feedback-requests/ (the `FeedbackRequestsList` operationId) request.
 	FeedbackRequestsList(ctx context.Context, params *FeedbackRequestsListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -168516,6 +168507,18 @@ type ClientInterface interface {
 	// Manually advance a workflow that is awaiting call-manager confirmation.
 	ProposalProposalsAdvanceWorkflowStep(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// ProposalProposalsApproveContributionWithBody performs a POST /api/proposal-proposals/{uuid}/approve_contribution/ (the `ProposalProposalsApproveContribution` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Approve the submitted contribution of a step others approve -- the consensus report, say. For whoever contributed to the input step it names, other than the author, once their own work there is submitted. The last approval completes a step that completes on its contributions.
+	ProposalProposalsApproveContributionWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ProposalProposalsApproveContribution performs a POST /api/proposal-proposals/{uuid}/approve_contribution/ (the `ProposalProposalsApproveContribution` operationId) request.
+	// Takes a body of the `application/json` content type.
+	//
+	// Approve the submitted contribution of a step others approve -- the consensus report, say. For whoever contributed to the input step it names, other than the author, once their own work there is submitted. The last approval completes a step that completes on its contributions.
+	ProposalProposalsApproveContribution(ctx context.Context, uuid openapi_types.UUID, body ProposalProposalsApproveContributionJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// ProposalProposalsApproveRoleAssignmentWithBody performs a POST /api/proposal-proposals/{uuid}/approve_role_assignment/ (the `ProposalProposalsApproveRoleAssignment` operationId) request,
 	// with any type of body and a specified content type.
 	//
@@ -168733,6 +168736,18 @@ type ClientInterface interface {
 	//
 	// Give one open contribution to the proposal a due date later than its step's deadline. Only that contribution's date moves: the contributor's other contributions and the other contributions to the step keep theirs. The contribution stays open past the step's deadline and the step waits for it; it lapses at its own date if still open then. Refused for a contribution submitted, declined, withdrawn or expired, on a step that is not active or has no deadline, and on an applicant's step. Logged on the proposal's feed for the call team.
 	ProposalProposalsExtendContribution(ctx context.Context, uuid openapi_types.UUID, body ProposalProposalsExtendContributionJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ProposalProposalsExtendContributionApprovalWithBody performs a POST /api/proposal-proposals/{uuid}/extend_contribution_approval/ (the `ProposalProposalsExtendContributionApproval` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Give one of those asked to approve a contribution another due date. Theirs alone moves, and their reminders are sent again for it. For the call's managers and organizers, and staff.
+	ProposalProposalsExtendContributionApprovalWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ProposalProposalsExtendContributionApproval performs a POST /api/proposal-proposals/{uuid}/extend_contribution_approval/ (the `ProposalProposalsExtendContributionApproval` operationId) request.
+	// Takes a body of the `application/json` content type.
+	//
+	// Give one of those asked to approve a contribution another due date. Theirs alone moves, and their reminders are sent again for it. For the call's managers and organizers, and staff.
+	ProposalProposalsExtendContributionApproval(ctx context.Context, uuid openapi_types.UUID, body ProposalProposalsExtendContributionApprovalJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ProposalProposalsInviteSuggestedReviewersWithBody performs a POST /api/proposal-proposals/{uuid}/invite_suggested_reviewers/ (the `ProposalProposalsInviteSuggestedReviewers` operationId) request,
 	// with any type of body and a specified content type.
@@ -169021,6 +169036,18 @@ type ClientInterface interface {
 	//
 	// Upload one file for a file question the call offering asks of this resource request, apart from the answers, for resource_submit_answers to name by the stored_file_id returned. Open to whoever may answer the questions.
 	ProposalProposalsResourceUploadAnswerFileWithBody(ctx context.Context, uuid string, objUuid string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ProposalProposalsReturnContributionWithBody performs a POST /api/proposal-proposals/{uuid}/return_contribution/ (the `ProposalProposalsReturnContribution` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Return the submitted contribution of a step others approve to its author, saying what to change. Its answers are kept; once it is submitted again everyone is asked to approve it anew. For whoever may approve it.
+	ProposalProposalsReturnContributionWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ProposalProposalsReturnContribution performs a POST /api/proposal-proposals/{uuid}/return_contribution/ (the `ProposalProposalsReturnContribution` operationId) request.
+	// Takes a body of the `application/json` content type.
+	//
+	// Return the submitted contribution of a step others approve to its author, saying what to change. Its answers are kept; once it is submitted again everyone is asked to approve it anew. For whoever may approve it.
+	ProposalProposalsReturnContribution(ctx context.Context, uuid openapi_types.UUID, body ProposalProposalsReturnContributionJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ProposalProposalsReviewerSuggestionCandidatesList performs a GET /api/proposal-proposals/{uuid}/reviewer_suggestion_candidates/ (the `ProposalProposalsReviewerSuggestionCandidatesList` operationId) request.
 	//
@@ -187700,6 +187727,38 @@ func (c *Client) FeedbackReportsFacetsList(ctx context.Context, params *Feedback
 	return c.Client.Do(req)
 }
 
+// FeedbackReportsImportBackendIdsWithBody performs a POST /api/feedback-reports/import_backend_ids/ (the `FeedbackReportsImportBackendIds` operationId) request,
+// with any type of body and a specified content type.
+//
+// Set vendor ticket ids from a list of rows. Each row gets a status: set, unchanged, conflict (the report has a different id), unknown (no such report) or invalid. A dry run changes nothing; otherwise set rows, and conflict rows with overwrite, are applied together.
+func (c *Client) FeedbackReportsImportBackendIdsWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewFeedbackReportsImportBackendIdsRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// FeedbackReportsImportBackendIds performs a POST /api/feedback-reports/import_backend_ids/ (the `FeedbackReportsImportBackendIds` operationId) request.
+// Takes a body of the `application/json` content type.
+//
+// Set vendor ticket ids from a list of rows. Each row gets a status: set, unchanged, conflict (the report has a different id), unknown (no such report) or invalid. A dry run changes nothing; otherwise set rows, and conflict rows with overwrite, are applied together.
+func (c *Client) FeedbackReportsImportBackendIds(ctx context.Context, body FeedbackReportsImportBackendIdsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewFeedbackReportsImportBackendIdsRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // FeedbackReportsDestroy performs a DELETE /api/feedback-reports/{uuid}/ (the `FeedbackReportsDestroy` operationId) request.
 func (c *Client) FeedbackReportsDestroy(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewFeedbackReportsDestroyRequest(c.Server, uuid)
@@ -187759,6 +187818,38 @@ func (c *Client) FeedbackReportsPartialUpdate(ctx context.Context, uuid openapi_
 // Create a support request from the report, with the author as caller and the screenshot attached, and link it to the report.
 func (c *Client) FeedbackReportsEscalate(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewFeedbackReportsEscalateRequest(c.Server, uuid)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// FeedbackReportsSetBackendIdWithBody performs a POST /api/feedback-reports/{uuid}/set_backend_id/ (the `FeedbackReportsSetBackendId` operationId) request,
+// with any type of body and a specified content type.
+//
+// Set the id of the ticket a vendor opened for the report. A blank id clears it.
+func (c *Client) FeedbackReportsSetBackendIdWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewFeedbackReportsSetBackendIdRequestWithBody(c.Server, uuid, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// FeedbackReportsSetBackendId performs a POST /api/feedback-reports/{uuid}/set_backend_id/ (the `FeedbackReportsSetBackendId` operationId) request.
+// Takes a body of the `application/json` content type.
+//
+// Set the id of the ticket a vendor opened for the report. A blank id clears it.
+func (c *Client) FeedbackReportsSetBackendId(ctx context.Context, uuid openapi_types.UUID, body FeedbackReportsSetBackendIdJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewFeedbackReportsSetBackendIdRequest(c.Server, uuid, body)
 	if err != nil {
 		return nil, err
 	}
@@ -232248,6 +232339,38 @@ func (c *Client) ProposalProposalsAdvanceWorkflowStep(ctx context.Context, uuid 
 	return c.Client.Do(req)
 }
 
+// ProposalProposalsApproveContributionWithBody performs a POST /api/proposal-proposals/{uuid}/approve_contribution/ (the `ProposalProposalsApproveContribution` operationId) request,
+// with any type of body and a specified content type.
+//
+// Approve the submitted contribution of a step others approve -- the consensus report, say. For whoever contributed to the input step it names, other than the author, once their own work there is submitted. The last approval completes a step that completes on its contributions.
+func (c *Client) ProposalProposalsApproveContributionWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewProposalProposalsApproveContributionRequestWithBody(c.Server, uuid, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ProposalProposalsApproveContribution performs a POST /api/proposal-proposals/{uuid}/approve_contribution/ (the `ProposalProposalsApproveContribution` operationId) request.
+// Takes a body of the `application/json` content type.
+//
+// Approve the submitted contribution of a step others approve -- the consensus report, say. For whoever contributed to the input step it names, other than the author, once their own work there is submitted. The last approval completes a step that completes on its contributions.
+func (c *Client) ProposalProposalsApproveContribution(ctx context.Context, uuid openapi_types.UUID, body ProposalProposalsApproveContributionJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewProposalProposalsApproveContributionRequest(c.Server, uuid, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // ProposalProposalsApproveRoleAssignmentWithBody performs a POST /api/proposal-proposals/{uuid}/approve_role_assignment/ (the `ProposalProposalsApproveRoleAssignment` operationId) request,
 // with any type of body and a specified content type.
 //
@@ -232826,6 +232949,38 @@ func (c *Client) ProposalProposalsExtendContributionWithBody(ctx context.Context
 // Give one open contribution to the proposal a due date later than its step's deadline. Only that contribution's date moves: the contributor's other contributions and the other contributions to the step keep theirs. The contribution stays open past the step's deadline and the step waits for it; it lapses at its own date if still open then. Refused for a contribution submitted, declined, withdrawn or expired, on a step that is not active or has no deadline, and on an applicant's step. Logged on the proposal's feed for the call team.
 func (c *Client) ProposalProposalsExtendContribution(ctx context.Context, uuid openapi_types.UUID, body ProposalProposalsExtendContributionJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewProposalProposalsExtendContributionRequest(c.Server, uuid, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ProposalProposalsExtendContributionApprovalWithBody performs a POST /api/proposal-proposals/{uuid}/extend_contribution_approval/ (the `ProposalProposalsExtendContributionApproval` operationId) request,
+// with any type of body and a specified content type.
+//
+// Give one of those asked to approve a contribution another due date. Theirs alone moves, and their reminders are sent again for it. For the call's managers and organizers, and staff.
+func (c *Client) ProposalProposalsExtendContributionApprovalWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewProposalProposalsExtendContributionApprovalRequestWithBody(c.Server, uuid, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ProposalProposalsExtendContributionApproval performs a POST /api/proposal-proposals/{uuid}/extend_contribution_approval/ (the `ProposalProposalsExtendContributionApproval` operationId) request.
+// Takes a body of the `application/json` content type.
+//
+// Give one of those asked to approve a contribution another due date. Theirs alone moves, and their reminders are sent again for it. For the call's managers and organizers, and staff.
+func (c *Client) ProposalProposalsExtendContributionApproval(ctx context.Context, uuid openapi_types.UUID, body ProposalProposalsExtendContributionApprovalJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewProposalProposalsExtendContributionApprovalRequest(c.Server, uuid, body)
 	if err != nil {
 		return nil, err
 	}
@@ -233614,6 +233769,38 @@ func (c *Client) ProposalProposalsResourceSubmitAnswers(ctx context.Context, uui
 // Upload one file for a file question the call offering asks of this resource request, apart from the answers, for resource_submit_answers to name by the stored_file_id returned. Open to whoever may answer the questions.
 func (c *Client) ProposalProposalsResourceUploadAnswerFileWithBody(ctx context.Context, uuid string, objUuid string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewProposalProposalsResourceUploadAnswerFileRequestWithBody(c.Server, uuid, objUuid, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ProposalProposalsReturnContributionWithBody performs a POST /api/proposal-proposals/{uuid}/return_contribution/ (the `ProposalProposalsReturnContribution` operationId) request,
+// with any type of body and a specified content type.
+//
+// Return the submitted contribution of a step others approve to its author, saying what to change. Its answers are kept; once it is submitted again everyone is asked to approve it anew. For whoever may approve it.
+func (c *Client) ProposalProposalsReturnContributionWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewProposalProposalsReturnContributionRequestWithBody(c.Server, uuid, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ProposalProposalsReturnContribution performs a POST /api/proposal-proposals/{uuid}/return_contribution/ (the `ProposalProposalsReturnContribution` operationId) request.
+// Takes a body of the `application/json` content type.
+//
+// Return the submitted contribution of a step others approve to its author, saying what to change. Its answers are kept; once it is submitted again everyone is asked to approve it anew. For whoever may approve it.
+func (c *Client) ProposalProposalsReturnContribution(ctx context.Context, uuid openapi_types.UUID, body ProposalProposalsReturnContributionJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewProposalProposalsReturnContributionRequest(c.Server, uuid, body)
 	if err != nil {
 		return nil, err
 	}
@@ -294679,6 +294866,18 @@ func NewFeedbackReportsListRequest(server string, params *FeedbackReportsListPar
 
 		}
 
+		if params.BackendId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "backend_id", *params.BackendId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.BackendVersion != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "backend_version", *params.BackendVersion, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
@@ -294754,6 +294953,18 @@ func NewFeedbackReportsListRequest(server string, params *FeedbackReportsListPar
 		if params.FrontendVersion != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "frontend_version", *params.FrontendVersion, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.HasBackendId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "has_backend_id", *params.HasBackendId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -294961,6 +295172,18 @@ func NewFeedbackReportsCountRequest(server string, params *FeedbackReportsCountP
 
 		}
 
+		if params.BackendId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "backend_id", *params.BackendId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.BackendVersion != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "backend_version", *params.BackendVersion, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
@@ -295036,6 +295259,18 @@ func NewFeedbackReportsCountRequest(server string, params *FeedbackReportsCountP
 		if params.FrontendVersion != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "frontend_version", *params.FrontendVersion, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.HasBackendId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "has_backend_id", *params.HasBackendId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -295345,6 +295580,18 @@ func NewFeedbackReportsExportRequestWithBody(server string, params *FeedbackRepo
 
 		}
 
+		if params.BackendId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "backend_id", *params.BackendId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.BackendVersion != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "backend_version", *params.BackendVersion, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
@@ -295420,6 +295667,18 @@ func NewFeedbackReportsExportRequestWithBody(server string, params *FeedbackRepo
 		if params.FrontendVersion != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "frontend_version", *params.FrontendVersion, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.HasBackendId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "has_backend_id", *params.HasBackendId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -295605,6 +295864,18 @@ func NewFeedbackReportsFacetsListRequest(server string, params *FeedbackReportsF
 
 		}
 
+		if params.BackendId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "backend_id", *params.BackendId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.BackendVersion != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "backend_version", *params.BackendVersion, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
@@ -295716,6 +295987,18 @@ func NewFeedbackReportsFacetsListRequest(server string, params *FeedbackReportsF
 		if params.FrontendVersion != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "frontend_version", *params.FrontendVersion, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.HasBackendId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "has_backend_id", *params.HasBackendId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -295855,6 +296138,46 @@ func NewFeedbackReportsFacetsListRequest(server string, params *FeedbackReportsF
 	if err != nil {
 		return nil, err
 	}
+
+	return req, nil
+}
+
+// NewFeedbackReportsImportBackendIdsRequest calls the generic FeedbackReportsImportBackendIds builder with application/json body
+func NewFeedbackReportsImportBackendIdsRequest(server string, body FeedbackReportsImportBackendIdsJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewFeedbackReportsImportBackendIdsRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewFeedbackReportsImportBackendIdsRequestWithBody constructs an http.Request for the FeedbackReportsImportBackendIds method, with any body, and a specified content type
+func NewFeedbackReportsImportBackendIdsRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/feedback-reports/import_backend_ids/")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
 
 	return req, nil
 }
@@ -296004,6 +296327,53 @@ func NewFeedbackReportsEscalateRequest(server string, uuid openapi_types.UUID) (
 	if err != nil {
 		return nil, err
 	}
+
+	return req, nil
+}
+
+// NewFeedbackReportsSetBackendIdRequest calls the generic FeedbackReportsSetBackendId builder with application/json body
+func NewFeedbackReportsSetBackendIdRequest(server string, uuid openapi_types.UUID, body FeedbackReportsSetBackendIdJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewFeedbackReportsSetBackendIdRequestWithBody(server, uuid, "application/json", bodyReader)
+}
+
+// NewFeedbackReportsSetBackendIdRequestWithBody constructs an http.Request for the FeedbackReportsSetBackendId method, with any body, and a specified content type
+func NewFeedbackReportsSetBackendIdRequestWithBody(server string, uuid openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/feedback-reports/%s/set_backend_id/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
 
 	return req, nil
 }
@@ -461165,6 +461535,53 @@ func NewProposalProposalsAdvanceWorkflowStepRequest(server string, uuid openapi_
 	return req, nil
 }
 
+// NewProposalProposalsApproveContributionRequest calls the generic ProposalProposalsApproveContribution builder with application/json body
+func NewProposalProposalsApproveContributionRequest(server string, uuid openapi_types.UUID, body ProposalProposalsApproveContributionJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewProposalProposalsApproveContributionRequestWithBody(server, uuid, "application/json", bodyReader)
+}
+
+// NewProposalProposalsApproveContributionRequestWithBody constructs an http.Request for the ProposalProposalsApproveContribution method, with any body, and a specified content type
+func NewProposalProposalsApproveContributionRequestWithBody(server string, uuid openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/proposal-proposals/%s/approve_contribution/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewProposalProposalsApproveRoleAssignmentRequest calls the generic ProposalProposalsApproveRoleAssignment builder with application/json body
 func NewProposalProposalsApproveRoleAssignmentRequest(server string, uuid openapi_types.UUID, body ProposalProposalsApproveRoleAssignmentJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
@@ -463123,6 +463540,53 @@ func NewProposalProposalsExtendContributionRequestWithBody(server string, uuid o
 	}
 
 	operationPath := fmt.Sprintf("/api/proposal-proposals/%s/extend_contribution/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewProposalProposalsExtendContributionApprovalRequest calls the generic ProposalProposalsExtendContributionApproval builder with application/json body
+func NewProposalProposalsExtendContributionApprovalRequest(server string, uuid openapi_types.UUID, body ProposalProposalsExtendContributionApprovalJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewProposalProposalsExtendContributionApprovalRequestWithBody(server, uuid, "application/json", bodyReader)
+}
+
+// NewProposalProposalsExtendContributionApprovalRequestWithBody constructs an http.Request for the ProposalProposalsExtendContributionApproval method, with any body, and a specified content type
+func NewProposalProposalsExtendContributionApprovalRequestWithBody(server string, uuid openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/proposal-proposals/%s/extend_contribution_approval/", pathParam0)
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -465607,6 +466071,53 @@ func NewProposalProposalsResourceUploadAnswerFileRequestWithBody(server string, 
 	}
 
 	operationPath := fmt.Sprintf("/api/proposal-proposals/%s/resources/%s/upload_answer_file/", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewProposalProposalsReturnContributionRequest calls the generic ProposalProposalsReturnContribution builder with application/json body
+func NewProposalProposalsReturnContributionRequest(server string, uuid openapi_types.UUID, body ProposalProposalsReturnContributionJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewProposalProposalsReturnContributionRequestWithBody(server, uuid, "application/json", bodyReader)
+}
+
+// NewProposalProposalsReturnContributionRequestWithBody constructs an http.Request for the ProposalProposalsReturnContribution method, with any body, and a specified content type
+func NewProposalProposalsReturnContributionRequestWithBody(server string, uuid openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/proposal-proposals/%s/return_contribution/", pathParam0)
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -535799,6 +536310,20 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /api/feedback-reports/facets/ (the `FeedbackReportsFacetsList` operationId).
 	FeedbackReportsFacetsListWithResponse(ctx context.Context, params *FeedbackReportsFacetsListParams, reqEditors ...RequestEditorFn) (*FeedbackReportsFacetsListResponse, error)
 
+	// FeedbackReportsImportBackendIdsWithBodyWithResponse performs a POST /api/feedback-reports/import_backend_ids/ (the `FeedbackReportsImportBackendIds` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Set vendor ticket ids from a list of rows. Each row gets a status: set, unchanged, conflict (the report has a different id), unknown (no such report) or invalid. A dry run changes nothing; otherwise set rows, and conflict rows with overwrite, are applied together.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	FeedbackReportsImportBackendIdsWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*FeedbackReportsImportBackendIdsResponse, error)
+
+	// FeedbackReportsImportBackendIdsWithResponse performs a POST /api/feedback-reports/import_backend_ids/ (the `FeedbackReportsImportBackendIds` operationId) request.
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Set vendor ticket ids from a list of rows. Each row gets a status: set, unchanged, conflict (the report has a different id), unknown (no such report) or invalid. A dry run changes nothing; otherwise set rows, and conflict rows with overwrite, are applied together.
+	FeedbackReportsImportBackendIdsWithResponse(ctx context.Context, body FeedbackReportsImportBackendIdsJSONRequestBody, reqEditors ...RequestEditorFn) (*FeedbackReportsImportBackendIdsResponse, error)
+
 	// FeedbackReportsDestroyWithResponse performs a DELETE /api/feedback-reports/{uuid}/ (the `FeedbackReportsDestroy` operationId) request.
 	//
 	// Returns a wrapper object for the known response body format(s).
@@ -535825,6 +536350,20 @@ type ClientWithResponsesInterface interface {
 	//
 	// Returns a wrapper object for the known response body format(s).
 	FeedbackReportsEscalateWithResponse(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*FeedbackReportsEscalateResponse, error)
+
+	// FeedbackReportsSetBackendIdWithBodyWithResponse performs a POST /api/feedback-reports/{uuid}/set_backend_id/ (the `FeedbackReportsSetBackendId` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Set the id of the ticket a vendor opened for the report. A blank id clears it.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	FeedbackReportsSetBackendIdWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*FeedbackReportsSetBackendIdResponse, error)
+
+	// FeedbackReportsSetBackendIdWithResponse performs a POST /api/feedback-reports/{uuid}/set_backend_id/ (the `FeedbackReportsSetBackendId` operationId) request.
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Set the id of the ticket a vendor opened for the report. A blank id clears it.
+	FeedbackReportsSetBackendIdWithResponse(ctx context.Context, uuid openapi_types.UUID, body FeedbackReportsSetBackendIdJSONRequestBody, reqEditors ...RequestEditorFn) (*FeedbackReportsSetBackendIdResponse, error)
 
 	// FeedbackRequestsListWithResponse performs a GET /api/feedback-requests/ (the `FeedbackRequestsList` operationId) request.
 	//
@@ -556619,6 +557158,20 @@ type ClientWithResponsesInterface interface {
 	// Returns a wrapper object for the known response body format(s).
 	ProposalProposalsAdvanceWorkflowStepWithResponse(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*ProposalProposalsAdvanceWorkflowStepResponse, error)
 
+	// ProposalProposalsApproveContributionWithBodyWithResponse performs a POST /api/proposal-proposals/{uuid}/approve_contribution/ (the `ProposalProposalsApproveContribution` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Approve the submitted contribution of a step others approve -- the consensus report, say. For whoever contributed to the input step it names, other than the author, once their own work there is submitted. The last approval completes a step that completes on its contributions.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	ProposalProposalsApproveContributionWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ProposalProposalsApproveContributionResponse, error)
+
+	// ProposalProposalsApproveContributionWithResponse performs a POST /api/proposal-proposals/{uuid}/approve_contribution/ (the `ProposalProposalsApproveContribution` operationId) request.
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Approve the submitted contribution of a step others approve -- the consensus report, say. For whoever contributed to the input step it names, other than the author, once their own work there is submitted. The last approval completes a step that completes on its contributions.
+	ProposalProposalsApproveContributionWithResponse(ctx context.Context, uuid openapi_types.UUID, body ProposalProposalsApproveContributionJSONRequestBody, reqEditors ...RequestEditorFn) (*ProposalProposalsApproveContributionResponse, error)
+
 	// ProposalProposalsApproveRoleAssignmentWithBodyWithResponse performs a POST /api/proposal-proposals/{uuid}/approve_role_assignment/ (the `ProposalProposalsApproveRoleAssignment` operationId) request,
 	// with any type of body and a specified content type.
 	//
@@ -556880,6 +557433,20 @@ type ClientWithResponsesInterface interface {
 	//
 	// Give one open contribution to the proposal a due date later than its step's deadline. Only that contribution's date moves: the contributor's other contributions and the other contributions to the step keep theirs. The contribution stays open past the step's deadline and the step waits for it; it lapses at its own date if still open then. Refused for a contribution submitted, declined, withdrawn or expired, on a step that is not active or has no deadline, and on an applicant's step. Logged on the proposal's feed for the call team.
 	ProposalProposalsExtendContributionWithResponse(ctx context.Context, uuid openapi_types.UUID, body ProposalProposalsExtendContributionJSONRequestBody, reqEditors ...RequestEditorFn) (*ProposalProposalsExtendContributionResponse, error)
+
+	// ProposalProposalsExtendContributionApprovalWithBodyWithResponse performs a POST /api/proposal-proposals/{uuid}/extend_contribution_approval/ (the `ProposalProposalsExtendContributionApproval` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Give one of those asked to approve a contribution another due date. Theirs alone moves, and their reminders are sent again for it. For the call's managers and organizers, and staff.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	ProposalProposalsExtendContributionApprovalWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ProposalProposalsExtendContributionApprovalResponse, error)
+
+	// ProposalProposalsExtendContributionApprovalWithResponse performs a POST /api/proposal-proposals/{uuid}/extend_contribution_approval/ (the `ProposalProposalsExtendContributionApproval` operationId) request.
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Give one of those asked to approve a contribution another due date. Theirs alone moves, and their reminders are sent again for it. For the call's managers and organizers, and staff.
+	ProposalProposalsExtendContributionApprovalWithResponse(ctx context.Context, uuid openapi_types.UUID, body ProposalProposalsExtendContributionApprovalJSONRequestBody, reqEditors ...RequestEditorFn) (*ProposalProposalsExtendContributionApprovalResponse, error)
 
 	// ProposalProposalsInviteSuggestedReviewersWithBodyWithResponse performs a POST /api/proposal-proposals/{uuid}/invite_suggested_reviewers/ (the `ProposalProposalsInviteSuggestedReviewers` operationId) request,
 	// with any type of body and a specified content type.
@@ -557230,6 +557797,20 @@ type ClientWithResponsesInterface interface {
 	//
 	// Returns a wrapper object for the known response body format(s).
 	ProposalProposalsResourceUploadAnswerFileWithBodyWithResponse(ctx context.Context, uuid string, objUuid string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ProposalProposalsResourceUploadAnswerFileResponse, error)
+
+	// ProposalProposalsReturnContributionWithBodyWithResponse performs a POST /api/proposal-proposals/{uuid}/return_contribution/ (the `ProposalProposalsReturnContribution` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Return the submitted contribution of a step others approve to its author, saying what to change. Its answers are kept; once it is submitted again everyone is asked to approve it anew. For whoever may approve it.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	ProposalProposalsReturnContributionWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ProposalProposalsReturnContributionResponse, error)
+
+	// ProposalProposalsReturnContributionWithResponse performs a POST /api/proposal-proposals/{uuid}/return_contribution/ (the `ProposalProposalsReturnContribution` operationId) request.
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Return the submitted contribution of a step others approve to its author, saying what to change. Its answers are kept; once it is submitted again everyone is asked to approve it anew. For whoever may approve it.
+	ProposalProposalsReturnContributionWithResponse(ctx context.Context, uuid openapi_types.UUID, body ProposalProposalsReturnContributionJSONRequestBody, reqEditors ...RequestEditorFn) (*ProposalProposalsReturnContributionResponse, error)
 
 	// ProposalProposalsReviewerSuggestionCandidatesListWithResponse performs a GET /api/proposal-proposals/{uuid}/reviewer_suggestion_candidates/ (the `ProposalProposalsReviewerSuggestionCandidatesList` operationId) request.
 	//
@@ -589290,6 +589871,47 @@ func (r FeedbackReportsFacetsListResponse) ContentType() string {
 	return ""
 }
 
+type FeedbackReportsImportBackendIdsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *FeedbackReportBackendIdImportResult
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r FeedbackReportsImportBackendIdsResponse) GetJSON200() *FeedbackReportBackendIdImportResult {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r FeedbackReportsImportBackendIdsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r FeedbackReportsImportBackendIdsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r FeedbackReportsImportBackendIdsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r FeedbackReportsImportBackendIdsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type FeedbackReportsDestroyResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -589441,6 +590063,47 @@ func (r FeedbackReportsEscalateResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r FeedbackReportsEscalateResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type FeedbackReportsSetBackendIdResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *FeedbackReportStaff
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r FeedbackReportsSetBackendIdResponse) GetJSON200() *FeedbackReportStaff {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r FeedbackReportsSetBackendIdResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r FeedbackReportsSetBackendIdResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r FeedbackReportsSetBackendIdResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r FeedbackReportsSetBackendIdResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -670349,6 +671012,47 @@ func (r ProposalProposalsAdvanceWorkflowStepResponse) ContentType() string {
 	return ""
 }
 
+type ProposalProposalsApproveContributionResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ContributionApprovalResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ProposalProposalsApproveContributionResponse) GetJSON200() *ContributionApprovalResponse {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r ProposalProposalsApproveContributionResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ProposalProposalsApproveContributionResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ProposalProposalsApproveContributionResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ProposalProposalsApproveContributionResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type ProposalProposalsApproveRoleAssignmentResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -671342,6 +672046,47 @@ func (r ProposalProposalsExtendContributionResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r ProposalProposalsExtendContributionResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ProposalProposalsExtendContributionApprovalResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *StepContribution
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ProposalProposalsExtendContributionApprovalResponse) GetJSON200() *StepContribution {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r ProposalProposalsExtendContributionApprovalResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ProposalProposalsExtendContributionApprovalResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ProposalProposalsExtendContributionApprovalResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ProposalProposalsExtendContributionApprovalResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -672731,6 +673476,47 @@ func (r ProposalProposalsResourceUploadAnswerFileResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r ProposalProposalsResourceUploadAnswerFileResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ProposalProposalsReturnContributionResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ContributionApprovalResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ProposalProposalsReturnContributionResponse) GetJSON200() *ContributionApprovalResponse {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r ProposalProposalsReturnContributionResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ProposalProposalsReturnContributionResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ProposalProposalsReturnContributionResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ProposalProposalsReturnContributionResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -718112,6 +718898,32 @@ func (c *ClientWithResponses) FeedbackReportsFacetsListWithResponse(ctx context.
 	return ParseFeedbackReportsFacetsListResponse(rsp)
 }
 
+// FeedbackReportsImportBackendIdsWithBodyWithResponse performs a POST /api/feedback-reports/import_backend_ids/ (the `FeedbackReportsImportBackendIds` operationId) request,
+// with any type of body and a specified content type.
+//
+// Set vendor ticket ids from a list of rows. Each row gets a status: set, unchanged, conflict (the report has a different id), unknown (no such report) or invalid. A dry run changes nothing; otherwise set rows, and conflict rows with overwrite, are applied together.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) FeedbackReportsImportBackendIdsWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*FeedbackReportsImportBackendIdsResponse, error) {
+	rsp, err := c.FeedbackReportsImportBackendIdsWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseFeedbackReportsImportBackendIdsResponse(rsp)
+}
+
+// FeedbackReportsImportBackendIdsWithResponse performs a POST /api/feedback-reports/import_backend_ids/ (the `FeedbackReportsImportBackendIds` operationId) request.
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Set vendor ticket ids from a list of rows. Each row gets a status: set, unchanged, conflict (the report has a different id), unknown (no such report) or invalid. A dry run changes nothing; otherwise set rows, and conflict rows with overwrite, are applied together.
+func (c *ClientWithResponses) FeedbackReportsImportBackendIdsWithResponse(ctx context.Context, body FeedbackReportsImportBackendIdsJSONRequestBody, reqEditors ...RequestEditorFn) (*FeedbackReportsImportBackendIdsResponse, error) {
+	rsp, err := c.FeedbackReportsImportBackendIds(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseFeedbackReportsImportBackendIdsResponse(rsp)
+}
+
 // FeedbackReportsDestroyWithResponse performs a DELETE /api/feedback-reports/{uuid}/ (the `FeedbackReportsDestroy` operationId) request.
 //
 // Returns a wrapper object for the known response body format(s).
@@ -718167,6 +718979,32 @@ func (c *ClientWithResponses) FeedbackReportsEscalateWithResponse(ctx context.Co
 		return nil, err
 	}
 	return ParseFeedbackReportsEscalateResponse(rsp)
+}
+
+// FeedbackReportsSetBackendIdWithBodyWithResponse performs a POST /api/feedback-reports/{uuid}/set_backend_id/ (the `FeedbackReportsSetBackendId` operationId) request,
+// with any type of body and a specified content type.
+//
+// Set the id of the ticket a vendor opened for the report. A blank id clears it.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) FeedbackReportsSetBackendIdWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*FeedbackReportsSetBackendIdResponse, error) {
+	rsp, err := c.FeedbackReportsSetBackendIdWithBody(ctx, uuid, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseFeedbackReportsSetBackendIdResponse(rsp)
+}
+
+// FeedbackReportsSetBackendIdWithResponse performs a POST /api/feedback-reports/{uuid}/set_backend_id/ (the `FeedbackReportsSetBackendId` operationId) request.
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Set the id of the ticket a vendor opened for the report. A blank id clears it.
+func (c *ClientWithResponses) FeedbackReportsSetBackendIdWithResponse(ctx context.Context, uuid openapi_types.UUID, body FeedbackReportsSetBackendIdJSONRequestBody, reqEditors ...RequestEditorFn) (*FeedbackReportsSetBackendIdResponse, error) {
+	rsp, err := c.FeedbackReportsSetBackendId(ctx, uuid, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseFeedbackReportsSetBackendIdResponse(rsp)
 }
 
 // FeedbackRequestsListWithResponse performs a GET /api/feedback-requests/ (the `FeedbackRequestsList` operationId) request.
@@ -755095,6 +755933,32 @@ func (c *ClientWithResponses) ProposalProposalsAdvanceWorkflowStepWithResponse(c
 	return ParseProposalProposalsAdvanceWorkflowStepResponse(rsp)
 }
 
+// ProposalProposalsApproveContributionWithBodyWithResponse performs a POST /api/proposal-proposals/{uuid}/approve_contribution/ (the `ProposalProposalsApproveContribution` operationId) request,
+// with any type of body and a specified content type.
+//
+// Approve the submitted contribution of a step others approve -- the consensus report, say. For whoever contributed to the input step it names, other than the author, once their own work there is submitted. The last approval completes a step that completes on its contributions.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) ProposalProposalsApproveContributionWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ProposalProposalsApproveContributionResponse, error) {
+	rsp, err := c.ProposalProposalsApproveContributionWithBody(ctx, uuid, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseProposalProposalsApproveContributionResponse(rsp)
+}
+
+// ProposalProposalsApproveContributionWithResponse performs a POST /api/proposal-proposals/{uuid}/approve_contribution/ (the `ProposalProposalsApproveContribution` operationId) request.
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Approve the submitted contribution of a step others approve -- the consensus report, say. For whoever contributed to the input step it names, other than the author, once their own work there is submitted. The last approval completes a step that completes on its contributions.
+func (c *ClientWithResponses) ProposalProposalsApproveContributionWithResponse(ctx context.Context, uuid openapi_types.UUID, body ProposalProposalsApproveContributionJSONRequestBody, reqEditors ...RequestEditorFn) (*ProposalProposalsApproveContributionResponse, error) {
+	rsp, err := c.ProposalProposalsApproveContribution(ctx, uuid, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseProposalProposalsApproveContributionResponse(rsp)
+}
+
 // ProposalProposalsApproveRoleAssignmentWithBodyWithResponse performs a POST /api/proposal-proposals/{uuid}/approve_role_assignment/ (the `ProposalProposalsApproveRoleAssignment` operationId) request,
 // with any type of body and a specified content type.
 //
@@ -755577,6 +756441,32 @@ func (c *ClientWithResponses) ProposalProposalsExtendContributionWithResponse(ct
 		return nil, err
 	}
 	return ParseProposalProposalsExtendContributionResponse(rsp)
+}
+
+// ProposalProposalsExtendContributionApprovalWithBodyWithResponse performs a POST /api/proposal-proposals/{uuid}/extend_contribution_approval/ (the `ProposalProposalsExtendContributionApproval` operationId) request,
+// with any type of body and a specified content type.
+//
+// Give one of those asked to approve a contribution another due date. Theirs alone moves, and their reminders are sent again for it. For the call's managers and organizers, and staff.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) ProposalProposalsExtendContributionApprovalWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ProposalProposalsExtendContributionApprovalResponse, error) {
+	rsp, err := c.ProposalProposalsExtendContributionApprovalWithBody(ctx, uuid, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseProposalProposalsExtendContributionApprovalResponse(rsp)
+}
+
+// ProposalProposalsExtendContributionApprovalWithResponse performs a POST /api/proposal-proposals/{uuid}/extend_contribution_approval/ (the `ProposalProposalsExtendContributionApproval` operationId) request.
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Give one of those asked to approve a contribution another due date. Theirs alone moves, and their reminders are sent again for it. For the call's managers and organizers, and staff.
+func (c *ClientWithResponses) ProposalProposalsExtendContributionApprovalWithResponse(ctx context.Context, uuid openapi_types.UUID, body ProposalProposalsExtendContributionApprovalJSONRequestBody, reqEditors ...RequestEditorFn) (*ProposalProposalsExtendContributionApprovalResponse, error) {
+	rsp, err := c.ProposalProposalsExtendContributionApproval(ctx, uuid, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseProposalProposalsExtendContributionApprovalResponse(rsp)
 }
 
 // ProposalProposalsInviteSuggestedReviewersWithBodyWithResponse performs a POST /api/proposal-proposals/{uuid}/invite_suggested_reviewers/ (the `ProposalProposalsInviteSuggestedReviewers` operationId) request,
@@ -756227,6 +757117,32 @@ func (c *ClientWithResponses) ProposalProposalsResourceUploadAnswerFileWithBodyW
 		return nil, err
 	}
 	return ParseProposalProposalsResourceUploadAnswerFileResponse(rsp)
+}
+
+// ProposalProposalsReturnContributionWithBodyWithResponse performs a POST /api/proposal-proposals/{uuid}/return_contribution/ (the `ProposalProposalsReturnContribution` operationId) request,
+// with any type of body and a specified content type.
+//
+// Return the submitted contribution of a step others approve to its author, saying what to change. Its answers are kept; once it is submitted again everyone is asked to approve it anew. For whoever may approve it.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) ProposalProposalsReturnContributionWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ProposalProposalsReturnContributionResponse, error) {
+	rsp, err := c.ProposalProposalsReturnContributionWithBody(ctx, uuid, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseProposalProposalsReturnContributionResponse(rsp)
+}
+
+// ProposalProposalsReturnContributionWithResponse performs a POST /api/proposal-proposals/{uuid}/return_contribution/ (the `ProposalProposalsReturnContribution` operationId) request.
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Return the submitted contribution of a step others approve to its author, saying what to change. Its answers are kept; once it is submitted again everyone is asked to approve it anew. For whoever may approve it.
+func (c *ClientWithResponses) ProposalProposalsReturnContributionWithResponse(ctx context.Context, uuid openapi_types.UUID, body ProposalProposalsReturnContributionJSONRequestBody, reqEditors ...RequestEditorFn) (*ProposalProposalsReturnContributionResponse, error) {
+	rsp, err := c.ProposalProposalsReturnContribution(ctx, uuid, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseProposalProposalsReturnContributionResponse(rsp)
 }
 
 // ProposalProposalsReviewerSuggestionCandidatesListWithResponse performs a GET /api/proposal-proposals/{uuid}/reviewer_suggestion_candidates/ (the `ProposalProposalsReviewerSuggestionCandidatesList` operationId) request.
@@ -786401,6 +787317,32 @@ func ParseFeedbackReportsFacetsListResponse(rsp *http.Response) (*FeedbackReport
 	return response, nil
 }
 
+// ParseFeedbackReportsImportBackendIdsResponse parses an HTTP response from a FeedbackReportsImportBackendIdsWithResponse call
+func ParseFeedbackReportsImportBackendIdsResponse(rsp *http.Response) (*FeedbackReportsImportBackendIdsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &FeedbackReportsImportBackendIdsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest FeedbackReportBackendIdImportResult
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseFeedbackReportsDestroyResponse parses an HTTP response from a FeedbackReportsDestroyWithResponse call
 func ParseFeedbackReportsDestroyResponse(rsp *http.Response) (*FeedbackReportsDestroyResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -786478,6 +787420,32 @@ func ParseFeedbackReportsEscalateResponse(rsp *http.Response) (*FeedbackReportsE
 	}
 
 	response := &FeedbackReportsEscalateResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest FeedbackReportStaff
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseFeedbackReportsSetBackendIdResponse parses an HTTP response from a FeedbackReportsSetBackendIdWithResponse call
+func ParseFeedbackReportsSetBackendIdResponse(rsp *http.Response) (*FeedbackReportsSetBackendIdResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &FeedbackReportsSetBackendIdResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
 	}
@@ -838033,6 +839001,32 @@ func ParseProposalProposalsAdvanceWorkflowStepResponse(rsp *http.Response) (*Pro
 	return response, nil
 }
 
+// ParseProposalProposalsApproveContributionResponse parses an HTTP response from a ProposalProposalsApproveContributionWithResponse call
+func ParseProposalProposalsApproveContributionResponse(rsp *http.Response) (*ProposalProposalsApproveContributionResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ProposalProposalsApproveContributionResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ContributionApprovalResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseProposalProposalsApproveRoleAssignmentResponse parses an HTTP response from a ProposalProposalsApproveRoleAssignmentWithResponse call
 func ParseProposalProposalsApproveRoleAssignmentResponse(rsp *http.Response) (*ProposalProposalsApproveRoleAssignmentResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -838679,6 +839673,32 @@ func ParseProposalProposalsExtendContributionResponse(rsp *http.Response) (*Prop
 	}
 
 	response := &ProposalProposalsExtendContributionResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest StepContribution
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseProposalProposalsExtendContributionApprovalResponse parses an HTTP response from a ProposalProposalsExtendContributionApprovalWithResponse call
+func ParseProposalProposalsExtendContributionApprovalResponse(rsp *http.Response) (*ProposalProposalsExtendContributionApprovalResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ProposalProposalsExtendContributionApprovalResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
 	}
@@ -839626,6 +840646,32 @@ func ParseProposalProposalsResourceUploadAnswerFileResponse(rsp *http.Response) 
 			return nil, err
 		}
 		response.JSON404 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseProposalProposalsReturnContributionResponse parses an HTTP response from a ProposalProposalsReturnContributionWithResponse call
+func ParseProposalProposalsReturnContributionResponse(rsp *http.Response) (*ProposalProposalsReturnContributionResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ProposalProposalsReturnContributionResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ContributionApprovalResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
 
 	}
 
