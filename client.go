@@ -8143,6 +8143,7 @@ const (
 	EventMetadataResponseEventGroupsProjectUpdateRequestRejected                     EventMetadataResponseEventGroups = "project_update_request_rejected"
 	EventMetadataResponseEventGroupsProjectUpdateSucceeded                           EventMetadataResponseEventGroups = "project_update_succeeded"
 	EventMetadataResponseEventGroupsProposalApplicantResponded                       EventMetadataResponseEventGroups = "proposal_applicant_responded"
+	EventMetadataResponseEventGroupsProposalAssessmentPicked                         EventMetadataResponseEventGroups = "proposal_assessment_picked"
 	EventMetadataResponseEventGroupsProposalAutomaticDecisionDeferred                EventMetadataResponseEventGroups = "proposal_automatic_decision_deferred"
 	EventMetadataResponseEventGroupsProposalAwardChanged                             EventMetadataResponseEventGroups = "proposal_award_changed"
 	EventMetadataResponseEventGroupsProposalBudgetOverridden                         EventMetadataResponseEventGroups = "proposal_budget_overridden"
@@ -9031,6 +9032,8 @@ func (e EventMetadataResponseEventGroups) Valid() bool {
 		return true
 	case EventMetadataResponseEventGroupsProposalApplicantResponded:
 		return true
+	case EventMetadataResponseEventGroupsProposalAssessmentPicked:
+		return true
 	case EventMetadataResponseEventGroupsProposalAutomaticDecisionDeferred:
 		return true
 	case EventMetadataResponseEventGroupsProposalAwardChanged:
@@ -9802,6 +9805,7 @@ const (
 	EventTypesEnumProjectUpdateRequestRejected                     EventTypesEnum = "project_update_request_rejected"
 	EventTypesEnumProjectUpdateSucceeded                           EventTypesEnum = "project_update_succeeded"
 	EventTypesEnumProposalApplicantResponded                       EventTypesEnum = "proposal_applicant_responded"
+	EventTypesEnumProposalAssessmentPicked                         EventTypesEnum = "proposal_assessment_picked"
 	EventTypesEnumProposalAutomaticDecisionDeferred                EventTypesEnum = "proposal_automatic_decision_deferred"
 	EventTypesEnumProposalAwardChanged                             EventTypesEnum = "proposal_award_changed"
 	EventTypesEnumProposalBudgetOverridden                         EventTypesEnum = "proposal_budget_overridden"
@@ -10689,6 +10693,8 @@ func (e EventTypesEnum) Valid() bool {
 	case EventTypesEnumProjectUpdateSucceeded:
 		return true
 	case EventTypesEnumProposalApplicantResponded:
+		return true
+	case EventTypesEnumProposalAssessmentPicked:
 		return true
 	case EventTypesEnumProposalAutomaticDecisionDeferred:
 		return true
@@ -33967,6 +33973,12 @@ type ActiveQuery struct {
 	WaitEventType *string `json:"wait_event_type,omitempty"`
 }
 
+// AddAssessmentRequest defines model for AddAssessmentRequest.
+type AddAssessmentRequest struct {
+	// ContributionUuid The offering's own contribution, beside which it is added.
+	ContributionUuid openapi_types.UUID `json:"contribution_uuid"`
+}
+
 // AddManagedProjectNoteRequest defines model for AddManagedProjectNoteRequest.
 type AddManagedProjectNoteRequest struct {
 	Text string `json:"text"`
@@ -39441,6 +39453,9 @@ type CallWorkflowStep struct {
 	// AllowedOutcomes Outcomes the step can be completed with.
 	AllowedOutcomes *[]string `json:"allowed_outcomes,omitempty"`
 
+	// AllowsAdditionalAssessments Per-offering assessment: while the step is active, any member of an offering's team may add an assessment of their own beside the offering's. Once an offering has several submitted, whoever completes the step picks the one that stands.
+	AllowsAdditionalAssessments *bool `json:"allows_additional_assessments,omitempty"`
+
 	// AllowsChangeRequests Whoever acts on the step may send the proposal back to the applicant to change the parts they unlock, as often as needed. The proposal stays in review on the step meanwhile. Not for the allocation decision nor an applicant step.
 	AllowsChangeRequests *bool `json:"allows_change_requests,omitempty"`
 
@@ -39714,6 +39729,9 @@ type CallWorkflowStepNotificationRuleRequest struct {
 type CallWorkflowStepRequest struct {
 	// AllocationTime Allocation decision: when a granted proposal takes effect — immediately (on_decision) or on the round's allocation date (fixed_date).
 	AllocationTime *AllocationTimeEnum `json:"allocation_time,omitempty"`
+
+	// AllowsAdditionalAssessments Per-offering assessment: while the step is active, any member of an offering's team may add an assessment of their own beside the offering's. Once an offering has several submitted, whoever completes the step picks the one that stands.
+	AllowsAdditionalAssessments *bool `json:"allows_additional_assessments,omitempty"`
 
 	// AllowsChangeRequests Whoever acts on the step may send the proposal back to the applicant to change the parts they unlock, as often as needed. The proposal stays in review on the step meanwhile. Not for the allocation decision nor an applicant step.
 	AllowsChangeRequests *bool `json:"allows_change_requests,omitempty"`
@@ -57397,17 +57415,23 @@ type OfferingAssessment struct {
 	ContributorFullName *string `json:"contributor_full_name,omitempty"`
 
 	// IsAdditional Whether this is a further assessment of an offering whose own slot holds another.
-	IsAdditional bool                       `json:"is_additional"`
+	IsAdditional bool `json:"is_additional"`
+
+	// IsPicked Whether this one of its offering's several assessments was picked as the one that stands.
+	IsPicked     bool                       `json:"is_picked"`
 	OfferingName string                     `json:"offering_name"`
 	OfferingUuid openapi_types.UUID         `json:"offering_uuid"`
 	Outcome      OfferingAssessment_Outcome `json:"outcome"`
 
 	// RecommendedLimits The amounts the offering's team recommends of each component the proposal requests, {<component type>: amount}, in the units of the request's limits; empty when it recommended none. Null on a step not collecting recommended amounts, and for a reader who may not see them.
-	RecommendedLimits     *map[string]float64    `json:"recommended_limits,omitempty"`
-	RequestedOfferingUuid openapi_types.UUID     `json:"requested_offering_uuid"`
-	Status                StepContributionStatus `json:"status"`
-	StepName              string                 `json:"step_name"`
-	SubmittedAt           *time.Time             `json:"submitted_at"`
+	RecommendedLimits     *map[string]float64 `json:"recommended_limits,omitempty"`
+	RequestedOfferingUuid openapi_types.UUID  `json:"requested_offering_uuid"`
+
+	// Stands Whether its verdict is its offering's: of several assessments, the one picked, else the offering's own, or the only other submitted once that one is out of the work.
+	Stands      bool                   `json:"stands"`
+	Status      StepContributionStatus `json:"status"`
+	StepName    string                 `json:"step_name"`
+	SubmittedAt *time.Time             `json:"submitted_at"`
 }
 
 // OfferingAssessment_Outcome defines model for OfferingAssessment.Outcome.
@@ -64701,6 +64725,9 @@ type PatchedCallWorkflowStepRequest struct {
 	// AllocationTime Allocation decision: when a granted proposal takes effect — immediately (on_decision) or on the round's allocation date (fixed_date).
 	AllocationTime *AllocationTimeEnum `json:"allocation_time,omitempty"`
 
+	// AllowsAdditionalAssessments Per-offering assessment: while the step is active, any member of an offering's team may add an assessment of their own beside the offering's. Once an offering has several submitted, whoever completes the step picks the one that stands.
+	AllowsAdditionalAssessments *bool `json:"allows_additional_assessments,omitempty"`
+
 	// AllowsChangeRequests Whoever acts on the step may send the proposal back to the applicant to change the parts they unlock, as often as needed. The proposal stays in review on the step meanwhile. Not for the allocation decision nor an applicant step.
 	AllowsChangeRequests *bool `json:"allows_change_requests,omitempty"`
 
@@ -68677,6 +68704,12 @@ type PersonalAccessTokenNetworkAclRequest struct {
 
 // PickApprovalStateEnum defines model for PickApprovalStateEnum.
 type PickApprovalStateEnum string
+
+// PickAssessmentRequest defines model for PickAssessmentRequest.
+type PickAssessmentRequest struct {
+	// ContributionUuid The submitted assessment that is to stand for its offering.
+	ContributionUuid openapi_types.UUID `json:"contribution_uuid"`
+}
 
 // PlanBillingMode defines model for PlanBillingMode.
 type PlanBillingMode string
@@ -81873,9 +81906,15 @@ type StepContribution struct {
 	// CanAccept Whether the slot is handed to the caller, who has yet to accept it.
 	CanAccept *bool `json:"can_accept,omitempty"`
 
+	// CanAddAssessment On an offering's own slot: whether the caller may add an assessment of their own beside it.
+	CanAddAssessment *bool `json:"can_add_assessment,omitempty"`
+
 	// CanDelegate Whether the caller may hand the slot to someone, or take it back.
-	CanDelegate        *bool `json:"can_delegate,omitempty"`
-	CanFill            *bool `json:"can_fill,omitempty"`
+	CanDelegate *bool `json:"can_delegate,omitempty"`
+	CanFill     *bool `json:"can_fill,omitempty"`
+
+	// CanPick Whether the caller may pick this assessment as the one that stands for its offering, which has several submitted.
+	CanPick            *bool `json:"can_pick,omitempty"`
 	ChecklistCompleted *bool `json:"checklist_completed,omitempty"`
 
 	// CoiDeclarationText The conflict-of-interest declaration taking the slot over asks of the caller, while it is handed to them; otherwise the one its delegate confirmed. Empty for the platform's standard declaration, or when none is asked for.
@@ -81896,17 +81935,24 @@ type StepContribution struct {
 	// DueAt When the contribution is due: its step's deadline, or a later date of its own the call's managers gave it.
 	DueAt *time.Time `json:"due_at"`
 
-	// IsAdditional Whether this is a further assessment of an offering whose own slot holds another: shown with its author, it decides nothing.
+	// IsAdditional Whether this is a further assessment of an offering whose own slot holds another: shown with its author, it decides nothing unless it is picked.
 	IsAdditional bool `json:"is_additional"`
 
 	// IsExtended Whether the call's managers gave the contribution more time: a due date of its own, later than its step's deadline. A date left behind by a step whose deadline moved without it is not an extension.
-	IsExtended       *bool               `json:"is_extended,omitempty"`
-	IsLead           bool                `json:"is_lead"`
-	IsPerOffering    bool                `json:"is_per_offering"`
-	OfferingName     *string             `json:"offering_name,omitempty"`
-	OfferingUuid     *openapi_types.UUID `json:"offering_uuid,omitempty"`
-	Outcome          string              `json:"outcome"`
-	ProposalStepUuid openapi_types.UUID  `json:"proposal_step_uuid"`
+	IsExtended    *bool `json:"is_extended,omitempty"`
+	IsLead        bool  `json:"is_lead"`
+	IsPerOffering bool  `json:"is_per_offering"`
+
+	// IsPicked Whether this one of its offering's several assessments was picked as the one that stands.
+	IsPicked     bool                `json:"is_picked"`
+	OfferingName *string             `json:"offering_name,omitempty"`
+	OfferingUuid *openapi_types.UUID `json:"offering_uuid,omitempty"`
+	Outcome      string              `json:"outcome"`
+	PickedAt     *time.Time          `json:"picked_at"`
+
+	// PickedByFullName Who picked it, for whoever may pick; null for anyone else.
+	PickedByFullName *string            `json:"picked_by_full_name,omitempty"`
+	ProposalStepUuid openapi_types.UUID `json:"proposal_step_uuid"`
 
 	// RecommendableComponents The component types the offering's team may recommend an amount of, sorted: those the offering bills by the limit under the call's plan and the proposal requests an amount of. Null whenever recommended_limits is.
 	RecommendableComponents *[]string `json:"recommendable_components,omitempty"`
@@ -81918,7 +81964,10 @@ type StepContribution struct {
 	Reopening             *StepContributionReopening `json:"reopening,omitempty"`
 	RequestedOfferingUuid *openapi_types.UUID        `json:"requested_offering_uuid,omitempty"`
 	ReviewUuid            *openapi_types.UUID        `json:"review_uuid,omitempty"`
-	Status                StepContributionStatus     `json:"status"`
+
+	// Stands Whether its verdict is its offering's: of several assessments, the one picked, else the offering's own, or the only other submitted once that one is out of the work. True for a contribution of a person.
+	Stands *bool                  `json:"stands,omitempty"`
+	Status StepContributionStatus `json:"status"`
 
 	// StepDeadline The deadline of its step; due_at later than it is an extension.
 	StepDeadline            *time.Time         `json:"step_deadline"`
@@ -81958,9 +82007,15 @@ type StepContributionWithAnswers struct {
 	// CanAccept Whether the slot is handed to the caller, who has yet to accept it.
 	CanAccept *bool `json:"can_accept,omitempty"`
 
+	// CanAddAssessment On an offering's own slot: whether the caller may add an assessment of their own beside it.
+	CanAddAssessment *bool `json:"can_add_assessment,omitempty"`
+
 	// CanDelegate Whether the caller may hand the slot to someone, or take it back.
-	CanDelegate        *bool `json:"can_delegate,omitempty"`
-	CanFill            *bool `json:"can_fill,omitempty"`
+	CanDelegate *bool `json:"can_delegate,omitempty"`
+	CanFill     *bool `json:"can_fill,omitempty"`
+
+	// CanPick Whether the caller may pick this assessment as the one that stands for its offering, which has several submitted.
+	CanPick            *bool `json:"can_pick,omitempty"`
 	ChecklistCompleted *bool `json:"checklist_completed,omitempty"`
 
 	// CoiDeclarationText The conflict-of-interest declaration taking the slot over asks of the caller, while it is handed to them; otherwise the one its delegate confirmed. Empty for the platform's standard declaration, or when none is asked for.
@@ -81981,17 +82036,24 @@ type StepContributionWithAnswers struct {
 	// DueAt When the contribution is due: its step's deadline, or a later date of its own the call's managers gave it.
 	DueAt *time.Time `json:"due_at"`
 
-	// IsAdditional Whether this is a further assessment of an offering whose own slot holds another: shown with its author, it decides nothing.
+	// IsAdditional Whether this is a further assessment of an offering whose own slot holds another: shown with its author, it decides nothing unless it is picked.
 	IsAdditional bool `json:"is_additional"`
 
 	// IsExtended Whether the call's managers gave the contribution more time: a due date of its own, later than its step's deadline. A date left behind by a step whose deadline moved without it is not an extension.
-	IsExtended       *bool               `json:"is_extended,omitempty"`
-	IsLead           bool                `json:"is_lead"`
-	IsPerOffering    bool                `json:"is_per_offering"`
-	OfferingName     *string             `json:"offering_name,omitempty"`
-	OfferingUuid     *openapi_types.UUID `json:"offering_uuid,omitempty"`
-	Outcome          string              `json:"outcome"`
-	ProposalStepUuid openapi_types.UUID  `json:"proposal_step_uuid"`
+	IsExtended    *bool `json:"is_extended,omitempty"`
+	IsLead        bool  `json:"is_lead"`
+	IsPerOffering bool  `json:"is_per_offering"`
+
+	// IsPicked Whether this one of its offering's several assessments was picked as the one that stands.
+	IsPicked     bool                `json:"is_picked"`
+	OfferingName *string             `json:"offering_name,omitempty"`
+	OfferingUuid *openapi_types.UUID `json:"offering_uuid,omitempty"`
+	Outcome      string              `json:"outcome"`
+	PickedAt     *time.Time          `json:"picked_at"`
+
+	// PickedByFullName Who picked it, for whoever may pick; null for anyone else.
+	PickedByFullName *string            `json:"picked_by_full_name,omitempty"`
+	ProposalStepUuid openapi_types.UUID `json:"proposal_step_uuid"`
 
 	// RecommendableComponents The component types the offering's team may recommend an amount of, sorted: those the offering bills by the limit under the call's plan and the proposal requests an amount of. Null whenever recommended_limits is.
 	RecommendableComponents *[]string `json:"recommendable_components,omitempty"`
@@ -82003,7 +82065,10 @@ type StepContributionWithAnswers struct {
 	Reopening             *StepContributionReopening `json:"reopening,omitempty"`
 	RequestedOfferingUuid *openapi_types.UUID        `json:"requested_offering_uuid,omitempty"`
 	ReviewUuid            *openapi_types.UUID        `json:"review_uuid,omitempty"`
-	Status                StepContributionStatus     `json:"status"`
+
+	// Stands Whether its verdict is its offering's: of several assessments, the one picked, else the offering's own, or the only other submitted once that one is out of the work. True for a contribution of a person.
+	Stands *bool                  `json:"stands,omitempty"`
+	Status StepContributionStatus `json:"status"`
 
 	// StepDeadline The deadline of its step; due_at later than it is an extension.
 	StepDeadline            *time.Time          `json:"step_deadline"`
@@ -85761,7 +85826,10 @@ type WorkflowDescriptionStage struct {
 
 // WorkflowDescriptionStep defines model for WorkflowDescriptionStep.
 type WorkflowDescriptionStep struct {
-	AllocationTime              *string                      `json:"allocation_time"`
+	AllocationTime *string `json:"allocation_time"`
+
+	// AllowsAdditionalAssessments Whether members of the offering's team may add assessments of their own beside the offering's.
+	AllowsAdditionalAssessments bool                         `json:"allows_additional_assessments"`
 	AllowsChangeRequests        bool                         `json:"allows_change_requests"`
 	AllowsConditionalAcceptance bool                         `json:"allows_conditional_acceptance"`
 	Applicant                   WorkflowDescriptionApplicant `json:"applicant"`
@@ -122334,6 +122402,9 @@ type ProposalProposalsCreateJSONRequestBody = ProposalRequest
 // ProposalProposalsAcceptContributionJSONRequestBody defines body for ProposalProposalsAcceptContribution for application/json ContentType.
 type ProposalProposalsAcceptContributionJSONRequestBody = AcceptStepContributionRequest
 
+// ProposalProposalsAddAssessmentJSONRequestBody defines body for ProposalProposalsAddAssessment for application/json ContentType.
+type ProposalProposalsAddAssessmentJSONRequestBody = AddAssessmentRequest
+
 // ProposalProposalsAddUserJSONRequestBody defines body for ProposalProposalsAddUser for application/json ContentType.
 type ProposalProposalsAddUserJSONRequestBody = UserRoleCreateRequest
 
@@ -122387,6 +122458,9 @@ type ProposalProposalsInviteSuggestedReviewersJSONRequestBody = SuggestedReviewe
 
 // ProposalProposalsMyReviewerSuggestionsCreateJSONRequestBody defines body for ProposalProposalsMyReviewerSuggestionsCreate for application/json ContentType.
 type ProposalProposalsMyReviewerSuggestionsCreateJSONRequestBody = ProposalReviewerSuggestionCreateRequest
+
+// ProposalProposalsPickAssessmentJSONRequestBody defines body for ProposalProposalsPickAssessment for application/json ContentType.
+type ProposalProposalsPickAssessmentJSONRequestBody = PickAssessmentRequest
 
 // ProposalProposalsPreviewAsJSONRequestBody defines body for ProposalProposalsPreviewAs for application/json ContentType.
 type ProposalProposalsPreviewAsJSONRequestBody = ProposalPreviewAsRequest
@@ -168400,6 +168474,18 @@ type ClientInterface interface {
 	// Take over a contribution slot handed to the caller. To hand it back, decline it with decline_contribution.
 	ProposalProposalsAcceptContribution(ctx context.Context, uuid openapi_types.UUID, body ProposalProposalsAcceptContributionJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// ProposalProposalsAddAssessmentWithBody performs a POST /api/proposal-proposals/{uuid}/add_assessment/ (the `ProposalProposalsAddAssessment` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Open an assessment of the caller's own beside an offering's, on an active step that takes additional assessments, until the step's deadline. For the members of the offering's team, one each; only its author writes it, and takes it back with decline_contribution.
+	ProposalProposalsAddAssessmentWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ProposalProposalsAddAssessment performs a POST /api/proposal-proposals/{uuid}/add_assessment/ (the `ProposalProposalsAddAssessment` operationId) request.
+	// Takes a body of the `application/json` content type.
+	//
+	// Open an assessment of the caller's own beside an offering's, on an active step that takes additional assessments, until the step's deadline. For the members of the offering's team, one each; only its author writes it, and takes it back with decline_contribution.
+	ProposalProposalsAddAssessment(ctx context.Context, uuid openapi_types.UUID, body ProposalProposalsAddAssessmentJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// ProposalProposalsAddUserWithBody Grant a role to a user
 	//
 	// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set, and an optional reason recording why it is granted (e.g. the signed contract it rests on), which is kept on the grant and in the audit event.
@@ -168707,6 +168793,18 @@ type ClientInterface interface {
 	//
 	// Corresponds with GET /api/proposal-proposals/{uuid}/pdf/ (the `ProposalProposalsPdfRetrieve` operationId).
 	ProposalProposalsPdfRetrieve(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ProposalProposalsPickAssessmentWithBody performs a POST /api/proposal-proposals/{uuid}/pick_assessment/ (the `ProposalProposalsPickAssessment` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Pick the assessment that stands for an offering with several submitted: its outcome, conditions and recommended amounts are the offering's. For whoever completes the step, an offering manager for their own offering only. Where the step waited for nothing else and its contributions decide it, this completes it. Submitting another assessment of the offering, or reopening the picked one, undoes the pick while the step is active.
+	ProposalProposalsPickAssessmentWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ProposalProposalsPickAssessment performs a POST /api/proposal-proposals/{uuid}/pick_assessment/ (the `ProposalProposalsPickAssessment` operationId) request.
+	// Takes a body of the `application/json` content type.
+	//
+	// Pick the assessment that stands for an offering with several submitted: its outcome, conditions and recommended amounts are the offering's. For whoever completes the step, an offering manager for their own offering only. Where the step waited for nothing else and its contributions decide it, this completes it. Submitting another assessment of the offering, or reopening the picked one, undoes the pick while the step is active.
+	ProposalProposalsPickAssessment(ctx context.Context, uuid openapi_types.UUID, body ProposalProposalsPickAssessmentJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ProposalProposalsPreviewAsWithBody Preview the proposal as a role of its call
 	//
@@ -232048,6 +232146,38 @@ func (c *Client) ProposalProposalsAcceptContribution(ctx context.Context, uuid o
 	return c.Client.Do(req)
 }
 
+// ProposalProposalsAddAssessmentWithBody performs a POST /api/proposal-proposals/{uuid}/add_assessment/ (the `ProposalProposalsAddAssessment` operationId) request,
+// with any type of body and a specified content type.
+//
+// Open an assessment of the caller's own beside an offering's, on an active step that takes additional assessments, until the step's deadline. For the members of the offering's team, one each; only its author writes it, and takes it back with decline_contribution.
+func (c *Client) ProposalProposalsAddAssessmentWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewProposalProposalsAddAssessmentRequestWithBody(c.Server, uuid, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ProposalProposalsAddAssessment performs a POST /api/proposal-proposals/{uuid}/add_assessment/ (the `ProposalProposalsAddAssessment` operationId) request.
+// Takes a body of the `application/json` content type.
+//
+// Open an assessment of the caller's own beside an offering's, on an active step that takes additional assessments, until the step's deadline. For the members of the offering's team, one each; only its author writes it, and takes it back with decline_contribution.
+func (c *Client) ProposalProposalsAddAssessment(ctx context.Context, uuid openapi_types.UUID, body ProposalProposalsAddAssessmentJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewProposalProposalsAddAssessmentRequest(c.Server, uuid, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // ProposalProposalsAddUserWithBody Grant a role to a user
 //
 // Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set, and an optional reason recording why it is granted (e.g. the signed contract it rests on), which is kept on the grant and in the audit event.
@@ -232856,6 +232986,38 @@ func (c *Client) ProposalProposalsOpenFinalReport(ctx context.Context, uuid open
 // Corresponds with GET /api/proposal-proposals/{uuid}/pdf/ (the `ProposalProposalsPdfRetrieve` operationId).
 func (c *Client) ProposalProposalsPdfRetrieve(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewProposalProposalsPdfRetrieveRequest(c.Server, uuid)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ProposalProposalsPickAssessmentWithBody performs a POST /api/proposal-proposals/{uuid}/pick_assessment/ (the `ProposalProposalsPickAssessment` operationId) request,
+// with any type of body and a specified content type.
+//
+// Pick the assessment that stands for an offering with several submitted: its outcome, conditions and recommended amounts are the offering's. For whoever completes the step, an offering manager for their own offering only. Where the step waited for nothing else and its contributions decide it, this completes it. Submitting another assessment of the offering, or reopening the picked one, undoes the pick while the step is active.
+func (c *Client) ProposalProposalsPickAssessmentWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewProposalProposalsPickAssessmentRequestWithBody(c.Server, uuid, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ProposalProposalsPickAssessment performs a POST /api/proposal-proposals/{uuid}/pick_assessment/ (the `ProposalProposalsPickAssessment` operationId) request.
+// Takes a body of the `application/json` content type.
+//
+// Pick the assessment that stands for an offering with several submitted: its outcome, conditions and recommended amounts are the offering's. For whoever completes the step, an offering manager for their own offering only. Where the step waited for nothing else and its contributions decide it, this completes it. Submitting another assessment of the offering, or reopening the picked one, undoes the pick while the step is active.
+func (c *Client) ProposalProposalsPickAssessment(ctx context.Context, uuid openapi_types.UUID, body ProposalProposalsPickAssessmentJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewProposalProposalsPickAssessmentRequest(c.Server, uuid, body)
 	if err != nil {
 		return nil, err
 	}
@@ -460538,6 +460700,53 @@ func NewProposalProposalsAcceptContributionRequestWithBody(server string, uuid o
 	return req, nil
 }
 
+// NewProposalProposalsAddAssessmentRequest calls the generic ProposalProposalsAddAssessment builder with application/json body
+func NewProposalProposalsAddAssessmentRequest(server string, uuid openapi_types.UUID, body ProposalProposalsAddAssessmentJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewProposalProposalsAddAssessmentRequestWithBody(server, uuid, "application/json", bodyReader)
+}
+
+// NewProposalProposalsAddAssessmentRequestWithBody constructs an http.Request for the ProposalProposalsAddAssessment method, with any body, and a specified content type
+func NewProposalProposalsAddAssessmentRequestWithBody(server string, uuid openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/proposal-proposals/%s/add_assessment/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewProposalProposalsAddUserRequest calls the generic ProposalProposalsAddUser builder with application/json body
 func NewProposalProposalsAddUserRequest(server string, uuid openapi_types.UUID, body ProposalProposalsAddUserJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
@@ -463911,6 +464120,53 @@ func NewProposalProposalsPdfRetrieveRequest(server string, uuid openapi_types.UU
 	if err != nil {
 		return nil, err
 	}
+
+	return req, nil
+}
+
+// NewProposalProposalsPickAssessmentRequest calls the generic ProposalProposalsPickAssessment builder with application/json body
+func NewProposalProposalsPickAssessmentRequest(server string, uuid openapi_types.UUID, body ProposalProposalsPickAssessmentJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewProposalProposalsPickAssessmentRequestWithBody(server, uuid, "application/json", bodyReader)
+}
+
+// NewProposalProposalsPickAssessmentRequestWithBody constructs an http.Request for the ProposalProposalsPickAssessment method, with any body, and a specified content type
+func NewProposalProposalsPickAssessmentRequestWithBody(server string, uuid openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/proposal-proposals/%s/pick_assessment/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
 
 	return req, nil
 }
@@ -556315,6 +556571,20 @@ type ClientWithResponsesInterface interface {
 	// Take over a contribution slot handed to the caller. To hand it back, decline it with decline_contribution.
 	ProposalProposalsAcceptContributionWithResponse(ctx context.Context, uuid openapi_types.UUID, body ProposalProposalsAcceptContributionJSONRequestBody, reqEditors ...RequestEditorFn) (*ProposalProposalsAcceptContributionResponse, error)
 
+	// ProposalProposalsAddAssessmentWithBodyWithResponse performs a POST /api/proposal-proposals/{uuid}/add_assessment/ (the `ProposalProposalsAddAssessment` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Open an assessment of the caller's own beside an offering's, on an active step that takes additional assessments, until the step's deadline. For the members of the offering's team, one each; only its author writes it, and takes it back with decline_contribution.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	ProposalProposalsAddAssessmentWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ProposalProposalsAddAssessmentResponse, error)
+
+	// ProposalProposalsAddAssessmentWithResponse performs a POST /api/proposal-proposals/{uuid}/add_assessment/ (the `ProposalProposalsAddAssessment` operationId) request.
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Open an assessment of the caller's own beside an offering's, on an active step that takes additional assessments, until the step's deadline. For the members of the offering's team, one each; only its author writes it, and takes it back with decline_contribution.
+	ProposalProposalsAddAssessmentWithResponse(ctx context.Context, uuid openapi_types.UUID, body ProposalProposalsAddAssessmentJSONRequestBody, reqEditors ...RequestEditorFn) (*ProposalProposalsAddAssessmentResponse, error)
+
 	// ProposalProposalsAddUserWithBodyWithResponse Grant a role to a user
 	//
 	// Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set, and an optional reason recording why it is granted (e.g. the signed contract it rests on), which is kept on the grant and in the audit event.
@@ -556686,6 +556956,20 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with GET /api/proposal-proposals/{uuid}/pdf/ (the `ProposalProposalsPdfRetrieve` operationId).
 	ProposalProposalsPdfRetrieveWithResponse(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*ProposalProposalsPdfRetrieveResponse, error)
+
+	// ProposalProposalsPickAssessmentWithBodyWithResponse performs a POST /api/proposal-proposals/{uuid}/pick_assessment/ (the `ProposalProposalsPickAssessment` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Pick the assessment that stands for an offering with several submitted: its outcome, conditions and recommended amounts are the offering's. For whoever completes the step, an offering manager for their own offering only. Where the step waited for nothing else and its contributions decide it, this completes it. Submitting another assessment of the offering, or reopening the picked one, undoes the pick while the step is active.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	ProposalProposalsPickAssessmentWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ProposalProposalsPickAssessmentResponse, error)
+
+	// ProposalProposalsPickAssessmentWithResponse performs a POST /api/proposal-proposals/{uuid}/pick_assessment/ (the `ProposalProposalsPickAssessment` operationId) request.
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Pick the assessment that stands for an offering with several submitted: its outcome, conditions and recommended amounts are the offering's. For whoever completes the step, an offering manager for their own offering only. Where the step waited for nothing else and its contributions decide it, this completes it. Submitting another assessment of the offering, or reopening the picked one, undoes the pick while the step is active.
+	ProposalProposalsPickAssessmentWithResponse(ctx context.Context, uuid openapi_types.UUID, body ProposalProposalsPickAssessmentJSONRequestBody, reqEditors ...RequestEditorFn) (*ProposalProposalsPickAssessmentResponse, error)
 
 	// ProposalProposalsPreviewAsWithBodyWithResponse Preview the proposal as a role of its call
 	//
@@ -669894,6 +670178,47 @@ func (r ProposalProposalsAcceptContributionResponse) ContentType() string {
 	return ""
 }
 
+type ProposalProposalsAddAssessmentResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *StepContribution
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r ProposalProposalsAddAssessmentResponse) GetJSON201() *StepContribution {
+	return r.JSON201
+}
+
+// GetBody returns the raw response body bytes
+func (r ProposalProposalsAddAssessmentResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ProposalProposalsAddAssessmentResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ProposalProposalsAddAssessmentResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ProposalProposalsAddAssessmentResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type ProposalProposalsAddUserResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -671352,6 +671677,47 @@ func (r ProposalProposalsPdfRetrieveResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r ProposalProposalsPdfRetrieveResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ProposalProposalsPickAssessmentResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *SubmitStepContributionResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ProposalProposalsPickAssessmentResponse) GetJSON200() *SubmitStepContributionResponse {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r ProposalProposalsPickAssessmentResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ProposalProposalsPickAssessmentResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ProposalProposalsPickAssessmentResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ProposalProposalsPickAssessmentResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -754645,6 +755011,32 @@ func (c *ClientWithResponses) ProposalProposalsAcceptContributionWithResponse(ct
 	return ParseProposalProposalsAcceptContributionResponse(rsp)
 }
 
+// ProposalProposalsAddAssessmentWithBodyWithResponse performs a POST /api/proposal-proposals/{uuid}/add_assessment/ (the `ProposalProposalsAddAssessment` operationId) request,
+// with any type of body and a specified content type.
+//
+// Open an assessment of the caller's own beside an offering's, on an active step that takes additional assessments, until the step's deadline. For the members of the offering's team, one each; only its author writes it, and takes it back with decline_contribution.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) ProposalProposalsAddAssessmentWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ProposalProposalsAddAssessmentResponse, error) {
+	rsp, err := c.ProposalProposalsAddAssessmentWithBody(ctx, uuid, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseProposalProposalsAddAssessmentResponse(rsp)
+}
+
+// ProposalProposalsAddAssessmentWithResponse performs a POST /api/proposal-proposals/{uuid}/add_assessment/ (the `ProposalProposalsAddAssessment` operationId) request.
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Open an assessment of the caller's own beside an offering's, on an active step that takes additional assessments, until the step's deadline. For the members of the offering's team, one each; only its author writes it, and takes it back with decline_contribution.
+func (c *ClientWithResponses) ProposalProposalsAddAssessmentWithResponse(ctx context.Context, uuid openapi_types.UUID, body ProposalProposalsAddAssessmentJSONRequestBody, reqEditors ...RequestEditorFn) (*ProposalProposalsAddAssessmentResponse, error) {
+	rsp, err := c.ProposalProposalsAddAssessment(ctx, uuid, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseProposalProposalsAddAssessmentResponse(rsp)
+}
+
 // ProposalProposalsAddUserWithBodyWithResponse Grant a role to a user
 //
 // Assigns a specific role to a user within the current scope. An optional expiration time for the role can be set, and an optional reason recording why it is granted (e.g. the signed contract it rests on), which is kept on the grant and in the audit event.
@@ -755321,6 +755713,32 @@ func (c *ClientWithResponses) ProposalProposalsPdfRetrieveWithResponse(ctx conte
 		return nil, err
 	}
 	return ParseProposalProposalsPdfRetrieveResponse(rsp)
+}
+
+// ProposalProposalsPickAssessmentWithBodyWithResponse performs a POST /api/proposal-proposals/{uuid}/pick_assessment/ (the `ProposalProposalsPickAssessment` operationId) request,
+// with any type of body and a specified content type.
+//
+// Pick the assessment that stands for an offering with several submitted: its outcome, conditions and recommended amounts are the offering's. For whoever completes the step, an offering manager for their own offering only. Where the step waited for nothing else and its contributions decide it, this completes it. Submitting another assessment of the offering, or reopening the picked one, undoes the pick while the step is active.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) ProposalProposalsPickAssessmentWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ProposalProposalsPickAssessmentResponse, error) {
+	rsp, err := c.ProposalProposalsPickAssessmentWithBody(ctx, uuid, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseProposalProposalsPickAssessmentResponse(rsp)
+}
+
+// ProposalProposalsPickAssessmentWithResponse performs a POST /api/proposal-proposals/{uuid}/pick_assessment/ (the `ProposalProposalsPickAssessment` operationId) request.
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Pick the assessment that stands for an offering with several submitted: its outcome, conditions and recommended amounts are the offering's. For whoever completes the step, an offering manager for their own offering only. Where the step waited for nothing else and its contributions decide it, this completes it. Submitting another assessment of the offering, or reopening the picked one, undoes the pick while the step is active.
+func (c *ClientWithResponses) ProposalProposalsPickAssessmentWithResponse(ctx context.Context, uuid openapi_types.UUID, body ProposalProposalsPickAssessmentJSONRequestBody, reqEditors ...RequestEditorFn) (*ProposalProposalsPickAssessmentResponse, error) {
+	rsp, err := c.ProposalProposalsPickAssessment(ctx, uuid, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseProposalProposalsPickAssessmentResponse(rsp)
 }
 
 // ProposalProposalsPreviewAsWithBodyWithResponse Preview the proposal as a role of its call
@@ -837495,6 +837913,32 @@ func ParseProposalProposalsAcceptContributionResponse(rsp *http.Response) (*Prop
 	return response, nil
 }
 
+// ParseProposalProposalsAddAssessmentResponse parses an HTTP response from a ProposalProposalsAddAssessmentWithResponse call
+func ParseProposalProposalsAddAssessmentResponse(rsp *http.Response) (*ProposalProposalsAddAssessmentResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ProposalProposalsAddAssessmentResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest StepContribution
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseProposalProposalsAddUserResponse parses an HTTP response from a ProposalProposalsAddUserWithResponse call
 func ParseProposalProposalsAddUserResponse(rsp *http.Response) (*ProposalProposalsAddUserResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -838474,6 +838918,32 @@ func ParseProposalProposalsPdfRetrieveResponse(rsp *http.Response) (*ProposalPro
 	response := &ProposalProposalsPdfRetrieveResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParseProposalProposalsPickAssessmentResponse parses an HTTP response from a ProposalProposalsPickAssessmentWithResponse call
+func ParseProposalProposalsPickAssessmentResponse(rsp *http.Response) (*ProposalProposalsPickAssessmentResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ProposalProposalsPickAssessmentResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest SubmitStepContributionResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
 	}
 
 	return response, nil
