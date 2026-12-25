@@ -2205,6 +2205,7 @@ const (
 	BookingResourceFieldEnumApiKeyCounts               BookingResourceFieldEnum = "api_key_counts"
 	BookingResourceFieldEnumAttributes                 BookingResourceFieldEnum = "attributes"
 	BookingResourceFieldEnumAvailableActions           BookingResourceFieldEnum = "available_actions"
+	BookingResourceFieldEnumAward                      BookingResourceFieldEnum = "award"
 	BookingResourceFieldEnumBackendId                  BookingResourceFieldEnum = "backend_id"
 	BookingResourceFieldEnumBackendMetadata            BookingResourceFieldEnum = "backend_metadata"
 	BookingResourceFieldEnumCanTerminate               BookingResourceFieldEnum = "can_terminate"
@@ -2320,6 +2321,8 @@ func (e BookingResourceFieldEnum) Valid() bool {
 	case BookingResourceFieldEnumAttributes:
 		return true
 	case BookingResourceFieldEnumAvailableActions:
+		return true
+	case BookingResourceFieldEnumAward:
 		return true
 	case BookingResourceFieldEnumBackendId:
 		return true
@@ -27339,6 +27342,7 @@ const (
 	ResourceFieldEnumApiKeyCounts               ResourceFieldEnum = "api_key_counts"
 	ResourceFieldEnumAttributes                 ResourceFieldEnum = "attributes"
 	ResourceFieldEnumAvailableActions           ResourceFieldEnum = "available_actions"
+	ResourceFieldEnumAward                      ResourceFieldEnum = "award"
 	ResourceFieldEnumBackendId                  ResourceFieldEnum = "backend_id"
 	ResourceFieldEnumBackendMetadata            ResourceFieldEnum = "backend_metadata"
 	ResourceFieldEnumCanTerminate               ResourceFieldEnum = "can_terminate"
@@ -27447,6 +27451,8 @@ func (e ResourceFieldEnum) Valid() bool {
 	case ResourceFieldEnumAttributes:
 		return true
 	case ResourceFieldEnumAvailableActions:
+		return true
+	case ResourceFieldEnumAward:
 		return true
 	case ResourceFieldEnumBackendId:
 		return true
@@ -37868,6 +37874,7 @@ type BookingResource struct {
 	ApiKeyCounts               *map[string]int         `json:"api_key_counts,omitempty"`
 	Attributes                 *map[string]interface{} `json:"attributes,omitempty"`
 	AvailableActions           *[]string               `json:"available_actions,omitempty"`
+	Award                      *ResourceAward          `json:"award,omitempty"`
 	BackendId                  *string                 `json:"backend_id,omitempty"`
 	BackendMetadata            *BackendMetadata        `json:"backend_metadata,omitempty"`
 	CanTerminate               *bool                   `json:"can_terminate,omitempty"`
@@ -63841,9 +63848,12 @@ type OrderAward struct {
 	ProposalName *string             `json:"proposal_name,omitempty"`
 	ProposalUuid *openapi_types.UUID `json:"proposal_uuid,omitempty"`
 
-	// RequestedLimits What the applicant asked for; null for an item the call manager added.
+	// RequestedLimits What the applicant asked for on the awarded offering; null for an item the call manager added or moved from another offering.
 	RequestedLimits *map[string]interface{} `json:"requested_limits,omitempty"`
-	RoundName       *string                 `json:"round_name,omitempty"`
+
+	// RequestedOfferingUuid The call's offering the resource is awarded on.
+	RequestedOfferingUuid *openapi_types.UUID `json:"requested_offering_uuid,omitempty"`
+	RoundName             *string             `json:"round_name,omitempty"`
 }
 
 // OrderBackendIDRequest defines model for OrderBackendIDRequest.
@@ -76896,6 +76906,7 @@ type Resource struct {
 	ApiKeyCounts     *map[string]int         `json:"api_key_counts,omitempty"`
 	Attributes       *map[string]interface{} `json:"attributes,omitempty"`
 	AvailableActions *[]string               `json:"available_actions,omitempty"`
+	Award            *ResourceAward          `json:"award,omitempty"`
 	BackendId        *string                 `json:"backend_id,omitempty"`
 	BackendMetadata  *BackendMetadata        `json:"backend_metadata,omitempty"`
 	CanTerminate     *bool                   `json:"can_terminate,omitempty"`
@@ -77261,6 +77272,34 @@ type ResourceApiKeyUsageTotals struct {
 
 	// Usages Usage per component type in the current month, summed over the keys, deleted ones included. Only comparable within one offering.
 	Usages map[string]float64 `json:"usages"`
+}
+
+// ResourceAward defines model for ResourceAward.
+type ResourceAward struct {
+	// AwardedLimits What the award grants on the order's offering.
+	AwardedLimits *map[string]interface{} `json:"awarded_limits,omitempty"`
+	CallName      *string                 `json:"call_name,omitempty"`
+	CallUuid      *openapi_types.UUID     `json:"call_uuid,omitempty"`
+
+	// CanRead Whether the viewer may open the proposal.
+	CanRead *bool `json:"can_read,omitempty"`
+
+	// OpenRunPhase The phase of the proposal's open run, as on the proposal: an extension that was asked for, or the closing with its final report. Null when none is open.
+	OpenRunPhase *ResourceAward_OpenRunPhase `json:"open_run_phase,omitempty"`
+	ProposalName *string                     `json:"proposal_name,omitempty"`
+	ProposalUuid *openapi_types.UUID         `json:"proposal_uuid,omitempty"`
+
+	// RequestedLimits What the applicant asked for on the awarded offering; null for an item the call manager added or moved from another offering.
+	RequestedLimits *map[string]interface{} `json:"requested_limits,omitempty"`
+
+	// RequestedOfferingUuid The call's offering the resource is awarded on.
+	RequestedOfferingUuid *openapi_types.UUID `json:"requested_offering_uuid,omitempty"`
+	RoundName             *string             `json:"round_name,omitempty"`
+}
+
+// ResourceAward_OpenRunPhase The phase of the proposal's open run, as on the proposal: an extension that was asked for, or the closing with its final report. Null when none is open.
+type ResourceAward_OpenRunPhase struct {
+	union json.RawMessage
 }
 
 // ResourceBackendIDRequest defines model for ResourceBackendIDRequest.
@@ -88386,6 +88425,9 @@ type BookingOfferingsRetrieveParams struct {
 
 // BookingResourcesListParams defines parameters for BookingResourcesList.
 type BookingResourcesListParams struct {
+	// AwardCallUuid Matches only what the caller sees as its provider.
+	AwardCallUuid *openapi_types.UUID `form:"award_call_uuid,omitempty" json:"award_call_uuid,omitempty"`
+
 	// BackendId Backend ID
 	BackendId *string `form:"backend_id,omitempty" json:"backend_id,omitempty"`
 
@@ -88409,11 +88451,17 @@ type BookingResourcesListParams struct {
 	CustomerUuid *openapi_types.UUID `form:"customer_uuid,omitempty" json:"customer_uuid,omitempty"`
 
 	// Downscaled Downscaled
-	Downscaled *bool                       `form:"downscaled,omitempty" json:"downscaled,omitempty"`
-	Field      *[]BookingResourceFieldEnum `form:"field,omitempty" json:"field,omitempty"`
+	Downscaled *bool `form:"downscaled,omitempty" json:"downscaled,omitempty"`
+
+	// EffectiveEndDateBefore Resources whose resource_effective_end_date is on or before this date. A resource without an end date never matches.
+	EffectiveEndDateBefore *openapi_types.Date         `form:"effective_end_date_before,omitempty" json:"effective_end_date_before,omitempty"`
+	Field                  *[]BookingResourceFieldEnum `form:"field,omitempty" json:"field,omitempty"`
 
 	// FlavorName Flavor name
 	FlavorName *string `form:"flavor_name,omitempty" json:"flavor_name,omitempty"`
+
+	// FromAward Resources an awarded proposal is given, once their order is approved: those waiting for approval and those refused are left out. Matches only what the caller sees as its provider.
+	FromAward *bool `form:"from_award,omitempty" json:"from_award,omitempty"`
 
 	// HasTerminateDate Has termination date
 	HasTerminateDate *bool `form:"has_terminate_date,omitempty" json:"has_terminate_date,omitempty"`
@@ -88534,6 +88582,9 @@ type BookingResourcesListParams struct {
 
 // BookingResourcesCountParams defines parameters for BookingResourcesCount.
 type BookingResourcesCountParams struct {
+	// AwardCallUuid Matches only what the caller sees as its provider.
+	AwardCallUuid *openapi_types.UUID `form:"award_call_uuid,omitempty" json:"award_call_uuid,omitempty"`
+
 	// BackendId Backend ID
 	BackendId *string `form:"backend_id,omitempty" json:"backend_id,omitempty"`
 
@@ -88559,8 +88610,14 @@ type BookingResourcesCountParams struct {
 	// Downscaled Downscaled
 	Downscaled *bool `form:"downscaled,omitempty" json:"downscaled,omitempty"`
 
+	// EffectiveEndDateBefore Resources whose resource_effective_end_date is on or before this date. A resource without an end date never matches.
+	EffectiveEndDateBefore *openapi_types.Date `form:"effective_end_date_before,omitempty" json:"effective_end_date_before,omitempty"`
+
 	// FlavorName Flavor name
 	FlavorName *string `form:"flavor_name,omitempty" json:"flavor_name,omitempty"`
+
+	// FromAward Resources an awarded proposal is given, once their order is approved: those waiting for approval and those refused are left out. Matches only what the caller sees as its provider.
+	FromAward *bool `form:"from_award,omitempty" json:"from_award,omitempty"`
 
 	// HasTerminateDate Has termination date
 	HasTerminateDate *bool `form:"has_terminate_date,omitempty" json:"has_terminate_date,omitempty"`
@@ -99154,6 +99211,9 @@ type MarketplaceProviderResourceProjectsListUsersCountParams struct {
 
 // MarketplaceProviderResourcesListParams defines parameters for MarketplaceProviderResourcesList.
 type MarketplaceProviderResourcesListParams struct {
+	// AwardCallUuid Matches only what the caller sees as its provider.
+	AwardCallUuid *openapi_types.UUID `form:"award_call_uuid,omitempty" json:"award_call_uuid,omitempty"`
+
 	// BackendId Backend ID
 	BackendId *string `form:"backend_id,omitempty" json:"backend_id,omitempty"`
 
@@ -99176,11 +99236,17 @@ type MarketplaceProviderResourcesListParams struct {
 	CustomerUuid *openapi_types.UUID `form:"customer_uuid,omitempty" json:"customer_uuid,omitempty"`
 
 	// Downscaled Downscaled
-	Downscaled *bool                `form:"downscaled,omitempty" json:"downscaled,omitempty"`
-	Field      *[]ResourceFieldEnum `form:"field,omitempty" json:"field,omitempty"`
+	Downscaled *bool `form:"downscaled,omitempty" json:"downscaled,omitempty"`
+
+	// EffectiveEndDateBefore Resources whose resource_effective_end_date is on or before this date. A resource without an end date never matches.
+	EffectiveEndDateBefore *openapi_types.Date  `form:"effective_end_date_before,omitempty" json:"effective_end_date_before,omitempty"`
+	Field                  *[]ResourceFieldEnum `form:"field,omitempty" json:"field,omitempty"`
 
 	// FlavorName Flavor name
 	FlavorName *string `form:"flavor_name,omitempty" json:"flavor_name,omitempty"`
+
+	// FromAward Resources an awarded proposal is given, once their order is approved: those waiting for approval and those refused are left out. Matches only what the caller sees as its provider.
+	FromAward *bool `form:"from_award,omitempty" json:"from_award,omitempty"`
 
 	// HasTerminateDate Has termination date
 	HasTerminateDate *bool `form:"has_terminate_date,omitempty" json:"has_terminate_date,omitempty"`
@@ -99304,6 +99370,9 @@ type MarketplaceProviderResourcesListParams struct {
 
 // MarketplaceProviderResourcesCountParams defines parameters for MarketplaceProviderResourcesCount.
 type MarketplaceProviderResourcesCountParams struct {
+	// AwardCallUuid Matches only what the caller sees as its provider.
+	AwardCallUuid *openapi_types.UUID `form:"award_call_uuid,omitempty" json:"award_call_uuid,omitempty"`
+
 	// BackendId Backend ID
 	BackendId *string `form:"backend_id,omitempty" json:"backend_id,omitempty"`
 
@@ -99328,8 +99397,14 @@ type MarketplaceProviderResourcesCountParams struct {
 	// Downscaled Downscaled
 	Downscaled *bool `form:"downscaled,omitempty" json:"downscaled,omitempty"`
 
+	// EffectiveEndDateBefore Resources whose resource_effective_end_date is on or before this date. A resource without an end date never matches.
+	EffectiveEndDateBefore *openapi_types.Date `form:"effective_end_date_before,omitempty" json:"effective_end_date_before,omitempty"`
+
 	// FlavorName Flavor name
 	FlavorName *string `form:"flavor_name,omitempty" json:"flavor_name,omitempty"`
+
+	// FromAward Resources an awarded proposal is given, once their order is approved: those waiting for approval and those refused are left out. Matches only what the caller sees as its provider.
+	FromAward *bool `form:"from_award,omitempty" json:"from_award,omitempty"`
 
 	// HasTerminateDate Has termination date
 	HasTerminateDate *bool `form:"has_terminate_date,omitempty" json:"has_terminate_date,omitempty"`
@@ -99453,6 +99528,9 @@ type MarketplaceProviderResourcesCountParams struct {
 
 // MarketplaceProviderResourcesFacetsListParams defines parameters for MarketplaceProviderResourcesFacetsList.
 type MarketplaceProviderResourcesFacetsListParams struct {
+	// AwardCallUuid Matches only what the caller sees as its provider.
+	AwardCallUuid *openapi_types.UUID `form:"award_call_uuid,omitempty" json:"award_call_uuid,omitempty"`
+
 	// BackendId Backend ID
 	BackendId *string `form:"backend_id,omitempty" json:"backend_id,omitempty"`
 
@@ -99477,6 +99555,9 @@ type MarketplaceProviderResourcesFacetsListParams struct {
 	// Downscaled Downscaled
 	Downscaled *bool `form:"downscaled,omitempty" json:"downscaled,omitempty"`
 
+	// EffectiveEndDateBefore Resources whose resource_effective_end_date is on or before this date. A resource without an end date never matches.
+	EffectiveEndDateBefore *openapi_types.Date `form:"effective_end_date_before,omitempty" json:"effective_end_date_before,omitempty"`
+
 	// Facet Comma-separated facet names to compute; all by default.
 	Facet *string `form:"facet,omitempty" json:"facet,omitempty"`
 
@@ -99488,6 +99569,9 @@ type MarketplaceProviderResourcesFacetsListParams struct {
 
 	// FlavorName Flavor name
 	FlavorName *string `form:"flavor_name,omitempty" json:"flavor_name,omitempty"`
+
+	// FromAward Resources an awarded proposal is given, once their order is approved: those waiting for approval and those refused are left out. Matches only what the caller sees as its provider.
+	FromAward *bool `form:"from_award,omitempty" json:"from_award,omitempty"`
 
 	// HasTerminateDate Has termination date
 	HasTerminateDate *bool `form:"has_terminate_date,omitempty" json:"has_terminate_date,omitempty"`
@@ -99610,6 +99694,9 @@ type MarketplaceProviderResourcesRetrieveParams struct {
 
 // MarketplaceProviderResourcesHistoryListParams defines parameters for MarketplaceProviderResourcesHistoryList.
 type MarketplaceProviderResourcesHistoryListParams struct {
+	// AwardCallUuid Matches only what the caller sees as its provider.
+	AwardCallUuid *openapi_types.UUID `form:"award_call_uuid,omitempty" json:"award_call_uuid,omitempty"`
+
 	// BackendId Backend ID
 	BackendId *string `form:"backend_id,omitempty" json:"backend_id,omitempty"`
 
@@ -99637,8 +99724,14 @@ type MarketplaceProviderResourcesHistoryListParams struct {
 	// Downscaled Downscaled
 	Downscaled *bool `form:"downscaled,omitempty" json:"downscaled,omitempty"`
 
+	// EffectiveEndDateBefore Resources whose resource_effective_end_date is on or before this date. A resource without an end date never matches.
+	EffectiveEndDateBefore *openapi_types.Date `form:"effective_end_date_before,omitempty" json:"effective_end_date_before,omitempty"`
+
 	// FlavorName Flavor name
 	FlavorName *string `form:"flavor_name,omitempty" json:"flavor_name,omitempty"`
+
+	// FromAward Resources an awarded proposal is given, once their order is approved: those waiting for approval and those refused are left out. Matches only what the caller sees as its provider.
+	FromAward *bool `form:"from_award,omitempty" json:"from_award,omitempty"`
 
 	// HasTerminateDate Has termination date
 	HasTerminateDate *bool `form:"has_terminate_date,omitempty" json:"has_terminate_date,omitempty"`
@@ -100913,6 +101006,9 @@ type MarketplaceResourceProjectsListUsersCountParams struct {
 
 // MarketplaceResourcesListParams defines parameters for MarketplaceResourcesList.
 type MarketplaceResourcesListParams struct {
+	// AwardCallUuid Matches only what the caller sees as its provider.
+	AwardCallUuid *openapi_types.UUID `form:"award_call_uuid,omitempty" json:"award_call_uuid,omitempty"`
+
 	// BackendId Backend ID
 	BackendId *string `form:"backend_id,omitempty" json:"backend_id,omitempty"`
 
@@ -100935,11 +101031,17 @@ type MarketplaceResourcesListParams struct {
 	CustomerUuid *openapi_types.UUID `form:"customer_uuid,omitempty" json:"customer_uuid,omitempty"`
 
 	// Downscaled Downscaled
-	Downscaled *bool                `form:"downscaled,omitempty" json:"downscaled,omitempty"`
-	Field      *[]ResourceFieldEnum `form:"field,omitempty" json:"field,omitempty"`
+	Downscaled *bool `form:"downscaled,omitempty" json:"downscaled,omitempty"`
+
+	// EffectiveEndDateBefore Resources whose resource_effective_end_date is on or before this date. A resource without an end date never matches.
+	EffectiveEndDateBefore *openapi_types.Date  `form:"effective_end_date_before,omitempty" json:"effective_end_date_before,omitempty"`
+	Field                  *[]ResourceFieldEnum `form:"field,omitempty" json:"field,omitempty"`
 
 	// FlavorName Flavor name
 	FlavorName *string `form:"flavor_name,omitempty" json:"flavor_name,omitempty"`
+
+	// FromAward Resources an awarded proposal is given, once their order is approved: those waiting for approval and those refused are left out. Matches only what the caller sees as its provider.
+	FromAward *bool `form:"from_award,omitempty" json:"from_award,omitempty"`
 
 	// HasTerminateDate Has termination date
 	HasTerminateDate *bool `form:"has_terminate_date,omitempty" json:"has_terminate_date,omitempty"`
@@ -101063,6 +101165,9 @@ type MarketplaceResourcesListParams struct {
 
 // MarketplaceResourcesCountParams defines parameters for MarketplaceResourcesCount.
 type MarketplaceResourcesCountParams struct {
+	// AwardCallUuid Matches only what the caller sees as its provider.
+	AwardCallUuid *openapi_types.UUID `form:"award_call_uuid,omitempty" json:"award_call_uuid,omitempty"`
+
 	// BackendId Backend ID
 	BackendId *string `form:"backend_id,omitempty" json:"backend_id,omitempty"`
 
@@ -101087,8 +101192,14 @@ type MarketplaceResourcesCountParams struct {
 	// Downscaled Downscaled
 	Downscaled *bool `form:"downscaled,omitempty" json:"downscaled,omitempty"`
 
+	// EffectiveEndDateBefore Resources whose resource_effective_end_date is on or before this date. A resource without an end date never matches.
+	EffectiveEndDateBefore *openapi_types.Date `form:"effective_end_date_before,omitempty" json:"effective_end_date_before,omitempty"`
+
 	// FlavorName Flavor name
 	FlavorName *string `form:"flavor_name,omitempty" json:"flavor_name,omitempty"`
+
+	// FromAward Resources an awarded proposal is given, once their order is approved: those waiting for approval and those refused are left out. Matches only what the caller sees as its provider.
+	FromAward *bool `form:"from_award,omitempty" json:"from_award,omitempty"`
 
 	// HasTerminateDate Has termination date
 	HasTerminateDate *bool `form:"has_terminate_date,omitempty" json:"has_terminate_date,omitempty"`
@@ -101212,6 +101323,9 @@ type MarketplaceResourcesCountParams struct {
 
 // MarketplaceResourcesFacetsListParams defines parameters for MarketplaceResourcesFacetsList.
 type MarketplaceResourcesFacetsListParams struct {
+	// AwardCallUuid Matches only what the caller sees as its provider.
+	AwardCallUuid *openapi_types.UUID `form:"award_call_uuid,omitempty" json:"award_call_uuid,omitempty"`
+
 	// BackendId Backend ID
 	BackendId *string `form:"backend_id,omitempty" json:"backend_id,omitempty"`
 
@@ -101236,6 +101350,9 @@ type MarketplaceResourcesFacetsListParams struct {
 	// Downscaled Downscaled
 	Downscaled *bool `form:"downscaled,omitempty" json:"downscaled,omitempty"`
 
+	// EffectiveEndDateBefore Resources whose resource_effective_end_date is on or before this date. A resource without an end date never matches.
+	EffectiveEndDateBefore *openapi_types.Date `form:"effective_end_date_before,omitempty" json:"effective_end_date_before,omitempty"`
+
 	// Facet Comma-separated facet names to compute; all by default.
 	Facet *string `form:"facet,omitempty" json:"facet,omitempty"`
 
@@ -101247,6 +101364,9 @@ type MarketplaceResourcesFacetsListParams struct {
 
 	// FlavorName Flavor name
 	FlavorName *string `form:"flavor_name,omitempty" json:"flavor_name,omitempty"`
+
+	// FromAward Resources an awarded proposal is given, once their order is approved: those waiting for approval and those refused are left out. Matches only what the caller sees as its provider.
+	FromAward *bool `form:"from_award,omitempty" json:"from_award,omitempty"`
 
 	// HasTerminateDate Has termination date
 	HasTerminateDate *bool `form:"has_terminate_date,omitempty" json:"has_terminate_date,omitempty"`
@@ -101369,6 +101489,9 @@ type MarketplaceResourcesRetrieveParams struct {
 
 // MarketplaceResourcesHistoryListParams defines parameters for MarketplaceResourcesHistoryList.
 type MarketplaceResourcesHistoryListParams struct {
+	// AwardCallUuid Matches only what the caller sees as its provider.
+	AwardCallUuid *openapi_types.UUID `form:"award_call_uuid,omitempty" json:"award_call_uuid,omitempty"`
+
 	// BackendId Backend ID
 	BackendId *string `form:"backend_id,omitempty" json:"backend_id,omitempty"`
 
@@ -101396,8 +101519,14 @@ type MarketplaceResourcesHistoryListParams struct {
 	// Downscaled Downscaled
 	Downscaled *bool `form:"downscaled,omitempty" json:"downscaled,omitempty"`
 
+	// EffectiveEndDateBefore Resources whose resource_effective_end_date is on or before this date. A resource without an end date never matches.
+	EffectiveEndDateBefore *openapi_types.Date `form:"effective_end_date_before,omitempty" json:"effective_end_date_before,omitempty"`
+
 	// FlavorName Flavor name
 	FlavorName *string `form:"flavor_name,omitempty" json:"flavor_name,omitempty"`
+
+	// FromAward Resources an awarded proposal is given, once their order is approved: those waiting for approval and those refused are left out. Matches only what the caller sees as its provider.
+	FromAward *bool `form:"from_award,omitempty" json:"from_award,omitempty"`
 
 	// HasTerminateDate Has termination date
 	HasTerminateDate *bool `form:"has_terminate_date,omitempty" json:"has_terminate_date,omitempty"`
@@ -101622,6 +101751,9 @@ type MarketplaceResourcesTeamListParams struct {
 
 // MarketplaceResourcesTeamMembersListParams defines parameters for MarketplaceResourcesTeamMembersList.
 type MarketplaceResourcesTeamMembersListParams struct {
+	// AwardCallUuid Matches only what the caller sees as its provider.
+	AwardCallUuid *openapi_types.UUID `form:"award_call_uuid,omitempty" json:"award_call_uuid,omitempty"`
+
 	// BackendId Backend ID
 	BackendId *string `form:"backend_id,omitempty" json:"backend_id,omitempty"`
 
@@ -101644,11 +101776,17 @@ type MarketplaceResourcesTeamMembersListParams struct {
 	CustomerUuid *openapi_types.UUID `form:"customer_uuid,omitempty" json:"customer_uuid,omitempty"`
 
 	// Downscaled Downscaled
-	Downscaled *bool                          `form:"downscaled,omitempty" json:"downscaled,omitempty"`
-	Field      *[]ResourceTeamMemberFieldEnum `form:"field,omitempty" json:"field,omitempty"`
+	Downscaled *bool `form:"downscaled,omitempty" json:"downscaled,omitempty"`
+
+	// EffectiveEndDateBefore Resources whose resource_effective_end_date is on or before this date. A resource without an end date never matches.
+	EffectiveEndDateBefore *openapi_types.Date            `form:"effective_end_date_before,omitempty" json:"effective_end_date_before,omitempty"`
+	Field                  *[]ResourceTeamMemberFieldEnum `form:"field,omitempty" json:"field,omitempty"`
 
 	// FlavorName Flavor name
 	FlavorName *string `form:"flavor_name,omitempty" json:"flavor_name,omitempty"`
+
+	// FromAward Resources an awarded proposal is given, once their order is approved: those waiting for approval and those refused are left out. Matches only what the caller sees as its provider.
+	FromAward *bool `form:"from_award,omitempty" json:"from_award,omitempty"`
 
 	// HasTerminateDate Has termination date
 	HasTerminateDate *bool `form:"has_terminate_date,omitempty" json:"has_terminate_date,omitempty"`
@@ -144716,6 +144854,68 @@ func (t ResourceApiKeyStatus_PendingAction) MarshalJSON() ([]byte, error) {
 }
 
 func (t *ResourceApiKeyStatus_PendingAction) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsWorkflowPhaseEnum returns the union data inside the ResourceAward_OpenRunPhase as a WorkflowPhaseEnum
+func (t ResourceAward_OpenRunPhase) AsWorkflowPhaseEnum() (WorkflowPhaseEnum, error) {
+	var body WorkflowPhaseEnum
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromWorkflowPhaseEnum overwrites any union data inside the ResourceAward_OpenRunPhase as the provided WorkflowPhaseEnum
+func (t *ResourceAward_OpenRunPhase) FromWorkflowPhaseEnum(v WorkflowPhaseEnum) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeWorkflowPhaseEnum performs a merge with any union data inside the ResourceAward_OpenRunPhase, using the provided WorkflowPhaseEnum
+func (t *ResourceAward_OpenRunPhase) MergeWorkflowPhaseEnum(v WorkflowPhaseEnum) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsNullEnum returns the union data inside the ResourceAward_OpenRunPhase as a NullEnum
+func (t ResourceAward_OpenRunPhase) AsNullEnum() (NullEnum, error) {
+	var body NullEnum
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromNullEnum overwrites any union data inside the ResourceAward_OpenRunPhase as the provided NullEnum
+func (t *ResourceAward_OpenRunPhase) FromNullEnum(v NullEnum) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeNullEnum performs a merge with any union data inside the ResourceAward_OpenRunPhase, using the provided NullEnum
+func (t *ResourceAward_OpenRunPhase) MergeNullEnum(v NullEnum) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t ResourceAward_OpenRunPhase) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *ResourceAward_OpenRunPhase) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
@@ -267353,6 +267553,18 @@ func NewBookingResourcesListRequest(server string, params *BookingResourcesListP
 		// per the OpenAPI spec (e.g. "color=blue,black,brown").
 		var rawQueryFragments []string
 
+		if params.AwardCallUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "award_call_uuid", *params.AwardCallUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.BackendId != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "backend_id", *params.BackendId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
@@ -267461,6 +267673,18 @@ func NewBookingResourcesListRequest(server string, params *BookingResourcesListP
 
 		}
 
+		if params.EffectiveEndDateBefore != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "effective_end_date_before", *params.EffectiveEndDateBefore, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.Field != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "field", *params.Field, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
@@ -267476,6 +267700,18 @@ func NewBookingResourcesListRequest(server string, params *BookingResourcesListP
 		if params.FlavorName != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "flavor_name", *params.FlavorName, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.FromAward != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "from_award", *params.FromAward, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -267995,6 +268231,18 @@ func NewBookingResourcesCountRequest(server string, params *BookingResourcesCoun
 		// per the OpenAPI spec (e.g. "color=blue,black,brown").
 		var rawQueryFragments []string
 
+		if params.AwardCallUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "award_call_uuid", *params.AwardCallUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.BackendId != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "backend_id", *params.BackendId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
@@ -268103,9 +268351,33 @@ func NewBookingResourcesCountRequest(server string, params *BookingResourcesCoun
 
 		}
 
+		if params.EffectiveEndDateBefore != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "effective_end_date_before", *params.EffectiveEndDateBefore, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.FlavorName != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "flavor_name", *params.FlavorName, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.FromAward != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "from_award", *params.FromAward, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -361163,6 +361435,18 @@ func NewMarketplaceProviderResourcesListRequest(server string, params *Marketpla
 		// per the OpenAPI spec (e.g. "color=blue,black,brown").
 		var rawQueryFragments []string
 
+		if params.AwardCallUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "award_call_uuid", *params.AwardCallUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.BackendId != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "backend_id", *params.BackendId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
@@ -361259,6 +361543,18 @@ func NewMarketplaceProviderResourcesListRequest(server string, params *Marketpla
 
 		}
 
+		if params.EffectiveEndDateBefore != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "effective_end_date_before", *params.EffectiveEndDateBefore, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.Field != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "field", *params.Field, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
@@ -361274,6 +361570,18 @@ func NewMarketplaceProviderResourcesListRequest(server string, params *Marketpla
 		if params.FlavorName != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "flavor_name", *params.FlavorName, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.FromAward != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "from_award", *params.FromAward, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -361805,6 +362113,18 @@ func NewMarketplaceProviderResourcesCountRequest(server string, params *Marketpl
 		// per the OpenAPI spec (e.g. "color=blue,black,brown").
 		var rawQueryFragments []string
 
+		if params.AwardCallUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "award_call_uuid", *params.AwardCallUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.BackendId != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "backend_id", *params.BackendId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
@@ -361901,9 +362221,33 @@ func NewMarketplaceProviderResourcesCountRequest(server string, params *Marketpl
 
 		}
 
+		if params.EffectiveEndDateBefore != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "effective_end_date_before", *params.EffectiveEndDateBefore, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.FlavorName != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "flavor_name", *params.FlavorName, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.FromAward != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "from_award", *params.FromAward, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -362435,6 +362779,18 @@ func NewMarketplaceProviderResourcesFacetsListRequest(server string, params *Mar
 		// per the OpenAPI spec (e.g. "color=blue,black,brown").
 		var rawQueryFragments []string
 
+		if params.AwardCallUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "award_call_uuid", *params.AwardCallUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.BackendId != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "backend_id", *params.BackendId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
@@ -362531,6 +362887,18 @@ func NewMarketplaceProviderResourcesFacetsListRequest(server string, params *Mar
 
 		}
 
+		if params.EffectiveEndDateBefore != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "effective_end_date_before", *params.EffectiveEndDateBefore, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.Facet != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "facet", *params.Facet, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
@@ -362570,6 +362938,18 @@ func NewMarketplaceProviderResourcesFacetsListRequest(server string, params *Mar
 		if params.FlavorName != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "flavor_name", *params.FlavorName, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.FromAward != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "from_award", *params.FromAward, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -363482,6 +363862,18 @@ func NewMarketplaceProviderResourcesHistoryListRequest(server string, uuid opena
 		// per the OpenAPI spec (e.g. "color=blue,black,brown").
 		var rawQueryFragments []string
 
+		if params.AwardCallUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "award_call_uuid", *params.AwardCallUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.BackendId != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "backend_id", *params.BackendId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
@@ -363590,9 +363982,33 @@ func NewMarketplaceProviderResourcesHistoryListRequest(server string, uuid opena
 
 		}
 
+		if params.EffectiveEndDateBefore != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "effective_end_date_before", *params.EffectiveEndDateBefore, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.FlavorName != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "flavor_name", *params.FlavorName, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.FromAward != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "from_award", *params.FromAward, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -373348,6 +373764,18 @@ func NewMarketplaceResourcesListRequest(server string, params *MarketplaceResour
 		// per the OpenAPI spec (e.g. "color=blue,black,brown").
 		var rawQueryFragments []string
 
+		if params.AwardCallUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "award_call_uuid", *params.AwardCallUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.BackendId != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "backend_id", *params.BackendId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
@@ -373444,6 +373872,18 @@ func NewMarketplaceResourcesListRequest(server string, params *MarketplaceResour
 
 		}
 
+		if params.EffectiveEndDateBefore != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "effective_end_date_before", *params.EffectiveEndDateBefore, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.Field != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "field", *params.Field, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
@@ -373459,6 +373899,18 @@ func NewMarketplaceResourcesListRequest(server string, params *MarketplaceResour
 		if params.FlavorName != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "flavor_name", *params.FlavorName, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.FromAward != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "from_award", *params.FromAward, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -373990,6 +374442,18 @@ func NewMarketplaceResourcesCountRequest(server string, params *MarketplaceResou
 		// per the OpenAPI spec (e.g. "color=blue,black,brown").
 		var rawQueryFragments []string
 
+		if params.AwardCallUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "award_call_uuid", *params.AwardCallUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.BackendId != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "backend_id", *params.BackendId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
@@ -374086,9 +374550,33 @@ func NewMarketplaceResourcesCountRequest(server string, params *MarketplaceResou
 
 		}
 
+		if params.EffectiveEndDateBefore != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "effective_end_date_before", *params.EffectiveEndDateBefore, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.FlavorName != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "flavor_name", *params.FlavorName, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.FromAward != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "from_award", *params.FromAward, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -374620,6 +375108,18 @@ func NewMarketplaceResourcesFacetsListRequest(server string, params *Marketplace
 		// per the OpenAPI spec (e.g. "color=blue,black,brown").
 		var rawQueryFragments []string
 
+		if params.AwardCallUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "award_call_uuid", *params.AwardCallUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.BackendId != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "backend_id", *params.BackendId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
@@ -374716,6 +375216,18 @@ func NewMarketplaceResourcesFacetsListRequest(server string, params *Marketplace
 
 		}
 
+		if params.EffectiveEndDateBefore != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "effective_end_date_before", *params.EffectiveEndDateBefore, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.Facet != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "facet", *params.Facet, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
@@ -374755,6 +375267,18 @@ func NewMarketplaceResourcesFacetsListRequest(server string, params *Marketplace
 		if params.FlavorName != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "flavor_name", *params.FlavorName, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.FromAward != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "from_award", *params.FromAward, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -375733,6 +376257,18 @@ func NewMarketplaceResourcesHistoryListRequest(server string, uuid openapi_types
 		// per the OpenAPI spec (e.g. "color=blue,black,brown").
 		var rawQueryFragments []string
 
+		if params.AwardCallUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "award_call_uuid", *params.AwardCallUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.BackendId != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "backend_id", *params.BackendId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
@@ -375841,9 +376377,33 @@ func NewMarketplaceResourcesHistoryListRequest(server string, uuid openapi_types
 
 		}
 
+		if params.EffectiveEndDateBefore != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "effective_end_date_before", *params.EffectiveEndDateBefore, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.FlavorName != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "flavor_name", *params.FlavorName, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.FromAward != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "from_award", *params.FromAward, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -377857,6 +378417,18 @@ func NewMarketplaceResourcesTeamMembersListRequest(server string, uuid openapi_t
 		// per the OpenAPI spec (e.g. "color=blue,black,brown").
 		var rawQueryFragments []string
 
+		if params.AwardCallUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "award_call_uuid", *params.AwardCallUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.BackendId != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "backend_id", *params.BackendId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
@@ -377953,6 +378525,18 @@ func NewMarketplaceResourcesTeamMembersListRequest(server string, uuid openapi_t
 
 		}
 
+		if params.EffectiveEndDateBefore != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "effective_end_date_before", *params.EffectiveEndDateBefore, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.Field != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "field", *params.Field, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
@@ -377968,6 +378552,18 @@ func NewMarketplaceResourcesTeamMembersListRequest(server string, uuid openapi_t
 		if params.FlavorName != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "flavor_name", *params.FlavorName, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.FromAward != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "from_award", *params.FromAward, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
