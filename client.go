@@ -71764,6 +71764,9 @@ type ProposalWorkflowStepInstance struct {
 	// IsAllocationDecision Whether this step settles the proposal's award.
 	IsAllocationDecision *bool `json:"is_allocation_decision,omitempty"`
 
+	// IsCompleter Whether the caller holds the role that completes the step, while it is active. False for staff and those overseeing the call who do not hold it, though they may complete the step too.
+	IsCompleter *bool `json:"is_completer,omitempty"`
+
 	// IsOverdue A step past its due date that still waits for its work: a final report still to be submitted, or a step set to hold the proposal when overdue. Other steps lapse at their deadline instead.
 	IsOverdue  *bool             `json:"is_overdue,omitempty"`
 	IsRequired *bool             `json:"is_required,omitempty"`
@@ -93172,7 +93175,7 @@ type KeycloakGroupsListParams struct {
 
 	// PageSize Number of results to return per page.
 	PageSize  *PageSize           `form:"page_size,omitempty" json:"page_size,omitempty"`
-	Role      *string             `form:"role,omitempty" json:"role,omitempty"`
+	Role      *int                `form:"role,omitempty" json:"role,omitempty"`
 	ScopeType *string             `form:"scope_type,omitempty" json:"scope_type,omitempty"`
 	ScopeUuid *openapi_types.UUID `form:"scope_uuid,omitempty" json:"scope_uuid,omitempty"`
 }
@@ -93184,7 +93187,7 @@ type KeycloakGroupsCountParams struct {
 
 	// PageSize Number of results to return per page.
 	PageSize  *PageSize           `form:"page_size,omitempty" json:"page_size,omitempty"`
-	Role      *string             `form:"role,omitempty" json:"role,omitempty"`
+	Role      *int                `form:"role,omitempty" json:"role,omitempty"`
 	ScopeType *string             `form:"scope_type,omitempty" json:"scope_type,omitempty"`
 	ScopeUuid *openapi_types.UUID `form:"scope_uuid,omitempty" json:"scope_uuid,omitempty"`
 }
@@ -108509,6 +108512,7 @@ type OpenstackFlavorsRetrieveParams struct {
 
 // OpenstackFloatingIpsListParams defines parameters for OpenstackFloatingIpsList.
 type OpenstackFloatingIpsListParams struct {
+	// Address Address
 	Address *string `form:"address,omitempty" json:"address,omitempty"`
 
 	// BackendId Backend ID
@@ -108586,6 +108590,7 @@ type OpenstackFloatingIpsListParams struct {
 
 // OpenstackFloatingIpsCountParams defines parameters for OpenstackFloatingIpsCount.
 type OpenstackFloatingIpsCountParams struct {
+	// Address Address
 	Address *string `form:"address,omitempty" json:"address,omitempty"`
 
 	// BackendId Backend ID
@@ -313491,7 +313496,7 @@ func NewKeycloakGroupsListRequest(server string, params *KeycloakGroupsListParam
 
 		if params.Role != nil {
 
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "role", *params.Role, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "role", *params.Role, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -313593,7 +313598,7 @@ func NewKeycloakGroupsCountRequest(server string, params *KeycloakGroupsCountPar
 
 		if params.Role != nil {
 
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "role", *params.Role, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "role", *params.Role, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
