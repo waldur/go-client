@@ -57169,9 +57169,12 @@ type NestedRequestedOffering struct {
 	RequestChecklistName *string             `json:"request_checklist_name,omitempty"`
 
 	// RequirePurchaseOrder Whether a purchase order must accompany a resource request for this offering before the proposal can be submitted. Defaults to the offering's require_purchase_order_upload, and stays under the call manager's control afterwards.
-	RequirePurchaseOrder *bool                    `json:"require_purchase_order,omitempty"`
-	State                *RequestedOfferingStates `json:"state,omitempty"`
-	Uuid                 *openapi_types.UUID      `json:"uuid,omitempty"`
+	RequirePurchaseOrder *bool `json:"require_purchase_order,omitempty"`
+
+	// SingleRequestPerProposal Whether a proposal may hold at most one request for this offering, and its award at most one item on it. Cannot be switched on while a draft proposal holds several requests for the offering.
+	SingleRequestPerProposal *bool                    `json:"single_request_per_proposal,omitempty"`
+	State                    *RequestedOfferingStates `json:"state,omitempty"`
+	Uuid                     *openapi_types.UUID      `json:"uuid,omitempty"`
 }
 
 // NestedResourceProjectPermission defines model for NestedResourceProjectPermission.
@@ -68059,6 +68062,9 @@ type PatchedRequestedOfferingRequest struct {
 
 	// Rounds The rounds whose proposals may request the offering, by UUID. Empty: every round of the call, as for an offering added before rounds could be chosen.
 	Rounds *[]openapi_types.UUID `json:"rounds,omitempty"`
+
+	// SingleRequestPerProposal Whether a proposal may hold at most one request for this offering, and its award at most one item on it. Cannot be switched on while a draft proposal holds several requests for the offering.
+	SingleRequestPerProposal *bool `json:"single_request_per_proposal,omitempty"`
 }
 
 // PatchedRequestedResourceRequest defines model for PatchedRequestedResourceRequest.
@@ -73172,8 +73178,11 @@ type ProviderRequestedOffering struct {
 	RequirePurchaseOrder *bool `json:"require_purchase_order,omitempty"`
 
 	// Rounds The rounds whose proposals may request the offering. Empty: every round of the call.
-	Rounds *[]NestedRound           `json:"rounds,omitempty"`
-	State  *RequestedOfferingStates `json:"state,omitempty"`
+	Rounds *[]NestedRound `json:"rounds,omitempty"`
+
+	// SingleRequestPerProposal Whether a proposal may hold at most one request for this offering, and its award at most one item on it. Cannot be switched on while a draft proposal holds several requests for the offering.
+	SingleRequestPerProposal *bool                    `json:"single_request_per_proposal,omitempty"`
+	State                    *RequestedOfferingStates `json:"state,omitempty"`
 
 	// TeamStepsCount Enabled steps of the call's workflow the offering's team completes or contributes to.
 	TeamStepsCount *int                `json:"team_steps_count,omitempty"`
@@ -76744,10 +76753,13 @@ type RequestedOffering struct {
 	Rounds *[]openapi_types.UUID `json:"rounds,omitempty"`
 
 	// RulesLocked Whether a submitted proposal requests the offering: its component rules can no longer change.
-	RulesLocked *bool                    `json:"rules_locked,omitempty"`
-	State       *RequestedOfferingStates `json:"state,omitempty"`
-	Url         *string                  `json:"url,omitempty"`
-	Uuid        *openapi_types.UUID      `json:"uuid,omitempty"`
+	RulesLocked *bool `json:"rules_locked,omitempty"`
+
+	// SingleRequestPerProposal Whether a proposal may hold at most one request for this offering, and its award at most one item on it. Cannot be switched on while a draft proposal holds several requests for the offering.
+	SingleRequestPerProposal *bool                    `json:"single_request_per_proposal,omitempty"`
+	State                    *RequestedOfferingStates `json:"state,omitempty"`
+	Url                      *string                  `json:"url,omitempty"`
+	Uuid                     *openapi_types.UUID      `json:"uuid,omitempty"`
 }
 
 // RequestedOfferingContactEmailRequest defines model for RequestedOfferingContactEmailRequest.
@@ -76780,12 +76792,21 @@ type RequestedOfferingRequest struct {
 
 	// Rounds The rounds whose proposals may request the offering, by UUID. Empty: every round of the call, as for an offering added before rounds could be chosen.
 	Rounds *[]openapi_types.UUID `json:"rounds,omitempty"`
+
+	// SingleRequestPerProposal Whether a proposal may hold at most one request for this offering, and its award at most one item on it. Cannot be switched on while a draft proposal holds several requests for the offering.
+	SingleRequestPerProposal *bool `json:"single_request_per_proposal,omitempty"`
 }
 
 // RequestedOfferingRoundsRequest defines model for RequestedOfferingRoundsRequest.
 type RequestedOfferingRoundsRequest struct {
 	// Rounds The rounds whose proposals may request the offering, by UUID. Empty: every round of the call, as for an offering added before rounds could be chosen.
 	Rounds []openapi_types.UUID `json:"rounds"`
+}
+
+// RequestedOfferingSingleRequestRequest defines model for RequestedOfferingSingleRequestRequest.
+type RequestedOfferingSingleRequestRequest struct {
+	// SingleRequestPerProposal Whether a proposal may hold at most one request for this offering, and its award at most one item on it. Cannot be switched on while a draft proposal holds several requests for the offering.
+	SingleRequestPerProposal bool `json:"single_request_per_proposal"`
 }
 
 // RequestedOfferingStates defines model for RequestedOfferingStates.
@@ -123744,6 +123765,9 @@ type ProposalProtectedCallsOfferingRequestChecklistJSONRequestBody = RequestChec
 
 // ProposalProtectedCallsOfferingRoundsJSONRequestBody defines body for ProposalProtectedCallsOfferingRounds for application/json ContentType.
 type ProposalProtectedCallsOfferingRoundsJSONRequestBody = RequestedOfferingRoundsRequest
+
+// ProposalProtectedCallsOfferingSingleRequestPerProposalJSONRequestBody defines body for ProposalProtectedCallsOfferingSingleRequestPerProposal for application/json ContentType.
+type ProposalProtectedCallsOfferingSingleRequestPerProposalJSONRequestBody = RequestedOfferingSingleRequestRequest
 
 // ProposalProtectedCallsPanelsSetJSONRequestBody defines body for ProposalProtectedCallsPanelsSet for application/json ContentType.
 type ProposalProtectedCallsPanelsSetJSONRequestBody = CallPanelRequest
@@ -170989,6 +171013,18 @@ type ClientInterface interface {
 	//
 	// Choose the rounds whose proposals may request a call offering, in any state of the offering; an empty list opens it to every round. Drafts already requesting it in another round are refused on submission.
 	ProposalProtectedCallsOfferingRounds(ctx context.Context, uuid string, objUuid string, body ProposalProtectedCallsOfferingRoundsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ProposalProtectedCallsOfferingSingleRequestPerProposalWithBody performs a POST /api/proposal-protected-calls/{uuid}/offerings/{obj_uuid}/single_request_per_proposal/ (the `ProposalProtectedCallsOfferingSingleRequestPerProposal` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Choose whether a proposal may hold at most one request for a call offering, in any state of the offering. Switching it on is refused while a draft proposal holds several; proposals already submitted keep theirs.
+	ProposalProtectedCallsOfferingSingleRequestPerProposalWithBody(ctx context.Context, uuid string, objUuid string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ProposalProtectedCallsOfferingSingleRequestPerProposal performs a POST /api/proposal-protected-calls/{uuid}/offerings/{obj_uuid}/single_request_per_proposal/ (the `ProposalProtectedCallsOfferingSingleRequestPerProposal` operationId) request.
+	// Takes a body of the `application/json` content type.
+	//
+	// Choose whether a proposal may hold at most one request for a call offering, in any state of the offering. Switching it on is refused while a draft proposal holds several; proposals already submitted keep theirs.
+	ProposalProtectedCallsOfferingSingleRequestPerProposal(ctx context.Context, uuid string, objUuid string, body ProposalProtectedCallsOfferingSingleRequestPerProposalJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ProposalProtectedCallsPanelsList performs a GET /api/proposal-protected-calls/{uuid}/panels/ (the `ProposalProtectedCallsPanelsList` operationId) request.
 	//
@@ -237652,6 +237688,38 @@ func (c *Client) ProposalProtectedCallsOfferingRoundsWithBody(ctx context.Contex
 // Choose the rounds whose proposals may request a call offering, in any state of the offering; an empty list opens it to every round. Drafts already requesting it in another round are refused on submission.
 func (c *Client) ProposalProtectedCallsOfferingRounds(ctx context.Context, uuid string, objUuid string, body ProposalProtectedCallsOfferingRoundsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewProposalProtectedCallsOfferingRoundsRequest(c.Server, uuid, objUuid, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ProposalProtectedCallsOfferingSingleRequestPerProposalWithBody performs a POST /api/proposal-protected-calls/{uuid}/offerings/{obj_uuid}/single_request_per_proposal/ (the `ProposalProtectedCallsOfferingSingleRequestPerProposal` operationId) request,
+// with any type of body and a specified content type.
+//
+// Choose whether a proposal may hold at most one request for a call offering, in any state of the offering. Switching it on is refused while a draft proposal holds several; proposals already submitted keep theirs.
+func (c *Client) ProposalProtectedCallsOfferingSingleRequestPerProposalWithBody(ctx context.Context, uuid string, objUuid string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewProposalProtectedCallsOfferingSingleRequestPerProposalRequestWithBody(c.Server, uuid, objUuid, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ProposalProtectedCallsOfferingSingleRequestPerProposal performs a POST /api/proposal-protected-calls/{uuid}/offerings/{obj_uuid}/single_request_per_proposal/ (the `ProposalProtectedCallsOfferingSingleRequestPerProposal` operationId) request.
+// Takes a body of the `application/json` content type.
+//
+// Choose whether a proposal may hold at most one request for a call offering, in any state of the offering. Switching it on is refused while a draft proposal holds several; proposals already submitted keep theirs.
+func (c *Client) ProposalProtectedCallsOfferingSingleRequestPerProposal(ctx context.Context, uuid string, objUuid string, body ProposalProtectedCallsOfferingSingleRequestPerProposalJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewProposalProtectedCallsOfferingSingleRequestPerProposalRequest(c.Server, uuid, objUuid, body)
 	if err != nil {
 		return nil, err
 	}
@@ -478694,6 +478762,60 @@ func NewProposalProtectedCallsOfferingRoundsRequestWithBody(server string, uuid 
 	return req, nil
 }
 
+// NewProposalProtectedCallsOfferingSingleRequestPerProposalRequest calls the generic ProposalProtectedCallsOfferingSingleRequestPerProposal builder with application/json body
+func NewProposalProtectedCallsOfferingSingleRequestPerProposalRequest(server string, uuid string, objUuid string, body ProposalProtectedCallsOfferingSingleRequestPerProposalJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewProposalProtectedCallsOfferingSingleRequestPerProposalRequestWithBody(server, uuid, objUuid, "application/json", bodyReader)
+}
+
+// NewProposalProtectedCallsOfferingSingleRequestPerProposalRequestWithBody constructs an http.Request for the ProposalProtectedCallsOfferingSingleRequestPerProposal method, with any body, and a specified content type
+func NewProposalProtectedCallsOfferingSingleRequestPerProposalRequestWithBody(server string, uuid string, objUuid string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "obj_uuid", objUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/proposal-protected-calls/%s/offerings/%s/single_request_per_proposal/", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewProposalProtectedCallsPanelsListRequest constructs an http.Request for the ProposalProtectedCallsPanelsList method
 func NewProposalProtectedCallsPanelsListRequest(server string, uuid openapi_types.UUID, params *ProposalProtectedCallsPanelsListParams) (*http.Request, error) {
 	var err error
@@ -561857,6 +561979,20 @@ type ClientWithResponsesInterface interface {
 	//
 	// Choose the rounds whose proposals may request a call offering, in any state of the offering; an empty list opens it to every round. Drafts already requesting it in another round are refused on submission.
 	ProposalProtectedCallsOfferingRoundsWithResponse(ctx context.Context, uuid string, objUuid string, body ProposalProtectedCallsOfferingRoundsJSONRequestBody, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsOfferingRoundsResponse, error)
+
+	// ProposalProtectedCallsOfferingSingleRequestPerProposalWithBodyWithResponse performs a POST /api/proposal-protected-calls/{uuid}/offerings/{obj_uuid}/single_request_per_proposal/ (the `ProposalProtectedCallsOfferingSingleRequestPerProposal` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Choose whether a proposal may hold at most one request for a call offering, in any state of the offering. Switching it on is refused while a draft proposal holds several; proposals already submitted keep theirs.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	ProposalProtectedCallsOfferingSingleRequestPerProposalWithBodyWithResponse(ctx context.Context, uuid string, objUuid string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsOfferingSingleRequestPerProposalResponse, error)
+
+	// ProposalProtectedCallsOfferingSingleRequestPerProposalWithResponse performs a POST /api/proposal-protected-calls/{uuid}/offerings/{obj_uuid}/single_request_per_proposal/ (the `ProposalProtectedCallsOfferingSingleRequestPerProposal` operationId) request.
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Choose whether a proposal may hold at most one request for a call offering, in any state of the offering. Switching it on is refused while a draft proposal holds several; proposals already submitted keep theirs.
+	ProposalProtectedCallsOfferingSingleRequestPerProposalWithResponse(ctx context.Context, uuid string, objUuid string, body ProposalProtectedCallsOfferingSingleRequestPerProposalJSONRequestBody, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsOfferingSingleRequestPerProposalResponse, error)
 
 	// ProposalProtectedCallsPanelsListWithResponse performs a GET /api/proposal-protected-calls/{uuid}/panels/ (the `ProposalProtectedCallsPanelsList` operationId) request.
 	//
@@ -681496,6 +681632,47 @@ func (r ProposalProtectedCallsOfferingRoundsResponse) ContentType() string {
 	return ""
 }
 
+type ProposalProtectedCallsOfferingSingleRequestPerProposalResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *RequestedOffering
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ProposalProtectedCallsOfferingSingleRequestPerProposalResponse) GetJSON200() *RequestedOffering {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r ProposalProtectedCallsOfferingSingleRequestPerProposalResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ProposalProtectedCallsOfferingSingleRequestPerProposalResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ProposalProtectedCallsOfferingSingleRequestPerProposalResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ProposalProtectedCallsOfferingSingleRequestPerProposalResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 // ProposalProtectedCallsPanelsListResponse200Headers the declared response headers of an HTTP 200 response for ProposalProtectedCallsPanelsList
 type ProposalProtectedCallsPanelsListResponse200Headers struct {
 	XResultCount *int
@@ -762732,6 +762909,32 @@ func (c *ClientWithResponses) ProposalProtectedCallsOfferingRoundsWithResponse(c
 		return nil, err
 	}
 	return ParseProposalProtectedCallsOfferingRoundsResponse(rsp)
+}
+
+// ProposalProtectedCallsOfferingSingleRequestPerProposalWithBodyWithResponse performs a POST /api/proposal-protected-calls/{uuid}/offerings/{obj_uuid}/single_request_per_proposal/ (the `ProposalProtectedCallsOfferingSingleRequestPerProposal` operationId) request,
+// with any type of body and a specified content type.
+//
+// Choose whether a proposal may hold at most one request for a call offering, in any state of the offering. Switching it on is refused while a draft proposal holds several; proposals already submitted keep theirs.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) ProposalProtectedCallsOfferingSingleRequestPerProposalWithBodyWithResponse(ctx context.Context, uuid string, objUuid string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsOfferingSingleRequestPerProposalResponse, error) {
+	rsp, err := c.ProposalProtectedCallsOfferingSingleRequestPerProposalWithBody(ctx, uuid, objUuid, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseProposalProtectedCallsOfferingSingleRequestPerProposalResponse(rsp)
+}
+
+// ProposalProtectedCallsOfferingSingleRequestPerProposalWithResponse performs a POST /api/proposal-protected-calls/{uuid}/offerings/{obj_uuid}/single_request_per_proposal/ (the `ProposalProtectedCallsOfferingSingleRequestPerProposal` operationId) request.
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Choose whether a proposal may hold at most one request for a call offering, in any state of the offering. Switching it on is refused while a draft proposal holds several; proposals already submitted keep theirs.
+func (c *ClientWithResponses) ProposalProtectedCallsOfferingSingleRequestPerProposalWithResponse(ctx context.Context, uuid string, objUuid string, body ProposalProtectedCallsOfferingSingleRequestPerProposalJSONRequestBody, reqEditors ...RequestEditorFn) (*ProposalProtectedCallsOfferingSingleRequestPerProposalResponse, error) {
+	rsp, err := c.ProposalProtectedCallsOfferingSingleRequestPerProposal(ctx, uuid, objUuid, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseProposalProtectedCallsOfferingSingleRequestPerProposalResponse(rsp)
 }
 
 // ProposalProtectedCallsPanelsListWithResponse performs a GET /api/proposal-protected-calls/{uuid}/panels/ (the `ProposalProtectedCallsPanelsList` operationId) request.
@@ -847423,6 +847626,32 @@ func ParseProposalProtectedCallsOfferingRoundsResponse(rsp *http.Response) (*Pro
 	}
 
 	response := &ProposalProtectedCallsOfferingRoundsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest RequestedOffering
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseProposalProtectedCallsOfferingSingleRequestPerProposalResponse parses an HTTP response from a ProposalProtectedCallsOfferingSingleRequestPerProposalWithResponse call
+func ParseProposalProtectedCallsOfferingSingleRequestPerProposalResponse(rsp *http.Response) (*ProposalProtectedCallsOfferingSingleRequestPerProposalResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ProposalProtectedCallsOfferingSingleRequestPerProposalResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
 	}
