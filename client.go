@@ -35252,16 +35252,19 @@ type AllocationPlanBudget struct {
 
 // AllocationPlanRow defines model for AllocationPlanRow.
 type AllocationPlanRow struct {
-	Award          []AllocationPlanAward `json:"award"`
-	Order          int                   `json:"order"`
-	PlannedOutcome PlannedOutcomeEnum    `json:"planned_outcome"`
-	ProposalName   string                `json:"proposal_name"`
-	ProposalSlug   string                `json:"proposal_slug"`
-	ProposalUuid   openapi_types.UUID    `json:"proposal_uuid"`
-	Reason         string                `json:"reason"`
-	Score          *float64              `json:"score"`
-	SubmittedAt    *time.Time            `json:"submitted_at"`
-	Threshold      *float64              `json:"threshold"`
+	Award []AllocationPlanAward `json:"award"`
+
+	// EvaluationTrackName The proposal's evaluation track; the proposals of one with a priority come first. Null without one, or when the caller is not shown it.
+	EvaluationTrackName *string            `json:"evaluation_track_name"`
+	Order               int                `json:"order"`
+	PlannedOutcome      PlannedOutcomeEnum `json:"planned_outcome"`
+	ProposalName        string             `json:"proposal_name"`
+	ProposalSlug        string             `json:"proposal_slug"`
+	ProposalUuid        openapi_types.UUID `json:"proposal_uuid"`
+	Reason              string             `json:"reason"`
+	Score               *float64           `json:"score"`
+	SubmittedAt         *time.Time         `json:"submitted_at"`
+	Threshold           *float64           `json:"threshold"`
 }
 
 // AllocationRequest defines model for AllocationRequest.
@@ -49219,6 +49222,9 @@ type EvaluationTrack struct {
 	// Key Identifier of the track; derived from its name when left out.
 	Key  *string `json:"key,omitempty"`
 	Name string  `json:"name"`
+
+	// Priority The track's proposals come before those of a track with a higher number or none, in the round's ranking and in the allocation in submission order. Left out when the track has none.
+	Priority *int `json:"priority,omitempty"`
 }
 
 // EvaluationTrackRequest defines model for EvaluationTrackRequest.
@@ -49232,6 +49238,9 @@ type EvaluationTrackRequest struct {
 	// Key Identifier of the track; derived from its name when left out.
 	Key  *string `json:"key,omitempty"`
 	Name string  `json:"name"`
+
+	// Priority The track's proposals come before those of a track with a higher number or none, in the round's ranking and in the allocation in submission order. Left out when the track has none.
+	Priority *int `json:"priority,omitempty"`
 }
 
 // Event defines model for Event.
@@ -71169,8 +71178,14 @@ type ProposalRanking struct {
 	CallUuid      *openapi_types.UUID `json:"call_uuid,omitempty"`
 	Created       *time.Time          `json:"created,omitempty"`
 	CreatedByName *string             `json:"created_by_name,omitempty"`
-	FinalScore    *float64            `json:"final_score,omitempty"`
-	IsLocked      *bool               `json:"is_locked,omitempty"`
+
+	// EvaluationTrackName The proposal's evaluation track. Null without one, and for readers who are not shown it on the proposal.
+	EvaluationTrackName *string `json:"evaluation_track_name,omitempty"`
+
+	// EvaluationTrackPriority The priority of the proposal's evaluation track: the list has its proposals before those with a higher number or none, unless ordered otherwise. Null without one, as evaluation_track_name is.
+	EvaluationTrackPriority *int     `json:"evaluation_track_priority,omitempty"`
+	FinalScore              *float64 `json:"final_score,omitempty"`
+	IsLocked                *bool    `json:"is_locked,omitempty"`
 
 	// MeetingNote The round report the ranking belongs to; empty for the round's overall ranking.
 	MeetingNote       *openapi_types.UUID `json:"meeting_note,omitempty"`
