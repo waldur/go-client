@@ -8197,6 +8197,7 @@ const (
 	EventMetadataResponseEventGroupsProposalEvaluationTrackChanged                   EventMetadataResponseEventGroups = "proposal_evaluation_track_changed"
 	EventMetadataResponseEventGroupsProposalEvaluatorAssigned                        EventMetadataResponseEventGroups = "proposal_evaluator_assigned"
 	EventMetadataResponseEventGroupsProposalEvaluatorRevoked                         EventMetadataResponseEventGroups = "proposal_evaluator_revoked"
+	EventMetadataResponseEventGroupsProposalManagerChanged                           EventMetadataResponseEventGroups = "proposal_manager_changed"
 	EventMetadataResponseEventGroupsProposalNotificationSent                         EventMetadataResponseEventGroups = "proposal_notification_sent"
 	EventMetadataResponseEventGroupsProposalPanelChanged                             EventMetadataResponseEventGroups = "proposal_panel_changed"
 	EventMetadataResponseEventGroupsProposalRejectedAtRoundCompletion                EventMetadataResponseEventGroups = "proposal_rejected_at_round_completion"
@@ -9122,6 +9123,8 @@ func (e EventMetadataResponseEventGroups) Valid() bool {
 		return true
 	case EventMetadataResponseEventGroupsProposalEvaluatorRevoked:
 		return true
+	case EventMetadataResponseEventGroupsProposalManagerChanged:
+		return true
 	case EventMetadataResponseEventGroupsProposalNotificationSent:
 		return true
 	case EventMetadataResponseEventGroupsProposalPanelChanged:
@@ -9886,6 +9889,7 @@ const (
 	EventTypesEnumProposalEvaluationTrackChanged                   EventTypesEnum = "proposal_evaluation_track_changed"
 	EventTypesEnumProposalEvaluatorAssigned                        EventTypesEnum = "proposal_evaluator_assigned"
 	EventTypesEnumProposalEvaluatorRevoked                         EventTypesEnum = "proposal_evaluator_revoked"
+	EventTypesEnumProposalManagerChanged                           EventTypesEnum = "proposal_manager_changed"
 	EventTypesEnumProposalNotificationSent                         EventTypesEnum = "proposal_notification_sent"
 	EventTypesEnumProposalPanelChanged                             EventTypesEnum = "proposal_panel_changed"
 	EventTypesEnumProposalRejectedAtRoundCompletion                EventTypesEnum = "proposal_rejected_at_round_completion"
@@ -10810,6 +10814,8 @@ func (e EventTypesEnum) Valid() bool {
 	case EventTypesEnumProposalEvaluatorAssigned:
 		return true
 	case EventTypesEnumProposalEvaluatorRevoked:
+		return true
+	case EventTypesEnumProposalManagerChanged:
 		return true
 	case EventTypesEnumProposalNotificationSent:
 		return true
@@ -14037,6 +14043,7 @@ const (
 	MailTypeEnumProposalCancelled                     MailTypeEnum = "proposal_cancelled"
 	MailTypeEnumProposalDecisionForReviewer           MailTypeEnum = "proposal_decision_for_reviewer"
 	MailTypeEnumProposalDraftCarriedOver              MailTypeEnum = "proposal_draft_carried_over"
+	MailTypeEnumProposalManagerChanged                MailTypeEnum = "proposal_manager_changed"
 	MailTypeEnumProposalRoleAssigned                  MailTypeEnum = "proposal_role_assigned"
 	MailTypeEnumProposalRoleRevoked                   MailTypeEnum = "proposal_role_revoked"
 	MailTypeEnumProposalStateChanged                  MailTypeEnum = "proposal_state_changed"
@@ -14090,6 +14097,8 @@ func (e MailTypeEnum) Valid() bool {
 	case MailTypeEnumProposalDecisionForReviewer:
 		return true
 	case MailTypeEnumProposalDraftCarriedOver:
+		return true
+	case MailTypeEnumProposalManagerChanged:
 		return true
 	case MailTypeEnumProposalRoleAssigned:
 		return true
@@ -23515,6 +23524,7 @@ const (
 	ProposalFieldEnumCallAdoptionRequired              ProposalFieldEnum = "call_adoption_required"
 	ProposalFieldEnumCallManagingOrganisationUuid      ProposalFieldEnum = "call_managing_organisation_uuid"
 	ProposalFieldEnumCallName                          ProposalFieldEnum = "call_name"
+	ProposalFieldEnumCallSingleProposalManager         ProposalFieldEnum = "call_single_proposal_manager"
 	ProposalFieldEnumCallState                         ProposalFieldEnum = "call_state"
 	ProposalFieldEnumCallUuid                          ProposalFieldEnum = "call_uuid"
 	ProposalFieldEnumCanSubmit                         ProposalFieldEnum = "can_submit"
@@ -23633,6 +23643,8 @@ func (e ProposalFieldEnum) Valid() bool {
 	case ProposalFieldEnumCallManagingOrganisationUuid:
 		return true
 	case ProposalFieldEnumCallName:
+		return true
+	case ProposalFieldEnumCallSingleProposalManager:
 		return true
 	case ProposalFieldEnumCallState:
 		return true
@@ -24272,6 +24284,7 @@ const (
 	ProtectedCallFieldEnumReviewerIdentityVisibleToSubmitters ProtectedCallFieldEnum = "reviewer_identity_visible_to_submitters"
 	ProtectedCallFieldEnumReviewsVisibleToSubmitters          ProtectedCallFieldEnum = "reviews_visible_to_submitters"
 	ProtectedCallFieldEnumRounds                              ProtectedCallFieldEnum = "rounds"
+	ProtectedCallFieldEnumSingleProposalManager               ProtectedCallFieldEnum = "single_proposal_manager"
 	ProtectedCallFieldEnumSlug                                ProtectedCallFieldEnum = "slug"
 	ProtectedCallFieldEnumStartDate                           ProtectedCallFieldEnum = "start_date"
 	ProtectedCallFieldEnumState                               ProtectedCallFieldEnum = "state"
@@ -24432,6 +24445,8 @@ func (e ProtectedCallFieldEnum) Valid() bool {
 	case ProtectedCallFieldEnumReviewsVisibleToSubmitters:
 		return true
 	case ProtectedCallFieldEnumRounds:
+		return true
+	case ProtectedCallFieldEnumSingleProposalManager:
 		return true
 	case ProtectedCallFieldEnumSlug:
 		return true
@@ -25068,6 +25083,7 @@ const (
 	PublicCallFieldEnumReviewerIdentityVisibleToSubmitters PublicCallFieldEnum = "reviewer_identity_visible_to_submitters"
 	PublicCallFieldEnumReviewsVisibleToSubmitters          PublicCallFieldEnum = "reviews_visible_to_submitters"
 	PublicCallFieldEnumRounds                              PublicCallFieldEnum = "rounds"
+	PublicCallFieldEnumSingleProposalManager               PublicCallFieldEnum = "single_proposal_manager"
 	PublicCallFieldEnumSlug                                PublicCallFieldEnum = "slug"
 	PublicCallFieldEnumStartDate                           PublicCallFieldEnum = "start_date"
 	PublicCallFieldEnumState                               PublicCallFieldEnum = "state"
@@ -25131,6 +25147,8 @@ func (e PublicCallFieldEnum) Valid() bool {
 	case PublicCallFieldEnumReviewsVisibleToSubmitters:
 		return true
 	case PublicCallFieldEnumRounds:
+		return true
+	case PublicCallFieldEnumSingleProposalManager:
 		return true
 	case PublicCallFieldEnumSlug:
 		return true
@@ -67372,6 +67390,9 @@ type PatchedProtectedCallRequest struct {
 	// ReviewsVisibleToSubmitters Whether proposal applicants can see review comments and scores. Applicants still see what an applicant step lists as its input steps, such as the reviews they respond to.
 	ReviewsVisibleToSubmitters *bool `json:"reviews_visible_to_submitters,omitempty"`
 
+	// SingleProposalManager Whether a proposal has one proposal manager at a time. Giving someone else the role then hands the proposal over: they become its applicant, and the previous manager stays on the team as a proposal administrator. Cannot be switched on while an undecided proposal has several managers.
+	SingleProposalManager *bool `json:"single_proposal_manager,omitempty"`
+
 	// Slug URL-friendly identifier. Only editable by staff users.
 	Slug *string `json:"slug,omitempty"`
 
@@ -67515,6 +67536,9 @@ type PatchedProtectedCallRequestForm struct {
 	// ReviewsVisibleToSubmitters Whether proposal applicants can see review comments and scores. Applicants still see what an applicant step lists as its input steps, such as the reviews they respond to.
 	ReviewsVisibleToSubmitters *bool `json:"reviews_visible_to_submitters,omitempty"`
 
+	// SingleProposalManager Whether a proposal has one proposal manager at a time. Giving someone else the role then hands the proposal over: they become its applicant, and the previous manager stays on the team as a proposal administrator. Cannot be switched on while an undecided proposal has several managers.
+	SingleProposalManager *bool `json:"single_proposal_manager,omitempty"`
+
 	// Slug URL-friendly identifier. Only editable by staff users.
 	Slug *string `json:"slug,omitempty"`
 
@@ -67657,6 +67681,9 @@ type PatchedProtectedCallRequestMultipart struct {
 
 	// ReviewsVisibleToSubmitters Whether proposal applicants can see review comments and scores. Applicants still see what an applicant step lists as its input steps, such as the reviews they respond to.
 	ReviewsVisibleToSubmitters *bool `json:"reviews_visible_to_submitters,omitempty"`
+
+	// SingleProposalManager Whether a proposal has one proposal manager at a time. Giving someone else the role then hands the proposal over: they become its applicant, and the previous manager stays on the team as a proposal administrator. Cannot be switched on while an undecided proposal has several managers.
+	SingleProposalManager *bool `json:"single_proposal_manager,omitempty"`
 
 	// Slug URL-friendly identifier. Only editable by staff users.
 	Slug *string `json:"slug,omitempty"`
@@ -70849,6 +70876,9 @@ type Proposal struct {
 	CallManagingOrganisationUuid *openapi_types.UUID `json:"call_managing_organisation_uuid,omitempty"`
 	CallName                     *string             `json:"call_name,omitempty"`
 
+	// CallSingleProposalManager Whether giving someone the proposal manager role hands the proposal over to them.
+	CallSingleProposalManager *bool `json:"call_single_proposal_manager,omitempty"`
+
 	// CallState The state of the proposal's call: an archived call's proposals are read-only.
 	CallState *CallStates                `json:"call_state,omitempty"`
 	CallUuid  *openapi_types.UUID        `json:"call_uuid,omitempty"`
@@ -72063,6 +72093,9 @@ type ProtectedCall struct {
 	ReviewsVisibleToSubmitters *bool          `json:"reviews_visible_to_submitters,omitempty"`
 	Rounds                     *[]NestedRound `json:"rounds,omitempty"`
 
+	// SingleProposalManager Whether a proposal has one proposal manager at a time. Giving someone else the role then hands the proposal over: they become its applicant, and the previous manager stays on the team as a proposal administrator. Cannot be switched on while an undecided proposal has several managers.
+	SingleProposalManager *bool `json:"single_proposal_manager,omitempty"`
+
 	// Slug URL-friendly identifier. Only editable by staff users.
 	Slug      *string     `json:"slug,omitempty"`
 	StartDate *time.Time  `json:"start_date,omitempty"`
@@ -72225,6 +72258,9 @@ type ProtectedCallRequest struct {
 	// ReviewsVisibleToSubmitters Whether proposal applicants can see review comments and scores. Applicants still see what an applicant step lists as its input steps, such as the reviews they respond to.
 	ReviewsVisibleToSubmitters *bool `json:"reviews_visible_to_submitters,omitempty"`
 
+	// SingleProposalManager Whether a proposal has one proposal manager at a time. Giving someone else the role then hands the proposal over: they become its applicant, and the previous manager stays on the team as a proposal administrator. Cannot be switched on while an undecided proposal has several managers.
+	SingleProposalManager *bool `json:"single_proposal_manager,omitempty"`
+
 	// Slug URL-friendly identifier. Only editable by staff users.
 	Slug *string `json:"slug,omitempty"`
 
@@ -72369,6 +72405,9 @@ type ProtectedCallRequestForm struct {
 	// ReviewsVisibleToSubmitters Whether proposal applicants can see review comments and scores. Applicants still see what an applicant step lists as its input steps, such as the reviews they respond to.
 	ReviewsVisibleToSubmitters *bool `json:"reviews_visible_to_submitters,omitempty"`
 
+	// SingleProposalManager Whether a proposal has one proposal manager at a time. Giving someone else the role then hands the proposal over: they become its applicant, and the previous manager stays on the team as a proposal administrator. Cannot be switched on while an undecided proposal has several managers.
+	SingleProposalManager *bool `json:"single_proposal_manager,omitempty"`
+
 	// Slug URL-friendly identifier. Only editable by staff users.
 	Slug *string `json:"slug,omitempty"`
 
@@ -72512,6 +72551,9 @@ type ProtectedCallRequestMultipart struct {
 
 	// ReviewsVisibleToSubmitters Whether proposal applicants can see review comments and scores. Applicants still see what an applicant step lists as its input steps, such as the reviews they respond to.
 	ReviewsVisibleToSubmitters *bool `json:"reviews_visible_to_submitters,omitempty"`
+
+	// SingleProposalManager Whether a proposal has one proposal manager at a time. Giving someone else the role then hands the proposal over: they become its applicant, and the previous manager stays on the team as a proposal administrator. Cannot be switched on while an undecided proposal has several managers.
+	SingleProposalManager *bool `json:"single_proposal_manager,omitempty"`
 
 	// Slug URL-friendly identifier. Only editable by staff users.
 	Slug *string `json:"slug,omitempty"`
@@ -73549,6 +73591,9 @@ type PublicCall struct {
 	// ReviewsVisibleToSubmitters Whether proposal applicants can see review comments and scores. Applicants still see what an applicant step lists as its input steps, such as the reviews they respond to.
 	ReviewsVisibleToSubmitters *bool          `json:"reviews_visible_to_submitters,omitempty"`
 	Rounds                     *[]NestedRound `json:"rounds,omitempty"`
+
+	// SingleProposalManager Whether a proposal has one proposal manager at a time. Giving someone else the role then hands the proposal over: they become its applicant, and the previous manager stays on the team as a proposal administrator. Cannot be switched on while an undecided proposal has several managers.
+	SingleProposalManager *bool `json:"single_proposal_manager,omitempty"`
 
 	// Slug URL-friendly identifier. Only editable by staff users.
 	Slug      *string             `json:"slug,omitempty"`
