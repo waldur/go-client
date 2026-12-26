@@ -71832,7 +71832,10 @@ type ProposalWorkflowStepInstance struct {
 	IsOverdue  *bool             `json:"is_overdue,omitempty"`
 	IsRequired *bool             `json:"is_required,omitempty"`
 	Kind       *CallStepKindEnum `json:"kind,omitempty"`
-	OnNegative *OnNegativeEnum   `json:"on_negative,omitempty"`
+
+	// NothingSubmitted For whoever may complete the active step: it is short of what it asks for and nothing has been submitted to it yet, so it can only be declined, not even completed with gate_override_reason. False for everyone else.
+	NothingSubmitted *bool           `json:"nothing_submitted,omitempty"`
+	OnNegative       *OnNegativeEnum `json:"on_negative,omitempty"`
 
 	// Order Position of the step in this proposal's path.
 	Order *int `json:"order,omitempty"`
