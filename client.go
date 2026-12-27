@@ -34358,6 +34358,12 @@ type AdministrativeCheckConfigRequest struct {
 	Params *map[string]interface{} `json:"params,omitempty"`
 }
 
+// AdoptPackRequest defines model for AdoptPackRequest.
+type AdoptPackRequest struct {
+	Offering openapi_types.UUID `json:"offering"`
+	Pack     openapi_types.UUID `json:"pack"`
+}
+
 // AdoptProviderAccountsRequest defines model for AdoptProviderAccountsRequest.
 type AdoptProviderAccountsRequest struct {
 	// Resolutions User UUID (hex) to the username that survives adoption. Only needed for users reported by the 'username_conflicts' action.
@@ -56288,6 +56294,9 @@ type MetricDefinition struct {
 	Key  string          `json:"key"`
 	Kind *MetricKindEnum `json:"kind,omitempty"`
 
+	// LateDataDays How many days back a point may be timestamped; empty uses the global window. Must be shorter than raw points are kept.
+	LateDataDays *int `json:"late_data_days,omitempty"`
+
 	// MaxAttributeValues Distinct values one attribute may take per resource.
 	MaxAttributeValues *int   `json:"max_attribute_values,omitempty"`
 	Name               string `json:"name"`
@@ -56312,6 +56321,9 @@ type MetricDefinitionRequest struct {
 	// Key Name services report against. Cannot be changed.
 	Key  string          `json:"key"`
 	Kind *MetricKindEnum `json:"kind,omitempty"`
+
+	// LateDataDays How many days back a point may be timestamped; empty uses the global window. Must be shorter than raw points are kept.
+	LateDataDays *int `json:"late_data_days,omitempty"`
 
 	// MaxAttributeValues Distinct values one attribute may take per resource.
 	MaxAttributeValues *int   `json:"max_attribute_values,omitempty"`
@@ -56360,6 +56372,48 @@ type MetricGoalRequest struct {
 
 // MetricKindEnum defines model for MetricKindEnum.
 type MetricKindEnum string
+
+// MetricPack defines model for MetricPack.
+type MetricPack struct {
+	Created           *time.Time              `json:"created,omitempty"`
+	DefinitionDetails *[]MetricPackDefinition `json:"definition_details,omitempty"`
+
+	// Definitions Global catalog definitions the pack adopts.
+	Definitions *[]openapi_types.UUID `json:"definitions,omitempty"`
+	Description *string               `json:"description,omitempty"`
+
+	// Key Stable name integrations refer to the pack by.
+	Key  string              `json:"key"`
+	Name string              `json:"name"`
+	Uuid *openapi_types.UUID `json:"uuid,omitempty"`
+}
+
+// MetricPackDefinition defines model for MetricPackDefinition.
+type MetricPackDefinition struct {
+	// AttributeKeys Attribute names a point may carry, for example course.
+	AttributeKeys *map[string]interface{} `json:"attribute_keys,omitempty"`
+
+	// Key Name services report against. Cannot be changed.
+	Key   *string                    `json:"key,omitempty"`
+	Kind  *MetricKindEnum            `json:"kind,omitempty"`
+	Name  *string                    `json:"name,omitempty"`
+	State *MetricDefinitionStateEnum `json:"state,omitempty"`
+
+	// Unit UCUM unit, for example h, % or {learners}.
+	Unit *string             `json:"unit,omitempty"`
+	Uuid *openapi_types.UUID `json:"uuid,omitempty"`
+}
+
+// MetricPackRequest defines model for MetricPackRequest.
+type MetricPackRequest struct {
+	// Definitions Global catalog definitions the pack adopts.
+	Definitions *[]openapi_types.UUID `json:"definitions,omitempty"`
+	Description *string               `json:"description,omitempty"`
+
+	// Key Stable name integrations refer to the pack by.
+	Key  string `json:"key"`
+	Name string `json:"name"`
+}
 
 // MetricPointReportRequest defines model for MetricPointReportRequest.
 type MetricPointReportRequest struct {
@@ -66377,6 +66431,9 @@ type PatchedMetricDefinitionRequest struct {
 	Key  *string         `json:"key,omitempty"`
 	Kind *MetricKindEnum `json:"kind,omitempty"`
 
+	// LateDataDays How many days back a point may be timestamped; empty uses the global window. Must be shorter than raw points are kept.
+	LateDataDays *int `json:"late_data_days,omitempty"`
+
 	// MaxAttributeValues Distinct values one attribute may take per resource.
 	MaxAttributeValues *int    `json:"max_attribute_values,omitempty"`
 	Name               *string `json:"name,omitempty"`
@@ -66399,6 +66456,17 @@ type PatchedMetricGoalRequest struct {
 	// Project Empty sets the offering's default goal.
 	Project *openapi_types.UUID `json:"project,omitempty"`
 	Value   *string             `json:"value,omitempty"`
+}
+
+// PatchedMetricPackRequest defines model for PatchedMetricPackRequest.
+type PatchedMetricPackRequest struct {
+	// Definitions Global catalog definitions the pack adopts.
+	Definitions *[]openapi_types.UUID `json:"definitions,omitempty"`
+	Description *string               `json:"description,omitempty"`
+
+	// Key Stable name integrations refer to the pack by.
+	Key  *string `json:"key,omitempty"`
+	Name *string `json:"name,omitempty"`
 }
 
 // PatchedMicroAppSettingRequest defines model for PatchedMicroAppSettingRequest.
@@ -94772,6 +94840,30 @@ type MarketplaceMetricGoalsCountParams struct {
 	ProjectUuid *openapi_types.UUID   `form:"project_uuid,omitempty" json:"project_uuid,omitempty"`
 }
 
+// MarketplaceMetricPacksListParams defines parameters for MarketplaceMetricPacksList.
+type MarketplaceMetricPacksListParams struct {
+	Key  *string `form:"key,omitempty" json:"key,omitempty"`
+	Name *string `form:"name,omitempty" json:"name,omitempty"`
+
+	// Page A page number within the paginated result set.
+	Page *Page `form:"page,omitempty" json:"page,omitempty"`
+
+	// PageSize Number of results to return per page.
+	PageSize *PageSize `form:"page_size,omitempty" json:"page_size,omitempty"`
+}
+
+// MarketplaceMetricPacksCountParams defines parameters for MarketplaceMetricPacksCount.
+type MarketplaceMetricPacksCountParams struct {
+	Key  *string `form:"key,omitempty" json:"key,omitempty"`
+	Name *string `form:"name,omitempty" json:"name,omitempty"`
+
+	// Page A page number within the paginated result set.
+	Page *Page `form:"page,omitempty" json:"page,omitempty"`
+
+	// PageSize Number of results to return per page.
+	PageSize *PageSize `form:"page_size,omitempty" json:"page_size,omitempty"`
+}
+
 // MarketplaceMetricRetentionPoliciesListParams defines parameters for MarketplaceMetricRetentionPoliciesList.
 type MarketplaceMetricRetentionPoliciesListParams struct {
 	// Page A page number within the paginated result set.
@@ -95085,6 +95177,20 @@ type MarketplaceOfferingMetricsListParams struct {
 
 // MarketplaceOfferingMetricsCountParams defines parameters for MarketplaceOfferingMetricsCount.
 type MarketplaceOfferingMetricsCountParams struct {
+	DefinitionUuid *openapi_types.UUID `form:"definition_uuid,omitempty" json:"definition_uuid,omitempty"`
+	Key            *string             `form:"key,omitempty" json:"key,omitempty"`
+	OfferingUuid   *openapi_types.UUID `form:"offering_uuid,omitempty" json:"offering_uuid,omitempty"`
+
+	// Page A page number within the paginated result set.
+	Page *Page `form:"page,omitempty" json:"page,omitempty"`
+
+	// PageSize Number of results to return per page.
+	PageSize *PageSize                `form:"page_size,omitempty" json:"page_size,omitempty"`
+	State    *OfferingMetricStateEnum `form:"state,omitempty" json:"state,omitempty"`
+}
+
+// MarketplaceOfferingMetricsAdoptPackParams defines parameters for MarketplaceOfferingMetricsAdoptPack.
+type MarketplaceOfferingMetricsAdoptPackParams struct {
 	DefinitionUuid *openapi_types.UUID `form:"definition_uuid,omitempty" json:"definition_uuid,omitempty"`
 	Key            *string             `form:"key,omitempty" json:"key,omitempty"`
 	OfferingUuid   *openapi_types.UUID `form:"offering_uuid,omitempty" json:"offering_uuid,omitempty"`
@@ -121761,6 +121867,15 @@ type MarketplaceMetricGoalsPartialUpdateJSONRequestBody = PatchedMetricGoalReque
 // MarketplaceMetricGoalsUpdateJSONRequestBody defines body for MarketplaceMetricGoalsUpdate for application/json ContentType.
 type MarketplaceMetricGoalsUpdateJSONRequestBody = MetricGoalRequest
 
+// MarketplaceMetricPacksCreateJSONRequestBody defines body for MarketplaceMetricPacksCreate for application/json ContentType.
+type MarketplaceMetricPacksCreateJSONRequestBody = MetricPackRequest
+
+// MarketplaceMetricPacksPartialUpdateJSONRequestBody defines body for MarketplaceMetricPacksPartialUpdate for application/json ContentType.
+type MarketplaceMetricPacksPartialUpdateJSONRequestBody = PatchedMetricPackRequest
+
+// MarketplaceMetricPacksUpdateJSONRequestBody defines body for MarketplaceMetricPacksUpdate for application/json ContentType.
+type MarketplaceMetricPacksUpdateJSONRequestBody = MetricPackRequest
+
 // MarketplaceMetricPointsCreateJSONRequestBody defines body for MarketplaceMetricPointsCreate for application/json ContentType.
 type MarketplaceMetricPointsCreateJSONRequestBody = MetricPointReportRequest
 
@@ -121838,6 +121953,9 @@ type MarketplaceOfferingMergesExecuteJSONRequestBody = OfferingMergeExecuteReque
 
 // MarketplaceOfferingMetricsCreateJSONRequestBody defines body for MarketplaceOfferingMetricsCreate for application/json ContentType.
 type MarketplaceOfferingMetricsCreateJSONRequestBody = OfferingMetricRequest
+
+// MarketplaceOfferingMetricsAdoptPackJSONRequestBody defines body for MarketplaceOfferingMetricsAdoptPack for application/json ContentType.
+type MarketplaceOfferingMetricsAdoptPackJSONRequestBody = AdoptPackRequest
 
 // MarketplaceOfferingMetricsPartialUpdateJSONRequestBody defines body for MarketplaceOfferingMetricsPartialUpdate for application/json ContentType.
 type MarketplaceOfferingMetricsPartialUpdateJSONRequestBody = PatchedOfferingMetricRequest
@@ -155464,6 +155582,44 @@ type ClientInterface interface {
 	// Takes a body of the `application/json` content type.
 	MarketplaceMetricGoalsUpdate(ctx context.Context, uuid openapi_types.UUID, body MarketplaceMetricGoalsUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// MarketplaceMetricPacksList performs a GET /api/marketplace-metric-packs/ (the `MarketplaceMetricPacksList` operationId) request.
+	MarketplaceMetricPacksList(ctx context.Context, params *MarketplaceMetricPacksListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// MarketplaceMetricPacksCount performs a HEAD /api/marketplace-metric-packs/ (the `MarketplaceMetricPacksCount` operationId) request.
+	//
+	// Get number of items in the collection matching the request parameters.
+	MarketplaceMetricPacksCount(ctx context.Context, params *MarketplaceMetricPacksCountParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// MarketplaceMetricPacksCreateWithBody performs a POST /api/marketplace-metric-packs/ (the `MarketplaceMetricPacksCreate` operationId) request,
+	// with any type of body and a specified content type.
+	MarketplaceMetricPacksCreateWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// MarketplaceMetricPacksCreate performs a POST /api/marketplace-metric-packs/ (the `MarketplaceMetricPacksCreate` operationId) request.
+	// Takes a body of the `application/json` content type.
+	MarketplaceMetricPacksCreate(ctx context.Context, body MarketplaceMetricPacksCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// MarketplaceMetricPacksDestroy performs a DELETE /api/marketplace-metric-packs/{uuid}/ (the `MarketplaceMetricPacksDestroy` operationId) request.
+	MarketplaceMetricPacksDestroy(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// MarketplaceMetricPacksRetrieve performs a GET /api/marketplace-metric-packs/{uuid}/ (the `MarketplaceMetricPacksRetrieve` operationId) request.
+	MarketplaceMetricPacksRetrieve(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// MarketplaceMetricPacksPartialUpdateWithBody performs a PATCH /api/marketplace-metric-packs/{uuid}/ (the `MarketplaceMetricPacksPartialUpdate` operationId) request,
+	// with any type of body and a specified content type.
+	MarketplaceMetricPacksPartialUpdateWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// MarketplaceMetricPacksPartialUpdate performs a PATCH /api/marketplace-metric-packs/{uuid}/ (the `MarketplaceMetricPacksPartialUpdate` operationId) request.
+	// Takes a body of the `application/json` content type.
+	MarketplaceMetricPacksPartialUpdate(ctx context.Context, uuid openapi_types.UUID, body MarketplaceMetricPacksPartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// MarketplaceMetricPacksUpdateWithBody performs a PUT /api/marketplace-metric-packs/{uuid}/ (the `MarketplaceMetricPacksUpdate` operationId) request,
+	// with any type of body and a specified content type.
+	MarketplaceMetricPacksUpdateWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// MarketplaceMetricPacksUpdate performs a PUT /api/marketplace-metric-packs/{uuid}/ (the `MarketplaceMetricPacksUpdate` operationId) request.
+	// Takes a body of the `application/json` content type.
+	MarketplaceMetricPacksUpdate(ctx context.Context, uuid openapi_types.UUID, body MarketplaceMetricPacksUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// MarketplaceMetricPointsCreateWithBody Report metric points
 	//
 	// Records points for resources against metrics their offerings adopt. Send one point or a list. A point is identified by resource, metric, attributes and timestamp: sending it again replaces the value. The caller must be allowed to report usage for every resource in the request, or nothing is recorded (403). Other problems refuse only the affected points, listed by index.
@@ -155827,6 +155983,24 @@ type ClientInterface interface {
 	// MarketplaceOfferingMetricsCreate performs a POST /api/marketplace-offering-metrics/ (the `MarketplaceOfferingMetricsCreate` operationId) request.
 	// Takes a body of the `application/json` content type.
 	MarketplaceOfferingMetricsCreate(ctx context.Context, body MarketplaceOfferingMetricsCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// MarketplaceOfferingMetricsAdoptPackWithBody Adopt a metric pack
+	//
+	// Adopts every active definition of the pack whose key the offering does not report yet. A metric the offering already reports is left as it is, whatever its state, so adopting a pack again changes nothing. Returns the metrics this call adopted.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/marketplace-offering-metrics/adopt_pack/ (the `MarketplaceOfferingMetricsAdoptPack` operationId).
+	MarketplaceOfferingMetricsAdoptPackWithBody(ctx context.Context, params *MarketplaceOfferingMetricsAdoptPackParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// MarketplaceOfferingMetricsAdoptPack Adopt a metric pack
+	//
+	// Adopts every active definition of the pack whose key the offering does not report yet. A metric the offering already reports is left as it is, whatever its state, so adopting a pack again changes nothing. Returns the metrics this call adopted.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/marketplace-offering-metrics/adopt_pack/ (the `MarketplaceOfferingMetricsAdoptPack` operationId).
+	MarketplaceOfferingMetricsAdoptPack(ctx context.Context, params *MarketplaceOfferingMetricsAdoptPackParams, body MarketplaceOfferingMetricsAdoptPackJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// MarketplaceOfferingMetricsDestroy performs a DELETE /api/marketplace-offering-metrics/{uuid}/ (the `MarketplaceOfferingMetricsDestroy` operationId) request.
 	MarketplaceOfferingMetricsDestroy(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -198488,6 +198662,144 @@ func (c *Client) MarketplaceMetricGoalsUpdate(ctx context.Context, uuid openapi_
 	return c.Client.Do(req)
 }
 
+// MarketplaceMetricPacksList performs a GET /api/marketplace-metric-packs/ (the `MarketplaceMetricPacksList` operationId) request.
+func (c *Client) MarketplaceMetricPacksList(ctx context.Context, params *MarketplaceMetricPacksListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewMarketplaceMetricPacksListRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// MarketplaceMetricPacksCount performs a HEAD /api/marketplace-metric-packs/ (the `MarketplaceMetricPacksCount` operationId) request.
+//
+// Get number of items in the collection matching the request parameters.
+func (c *Client) MarketplaceMetricPacksCount(ctx context.Context, params *MarketplaceMetricPacksCountParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewMarketplaceMetricPacksCountRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// MarketplaceMetricPacksCreateWithBody performs a POST /api/marketplace-metric-packs/ (the `MarketplaceMetricPacksCreate` operationId) request,
+// with any type of body and a specified content type.
+func (c *Client) MarketplaceMetricPacksCreateWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewMarketplaceMetricPacksCreateRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// MarketplaceMetricPacksCreate performs a POST /api/marketplace-metric-packs/ (the `MarketplaceMetricPacksCreate` operationId) request.
+// Takes a body of the `application/json` content type.
+func (c *Client) MarketplaceMetricPacksCreate(ctx context.Context, body MarketplaceMetricPacksCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewMarketplaceMetricPacksCreateRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// MarketplaceMetricPacksDestroy performs a DELETE /api/marketplace-metric-packs/{uuid}/ (the `MarketplaceMetricPacksDestroy` operationId) request.
+func (c *Client) MarketplaceMetricPacksDestroy(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewMarketplaceMetricPacksDestroyRequest(c.Server, uuid)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// MarketplaceMetricPacksRetrieve performs a GET /api/marketplace-metric-packs/{uuid}/ (the `MarketplaceMetricPacksRetrieve` operationId) request.
+func (c *Client) MarketplaceMetricPacksRetrieve(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewMarketplaceMetricPacksRetrieveRequest(c.Server, uuid)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// MarketplaceMetricPacksPartialUpdateWithBody performs a PATCH /api/marketplace-metric-packs/{uuid}/ (the `MarketplaceMetricPacksPartialUpdate` operationId) request,
+// with any type of body and a specified content type.
+func (c *Client) MarketplaceMetricPacksPartialUpdateWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewMarketplaceMetricPacksPartialUpdateRequestWithBody(c.Server, uuid, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// MarketplaceMetricPacksPartialUpdate performs a PATCH /api/marketplace-metric-packs/{uuid}/ (the `MarketplaceMetricPacksPartialUpdate` operationId) request.
+// Takes a body of the `application/json` content type.
+func (c *Client) MarketplaceMetricPacksPartialUpdate(ctx context.Context, uuid openapi_types.UUID, body MarketplaceMetricPacksPartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewMarketplaceMetricPacksPartialUpdateRequest(c.Server, uuid, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// MarketplaceMetricPacksUpdateWithBody performs a PUT /api/marketplace-metric-packs/{uuid}/ (the `MarketplaceMetricPacksUpdate` operationId) request,
+// with any type of body and a specified content type.
+func (c *Client) MarketplaceMetricPacksUpdateWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewMarketplaceMetricPacksUpdateRequestWithBody(c.Server, uuid, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// MarketplaceMetricPacksUpdate performs a PUT /api/marketplace-metric-packs/{uuid}/ (the `MarketplaceMetricPacksUpdate` operationId) request.
+// Takes a body of the `application/json` content type.
+func (c *Client) MarketplaceMetricPacksUpdate(ctx context.Context, uuid openapi_types.UUID, body MarketplaceMetricPacksUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewMarketplaceMetricPacksUpdateRequest(c.Server, uuid, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // MarketplaceMetricPointsCreateWithBody Report metric points
 //
 // Records points for resources against metrics their offerings adopt. Send one point or a list. A point is identified by resource, metric, attributes and timestamp: sending it again replaces the value. The caller must be allowed to report usage for every resource in the request, or nothing is recorded (403). Other problems refuse only the affected points, listed by index.
@@ -199592,6 +199904,44 @@ func (c *Client) MarketplaceOfferingMetricsCreateWithBody(ctx context.Context, c
 // Takes a body of the `application/json` content type.
 func (c *Client) MarketplaceOfferingMetricsCreate(ctx context.Context, body MarketplaceOfferingMetricsCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewMarketplaceOfferingMetricsCreateRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// MarketplaceOfferingMetricsAdoptPackWithBody Adopt a metric pack
+//
+// Adopts every active definition of the pack whose key the offering does not report yet. A metric the offering already reports is left as it is, whatever its state, so adopting a pack again changes nothing. Returns the metrics this call adopted.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/marketplace-offering-metrics/adopt_pack/ (the `MarketplaceOfferingMetricsAdoptPack` operationId).
+func (c *Client) MarketplaceOfferingMetricsAdoptPackWithBody(ctx context.Context, params *MarketplaceOfferingMetricsAdoptPackParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewMarketplaceOfferingMetricsAdoptPackRequestWithBody(c.Server, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// MarketplaceOfferingMetricsAdoptPack Adopt a metric pack
+//
+// Adopts every active definition of the pack whose key the offering does not report yet. A metric the offering already reports is left as it is, whatever its state, so adopting a pack again changes nothing. Returns the metrics this call adopted.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/marketplace-offering-metrics/adopt_pack/ (the `MarketplaceOfferingMetricsAdoptPack` operationId).
+func (c *Client) MarketplaceOfferingMetricsAdoptPack(ctx context.Context, params *MarketplaceOfferingMetricsAdoptPackParams, body MarketplaceOfferingMetricsAdoptPackJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewMarketplaceOfferingMetricsAdoptPackRequest(c.Server, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -327750,6 +328100,388 @@ func NewMarketplaceMetricGoalsUpdateRequestWithBody(server string, uuid openapi_
 	return req, nil
 }
 
+// NewMarketplaceMetricPacksListRequest constructs an http.Request for the MarketplaceMetricPacksList method
+func NewMarketplaceMetricPacksListRequest(server string, params *MarketplaceMetricPacksListParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/marketplace-metric-packs/")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Key != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "key", *params.Key, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Name != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "name", *params.Name, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Page != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page", *params.Page, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PageSize != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page_size", *params.PageSize, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewMarketplaceMetricPacksCountRequest constructs an http.Request for the MarketplaceMetricPacksCount method
+func NewMarketplaceMetricPacksCountRequest(server string, params *MarketplaceMetricPacksCountParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/marketplace-metric-packs/")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Key != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "key", *params.Key, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Name != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "name", *params.Name, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Page != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page", *params.Page, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PageSize != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page_size", *params.PageSize, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodHead, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewMarketplaceMetricPacksCreateRequest calls the generic MarketplaceMetricPacksCreate builder with application/json body
+func NewMarketplaceMetricPacksCreateRequest(server string, body MarketplaceMetricPacksCreateJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewMarketplaceMetricPacksCreateRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewMarketplaceMetricPacksCreateRequestWithBody constructs an http.Request for the MarketplaceMetricPacksCreate method, with any body, and a specified content type
+func NewMarketplaceMetricPacksCreateRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/marketplace-metric-packs/")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewMarketplaceMetricPacksDestroyRequest constructs an http.Request for the MarketplaceMetricPacksDestroy method
+func NewMarketplaceMetricPacksDestroyRequest(server string, uuid openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/marketplace-metric-packs/%s/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewMarketplaceMetricPacksRetrieveRequest constructs an http.Request for the MarketplaceMetricPacksRetrieve method
+func NewMarketplaceMetricPacksRetrieveRequest(server string, uuid openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/marketplace-metric-packs/%s/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewMarketplaceMetricPacksPartialUpdateRequest calls the generic MarketplaceMetricPacksPartialUpdate builder with application/json body
+func NewMarketplaceMetricPacksPartialUpdateRequest(server string, uuid openapi_types.UUID, body MarketplaceMetricPacksPartialUpdateJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewMarketplaceMetricPacksPartialUpdateRequestWithBody(server, uuid, "application/json", bodyReader)
+}
+
+// NewMarketplaceMetricPacksPartialUpdateRequestWithBody constructs an http.Request for the MarketplaceMetricPacksPartialUpdate method, with any body, and a specified content type
+func NewMarketplaceMetricPacksPartialUpdateRequestWithBody(server string, uuid openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/marketplace-metric-packs/%s/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewMarketplaceMetricPacksUpdateRequest calls the generic MarketplaceMetricPacksUpdate builder with application/json body
+func NewMarketplaceMetricPacksUpdateRequest(server string, uuid openapi_types.UUID, body MarketplaceMetricPacksUpdateJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewMarketplaceMetricPacksUpdateRequestWithBody(server, uuid, "application/json", bodyReader)
+}
+
+// NewMarketplaceMetricPacksUpdateRequestWithBody constructs an http.Request for the MarketplaceMetricPacksUpdate method, with any body, and a specified content type
+func NewMarketplaceMetricPacksUpdateRequestWithBody(server string, uuid openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/marketplace-metric-packs/%s/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewMarketplaceMetricPointsCreateRequest calls the generic MarketplaceMetricPointsCreate builder with application/json body
 func NewMarketplaceMetricPointsCreateRequest(server string, body MarketplaceMetricPointsCreateJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
@@ -331214,6 +331946,133 @@ func NewMarketplaceOfferingMetricsCreateRequestWithBody(server string, contentTy
 	queryURL, err := serverURL.Parse(operationPath)
 	if err != nil {
 		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewMarketplaceOfferingMetricsAdoptPackRequest calls the generic MarketplaceOfferingMetricsAdoptPack builder with application/json body
+func NewMarketplaceOfferingMetricsAdoptPackRequest(server string, params *MarketplaceOfferingMetricsAdoptPackParams, body MarketplaceOfferingMetricsAdoptPackJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewMarketplaceOfferingMetricsAdoptPackRequestWithBody(server, params, "application/json", bodyReader)
+}
+
+// NewMarketplaceOfferingMetricsAdoptPackRequestWithBody constructs an http.Request for the MarketplaceOfferingMetricsAdoptPack method, with any body, and a specified content type
+func NewMarketplaceOfferingMetricsAdoptPackRequestWithBody(server string, params *MarketplaceOfferingMetricsAdoptPackParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/marketplace-offering-metrics/adopt_pack/")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.DefinitionUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "definition_uuid", *params.DefinitionUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Key != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "key", *params.Key, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.OfferingUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "offering_uuid", *params.OfferingUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Page != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page", *params.Page, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PageSize != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page_size", *params.PageSize, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.State != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "state", *params.State, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
 	}
 
 	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
@@ -543648,6 +544507,58 @@ type ClientWithResponsesInterface interface {
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	MarketplaceMetricGoalsUpdateWithResponse(ctx context.Context, uuid openapi_types.UUID, body MarketplaceMetricGoalsUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*MarketplaceMetricGoalsUpdateResponse, error)
 
+	// MarketplaceMetricPacksListWithResponse performs a GET /api/marketplace-metric-packs/ (the `MarketplaceMetricPacksList` operationId) request.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	MarketplaceMetricPacksListWithResponse(ctx context.Context, params *MarketplaceMetricPacksListParams, reqEditors ...RequestEditorFn) (*MarketplaceMetricPacksListResponse, error)
+
+	// MarketplaceMetricPacksCountWithResponse performs a HEAD /api/marketplace-metric-packs/ (the `MarketplaceMetricPacksCount` operationId) request.
+	//
+	// Get number of items in the collection matching the request parameters.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	MarketplaceMetricPacksCountWithResponse(ctx context.Context, params *MarketplaceMetricPacksCountParams, reqEditors ...RequestEditorFn) (*MarketplaceMetricPacksCountResponse, error)
+
+	// MarketplaceMetricPacksCreateWithBodyWithResponse performs a POST /api/marketplace-metric-packs/ (the `MarketplaceMetricPacksCreate` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	MarketplaceMetricPacksCreateWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*MarketplaceMetricPacksCreateResponse, error)
+
+	// MarketplaceMetricPacksCreateWithResponse performs a POST /api/marketplace-metric-packs/ (the `MarketplaceMetricPacksCreate` operationId) request.
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	MarketplaceMetricPacksCreateWithResponse(ctx context.Context, body MarketplaceMetricPacksCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*MarketplaceMetricPacksCreateResponse, error)
+
+	// MarketplaceMetricPacksDestroyWithResponse performs a DELETE /api/marketplace-metric-packs/{uuid}/ (the `MarketplaceMetricPacksDestroy` operationId) request.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	MarketplaceMetricPacksDestroyWithResponse(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*MarketplaceMetricPacksDestroyResponse, error)
+
+	// MarketplaceMetricPacksRetrieveWithResponse performs a GET /api/marketplace-metric-packs/{uuid}/ (the `MarketplaceMetricPacksRetrieve` operationId) request.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	MarketplaceMetricPacksRetrieveWithResponse(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*MarketplaceMetricPacksRetrieveResponse, error)
+
+	// MarketplaceMetricPacksPartialUpdateWithBodyWithResponse performs a PATCH /api/marketplace-metric-packs/{uuid}/ (the `MarketplaceMetricPacksPartialUpdate` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	MarketplaceMetricPacksPartialUpdateWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*MarketplaceMetricPacksPartialUpdateResponse, error)
+
+	// MarketplaceMetricPacksPartialUpdateWithResponse performs a PATCH /api/marketplace-metric-packs/{uuid}/ (the `MarketplaceMetricPacksPartialUpdate` operationId) request.
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	MarketplaceMetricPacksPartialUpdateWithResponse(ctx context.Context, uuid openapi_types.UUID, body MarketplaceMetricPacksPartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*MarketplaceMetricPacksPartialUpdateResponse, error)
+
+	// MarketplaceMetricPacksUpdateWithBodyWithResponse performs a PUT /api/marketplace-metric-packs/{uuid}/ (the `MarketplaceMetricPacksUpdate` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	MarketplaceMetricPacksUpdateWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*MarketplaceMetricPacksUpdateResponse, error)
+
+	// MarketplaceMetricPacksUpdateWithResponse performs a PUT /api/marketplace-metric-packs/{uuid}/ (the `MarketplaceMetricPacksUpdate` operationId) request.
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	MarketplaceMetricPacksUpdateWithResponse(ctx context.Context, uuid openapi_types.UUID, body MarketplaceMetricPacksUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*MarketplaceMetricPacksUpdateResponse, error)
+
 	// MarketplaceMetricPointsCreateWithBodyWithResponse Report metric points
 	//
 	// Records points for resources against metrics their offerings adopt. Send one point or a list. A point is identified by resource, metric, attributes and timestamp: sending it again replaces the value. The caller must be allowed to report usage for every resource in the request, or nothing is recorded (403). Other problems refuse only the affected points, listed by index.
@@ -544111,6 +545022,24 @@ type ClientWithResponsesInterface interface {
 	// MarketplaceOfferingMetricsCreateWithResponse performs a POST /api/marketplace-offering-metrics/ (the `MarketplaceOfferingMetricsCreate` operationId) request.
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	MarketplaceOfferingMetricsCreateWithResponse(ctx context.Context, body MarketplaceOfferingMetricsCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*MarketplaceOfferingMetricsCreateResponse, error)
+
+	// MarketplaceOfferingMetricsAdoptPackWithBodyWithResponse Adopt a metric pack
+	//
+	// Adopts every active definition of the pack whose key the offering does not report yet. A metric the offering already reports is left as it is, whatever its state, so adopting a pack again changes nothing. Returns the metrics this call adopted.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/marketplace-offering-metrics/adopt_pack/ (the `MarketplaceOfferingMetricsAdoptPack` operationId).
+	MarketplaceOfferingMetricsAdoptPackWithBodyWithResponse(ctx context.Context, params *MarketplaceOfferingMetricsAdoptPackParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*MarketplaceOfferingMetricsAdoptPackResponse, error)
+
+	// MarketplaceOfferingMetricsAdoptPackWithResponse Adopt a metric pack
+	//
+	// Adopts every active definition of the pack whose key the offering does not report yet. A metric the offering already reports is left as it is, whatever its state, so adopting a pack again changes nothing. Returns the metrics this call adopted.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/marketplace-offering-metrics/adopt_pack/ (the `MarketplaceOfferingMetricsAdoptPack` operationId).
+	MarketplaceOfferingMetricsAdoptPackWithResponse(ctx context.Context, params *MarketplaceOfferingMetricsAdoptPackParams, body MarketplaceOfferingMetricsAdoptPackJSONRequestBody, reqEditors ...RequestEditorFn) (*MarketplaceOfferingMetricsAdoptPackResponse, error)
 
 	// MarketplaceOfferingMetricsDestroyWithResponse performs a DELETE /api/marketplace-offering-metrics/{uuid}/ (the `MarketplaceOfferingMetricsDestroy` operationId) request.
 	//
@@ -611042,6 +611971,286 @@ func (r MarketplaceMetricGoalsUpdateResponse) ContentType() string {
 	return ""
 }
 
+// MarketplaceMetricPacksListResponse200Headers the declared response headers of an HTTP 200 response for MarketplaceMetricPacksList
+type MarketplaceMetricPacksListResponse200Headers struct {
+	XResultCount *int
+}
+
+type MarketplaceMetricPacksListResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *[]MetricPack
+	// Headers200 the parsed response headers for an HTTP 200 response
+	Headers200 *MarketplaceMetricPacksListResponse200Headers
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r MarketplaceMetricPacksListResponse) GetJSON200() *[]MetricPack {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r MarketplaceMetricPacksListResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r MarketplaceMetricPacksListResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r MarketplaceMetricPacksListResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r MarketplaceMetricPacksListResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type MarketplaceMetricPacksCountResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// GetBody returns the raw response body bytes
+func (r MarketplaceMetricPacksCountResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r MarketplaceMetricPacksCountResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r MarketplaceMetricPacksCountResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r MarketplaceMetricPacksCountResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type MarketplaceMetricPacksCreateResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *MetricPack
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r MarketplaceMetricPacksCreateResponse) GetJSON201() *MetricPack {
+	return r.JSON201
+}
+
+// GetBody returns the raw response body bytes
+func (r MarketplaceMetricPacksCreateResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r MarketplaceMetricPacksCreateResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r MarketplaceMetricPacksCreateResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r MarketplaceMetricPacksCreateResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type MarketplaceMetricPacksDestroyResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// GetBody returns the raw response body bytes
+func (r MarketplaceMetricPacksDestroyResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r MarketplaceMetricPacksDestroyResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r MarketplaceMetricPacksDestroyResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r MarketplaceMetricPacksDestroyResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type MarketplaceMetricPacksRetrieveResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *MetricPack
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r MarketplaceMetricPacksRetrieveResponse) GetJSON200() *MetricPack {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r MarketplaceMetricPacksRetrieveResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r MarketplaceMetricPacksRetrieveResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r MarketplaceMetricPacksRetrieveResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r MarketplaceMetricPacksRetrieveResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type MarketplaceMetricPacksPartialUpdateResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *MetricPack
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r MarketplaceMetricPacksPartialUpdateResponse) GetJSON200() *MetricPack {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r MarketplaceMetricPacksPartialUpdateResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r MarketplaceMetricPacksPartialUpdateResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r MarketplaceMetricPacksPartialUpdateResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r MarketplaceMetricPacksPartialUpdateResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type MarketplaceMetricPacksUpdateResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *MetricPack
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r MarketplaceMetricPacksUpdateResponse) GetJSON200() *MetricPack {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r MarketplaceMetricPacksUpdateResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r MarketplaceMetricPacksUpdateResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r MarketplaceMetricPacksUpdateResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r MarketplaceMetricPacksUpdateResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type MarketplaceMetricPointsCreateResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -613202,6 +614411,47 @@ func (r MarketplaceOfferingMetricsCreateResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r MarketplaceOfferingMetricsCreateResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type MarketplaceOfferingMetricsAdoptPackResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *[]OfferingMetric
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r MarketplaceOfferingMetricsAdoptPackResponse) GetJSON200() *[]OfferingMetric {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r MarketplaceOfferingMetricsAdoptPackResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r MarketplaceOfferingMetricsAdoptPackResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r MarketplaceOfferingMetricsAdoptPackResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r MarketplaceOfferingMetricsAdoptPackResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -730384,6 +731634,118 @@ func (c *ClientWithResponses) MarketplaceMetricGoalsUpdateWithResponse(ctx conte
 	return ParseMarketplaceMetricGoalsUpdateResponse(rsp)
 }
 
+// MarketplaceMetricPacksListWithResponse performs a GET /api/marketplace-metric-packs/ (the `MarketplaceMetricPacksList` operationId) request.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) MarketplaceMetricPacksListWithResponse(ctx context.Context, params *MarketplaceMetricPacksListParams, reqEditors ...RequestEditorFn) (*MarketplaceMetricPacksListResponse, error) {
+	rsp, err := c.MarketplaceMetricPacksList(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseMarketplaceMetricPacksListResponse(rsp)
+}
+
+// MarketplaceMetricPacksCountWithResponse performs a HEAD /api/marketplace-metric-packs/ (the `MarketplaceMetricPacksCount` operationId) request.
+//
+// Get number of items in the collection matching the request parameters.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) MarketplaceMetricPacksCountWithResponse(ctx context.Context, params *MarketplaceMetricPacksCountParams, reqEditors ...RequestEditorFn) (*MarketplaceMetricPacksCountResponse, error) {
+	rsp, err := c.MarketplaceMetricPacksCount(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseMarketplaceMetricPacksCountResponse(rsp)
+}
+
+// MarketplaceMetricPacksCreateWithBodyWithResponse performs a POST /api/marketplace-metric-packs/ (the `MarketplaceMetricPacksCreate` operationId) request,
+// with any type of body and a specified content type.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) MarketplaceMetricPacksCreateWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*MarketplaceMetricPacksCreateResponse, error) {
+	rsp, err := c.MarketplaceMetricPacksCreateWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseMarketplaceMetricPacksCreateResponse(rsp)
+}
+
+// MarketplaceMetricPacksCreateWithResponse performs a POST /api/marketplace-metric-packs/ (the `MarketplaceMetricPacksCreate` operationId) request.
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) MarketplaceMetricPacksCreateWithResponse(ctx context.Context, body MarketplaceMetricPacksCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*MarketplaceMetricPacksCreateResponse, error) {
+	rsp, err := c.MarketplaceMetricPacksCreate(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseMarketplaceMetricPacksCreateResponse(rsp)
+}
+
+// MarketplaceMetricPacksDestroyWithResponse performs a DELETE /api/marketplace-metric-packs/{uuid}/ (the `MarketplaceMetricPacksDestroy` operationId) request.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) MarketplaceMetricPacksDestroyWithResponse(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*MarketplaceMetricPacksDestroyResponse, error) {
+	rsp, err := c.MarketplaceMetricPacksDestroy(ctx, uuid, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseMarketplaceMetricPacksDestroyResponse(rsp)
+}
+
+// MarketplaceMetricPacksRetrieveWithResponse performs a GET /api/marketplace-metric-packs/{uuid}/ (the `MarketplaceMetricPacksRetrieve` operationId) request.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) MarketplaceMetricPacksRetrieveWithResponse(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*MarketplaceMetricPacksRetrieveResponse, error) {
+	rsp, err := c.MarketplaceMetricPacksRetrieve(ctx, uuid, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseMarketplaceMetricPacksRetrieveResponse(rsp)
+}
+
+// MarketplaceMetricPacksPartialUpdateWithBodyWithResponse performs a PATCH /api/marketplace-metric-packs/{uuid}/ (the `MarketplaceMetricPacksPartialUpdate` operationId) request,
+// with any type of body and a specified content type.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) MarketplaceMetricPacksPartialUpdateWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*MarketplaceMetricPacksPartialUpdateResponse, error) {
+	rsp, err := c.MarketplaceMetricPacksPartialUpdateWithBody(ctx, uuid, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseMarketplaceMetricPacksPartialUpdateResponse(rsp)
+}
+
+// MarketplaceMetricPacksPartialUpdateWithResponse performs a PATCH /api/marketplace-metric-packs/{uuid}/ (the `MarketplaceMetricPacksPartialUpdate` operationId) request.
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) MarketplaceMetricPacksPartialUpdateWithResponse(ctx context.Context, uuid openapi_types.UUID, body MarketplaceMetricPacksPartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*MarketplaceMetricPacksPartialUpdateResponse, error) {
+	rsp, err := c.MarketplaceMetricPacksPartialUpdate(ctx, uuid, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseMarketplaceMetricPacksPartialUpdateResponse(rsp)
+}
+
+// MarketplaceMetricPacksUpdateWithBodyWithResponse performs a PUT /api/marketplace-metric-packs/{uuid}/ (the `MarketplaceMetricPacksUpdate` operationId) request,
+// with any type of body and a specified content type.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) MarketplaceMetricPacksUpdateWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*MarketplaceMetricPacksUpdateResponse, error) {
+	rsp, err := c.MarketplaceMetricPacksUpdateWithBody(ctx, uuid, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseMarketplaceMetricPacksUpdateResponse(rsp)
+}
+
+// MarketplaceMetricPacksUpdateWithResponse performs a PUT /api/marketplace-metric-packs/{uuid}/ (the `MarketplaceMetricPacksUpdate` operationId) request.
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) MarketplaceMetricPacksUpdateWithResponse(ctx context.Context, uuid openapi_types.UUID, body MarketplaceMetricPacksUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*MarketplaceMetricPacksUpdateResponse, error) {
+	rsp, err := c.MarketplaceMetricPacksUpdate(ctx, uuid, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseMarketplaceMetricPacksUpdateResponse(rsp)
+}
+
 // MarketplaceMetricPointsCreateWithBodyWithResponse Report metric points
 //
 // Records points for resources against metrics their offerings adopt. Send one point or a list. A point is identified by resource, metric, attributes and timestamp: sending it again replaces the value. The caller must be allowed to report usage for every resource in the request, or nothing is recorded (403). Other problems refuse only the affected points, listed by index.
@@ -731296,6 +732658,36 @@ func (c *ClientWithResponses) MarketplaceOfferingMetricsCreateWithResponse(ctx c
 		return nil, err
 	}
 	return ParseMarketplaceOfferingMetricsCreateResponse(rsp)
+}
+
+// MarketplaceOfferingMetricsAdoptPackWithBodyWithResponse Adopt a metric pack
+//
+// Adopts every active definition of the pack whose key the offering does not report yet. A metric the offering already reports is left as it is, whatever its state, so adopting a pack again changes nothing. Returns the metrics this call adopted.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/marketplace-offering-metrics/adopt_pack/ (the `MarketplaceOfferingMetricsAdoptPack` operationId).
+func (c *ClientWithResponses) MarketplaceOfferingMetricsAdoptPackWithBodyWithResponse(ctx context.Context, params *MarketplaceOfferingMetricsAdoptPackParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*MarketplaceOfferingMetricsAdoptPackResponse, error) {
+	rsp, err := c.MarketplaceOfferingMetricsAdoptPackWithBody(ctx, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseMarketplaceOfferingMetricsAdoptPackResponse(rsp)
+}
+
+// MarketplaceOfferingMetricsAdoptPackWithResponse Adopt a metric pack
+//
+// Adopts every active definition of the pack whose key the offering does not report yet. A metric the offering already reports is left as it is, whatever its state, so adopting a pack again changes nothing. Returns the metrics this call adopted.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/marketplace-offering-metrics/adopt_pack/ (the `MarketplaceOfferingMetricsAdoptPack` operationId).
+func (c *ClientWithResponses) MarketplaceOfferingMetricsAdoptPackWithResponse(ctx context.Context, params *MarketplaceOfferingMetricsAdoptPackParams, body MarketplaceOfferingMetricsAdoptPackJSONRequestBody, reqEditors ...RequestEditorFn) (*MarketplaceOfferingMetricsAdoptPackResponse, error) {
+	rsp, err := c.MarketplaceOfferingMetricsAdoptPack(ctx, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseMarketplaceOfferingMetricsAdoptPackResponse(rsp)
 }
 
 // MarketplaceOfferingMetricsDestroyWithResponse performs a DELETE /api/marketplace-offering-metrics/{uuid}/ (the `MarketplaceOfferingMetricsDestroy` operationId) request.
@@ -802454,6 +803846,181 @@ func ParseMarketplaceMetricGoalsUpdateResponse(rsp *http.Response) (*Marketplace
 	return response, nil
 }
 
+// ParseMarketplaceMetricPacksListResponse parses an HTTP response from a MarketplaceMetricPacksListWithResponse call
+func ParseMarketplaceMetricPacksListResponse(rsp *http.Response) (*MarketplaceMetricPacksListResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &MarketplaceMetricPacksListResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest []MetricPack
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 200:
+		var headers MarketplaceMetricPacksListResponse200Headers
+		if values := rsp.Header.Values("x-result-count"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "x-result-count", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XResultCount = &value
+		}
+		response.Headers200 = &headers
+	}
+
+	return response, nil
+}
+
+// ParseMarketplaceMetricPacksCountResponse parses an HTTP response from a MarketplaceMetricPacksCountWithResponse call
+func ParseMarketplaceMetricPacksCountResponse(rsp *http.Response) (*MarketplaceMetricPacksCountResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &MarketplaceMetricPacksCountResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParseMarketplaceMetricPacksCreateResponse parses an HTTP response from a MarketplaceMetricPacksCreateWithResponse call
+func ParseMarketplaceMetricPacksCreateResponse(rsp *http.Response) (*MarketplaceMetricPacksCreateResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &MarketplaceMetricPacksCreateResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest MetricPack
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseMarketplaceMetricPacksDestroyResponse parses an HTTP response from a MarketplaceMetricPacksDestroyWithResponse call
+func ParseMarketplaceMetricPacksDestroyResponse(rsp *http.Response) (*MarketplaceMetricPacksDestroyResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &MarketplaceMetricPacksDestroyResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParseMarketplaceMetricPacksRetrieveResponse parses an HTTP response from a MarketplaceMetricPacksRetrieveWithResponse call
+func ParseMarketplaceMetricPacksRetrieveResponse(rsp *http.Response) (*MarketplaceMetricPacksRetrieveResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &MarketplaceMetricPacksRetrieveResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest MetricPack
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseMarketplaceMetricPacksPartialUpdateResponse parses an HTTP response from a MarketplaceMetricPacksPartialUpdateWithResponse call
+func ParseMarketplaceMetricPacksPartialUpdateResponse(rsp *http.Response) (*MarketplaceMetricPacksPartialUpdateResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &MarketplaceMetricPacksPartialUpdateResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest MetricPack
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseMarketplaceMetricPacksUpdateResponse parses an HTTP response from a MarketplaceMetricPacksUpdateWithResponse call
+func ParseMarketplaceMetricPacksUpdateResponse(rsp *http.Response) (*MarketplaceMetricPacksUpdateResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &MarketplaceMetricPacksUpdateResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest MetricPack
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseMarketplaceMetricPointsCreateResponse parses an HTTP response from a MarketplaceMetricPointsCreateWithResponse call
 func ParseMarketplaceMetricPointsCreateResponse(rsp *http.Response) (*MarketplaceMetricPointsCreateResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -803840,6 +805407,32 @@ func ParseMarketplaceOfferingMetricsCreateResponse(rsp *http.Response) (*Marketp
 			return nil, err
 		}
 		response.JSON201 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseMarketplaceOfferingMetricsAdoptPackResponse parses an HTTP response from a MarketplaceOfferingMetricsAdoptPackWithResponse call
+func ParseMarketplaceOfferingMetricsAdoptPackResponse(rsp *http.Response) (*MarketplaceOfferingMetricsAdoptPackResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &MarketplaceOfferingMetricsAdoptPackResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest []OfferingMetric
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
 
 	}
 
