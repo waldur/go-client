@@ -23188,6 +23188,7 @@ const (
 	ProjectFieldEnumSlug                                 ProjectFieldEnum = "slug"
 	ProjectFieldEnumStaffNotes                           ProjectFieldEnum = "staff_notes"
 	ProjectFieldEnumStartDate                            ProjectFieldEnum = "start_date"
+	ProjectFieldEnumTeam                                 ProjectFieldEnum = "team"
 	ProjectFieldEnumTerminationMetadata                  ProjectFieldEnum = "termination_metadata"
 	ProjectFieldEnumType                                 ProjectFieldEnum = "type"
 	ProjectFieldEnumTypeName                             ProjectFieldEnum = "type_name"
@@ -23296,6 +23297,8 @@ func (e ProjectFieldEnum) Valid() bool {
 	case ProjectFieldEnumStaffNotes:
 		return true
 	case ProjectFieldEnumStartDate:
+		return true
+	case ProjectFieldEnumTeam:
 		return true
 	case ProjectFieldEnumTerminationMetadata:
 		return true
@@ -53987,10 +53990,15 @@ type LoadScienceDomainPresetRequest struct {
 
 // LoadScienceDomainPresetResponse defines model for LoadScienceDomainPresetResponse.
 type LoadScienceDomainPresetResponse struct {
-	CreatedDomains    int `json:"created_domains"`
-	CreatedSubdomains int `json:"created_subdomains"`
-	SkippedDomains    int `json:"skipped_domains"`
-	SkippedSubdomains int `json:"skipped_subdomains"`
+	// AlreadyLoaded Skipped because the portal already had them: the domains with the code and the name the preset gives them.
+	AlreadyLoaded []ScienceDomainPresetLoadedDomain `json:"already_loaded"`
+
+	// Conflicts Skipped because something else holds the code: a domain, with all its sub-domains, when a domain with another name does, and a sub-domain when one under another domain does. A sub-domain the same domain has under another name is skipped but not listed.
+	Conflicts         []ScienceDomainPresetConflict `json:"conflicts"`
+	CreatedDomains    int                           `json:"created_domains"`
+	CreatedSubdomains int                           `json:"created_subdomains"`
+	SkippedDomains    int                           `json:"skipped_domains"`
+	SkippedSubdomains int                           `json:"skipped_subdomains"`
 }
 
 // LockStats defines model for LockStats.
@@ -69961,6 +69969,9 @@ type Project struct {
 	// StartDate Project start date. Cannot be edited after the start date has arrived.
 	StartDate *openapi_types.Date `json:"start_date,omitempty"`
 
+	// Team Active roles on the project, one entry per user and role. Null when the current user may not list the project's team. Loaded only when requested with field=team.
+	Team *[]ProjectTeamMember `json:"team,omitempty"`
+
 	// TerminationMetadata Metadata about project termination (read-only)
 	TerminationMetadata *map[string]interface{} `json:"termination_metadata,omitempty"`
 	Type                *string                 `json:"type,omitempty"`
@@ -70752,6 +70763,16 @@ type ProjectStorageReport struct {
 
 	// Users UserIdentifier → local_username
 	Users map[string]string `json:"users"`
+}
+
+// ProjectTeamMember defines model for ProjectTeamMember.
+type ProjectTeamMember struct {
+	RoleName     *string             `json:"role_name,omitempty"`
+	RoleUuid     *openapi_types.UUID `json:"role_uuid,omitempty"`
+	UserEmail    *string             `json:"user_email,omitempty"`
+	UserFullName *string             `json:"user_full_name,omitempty"`
+	UserUsername *string             `json:"user_username,omitempty"`
+	UserUuid     *openapi_types.UUID `json:"user_uuid,omitempty"`
 }
 
 // ProjectTemplate defines model for ProjectTemplate.
@@ -80627,6 +80648,32 @@ type ScienceDomainPreset struct {
 	Description string `json:"description"`
 	Label       string `json:"label"`
 	Name        string `json:"name"`
+}
+
+// ScienceDomainPresetConflict defines model for ScienceDomainPresetConflict.
+type ScienceDomainPresetConflict struct {
+	Code string `json:"code"`
+
+	// ExistingDomainCode Code of the domain the existing sub-domain is under. Null when the conflict is about a domain.
+	ExistingDomainCode *string `json:"existing_domain_code"`
+
+	// ExistingDomainName Name of the domain the existing sub-domain is under. Null when the conflict is about a domain.
+	ExistingDomainName *string `json:"existing_domain_name"`
+
+	// ExistingName Name of the domain or sub-domain that already holds the code, the first by name if several do.
+	ExistingName string `json:"existing_name"`
+
+	// PresetName Name the preset gives to the domain or sub-domain with this code.
+	PresetName string `json:"preset_name"`
+}
+
+// ScienceDomainPresetLoadedDomain defines model for ScienceDomainPresetLoadedDomain.
+type ScienceDomainPresetLoadedDomain struct {
+	Code string `json:"code"`
+
+	// LoadedSubdomainsCount Number of the preset's sub-domains the domain already had, matched by code whatever their names.
+	LoadedSubdomainsCount int    `json:"loaded_subdomains_count"`
+	Name                  string `json:"name"`
 }
 
 // ScienceDomainRequest defines model for ScienceDomainRequest.
@@ -91679,6 +91726,9 @@ type EventsListParams struct {
 	// RelatedUserUuid Filter events related to a user: Feed scope, actor (context.user_uuid), or affected user (context.affected_user_uuid), or an invitation addressed to their email. Combined with OR. Staff/support may target any user; others only themselves.
 	RelatedUserUuid *openapi_types.UUID `form:"related_user_uuid,omitempty" json:"related_user_uuid,omitempty"`
 
+	// RoleUuid Role UUID. Matches changes to the role's definition, not its grants.
+	RoleUuid *openapi_types.UUID `form:"role_uuid,omitempty" json:"role_uuid,omitempty"`
+
 	// Scope Filter by scope URL.
 	Scope *string `form:"scope,omitempty" json:"scope,omitempty"`
 
@@ -91721,6 +91771,9 @@ type EventsCountParams struct {
 
 	// RelatedUserUuid Filter events related to a user: Feed scope, actor (context.user_uuid), or affected user (context.affected_user_uuid), or an invitation addressed to their email. Combined with OR. Staff/support may target any user; others only themselves.
 	RelatedUserUuid *openapi_types.UUID `form:"related_user_uuid,omitempty" json:"related_user_uuid,omitempty"`
+
+	// RoleUuid Role UUID. Matches changes to the role's definition, not its grants.
+	RoleUuid *openapi_types.UUID `form:"role_uuid,omitempty" json:"role_uuid,omitempty"`
 
 	// Scope Filter by scope URL.
 	Scope *string `form:"scope,omitempty" json:"scope,omitempty"`
@@ -102886,6 +102939,9 @@ type MarketplaceServiceProvidersCustomerProjectsListParams struct {
 	// Slug Slug
 	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
 
+	// StaffNotes Staff notes contain the given text. Only staff and support users may filter by it; for others it matches nothing.
+	StaffNotes *string `form:"staff_notes,omitempty" json:"staff_notes,omitempty"`
+
 	// StartDateAfter Return projects whose start date is on or after the given date.
 	StartDateAfter *openapi_types.Date `form:"start_date_after,omitempty" json:"start_date_after,omitempty"`
 
@@ -102895,7 +102951,7 @@ type MarketplaceServiceProvidersCustomerProjectsListParams struct {
 	// Started true: projects with no start date or one not after today. false: projects whose start date is after today.
 	Started *bool `form:"started,omitempty" json:"started,omitempty"`
 
-	// UserRole Role name or UUID; narrows user_uuid_with_active_role to that role and its organization copies.
+	// UserRole Role name or UUID, with its organization copies. Narrows user_uuid_with_active_role to that role; on its own, projects where anyone holds it. Only teams the current user may list are searched.
 	UserRole *string `form:"user_role,omitempty" json:"user_role,omitempty"`
 
 	// UserUuidWithActiveRole Filter projects where the given user has a role.
@@ -103002,6 +103058,9 @@ type MarketplaceServiceProvidersCustomerProjectsCountParams struct {
 	// Slug Slug
 	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
 
+	// StaffNotes Staff notes contain the given text. Only staff and support users may filter by it; for others it matches nothing.
+	StaffNotes *string `form:"staff_notes,omitempty" json:"staff_notes,omitempty"`
+
 	// StartDateAfter Return projects whose start date is on or after the given date.
 	StartDateAfter *openapi_types.Date `form:"start_date_after,omitempty" json:"start_date_after,omitempty"`
 
@@ -103011,7 +103070,7 @@ type MarketplaceServiceProvidersCustomerProjectsCountParams struct {
 	// Started true: projects with no start date or one not after today. false: projects whose start date is after today.
 	Started *bool `form:"started,omitempty" json:"started,omitempty"`
 
-	// UserRole Role name or UUID; narrows user_uuid_with_active_role to that role and its organization copies.
+	// UserRole Role name or UUID, with its organization copies. Narrows user_uuid_with_active_role to that role; on its own, projects where anyone holds it. Only teams the current user may list are searched.
 	UserRole *string `form:"user_role,omitempty" json:"user_role,omitempty"`
 
 	// UserUuidWithActiveRole Filter projects where the given user has a role.
@@ -104203,6 +104262,9 @@ type MarketplaceServiceProvidersProjectsListParams struct {
 	// Slug Slug
 	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
 
+	// StaffNotes Staff notes contain the given text. Only staff and support users may filter by it; for others it matches nothing.
+	StaffNotes *string `form:"staff_notes,omitempty" json:"staff_notes,omitempty"`
+
 	// StartDateAfter Return projects whose start date is on or after the given date.
 	StartDateAfter *openapi_types.Date `form:"start_date_after,omitempty" json:"start_date_after,omitempty"`
 
@@ -104212,7 +104274,7 @@ type MarketplaceServiceProvidersProjectsListParams struct {
 	// Started true: projects with no start date or one not after today. false: projects whose start date is after today.
 	Started *bool `form:"started,omitempty" json:"started,omitempty"`
 
-	// UserRole Role name or UUID; narrows user_uuid_with_active_role to that role and its organization copies.
+	// UserRole Role name or UUID, with its organization copies. Narrows user_uuid_with_active_role to that role; on its own, projects where anyone holds it. Only teams the current user may list are searched.
 	UserRole *string `form:"user_role,omitempty" json:"user_role,omitempty"`
 
 	// UserUuidWithActiveRole Filter projects where the given user has a role.
@@ -104316,6 +104378,9 @@ type MarketplaceServiceProvidersProjectsCountParams struct {
 	// Slug Slug
 	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
 
+	// StaffNotes Staff notes contain the given text. Only staff and support users may filter by it; for others it matches nothing.
+	StaffNotes *string `form:"staff_notes,omitempty" json:"staff_notes,omitempty"`
+
 	// StartDateAfter Return projects whose start date is on or after the given date.
 	StartDateAfter *openapi_types.Date `form:"start_date_after,omitempty" json:"start_date_after,omitempty"`
 
@@ -104325,7 +104390,7 @@ type MarketplaceServiceProvidersProjectsCountParams struct {
 	// Started true: projects with no start date or one not after today. false: projects whose start date is after today.
 	Started *bool `form:"started,omitempty" json:"started,omitempty"`
 
-	// UserRole Role name or UUID; narrows user_uuid_with_active_role to that role and its organization copies.
+	// UserRole Role name or UUID, with its organization copies. Narrows user_uuid_with_active_role to that role; on its own, projects where anyone holds it. Only teams the current user may list are searched.
 	UserRole *string `form:"user_role,omitempty" json:"user_role,omitempty"`
 
 	// UserUuidWithActiveRole Filter projects where the given user has a role.
@@ -108118,6 +108183,9 @@ type OpenportalUnmanagedProjectsListParams struct {
 	// Slug Slug
 	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
 
+	// StaffNotes Staff notes contain the given text. Only staff and support users may filter by it; for others it matches nothing.
+	StaffNotes *string `form:"staff_notes,omitempty" json:"staff_notes,omitempty"`
+
 	// StartDateAfter Return projects whose start date is on or after the given date.
 	StartDateAfter *openapi_types.Date `form:"start_date_after,omitempty" json:"start_date_after,omitempty"`
 
@@ -108127,7 +108195,7 @@ type OpenportalUnmanagedProjectsListParams struct {
 	// Started true: projects with no start date or one not after today. false: projects whose start date is after today.
 	Started *bool `form:"started,omitempty" json:"started,omitempty"`
 
-	// UserRole Role name or UUID; narrows user_uuid_with_active_role to that role and its organization copies.
+	// UserRole Role name or UUID, with its organization copies. Narrows user_uuid_with_active_role to that role; on its own, projects where anyone holds it. Only teams the current user may list are searched.
 	UserRole *string `form:"user_role,omitempty" json:"user_role,omitempty"`
 
 	// UserUuid Filter by user UUID.
@@ -108240,6 +108308,9 @@ type OpenportalUnmanagedProjectsCountParams struct {
 	// Slug Slug
 	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
 
+	// StaffNotes Staff notes contain the given text. Only staff and support users may filter by it; for others it matches nothing.
+	StaffNotes *string `form:"staff_notes,omitempty" json:"staff_notes,omitempty"`
+
 	// StartDateAfter Return projects whose start date is on or after the given date.
 	StartDateAfter *openapi_types.Date `form:"start_date_after,omitempty" json:"start_date_after,omitempty"`
 
@@ -108249,7 +108320,7 @@ type OpenportalUnmanagedProjectsCountParams struct {
 	// Started true: projects with no start date or one not after today. false: projects whose start date is after today.
 	Started *bool `form:"started,omitempty" json:"started,omitempty"`
 
-	// UserRole Role name or UUID; narrows user_uuid_with_active_role to that role and its organization copies.
+	// UserRole Role name or UUID, with its organization copies. Narrows user_uuid_with_active_role to that role; on its own, projects where anyone holds it. Only teams the current user may list are searched.
 	UserRole *string `form:"user_role,omitempty" json:"user_role,omitempty"`
 
 	// UserUuid Filter by user UUID.
@@ -108385,6 +108456,9 @@ type OpenportalUnmanagedProjectsHistoryListParams struct {
 	// Slug Slug
 	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
 
+	// StaffNotes Staff notes contain the given text. Only staff and support users may filter by it; for others it matches nothing.
+	StaffNotes *string `form:"staff_notes,omitempty" json:"staff_notes,omitempty"`
+
 	// StartDateAfter Return projects whose start date is on or after the given date.
 	StartDateAfter *openapi_types.Date `form:"start_date_after,omitempty" json:"start_date_after,omitempty"`
 
@@ -108394,7 +108468,7 @@ type OpenportalUnmanagedProjectsHistoryListParams struct {
 	// Started true: projects with no start date or one not after today. false: projects whose start date is after today.
 	Started *bool `form:"started,omitempty" json:"started,omitempty"`
 
-	// UserRole Role name or UUID; narrows user_uuid_with_active_role to that role and its organization copies.
+	// UserRole Role name or UUID, with its organization copies. Narrows user_uuid_with_active_role to that role; on its own, projects where anyone holds it. Only teams the current user may list are searched.
 	UserRole *string `form:"user_role,omitempty" json:"user_role,omitempty"`
 
 	// UserUuid Filter by user UUID.
@@ -112175,6 +112249,9 @@ type ProjectsListParams struct {
 	// Slug Slug
 	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
 
+	// StaffNotes Staff notes contain the given text. Only staff and support users may filter by it; for others it matches nothing.
+	StaffNotes *string `form:"staff_notes,omitempty" json:"staff_notes,omitempty"`
+
 	// StartDateAfter Return projects whose start date is on or after the given date.
 	StartDateAfter *openapi_types.Date `form:"start_date_after,omitempty" json:"start_date_after,omitempty"`
 
@@ -112184,7 +112261,7 @@ type ProjectsListParams struct {
 	// Started true: projects with no start date or one not after today. false: projects whose start date is after today.
 	Started *bool `form:"started,omitempty" json:"started,omitempty"`
 
-	// UserRole Role name or UUID; narrows user_uuid_with_active_role to that role and its organization copies.
+	// UserRole Role name or UUID, with its organization copies. Narrows user_uuid_with_active_role to that role; on its own, projects where anyone holds it. Only teams the current user may list are searched.
 	UserRole *string `form:"user_role,omitempty" json:"user_role,omitempty"`
 
 	// UserUuid Filter by user UUID.
@@ -112297,6 +112374,9 @@ type ProjectsCountParams struct {
 	// Slug Slug
 	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
 
+	// StaffNotes Staff notes contain the given text. Only staff and support users may filter by it; for others it matches nothing.
+	StaffNotes *string `form:"staff_notes,omitempty" json:"staff_notes,omitempty"`
+
 	// StartDateAfter Return projects whose start date is on or after the given date.
 	StartDateAfter *openapi_types.Date `form:"start_date_after,omitempty" json:"start_date_after,omitempty"`
 
@@ -112306,7 +112386,7 @@ type ProjectsCountParams struct {
 	// Started true: projects with no start date or one not after today. false: projects whose start date is after today.
 	Started *bool `form:"started,omitempty" json:"started,omitempty"`
 
-	// UserRole Role name or UUID; narrows user_uuid_with_active_role to that role and its organization copies.
+	// UserRole Role name or UUID, with its organization copies. Narrows user_uuid_with_active_role to that role; on its own, projects where anyone holds it. Only teams the current user may list are searched.
 	UserRole *string `form:"user_role,omitempty" json:"user_role,omitempty"`
 
 	// UserUuid Filter by user UUID.
@@ -112542,6 +112622,9 @@ type ProjectsHistoryListParams struct {
 	// Slug Slug
 	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
 
+	// StaffNotes Staff notes contain the given text. Only staff and support users may filter by it; for others it matches nothing.
+	StaffNotes *string `form:"staff_notes,omitempty" json:"staff_notes,omitempty"`
+
 	// StartDateAfter Return projects whose start date is on or after the given date.
 	StartDateAfter *openapi_types.Date `form:"start_date_after,omitempty" json:"start_date_after,omitempty"`
 
@@ -112551,7 +112634,7 @@ type ProjectsHistoryListParams struct {
 	// Started true: projects with no start date or one not after today. false: projects whose start date is after today.
 	Started *bool `form:"started,omitempty" json:"started,omitempty"`
 
-	// UserRole Role name or UUID; narrows user_uuid_with_active_role to that role and its organization copies.
+	// UserRole Role name or UUID, with its organization copies. Narrows user_uuid_with_active_role to that role; on its own, projects where anyone holds it. Only teams the current user may list are searched.
 	UserRole *string `form:"user_role,omitempty" json:"user_role,omitempty"`
 
 	// UserUuid Filter by user UUID.
@@ -294364,6 +294447,18 @@ func NewEventsListRequest(server string, params *EventsListParams) (*http.Reques
 
 		}
 
+		if params.RoleUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "role_uuid", *params.RoleUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.Scope != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "scope", *params.Scope, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uri"}); err != nil {
@@ -294577,6 +294672,18 @@ func NewEventsCountRequest(server string, params *EventsCountParams) (*http.Requ
 		if params.RelatedUserUuid != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "related_user_uuid", *params.RelatedUserUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.RoleUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "role_uuid", *params.RoleUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -385801,6 +385908,18 @@ func NewMarketplaceServiceProvidersCustomerProjectsListRequest(server string, se
 
 		}
 
+		if params.StaffNotes != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "staff_notes", *params.StaffNotes, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.StartDateAfter != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "start_date_after", *params.StartDateAfter, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date"}); err != nil {
@@ -386293,6 +386412,18 @@ func NewMarketplaceServiceProvidersCustomerProjectsCountRequest(server string, s
 		if params.Slug != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "slug", *params.Slug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.StaffNotes != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "staff_notes", *params.StaffNotes, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -391860,6 +391991,18 @@ func NewMarketplaceServiceProvidersProjectsListRequest(server string, servicePro
 
 		}
 
+		if params.StaffNotes != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "staff_notes", *params.StaffNotes, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.StartDateAfter != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "start_date_after", *params.StartDateAfter, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date"}); err != nil {
@@ -392344,6 +392487,18 @@ func NewMarketplaceServiceProvidersProjectsCountRequest(server string, servicePr
 		if params.Slug != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "slug", *params.Slug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.StaffNotes != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "staff_notes", *params.StaffNotes, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -424434,6 +424589,18 @@ func NewOpenportalUnmanagedProjectsListRequest(server string, params *Openportal
 
 		}
 
+		if params.StaffNotes != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "staff_notes", *params.StaffNotes, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.StartDateAfter != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "start_date_after", *params.StartDateAfter, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date"}); err != nil {
@@ -424947,6 +425114,18 @@ func NewOpenportalUnmanagedProjectsCountRequest(server string, params *Openporta
 		if params.Slug != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "slug", *params.Slug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.StaffNotes != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "staff_notes", *params.StaffNotes, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -426027,6 +426206,18 @@ func NewOpenportalUnmanagedProjectsHistoryListRequest(server string, uuid openap
 		if params.Slug != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "slug", *params.Slug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.StaffNotes != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "staff_notes", *params.StaffNotes, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -456050,6 +456241,18 @@ func NewProjectsListRequest(server string, params *ProjectsListParams) (*http.Re
 
 		}
 
+		if params.StaffNotes != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "staff_notes", *params.StaffNotes, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.StartDateAfter != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "start_date_after", *params.StartDateAfter, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date"}); err != nil {
@@ -456563,6 +456766,18 @@ func NewProjectsCountRequest(server string, params *ProjectsCountParams) (*http.
 		if params.Slug != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "slug", *params.Slug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.StaffNotes != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "staff_notes", *params.StaffNotes, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -458173,6 +458388,18 @@ func NewProjectsHistoryListRequest(server string, uuid openapi_types.UUID, param
 		if params.Slug != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "slug", *params.Slug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.StaffNotes != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "staff_notes", *params.StaffNotes, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
