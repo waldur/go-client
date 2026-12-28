@@ -36606,6 +36606,12 @@ type AssignmentItem struct {
 	Uuid          *openapi_types.UUID   `json:"uuid,omitempty"`
 }
 
+// AssignmentItemAcceptRequest defines model for AssignmentItemAcceptRequest.
+type AssignmentItemAcceptRequest struct {
+	// CoiConfirmed The reviewer confirms having no conflict of interest with the proposal, in the words of the item's coi_declaration_text. Required where the item's coi_confirmation_required says so.
+	CoiConfirmed *bool `json:"coi_confirmed,omitempty"`
+}
+
 // AssignmentItemDeclineRequest defines model for AssignmentItemDeclineRequest.
 type AssignmentItemDeclineRequest struct {
 	// Reason Reason for declining this assignment
@@ -56638,6 +56644,15 @@ type MyAssignmentBatchStatusEnum string
 // MyAssignmentItem defines model for MyAssignmentItem.
 type MyAssignmentItem struct {
 	AffinityScore *float64 `json:"affinity_score"`
+
+	// CoiConfirmationRequired Whether accepting the item takes confirming no conflict of interest with the proposal, which opens to the reviewer only then.
+	CoiConfirmationRequired bool `json:"coi_confirmation_required"`
+
+	// CoiDeclarationText The declaration to confirm. Empty for the platform's standard one, and when none is required.
+	CoiDeclarationText string `json:"coi_declaration_text"`
+
+	// ConflictCheck What the reviewer reads to decide on a conflict of interest before accepting, where the confirmation is required. Null once the item is answered or while a conflict is on record.
+	ConflictCheck *ConflictCheck `json:"conflict_check"`
 
 	// ExpiresAt Deadline for responding to this item.
 	ExpiresAt *time.Time `json:"expires_at"`
@@ -120878,6 +120893,9 @@ type AssignmentItemsPartialUpdateJSONRequestBody = PatchedAssignmentItemRequest
 // AssignmentItemsUpdateJSONRequestBody defines body for AssignmentItemsUpdate for application/json ContentType.
 type AssignmentItemsUpdateJSONRequestBody = AssignmentItemRequest
 
+// AssignmentItemsAcceptJSONRequestBody defines body for AssignmentItemsAccept for application/json ContentType.
+type AssignmentItemsAcceptJSONRequestBody = AssignmentItemAcceptRequest
+
 // AssignmentItemsDeclineJSONRequestBody defines body for AssignmentItemsDecline for application/json ContentType.
 type AssignmentItemsDeclineJSONRequestBody = AssignmentItemDeclineRequest
 
@@ -120886,6 +120904,9 @@ type AssignmentItemsForceUnblockJSONRequestBody = ForceUnblockRequest
 
 // AssignmentItemsReassignJSONRequestBody defines body for AssignmentItemsReassign for application/json ContentType.
 type AssignmentItemsReassignJSONRequestBody = ReassignItemRequest
+
+// AssignmentItemsReportConflictJSONRequestBody defines body for AssignmentItemsReportConflict for application/json ContentType.
+type AssignmentItemsReportConflictJSONRequestBody = ReportConflictRequest
 
 // AuthValimoCreateJSONRequestBody defines body for AuthValimoCreate for application/json ContentType.
 type AuthValimoCreateJSONRequestBody = AuthResultRequest
@@ -148475,10 +148496,17 @@ type ClientInterface interface {
 	// Takes a body of the `application/json` content type.
 	AssignmentItemsUpdate(ctx context.Context, uuid openapi_types.UUID, body AssignmentItemsUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// AssignmentItemsAccept performs a POST /api/assignment-items/{uuid}/accept/ (the `AssignmentItemsAccept` operationId) request.
+	// AssignmentItemsAcceptWithBody performs a POST /api/assignment-items/{uuid}/accept/ (the `AssignmentItemsAccept` operationId) request,
+	// with any type of body and a specified content type.
 	//
-	// Accept this assignment item. Creates a Review record.
-	AssignmentItemsAccept(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+	// Accept this assignment item. Creates a Review record. On a call asking its reviewers to confirm having no conflict of interest, coi_confirmed must be true: the review keeps the confirmation, and the full proposal opens to the reviewer. Only the reviewer can confirm.
+	AssignmentItemsAcceptWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AssignmentItemsAccept performs a POST /api/assignment-items/{uuid}/accept/ (the `AssignmentItemsAccept` operationId) request.
+	// Takes a body of the `application/json` content type.
+	//
+	// Accept this assignment item. Creates a Review record. On a call asking its reviewers to confirm having no conflict of interest, coi_confirmed must be true: the review keeps the confirmation, and the full proposal opens to the reviewer. Only the reviewer can confirm.
+	AssignmentItemsAccept(ctx context.Context, uuid openapi_types.UUID, body AssignmentItemsAcceptJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// AssignmentItemsDeclineWithBody performs a POST /api/assignment-items/{uuid}/decline/ (the `AssignmentItemsDecline` operationId) request,
 	// with any type of body and a specified content type.
@@ -148515,6 +148543,18 @@ type ClientInterface interface {
 	//
 	// Reassign this item to a different reviewer.
 	AssignmentItemsReassign(ctx context.Context, uuid openapi_types.UUID, body AssignmentItemsReassignJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AssignmentItemsReportConflictWithBody performs a POST /api/assignment-items/{uuid}/report-conflict/ (the `AssignmentItemsReportConflict` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Report a conflict of interest with the proposal instead of accepting the assignment. It blocks the assignment, and the call's managers are told: dismissing or waiving the conflict gives the assignment back. Only the reviewer can report it.
+	AssignmentItemsReportConflictWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AssignmentItemsReportConflict performs a POST /api/assignment-items/{uuid}/report-conflict/ (the `AssignmentItemsReportConflict` operationId) request.
+	// Takes a body of the `application/json` content type.
+	//
+	// Report a conflict of interest with the proposal instead of accepting the assignment. It blocks the assignment, and the call's managers are told: dismissing or waiving the conflict gives the assignment back. Only the reviewer can report it.
+	AssignmentItemsReportConflict(ctx context.Context, uuid openapi_types.UUID, body AssignmentItemsReportConflictJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// AssignmentItemsSuggestAlternativesRetrieve performs a GET /api/assignment-items/{uuid}/suggest_alternatives/ (the `AssignmentItemsSuggestAlternativesRetrieve` operationId) request.
 	//
@@ -179390,11 +179430,28 @@ func (c *Client) AssignmentItemsUpdate(ctx context.Context, uuid openapi_types.U
 	return c.Client.Do(req)
 }
 
-// AssignmentItemsAccept performs a POST /api/assignment-items/{uuid}/accept/ (the `AssignmentItemsAccept` operationId) request.
+// AssignmentItemsAcceptWithBody performs a POST /api/assignment-items/{uuid}/accept/ (the `AssignmentItemsAccept` operationId) request,
+// with any type of body and a specified content type.
 //
-// Accept this assignment item. Creates a Review record.
-func (c *Client) AssignmentItemsAccept(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewAssignmentItemsAcceptRequest(c.Server, uuid)
+// Accept this assignment item. Creates a Review record. On a call asking its reviewers to confirm having no conflict of interest, coi_confirmed must be true: the review keeps the confirmation, and the full proposal opens to the reviewer. Only the reviewer can confirm.
+func (c *Client) AssignmentItemsAcceptWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAssignmentItemsAcceptRequestWithBody(c.Server, uuid, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AssignmentItemsAccept performs a POST /api/assignment-items/{uuid}/accept/ (the `AssignmentItemsAccept` operationId) request.
+// Takes a body of the `application/json` content type.
+//
+// Accept this assignment item. Creates a Review record. On a call asking its reviewers to confirm having no conflict of interest, coi_confirmed must be true: the review keeps the confirmation, and the full proposal opens to the reviewer. Only the reviewer can confirm.
+func (c *Client) AssignmentItemsAccept(ctx context.Context, uuid openapi_types.UUID, body AssignmentItemsAcceptJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAssignmentItemsAcceptRequest(c.Server, uuid, body)
 	if err != nil {
 		return nil, err
 	}
@@ -179491,6 +179548,38 @@ func (c *Client) AssignmentItemsReassignWithBody(ctx context.Context, uuid opena
 // Reassign this item to a different reviewer.
 func (c *Client) AssignmentItemsReassign(ctx context.Context, uuid openapi_types.UUID, body AssignmentItemsReassignJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewAssignmentItemsReassignRequest(c.Server, uuid, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AssignmentItemsReportConflictWithBody performs a POST /api/assignment-items/{uuid}/report-conflict/ (the `AssignmentItemsReportConflict` operationId) request,
+// with any type of body and a specified content type.
+//
+// Report a conflict of interest with the proposal instead of accepting the assignment. It blocks the assignment, and the call's managers are told: dismissing or waiving the conflict gives the assignment back. Only the reviewer can report it.
+func (c *Client) AssignmentItemsReportConflictWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAssignmentItemsReportConflictRequestWithBody(c.Server, uuid, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AssignmentItemsReportConflict performs a POST /api/assignment-items/{uuid}/report-conflict/ (the `AssignmentItemsReportConflict` operationId) request.
+// Takes a body of the `application/json` content type.
+//
+// Report a conflict of interest with the proposal instead of accepting the assignment. It blocks the assignment, and the call's managers are told: dismissing or waiving the conflict gives the assignment back. Only the reviewer can report it.
+func (c *Client) AssignmentItemsReportConflict(ctx context.Context, uuid openapi_types.UUID, body AssignmentItemsReportConflictJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAssignmentItemsReportConflictRequest(c.Server, uuid, body)
 	if err != nil {
 		return nil, err
 	}
@@ -263406,8 +263495,19 @@ func NewAssignmentItemsUpdateRequestWithBody(server string, uuid openapi_types.U
 	return req, nil
 }
 
-// NewAssignmentItemsAcceptRequest constructs an http.Request for the AssignmentItemsAccept method
-func NewAssignmentItemsAcceptRequest(server string, uuid openapi_types.UUID) (*http.Request, error) {
+// NewAssignmentItemsAcceptRequest calls the generic AssignmentItemsAccept builder with application/json body
+func NewAssignmentItemsAcceptRequest(server string, uuid openapi_types.UUID, body AssignmentItemsAcceptJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewAssignmentItemsAcceptRequestWithBody(server, uuid, "application/json", bodyReader)
+}
+
+// NewAssignmentItemsAcceptRequestWithBody constructs an http.Request for the AssignmentItemsAccept method, with any body, and a specified content type
+func NewAssignmentItemsAcceptRequestWithBody(server string, uuid openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -263432,10 +263532,12 @@ func NewAssignmentItemsAcceptRequest(server string, uuid openapi_types.UUID) (*h
 		return nil, err
 	}
 
-	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
 	if err != nil {
 		return nil, err
 	}
+
+	req.Header.Add("Content-Type", contentType)
 
 	return req, nil
 }
@@ -263562,6 +263664,53 @@ func NewAssignmentItemsReassignRequestWithBody(server string, uuid openapi_types
 	}
 
 	operationPath := fmt.Sprintf("/api/assignment-items/%s/reassign/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewAssignmentItemsReportConflictRequest calls the generic AssignmentItemsReportConflict builder with application/json body
+func NewAssignmentItemsReportConflictRequest(server string, uuid openapi_types.UUID, body AssignmentItemsReportConflictJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewAssignmentItemsReportConflictRequestWithBody(server, uuid, "application/json", bodyReader)
+}
+
+// NewAssignmentItemsReportConflictRequestWithBody constructs an http.Request for the AssignmentItemsReportConflict method, with any body, and a specified content type
+func NewAssignmentItemsReportConflictRequestWithBody(server string, uuid openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/assignment-items/%s/report-conflict/", pathParam0)
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -535782,12 +535931,19 @@ type ClientWithResponsesInterface interface {
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	AssignmentItemsUpdateWithResponse(ctx context.Context, uuid openapi_types.UUID, body AssignmentItemsUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*AssignmentItemsUpdateResponse, error)
 
-	// AssignmentItemsAcceptWithResponse performs a POST /api/assignment-items/{uuid}/accept/ (the `AssignmentItemsAccept` operationId) request.
+	// AssignmentItemsAcceptWithBodyWithResponse performs a POST /api/assignment-items/{uuid}/accept/ (the `AssignmentItemsAccept` operationId) request,
+	// with any type of body and a specified content type.
 	//
-	// Accept this assignment item. Creates a Review record.
+	// Accept this assignment item. Creates a Review record. On a call asking its reviewers to confirm having no conflict of interest, coi_confirmed must be true: the review keeps the confirmation, and the full proposal opens to the reviewer. Only the reviewer can confirm.
 	//
 	// Returns a wrapper object for the known response body format(s).
-	AssignmentItemsAcceptWithResponse(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*AssignmentItemsAcceptResponse, error)
+	AssignmentItemsAcceptWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AssignmentItemsAcceptResponse, error)
+
+	// AssignmentItemsAcceptWithResponse performs a POST /api/assignment-items/{uuid}/accept/ (the `AssignmentItemsAccept` operationId) request.
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Accept this assignment item. Creates a Review record. On a call asking its reviewers to confirm having no conflict of interest, coi_confirmed must be true: the review keeps the confirmation, and the full proposal opens to the reviewer. Only the reviewer can confirm.
+	AssignmentItemsAcceptWithResponse(ctx context.Context, uuid openapi_types.UUID, body AssignmentItemsAcceptJSONRequestBody, reqEditors ...RequestEditorFn) (*AssignmentItemsAcceptResponse, error)
 
 	// AssignmentItemsDeclineWithBodyWithResponse performs a POST /api/assignment-items/{uuid}/decline/ (the `AssignmentItemsDecline` operationId) request,
 	// with any type of body and a specified content type.
@@ -535830,6 +535986,20 @@ type ClientWithResponsesInterface interface {
 	//
 	// Reassign this item to a different reviewer.
 	AssignmentItemsReassignWithResponse(ctx context.Context, uuid openapi_types.UUID, body AssignmentItemsReassignJSONRequestBody, reqEditors ...RequestEditorFn) (*AssignmentItemsReassignResponse, error)
+
+	// AssignmentItemsReportConflictWithBodyWithResponse performs a POST /api/assignment-items/{uuid}/report-conflict/ (the `AssignmentItemsReportConflict` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Report a conflict of interest with the proposal instead of accepting the assignment. It blocks the assignment, and the call's managers are told: dismissing or waiving the conflict gives the assignment back. Only the reviewer can report it.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	AssignmentItemsReportConflictWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AssignmentItemsReportConflictResponse, error)
+
+	// AssignmentItemsReportConflictWithResponse performs a POST /api/assignment-items/{uuid}/report-conflict/ (the `AssignmentItemsReportConflict` operationId) request.
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Report a conflict of interest with the proposal instead of accepting the assignment. It blocks the assignment, and the call's managers are told: dismissing or waiving the conflict gives the assignment back. Only the reviewer can report it.
+	AssignmentItemsReportConflictWithResponse(ctx context.Context, uuid openapi_types.UUID, body AssignmentItemsReportConflictJSONRequestBody, reqEditors ...RequestEditorFn) (*AssignmentItemsReportConflictResponse, error)
 
 	// AssignmentItemsSuggestAlternativesRetrieveWithResponse performs a GET /api/assignment-items/{uuid}/suggest_alternatives/ (the `AssignmentItemsSuggestAlternativesRetrieve` operationId) request.
 	//
@@ -575387,6 +575557,47 @@ func (r AssignmentItemsReassignResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r AssignmentItemsReassignResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type AssignmentItemsReportConflictResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *AssignmentItemResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r AssignmentItemsReportConflictResponse) GetJSON200() *AssignmentItemResponse {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r AssignmentItemsReportConflictResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r AssignmentItemsReportConflictResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r AssignmentItemsReportConflictResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r AssignmentItemsReportConflictResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -715615,13 +715826,26 @@ func (c *ClientWithResponses) AssignmentItemsUpdateWithResponse(ctx context.Cont
 	return ParseAssignmentItemsUpdateResponse(rsp)
 }
 
-// AssignmentItemsAcceptWithResponse performs a POST /api/assignment-items/{uuid}/accept/ (the `AssignmentItemsAccept` operationId) request.
+// AssignmentItemsAcceptWithBodyWithResponse performs a POST /api/assignment-items/{uuid}/accept/ (the `AssignmentItemsAccept` operationId) request,
+// with any type of body and a specified content type.
 //
-// Accept this assignment item. Creates a Review record.
+// Accept this assignment item. Creates a Review record. On a call asking its reviewers to confirm having no conflict of interest, coi_confirmed must be true: the review keeps the confirmation, and the full proposal opens to the reviewer. Only the reviewer can confirm.
 //
 // Returns a wrapper object for the known response body format(s).
-func (c *ClientWithResponses) AssignmentItemsAcceptWithResponse(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*AssignmentItemsAcceptResponse, error) {
-	rsp, err := c.AssignmentItemsAccept(ctx, uuid, reqEditors...)
+func (c *ClientWithResponses) AssignmentItemsAcceptWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AssignmentItemsAcceptResponse, error) {
+	rsp, err := c.AssignmentItemsAcceptWithBody(ctx, uuid, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAssignmentItemsAcceptResponse(rsp)
+}
+
+// AssignmentItemsAcceptWithResponse performs a POST /api/assignment-items/{uuid}/accept/ (the `AssignmentItemsAccept` operationId) request.
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Accept this assignment item. Creates a Review record. On a call asking its reviewers to confirm having no conflict of interest, coi_confirmed must be true: the review keeps the confirmation, and the full proposal opens to the reviewer. Only the reviewer can confirm.
+func (c *ClientWithResponses) AssignmentItemsAcceptWithResponse(ctx context.Context, uuid openapi_types.UUID, body AssignmentItemsAcceptJSONRequestBody, reqEditors ...RequestEditorFn) (*AssignmentItemsAcceptResponse, error) {
+	rsp, err := c.AssignmentItemsAccept(ctx, uuid, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -715704,6 +715928,32 @@ func (c *ClientWithResponses) AssignmentItemsReassignWithResponse(ctx context.Co
 		return nil, err
 	}
 	return ParseAssignmentItemsReassignResponse(rsp)
+}
+
+// AssignmentItemsReportConflictWithBodyWithResponse performs a POST /api/assignment-items/{uuid}/report-conflict/ (the `AssignmentItemsReportConflict` operationId) request,
+// with any type of body and a specified content type.
+//
+// Report a conflict of interest with the proposal instead of accepting the assignment. It blocks the assignment, and the call's managers are told: dismissing or waiving the conflict gives the assignment back. Only the reviewer can report it.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) AssignmentItemsReportConflictWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AssignmentItemsReportConflictResponse, error) {
+	rsp, err := c.AssignmentItemsReportConflictWithBody(ctx, uuid, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAssignmentItemsReportConflictResponse(rsp)
+}
+
+// AssignmentItemsReportConflictWithResponse performs a POST /api/assignment-items/{uuid}/report-conflict/ (the `AssignmentItemsReportConflict` operationId) request.
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Report a conflict of interest with the proposal instead of accepting the assignment. It blocks the assignment, and the call's managers are told: dismissing or waiving the conflict gives the assignment back. Only the reviewer can report it.
+func (c *ClientWithResponses) AssignmentItemsReportConflictWithResponse(ctx context.Context, uuid openapi_types.UUID, body AssignmentItemsReportConflictJSONRequestBody, reqEditors ...RequestEditorFn) (*AssignmentItemsReportConflictResponse, error) {
+	rsp, err := c.AssignmentItemsReportConflict(ctx, uuid, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAssignmentItemsReportConflictResponse(rsp)
 }
 
 // AssignmentItemsSuggestAlternativesRetrieveWithResponse performs a GET /api/assignment-items/{uuid}/suggest_alternatives/ (the `AssignmentItemsSuggestAlternativesRetrieve` operationId) request.
@@ -780656,6 +780906,32 @@ func ParseAssignmentItemsReassignResponse(rsp *http.Response) (*AssignmentItemsR
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest ReassignItemResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseAssignmentItemsReportConflictResponse parses an HTTP response from a AssignmentItemsReportConflictWithResponse call
+func ParseAssignmentItemsReportConflictResponse(rsp *http.Response) (*AssignmentItemsReportConflictResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &AssignmentItemsReportConflictResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AssignmentItemResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
