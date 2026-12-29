@@ -42746,6 +42746,7 @@ type ConstanceSettings struct {
 	ORCIDCLIENTSECRET                                *string                                                          `json:"ORCID_CLIENT_SECRET,omitempty"`
 	ORCIDREDIRECTURI                                 *string                                                          `json:"ORCID_REDIRECT_URI,omitempty"`
 	ORCIDSANDBOXMODE                                 *bool                                                            `json:"ORCID_SANDBOX_MODE,omitempty"`
+	OSNOTIFICATIONSENABLED                           *bool                                                            `json:"OS_NOTIFICATIONS_ENABLED,omitempty"`
 	PASSWORDFAILURESPERADDRESSCOOLOFFMINUTES         *int                                                             `json:"PASSWORD_FAILURES_PER_ADDRESS_COOLOFF_MINUTES,omitempty"`
 	PASSWORDFAILURESPERADDRESSLIMIT                  *int                                                             `json:"PASSWORD_FAILURES_PER_ADDRESS_LIMIT,omitempty"`
 	PASSWORDFAILURESPERADDRESSWINDOWMINUTES          *int                                                             `json:"PASSWORD_FAILURES_PER_ADDRESS_WINDOW_MINUTES,omitempty"`
@@ -43203,6 +43204,7 @@ type ConstanceSettingsRequest struct {
 	ORCIDCLIENTSECRET                                *string                                                                 `json:"ORCID_CLIENT_SECRET,omitempty"`
 	ORCIDREDIRECTURI                                 *string                                                                 `json:"ORCID_REDIRECT_URI,omitempty"`
 	ORCIDSANDBOXMODE                                 *bool                                                                   `json:"ORCID_SANDBOX_MODE,omitempty"`
+	OSNOTIFICATIONSENABLED                           *bool                                                                   `json:"OS_NOTIFICATIONS_ENABLED,omitempty"`
 	PASSWORDFAILURESPERADDRESSCOOLOFFMINUTES         *int                                                                    `json:"PASSWORD_FAILURES_PER_ADDRESS_COOLOFF_MINUTES,omitempty"`
 	PASSWORDFAILURESPERADDRESSLIMIT                  *int                                                                    `json:"PASSWORD_FAILURES_PER_ADDRESS_LIMIT,omitempty"`
 	PASSWORDFAILURESPERADDRESSWINDOWMINUTES          *int                                                                    `json:"PASSWORD_FAILURES_PER_ADDRESS_WINDOW_MINUTES,omitempty"`
@@ -43660,6 +43662,7 @@ type ConstanceSettingsRequestForm struct {
 	ORCIDCLIENTSECRET                                *string                                                                     `json:"ORCID_CLIENT_SECRET,omitempty"`
 	ORCIDREDIRECTURI                                 *string                                                                     `json:"ORCID_REDIRECT_URI,omitempty"`
 	ORCIDSANDBOXMODE                                 *bool                                                                       `json:"ORCID_SANDBOX_MODE,omitempty"`
+	OSNOTIFICATIONSENABLED                           *bool                                                                       `json:"OS_NOTIFICATIONS_ENABLED,omitempty"`
 	PASSWORDFAILURESPERADDRESSCOOLOFFMINUTES         *int                                                                        `json:"PASSWORD_FAILURES_PER_ADDRESS_COOLOFF_MINUTES,omitempty"`
 	PASSWORDFAILURESPERADDRESSLIMIT                  *int                                                                        `json:"PASSWORD_FAILURES_PER_ADDRESS_LIMIT,omitempty"`
 	PASSWORDFAILURESPERADDRESSWINDOWMINUTES          *int                                                                        `json:"PASSWORD_FAILURES_PER_ADDRESS_WINDOW_MINUTES,omitempty"`
@@ -44117,6 +44120,7 @@ type ConstanceSettingsRequestMultipart struct {
 	ORCIDCLIENTSECRET                                *string                                                                          `json:"ORCID_CLIENT_SECRET,omitempty"`
 	ORCIDREDIRECTURI                                 *string                                                                          `json:"ORCID_REDIRECT_URI,omitempty"`
 	ORCIDSANDBOXMODE                                 *bool                                                                            `json:"ORCID_SANDBOX_MODE,omitempty"`
+	OSNOTIFICATIONSENABLED                           *bool                                                                            `json:"OS_NOTIFICATIONS_ENABLED,omitempty"`
 	PASSWORDFAILURESPERADDRESSCOOLOFFMINUTES         *int                                                                             `json:"PASSWORD_FAILURES_PER_ADDRESS_COOLOFF_MINUTES,omitempty"`
 	PASSWORDFAILURESPERADDRESSLIMIT                  *int                                                                             `json:"PASSWORD_FAILURES_PER_ADDRESS_LIMIT,omitempty"`
 	PASSWORDFAILURESPERADDRESSWINDOWMINUTES          *int                                                                             `json:"PASSWORD_FAILURES_PER_ADDRESS_WINDOW_MINUTES,omitempty"`
@@ -64513,6 +64517,12 @@ type OrganizationalUser struct {
 // OriginEnum defines model for OriginEnum.
 type OriginEnum string
 
+// OsNotificationConfig defines model for OsNotificationConfig.
+type OsNotificationConfig struct {
+	Enabled        bool    `json:"enabled"`
+	VapidPublicKey *string `json:"vapid_public_key"`
+}
+
 // OutcomeEnum defines model for OutcomeEnum.
 type OutcomeEnum string
 
@@ -70865,11 +70875,17 @@ type ProjectUsageEntry struct {
 
 // ProjectUsageReport defines model for ProjectUsageReport.
 type ProjectUsageReport struct {
+	// ComponentUnits component_name → its unit. A component that is not listed is in usage_unit.
+	ComponentUnits *map[string]UsageUnit `json:"component_units,omitempty"`
+
 	// Project ProjectIdentifier string e.g. "aiproject.brics"
 	Project string `json:"project"`
 
 	// Reports "YYYY-MM-DD" → DailyProjectUsageReportJson
 	Reports map[string]DailyProjectUsageReport `json:"reports"`
+
+	// UsageUnit The unit of the usage figures. Absent from a cached report from before units, whose figures have 3600 counts to the unit.
+	UsageUnit *UsageUnit `json:"usage_unit,omitempty"`
 
 	// Users UserIdentifier → local_username. e.g. { "chris.aiproject.brics": "chris.aiproject" }
 	Users map[string]string `json:"users"`
@@ -84649,6 +84665,15 @@ type UsageTimeseriesBucket struct {
 	UsageTerminated *float64 `json:"usage_terminated,omitempty"`
 }
 
+// UsageUnit defines model for UsageUnit.
+type UsageUnit struct {
+	// CountsPerUnit How many counts (the seconds of a Usage) make one unit: 3600 for a unit of time, 1000000 for a currency.
+	CountsPerUnit int `json:"counts_per_unit"`
+
+	// Name e.g. "NHR", "GPUHR" or "GBP"
+	Name string `json:"name"`
+}
+
 // User defines model for User.
 type User struct {
 	ActiveIsds   *[]string `json:"active_isds,omitempty"`
@@ -86310,6 +86335,32 @@ type WebHookRequest struct {
 	EventGroups    *[]EventGroupsEnum      `json:"event_groups,omitempty"`
 	EventTypes     *[]EventTypesEnum       `json:"event_types,omitempty"`
 	IsActive       *bool                   `json:"is_active,omitempty"`
+}
+
+// WebPushKeysRequest defines model for WebPushKeysRequest.
+type WebPushKeysRequest struct {
+	Auth   string `json:"auth"`
+	P256dh string `json:"p256dh"`
+}
+
+// WebPushSubscribeRequest defines model for WebPushSubscribeRequest.
+type WebPushSubscribeRequest struct {
+	Endpoint  string             `json:"endpoint"`
+	Keys      WebPushKeysRequest `json:"keys"`
+	UserAgent *string            `json:"user_agent,omitempty"`
+}
+
+// WebPushSubscription defines model for WebPushSubscription.
+type WebPushSubscription struct {
+	Created    *time.Time          `json:"created,omitempty"`
+	Endpoint   *string             `json:"endpoint,omitempty"`
+	LastSeenAt *time.Time          `json:"last_seen_at,omitempty"`
+	Uuid       *openapi_types.UUID `json:"uuid,omitempty"`
+}
+
+// WebPushUnsubscribeRequest defines model for WebPushUnsubscribeRequest.
+type WebPushUnsubscribeRequest struct {
+	Endpoint string `json:"endpoint"`
 }
 
 // WebShellTicket defines model for WebShellTicket.
@@ -123531,6 +123582,12 @@ type OrganizationGroupsPartialUpdateJSONRequestBody = PatchedOrganizationGroupRe
 
 // OrganizationGroupsUpdateJSONRequestBody defines body for OrganizationGroupsUpdate for application/json ContentType.
 type OrganizationGroupsUpdateJSONRequestBody = OrganizationGroupRequest
+
+// OsNotificationsSubscriptionsCreateJSONRequestBody defines body for OsNotificationsSubscriptionsCreate for application/json ContentType.
+type OsNotificationsSubscriptionsCreateJSONRequestBody = WebPushSubscribeRequest
+
+// OsNotificationsSubscriptionsUnsubscribeJSONRequestBody defines body for OsNotificationsSubscriptionsUnsubscribe for application/json ContentType.
+type OsNotificationsSubscriptionsUnsubscribeJSONRequestBody = WebPushUnsubscribeRequest
 
 // OtlpV1MetricsJSONRequestBody defines body for OtlpV1Metrics for application/json ContentType.
 type OtlpV1MetricsJSONRequestBody OtlpV1MetricsJSONBody
@@ -168520,6 +168577,49 @@ type ClientInterface interface {
 	// OrganizationGroupsUpdate performs a PUT /api/organization-groups/{uuid}/ (the `OrganizationGroupsUpdate` operationId) request.
 	// Takes a body of the `application/json` content type.
 	OrganizationGroupsUpdate(ctx context.Context, uuid openapi_types.UUID, body OrganizationGroupsUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// OsNotificationsConfigRetrieve Get OS notification configuration
+	//
+	// Whether OS notifications are enabled and, when they are, the VAPID public key to pass to PushManager.subscribe as applicationServerKey.
+	//
+	// Corresponds with GET /api/os-notifications/config/ (the `OsNotificationsConfigRetrieve` operationId).
+	OsNotificationsConfigRetrieve(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// OsNotificationsSubscriptionsCreateWithBody Subscribe this browser to OS notifications
+	//
+	// Creates the subscription, or refreshes it when the endpoint is already known. Browsers post it again on every app load.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/os-notifications/subscriptions/ (the `OsNotificationsSubscriptionsCreate` operationId).
+	OsNotificationsSubscriptionsCreateWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// OsNotificationsSubscriptionsCreate Subscribe this browser to OS notifications
+	//
+	// Creates the subscription, or refreshes it when the endpoint is already known. Browsers post it again on every app load.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/os-notifications/subscriptions/ (the `OsNotificationsSubscriptionsCreate` operationId).
+	OsNotificationsSubscriptionsCreate(ctx context.Context, body OsNotificationsSubscriptionsCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// OsNotificationsSubscriptionsUnsubscribeWithBody Unsubscribe this browser from OS notifications
+	//
+	// Deletes the caller's subscription with this endpoint. Answers 204 whether or not there was one, and works while OS notifications are off, so a browser can always clean up after itself.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/os-notifications/subscriptions/unsubscribe/ (the `OsNotificationsSubscriptionsUnsubscribe` operationId).
+	OsNotificationsSubscriptionsUnsubscribeWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// OsNotificationsSubscriptionsUnsubscribe Unsubscribe this browser from OS notifications
+	//
+	// Deletes the caller's subscription with this endpoint. Answers 204 whether or not there was one, and works while OS notifications are off, so a browser can always clean up after itself.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/os-notifications/subscriptions/unsubscribe/ (the `OsNotificationsSubscriptionsUnsubscribe` operationId).
+	OsNotificationsSubscriptionsUnsubscribe(ctx context.Context, body OsNotificationsSubscriptionsUnsubscribeJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// OtlpV1MetricsWithBody Receive OTLP/HTTP metrics
 	//
@@ -230570,6 +230670,99 @@ func (c *Client) OrganizationGroupsUpdateWithBody(ctx context.Context, uuid open
 // Takes a body of the `application/json` content type.
 func (c *Client) OrganizationGroupsUpdate(ctx context.Context, uuid openapi_types.UUID, body OrganizationGroupsUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewOrganizationGroupsUpdateRequest(c.Server, uuid, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// OsNotificationsConfigRetrieve Get OS notification configuration
+//
+// Whether OS notifications are enabled and, when they are, the VAPID public key to pass to PushManager.subscribe as applicationServerKey.
+//
+// Corresponds with GET /api/os-notifications/config/ (the `OsNotificationsConfigRetrieve` operationId).
+func (c *Client) OsNotificationsConfigRetrieve(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOsNotificationsConfigRetrieveRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// OsNotificationsSubscriptionsCreateWithBody Subscribe this browser to OS notifications
+//
+// Creates the subscription, or refreshes it when the endpoint is already known. Browsers post it again on every app load.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/os-notifications/subscriptions/ (the `OsNotificationsSubscriptionsCreate` operationId).
+func (c *Client) OsNotificationsSubscriptionsCreateWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOsNotificationsSubscriptionsCreateRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// OsNotificationsSubscriptionsCreate Subscribe this browser to OS notifications
+//
+// Creates the subscription, or refreshes it when the endpoint is already known. Browsers post it again on every app load.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/os-notifications/subscriptions/ (the `OsNotificationsSubscriptionsCreate` operationId).
+func (c *Client) OsNotificationsSubscriptionsCreate(ctx context.Context, body OsNotificationsSubscriptionsCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOsNotificationsSubscriptionsCreateRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// OsNotificationsSubscriptionsUnsubscribeWithBody Unsubscribe this browser from OS notifications
+//
+// Deletes the caller's subscription with this endpoint. Answers 204 whether or not there was one, and works while OS notifications are off, so a browser can always clean up after itself.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/os-notifications/subscriptions/unsubscribe/ (the `OsNotificationsSubscriptionsUnsubscribe` operationId).
+func (c *Client) OsNotificationsSubscriptionsUnsubscribeWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOsNotificationsSubscriptionsUnsubscribeRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// OsNotificationsSubscriptionsUnsubscribe Unsubscribe this browser from OS notifications
+//
+// Deletes the caller's subscription with this endpoint. Answers 204 whether or not there was one, and works while OS notifications are off, so a browser can always clean up after itself.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/os-notifications/subscriptions/unsubscribe/ (the `OsNotificationsSubscriptionsUnsubscribe` operationId).
+func (c *Client) OsNotificationsSubscriptionsUnsubscribe(ctx context.Context, body OsNotificationsSubscriptionsUnsubscribeJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOsNotificationsSubscriptionsUnsubscribeRequest(c.Server, body)
 	if err != nil {
 		return nil, err
 	}
@@ -451264,6 +451457,113 @@ func NewOrganizationGroupsUpdateRequestWithBody(server string, uuid openapi_type
 	return req, nil
 }
 
+// NewOsNotificationsConfigRetrieveRequest constructs an http.Request for the OsNotificationsConfigRetrieve method
+func NewOsNotificationsConfigRetrieveRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/os-notifications/config/")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewOsNotificationsSubscriptionsCreateRequest calls the generic OsNotificationsSubscriptionsCreate builder with application/json body
+func NewOsNotificationsSubscriptionsCreateRequest(server string, body OsNotificationsSubscriptionsCreateJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewOsNotificationsSubscriptionsCreateRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewOsNotificationsSubscriptionsCreateRequestWithBody constructs an http.Request for the OsNotificationsSubscriptionsCreate method, with any body, and a specified content type
+func NewOsNotificationsSubscriptionsCreateRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/os-notifications/subscriptions/")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewOsNotificationsSubscriptionsUnsubscribeRequest calls the generic OsNotificationsSubscriptionsUnsubscribe builder with application/json body
+func NewOsNotificationsSubscriptionsUnsubscribeRequest(server string, body OsNotificationsSubscriptionsUnsubscribeJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewOsNotificationsSubscriptionsUnsubscribeRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewOsNotificationsSubscriptionsUnsubscribeRequestWithBody constructs an http.Request for the OsNotificationsSubscriptionsUnsubscribe method, with any body, and a specified content type
+func NewOsNotificationsSubscriptionsUnsubscribeRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/os-notifications/subscriptions/unsubscribe/")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewOtlpV1MetricsRequest calls the generic OtlpV1Metrics builder with application/json body
 func NewOtlpV1MetricsRequest(server string, body OtlpV1MetricsJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
@@ -559909,6 +560209,51 @@ type ClientWithResponsesInterface interface {
 	// OrganizationGroupsUpdateWithResponse performs a PUT /api/organization-groups/{uuid}/ (the `OrganizationGroupsUpdate` operationId) request.
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	OrganizationGroupsUpdateWithResponse(ctx context.Context, uuid openapi_types.UUID, body OrganizationGroupsUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*OrganizationGroupsUpdateResponse, error)
+
+	// OsNotificationsConfigRetrieveWithResponse Get OS notification configuration
+	//
+	// Whether OS notifications are enabled and, when they are, the VAPID public key to pass to PushManager.subscribe as applicationServerKey.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/os-notifications/config/ (the `OsNotificationsConfigRetrieve` operationId).
+	OsNotificationsConfigRetrieveWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*OsNotificationsConfigRetrieveResponse, error)
+
+	// OsNotificationsSubscriptionsCreateWithBodyWithResponse Subscribe this browser to OS notifications
+	//
+	// Creates the subscription, or refreshes it when the endpoint is already known. Browsers post it again on every app load.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/os-notifications/subscriptions/ (the `OsNotificationsSubscriptionsCreate` operationId).
+	OsNotificationsSubscriptionsCreateWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*OsNotificationsSubscriptionsCreateResponse, error)
+
+	// OsNotificationsSubscriptionsCreateWithResponse Subscribe this browser to OS notifications
+	//
+	// Creates the subscription, or refreshes it when the endpoint is already known. Browsers post it again on every app load.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/os-notifications/subscriptions/ (the `OsNotificationsSubscriptionsCreate` operationId).
+	OsNotificationsSubscriptionsCreateWithResponse(ctx context.Context, body OsNotificationsSubscriptionsCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*OsNotificationsSubscriptionsCreateResponse, error)
+
+	// OsNotificationsSubscriptionsUnsubscribeWithBodyWithResponse Unsubscribe this browser from OS notifications
+	//
+	// Deletes the caller's subscription with this endpoint. Answers 204 whether or not there was one, and works while OS notifications are off, so a browser can always clean up after itself.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/os-notifications/subscriptions/unsubscribe/ (the `OsNotificationsSubscriptionsUnsubscribe` operationId).
+	OsNotificationsSubscriptionsUnsubscribeWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*OsNotificationsSubscriptionsUnsubscribeResponse, error)
+
+	// OsNotificationsSubscriptionsUnsubscribeWithResponse Unsubscribe this browser from OS notifications
+	//
+	// Deletes the caller's subscription with this endpoint. Answers 204 whether or not there was one, and works while OS notifications are off, so a browser can always clean up after itself.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/os-notifications/subscriptions/unsubscribe/ (the `OsNotificationsSubscriptionsUnsubscribe` operationId).
+	OsNotificationsSubscriptionsUnsubscribeWithResponse(ctx context.Context, body OsNotificationsSubscriptionsUnsubscribeJSONRequestBody, reqEditors ...RequestEditorFn) (*OsNotificationsSubscriptionsUnsubscribeResponse, error)
 
 	// OtlpV1MetricsWithBodyWithResponse Receive OTLP/HTTP metrics
 	//
@@ -669381,6 +669726,129 @@ func (r OrganizationGroupsUpdateResponse) ContentType() string {
 	return ""
 }
 
+type OsNotificationsConfigRetrieveResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *OsNotificationConfig
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r OsNotificationsConfigRetrieveResponse) GetJSON200() *OsNotificationConfig {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r OsNotificationsConfigRetrieveResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r OsNotificationsConfigRetrieveResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r OsNotificationsConfigRetrieveResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r OsNotificationsConfigRetrieveResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type OsNotificationsSubscriptionsCreateResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *WebPushSubscription
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *WebPushSubscription
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r OsNotificationsSubscriptionsCreateResponse) GetJSON200() *WebPushSubscription {
+	return r.JSON200
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r OsNotificationsSubscriptionsCreateResponse) GetJSON201() *WebPushSubscription {
+	return r.JSON201
+}
+
+// GetBody returns the raw response body bytes
+func (r OsNotificationsSubscriptionsCreateResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r OsNotificationsSubscriptionsCreateResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r OsNotificationsSubscriptionsCreateResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r OsNotificationsSubscriptionsCreateResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type OsNotificationsSubscriptionsUnsubscribeResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// GetBody returns the raw response body bytes
+func (r OsNotificationsSubscriptionsUnsubscribeResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r OsNotificationsSubscriptionsUnsubscribeResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r OsNotificationsSubscriptionsUnsubscribeResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r OsNotificationsSubscriptionsUnsubscribeResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type OtlpV1MetricsResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -758474,6 +758942,81 @@ func (c *ClientWithResponses) OrganizationGroupsUpdateWithResponse(ctx context.C
 	return ParseOrganizationGroupsUpdateResponse(rsp)
 }
 
+// OsNotificationsConfigRetrieveWithResponse Get OS notification configuration
+//
+// Whether OS notifications are enabled and, when they are, the VAPID public key to pass to PushManager.subscribe as applicationServerKey.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/os-notifications/config/ (the `OsNotificationsConfigRetrieve` operationId).
+func (c *ClientWithResponses) OsNotificationsConfigRetrieveWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*OsNotificationsConfigRetrieveResponse, error) {
+	rsp, err := c.OsNotificationsConfigRetrieve(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseOsNotificationsConfigRetrieveResponse(rsp)
+}
+
+// OsNotificationsSubscriptionsCreateWithBodyWithResponse Subscribe this browser to OS notifications
+//
+// Creates the subscription, or refreshes it when the endpoint is already known. Browsers post it again on every app load.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/os-notifications/subscriptions/ (the `OsNotificationsSubscriptionsCreate` operationId).
+func (c *ClientWithResponses) OsNotificationsSubscriptionsCreateWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*OsNotificationsSubscriptionsCreateResponse, error) {
+	rsp, err := c.OsNotificationsSubscriptionsCreateWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseOsNotificationsSubscriptionsCreateResponse(rsp)
+}
+
+// OsNotificationsSubscriptionsCreateWithResponse Subscribe this browser to OS notifications
+//
+// Creates the subscription, or refreshes it when the endpoint is already known. Browsers post it again on every app load.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/os-notifications/subscriptions/ (the `OsNotificationsSubscriptionsCreate` operationId).
+func (c *ClientWithResponses) OsNotificationsSubscriptionsCreateWithResponse(ctx context.Context, body OsNotificationsSubscriptionsCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*OsNotificationsSubscriptionsCreateResponse, error) {
+	rsp, err := c.OsNotificationsSubscriptionsCreate(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseOsNotificationsSubscriptionsCreateResponse(rsp)
+}
+
+// OsNotificationsSubscriptionsUnsubscribeWithBodyWithResponse Unsubscribe this browser from OS notifications
+//
+// Deletes the caller's subscription with this endpoint. Answers 204 whether or not there was one, and works while OS notifications are off, so a browser can always clean up after itself.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/os-notifications/subscriptions/unsubscribe/ (the `OsNotificationsSubscriptionsUnsubscribe` operationId).
+func (c *ClientWithResponses) OsNotificationsSubscriptionsUnsubscribeWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*OsNotificationsSubscriptionsUnsubscribeResponse, error) {
+	rsp, err := c.OsNotificationsSubscriptionsUnsubscribeWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseOsNotificationsSubscriptionsUnsubscribeResponse(rsp)
+}
+
+// OsNotificationsSubscriptionsUnsubscribeWithResponse Unsubscribe this browser from OS notifications
+//
+// Deletes the caller's subscription with this endpoint. Answers 204 whether or not there was one, and works while OS notifications are off, so a browser can always clean up after itself.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/os-notifications/subscriptions/unsubscribe/ (the `OsNotificationsSubscriptionsUnsubscribe` operationId).
+func (c *ClientWithResponses) OsNotificationsSubscriptionsUnsubscribeWithResponse(ctx context.Context, body OsNotificationsSubscriptionsUnsubscribeJSONRequestBody, reqEditors ...RequestEditorFn) (*OsNotificationsSubscriptionsUnsubscribeResponse, error) {
+	rsp, err := c.OsNotificationsSubscriptionsUnsubscribe(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseOsNotificationsSubscriptionsUnsubscribeResponse(rsp)
+}
+
 // OtlpV1MetricsWithBodyWithResponse Receive OTLP/HTTP metrics
 //
 // Accepts an OpenTelemetry ExportMetricsServiceRequest as JSON or protobuf, optionally gzip-encoded. Each resource must carry the waldur.resource.uuid attribute; a metric's name is the key of a metric the resource's offering adopts. Gauge and Sum (delta or cumulative) are accepted; other types and refused points are counted in partial_success.
@@ -840631,6 +841174,84 @@ func ParseOrganizationGroupsUpdateResponse(rsp *http.Response) (*OrganizationGro
 		}
 		response.JSON200 = &dest
 
+	}
+
+	return response, nil
+}
+
+// ParseOsNotificationsConfigRetrieveResponse parses an HTTP response from a OsNotificationsConfigRetrieveWithResponse call
+func ParseOsNotificationsConfigRetrieveResponse(rsp *http.Response) (*OsNotificationsConfigRetrieveResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &OsNotificationsConfigRetrieveResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest OsNotificationConfig
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseOsNotificationsSubscriptionsCreateResponse parses an HTTP response from a OsNotificationsSubscriptionsCreateWithResponse call
+func ParseOsNotificationsSubscriptionsCreateResponse(rsp *http.Response) (*OsNotificationsSubscriptionsCreateResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &OsNotificationsSubscriptionsCreateResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest WebPushSubscription
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest WebPushSubscription
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case rsp.StatusCode == 404:
+		break // No content-type
+
+	}
+
+	return response, nil
+}
+
+// ParseOsNotificationsSubscriptionsUnsubscribeResponse parses an HTTP response from a OsNotificationsSubscriptionsUnsubscribeWithResponse call
+func ParseOsNotificationsSubscriptionsUnsubscribeResponse(rsp *http.Response) (*OsNotificationsSubscriptionsUnsubscribeResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &OsNotificationsSubscriptionsUnsubscribeResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
 	}
 
 	return response, nil
