@@ -70884,7 +70884,7 @@ type ProjectUsageReport struct {
 	// Reports "YYYY-MM-DD" → DailyProjectUsageReportJson
 	Reports map[string]DailyProjectUsageReport `json:"reports"`
 
-	// UsageUnit The unit of the usage figures. Absent from a cached report from before units, whose figures have 3600 counts to the unit.
+	// UsageUnit The unit of the usage figures. Absent from a cached report from before units whose award is not known: its figures have 3600 counts to the unit.
 	UsageUnit *UsageUnit `json:"usage_unit,omitempty"`
 
 	// Users UserIdentifier → local_username. e.g. { "chris.aiproject.brics": "chris.aiproject" }
