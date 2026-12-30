@@ -39251,6 +39251,9 @@ type CallProposalFieldConfig struct {
 	FieldScienceFields           *ProposalFieldStateEnum `json:"field_science_fields,omitempty"`
 	FieldSupportingDocumentation *ProposalFieldStateEnum `json:"field_supporting_documentation,omitempty"`
 
+	// Labels The call's own labels. A change touches only the labels it names; a blank one returns the field to the default label.
+	Labels *ProposalFieldLabels `json:"labels,omitempty"`
+
 	// MinimumSupportingDocuments How many supporting documents a proposal needs before it can be submitted, while supporting documentation is required. Ignored when it is optional or hidden.
 	MinimumSupportingDocuments *int `json:"minimum_supporting_documents,omitempty"`
 
@@ -39268,6 +39271,9 @@ type CallProposalFieldConfigRequest struct {
 	FieldProjectSummary          *ProposalFieldStateEnum `json:"field_project_summary,omitempty"`
 	FieldScienceFields           *ProposalFieldStateEnum `json:"field_science_fields,omitempty"`
 	FieldSupportingDocumentation *ProposalFieldStateEnum `json:"field_supporting_documentation,omitempty"`
+
+	// Labels The call's own labels. A change touches only the labels it names; a blank one returns the field to the default label.
+	Labels *ProposalFieldLabelsRequest `json:"labels,omitempty"`
 
 	// MinimumSupportingDocuments How many supporting documents a proposal needs before it can be submitted, while supporting documentation is required. Ignored when it is optional or hidden.
 	MinimumSupportingDocuments *int `json:"minimum_supporting_documents,omitempty"`
@@ -71274,6 +71280,28 @@ type ProposalFeedbackRequest struct {
 
 // ProposalFieldEnum defines model for ProposalFieldEnum.
 type ProposalFieldEnum string
+
+// ProposalFieldLabels defines model for ProposalFieldLabels.
+type ProposalFieldLabels struct {
+	ContactEmails           *string `json:"contact_emails,omitempty"`
+	Description             *string `json:"description,omitempty"`
+	Name                    *string `json:"name,omitempty"`
+	Panel                   *string `json:"panel,omitempty"`
+	ProjectSummary          *string `json:"project_summary,omitempty"`
+	ScienceFields           *string `json:"science_fields,omitempty"`
+	SupportingDocumentation *string `json:"supporting_documentation,omitempty"`
+}
+
+// ProposalFieldLabelsRequest defines model for ProposalFieldLabelsRequest.
+type ProposalFieldLabelsRequest struct {
+	ContactEmails           *string `json:"contact_emails,omitempty"`
+	Description             *string `json:"description,omitempty"`
+	Name                    *string `json:"name,omitempty"`
+	Panel                   *string `json:"panel,omitempty"`
+	ProjectSummary          *string `json:"project_summary,omitempty"`
+	ScienceFields           *string `json:"science_fields,omitempty"`
+	SupportingDocumentation *string `json:"supporting_documentation,omitempty"`
+}
 
 // ProposalFieldMetadata defines model for ProposalFieldMetadata.
 type ProposalFieldMetadata struct {
