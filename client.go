@@ -17522,6 +17522,7 @@ const (
 	OpenStackFlavorFieldEnumDisk        OpenStackFlavorFieldEnum = "disk"
 	OpenStackFlavorFieldEnumDisplayName OpenStackFlavorFieldEnum = "display_name"
 	OpenStackFlavorFieldEnumName        OpenStackFlavorFieldEnum = "name"
+	OpenStackFlavorFieldEnumPciAliases  OpenStackFlavorFieldEnum = "pci_aliases"
 	OpenStackFlavorFieldEnumRam         OpenStackFlavorFieldEnum = "ram"
 	OpenStackFlavorFieldEnumSettings    OpenStackFlavorFieldEnum = "settings"
 	OpenStackFlavorFieldEnumUrl         OpenStackFlavorFieldEnum = "url"
@@ -17540,6 +17541,8 @@ func (e OpenStackFlavorFieldEnum) Valid() bool {
 	case OpenStackFlavorFieldEnumDisplayName:
 		return true
 	case OpenStackFlavorFieldEnumName:
+		return true
+	case OpenStackFlavorFieldEnumPciAliases:
 		return true
 	case OpenStackFlavorFieldEnumRam:
 		return true
@@ -55083,6 +55086,9 @@ type MergedPluginOptions struct {
 	// BackendIdDisplayLabel Label used by UI for showing value of the backend_id
 	BackendIdDisplayLabel *string `json:"backend_id_display_label,omitempty"`
 
+	// BillFlavorGpus Bill GPUs by usage. The GPU model and count are read from pci_passthrough:alias in the server's flavor, for example B200_180G:1. Each model needs a usage component whose type is that name (B200_180G). Stopped servers keep their GPUs and stay billed for them, whatever bill_inactive_instances says; offloaded servers do not.
+	BillFlavorGpus *bool `json:"bill_flavor_gpus,omitempty"`
+
 	// BillInactiveInstances Bill the cores, RAM and other compute of instances that are not running (SHUTOFF, SUSPENDED, SHELVED, SHELVED_OFFLOADED) under usage-based billing (default: true). Storage is billed either way.
 	BillInactiveInstances *bool `json:"bill_inactive_instances,omitempty"`
 
@@ -55525,6 +55531,9 @@ type MergedPluginOptionsRequest struct {
 
 	// BackendIdDisplayLabel Label used by UI for showing value of the backend_id
 	BackendIdDisplayLabel *string `json:"backend_id_display_label,omitempty"`
+
+	// BillFlavorGpus Bill GPUs by usage. The GPU model and count are read from pci_passthrough:alias in the server's flavor, for example B200_180G:1. Each model needs a usage component whose type is that name (B200_180G). Stopped servers keep their GPUs and stay billed for them, whatever bill_inactive_instances says; offloaded servers do not.
+	BillFlavorGpus *bool `json:"bill_flavor_gpus,omitempty"`
 
 	// BillInactiveInstances Bill the cores, RAM and other compute of instances that are not running (SHUTOFF, SUSPENDED, SHELVED, SHELVED_OFFLOADED) under usage-based billing (default: true). Storage is billed either way.
 	BillInactiveInstances *bool `json:"bill_inactive_instances,omitempty"`
@@ -59366,6 +59375,12 @@ type OfferingPauseRequest struct {
 	PausedReason *string `json:"paused_reason,omitempty"`
 }
 
+// OfferingPciAliases defines model for OfferingPciAliases.
+type OfferingPciAliases struct {
+	// PciAliases PCI device aliases, such as GPU models, that flavors of the offering's cloud request.
+	PciAliases *[]string `json:"pci_aliases,omitempty"`
+}
+
 // OfferingPermission defines model for OfferingPermission.
 type OfferingPermission struct {
 	Created        *time.Time           `json:"created,omitempty"`
@@ -61091,6 +61106,9 @@ type OpenStackFlavor struct {
 	Disk        *int    `json:"disk,omitempty"`
 	DisplayName *string `json:"display_name,omitempty"`
 	Name        *string `json:"name,omitempty"`
+
+	// PciAliases Number of PCI devices, such as GPUs, by alias.
+	PciAliases *map[string]int `json:"pci_aliases,omitempty"`
 
 	// Ram Memory size in MiB
 	Ram      *int                `json:"ram,omitempty"`
@@ -80976,6 +80994,23 @@ type SendNotificationResponse struct {
 // SentimentEnum defines model for SentimentEnum.
 type SentimentEnum string
 
+// ServerComponentUsage defines model for ServerComponentUsage.
+type ServerComponentUsage struct {
+	BillingPeriod *openapi_types.Date `json:"billing_period,omitempty"`
+	ComponentType *string             `json:"component_type,omitempty"`
+	MeasuredUnit  *string             `json:"measured_unit,omitempty"`
+	PlanUuid      *openapi_types.UUID `json:"plan_uuid,omitempty"`
+	ResourceUuid  *openapi_types.UUID `json:"resource_uuid,omitempty"`
+
+	// ServerId Server ID in Nova.
+	ServerId *string `json:"server_id,omitempty"`
+
+	// ServerName Name of the server when it was last billed.
+	ServerName *string             `json:"server_name,omitempty"`
+	Usage      *string             `json:"usage,omitempty"`
+	Uuid       *openapi_types.UUID `json:"uuid,omitempty"`
+}
+
 // ServerInfo defines model for ServerInfo.
 type ServerInfo struct {
 	AuthUrl            string `json:"auth_url"`
@@ -96467,6 +96502,54 @@ type MarketplaceOpenstackDuplicateOfferingsCountParams struct {
 
 	// PageSize Number of results to return per page.
 	PageSize *PageSize `form:"page_size,omitempty" json:"page_size,omitempty"`
+}
+
+// MarketplaceOpenstackServerUsagesListParams defines parameters for MarketplaceOpenstackServerUsagesList.
+type MarketplaceOpenstackServerUsagesListParams struct {
+	// BillingPeriodMonth Billing period month
+	BillingPeriodMonth *float32 `form:"billing_period_month,omitempty" json:"billing_period_month,omitempty"`
+
+	// BillingPeriodYear Billing period year
+	BillingPeriodYear *float32 `form:"billing_period_year,omitempty" json:"billing_period_year,omitempty"`
+
+	// ComponentType Component type
+	ComponentType *string `form:"component_type,omitempty" json:"component_type,omitempty"`
+
+	// Page A page number within the paginated result set.
+	Page *Page `form:"page,omitempty" json:"page,omitempty"`
+
+	// PageSize Number of results to return per page.
+	PageSize *PageSize `form:"page_size,omitempty" json:"page_size,omitempty"`
+
+	// PlanUuid Plan UUID
+	PlanUuid *openapi_types.UUID `form:"plan_uuid,omitempty" json:"plan_uuid,omitempty"`
+
+	// ResourceUuid Resource UUID
+	ResourceUuid *openapi_types.UUID `form:"resource_uuid,omitempty" json:"resource_uuid,omitempty"`
+}
+
+// MarketplaceOpenstackServerUsagesCountParams defines parameters for MarketplaceOpenstackServerUsagesCount.
+type MarketplaceOpenstackServerUsagesCountParams struct {
+	// BillingPeriodMonth Billing period month
+	BillingPeriodMonth *float32 `form:"billing_period_month,omitempty" json:"billing_period_month,omitempty"`
+
+	// BillingPeriodYear Billing period year
+	BillingPeriodYear *float32 `form:"billing_period_year,omitempty" json:"billing_period_year,omitempty"`
+
+	// ComponentType Component type
+	ComponentType *string `form:"component_type,omitempty" json:"component_type,omitempty"`
+
+	// Page A page number within the paginated result set.
+	Page *Page `form:"page,omitempty" json:"page,omitempty"`
+
+	// PageSize Number of results to return per page.
+	PageSize *PageSize `form:"page_size,omitempty" json:"page_size,omitempty"`
+
+	// PlanUuid Plan UUID
+	PlanUuid *openapi_types.UUID `form:"plan_uuid,omitempty" json:"plan_uuid,omitempty"`
+
+	// ResourceUuid Resource UUID
+	ResourceUuid *openapi_types.UUID `form:"resource_uuid,omitempty" json:"resource_uuid,omitempty"`
 }
 
 // MarketplaceOrdersListParams defines parameters for MarketplaceOrdersList.
@@ -157109,6 +157192,24 @@ type ClientInterface interface {
 	// Corresponds with POST /api/marketplace-openstack-instance-metrics/{uuid}/update_now/ (the `MarketplaceOpenstackInstanceMetricsUpdateNow` operationId).
 	MarketplaceOpenstackInstanceMetricsUpdateNow(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// MarketplaceOpenstackOfferingPciAliasesRetrieve List the GPU models of an offering's cloud
+	//
+	// PCI device aliases requested by the flavors of the cloud behind an OpenStack tenant offering, for the offering's provider.
+	//
+	// Corresponds with GET /api/marketplace-openstack-offering-pci-aliases/{uuid}/ (the `MarketplaceOpenstackOfferingPciAliasesRetrieve` operationId).
+	MarketplaceOpenstackOfferingPciAliasesRetrieve(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// MarketplaceOpenstackServerUsagesList performs a GET /api/marketplace-openstack-server-usages/ (the `MarketplaceOpenstackServerUsagesList` operationId) request.
+	MarketplaceOpenstackServerUsagesList(ctx context.Context, params *MarketplaceOpenstackServerUsagesListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// MarketplaceOpenstackServerUsagesCount performs a HEAD /api/marketplace-openstack-server-usages/ (the `MarketplaceOpenstackServerUsagesCount` operationId) request.
+	//
+	// Get number of items in the collection matching the request parameters.
+	MarketplaceOpenstackServerUsagesCount(ctx context.Context, params *MarketplaceOpenstackServerUsagesCountParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// MarketplaceOpenstackServerUsagesRetrieve performs a GET /api/marketplace-openstack-server-usages/{uuid}/ (the `MarketplaceOpenstackServerUsagesRetrieve` operationId) request.
+	MarketplaceOpenstackServerUsagesRetrieve(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// MarketplaceOrdersList List orders
 	//
 	// Returns a paginated list of orders accessible to the current user. Orders are visible to service consumers (project/customer members with appropriate permissions) and service providers.
@@ -202639,6 +202740,64 @@ func (c *Client) MarketplaceOpenstackInstanceMetricsNormalUpdates(ctx context.Co
 // Corresponds with POST /api/marketplace-openstack-instance-metrics/{uuid}/update_now/ (the `MarketplaceOpenstackInstanceMetricsUpdateNow` operationId).
 func (c *Client) MarketplaceOpenstackInstanceMetricsUpdateNow(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewMarketplaceOpenstackInstanceMetricsUpdateNowRequest(c.Server, uuid)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// MarketplaceOpenstackOfferingPciAliasesRetrieve List the GPU models of an offering's cloud
+//
+// PCI device aliases requested by the flavors of the cloud behind an OpenStack tenant offering, for the offering's provider.
+//
+// Corresponds with GET /api/marketplace-openstack-offering-pci-aliases/{uuid}/ (the `MarketplaceOpenstackOfferingPciAliasesRetrieve` operationId).
+func (c *Client) MarketplaceOpenstackOfferingPciAliasesRetrieve(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewMarketplaceOpenstackOfferingPciAliasesRetrieveRequest(c.Server, uuid)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// MarketplaceOpenstackServerUsagesList performs a GET /api/marketplace-openstack-server-usages/ (the `MarketplaceOpenstackServerUsagesList` operationId) request.
+func (c *Client) MarketplaceOpenstackServerUsagesList(ctx context.Context, params *MarketplaceOpenstackServerUsagesListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewMarketplaceOpenstackServerUsagesListRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// MarketplaceOpenstackServerUsagesCount performs a HEAD /api/marketplace-openstack-server-usages/ (the `MarketplaceOpenstackServerUsagesCount` operationId) request.
+//
+// Get number of items in the collection matching the request parameters.
+func (c *Client) MarketplaceOpenstackServerUsagesCount(ctx context.Context, params *MarketplaceOpenstackServerUsagesCountParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewMarketplaceOpenstackServerUsagesCountRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// MarketplaceOpenstackServerUsagesRetrieve performs a GET /api/marketplace-openstack-server-usages/{uuid}/ (the `MarketplaceOpenstackServerUsagesRetrieve` operationId) request.
+func (c *Client) MarketplaceOpenstackServerUsagesRetrieve(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewMarketplaceOpenstackServerUsagesRetrieveRequest(c.Server, uuid)
 	if err != nil {
 		return nil, err
 	}
@@ -341502,6 +341661,326 @@ func NewMarketplaceOpenstackInstanceMetricsUpdateNowRequest(server string, uuid 
 	}
 
 	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewMarketplaceOpenstackOfferingPciAliasesRetrieveRequest constructs an http.Request for the MarketplaceOpenstackOfferingPciAliasesRetrieve method
+func NewMarketplaceOpenstackOfferingPciAliasesRetrieveRequest(server string, uuid openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/marketplace-openstack-offering-pci-aliases/%s/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewMarketplaceOpenstackServerUsagesListRequest constructs an http.Request for the MarketplaceOpenstackServerUsagesList method
+func NewMarketplaceOpenstackServerUsagesListRequest(server string, params *MarketplaceOpenstackServerUsagesListParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/marketplace-openstack-server-usages/")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.BillingPeriodMonth != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "billing_period_month", *params.BillingPeriodMonth, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "number", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.BillingPeriodYear != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "billing_period_year", *params.BillingPeriodYear, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "number", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ComponentType != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "component_type", *params.ComponentType, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Page != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page", *params.Page, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PageSize != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page_size", *params.PageSize, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PlanUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "plan_uuid", *params.PlanUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ResourceUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "resource_uuid", *params.ResourceUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewMarketplaceOpenstackServerUsagesCountRequest constructs an http.Request for the MarketplaceOpenstackServerUsagesCount method
+func NewMarketplaceOpenstackServerUsagesCountRequest(server string, params *MarketplaceOpenstackServerUsagesCountParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/marketplace-openstack-server-usages/")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.BillingPeriodMonth != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "billing_period_month", *params.BillingPeriodMonth, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "number", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.BillingPeriodYear != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "billing_period_year", *params.BillingPeriodYear, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "number", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ComponentType != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "component_type", *params.ComponentType, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Page != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page", *params.Page, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PageSize != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page_size", *params.PageSize, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PlanUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "plan_uuid", *params.PlanUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ResourceUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "resource_uuid", *params.ResourceUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodHead, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewMarketplaceOpenstackServerUsagesRetrieveRequest constructs an http.Request for the MarketplaceOpenstackServerUsagesRetrieve method
+func NewMarketplaceOpenstackServerUsagesRetrieveRequest(server string, uuid openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/marketplace-openstack-server-usages/%s/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
 	if err != nil {
 		return nil, err
 	}
@@ -546859,6 +547338,32 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /api/marketplace-openstack-instance-metrics/{uuid}/update_now/ (the `MarketplaceOpenstackInstanceMetricsUpdateNow` operationId).
 	MarketplaceOpenstackInstanceMetricsUpdateNowWithResponse(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*MarketplaceOpenstackInstanceMetricsUpdateNowResponse, error)
 
+	// MarketplaceOpenstackOfferingPciAliasesRetrieveWithResponse List the GPU models of an offering's cloud
+	//
+	// PCI device aliases requested by the flavors of the cloud behind an OpenStack tenant offering, for the offering's provider.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/marketplace-openstack-offering-pci-aliases/{uuid}/ (the `MarketplaceOpenstackOfferingPciAliasesRetrieve` operationId).
+	MarketplaceOpenstackOfferingPciAliasesRetrieveWithResponse(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*MarketplaceOpenstackOfferingPciAliasesRetrieveResponse, error)
+
+	// MarketplaceOpenstackServerUsagesListWithResponse performs a GET /api/marketplace-openstack-server-usages/ (the `MarketplaceOpenstackServerUsagesList` operationId) request.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	MarketplaceOpenstackServerUsagesListWithResponse(ctx context.Context, params *MarketplaceOpenstackServerUsagesListParams, reqEditors ...RequestEditorFn) (*MarketplaceOpenstackServerUsagesListResponse, error)
+
+	// MarketplaceOpenstackServerUsagesCountWithResponse performs a HEAD /api/marketplace-openstack-server-usages/ (the `MarketplaceOpenstackServerUsagesCount` operationId) request.
+	//
+	// Get number of items in the collection matching the request parameters.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	MarketplaceOpenstackServerUsagesCountWithResponse(ctx context.Context, params *MarketplaceOpenstackServerUsagesCountParams, reqEditors ...RequestEditorFn) (*MarketplaceOpenstackServerUsagesCountResponse, error)
+
+	// MarketplaceOpenstackServerUsagesRetrieveWithResponse performs a GET /api/marketplace-openstack-server-usages/{uuid}/ (the `MarketplaceOpenstackServerUsagesRetrieve` operationId) request.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	MarketplaceOpenstackServerUsagesRetrieveWithResponse(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*MarketplaceOpenstackServerUsagesRetrieveResponse, error)
+
 	// MarketplaceOrdersListWithResponse List orders
 	//
 	// Returns a paginated list of orders accessible to the current user. Orders are visible to service consumers (project/customer members with appropriate permissions) and service providers.
@@ -619894,6 +620399,170 @@ func (r MarketplaceOpenstackInstanceMetricsUpdateNowResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r MarketplaceOpenstackInstanceMetricsUpdateNowResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type MarketplaceOpenstackOfferingPciAliasesRetrieveResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *OfferingPciAliases
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r MarketplaceOpenstackOfferingPciAliasesRetrieveResponse) GetJSON200() *OfferingPciAliases {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r MarketplaceOpenstackOfferingPciAliasesRetrieveResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r MarketplaceOpenstackOfferingPciAliasesRetrieveResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r MarketplaceOpenstackOfferingPciAliasesRetrieveResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r MarketplaceOpenstackOfferingPciAliasesRetrieveResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+// MarketplaceOpenstackServerUsagesListResponse200Headers the declared response headers of an HTTP 200 response for MarketplaceOpenstackServerUsagesList
+type MarketplaceOpenstackServerUsagesListResponse200Headers struct {
+	XResultCount *int
+}
+
+type MarketplaceOpenstackServerUsagesListResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *[]ServerComponentUsage
+	// Headers200 the parsed response headers for an HTTP 200 response
+	Headers200 *MarketplaceOpenstackServerUsagesListResponse200Headers
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r MarketplaceOpenstackServerUsagesListResponse) GetJSON200() *[]ServerComponentUsage {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r MarketplaceOpenstackServerUsagesListResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r MarketplaceOpenstackServerUsagesListResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r MarketplaceOpenstackServerUsagesListResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r MarketplaceOpenstackServerUsagesListResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type MarketplaceOpenstackServerUsagesCountResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// GetBody returns the raw response body bytes
+func (r MarketplaceOpenstackServerUsagesCountResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r MarketplaceOpenstackServerUsagesCountResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r MarketplaceOpenstackServerUsagesCountResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r MarketplaceOpenstackServerUsagesCountResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type MarketplaceOpenstackServerUsagesRetrieveResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ServerComponentUsage
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r MarketplaceOpenstackServerUsagesRetrieveResponse) GetJSON200() *ServerComponentUsage {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r MarketplaceOpenstackServerUsagesRetrieveResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r MarketplaceOpenstackServerUsagesRetrieveResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r MarketplaceOpenstackServerUsagesRetrieveResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r MarketplaceOpenstackServerUsagesRetrieveResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -735654,6 +736323,56 @@ func (c *ClientWithResponses) MarketplaceOpenstackInstanceMetricsUpdateNowWithRe
 	return ParseMarketplaceOpenstackInstanceMetricsUpdateNowResponse(rsp)
 }
 
+// MarketplaceOpenstackOfferingPciAliasesRetrieveWithResponse List the GPU models of an offering's cloud
+//
+// PCI device aliases requested by the flavors of the cloud behind an OpenStack tenant offering, for the offering's provider.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/marketplace-openstack-offering-pci-aliases/{uuid}/ (the `MarketplaceOpenstackOfferingPciAliasesRetrieve` operationId).
+func (c *ClientWithResponses) MarketplaceOpenstackOfferingPciAliasesRetrieveWithResponse(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*MarketplaceOpenstackOfferingPciAliasesRetrieveResponse, error) {
+	rsp, err := c.MarketplaceOpenstackOfferingPciAliasesRetrieve(ctx, uuid, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseMarketplaceOpenstackOfferingPciAliasesRetrieveResponse(rsp)
+}
+
+// MarketplaceOpenstackServerUsagesListWithResponse performs a GET /api/marketplace-openstack-server-usages/ (the `MarketplaceOpenstackServerUsagesList` operationId) request.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) MarketplaceOpenstackServerUsagesListWithResponse(ctx context.Context, params *MarketplaceOpenstackServerUsagesListParams, reqEditors ...RequestEditorFn) (*MarketplaceOpenstackServerUsagesListResponse, error) {
+	rsp, err := c.MarketplaceOpenstackServerUsagesList(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseMarketplaceOpenstackServerUsagesListResponse(rsp)
+}
+
+// MarketplaceOpenstackServerUsagesCountWithResponse performs a HEAD /api/marketplace-openstack-server-usages/ (the `MarketplaceOpenstackServerUsagesCount` operationId) request.
+//
+// Get number of items in the collection matching the request parameters.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) MarketplaceOpenstackServerUsagesCountWithResponse(ctx context.Context, params *MarketplaceOpenstackServerUsagesCountParams, reqEditors ...RequestEditorFn) (*MarketplaceOpenstackServerUsagesCountResponse, error) {
+	rsp, err := c.MarketplaceOpenstackServerUsagesCount(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseMarketplaceOpenstackServerUsagesCountResponse(rsp)
+}
+
+// MarketplaceOpenstackServerUsagesRetrieveWithResponse performs a GET /api/marketplace-openstack-server-usages/{uuid}/ (the `MarketplaceOpenstackServerUsagesRetrieve` operationId) request.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) MarketplaceOpenstackServerUsagesRetrieveWithResponse(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*MarketplaceOpenstackServerUsagesRetrieveResponse, error) {
+	rsp, err := c.MarketplaceOpenstackServerUsagesRetrieve(ctx, uuid, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseMarketplaceOpenstackServerUsagesRetrieveResponse(rsp)
+}
+
 // MarketplaceOrdersListWithResponse List orders
 //
 // Returns a paginated list of orders accessible to the current user. Orders are visible to service consumers (project/customer members with appropriate permissions) and service providers.
@@ -809412,6 +810131,113 @@ func ParseMarketplaceOpenstackInstanceMetricsUpdateNowResponse(rsp *http.Respons
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest InstanceMetricsPolling
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseMarketplaceOpenstackOfferingPciAliasesRetrieveResponse parses an HTTP response from a MarketplaceOpenstackOfferingPciAliasesRetrieveWithResponse call
+func ParseMarketplaceOpenstackOfferingPciAliasesRetrieveResponse(rsp *http.Response) (*MarketplaceOpenstackOfferingPciAliasesRetrieveResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &MarketplaceOpenstackOfferingPciAliasesRetrieveResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest OfferingPciAliases
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseMarketplaceOpenstackServerUsagesListResponse parses an HTTP response from a MarketplaceOpenstackServerUsagesListWithResponse call
+func ParseMarketplaceOpenstackServerUsagesListResponse(rsp *http.Response) (*MarketplaceOpenstackServerUsagesListResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &MarketplaceOpenstackServerUsagesListResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest []ServerComponentUsage
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 200:
+		var headers MarketplaceOpenstackServerUsagesListResponse200Headers
+		if values := rsp.Header.Values("x-result-count"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "x-result-count", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XResultCount = &value
+		}
+		response.Headers200 = &headers
+	}
+
+	return response, nil
+}
+
+// ParseMarketplaceOpenstackServerUsagesCountResponse parses an HTTP response from a MarketplaceOpenstackServerUsagesCountWithResponse call
+func ParseMarketplaceOpenstackServerUsagesCountResponse(rsp *http.Response) (*MarketplaceOpenstackServerUsagesCountResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &MarketplaceOpenstackServerUsagesCountResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParseMarketplaceOpenstackServerUsagesRetrieveResponse parses an HTTP response from a MarketplaceOpenstackServerUsagesRetrieveWithResponse call
+func ParseMarketplaceOpenstackServerUsagesRetrieveResponse(rsp *http.Response) (*MarketplaceOpenstackServerUsagesRetrieveResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &MarketplaceOpenstackServerUsagesRetrieveResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ServerComponentUsage
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
