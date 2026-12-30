@@ -42755,7 +42755,6 @@ type ConstanceSettings struct {
 	ORCIDCLIENTSECRET                                *string                                                          `json:"ORCID_CLIENT_SECRET,omitempty"`
 	ORCIDREDIRECTURI                                 *string                                                          `json:"ORCID_REDIRECT_URI,omitempty"`
 	ORCIDSANDBOXMODE                                 *bool                                                            `json:"ORCID_SANDBOX_MODE,omitempty"`
-	OSNOTIFICATIONSENABLED                           *bool                                                            `json:"OS_NOTIFICATIONS_ENABLED,omitempty"`
 	PASSWORDFAILURESPERADDRESSCOOLOFFMINUTES         *int                                                             `json:"PASSWORD_FAILURES_PER_ADDRESS_COOLOFF_MINUTES,omitempty"`
 	PASSWORDFAILURESPERADDRESSLIMIT                  *int                                                             `json:"PASSWORD_FAILURES_PER_ADDRESS_LIMIT,omitempty"`
 	PASSWORDFAILURESPERADDRESSWINDOWMINUTES          *int                                                             `json:"PASSWORD_FAILURES_PER_ADDRESS_WINDOW_MINUTES,omitempty"`
@@ -42771,6 +42770,7 @@ type ConstanceSettings struct {
 	PROJECTNAMEREGEXERRORMESSAGE                     *string                                                          `json:"PROJECT_NAME_REGEX_ERROR_MESSAGE,omitempty"`
 	PROPOSALDASHBOARDREVIEWSDUEWITHINDAYS            *int                                                             `json:"PROPOSAL_DASHBOARD_REVIEWS_DUE_WITHIN_DAYS,omitempty"`
 	PROPOSALREVIEWDURATION                           *int                                                             `json:"PROPOSAL_REVIEW_DURATION,omitempty"`
+	PUSHNOTIFICATIONSENABLED                         *bool                                                            `json:"PUSH_NOTIFICATIONS_ENABLED,omitempty"`
 	RANCHERUSERNAMEINPUTLABEL                        *string                                                          `json:"RANCHER_USERNAME_INPUT_LABEL,omitempty"`
 	REAUTHENTICATIONGRANTLIFETIMESECONDS             *int                                                             `json:"REAUTHENTICATION_GRANT_LIFETIME_SECONDS,omitempty"`
 	REAUTHENTICATIONREVEALREUSESECONDS               *int                                                             `json:"REAUTHENTICATION_REVEAL_REUSE_SECONDS,omitempty"`
@@ -43213,7 +43213,6 @@ type ConstanceSettingsRequest struct {
 	ORCIDCLIENTSECRET                                *string                                                                 `json:"ORCID_CLIENT_SECRET,omitempty"`
 	ORCIDREDIRECTURI                                 *string                                                                 `json:"ORCID_REDIRECT_URI,omitempty"`
 	ORCIDSANDBOXMODE                                 *bool                                                                   `json:"ORCID_SANDBOX_MODE,omitempty"`
-	OSNOTIFICATIONSENABLED                           *bool                                                                   `json:"OS_NOTIFICATIONS_ENABLED,omitempty"`
 	PASSWORDFAILURESPERADDRESSCOOLOFFMINUTES         *int                                                                    `json:"PASSWORD_FAILURES_PER_ADDRESS_COOLOFF_MINUTES,omitempty"`
 	PASSWORDFAILURESPERADDRESSLIMIT                  *int                                                                    `json:"PASSWORD_FAILURES_PER_ADDRESS_LIMIT,omitempty"`
 	PASSWORDFAILURESPERADDRESSWINDOWMINUTES          *int                                                                    `json:"PASSWORD_FAILURES_PER_ADDRESS_WINDOW_MINUTES,omitempty"`
@@ -43229,6 +43228,7 @@ type ConstanceSettingsRequest struct {
 	PROJECTNAMEREGEXERRORMESSAGE                     *string                                                                 `json:"PROJECT_NAME_REGEX_ERROR_MESSAGE,omitempty"`
 	PROPOSALDASHBOARDREVIEWSDUEWITHINDAYS            *int                                                                    `json:"PROPOSAL_DASHBOARD_REVIEWS_DUE_WITHIN_DAYS,omitempty"`
 	PROPOSALREVIEWDURATION                           *int                                                                    `json:"PROPOSAL_REVIEW_DURATION,omitempty"`
+	PUSHNOTIFICATIONSENABLED                         *bool                                                                   `json:"PUSH_NOTIFICATIONS_ENABLED,omitempty"`
 	RANCHERUSERNAMEINPUTLABEL                        *string                                                                 `json:"RANCHER_USERNAME_INPUT_LABEL,omitempty"`
 	REAUTHENTICATIONGRANTLIFETIMESECONDS             *int                                                                    `json:"REAUTHENTICATION_GRANT_LIFETIME_SECONDS,omitempty"`
 	REAUTHENTICATIONREVEALREUSESECONDS               *int                                                                    `json:"REAUTHENTICATION_REVEAL_REUSE_SECONDS,omitempty"`
@@ -43671,7 +43671,6 @@ type ConstanceSettingsRequestForm struct {
 	ORCIDCLIENTSECRET                                *string                                                                     `json:"ORCID_CLIENT_SECRET,omitempty"`
 	ORCIDREDIRECTURI                                 *string                                                                     `json:"ORCID_REDIRECT_URI,omitempty"`
 	ORCIDSANDBOXMODE                                 *bool                                                                       `json:"ORCID_SANDBOX_MODE,omitempty"`
-	OSNOTIFICATIONSENABLED                           *bool                                                                       `json:"OS_NOTIFICATIONS_ENABLED,omitempty"`
 	PASSWORDFAILURESPERADDRESSCOOLOFFMINUTES         *int                                                                        `json:"PASSWORD_FAILURES_PER_ADDRESS_COOLOFF_MINUTES,omitempty"`
 	PASSWORDFAILURESPERADDRESSLIMIT                  *int                                                                        `json:"PASSWORD_FAILURES_PER_ADDRESS_LIMIT,omitempty"`
 	PASSWORDFAILURESPERADDRESSWINDOWMINUTES          *int                                                                        `json:"PASSWORD_FAILURES_PER_ADDRESS_WINDOW_MINUTES,omitempty"`
@@ -43687,6 +43686,7 @@ type ConstanceSettingsRequestForm struct {
 	PROJECTNAMEREGEXERRORMESSAGE                     *string                                                                     `json:"PROJECT_NAME_REGEX_ERROR_MESSAGE,omitempty"`
 	PROPOSALDASHBOARDREVIEWSDUEWITHINDAYS            *int                                                                        `json:"PROPOSAL_DASHBOARD_REVIEWS_DUE_WITHIN_DAYS,omitempty"`
 	PROPOSALREVIEWDURATION                           *int                                                                        `json:"PROPOSAL_REVIEW_DURATION,omitempty"`
+	PUSHNOTIFICATIONSENABLED                         *bool                                                                       `json:"PUSH_NOTIFICATIONS_ENABLED,omitempty"`
 	RANCHERUSERNAMEINPUTLABEL                        *string                                                                     `json:"RANCHER_USERNAME_INPUT_LABEL,omitempty"`
 	REAUTHENTICATIONGRANTLIFETIMESECONDS             *int                                                                        `json:"REAUTHENTICATION_GRANT_LIFETIME_SECONDS,omitempty"`
 	REAUTHENTICATIONREVEALREUSESECONDS               *int                                                                        `json:"REAUTHENTICATION_REVEAL_REUSE_SECONDS,omitempty"`
@@ -44129,7 +44129,6 @@ type ConstanceSettingsRequestMultipart struct {
 	ORCIDCLIENTSECRET                                *string                                                                          `json:"ORCID_CLIENT_SECRET,omitempty"`
 	ORCIDREDIRECTURI                                 *string                                                                          `json:"ORCID_REDIRECT_URI,omitempty"`
 	ORCIDSANDBOXMODE                                 *bool                                                                            `json:"ORCID_SANDBOX_MODE,omitempty"`
-	OSNOTIFICATIONSENABLED                           *bool                                                                            `json:"OS_NOTIFICATIONS_ENABLED,omitempty"`
 	PASSWORDFAILURESPERADDRESSCOOLOFFMINUTES         *int                                                                             `json:"PASSWORD_FAILURES_PER_ADDRESS_COOLOFF_MINUTES,omitempty"`
 	PASSWORDFAILURESPERADDRESSLIMIT                  *int                                                                             `json:"PASSWORD_FAILURES_PER_ADDRESS_LIMIT,omitempty"`
 	PASSWORDFAILURESPERADDRESSWINDOWMINUTES          *int                                                                             `json:"PASSWORD_FAILURES_PER_ADDRESS_WINDOW_MINUTES,omitempty"`
@@ -44145,6 +44144,7 @@ type ConstanceSettingsRequestMultipart struct {
 	PROJECTNAMEREGEXERRORMESSAGE                     *string                                                                          `json:"PROJECT_NAME_REGEX_ERROR_MESSAGE,omitempty"`
 	PROPOSALDASHBOARDREVIEWSDUEWITHINDAYS            *int                                                                             `json:"PROPOSAL_DASHBOARD_REVIEWS_DUE_WITHIN_DAYS,omitempty"`
 	PROPOSALREVIEWDURATION                           *int                                                                             `json:"PROPOSAL_REVIEW_DURATION,omitempty"`
+	PUSHNOTIFICATIONSENABLED                         *bool                                                                            `json:"PUSH_NOTIFICATIONS_ENABLED,omitempty"`
 	RANCHERUSERNAMEINPUTLABEL                        *string                                                                          `json:"RANCHER_USERNAME_INPUT_LABEL,omitempty"`
 	REAUTHENTICATIONGRANTLIFETIMESECONDS             *int                                                                             `json:"REAUTHENTICATION_GRANT_LIFETIME_SECONDS,omitempty"`
 	REAUTHENTICATIONREVEALREUSESECONDS               *int                                                                             `json:"REAUTHENTICATION_REVEAL_REUSE_SECONDS,omitempty"`
@@ -57603,6 +57603,9 @@ type NotificationPreviewDraftRequest struct {
 	BodyText   string  `json:"body_text"`
 	DaysBefore *int    `json:"days_before,omitempty"`
 
+	// Event The event of a mail sent without a rule, as the workflow description names it in `always_sent`. Tells apart the mails that share a mail type; `mail_type` and `variant` choose among those one event sends.
+	Event *string `json:"event,omitempty"`
+
 	// ForStep Whether the draft is the step's own wording, not the call's.
 	ForStep   *bool          `json:"for_step,omitempty"`
 	MailType  *string        `json:"mail_type,omitempty"`
@@ -57621,6 +57624,9 @@ type NotificationPreviewSendRequest struct {
 	BodyHtml   *string `json:"body_html,omitempty"`
 	BodyText   *string `json:"body_text,omitempty"`
 	DaysBefore *int    `json:"days_before,omitempty"`
+
+	// Event The event of a mail sent without a rule, as the workflow description names it in `always_sent`. Tells apart the mails that share a mail type; `mail_type` and `variant` choose among those one event sends.
+	Event *string `json:"event,omitempty"`
 
 	// ForStep Whether the draft is the step's own wording, not the call's.
 	ForStep   *bool          `json:"for_step,omitempty"`
@@ -115228,9 +115234,12 @@ type ProposalProtectedCallsNotificationOverridesListParams struct {
 
 // ProposalProtectedCallsNotificationPreviewRetrieveParams defines parameters for ProposalProtectedCallsNotificationPreviewRetrieve.
 type ProposalProtectedCallsNotificationPreviewRetrieveParams struct {
-	DaysBefore *int           `form:"days_before,omitempty" json:"days_before,omitempty"`
-	MailType   *string        `form:"mail_type,omitempty" json:"mail_type,omitempty"`
-	Recipient  *RecipientEnum `form:"recipient,omitempty" json:"recipient,omitempty"`
+	DaysBefore *int `form:"days_before,omitempty" json:"days_before,omitempty"`
+
+	// Event The event of a mail sent without a rule, as the workflow description names it in `always_sent`. Tells apart the mails that share a mail type; `mail_type` and `variant` choose among those one event sends.
+	Event     *string        `form:"event,omitempty" json:"event,omitempty"`
+	MailType  *string        `form:"mail_type,omitempty" json:"mail_type,omitempty"`
+	Recipient *RecipientEnum `form:"recipient,omitempty" json:"recipient,omitempty"`
 
 	// Round A round of the call whose schedule gives the example deadline; the latest round by default.
 	Round   *openapi_types.UUID `form:"round,omitempty" json:"round,omitempty"`
@@ -171392,7 +171401,7 @@ type ClientInterface interface {
 
 	// ProposalProtectedCallsNotificationPreviewRetrieve Preview a mail of the call
 	//
-	// The mail a notification rule's cell -- step, trigger and recipient -- or a mail type would send, rendered with the real templates and the call's own wording, on a synthetic proposal of the call: subject, text and HTML. Nothing is sent or kept, and no real person is named. For those who configure the call, staff and support.
+	// The mail a notification rule's cell -- step, trigger and recipient -- a mail sent without a rule, or a mail type would send, rendered with the real templates and the call's own wording, on a synthetic proposal of the call: subject, text and HTML. Nothing is sent or kept, and no real person is named. For those who configure the call, staff and support.
 	//
 	// Corresponds with GET /api/proposal-protected-calls/{uuid}/notification_preview/ (the `ProposalProtectedCallsNotificationPreviewRetrieve` operationId).
 	ProposalProtectedCallsNotificationPreviewRetrieve(ctx context.Context, uuid openapi_types.UUID, params *ProposalProtectedCallsNotificationPreviewRetrieveParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -238092,7 +238101,7 @@ func (c *Client) ProposalProtectedCallsNotificationOverridesUpdate(ctx context.C
 
 // ProposalProtectedCallsNotificationPreviewRetrieve Preview a mail of the call
 //
-// The mail a notification rule's cell -- step, trigger and recipient -- or a mail type would send, rendered with the real templates and the call's own wording, on a synthetic proposal of the call: subject, text and HTML. Nothing is sent or kept, and no real person is named. For those who configure the call, staff and support.
+// The mail a notification rule's cell -- step, trigger and recipient -- a mail sent without a rule, or a mail type would send, rendered with the real templates and the call's own wording, on a synthetic proposal of the call: subject, text and HTML. Nothing is sent or kept, and no real person is named. For those who configure the call, staff and support.
 //
 // Corresponds with GET /api/proposal-protected-calls/{uuid}/notification_preview/ (the `ProposalProtectedCallsNotificationPreviewRetrieve` operationId).
 func (c *Client) ProposalProtectedCallsNotificationPreviewRetrieve(ctx context.Context, uuid openapi_types.UUID, params *ProposalProtectedCallsNotificationPreviewRetrieveParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -479657,6 +479666,18 @@ func NewProposalProtectedCallsNotificationPreviewRetrieveRequest(server string, 
 
 		}
 
+		if params.Event != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "event", *params.Event, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.MailType != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "mail_type", *params.MailType, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
@@ -563996,7 +564017,7 @@ type ClientWithResponsesInterface interface {
 
 	// ProposalProtectedCallsNotificationPreviewRetrieveWithResponse Preview a mail of the call
 	//
-	// The mail a notification rule's cell -- step, trigger and recipient -- or a mail type would send, rendered with the real templates and the call's own wording, on a synthetic proposal of the call: subject, text and HTML. Nothing is sent or kept, and no real person is named. For those who configure the call, staff and support.
+	// The mail a notification rule's cell -- step, trigger and recipient -- a mail sent without a rule, or a mail type would send, rendered with the real templates and the call's own wording, on a synthetic proposal of the call: subject, text and HTML. Nothing is sent or kept, and no real person is named. For those who configure the call, staff and support.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -765666,7 +765687,7 @@ func (c *ClientWithResponses) ProposalProtectedCallsNotificationOverridesUpdateW
 
 // ProposalProtectedCallsNotificationPreviewRetrieveWithResponse Preview a mail of the call
 //
-// The mail a notification rule's cell -- step, trigger and recipient -- or a mail type would send, rendered with the real templates and the call's own wording, on a synthetic proposal of the call: subject, text and HTML. Nothing is sent or kept, and no real person is named. For those who configure the call, staff and support.
+// The mail a notification rule's cell -- step, trigger and recipient -- a mail sent without a rule, or a mail type would send, rendered with the real templates and the call's own wording, on a synthetic proposal of the call: subject, text and HTML. Nothing is sent or kept, and no real person is named. For those who configure the call, staff and support.
 //
 // Returns a wrapper object for the known response body format(s).
 //
