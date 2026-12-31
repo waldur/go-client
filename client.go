@@ -5817,6 +5817,9 @@ const (
 	CustomerFieldEnumLatitude                           CustomerFieldEnum = "latitude"
 	CustomerFieldEnumLongitude                          CustomerFieldEnum = "longitude"
 	CustomerFieldEnumMaxServiceAccounts                 CustomerFieldEnum = "max_service_accounts"
+	CustomerFieldEnumMembershipReviewEmails             CustomerFieldEnum = "membership_review_emails"
+	CustomerFieldEnumMembershipReviewEnabled            CustomerFieldEnum = "membership_review_enabled"
+	CustomerFieldEnumMembershipReviewPopup              CustomerFieldEnum = "membership_review_popup"
 	CustomerFieldEnumName                               CustomerFieldEnum = "name"
 	CustomerFieldEnumNativeName                         CustomerFieldEnum = "native_name"
 	CustomerFieldEnumNotificationEmails                 CustomerFieldEnum = "notification_emails"
@@ -5937,6 +5940,12 @@ func (e CustomerFieldEnum) Valid() bool {
 	case CustomerFieldEnumLongitude:
 		return true
 	case CustomerFieldEnumMaxServiceAccounts:
+		return true
+	case CustomerFieldEnumMembershipReviewEmails:
+		return true
+	case CustomerFieldEnumMembershipReviewEnabled:
+		return true
+	case CustomerFieldEnumMembershipReviewPopup:
 		return true
 	case CustomerFieldEnumName:
 		return true
@@ -23157,6 +23166,7 @@ const (
 	ProjectFieldEnumCustomerAbbreviation                 ProjectFieldEnum = "customer_abbreviation"
 	ProjectFieldEnumCustomerDisplayBillingInfoInProjects ProjectFieldEnum = "customer_display_billing_info_in_projects"
 	ProjectFieldEnumCustomerGracePeriodDays              ProjectFieldEnum = "customer_grace_period_days"
+	ProjectFieldEnumCustomerMembershipReviewEnabled      ProjectFieldEnum = "customer_membership_review_enabled"
 	ProjectFieldEnumCustomerName                         ProjectFieldEnum = "customer_name"
 	ProjectFieldEnumCustomerNativeName                   ProjectFieldEnum = "customer_native_name"
 	ProjectFieldEnumCustomerProjectBillingVisibility     ProjectFieldEnum = "customer_project_billing_visibility"
@@ -23176,6 +23186,7 @@ const (
 	ProjectFieldEnumKind                                 ProjectFieldEnum = "kind"
 	ProjectFieldEnumMarketplaceResourceCount             ProjectFieldEnum = "marketplace_resource_count"
 	ProjectFieldEnumMaxServiceAccounts                   ProjectFieldEnum = "max_service_accounts"
+	ProjectFieldEnumMembershipReviewEnabled              ProjectFieldEnum = "membership_review_enabled"
 	ProjectFieldEnumName                                 ProjectFieldEnum = "name"
 	ProjectFieldEnumOecdFos2007Code                      ProjectFieldEnum = "oecd_fos_2007_code"
 	ProjectFieldEnumOecdFos2007Label                     ProjectFieldEnum = "oecd_fos_2007_label"
@@ -23233,6 +23244,8 @@ func (e ProjectFieldEnum) Valid() bool {
 		return true
 	case ProjectFieldEnumCustomerGracePeriodDays:
 		return true
+	case ProjectFieldEnumCustomerMembershipReviewEnabled:
+		return true
 	case ProjectFieldEnumCustomerName:
 		return true
 	case ProjectFieldEnumCustomerNativeName:
@@ -23270,6 +23283,8 @@ func (e ProjectFieldEnum) Valid() bool {
 	case ProjectFieldEnumMarketplaceResourceCount:
 		return true
 	case ProjectFieldEnumMaxServiceAccounts:
+		return true
+	case ProjectFieldEnumMembershipReviewEnabled:
 		return true
 	case ProjectFieldEnumName:
 		return true
@@ -45175,9 +45190,18 @@ type Customer struct {
 	Longitude                    *float64 `json:"longitude,omitempty"`
 
 	// MaxServiceAccounts Maximum number of service accounts allowed
-	MaxServiceAccounts *int    `json:"max_service_accounts,omitempty"`
-	Name               *string `json:"name,omitempty"`
-	NativeName         *string `json:"native_name,omitempty"`
+	MaxServiceAccounts *int `json:"max_service_accounts,omitempty"`
+
+	// MembershipReviewEmails Email reviewers when a membership review is due and when it is overdue.
+	MembershipReviewEmails *bool `json:"membership_review_emails,omitempty"`
+
+	// MembershipReviewEnabled Every quarter, the people who may remove members of a project confirm who still belongs to it. A project's own setting wins.
+	MembershipReviewEnabled *bool `json:"membership_review_enabled,omitempty"`
+
+	// MembershipReviewPopup Show a due membership review as a pop-up when a reviewer opens the project, once per session.
+	MembershipReviewPopup *bool   `json:"membership_review_popup,omitempty"`
+	Name                  *string `json:"name,omitempty"`
+	NativeName            *string `json:"native_name,omitempty"`
 
 	// NotificationEmails Comma-separated list of notification email addresses
 	NotificationEmails *string `json:"notification_emails,omitempty"`
@@ -45564,6 +45588,30 @@ type CustomerMemberSummary struct {
 	TotalOrganizations int `json:"total_organizations"`
 }
 
+// CustomerMembershipReview defines model for CustomerMembershipReview.
+type CustomerMembershipReview struct {
+	// MembershipReviewEmails Email reviewers when a membership review is due and when it is overdue.
+	MembershipReviewEmails *bool `json:"membership_review_emails,omitempty"`
+
+	// MembershipReviewEnabled Every quarter, the people who may remove members of a project confirm who still belongs to it. A project's own setting wins.
+	MembershipReviewEnabled *bool `json:"membership_review_enabled,omitempty"`
+
+	// MembershipReviewPopup Show a due membership review as a pop-up when a reviewer opens the project, once per session.
+	MembershipReviewPopup *bool `json:"membership_review_popup,omitempty"`
+}
+
+// CustomerMembershipReviewRequest defines model for CustomerMembershipReviewRequest.
+type CustomerMembershipReviewRequest struct {
+	// MembershipReviewEmails Email reviewers when a membership review is due and when it is overdue.
+	MembershipReviewEmails *bool `json:"membership_review_emails,omitempty"`
+
+	// MembershipReviewEnabled Every quarter, the people who may remove members of a project confirm who still belongs to it. A project's own setting wins.
+	MembershipReviewEnabled *bool `json:"membership_review_enabled,omitempty"`
+
+	// MembershipReviewPopup Show a due membership review as a pop-up when a reviewer opens the project, once per session.
+	MembershipReviewPopup *bool `json:"membership_review_popup,omitempty"`
+}
+
 // CustomerOecdCodeStats defines model for CustomerOecdCodeStats.
 type CustomerOecdCodeStats struct {
 	// Abbreviation Customer abbreviation from the record
@@ -45616,11 +45664,17 @@ type CustomerOrderAutoApprovalRequest struct {
 
 // CustomerPermissionReview defines model for CustomerPermissionReview.
 type CustomerPermissionReview struct {
-	Closed           *time.Time          `json:"closed,omitempty"`
+	Closed *time.Time `json:"closed,omitempty"`
+
+	// ConfirmedMembers Who was on the team when the review was completed.
+	ConfirmedMembers *[]ReviewedMember   `json:"confirmed_members,omitempty"`
 	Created          *time.Time          `json:"created,omitempty"`
 	CustomerName     *string             `json:"customer_name,omitempty"`
 	CustomerUuid     *openapi_types.UUID `json:"customer_uuid,omitempty"`
 	IsPending        *bool               `json:"is_pending,omitempty"`
+
+	// RemovedMembers Who lost their role while the review was open.
+	RemovedMembers   *[]ReviewedMember   `json:"removed_members,omitempty"`
 	ReviewerFullName *string             `json:"reviewer_full_name,omitempty"`
 	ReviewerUuid     *openapi_types.UUID `json:"reviewer_uuid,omitempty"`
 	Url              *string             `json:"url,omitempty"`
@@ -45689,9 +45743,18 @@ type CustomerRequest struct {
 	Longitude       *float64 `json:"longitude,omitempty"`
 
 	// MaxServiceAccounts Maximum number of service accounts allowed
-	MaxServiceAccounts *int    `json:"max_service_accounts,omitempty"`
-	Name               string  `json:"name"`
-	NativeName         *string `json:"native_name,omitempty"`
+	MaxServiceAccounts *int `json:"max_service_accounts,omitempty"`
+
+	// MembershipReviewEmails Email reviewers when a membership review is due and when it is overdue.
+	MembershipReviewEmails *bool `json:"membership_review_emails,omitempty"`
+
+	// MembershipReviewEnabled Every quarter, the people who may remove members of a project confirm who still belongs to it. A project's own setting wins.
+	MembershipReviewEnabled *bool `json:"membership_review_enabled,omitempty"`
+
+	// MembershipReviewPopup Show a due membership review as a pop-up when a reviewer opens the project, once per session.
+	MembershipReviewPopup *bool   `json:"membership_review_popup,omitempty"`
+	Name                  string  `json:"name"`
+	NativeName            *string `json:"native_name,omitempty"`
 
 	// NotificationEmails Comma-separated list of notification email addresses
 	NotificationEmails *string `json:"notification_emails,omitempty"`
@@ -45787,9 +45850,18 @@ type CustomerRequestForm struct {
 	Longitude       *float64 `json:"longitude,omitempty"`
 
 	// MaxServiceAccounts Maximum number of service accounts allowed
-	MaxServiceAccounts *int    `json:"max_service_accounts,omitempty"`
-	Name               string  `json:"name"`
-	NativeName         *string `json:"native_name,omitempty"`
+	MaxServiceAccounts *int `json:"max_service_accounts,omitempty"`
+
+	// MembershipReviewEmails Email reviewers when a membership review is due and when it is overdue.
+	MembershipReviewEmails *bool `json:"membership_review_emails,omitempty"`
+
+	// MembershipReviewEnabled Every quarter, the people who may remove members of a project confirm who still belongs to it. A project's own setting wins.
+	MembershipReviewEnabled *bool `json:"membership_review_enabled,omitempty"`
+
+	// MembershipReviewPopup Show a due membership review as a pop-up when a reviewer opens the project, once per session.
+	MembershipReviewPopup *bool   `json:"membership_review_popup,omitempty"`
+	Name                  string  `json:"name"`
+	NativeName            *string `json:"native_name,omitempty"`
 
 	// NotificationEmails Comma-separated list of notification email addresses
 	NotificationEmails *string `json:"notification_emails,omitempty"`
@@ -45885,9 +45957,18 @@ type CustomerRequestMultipart struct {
 	Longitude       *float64 `json:"longitude,omitempty"`
 
 	// MaxServiceAccounts Maximum number of service accounts allowed
-	MaxServiceAccounts *int    `json:"max_service_accounts,omitempty"`
-	Name               string  `json:"name"`
-	NativeName         *string `json:"native_name,omitempty"`
+	MaxServiceAccounts *int `json:"max_service_accounts,omitempty"`
+
+	// MembershipReviewEmails Email reviewers when a membership review is due and when it is overdue.
+	MembershipReviewEmails *bool `json:"membership_review_emails,omitempty"`
+
+	// MembershipReviewEnabled Every quarter, the people who may remove members of a project confirm who still belongs to it. A project's own setting wins.
+	MembershipReviewEnabled *bool `json:"membership_review_enabled,omitempty"`
+
+	// MembershipReviewPopup Show a due membership review as a pop-up when a reviewer opens the project, once per session.
+	MembershipReviewPopup *bool   `json:"membership_review_popup,omitempty"`
+	Name                  string  `json:"name"`
+	NativeName            *string `json:"native_name,omitempty"`
 
 	// NotificationEmails Comma-separated list of notification email addresses
 	NotificationEmails *string `json:"notification_emails,omitempty"`
@@ -63257,12 +63338,11 @@ type OpenStackTenantRequest struct {
 	AvailabilityZone *string `json:"availability_zone,omitempty"`
 
 	// DefaultVolumeTypeName Volume type name to use when creating volumes.
-	DefaultVolumeTypeName       *string                                `json:"default_volume_type_name,omitempty"`
-	Description                 *string                                `json:"description,omitempty"`
-	Name                        string                                 `json:"name"`
-	SecurityGroups              *[]OpenStackTenantSecurityGroupRequest `json:"security_groups,omitempty"`
-	SkipCreationOfDefaultRouter *bool                                  `json:"skip_creation_of_default_router,omitempty"`
-	SkipCreationOfDefaultSubnet *bool                                  `json:"skip_creation_of_default_subnet,omitempty"`
+	DefaultVolumeTypeName       *string `json:"default_volume_type_name,omitempty"`
+	Description                 *string `json:"description,omitempty"`
+	Name                        string  `json:"name"`
+	SkipCreationOfDefaultRouter *bool   `json:"skip_creation_of_default_router,omitempty"`
+	SkipCreationOfDefaultSubnet *bool   `json:"skip_creation_of_default_subnet,omitempty"`
 }
 
 // OpenStackTenantSecurityGroupRequest defines model for OpenStackTenantSecurityGroupRequest.
@@ -65709,9 +65789,18 @@ type PatchedCustomerRequest struct {
 	Longitude       *float64 `json:"longitude,omitempty"`
 
 	// MaxServiceAccounts Maximum number of service accounts allowed
-	MaxServiceAccounts *int    `json:"max_service_accounts,omitempty"`
-	Name               *string `json:"name,omitempty"`
-	NativeName         *string `json:"native_name,omitempty"`
+	MaxServiceAccounts *int `json:"max_service_accounts,omitempty"`
+
+	// MembershipReviewEmails Email reviewers when a membership review is due and when it is overdue.
+	MembershipReviewEmails *bool `json:"membership_review_emails,omitempty"`
+
+	// MembershipReviewEnabled Every quarter, the people who may remove members of a project confirm who still belongs to it. A project's own setting wins.
+	MembershipReviewEnabled *bool `json:"membership_review_enabled,omitempty"`
+
+	// MembershipReviewPopup Show a due membership review as a pop-up when a reviewer opens the project, once per session.
+	MembershipReviewPopup *bool   `json:"membership_review_popup,omitempty"`
+	Name                  *string `json:"name,omitempty"`
+	NativeName            *string `json:"native_name,omitempty"`
 
 	// NotificationEmails Comma-separated list of notification email addresses
 	NotificationEmails *string `json:"notification_emails,omitempty"`
@@ -65807,9 +65896,18 @@ type PatchedCustomerRequestForm struct {
 	Longitude       *float64 `json:"longitude,omitempty"`
 
 	// MaxServiceAccounts Maximum number of service accounts allowed
-	MaxServiceAccounts *int    `json:"max_service_accounts,omitempty"`
-	Name               *string `json:"name,omitempty"`
-	NativeName         *string `json:"native_name,omitempty"`
+	MaxServiceAccounts *int `json:"max_service_accounts,omitempty"`
+
+	// MembershipReviewEmails Email reviewers when a membership review is due and when it is overdue.
+	MembershipReviewEmails *bool `json:"membership_review_emails,omitempty"`
+
+	// MembershipReviewEnabled Every quarter, the people who may remove members of a project confirm who still belongs to it. A project's own setting wins.
+	MembershipReviewEnabled *bool `json:"membership_review_enabled,omitempty"`
+
+	// MembershipReviewPopup Show a due membership review as a pop-up when a reviewer opens the project, once per session.
+	MembershipReviewPopup *bool   `json:"membership_review_popup,omitempty"`
+	Name                  *string `json:"name,omitempty"`
+	NativeName            *string `json:"native_name,omitempty"`
 
 	// NotificationEmails Comma-separated list of notification email addresses
 	NotificationEmails *string `json:"notification_emails,omitempty"`
@@ -65905,9 +66003,18 @@ type PatchedCustomerRequestMultipart struct {
 	Longitude       *float64 `json:"longitude,omitempty"`
 
 	// MaxServiceAccounts Maximum number of service accounts allowed
-	MaxServiceAccounts *int    `json:"max_service_accounts,omitempty"`
-	Name               *string `json:"name,omitempty"`
-	NativeName         *string `json:"native_name,omitempty"`
+	MaxServiceAccounts *int `json:"max_service_accounts,omitempty"`
+
+	// MembershipReviewEmails Email reviewers when a membership review is due and when it is overdue.
+	MembershipReviewEmails *bool `json:"membership_review_emails,omitempty"`
+
+	// MembershipReviewEnabled Every quarter, the people who may remove members of a project confirm who still belongs to it. A project's own setting wins.
+	MembershipReviewEnabled *bool `json:"membership_review_enabled,omitempty"`
+
+	// MembershipReviewPopup Show a due membership review as a pop-up when a reviewer opens the project, once per session.
+	MembershipReviewPopup *bool   `json:"membership_review_popup,omitempty"`
+	Name                  *string `json:"name,omitempty"`
+	NativeName            *string `json:"native_name,omitempty"`
 
 	// NotificationEmails Comma-separated list of notification email addresses
 	NotificationEmails *string `json:"notification_emails,omitempty"`
@@ -67029,12 +67136,11 @@ type PatchedOpenStackTenantRequest struct {
 	AvailabilityZone *string `json:"availability_zone,omitempty"`
 
 	// DefaultVolumeTypeName Volume type name to use when creating volumes.
-	DefaultVolumeTypeName       *string                                `json:"default_volume_type_name,omitempty"`
-	Description                 *string                                `json:"description,omitempty"`
-	Name                        *string                                `json:"name,omitempty"`
-	SecurityGroups              *[]OpenStackTenantSecurityGroupRequest `json:"security_groups,omitempty"`
-	SkipCreationOfDefaultRouter *bool                                  `json:"skip_creation_of_default_router,omitempty"`
-	SkipCreationOfDefaultSubnet *bool                                  `json:"skip_creation_of_default_subnet,omitempty"`
+	DefaultVolumeTypeName       *string `json:"default_volume_type_name,omitempty"`
+	Description                 *string `json:"description,omitempty"`
+	Name                        *string `json:"name,omitempty"`
+	SkipCreationOfDefaultRouter *bool   `json:"skip_creation_of_default_router,omitempty"`
+	SkipCreationOfDefaultSubnet *bool   `json:"skip_creation_of_default_subnet,omitempty"`
 }
 
 // PatchedOpenStackVolumeRequest defines model for PatchedOpenStackVolumeRequest.
@@ -67194,13 +67300,16 @@ type PatchedProjectRequest struct {
 	EndDate *openapi_types.Date `json:"end_date,omitempty"`
 
 	// GracePeriodDays Number of extra days after project end date before resources are terminated. Overrides customer-level setting.
-	GracePeriodDays  *int                                   `json:"grace_period_days,omitempty"`
-	Image            *openapi_types.File                    `json:"image,omitempty"`
-	IsIndustry       *bool                                  `json:"is_industry,omitempty"`
-	Kind             *ProjectKindEnum                       `json:"kind,omitempty"`
-	Name             *string                                `json:"name,omitempty"`
-	OecdFos2007Code  *PatchedProjectRequest_OecdFos2007Code `json:"oecd_fos_2007_code,omitempty"`
-	ScienceSubDomain *openapi_types.UUID                    `json:"science_sub_domain,omitempty"`
+	GracePeriodDays *int                `json:"grace_period_days,omitempty"`
+	Image           *openapi_types.File `json:"image,omitempty"`
+	IsIndustry      *bool               `json:"is_industry,omitempty"`
+	Kind            *ProjectKindEnum    `json:"kind,omitempty"`
+
+	// MembershipReviewEnabled Review project members every quarter. Empty follows the organization.
+	MembershipReviewEnabled *bool                                  `json:"membership_review_enabled,omitempty"`
+	Name                    *string                                `json:"name,omitempty"`
+	OecdFos2007Code         *PatchedProjectRequest_OecdFos2007Code `json:"oecd_fos_2007_code,omitempty"`
+	ScienceSubDomain        *openapi_types.UUID                    `json:"science_sub_domain,omitempty"`
 
 	// Slug URL-friendly identifier. Editable by staff; on create also by holders of PROJECT.SET_SLUG on the organization, otherwise ignored.
 	Slug *string `json:"slug,omitempty"`
@@ -67242,13 +67351,16 @@ type PatchedProjectRequestForm struct {
 	EndDate *openapi_types.Date `json:"end_date,omitempty"`
 
 	// GracePeriodDays Number of extra days after project end date before resources are terminated. Overrides customer-level setting.
-	GracePeriodDays  *int                                       `json:"grace_period_days,omitempty"`
-	Image            *openapi_types.File                        `json:"image,omitempty"`
-	IsIndustry       *bool                                      `json:"is_industry,omitempty"`
-	Kind             *ProjectKindEnum                           `json:"kind,omitempty"`
-	Name             *string                                    `json:"name,omitempty"`
-	OecdFos2007Code  *PatchedProjectRequestForm_OecdFos2007Code `json:"oecd_fos_2007_code,omitempty"`
-	ScienceSubDomain *openapi_types.UUID                        `json:"science_sub_domain,omitempty"`
+	GracePeriodDays *int                `json:"grace_period_days,omitempty"`
+	Image           *openapi_types.File `json:"image,omitempty"`
+	IsIndustry      *bool               `json:"is_industry,omitempty"`
+	Kind            *ProjectKindEnum    `json:"kind,omitempty"`
+
+	// MembershipReviewEnabled Review project members every quarter. Empty follows the organization.
+	MembershipReviewEnabled *bool                                      `json:"membership_review_enabled,omitempty"`
+	Name                    *string                                    `json:"name,omitempty"`
+	OecdFos2007Code         *PatchedProjectRequestForm_OecdFos2007Code `json:"oecd_fos_2007_code,omitempty"`
+	ScienceSubDomain        *openapi_types.UUID                        `json:"science_sub_domain,omitempty"`
 
 	// Slug URL-friendly identifier. Editable by staff; on create also by holders of PROJECT.SET_SLUG on the organization, otherwise ignored.
 	Slug *string `json:"slug,omitempty"`
@@ -67290,13 +67402,16 @@ type PatchedProjectRequestMultipart struct {
 	EndDate *openapi_types.Date `json:"end_date,omitempty"`
 
 	// GracePeriodDays Number of extra days after project end date before resources are terminated. Overrides customer-level setting.
-	GracePeriodDays  *int                                            `json:"grace_period_days,omitempty"`
-	Image            *openapi_types.File                             `json:"image,omitempty"`
-	IsIndustry       *bool                                           `json:"is_industry,omitempty"`
-	Kind             *ProjectKindEnum                                `json:"kind,omitempty"`
-	Name             *string                                         `json:"name,omitempty"`
-	OecdFos2007Code  *PatchedProjectRequestMultipart_OecdFos2007Code `json:"oecd_fos_2007_code,omitempty"`
-	ScienceSubDomain *openapi_types.UUID                             `json:"science_sub_domain,omitempty"`
+	GracePeriodDays *int                `json:"grace_period_days,omitempty"`
+	Image           *openapi_types.File `json:"image,omitempty"`
+	IsIndustry      *bool               `json:"is_industry,omitempty"`
+	Kind            *ProjectKindEnum    `json:"kind,omitempty"`
+
+	// MembershipReviewEnabled Review project members every quarter. Empty follows the organization.
+	MembershipReviewEnabled *bool                                           `json:"membership_review_enabled,omitempty"`
+	Name                    *string                                         `json:"name,omitempty"`
+	OecdFos2007Code         *PatchedProjectRequestMultipart_OecdFos2007Code `json:"oecd_fos_2007_code,omitempty"`
+	ScienceSubDomain        *openapi_types.UUID                             `json:"science_sub_domain,omitempty"`
 
 	// Slug URL-friendly identifier. Editable by staff; on create also by holders of PROJECT.SET_SLUG on the organization, otherwise ignored.
 	Slug *string `json:"slug,omitempty"`
@@ -67442,7 +67557,6 @@ type PatchedProtectedCallRequest struct {
 
 	// ContactEmail The mailbox of the office running the call, copied (Cc) on the mail about the conditions of an award. Empty copies nobody.
 	ContactEmail *openapi_types.Email `json:"contact_email,omitempty"`
-	CreatedBy    *string              `json:"created_by,omitempty"`
 	Description  *string              `json:"description,omitempty"`
 
 	// EvaluationStart When a submitted proposal's evaluation starts: on submission, or for all proposals of a round together at its cut-off. Cannot be changed while the call has proposals submitted or in review.
@@ -67588,7 +67702,6 @@ type PatchedProtectedCallRequestForm struct {
 
 	// ContactEmail The mailbox of the office running the call, copied (Cc) on the mail about the conditions of an award. Empty copies nobody.
 	ContactEmail *openapi_types.Email `json:"contact_email,omitempty"`
-	CreatedBy    *string              `json:"created_by,omitempty"`
 	Description  *string              `json:"description,omitempty"`
 
 	// EvaluationStart When a submitted proposal's evaluation starts: on submission, or for all proposals of a round together at its cut-off. Cannot be changed while the call has proposals submitted or in review.
@@ -67734,7 +67847,6 @@ type PatchedProtectedCallRequestMultipart struct {
 
 	// ContactEmail The mailbox of the office running the call, copied (Cc) on the mail about the conditions of an award. Empty copies nobody.
 	ContactEmail *openapi_types.Email `json:"contact_email,omitempty"`
-	CreatedBy    *string              `json:"created_by,omitempty"`
 	Description  *string              `json:"description,omitempty"`
 
 	// EvaluationStart When a submitted proposal's evaluation starts: on submission, or for all proposals of a round together at its cut-off. Cannot be changed while the call has proposals submitted or in review.
@@ -69941,9 +70053,12 @@ type Project struct {
 	CustomerDisplayBillingInfoInProjects *bool `json:"customer_display_billing_info_in_projects,omitempty"`
 
 	// CustomerGracePeriodDays Grace period days set at the customer (organization) level. Used as default when project-level is not set.
-	CustomerGracePeriodDays *int    `json:"customer_grace_period_days,omitempty"`
-	CustomerName            *string `json:"customer_name,omitempty"`
-	CustomerNativeName      *string `json:"customer_native_name,omitempty"`
+	CustomerGracePeriodDays *int `json:"customer_grace_period_days,omitempty"`
+
+	// CustomerMembershipReviewEnabled The organization's setting, followed while the project's own is empty.
+	CustomerMembershipReviewEnabled *bool   `json:"customer_membership_review_enabled,omitempty"`
+	CustomerName                    *string `json:"customer_name,omitempty"`
+	CustomerNativeName              *string `json:"customer_native_name,omitempty"`
 
 	// CustomerProjectBillingVisibility Who among a project's own users sees its costs and credit. Organization roles are not affected.
 	CustomerProjectBillingVisibility *ProjectBillingVisibilityEnum `json:"customer_project_billing_visibility,omitempty"`
@@ -69976,9 +70091,12 @@ type Project struct {
 	MarketplaceResourceCount *map[string]int  `json:"marketplace_resource_count,omitempty"`
 
 	// MaxServiceAccounts Maximum number of service accounts allowed
-	MaxServiceAccounts *int                     `json:"max_service_accounts,omitempty"`
-	Name               *string                  `json:"name,omitempty"`
-	OecdFos2007Code    *Project_OecdFos2007Code `json:"oecd_fos_2007_code,omitempty"`
+	MaxServiceAccounts *int `json:"max_service_accounts,omitempty"`
+
+	// MembershipReviewEnabled Review project members every quarter. Empty follows the organization.
+	MembershipReviewEnabled *bool                    `json:"membership_review_enabled,omitempty"`
+	Name                    *string                  `json:"name,omitempty"`
+	OecdFos2007Code         *Project_OecdFos2007Code `json:"oecd_fos_2007_code,omitempty"`
 
 	// OecdFos2007Label Human-readable label for the OECD FOS 2007 classification code
 	OecdFos2007Label *string  `json:"oecd_fos_2007_label,omitempty"`
@@ -70549,15 +70667,27 @@ type ProjectPermissionLogFieldEnum string
 
 // ProjectPermissionReview defines model for ProjectPermissionReview.
 type ProjectPermissionReview struct {
-	Closed           *time.Time          `json:"closed,omitempty"`
-	Created          *time.Time          `json:"created,omitempty"`
-	IsPending        *bool               `json:"is_pending,omitempty"`
-	ProjectName      *string             `json:"project_name,omitempty"`
-	ProjectUuid      *openapi_types.UUID `json:"project_uuid,omitempty"`
+	Closed *time.Time `json:"closed,omitempty"`
+
+	// ConfirmedMembers Who was on the team when the review was completed.
+	ConfirmedMembers *[]ReviewedMember `json:"confirmed_members,omitempty"`
+	Created          *time.Time        `json:"created,omitempty"`
+
+	// IsOverdue Still pending a month after it opened. From then on it also reaches the people in the organization who may remove members.
+	IsOverdue   *bool               `json:"is_overdue,omitempty"`
+	IsPending   *bool               `json:"is_pending,omitempty"`
+	ProjectName *string             `json:"project_name,omitempty"`
+	ProjectUuid *openapi_types.UUID `json:"project_uuid,omitempty"`
+
+	// RemovedMembers Who lost their role while the review was open.
+	RemovedMembers   *[]ReviewedMember   `json:"removed_members,omitempty"`
 	ReviewerFullName *string             `json:"reviewer_full_name,omitempty"`
 	ReviewerUuid     *openapi_types.UUID `json:"reviewer_uuid,omitempty"`
-	Url              *string             `json:"url,omitempty"`
-	Uuid             *openapi_types.UUID `json:"uuid,omitempty"`
+
+	// ShowPopup Whether the organization shows the review as a pop-up.
+	ShowPopup *bool               `json:"show_popup,omitempty"`
+	Url       *string             `json:"url,omitempty"`
+	Uuid      *openapi_types.UUID `json:"uuid,omitempty"`
 }
 
 // ProjectPosixGroup defines model for ProjectPosixGroup.
@@ -70616,13 +70746,16 @@ type ProjectRequest struct {
 	EndDate *openapi_types.Date `json:"end_date,omitempty"`
 
 	// GracePeriodDays Number of extra days after project end date before resources are terminated. Overrides customer-level setting.
-	GracePeriodDays  *int                            `json:"grace_period_days,omitempty"`
-	Image            *openapi_types.File             `json:"image,omitempty"`
-	IsIndustry       *bool                           `json:"is_industry,omitempty"`
-	Kind             *ProjectKindEnum                `json:"kind,omitempty"`
-	Name             string                          `json:"name"`
-	OecdFos2007Code  *ProjectRequest_OecdFos2007Code `json:"oecd_fos_2007_code,omitempty"`
-	ScienceSubDomain *openapi_types.UUID             `json:"science_sub_domain,omitempty"`
+	GracePeriodDays *int                `json:"grace_period_days,omitempty"`
+	Image           *openapi_types.File `json:"image,omitempty"`
+	IsIndustry      *bool               `json:"is_industry,omitempty"`
+	Kind            *ProjectKindEnum    `json:"kind,omitempty"`
+
+	// MembershipReviewEnabled Review project members every quarter. Empty follows the organization.
+	MembershipReviewEnabled *bool                           `json:"membership_review_enabled,omitempty"`
+	Name                    string                          `json:"name"`
+	OecdFos2007Code         *ProjectRequest_OecdFos2007Code `json:"oecd_fos_2007_code,omitempty"`
+	ScienceSubDomain        *openapi_types.UUID             `json:"science_sub_domain,omitempty"`
 
 	// Slug URL-friendly identifier. Editable by staff; on create also by holders of PROJECT.SET_SLUG on the organization, otherwise ignored.
 	Slug *string `json:"slug,omitempty"`
@@ -70665,13 +70798,16 @@ type ProjectRequestForm struct {
 	EndDate *openapi_types.Date `json:"end_date,omitempty"`
 
 	// GracePeriodDays Number of extra days after project end date before resources are terminated. Overrides customer-level setting.
-	GracePeriodDays  *int                                `json:"grace_period_days,omitempty"`
-	Image            *openapi_types.File                 `json:"image,omitempty"`
-	IsIndustry       *bool                               `json:"is_industry,omitempty"`
-	Kind             *ProjectKindEnum                    `json:"kind,omitempty"`
-	Name             string                              `json:"name"`
-	OecdFos2007Code  *ProjectRequestForm_OecdFos2007Code `json:"oecd_fos_2007_code,omitempty"`
-	ScienceSubDomain *openapi_types.UUID                 `json:"science_sub_domain,omitempty"`
+	GracePeriodDays *int                `json:"grace_period_days,omitempty"`
+	Image           *openapi_types.File `json:"image,omitempty"`
+	IsIndustry      *bool               `json:"is_industry,omitempty"`
+	Kind            *ProjectKindEnum    `json:"kind,omitempty"`
+
+	// MembershipReviewEnabled Review project members every quarter. Empty follows the organization.
+	MembershipReviewEnabled *bool                               `json:"membership_review_enabled,omitempty"`
+	Name                    string                              `json:"name"`
+	OecdFos2007Code         *ProjectRequestForm_OecdFos2007Code `json:"oecd_fos_2007_code,omitempty"`
+	ScienceSubDomain        *openapi_types.UUID                 `json:"science_sub_domain,omitempty"`
 
 	// Slug URL-friendly identifier. Editable by staff; on create also by holders of PROJECT.SET_SLUG on the organization, otherwise ignored.
 	Slug *string `json:"slug,omitempty"`
@@ -70714,13 +70850,16 @@ type ProjectRequestMultipart struct {
 	EndDate *openapi_types.Date `json:"end_date,omitempty"`
 
 	// GracePeriodDays Number of extra days after project end date before resources are terminated. Overrides customer-level setting.
-	GracePeriodDays  *int                                     `json:"grace_period_days,omitempty"`
-	Image            *openapi_types.File                      `json:"image,omitempty"`
-	IsIndustry       *bool                                    `json:"is_industry,omitempty"`
-	Kind             *ProjectKindEnum                         `json:"kind,omitempty"`
-	Name             string                                   `json:"name"`
-	OecdFos2007Code  *ProjectRequestMultipart_OecdFos2007Code `json:"oecd_fos_2007_code,omitempty"`
-	ScienceSubDomain *openapi_types.UUID                      `json:"science_sub_domain,omitempty"`
+	GracePeriodDays *int                `json:"grace_period_days,omitempty"`
+	Image           *openapi_types.File `json:"image,omitempty"`
+	IsIndustry      *bool               `json:"is_industry,omitempty"`
+	Kind            *ProjectKindEnum    `json:"kind,omitempty"`
+
+	// MembershipReviewEnabled Review project members every quarter. Empty follows the organization.
+	MembershipReviewEnabled *bool                                    `json:"membership_review_enabled,omitempty"`
+	Name                    string                                   `json:"name"`
+	OecdFos2007Code         *ProjectRequestMultipart_OecdFos2007Code `json:"oecd_fos_2007_code,omitempty"`
+	ScienceSubDomain        *openapi_types.UUID                      `json:"science_sub_domain,omitempty"`
 
 	// Slug URL-friendly identifier. Editable by staff; on create also by holders of PROJECT.SET_SLUG on the organization, otherwise ignored.
 	Slug *string `json:"slug,omitempty"`
@@ -78522,6 +78661,13 @@ type ReviewSubmitRequest struct {
 
 	// SummaryScore The review's overall score, on the review's score_scale. Worked out from criteria_scores when the step has criteria.
 	SummaryScore *float64 `json:"summary_score,omitempty"`
+}
+
+// ReviewedMember defines model for ReviewedMember.
+type ReviewedMember struct {
+	Email    *string             `json:"email,omitempty"`
+	FullName *string             `json:"full_name,omitempty"`
+	Uuid     *openapi_types.UUID `json:"uuid,omitempty"`
 }
 
 // ReviewerAffiliation defines model for ReviewerAffiliation.
@@ -112207,7 +112353,9 @@ type ProjectEndDateChangeRequestsCountParams struct {
 
 // ProjectPermissionsReviewsListParams defines parameters for ProjectPermissionsReviewsList.
 type ProjectPermissionsReviewsListParams struct {
-	Closed *time.Time `form:"closed,omitempty" json:"closed,omitempty"`
+	// AssignedToMe Only the reviews that ask the current user
+	AssignedToMe *bool      `form:"assigned_to_me,omitempty" json:"assigned_to_me,omitempty"`
+	Closed       *time.Time `form:"closed,omitempty" json:"closed,omitempty"`
 
 	// IsPending Is pending
 	IsPending *bool `form:"is_pending,omitempty" json:"is_pending,omitempty"`
@@ -112231,7 +112379,9 @@ type ProjectPermissionsReviewsListParams struct {
 
 // ProjectPermissionsReviewsCountParams defines parameters for ProjectPermissionsReviewsCount.
 type ProjectPermissionsReviewsCountParams struct {
-	Closed *time.Time `form:"closed,omitempty" json:"closed,omitempty"`
+	// AssignedToMe Only the reviews that ask the current user
+	AssignedToMe *bool      `form:"assigned_to_me,omitempty" json:"assigned_to_me,omitempty"`
+	Closed       *time.Time `form:"closed,omitempty" json:"closed,omitempty"`
 
 	// IsPending Is pending
 	IsPending *bool `form:"is_pending,omitempty" json:"is_pending,omitempty"`
@@ -121503,6 +121653,9 @@ type CustomersContactJSONRequestBody = CustomerContactUpdateRequest
 
 // CustomersDeleteUserJSONRequestBody defines body for CustomersDeleteUser for application/json ContentType.
 type CustomersDeleteUserJSONRequestBody = UserRoleDeleteRequest
+
+// CustomersMembershipReviewJSONRequestBody defines body for CustomersMembershipReview for application/json ContentType.
+type CustomersMembershipReviewJSONRequestBody = CustomerMembershipReviewRequest
 
 // CustomersProjectDigestConfigPreviewJSONRequestBody defines body for CustomersProjectDigestConfigPreview for application/json ContentType.
 type CustomersProjectDigestConfigPreviewJSONRequestBody = ProjectDigestPreviewRequest
@@ -151177,6 +151330,24 @@ type ClientInterface interface {
 	// Corresponds with HEAD /api/customers/{uuid}/list_users/ (the `CustomersListUsersCount` operationId).
 	CustomersListUsersCount(ctx context.Context, uuid openapi_types.UUID, params *CustomersListUsersCountParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// CustomersMembershipReviewWithBody Update membership review settings
+	//
+	// Switch quarterly project membership reviews, their pop-up and their emails on or off. Owners and staff may.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/customers/{uuid}/membership-review/ (the `CustomersMembershipReview` operationId).
+	CustomersMembershipReviewWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CustomersMembershipReview Update membership review settings
+	//
+	// Switch quarterly project membership reviews, their pop-up and their emails on or off. Owners and staff may.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/customers/{uuid}/membership-review/ (the `CustomersMembershipReview` operationId).
+	CustomersMembershipReview(ctx context.Context, uuid openapi_types.UUID, body CustomersMembershipReviewJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// CustomersProjectDigestConfigRetrieve Get project digest configuration
 	//
 	// Retrieve the project digest email configuration for this organization.
@@ -160966,7 +161137,7 @@ type ClientInterface interface {
 
 	// MarketplaceResourceProjectsRecoverWithBody Recover a soft-deleted resource project
 	//
-	// Flips is_removed back to False on a previously soft-deleted resource project. Optionally restores the team members captured at soft-delete time, or sends them new invitations. Pass ?include_removed=true on the lookup so the soft-deleted row can be resolved.
+	// Flips is_removed back to False on a previously soft-deleted resource project. Optionally restores the team members captured at soft-delete time, or sends them new invitations.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -160975,7 +161146,7 @@ type ClientInterface interface {
 
 	// MarketplaceResourceProjectsRecover Recover a soft-deleted resource project
 	//
-	// Flips is_removed back to False on a previously soft-deleted resource project. Optionally restores the team members captured at soft-delete time, or sends them new invitations. Pass ?include_removed=true on the lookup so the soft-deleted row can be resolved.
+	// Flips is_removed back to False on a previously soft-deleted resource project. Optionally restores the team members captured at soft-delete time, or sends them new invitations.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -176080,7 +176251,7 @@ type ClientInterface interface {
 
 	// UserInvitationsCancel Cancel an invitation
 	//
-	// Cancels a pending or planned (pending_project) invitation.
+	// Cancels a pending or planned (pending_project) invitation. Once a proposal is submitted, its applicant cannot cancel an invitation to its team that a call manager or staff sent.
 	//
 	// Corresponds with POST /api/user-invitations/{uuid}/cancel/ (the `UserInvitationsCancel` operationId).
 	UserInvitationsCancel(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -186604,6 +186775,44 @@ func (c *Client) CustomersListUsersList(ctx context.Context, uuid openapi_types.
 // Corresponds with HEAD /api/customers/{uuid}/list_users/ (the `CustomersListUsersCount` operationId).
 func (c *Client) CustomersListUsersCount(ctx context.Context, uuid openapi_types.UUID, params *CustomersListUsersCountParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCustomersListUsersCountRequest(c.Server, uuid, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CustomersMembershipReviewWithBody Update membership review settings
+//
+// Switch quarterly project membership reviews, their pop-up and their emails on or off. Owners and staff may.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/customers/{uuid}/membership-review/ (the `CustomersMembershipReview` operationId).
+func (c *Client) CustomersMembershipReviewWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCustomersMembershipReviewRequestWithBody(c.Server, uuid, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CustomersMembershipReview Update membership review settings
+//
+// Switch quarterly project membership reviews, their pop-up and their emails on or off. Owners and staff may.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/customers/{uuid}/membership-review/ (the `CustomersMembershipReview` operationId).
+func (c *Client) CustomersMembershipReview(ctx context.Context, uuid openapi_types.UUID, body CustomersMembershipReviewJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCustomersMembershipReviewRequest(c.Server, uuid, body)
 	if err != nil {
 		return nil, err
 	}
@@ -211561,7 +211770,7 @@ func (c *Client) MarketplaceResourceProjectsListUsersCount(ctx context.Context, 
 
 // MarketplaceResourceProjectsRecoverWithBody Recover a soft-deleted resource project
 //
-// Flips is_removed back to False on a previously soft-deleted resource project. Optionally restores the team members captured at soft-delete time, or sends them new invitations. Pass ?include_removed=true on the lookup so the soft-deleted row can be resolved.
+// Flips is_removed back to False on a previously soft-deleted resource project. Optionally restores the team members captured at soft-delete time, or sends them new invitations.
 //
 // Takes any type of body and a specified content type.
 //
@@ -211580,7 +211789,7 @@ func (c *Client) MarketplaceResourceProjectsRecoverWithBody(ctx context.Context,
 
 // MarketplaceResourceProjectsRecover Recover a soft-deleted resource project
 //
-// Flips is_removed back to False on a previously soft-deleted resource project. Optionally restores the team members captured at soft-delete time, or sends them new invitations. Pass ?include_removed=true on the lookup so the soft-deleted row can be resolved.
+// Flips is_removed back to False on a previously soft-deleted resource project. Optionally restores the team members captured at soft-delete time, or sends them new invitations.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -251838,7 +252047,7 @@ func (c *Client) UserInvitationsAccept(ctx context.Context, uuid openapi_types.U
 
 // UserInvitationsCancel Cancel an invitation
 //
-// Cancels a pending or planned (pending_project) invitation.
+// Cancels a pending or planned (pending_project) invitation. Once a proposal is submitted, its applicant cannot cancel an invitation to its team that a call manager or staff sent.
 //
 // Corresponds with POST /api/user-invitations/{uuid}/cancel/ (the `UserInvitationsCancel` operationId).
 func (c *Client) UserInvitationsCancel(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -289302,6 +289511,53 @@ func NewCustomersListUsersCountRequest(server string, uuid openapi_types.UUID, p
 	if err != nil {
 		return nil, err
 	}
+
+	return req, nil
+}
+
+// NewCustomersMembershipReviewRequest calls the generic CustomersMembershipReview builder with application/json body
+func NewCustomersMembershipReviewRequest(server string, uuid openapi_types.UUID, body CustomersMembershipReviewJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewCustomersMembershipReviewRequestWithBody(server, uuid, "application/json", bodyReader)
+}
+
+// NewCustomersMembershipReviewRequestWithBody constructs an http.Request for the CustomersMembershipReview method, with any body, and a specified content type
+func NewCustomersMembershipReviewRequestWithBody(server string, uuid openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/customers/%s/membership-review/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
 
 	return req, nil
 }
@@ -455923,6 +456179,18 @@ func NewProjectPermissionsReviewsListRequest(server string, params *ProjectPermi
 		// per the OpenAPI spec (e.g. "color=blue,black,brown").
 		var rawQueryFragments []string
 
+		if params.AssignedToMe != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "assigned_to_me", *params.AssignedToMe, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.Closed != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "closed", *params.Closed, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date-time"}); err != nil {
@@ -456048,6 +456316,18 @@ func NewProjectPermissionsReviewsCountRequest(server string, params *ProjectPerm
 		// styled parameters, preserving literal commas as delimiters
 		// per the OpenAPI spec (e.g. "color=blue,black,brown").
 		var rawQueryFragments []string
+
+		if params.AssignedToMe != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "assigned_to_me", *params.AssignedToMe, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
 
 		if params.Closed != nil {
 
@@ -540009,6 +540289,24 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with HEAD /api/customers/{uuid}/list_users/ (the `CustomersListUsersCount` operationId).
 	CustomersListUsersCountWithResponse(ctx context.Context, uuid openapi_types.UUID, params *CustomersListUsersCountParams, reqEditors ...RequestEditorFn) (*CustomersListUsersCountResponse, error)
 
+	// CustomersMembershipReviewWithBodyWithResponse Update membership review settings
+	//
+	// Switch quarterly project membership reviews, their pop-up and their emails on or off. Owners and staff may.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/customers/{uuid}/membership-review/ (the `CustomersMembershipReview` operationId).
+	CustomersMembershipReviewWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CustomersMembershipReviewResponse, error)
+
+	// CustomersMembershipReviewWithResponse Update membership review settings
+	//
+	// Switch quarterly project membership reviews, their pop-up and their emails on or off. Owners and staff may.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/customers/{uuid}/membership-review/ (the `CustomersMembershipReview` operationId).
+	CustomersMembershipReviewWithResponse(ctx context.Context, uuid openapi_types.UUID, body CustomersMembershipReviewJSONRequestBody, reqEditors ...RequestEditorFn) (*CustomersMembershipReviewResponse, error)
+
 	// CustomersProjectDigestConfigRetrieveWithResponse Get project digest configuration
 	//
 	// Retrieve the project digest email configuration for this organization.
@@ -551592,7 +551890,7 @@ type ClientWithResponsesInterface interface {
 
 	// MarketplaceResourceProjectsRecoverWithBodyWithResponse Recover a soft-deleted resource project
 	//
-	// Flips is_removed back to False on a previously soft-deleted resource project. Optionally restores the team members captured at soft-delete time, or sends them new invitations. Pass ?include_removed=true on the lookup so the soft-deleted row can be resolved.
+	// Flips is_removed back to False on a previously soft-deleted resource project. Optionally restores the team members captured at soft-delete time, or sends them new invitations.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -551601,7 +551899,7 @@ type ClientWithResponsesInterface interface {
 
 	// MarketplaceResourceProjectsRecoverWithResponse Recover a soft-deleted resource project
 	//
-	// Flips is_removed back to False on a previously soft-deleted resource project. Optionally restores the team members captured at soft-delete time, or sends them new invitations. Pass ?include_removed=true on the lookup so the soft-deleted row can be resolved.
+	// Flips is_removed back to False on a previously soft-deleted resource project. Optionally restores the team members captured at soft-delete time, or sends them new invitations.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -569918,7 +570216,7 @@ type ClientWithResponsesInterface interface {
 
 	// UserInvitationsCancelWithResponse Cancel an invitation
 	//
-	// Cancels a pending or planned (pending_project) invitation.
+	// Cancels a pending or planned (pending_project) invitation. Once a proposal is submitted, its applicant cannot cancel an invitation to its team that a call manager or staff sent.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -589956,6 +590254,47 @@ func (r CustomersListUsersCountResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r CustomersListUsersCountResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type CustomersMembershipReviewResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *CustomerMembershipReview
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r CustomersMembershipReviewResponse) GetJSON200() *CustomerMembershipReview {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r CustomersMembershipReviewResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r CustomersMembershipReviewResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CustomersMembershipReviewResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CustomersMembershipReviewResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -722924,6 +723263,36 @@ func (c *ClientWithResponses) CustomersListUsersCountWithResponse(ctx context.Co
 	return ParseCustomersListUsersCountResponse(rsp)
 }
 
+// CustomersMembershipReviewWithBodyWithResponse Update membership review settings
+//
+// Switch quarterly project membership reviews, their pop-up and their emails on or off. Owners and staff may.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/customers/{uuid}/membership-review/ (the `CustomersMembershipReview` operationId).
+func (c *ClientWithResponses) CustomersMembershipReviewWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CustomersMembershipReviewResponse, error) {
+	rsp, err := c.CustomersMembershipReviewWithBody(ctx, uuid, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCustomersMembershipReviewResponse(rsp)
+}
+
+// CustomersMembershipReviewWithResponse Update membership review settings
+//
+// Switch quarterly project membership reviews, their pop-up and their emails on or off. Owners and staff may.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/customers/{uuid}/membership-review/ (the `CustomersMembershipReview` operationId).
+func (c *ClientWithResponses) CustomersMembershipReviewWithResponse(ctx context.Context, uuid openapi_types.UUID, body CustomersMembershipReviewJSONRequestBody, reqEditors ...RequestEditorFn) (*CustomersMembershipReviewResponse, error) {
+	rsp, err := c.CustomersMembershipReview(ctx, uuid, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCustomersMembershipReviewResponse(rsp)
+}
+
 // CustomersProjectDigestConfigRetrieveWithResponse Get project digest configuration
 //
 // Retrieve the project digest email configuration for this organization.
@@ -743593,7 +743962,7 @@ func (c *ClientWithResponses) MarketplaceResourceProjectsListUsersCountWithRespo
 
 // MarketplaceResourceProjectsRecoverWithBodyWithResponse Recover a soft-deleted resource project
 //
-// Flips is_removed back to False on a previously soft-deleted resource project. Optionally restores the team members captured at soft-delete time, or sends them new invitations. Pass ?include_removed=true on the lookup so the soft-deleted row can be resolved.
+// Flips is_removed back to False on a previously soft-deleted resource project. Optionally restores the team members captured at soft-delete time, or sends them new invitations.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -743608,7 +743977,7 @@ func (c *ClientWithResponses) MarketplaceResourceProjectsRecoverWithBodyWithResp
 
 // MarketplaceResourceProjectsRecoverWithResponse Recover a soft-deleted resource project
 //
-// Flips is_removed back to False on a previously soft-deleted resource project. Optionally restores the team members captured at soft-delete time, or sends them new invitations. Pass ?include_removed=true on the lookup so the soft-deleted row can be resolved.
+// Flips is_removed back to False on a previously soft-deleted resource project. Optionally restores the team members captured at soft-delete time, or sends them new invitations.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -777022,7 +777391,7 @@ func (c *ClientWithResponses) UserInvitationsAcceptWithResponse(ctx context.Cont
 
 // UserInvitationsCancelWithResponse Cancel an invitation
 //
-// Cancels a pending or planned (pending_project) invitation.
+// Cancels a pending or planned (pending_project) invitation. Once a proposal is submitted, its applicant cannot cancel an invitation to its team that a call manager or staff sent.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -790892,6 +791261,32 @@ func ParseCustomersListUsersCountResponse(rsp *http.Response) (*CustomersListUse
 	response := &CustomersListUsersCountResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParseCustomersMembershipReviewResponse parses an HTTP response from a CustomersMembershipReviewWithResponse call
+func ParseCustomersMembershipReviewResponse(rsp *http.Response) (*CustomersMembershipReviewResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CustomersMembershipReviewResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest CustomerMembershipReview
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
 	}
 
 	return response, nil
