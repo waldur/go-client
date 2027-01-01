@@ -15422,6 +15422,7 @@ const (
 	NeededEnumReleaseReport         NeededEnum = "release_report"
 	NeededEnumRespond               NeededEnum = "respond"
 	NeededEnumReview                NeededEnum = "review"
+	NeededEnumSetPanel              NeededEnum = "set_panel"
 	NeededEnumSubmitChanges         NeededEnum = "submit_changes"
 	NeededEnumWriteRoundReport      NeededEnum = "write_round_report"
 )
@@ -15462,6 +15463,8 @@ func (e NeededEnum) Valid() bool {
 	case NeededEnumRespond:
 		return true
 	case NeededEnumReview:
+		return true
+	case NeededEnumSetPanel:
 		return true
 	case NeededEnumSubmitChanges:
 		return true
