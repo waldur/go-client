@@ -15291,21 +15291,22 @@ func (e MyAssignmentBatchStatusEnum) Valid() bool {
 
 // Defines values for MyNotificationSectionEnum.
 const (
-	MyNotificationSectionEnumBooking           MyNotificationSectionEnum = "booking"
-	MyNotificationSectionEnumCore              MyNotificationSectionEnum = "core"
-	MyNotificationSectionEnumFeedback          MyNotificationSectionEnum = "feedback"
-	MyNotificationSectionEnumInvoices          MyNotificationSectionEnum = "invoices"
-	MyNotificationSectionEnumMarketplace       MyNotificationSectionEnum = "marketplace"
-	MyNotificationSectionEnumMarketplacePolicy MyNotificationSectionEnum = "marketplace_policy"
-	MyNotificationSectionEnumMarketplaceRemote MyNotificationSectionEnum = "marketplace_remote"
-	MyNotificationSectionEnumMatrixChat        MyNotificationSectionEnum = "matrix_chat"
-	MyNotificationSectionEnumOnboarding        MyNotificationSectionEnum = "onboarding"
-	MyNotificationSectionEnumOpenportal        MyNotificationSectionEnum = "openportal"
-	MyNotificationSectionEnumProposal          MyNotificationSectionEnum = "proposal"
-	MyNotificationSectionEnumStructure         MyNotificationSectionEnum = "structure"
-	MyNotificationSectionEnumSupport           MyNotificationSectionEnum = "support"
-	MyNotificationSectionEnumUserActions       MyNotificationSectionEnum = "user_actions"
-	MyNotificationSectionEnumUsers             MyNotificationSectionEnum = "users"
+	MyNotificationSectionEnumBooking             MyNotificationSectionEnum = "booking"
+	MyNotificationSectionEnumCore                MyNotificationSectionEnum = "core"
+	MyNotificationSectionEnumFeedback            MyNotificationSectionEnum = "feedback"
+	MyNotificationSectionEnumInvoices            MyNotificationSectionEnum = "invoices"
+	MyNotificationSectionEnumMarketplace         MyNotificationSectionEnum = "marketplace"
+	MyNotificationSectionEnumMarketplacePolicy   MyNotificationSectionEnum = "marketplace_policy"
+	MyNotificationSectionEnumMarketplaceRemote   MyNotificationSectionEnum = "marketplace_remote"
+	MyNotificationSectionEnumMatrixChat          MyNotificationSectionEnum = "matrix_chat"
+	MyNotificationSectionEnumOnboarding          MyNotificationSectionEnum = "onboarding"
+	MyNotificationSectionEnumOpenportal          MyNotificationSectionEnum = "openportal"
+	MyNotificationSectionEnumPolicyNotifications MyNotificationSectionEnum = "policy_notifications"
+	MyNotificationSectionEnumProposal            MyNotificationSectionEnum = "proposal"
+	MyNotificationSectionEnumStructure           MyNotificationSectionEnum = "structure"
+	MyNotificationSectionEnumSupport             MyNotificationSectionEnum = "support"
+	MyNotificationSectionEnumUserActions         MyNotificationSectionEnum = "user_actions"
+	MyNotificationSectionEnumUsers               MyNotificationSectionEnum = "users"
 )
 
 // Valid indicates whether the value is a known member of the MyNotificationSectionEnum enum.
@@ -15330,6 +15331,8 @@ func (e MyNotificationSectionEnum) Valid() bool {
 	case MyNotificationSectionEnumOnboarding:
 		return true
 	case MyNotificationSectionEnumOpenportal:
+		return true
+	case MyNotificationSectionEnumPolicyNotifications:
 		return true
 	case MyNotificationSectionEnumProposal:
 		return true
@@ -35754,6 +35757,19 @@ type Answer struct {
 	Uuid           *openapi_types.UUID `json:"uuid,omitempty"`
 }
 
+// AnswerConflict defines model for AnswerConflict.
+type AnswerConflict struct {
+	// ExistingAnswer The answer as it is now, as the checklist shows it, with who saved it. Null when it was cleared.
+	ExistingAnswer *Answer            `json:"existing_answer"`
+	QuestionUuid   openapi_types.UUID `json:"question_uuid"`
+}
+
+// AnswerConflictResponse defines model for AnswerConflictResponse.
+type AnswerConflictResponse struct {
+	Conflicts []AnswerConflict `json:"conflicts"`
+	Detail    string           `json:"detail"`
+}
+
 // AnswerFileUploadRequest defines model for AnswerFileUploadRequest.
 type AnswerFileUploadRequest struct {
 	File openapi_types.File `json:"file"`
@@ -49709,6 +49725,16 @@ type ExecutionModeEnum string
 
 // ExecutionStateEnum defines model for ExecutionStateEnum.
 type ExecutionStateEnum string
+
+// ExpectedProjectDetailsRequest defines model for ExpectedProjectDetailsRequest.
+type ExpectedProjectDetailsRequest struct {
+	ContactEmails           *string                        `json:"contact_emails,omitempty"`
+	Description             *string                        `json:"description,omitempty"`
+	Name                    *string                        `json:"name,omitempty"`
+	ProjectSummary          *string                        `json:"project_summary,omitempty"`
+	RequestedDurationMonths *int                           `json:"requested_duration_months,omitempty"`
+	ScienceFields           *[]ProposalScienceFieldRequest `json:"science_fields,omitempty"`
+}
 
 // ExpertAssignment defines model for ExpertAssignment.
 type ExpertAssignment struct {
@@ -70336,6 +70362,23 @@ type ProjectDetail struct {
 	UnansweredRequiredQuestions *[]interface{}      `json:"unanswered_required_questions,omitempty"`
 }
 
+// ProjectDetailsConflict defines model for ProjectDetailsConflict.
+type ProjectDetailsConflict struct {
+	Field string `json:"field"`
+
+	// SavedByName Who saved it. Null when unknown or not shown to the caller.
+	SavedByName *string `json:"saved_by_name"`
+
+	// Value The field's value as it is now.
+	Value *map[string]interface{} `json:"value"`
+}
+
+// ProjectDetailsConflictResponse defines model for ProjectDetailsConflictResponse.
+type ProjectDetailsConflictResponse struct {
+	Conflicts []ProjectDetailsConflict `json:"conflicts"`
+	Detail    string                   `json:"detail"`
+}
+
 // ProjectDetailsResponse defines model for ProjectDetailsResponse.
 type ProjectDetailsResponse struct {
 	Checklist               *ChecklistInfo   `json:"checklist,omitempty"`
@@ -71478,6 +71521,14 @@ type ProposalFieldMetadata struct {
 // ProposalFieldStateEnum defines model for ProposalFieldStateEnum.
 type ProposalFieldStateEnum string
 
+// ProposalFormAnswerSubmitResponse defines model for ProposalFormAnswerSubmitResponse.
+type ProposalFormAnswerSubmitResponse struct {
+	// Answers The version of each answer sent, now it is saved.
+	Answers    []SavedAnswerVersion        `json:"answers"`
+	Completion ChecklistCompletionReviewer `json:"completion"`
+	Detail     string                      `json:"detail"`
+}
+
 // ProposalOEnum defines model for ProposalOEnum.
 type ProposalOEnum string
 
@@ -72039,10 +72090,13 @@ type ProposalStatusLabel struct {
 // ProposalUpdateProjectDetailsRequest defines model for ProposalUpdateProjectDetailsRequest.
 type ProposalUpdateProjectDetailsRequest struct {
 	// ContactEmails Comma-separated email addresses copied on every mail to the applicant about the proposal, while its call asks for them (field_contact_emails).
-	ContactEmails  *string `json:"contact_emails,omitempty"`
-	Description    *string `json:"description,omitempty"`
-	Name           string  `json:"name"`
-	ProjectSummary *string `json:"project_summary,omitempty"`
+	ContactEmails *string `json:"contact_emails,omitempty"`
+	Description   *string `json:"description,omitempty"`
+
+	// Expected The values the sender started from, for any of the fields sent. If one of them was changed since, nothing is saved and the request is refused with 409. A field left out is replaced whatever it holds.
+	Expected       *ExpectedProjectDetailsRequest `json:"expected,omitempty"`
+	Name           *string                        `json:"name,omitempty"`
+	ProjectSummary *string                        `json:"project_summary,omitempty"`
 
 	// RequestedDurationMonths The project length, in months: one of the call's allowed_duration_months.
 	RequestedDurationMonths *int `json:"requested_duration_months,omitempty"`
@@ -80765,6 +80819,13 @@ type SaveSettingsResponse struct {
 	SettingsUuid    openapi_types.UUID `json:"settings_uuid"`
 }
 
+// SavedAnswerVersion defines model for SavedAnswerVersion.
+type SavedAnswerVersion struct {
+	// Modified When the answer was saved, to send as expected_modified with the next change of it. Null for a cleared answer.
+	Modified     *time.Time         `json:"modified"`
+	QuestionUuid openapi_types.UUID `json:"question_uuid"`
+}
+
 // SavedFilter defines model for SavedFilter.
 type SavedFilter struct {
 	Created *time.Time `json:"created,omitempty"`
@@ -86034,6 +86095,23 @@ type VersionHistory struct {
 
 	// SerializedData Serialized model fields at this revision
 	SerializedData *map[string]interface{} `json:"serialized_data,omitempty"`
+}
+
+// VersionedAnswerSubmitRequest defines model for VersionedAnswerSubmitRequest.
+type VersionedAnswerSubmitRequest struct {
+	AnswerData interface{} `json:"answer_data"`
+
+	// ExpectedModified The modified time of the answer the sender started from, or null for a question that had none. If the answer was changed, cleared or first given since, nothing is saved and the request is refused with 409. Left out, the answer is replaced whatever it is.
+	ExpectedModified *time.Time         `json:"expected_modified,omitempty"`
+	QuestionUuid     openapi_types.UUID `json:"question_uuid"`
+}
+
+// VersionedAnswerSubmitResponse defines model for VersionedAnswerSubmitResponse.
+type VersionedAnswerSubmitResponse struct {
+	// Answers The version of each answer sent, now it is saved.
+	Answers    []SavedAnswerVersion `json:"answers"`
+	Completion ChecklistCompletion  `json:"completion"`
+	Detail     string               `json:"detail"`
 }
 
 // ViewEnum defines model for ViewEnum.
@@ -96636,7 +96714,7 @@ type MarketplaceOfferingUsersRevealInitialPasswordParams struct {
 }
 
 // MarketplaceOfferingUsersSubmitAnswersJSONBody defines parameters for MarketplaceOfferingUsersSubmitAnswers.
-type MarketplaceOfferingUsersSubmitAnswersJSONBody = []AnswerSubmitRequest
+type MarketplaceOfferingUsersSubmitAnswersJSONBody = []VersionedAnswerSubmitRequest
 
 // MarketplaceOpenstackDuplicateOfferingsListParams defines parameters for MarketplaceOpenstackDuplicateOfferingsList.
 type MarketplaceOpenstackDuplicateOfferingsListParams struct {
@@ -108892,7 +108970,7 @@ type OpenportalUnmanagedProjectsStatsRetrieveParams struct {
 }
 
 // OpenportalUnmanagedProjectsSubmitAnswersJSONBody defines parameters for OpenportalUnmanagedProjectsSubmitAnswers.
-type OpenportalUnmanagedProjectsSubmitAnswersJSONBody = []AnswerSubmitRequest
+type OpenportalUnmanagedProjectsSubmitAnswersJSONBody = []VersionedAnswerSubmitRequest
 
 // OpenportalUserinfoListParams defines parameters for OpenportalUserinfoList.
 type OpenportalUserinfoListParams struct {
@@ -113062,7 +113140,7 @@ type ProjectsStatsRetrieveParams struct {
 }
 
 // ProjectsSubmitAnswersJSONBody defines parameters for ProjectsSubmitAnswers.
-type ProjectsSubmitAnswersJSONBody = []AnswerSubmitRequest
+type ProjectsSubmitAnswersJSONBody = []VersionedAnswerSubmitRequest
 
 // PromotionsCampaignsListParams defines parameters for PromotionsCampaignsList.
 type PromotionsCampaignsListParams struct {
@@ -114281,7 +114359,7 @@ type ProposalProposalsResourceChecklistRetrieveParams struct {
 }
 
 // ProposalProposalsResourceSubmitAnswersJSONBody defines parameters for ProposalProposalsResourceSubmitAnswers.
-type ProposalProposalsResourceSubmitAnswersJSONBody = []AnswerSubmitRequest
+type ProposalProposalsResourceSubmitAnswersJSONBody = []VersionedAnswerSubmitRequest
 
 // ProposalProposalsResubmissionCandidatesListParams defines parameters for ProposalProposalsResubmissionCandidatesList.
 type ProposalProposalsResubmissionCandidatesListParams struct {
@@ -114566,7 +114644,7 @@ type ProposalProposalsSubmitStepChecklistAnswersParams struct {
 }
 
 // ProposalProposalsSubmitAnswersJSONBody defines parameters for ProposalProposalsSubmitAnswers.
-type ProposalProposalsSubmitAnswersJSONBody = []AnswerSubmitRequest
+type ProposalProposalsSubmitAnswersJSONBody = []VersionedAnswerSubmitRequest
 
 // ProposalProposalsSubmitChangesParams defines parameters for ProposalProposalsSubmitChanges.
 type ProposalProposalsSubmitChangesParams struct {
@@ -157260,13 +157338,13 @@ type ClientInterface interface {
 	// MarketplaceOfferingUsersSubmitAnswersWithBody performs a POST /api/marketplace-offering-users/{uuid}/submit_answers/ (the `MarketplaceOfferingUsersSubmitAnswers` operationId) request,
 	// with any type of body and a specified content type.
 	//
-	// Submit checklist answers.
+	// Submit checklist answers. An answer sent with expected_modified is saved only if nobody changed it since: otherwise nothing is saved, and the 409 names each such answer as it is now.
 	MarketplaceOfferingUsersSubmitAnswersWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// MarketplaceOfferingUsersSubmitAnswers performs a POST /api/marketplace-offering-users/{uuid}/submit_answers/ (the `MarketplaceOfferingUsersSubmitAnswers` operationId) request.
 	// Takes a body of the `application/json` content type.
 	//
-	// Submit checklist answers.
+	// Submit checklist answers. An answer sent with expected_modified is saved only if nobody changed it since: otherwise nothing is saved, and the 409 names each such answer as it is now.
 	MarketplaceOfferingUsersSubmitAnswers(ctx context.Context, uuid openapi_types.UUID, body MarketplaceOfferingUsersSubmitAnswersJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// MarketplaceOfferingUsersUpdateCommentsPartialUpdateWithBody Update service provider comments
@@ -165766,13 +165844,13 @@ type ClientInterface interface {
 	// OpenportalUnmanagedProjectsSubmitAnswersWithBody performs a POST /api/openportal-unmanaged-projects/{uuid}/submit_answers/ (the `OpenportalUnmanagedProjectsSubmitAnswers` operationId) request,
 	// with any type of body and a specified content type.
 	//
-	// Submit checklist answers.
+	// Submit checklist answers. An answer sent with expected_modified is saved only if nobody changed it since: otherwise nothing is saved, and the 409 names each such answer as it is now.
 	OpenportalUnmanagedProjectsSubmitAnswersWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// OpenportalUnmanagedProjectsSubmitAnswers performs a POST /api/openportal-unmanaged-projects/{uuid}/submit_answers/ (the `OpenportalUnmanagedProjectsSubmitAnswers` operationId) request.
 	// Takes a body of the `application/json` content type.
 	//
-	// Submit checklist answers.
+	// Submit checklist answers. An answer sent with expected_modified is saved only if nobody changed it since: otherwise nothing is saved, and the 409 names each such answer as it is now.
 	OpenportalUnmanagedProjectsSubmitAnswers(ctx context.Context, uuid openapi_types.UUID, body OpenportalUnmanagedProjectsSubmitAnswersJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// OpenportalUnmanagedProjectsUpdateAffiliationWithBody Update affiliation for a project
@@ -169825,13 +169903,13 @@ type ClientInterface interface {
 	// ProjectsSubmitAnswersWithBody performs a POST /api/projects/{uuid}/submit_answers/ (the `ProjectsSubmitAnswers` operationId) request,
 	// with any type of body and a specified content type.
 	//
-	// Submit checklist answers.
+	// Submit checklist answers. An answer sent with expected_modified is saved only if nobody changed it since: otherwise nothing is saved, and the 409 names each such answer as it is now.
 	ProjectsSubmitAnswersWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ProjectsSubmitAnswers performs a POST /api/projects/{uuid}/submit_answers/ (the `ProjectsSubmitAnswers` operationId) request.
 	// Takes a body of the `application/json` content type.
 	//
-	// Submit checklist answers.
+	// Submit checklist answers. An answer sent with expected_modified is saved only if nobody changed it since: otherwise nothing is saved, and the 409 names each such answer as it is now.
 	ProjectsSubmitAnswers(ctx context.Context, uuid openapi_types.UUID, body ProjectsSubmitAnswersJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ProjectsSyncUserRoles performs a POST /api/projects/{uuid}/sync_user_roles/ (the `ProjectsSyncUserRoles` operationId) request.
@@ -170905,13 +170983,13 @@ type ClientInterface interface {
 	// ProposalProposalsSubmitAnswersWithBody performs a POST /api/proposal-proposals/{uuid}/submit_answers/ (the `ProposalProposalsSubmitAnswers` operationId) request,
 	// with any type of body and a specified content type.
 	//
-	// Submit checklist answers.
+	// Submit checklist answers. An answer sent with expected_modified is saved only if nobody changed it since: otherwise nothing is saved, and the 409 names each such answer as it is now.
 	ProposalProposalsSubmitAnswersWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ProposalProposalsSubmitAnswers performs a POST /api/proposal-proposals/{uuid}/submit_answers/ (the `ProposalProposalsSubmitAnswers` operationId) request.
 	// Takes a body of the `application/json` content type.
 	//
-	// Submit checklist answers.
+	// Submit checklist answers. An answer sent with expected_modified is saved only if nobody changed it since: otherwise nothing is saved, and the 409 names each such answer as it is now.
 	ProposalProposalsSubmitAnswers(ctx context.Context, uuid openapi_types.UUID, body ProposalProposalsSubmitAnswersJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ProposalProposalsSubmitChanges performs a POST /api/proposal-proposals/{uuid}/submit_changes/ (the `ProposalProposalsSubmitChanges` operationId) request.
@@ -170944,13 +171022,13 @@ type ClientInterface interface {
 	// ProposalProposalsUpdateProjectDetailsWithBody performs a POST /api/proposal-proposals/{uuid}/update_project_details/ (the `ProposalProposalsUpdateProjectDetails` operationId) request,
 	// with any type of body and a specified content type.
 	//
-	// Update project details of a proposal.
+	// Update project details of a proposal. A field named in expected is saved only if it still holds that value: otherwise nothing is saved, and the 409 names each such field with its current value.
 	ProposalProposalsUpdateProjectDetailsWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ProposalProposalsUpdateProjectDetails performs a POST /api/proposal-proposals/{uuid}/update_project_details/ (the `ProposalProposalsUpdateProjectDetails` operationId) request.
 	// Takes a body of the `application/json` content type.
 	//
-	// Update project details of a proposal.
+	// Update project details of a proposal. A field named in expected is saved only if it still holds that value: otherwise nothing is saved, and the 409 names each such field with its current value.
 	ProposalProposalsUpdateProjectDetails(ctx context.Context, uuid openapi_types.UUID, body ProposalProposalsUpdateProjectDetailsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ProposalProposalsUpdateUserWithBody Update a user's role expiration
@@ -202696,7 +202774,7 @@ func (c *Client) MarketplaceOfferingUsersSetValidationComplete(ctx context.Conte
 // MarketplaceOfferingUsersSubmitAnswersWithBody performs a POST /api/marketplace-offering-users/{uuid}/submit_answers/ (the `MarketplaceOfferingUsersSubmitAnswers` operationId) request,
 // with any type of body and a specified content type.
 //
-// Submit checklist answers.
+// Submit checklist answers. An answer sent with expected_modified is saved only if nobody changed it since: otherwise nothing is saved, and the 409 names each such answer as it is now.
 func (c *Client) MarketplaceOfferingUsersSubmitAnswersWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewMarketplaceOfferingUsersSubmitAnswersRequestWithBody(c.Server, uuid, contentType, body)
 	if err != nil {
@@ -202712,7 +202790,7 @@ func (c *Client) MarketplaceOfferingUsersSubmitAnswersWithBody(ctx context.Conte
 // MarketplaceOfferingUsersSubmitAnswers performs a POST /api/marketplace-offering-users/{uuid}/submit_answers/ (the `MarketplaceOfferingUsersSubmitAnswers` operationId) request.
 // Takes a body of the `application/json` content type.
 //
-// Submit checklist answers.
+// Submit checklist answers. An answer sent with expected_modified is saved only if nobody changed it since: otherwise nothing is saved, and the 409 names each such answer as it is now.
 func (c *Client) MarketplaceOfferingUsersSubmitAnswers(ctx context.Context, uuid openapi_types.UUID, body MarketplaceOfferingUsersSubmitAnswersJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewMarketplaceOfferingUsersSubmitAnswersRequest(c.Server, uuid, body)
 	if err != nil {
@@ -223862,7 +223940,7 @@ func (c *Client) OpenportalUnmanagedProjectsStatsRetrieve(ctx context.Context, u
 // OpenportalUnmanagedProjectsSubmitAnswersWithBody performs a POST /api/openportal-unmanaged-projects/{uuid}/submit_answers/ (the `OpenportalUnmanagedProjectsSubmitAnswers` operationId) request,
 // with any type of body and a specified content type.
 //
-// Submit checklist answers.
+// Submit checklist answers. An answer sent with expected_modified is saved only if nobody changed it since: otherwise nothing is saved, and the 409 names each such answer as it is now.
 func (c *Client) OpenportalUnmanagedProjectsSubmitAnswersWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewOpenportalUnmanagedProjectsSubmitAnswersRequestWithBody(c.Server, uuid, contentType, body)
 	if err != nil {
@@ -223878,7 +223956,7 @@ func (c *Client) OpenportalUnmanagedProjectsSubmitAnswersWithBody(ctx context.Co
 // OpenportalUnmanagedProjectsSubmitAnswers performs a POST /api/openportal-unmanaged-projects/{uuid}/submit_answers/ (the `OpenportalUnmanagedProjectsSubmitAnswers` operationId) request.
 // Takes a body of the `application/json` content type.
 //
-// Submit checklist answers.
+// Submit checklist answers. An answer sent with expected_modified is saved only if nobody changed it since: otherwise nothing is saved, and the 409 names each such answer as it is now.
 func (c *Client) OpenportalUnmanagedProjectsSubmitAnswers(ctx context.Context, uuid openapi_types.UUID, body OpenportalUnmanagedProjectsSubmitAnswersJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewOpenportalUnmanagedProjectsSubmitAnswersRequest(c.Server, uuid, body)
 	if err != nil {
@@ -233473,7 +233551,7 @@ func (c *Client) ProjectsStatsRetrieve(ctx context.Context, uuid openapi_types.U
 // ProjectsSubmitAnswersWithBody performs a POST /api/projects/{uuid}/submit_answers/ (the `ProjectsSubmitAnswers` operationId) request,
 // with any type of body and a specified content type.
 //
-// Submit checklist answers.
+// Submit checklist answers. An answer sent with expected_modified is saved only if nobody changed it since: otherwise nothing is saved, and the 409 names each such answer as it is now.
 func (c *Client) ProjectsSubmitAnswersWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewProjectsSubmitAnswersRequestWithBody(c.Server, uuid, contentType, body)
 	if err != nil {
@@ -233489,7 +233567,7 @@ func (c *Client) ProjectsSubmitAnswersWithBody(ctx context.Context, uuid openapi
 // ProjectsSubmitAnswers performs a POST /api/projects/{uuid}/submit_answers/ (the `ProjectsSubmitAnswers` operationId) request.
 // Takes a body of the `application/json` content type.
 //
-// Submit checklist answers.
+// Submit checklist answers. An answer sent with expected_modified is saved only if nobody changed it since: otherwise nothing is saved, and the 409 names each such answer as it is now.
 func (c *Client) ProjectsSubmitAnswers(ctx context.Context, uuid openapi_types.UUID, body ProjectsSubmitAnswersJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewProjectsSubmitAnswersRequest(c.Server, uuid, body)
 	if err != nil {
@@ -236493,7 +236571,7 @@ func (c *Client) ProposalProposalsSubmit(ctx context.Context, uuid openapi_types
 // ProposalProposalsSubmitAnswersWithBody performs a POST /api/proposal-proposals/{uuid}/submit_answers/ (the `ProposalProposalsSubmitAnswers` operationId) request,
 // with any type of body and a specified content type.
 //
-// Submit checklist answers.
+// Submit checklist answers. An answer sent with expected_modified is saved only if nobody changed it since: otherwise nothing is saved, and the 409 names each such answer as it is now.
 func (c *Client) ProposalProposalsSubmitAnswersWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewProposalProposalsSubmitAnswersRequestWithBody(c.Server, uuid, contentType, body)
 	if err != nil {
@@ -236509,7 +236587,7 @@ func (c *Client) ProposalProposalsSubmitAnswersWithBody(ctx context.Context, uui
 // ProposalProposalsSubmitAnswers performs a POST /api/proposal-proposals/{uuid}/submit_answers/ (the `ProposalProposalsSubmitAnswers` operationId) request.
 // Takes a body of the `application/json` content type.
 //
-// Submit checklist answers.
+// Submit checklist answers. An answer sent with expected_modified is saved only if nobody changed it since: otherwise nothing is saved, and the 409 names each such answer as it is now.
 func (c *Client) ProposalProposalsSubmitAnswers(ctx context.Context, uuid openapi_types.UUID, body ProposalProposalsSubmitAnswersJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewProposalProposalsSubmitAnswersRequest(c.Server, uuid, body)
 	if err != nil {
@@ -236602,7 +236680,7 @@ func (c *Client) ProposalProposalsUnlockablePartsRetrieve(ctx context.Context, u
 // ProposalProposalsUpdateProjectDetailsWithBody performs a POST /api/proposal-proposals/{uuid}/update_project_details/ (the `ProposalProposalsUpdateProjectDetails` operationId) request,
 // with any type of body and a specified content type.
 //
-// Update project details of a proposal.
+// Update project details of a proposal. A field named in expected is saved only if it still holds that value: otherwise nothing is saved, and the 409 names each such field with its current value.
 func (c *Client) ProposalProposalsUpdateProjectDetailsWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewProposalProposalsUpdateProjectDetailsRequestWithBody(c.Server, uuid, contentType, body)
 	if err != nil {
@@ -236618,7 +236696,7 @@ func (c *Client) ProposalProposalsUpdateProjectDetailsWithBody(ctx context.Conte
 // ProposalProposalsUpdateProjectDetails performs a POST /api/proposal-proposals/{uuid}/update_project_details/ (the `ProposalProposalsUpdateProjectDetails` operationId) request.
 // Takes a body of the `application/json` content type.
 //
-// Update project details of a proposal.
+// Update project details of a proposal. A field named in expected is saved only if it still holds that value: otherwise nothing is saved, and the 409 names each such field with its current value.
 func (c *Client) ProposalProposalsUpdateProjectDetails(ctx context.Context, uuid openapi_types.UUID, body ProposalProposalsUpdateProjectDetailsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewProposalProposalsUpdateProjectDetailsRequest(c.Server, uuid, body)
 	if err != nil {
@@ -547531,7 +547609,7 @@ type ClientWithResponsesInterface interface {
 	// MarketplaceOfferingUsersSubmitAnswersWithBodyWithResponse performs a POST /api/marketplace-offering-users/{uuid}/submit_answers/ (the `MarketplaceOfferingUsersSubmitAnswers` operationId) request,
 	// with any type of body and a specified content type.
 	//
-	// Submit checklist answers.
+	// Submit checklist answers. An answer sent with expected_modified is saved only if nobody changed it since: otherwise nothing is saved, and the 409 names each such answer as it is now.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	MarketplaceOfferingUsersSubmitAnswersWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*MarketplaceOfferingUsersSubmitAnswersResponse, error)
@@ -547539,7 +547617,7 @@ type ClientWithResponsesInterface interface {
 	// MarketplaceOfferingUsersSubmitAnswersWithResponse performs a POST /api/marketplace-offering-users/{uuid}/submit_answers/ (the `MarketplaceOfferingUsersSubmitAnswers` operationId) request.
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
-	// Submit checklist answers.
+	// Submit checklist answers. An answer sent with expected_modified is saved only if nobody changed it since: otherwise nothing is saved, and the 409 names each such answer as it is now.
 	MarketplaceOfferingUsersSubmitAnswersWithResponse(ctx context.Context, uuid openapi_types.UUID, body MarketplaceOfferingUsersSubmitAnswersJSONRequestBody, reqEditors ...RequestEditorFn) (*MarketplaceOfferingUsersSubmitAnswersResponse, error)
 
 	// MarketplaceOfferingUsersUpdateCommentsPartialUpdateWithBodyWithResponse Update service provider comments
@@ -557509,7 +557587,7 @@ type ClientWithResponsesInterface interface {
 	// OpenportalUnmanagedProjectsSubmitAnswersWithBodyWithResponse performs a POST /api/openportal-unmanaged-projects/{uuid}/submit_answers/ (the `OpenportalUnmanagedProjectsSubmitAnswers` operationId) request,
 	// with any type of body and a specified content type.
 	//
-	// Submit checklist answers.
+	// Submit checklist answers. An answer sent with expected_modified is saved only if nobody changed it since: otherwise nothing is saved, and the 409 names each such answer as it is now.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	OpenportalUnmanagedProjectsSubmitAnswersWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*OpenportalUnmanagedProjectsSubmitAnswersResponse, error)
@@ -557517,7 +557595,7 @@ type ClientWithResponsesInterface interface {
 	// OpenportalUnmanagedProjectsSubmitAnswersWithResponse performs a POST /api/openportal-unmanaged-projects/{uuid}/submit_answers/ (the `OpenportalUnmanagedProjectsSubmitAnswers` operationId) request.
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
-	// Submit checklist answers.
+	// Submit checklist answers. An answer sent with expected_modified is saved only if nobody changed it since: otherwise nothing is saved, and the 409 names each such answer as it is now.
 	OpenportalUnmanagedProjectsSubmitAnswersWithResponse(ctx context.Context, uuid openapi_types.UUID, body OpenportalUnmanagedProjectsSubmitAnswersJSONRequestBody, reqEditors ...RequestEditorFn) (*OpenportalUnmanagedProjectsSubmitAnswersResponse, error)
 
 	// OpenportalUnmanagedProjectsUpdateAffiliationWithBodyWithResponse Update affiliation for a project
@@ -562162,7 +562240,7 @@ type ClientWithResponsesInterface interface {
 	// ProjectsSubmitAnswersWithBodyWithResponse performs a POST /api/projects/{uuid}/submit_answers/ (the `ProjectsSubmitAnswers` operationId) request,
 	// with any type of body and a specified content type.
 	//
-	// Submit checklist answers.
+	// Submit checklist answers. An answer sent with expected_modified is saved only if nobody changed it since: otherwise nothing is saved, and the 409 names each such answer as it is now.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	ProjectsSubmitAnswersWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ProjectsSubmitAnswersResponse, error)
@@ -562170,7 +562248,7 @@ type ClientWithResponsesInterface interface {
 	// ProjectsSubmitAnswersWithResponse performs a POST /api/projects/{uuid}/submit_answers/ (the `ProjectsSubmitAnswers` operationId) request.
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
-	// Submit checklist answers.
+	// Submit checklist answers. An answer sent with expected_modified is saved only if nobody changed it since: otherwise nothing is saved, and the 409 names each such answer as it is now.
 	ProjectsSubmitAnswersWithResponse(ctx context.Context, uuid openapi_types.UUID, body ProjectsSubmitAnswersJSONRequestBody, reqEditors ...RequestEditorFn) (*ProjectsSubmitAnswersResponse, error)
 
 	// ProjectsSyncUserRolesWithResponse performs a POST /api/projects/{uuid}/sync_user_roles/ (the `ProjectsSyncUserRoles` operationId) request.
@@ -563504,7 +563582,7 @@ type ClientWithResponsesInterface interface {
 	// ProposalProposalsSubmitAnswersWithBodyWithResponse performs a POST /api/proposal-proposals/{uuid}/submit_answers/ (the `ProposalProposalsSubmitAnswers` operationId) request,
 	// with any type of body and a specified content type.
 	//
-	// Submit checklist answers.
+	// Submit checklist answers. An answer sent with expected_modified is saved only if nobody changed it since: otherwise nothing is saved, and the 409 names each such answer as it is now.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	ProposalProposalsSubmitAnswersWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ProposalProposalsSubmitAnswersResponse, error)
@@ -563512,7 +563590,7 @@ type ClientWithResponsesInterface interface {
 	// ProposalProposalsSubmitAnswersWithResponse performs a POST /api/proposal-proposals/{uuid}/submit_answers/ (the `ProposalProposalsSubmitAnswers` operationId) request.
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
-	// Submit checklist answers.
+	// Submit checklist answers. An answer sent with expected_modified is saved only if nobody changed it since: otherwise nothing is saved, and the 409 names each such answer as it is now.
 	ProposalProposalsSubmitAnswersWithResponse(ctx context.Context, uuid openapi_types.UUID, body ProposalProposalsSubmitAnswersJSONRequestBody, reqEditors ...RequestEditorFn) (*ProposalProposalsSubmitAnswersResponse, error)
 
 	// ProposalProposalsSubmitChangesWithResponse performs a POST /api/proposal-proposals/{uuid}/submit_changes/ (the `ProposalProposalsSubmitChanges` operationId) request.
@@ -563553,7 +563631,7 @@ type ClientWithResponsesInterface interface {
 	// ProposalProposalsUpdateProjectDetailsWithBodyWithResponse performs a POST /api/proposal-proposals/{uuid}/update_project_details/ (the `ProposalProposalsUpdateProjectDetails` operationId) request,
 	// with any type of body and a specified content type.
 	//
-	// Update project details of a proposal.
+	// Update project details of a proposal. A field named in expected is saved only if it still holds that value: otherwise nothing is saved, and the 409 names each such field with its current value.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	ProposalProposalsUpdateProjectDetailsWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ProposalProposalsUpdateProjectDetailsResponse, error)
@@ -563561,7 +563639,7 @@ type ClientWithResponsesInterface interface {
 	// ProposalProposalsUpdateProjectDetailsWithResponse performs a POST /api/proposal-proposals/{uuid}/update_project_details/ (the `ProposalProposalsUpdateProjectDetails` operationId) request.
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
-	// Update project details of a proposal.
+	// Update project details of a proposal. A field named in expected is saved only if it still holds that value: otherwise nothing is saved, and the 409 names each such field with its current value.
 	ProposalProposalsUpdateProjectDetailsWithResponse(ctx context.Context, uuid openapi_types.UUID, body ProposalProposalsUpdateProjectDetailsJSONRequestBody, reqEditors ...RequestEditorFn) (*ProposalProposalsUpdateProjectDetailsResponse, error)
 
 	// ProposalProposalsUpdateUserWithBodyWithResponse Update a user's role expiration
@@ -620304,15 +620382,17 @@ type MarketplaceOfferingUsersSubmitAnswersResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *AnswerSubmitResponse
+	JSON200 *VersionedAnswerSubmitResponse
 	// JSON400 the response for an HTTP 400 `application/json` response
 	JSON400 *interface{}
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *interface{}
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *AnswerConflictResponse
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r MarketplaceOfferingUsersSubmitAnswersResponse) GetJSON200() *AnswerSubmitResponse {
+func (r MarketplaceOfferingUsersSubmitAnswersResponse) GetJSON200() *VersionedAnswerSubmitResponse {
 	return r.JSON200
 }
 
@@ -620324,6 +620404,11 @@ func (r MarketplaceOfferingUsersSubmitAnswersResponse) GetJSON400() *interface{}
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
 func (r MarketplaceOfferingUsersSubmitAnswersResponse) GetJSON404() *interface{} {
 	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r MarketplaceOfferingUsersSubmitAnswersResponse) GetJSON409() *AnswerConflictResponse {
+	return r.JSON409
 }
 
 // GetBody returns the raw response body bytes
@@ -658546,15 +658631,17 @@ type OpenportalUnmanagedProjectsSubmitAnswersResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *AnswerSubmitResponse
+	JSON200 *VersionedAnswerSubmitResponse
 	// JSON400 the response for an HTTP 400 `application/json` response
 	JSON400 *interface{}
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *interface{}
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *AnswerConflictResponse
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r OpenportalUnmanagedProjectsSubmitAnswersResponse) GetJSON200() *AnswerSubmitResponse {
+func (r OpenportalUnmanagedProjectsSubmitAnswersResponse) GetJSON200() *VersionedAnswerSubmitResponse {
 	return r.JSON200
 }
 
@@ -658566,6 +658653,11 @@ func (r OpenportalUnmanagedProjectsSubmitAnswersResponse) GetJSON400() *interfac
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
 func (r OpenportalUnmanagedProjectsSubmitAnswersResponse) GetJSON404() *interface{} {
 	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r OpenportalUnmanagedProjectsSubmitAnswersResponse) GetJSON409() *AnswerConflictResponse {
+	return r.JSON409
 }
 
 // GetBody returns the raw response body bytes
@@ -674990,15 +675082,17 @@ type ProjectsSubmitAnswersResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *AnswerSubmitResponse
+	JSON200 *VersionedAnswerSubmitResponse
 	// JSON400 the response for an HTTP 400 `application/json` response
 	JSON400 *interface{}
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *interface{}
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *AnswerConflictResponse
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r ProjectsSubmitAnswersResponse) GetJSON200() *AnswerSubmitResponse {
+func (r ProjectsSubmitAnswersResponse) GetJSON200() *VersionedAnswerSubmitResponse {
 	return r.JSON200
 }
 
@@ -675010,6 +675104,11 @@ func (r ProjectsSubmitAnswersResponse) GetJSON400() *interface{} {
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
 func (r ProjectsSubmitAnswersResponse) GetJSON404() *interface{} {
 	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r ProjectsSubmitAnswersResponse) GetJSON409() *AnswerConflictResponse {
+	return r.JSON409
 }
 
 // GetBody returns the raw response body bytes
@@ -679687,15 +679786,17 @@ type ProposalProposalsResourceSubmitAnswersResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *AnswerSubmitResponse
+	JSON200 *VersionedAnswerSubmitResponse
 	// JSON400 the response for an HTTP 400 `application/json` response
 	JSON400 *interface{}
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *interface{}
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *AnswerConflictResponse
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r ProposalProposalsResourceSubmitAnswersResponse) GetJSON200() *AnswerSubmitResponse {
+func (r ProposalProposalsResourceSubmitAnswersResponse) GetJSON200() *VersionedAnswerSubmitResponse {
 	return r.JSON200
 }
 
@@ -679707,6 +679808,11 @@ func (r ProposalProposalsResourceSubmitAnswersResponse) GetJSON400() *interface{
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
 func (r ProposalProposalsResourceSubmitAnswersResponse) GetJSON404() *interface{} {
 	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r ProposalProposalsResourceSubmitAnswersResponse) GetJSON409() *AnswerConflictResponse {
+	return r.JSON409
 }
 
 // GetBody returns the raw response body bytes
@@ -680762,15 +680868,17 @@ type ProposalProposalsSubmitAnswersResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *ProposalChecklistAnswerSubmitResponse
+	JSON200 *ProposalFormAnswerSubmitResponse
 	// JSON400 the response for an HTTP 400 `application/json` response
 	JSON400 *interface{}
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *interface{}
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *AnswerConflictResponse
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r ProposalProposalsSubmitAnswersResponse) GetJSON200() *ProposalChecklistAnswerSubmitResponse {
+func (r ProposalProposalsSubmitAnswersResponse) GetJSON200() *ProposalFormAnswerSubmitResponse {
 	return r.JSON200
 }
 
@@ -680782,6 +680890,11 @@ func (r ProposalProposalsSubmitAnswersResponse) GetJSON400() *interface{} {
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
 func (r ProposalProposalsSubmitAnswersResponse) GetJSON404() *interface{} {
 	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r ProposalProposalsSubmitAnswersResponse) GetJSON409() *AnswerConflictResponse {
+	return r.JSON409
 }
 
 // GetBody returns the raw response body bytes
@@ -680987,6 +681100,13 @@ func (r ProposalProposalsUnlockablePartsRetrieveResponse) ContentType() string {
 type ProposalProposalsUpdateProjectDetailsResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *ProjectDetailsConflictResponse
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r ProposalProposalsUpdateProjectDetailsResponse) GetJSON409() *ProjectDetailsConflictResponse {
+	return r.JSON409
 }
 
 // GetBody returns the raw response body bytes
@@ -736491,7 +736611,7 @@ func (c *ClientWithResponses) MarketplaceOfferingUsersSetValidationCompleteWithR
 // MarketplaceOfferingUsersSubmitAnswersWithBodyWithResponse performs a POST /api/marketplace-offering-users/{uuid}/submit_answers/ (the `MarketplaceOfferingUsersSubmitAnswers` operationId) request,
 // with any type of body and a specified content type.
 //
-// Submit checklist answers.
+// Submit checklist answers. An answer sent with expected_modified is saved only if nobody changed it since: otherwise nothing is saved, and the 409 names each such answer as it is now.
 //
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) MarketplaceOfferingUsersSubmitAnswersWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*MarketplaceOfferingUsersSubmitAnswersResponse, error) {
@@ -736505,7 +736625,7 @@ func (c *ClientWithResponses) MarketplaceOfferingUsersSubmitAnswersWithBodyWithR
 // MarketplaceOfferingUsersSubmitAnswersWithResponse performs a POST /api/marketplace-offering-users/{uuid}/submit_answers/ (the `MarketplaceOfferingUsersSubmitAnswers` operationId) request.
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
-// Submit checklist answers.
+// Submit checklist answers. An answer sent with expected_modified is saved only if nobody changed it since: otherwise nothing is saved, and the 409 names each such answer as it is now.
 func (c *ClientWithResponses) MarketplaceOfferingUsersSubmitAnswersWithResponse(ctx context.Context, uuid openapi_types.UUID, body MarketplaceOfferingUsersSubmitAnswersJSONRequestBody, reqEditors ...RequestEditorFn) (*MarketplaceOfferingUsersSubmitAnswersResponse, error) {
 	rsp, err := c.MarketplaceOfferingUsersSubmitAnswers(ctx, uuid, body, reqEditors...)
 	if err != nil {
@@ -754058,7 +754178,7 @@ func (c *ClientWithResponses) OpenportalUnmanagedProjectsStatsRetrieveWithRespon
 // OpenportalUnmanagedProjectsSubmitAnswersWithBodyWithResponse performs a POST /api/openportal-unmanaged-projects/{uuid}/submit_answers/ (the `OpenportalUnmanagedProjectsSubmitAnswers` operationId) request,
 // with any type of body and a specified content type.
 //
-// Submit checklist answers.
+// Submit checklist answers. An answer sent with expected_modified is saved only if nobody changed it since: otherwise nothing is saved, and the 409 names each such answer as it is now.
 //
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) OpenportalUnmanagedProjectsSubmitAnswersWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*OpenportalUnmanagedProjectsSubmitAnswersResponse, error) {
@@ -754072,7 +754192,7 @@ func (c *ClientWithResponses) OpenportalUnmanagedProjectsSubmitAnswersWithBodyWi
 // OpenportalUnmanagedProjectsSubmitAnswersWithResponse performs a POST /api/openportal-unmanaged-projects/{uuid}/submit_answers/ (the `OpenportalUnmanagedProjectsSubmitAnswers` operationId) request.
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
-// Submit checklist answers.
+// Submit checklist answers. An answer sent with expected_modified is saved only if nobody changed it since: otherwise nothing is saved, and the 409 names each such answer as it is now.
 func (c *ClientWithResponses) OpenportalUnmanagedProjectsSubmitAnswersWithResponse(ctx context.Context, uuid openapi_types.UUID, body OpenportalUnmanagedProjectsSubmitAnswersJSONRequestBody, reqEditors ...RequestEditorFn) (*OpenportalUnmanagedProjectsSubmitAnswersResponse, error) {
 	rsp, err := c.OpenportalUnmanagedProjectsSubmitAnswers(ctx, uuid, body, reqEditors...)
 	if err != nil {
@@ -762049,7 +762169,7 @@ func (c *ClientWithResponses) ProjectsStatsRetrieveWithResponse(ctx context.Cont
 // ProjectsSubmitAnswersWithBodyWithResponse performs a POST /api/projects/{uuid}/submit_answers/ (the `ProjectsSubmitAnswers` operationId) request,
 // with any type of body and a specified content type.
 //
-// Submit checklist answers.
+// Submit checklist answers. An answer sent with expected_modified is saved only if nobody changed it since: otherwise nothing is saved, and the 409 names each such answer as it is now.
 //
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) ProjectsSubmitAnswersWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ProjectsSubmitAnswersResponse, error) {
@@ -762063,7 +762183,7 @@ func (c *ClientWithResponses) ProjectsSubmitAnswersWithBodyWithResponse(ctx cont
 // ProjectsSubmitAnswersWithResponse performs a POST /api/projects/{uuid}/submit_answers/ (the `ProjectsSubmitAnswers` operationId) request.
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
-// Submit checklist answers.
+// Submit checklist answers. An answer sent with expected_modified is saved only if nobody changed it since: otherwise nothing is saved, and the 409 names each such answer as it is now.
 func (c *ClientWithResponses) ProjectsSubmitAnswersWithResponse(ctx context.Context, uuid openapi_types.UUID, body ProjectsSubmitAnswersJSONRequestBody, reqEditors ...RequestEditorFn) (*ProjectsSubmitAnswersResponse, error) {
 	rsp, err := c.ProjectsSubmitAnswers(ctx, uuid, body, reqEditors...)
 	if err != nil {
@@ -764555,7 +764675,7 @@ func (c *ClientWithResponses) ProposalProposalsSubmitWithResponse(ctx context.Co
 // ProposalProposalsSubmitAnswersWithBodyWithResponse performs a POST /api/proposal-proposals/{uuid}/submit_answers/ (the `ProposalProposalsSubmitAnswers` operationId) request,
 // with any type of body and a specified content type.
 //
-// Submit checklist answers.
+// Submit checklist answers. An answer sent with expected_modified is saved only if nobody changed it since: otherwise nothing is saved, and the 409 names each such answer as it is now.
 //
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) ProposalProposalsSubmitAnswersWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ProposalProposalsSubmitAnswersResponse, error) {
@@ -764569,7 +764689,7 @@ func (c *ClientWithResponses) ProposalProposalsSubmitAnswersWithBodyWithResponse
 // ProposalProposalsSubmitAnswersWithResponse performs a POST /api/proposal-proposals/{uuid}/submit_answers/ (the `ProposalProposalsSubmitAnswers` operationId) request.
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
-// Submit checklist answers.
+// Submit checklist answers. An answer sent with expected_modified is saved only if nobody changed it since: otherwise nothing is saved, and the 409 names each such answer as it is now.
 func (c *ClientWithResponses) ProposalProposalsSubmitAnswersWithResponse(ctx context.Context, uuid openapi_types.UUID, body ProposalProposalsSubmitAnswersJSONRequestBody, reqEditors ...RequestEditorFn) (*ProposalProposalsSubmitAnswersResponse, error) {
 	rsp, err := c.ProposalProposalsSubmitAnswers(ctx, uuid, body, reqEditors...)
 	if err != nil {
@@ -764646,7 +764766,7 @@ func (c *ClientWithResponses) ProposalProposalsUnlockablePartsRetrieveWithRespon
 // ProposalProposalsUpdateProjectDetailsWithBodyWithResponse performs a POST /api/proposal-proposals/{uuid}/update_project_details/ (the `ProposalProposalsUpdateProjectDetails` operationId) request,
 // with any type of body and a specified content type.
 //
-// Update project details of a proposal.
+// Update project details of a proposal. A field named in expected is saved only if it still holds that value: otherwise nothing is saved, and the 409 names each such field with its current value.
 //
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) ProposalProposalsUpdateProjectDetailsWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ProposalProposalsUpdateProjectDetailsResponse, error) {
@@ -764660,7 +764780,7 @@ func (c *ClientWithResponses) ProposalProposalsUpdateProjectDetailsWithBodyWithR
 // ProposalProposalsUpdateProjectDetailsWithResponse performs a POST /api/proposal-proposals/{uuid}/update_project_details/ (the `ProposalProposalsUpdateProjectDetails` operationId) request.
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
-// Update project details of a proposal.
+// Update project details of a proposal. A field named in expected is saved only if it still holds that value: otherwise nothing is saved, and the 409 names each such field with its current value.
 func (c *ClientWithResponses) ProposalProposalsUpdateProjectDetailsWithResponse(ctx context.Context, uuid openapi_types.UUID, body ProposalProposalsUpdateProjectDetailsJSONRequestBody, reqEditors ...RequestEditorFn) (*ProposalProposalsUpdateProjectDetailsResponse, error) {
 	rsp, err := c.ProposalProposalsUpdateProjectDetails(ctx, uuid, body, reqEditors...)
 	if err != nil {
@@ -810275,7 +810395,7 @@ func ParseMarketplaceOfferingUsersSubmitAnswersResponse(rsp *http.Response) (*Ma
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest AnswerSubmitResponse
+		var dest VersionedAnswerSubmitResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -810294,6 +810414,13 @@ func ParseMarketplaceOfferingUsersSubmitAnswersResponse(rsp *http.Response) (*Ma
 			return nil, err
 		}
 		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest AnswerConflictResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
 
 	}
 
@@ -834777,7 +834904,7 @@ func ParseOpenportalUnmanagedProjectsSubmitAnswersResponse(rsp *http.Response) (
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest AnswerSubmitResponse
+		var dest VersionedAnswerSubmitResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -834796,6 +834923,13 @@ func ParseOpenportalUnmanagedProjectsSubmitAnswersResponse(rsp *http.Response) (
 			return nil, err
 		}
 		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest AnswerConflictResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
 
 	}
 
@@ -845170,7 +845304,7 @@ func ParseProjectsSubmitAnswersResponse(rsp *http.Response) (*ProjectsSubmitAnsw
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest AnswerSubmitResponse
+		var dest VersionedAnswerSubmitResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -845189,6 +845323,13 @@ func ParseProjectsSubmitAnswersResponse(rsp *http.Response) (*ProjectsSubmitAnsw
 			return nil, err
 		}
 		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest AnswerConflictResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
 
 	}
 
@@ -848259,7 +848400,7 @@ func ParseProposalProposalsResourceSubmitAnswersResponse(rsp *http.Response) (*P
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest AnswerSubmitResponse
+		var dest VersionedAnswerSubmitResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -848278,6 +848419,13 @@ func ParseProposalProposalsResourceSubmitAnswersResponse(rsp *http.Response) (*P
 			return nil, err
 		}
 		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest AnswerConflictResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
 
 	}
 
@@ -849013,7 +849161,7 @@ func ParseProposalProposalsSubmitAnswersResponse(rsp *http.Response) (*ProposalP
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest ProposalChecklistAnswerSubmitResponse
+		var dest ProposalFormAnswerSubmitResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -849032,6 +849180,13 @@ func ParseProposalProposalsSubmitAnswersResponse(rsp *http.Response) (*ProposalP
 			return nil, err
 		}
 		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest AnswerConflictResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
 
 	}
 
@@ -849166,6 +849321,19 @@ func ParseProposalProposalsUpdateProjectDetailsResponse(rsp *http.Response) (*Pr
 	response := &ProposalProposalsUpdateProjectDetailsResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 200:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ProjectDetailsConflictResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
 	}
 
 	return response, nil
