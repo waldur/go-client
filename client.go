@@ -4386,760 +4386,760 @@ func (e CorrectiveActionSeverityEnum) Valid() bool {
 
 // Defines values for CountryEnum.
 const (
-	AD CountryEnum = "AD"
-	AE CountryEnum = "AE"
-	AF CountryEnum = "AF"
-	AG CountryEnum = "AG"
-	AI CountryEnum = "AI"
-	AL CountryEnum = "AL"
-	AM CountryEnum = "AM"
-	AO CountryEnum = "AO"
-	AQ CountryEnum = "AQ"
-	AR CountryEnum = "AR"
-	AS CountryEnum = "AS"
-	AT CountryEnum = "AT"
-	AU CountryEnum = "AU"
-	AW CountryEnum = "AW"
-	AX CountryEnum = "AX"
-	AZ CountryEnum = "AZ"
-	BA CountryEnum = "BA"
-	BB CountryEnum = "BB"
-	BD CountryEnum = "BD"
-	BE CountryEnum = "BE"
-	BF CountryEnum = "BF"
-	BG CountryEnum = "BG"
-	BH CountryEnum = "BH"
-	BI CountryEnum = "BI"
-	BJ CountryEnum = "BJ"
-	BL CountryEnum = "BL"
-	BM CountryEnum = "BM"
-	BN CountryEnum = "BN"
-	BO CountryEnum = "BO"
-	BQ CountryEnum = "BQ"
-	BR CountryEnum = "BR"
-	BS CountryEnum = "BS"
-	BT CountryEnum = "BT"
-	BV CountryEnum = "BV"
-	BW CountryEnum = "BW"
-	BY CountryEnum = "BY"
-	BZ CountryEnum = "BZ"
-	CA CountryEnum = "CA"
-	CC CountryEnum = "CC"
-	CD CountryEnum = "CD"
-	CF CountryEnum = "CF"
-	CG CountryEnum = "CG"
-	CH CountryEnum = "CH"
-	CI CountryEnum = "CI"
-	CK CountryEnum = "CK"
-	CL CountryEnum = "CL"
-	CM CountryEnum = "CM"
-	CN CountryEnum = "CN"
-	CO CountryEnum = "CO"
-	CR CountryEnum = "CR"
-	CU CountryEnum = "CU"
-	CV CountryEnum = "CV"
-	CW CountryEnum = "CW"
-	CX CountryEnum = "CX"
-	CY CountryEnum = "CY"
-	CZ CountryEnum = "CZ"
-	DE CountryEnum = "DE"
-	DJ CountryEnum = "DJ"
-	DK CountryEnum = "DK"
-	DM CountryEnum = "DM"
-	DO CountryEnum = "DO"
-	DZ CountryEnum = "DZ"
-	EC CountryEnum = "EC"
-	EE CountryEnum = "EE"
-	EG CountryEnum = "EG"
-	EH CountryEnum = "EH"
-	ER CountryEnum = "ER"
-	ES CountryEnum = "ES"
-	ET CountryEnum = "ET"
-	EU CountryEnum = "EU"
-	FI CountryEnum = "FI"
-	FJ CountryEnum = "FJ"
-	FK CountryEnum = "FK"
-	FM CountryEnum = "FM"
-	FO CountryEnum = "FO"
-	FR CountryEnum = "FR"
-	GA CountryEnum = "GA"
-	GB CountryEnum = "GB"
-	GD CountryEnum = "GD"
-	GE CountryEnum = "GE"
-	GF CountryEnum = "GF"
-	GG CountryEnum = "GG"
-	GH CountryEnum = "GH"
-	GI CountryEnum = "GI"
-	GL CountryEnum = "GL"
-	GM CountryEnum = "GM"
-	GN CountryEnum = "GN"
-	GP CountryEnum = "GP"
-	GQ CountryEnum = "GQ"
-	GR CountryEnum = "GR"
-	GS CountryEnum = "GS"
-	GT CountryEnum = "GT"
-	GU CountryEnum = "GU"
-	GW CountryEnum = "GW"
-	GY CountryEnum = "GY"
-	HK CountryEnum = "HK"
-	HM CountryEnum = "HM"
-	HN CountryEnum = "HN"
-	HR CountryEnum = "HR"
-	HT CountryEnum = "HT"
-	HU CountryEnum = "HU"
-	ID CountryEnum = "ID"
-	IE CountryEnum = "IE"
-	IL CountryEnum = "IL"
-	IM CountryEnum = "IM"
-	IN CountryEnum = "IN"
-	IO CountryEnum = "IO"
-	IQ CountryEnum = "IQ"
-	IR CountryEnum = "IR"
-	IS CountryEnum = "IS"
-	IT CountryEnum = "IT"
-	JE CountryEnum = "JE"
-	JM CountryEnum = "JM"
-	JO CountryEnum = "JO"
-	JP CountryEnum = "JP"
-	KE CountryEnum = "KE"
-	KG CountryEnum = "KG"
-	KH CountryEnum = "KH"
-	KI CountryEnum = "KI"
-	KM CountryEnum = "KM"
-	KN CountryEnum = "KN"
-	KP CountryEnum = "KP"
-	KR CountryEnum = "KR"
-	KW CountryEnum = "KW"
-	KY CountryEnum = "KY"
-	KZ CountryEnum = "KZ"
-	LA CountryEnum = "LA"
-	LB CountryEnum = "LB"
-	LC CountryEnum = "LC"
-	LI CountryEnum = "LI"
-	LK CountryEnum = "LK"
-	LR CountryEnum = "LR"
-	LS CountryEnum = "LS"
-	LT CountryEnum = "LT"
-	LU CountryEnum = "LU"
-	LV CountryEnum = "LV"
-	LY CountryEnum = "LY"
-	MA CountryEnum = "MA"
-	MC CountryEnum = "MC"
-	MD CountryEnum = "MD"
-	ME CountryEnum = "ME"
-	MF CountryEnum = "MF"
-	MG CountryEnum = "MG"
-	MH CountryEnum = "MH"
-	MK CountryEnum = "MK"
-	ML CountryEnum = "ML"
-	MM CountryEnum = "MM"
-	MN CountryEnum = "MN"
-	MO CountryEnum = "MO"
-	MP CountryEnum = "MP"
-	MQ CountryEnum = "MQ"
-	MR CountryEnum = "MR"
-	MS CountryEnum = "MS"
-	MT CountryEnum = "MT"
-	MU CountryEnum = "MU"
-	MV CountryEnum = "MV"
-	MW CountryEnum = "MW"
-	MX CountryEnum = "MX"
-	MY CountryEnum = "MY"
-	MZ CountryEnum = "MZ"
-	NA CountryEnum = "NA"
-	NC CountryEnum = "NC"
-	NE CountryEnum = "NE"
-	NF CountryEnum = "NF"
-	NG CountryEnum = "NG"
-	NI CountryEnum = "NI"
-	NL CountryEnum = "NL"
-	NO CountryEnum = "NO"
-	NP CountryEnum = "NP"
-	NR CountryEnum = "NR"
-	NU CountryEnum = "NU"
-	NZ CountryEnum = "NZ"
-	OM CountryEnum = "OM"
-	PA CountryEnum = "PA"
-	PE CountryEnum = "PE"
-	PF CountryEnum = "PF"
-	PG CountryEnum = "PG"
-	PH CountryEnum = "PH"
-	PK CountryEnum = "PK"
-	PL CountryEnum = "PL"
-	PM CountryEnum = "PM"
-	PN CountryEnum = "PN"
-	PR CountryEnum = "PR"
-	PS CountryEnum = "PS"
-	PT CountryEnum = "PT"
-	PW CountryEnum = "PW"
-	PY CountryEnum = "PY"
-	QA CountryEnum = "QA"
-	RE CountryEnum = "RE"
-	RO CountryEnum = "RO"
-	RS CountryEnum = "RS"
-	RU CountryEnum = "RU"
-	RW CountryEnum = "RW"
-	SA CountryEnum = "SA"
-	SB CountryEnum = "SB"
-	SC CountryEnum = "SC"
-	SD CountryEnum = "SD"
-	SE CountryEnum = "SE"
-	SG CountryEnum = "SG"
-	SH CountryEnum = "SH"
-	SI CountryEnum = "SI"
-	SJ CountryEnum = "SJ"
-	SK CountryEnum = "SK"
-	SL CountryEnum = "SL"
-	SM CountryEnum = "SM"
-	SN CountryEnum = "SN"
-	SO CountryEnum = "SO"
-	SR CountryEnum = "SR"
-	SS CountryEnum = "SS"
-	ST CountryEnum = "ST"
-	SV CountryEnum = "SV"
-	SX CountryEnum = "SX"
-	SY CountryEnum = "SY"
-	SZ CountryEnum = "SZ"
-	TC CountryEnum = "TC"
-	TD CountryEnum = "TD"
-	TF CountryEnum = "TF"
-	TG CountryEnum = "TG"
-	TH CountryEnum = "TH"
-	TJ CountryEnum = "TJ"
-	TK CountryEnum = "TK"
-	TL CountryEnum = "TL"
-	TM CountryEnum = "TM"
-	TN CountryEnum = "TN"
-	TO CountryEnum = "TO"
-	TR CountryEnum = "TR"
-	TT CountryEnum = "TT"
-	TV CountryEnum = "TV"
-	TW CountryEnum = "TW"
-	TZ CountryEnum = "TZ"
-	UA CountryEnum = "UA"
-	UG CountryEnum = "UG"
-	UM CountryEnum = "UM"
-	US CountryEnum = "US"
-	UY CountryEnum = "UY"
-	UZ CountryEnum = "UZ"
-	VA CountryEnum = "VA"
-	VC CountryEnum = "VC"
-	VE CountryEnum = "VE"
-	VG CountryEnum = "VG"
-	VI CountryEnum = "VI"
-	VN CountryEnum = "VN"
-	VU CountryEnum = "VU"
-	WF CountryEnum = "WF"
-	WS CountryEnum = "WS"
-	YE CountryEnum = "YE"
-	YT CountryEnum = "YT"
-	ZA CountryEnum = "ZA"
-	ZM CountryEnum = "ZM"
-	ZW CountryEnum = "ZW"
+	CountryEnumAD CountryEnum = "AD"
+	CountryEnumAE CountryEnum = "AE"
+	CountryEnumAF CountryEnum = "AF"
+	CountryEnumAG CountryEnum = "AG"
+	CountryEnumAI CountryEnum = "AI"
+	CountryEnumAL CountryEnum = "AL"
+	CountryEnumAM CountryEnum = "AM"
+	CountryEnumAO CountryEnum = "AO"
+	CountryEnumAQ CountryEnum = "AQ"
+	CountryEnumAR CountryEnum = "AR"
+	CountryEnumAS CountryEnum = "AS"
+	CountryEnumAT CountryEnum = "AT"
+	CountryEnumAU CountryEnum = "AU"
+	CountryEnumAW CountryEnum = "AW"
+	CountryEnumAX CountryEnum = "AX"
+	CountryEnumAZ CountryEnum = "AZ"
+	CountryEnumBA CountryEnum = "BA"
+	CountryEnumBB CountryEnum = "BB"
+	CountryEnumBD CountryEnum = "BD"
+	CountryEnumBE CountryEnum = "BE"
+	CountryEnumBF CountryEnum = "BF"
+	CountryEnumBG CountryEnum = "BG"
+	CountryEnumBH CountryEnum = "BH"
+	CountryEnumBI CountryEnum = "BI"
+	CountryEnumBJ CountryEnum = "BJ"
+	CountryEnumBL CountryEnum = "BL"
+	CountryEnumBM CountryEnum = "BM"
+	CountryEnumBN CountryEnum = "BN"
+	CountryEnumBO CountryEnum = "BO"
+	CountryEnumBQ CountryEnum = "BQ"
+	CountryEnumBR CountryEnum = "BR"
+	CountryEnumBS CountryEnum = "BS"
+	CountryEnumBT CountryEnum = "BT"
+	CountryEnumBV CountryEnum = "BV"
+	CountryEnumBW CountryEnum = "BW"
+	CountryEnumBY CountryEnum = "BY"
+	CountryEnumBZ CountryEnum = "BZ"
+	CountryEnumCA CountryEnum = "CA"
+	CountryEnumCC CountryEnum = "CC"
+	CountryEnumCD CountryEnum = "CD"
+	CountryEnumCF CountryEnum = "CF"
+	CountryEnumCG CountryEnum = "CG"
+	CountryEnumCH CountryEnum = "CH"
+	CountryEnumCI CountryEnum = "CI"
+	CountryEnumCK CountryEnum = "CK"
+	CountryEnumCL CountryEnum = "CL"
+	CountryEnumCM CountryEnum = "CM"
+	CountryEnumCN CountryEnum = "CN"
+	CountryEnumCO CountryEnum = "CO"
+	CountryEnumCR CountryEnum = "CR"
+	CountryEnumCU CountryEnum = "CU"
+	CountryEnumCV CountryEnum = "CV"
+	CountryEnumCW CountryEnum = "CW"
+	CountryEnumCX CountryEnum = "CX"
+	CountryEnumCY CountryEnum = "CY"
+	CountryEnumCZ CountryEnum = "CZ"
+	CountryEnumDE CountryEnum = "DE"
+	CountryEnumDJ CountryEnum = "DJ"
+	CountryEnumDK CountryEnum = "DK"
+	CountryEnumDM CountryEnum = "DM"
+	CountryEnumDO CountryEnum = "DO"
+	CountryEnumDZ CountryEnum = "DZ"
+	CountryEnumEC CountryEnum = "EC"
+	CountryEnumEE CountryEnum = "EE"
+	CountryEnumEG CountryEnum = "EG"
+	CountryEnumEH CountryEnum = "EH"
+	CountryEnumER CountryEnum = "ER"
+	CountryEnumES CountryEnum = "ES"
+	CountryEnumET CountryEnum = "ET"
+	CountryEnumEU CountryEnum = "EU"
+	CountryEnumFI CountryEnum = "FI"
+	CountryEnumFJ CountryEnum = "FJ"
+	CountryEnumFK CountryEnum = "FK"
+	CountryEnumFM CountryEnum = "FM"
+	CountryEnumFO CountryEnum = "FO"
+	CountryEnumFR CountryEnum = "FR"
+	CountryEnumGA CountryEnum = "GA"
+	CountryEnumGB CountryEnum = "GB"
+	CountryEnumGD CountryEnum = "GD"
+	CountryEnumGE CountryEnum = "GE"
+	CountryEnumGF CountryEnum = "GF"
+	CountryEnumGG CountryEnum = "GG"
+	CountryEnumGH CountryEnum = "GH"
+	CountryEnumGI CountryEnum = "GI"
+	CountryEnumGL CountryEnum = "GL"
+	CountryEnumGM CountryEnum = "GM"
+	CountryEnumGN CountryEnum = "GN"
+	CountryEnumGP CountryEnum = "GP"
+	CountryEnumGQ CountryEnum = "GQ"
+	CountryEnumGR CountryEnum = "GR"
+	CountryEnumGS CountryEnum = "GS"
+	CountryEnumGT CountryEnum = "GT"
+	CountryEnumGU CountryEnum = "GU"
+	CountryEnumGW CountryEnum = "GW"
+	CountryEnumGY CountryEnum = "GY"
+	CountryEnumHK CountryEnum = "HK"
+	CountryEnumHM CountryEnum = "HM"
+	CountryEnumHN CountryEnum = "HN"
+	CountryEnumHR CountryEnum = "HR"
+	CountryEnumHT CountryEnum = "HT"
+	CountryEnumHU CountryEnum = "HU"
+	CountryEnumID CountryEnum = "ID"
+	CountryEnumIE CountryEnum = "IE"
+	CountryEnumIL CountryEnum = "IL"
+	CountryEnumIM CountryEnum = "IM"
+	CountryEnumIN CountryEnum = "IN"
+	CountryEnumIO CountryEnum = "IO"
+	CountryEnumIQ CountryEnum = "IQ"
+	CountryEnumIR CountryEnum = "IR"
+	CountryEnumIS CountryEnum = "IS"
+	CountryEnumIT CountryEnum = "IT"
+	CountryEnumJE CountryEnum = "JE"
+	CountryEnumJM CountryEnum = "JM"
+	CountryEnumJO CountryEnum = "JO"
+	CountryEnumJP CountryEnum = "JP"
+	CountryEnumKE CountryEnum = "KE"
+	CountryEnumKG CountryEnum = "KG"
+	CountryEnumKH CountryEnum = "KH"
+	CountryEnumKI CountryEnum = "KI"
+	CountryEnumKM CountryEnum = "KM"
+	CountryEnumKN CountryEnum = "KN"
+	CountryEnumKP CountryEnum = "KP"
+	CountryEnumKR CountryEnum = "KR"
+	CountryEnumKW CountryEnum = "KW"
+	CountryEnumKY CountryEnum = "KY"
+	CountryEnumKZ CountryEnum = "KZ"
+	CountryEnumLA CountryEnum = "LA"
+	CountryEnumLB CountryEnum = "LB"
+	CountryEnumLC CountryEnum = "LC"
+	CountryEnumLI CountryEnum = "LI"
+	CountryEnumLK CountryEnum = "LK"
+	CountryEnumLR CountryEnum = "LR"
+	CountryEnumLS CountryEnum = "LS"
+	CountryEnumLT CountryEnum = "LT"
+	CountryEnumLU CountryEnum = "LU"
+	CountryEnumLV CountryEnum = "LV"
+	CountryEnumLY CountryEnum = "LY"
+	CountryEnumMA CountryEnum = "MA"
+	CountryEnumMC CountryEnum = "MC"
+	CountryEnumMD CountryEnum = "MD"
+	CountryEnumME CountryEnum = "ME"
+	CountryEnumMF CountryEnum = "MF"
+	CountryEnumMG CountryEnum = "MG"
+	CountryEnumMH CountryEnum = "MH"
+	CountryEnumMK CountryEnum = "MK"
+	CountryEnumML CountryEnum = "ML"
+	CountryEnumMM CountryEnum = "MM"
+	CountryEnumMN CountryEnum = "MN"
+	CountryEnumMO CountryEnum = "MO"
+	CountryEnumMP CountryEnum = "MP"
+	CountryEnumMQ CountryEnum = "MQ"
+	CountryEnumMR CountryEnum = "MR"
+	CountryEnumMS CountryEnum = "MS"
+	CountryEnumMT CountryEnum = "MT"
+	CountryEnumMU CountryEnum = "MU"
+	CountryEnumMV CountryEnum = "MV"
+	CountryEnumMW CountryEnum = "MW"
+	CountryEnumMX CountryEnum = "MX"
+	CountryEnumMY CountryEnum = "MY"
+	CountryEnumMZ CountryEnum = "MZ"
+	CountryEnumNA CountryEnum = "NA"
+	CountryEnumNC CountryEnum = "NC"
+	CountryEnumNE CountryEnum = "NE"
+	CountryEnumNF CountryEnum = "NF"
+	CountryEnumNG CountryEnum = "NG"
+	CountryEnumNI CountryEnum = "NI"
+	CountryEnumNL CountryEnum = "NL"
+	CountryEnumNO CountryEnum = "NO"
+	CountryEnumNP CountryEnum = "NP"
+	CountryEnumNR CountryEnum = "NR"
+	CountryEnumNU CountryEnum = "NU"
+	CountryEnumNZ CountryEnum = "NZ"
+	CountryEnumOM CountryEnum = "OM"
+	CountryEnumPA CountryEnum = "PA"
+	CountryEnumPE CountryEnum = "PE"
+	CountryEnumPF CountryEnum = "PF"
+	CountryEnumPG CountryEnum = "PG"
+	CountryEnumPH CountryEnum = "PH"
+	CountryEnumPK CountryEnum = "PK"
+	CountryEnumPL CountryEnum = "PL"
+	CountryEnumPM CountryEnum = "PM"
+	CountryEnumPN CountryEnum = "PN"
+	CountryEnumPR CountryEnum = "PR"
+	CountryEnumPS CountryEnum = "PS"
+	CountryEnumPT CountryEnum = "PT"
+	CountryEnumPW CountryEnum = "PW"
+	CountryEnumPY CountryEnum = "PY"
+	CountryEnumQA CountryEnum = "QA"
+	CountryEnumRE CountryEnum = "RE"
+	CountryEnumRO CountryEnum = "RO"
+	CountryEnumRS CountryEnum = "RS"
+	CountryEnumRU CountryEnum = "RU"
+	CountryEnumRW CountryEnum = "RW"
+	CountryEnumSA CountryEnum = "SA"
+	CountryEnumSB CountryEnum = "SB"
+	CountryEnumSC CountryEnum = "SC"
+	CountryEnumSD CountryEnum = "SD"
+	CountryEnumSE CountryEnum = "SE"
+	CountryEnumSG CountryEnum = "SG"
+	CountryEnumSH CountryEnum = "SH"
+	CountryEnumSI CountryEnum = "SI"
+	CountryEnumSJ CountryEnum = "SJ"
+	CountryEnumSK CountryEnum = "SK"
+	CountryEnumSL CountryEnum = "SL"
+	CountryEnumSM CountryEnum = "SM"
+	CountryEnumSN CountryEnum = "SN"
+	CountryEnumSO CountryEnum = "SO"
+	CountryEnumSR CountryEnum = "SR"
+	CountryEnumSS CountryEnum = "SS"
+	CountryEnumST CountryEnum = "ST"
+	CountryEnumSV CountryEnum = "SV"
+	CountryEnumSX CountryEnum = "SX"
+	CountryEnumSY CountryEnum = "SY"
+	CountryEnumSZ CountryEnum = "SZ"
+	CountryEnumTC CountryEnum = "TC"
+	CountryEnumTD CountryEnum = "TD"
+	CountryEnumTF CountryEnum = "TF"
+	CountryEnumTG CountryEnum = "TG"
+	CountryEnumTH CountryEnum = "TH"
+	CountryEnumTJ CountryEnum = "TJ"
+	CountryEnumTK CountryEnum = "TK"
+	CountryEnumTL CountryEnum = "TL"
+	CountryEnumTM CountryEnum = "TM"
+	CountryEnumTN CountryEnum = "TN"
+	CountryEnumTO CountryEnum = "TO"
+	CountryEnumTR CountryEnum = "TR"
+	CountryEnumTT CountryEnum = "TT"
+	CountryEnumTV CountryEnum = "TV"
+	CountryEnumTW CountryEnum = "TW"
+	CountryEnumTZ CountryEnum = "TZ"
+	CountryEnumUA CountryEnum = "UA"
+	CountryEnumUG CountryEnum = "UG"
+	CountryEnumUM CountryEnum = "UM"
+	CountryEnumUS CountryEnum = "US"
+	CountryEnumUY CountryEnum = "UY"
+	CountryEnumUZ CountryEnum = "UZ"
+	CountryEnumVA CountryEnum = "VA"
+	CountryEnumVC CountryEnum = "VC"
+	CountryEnumVE CountryEnum = "VE"
+	CountryEnumVG CountryEnum = "VG"
+	CountryEnumVI CountryEnum = "VI"
+	CountryEnumVN CountryEnum = "VN"
+	CountryEnumVU CountryEnum = "VU"
+	CountryEnumWF CountryEnum = "WF"
+	CountryEnumWS CountryEnum = "WS"
+	CountryEnumYE CountryEnum = "YE"
+	CountryEnumYT CountryEnum = "YT"
+	CountryEnumZA CountryEnum = "ZA"
+	CountryEnumZM CountryEnum = "ZM"
+	CountryEnumZW CountryEnum = "ZW"
 )
 
 // Valid indicates whether the value is a known member of the CountryEnum enum.
 func (e CountryEnum) Valid() bool {
 	switch e {
-	case AD:
+	case CountryEnumAD:
 		return true
-	case AE:
+	case CountryEnumAE:
 		return true
-	case AF:
+	case CountryEnumAF:
 		return true
-	case AG:
+	case CountryEnumAG:
 		return true
-	case AI:
+	case CountryEnumAI:
 		return true
-	case AL:
+	case CountryEnumAL:
 		return true
-	case AM:
+	case CountryEnumAM:
 		return true
-	case AO:
+	case CountryEnumAO:
 		return true
-	case AQ:
+	case CountryEnumAQ:
 		return true
-	case AR:
+	case CountryEnumAR:
 		return true
-	case AS:
+	case CountryEnumAS:
 		return true
-	case AT:
+	case CountryEnumAT:
 		return true
-	case AU:
+	case CountryEnumAU:
 		return true
-	case AW:
+	case CountryEnumAW:
 		return true
-	case AX:
+	case CountryEnumAX:
 		return true
-	case AZ:
+	case CountryEnumAZ:
 		return true
-	case BA:
+	case CountryEnumBA:
 		return true
-	case BB:
+	case CountryEnumBB:
 		return true
-	case BD:
+	case CountryEnumBD:
 		return true
-	case BE:
+	case CountryEnumBE:
 		return true
-	case BF:
+	case CountryEnumBF:
 		return true
-	case BG:
+	case CountryEnumBG:
 		return true
-	case BH:
+	case CountryEnumBH:
 		return true
-	case BI:
+	case CountryEnumBI:
 		return true
-	case BJ:
+	case CountryEnumBJ:
 		return true
-	case BL:
+	case CountryEnumBL:
 		return true
-	case BM:
+	case CountryEnumBM:
 		return true
-	case BN:
+	case CountryEnumBN:
 		return true
-	case BO:
+	case CountryEnumBO:
 		return true
-	case BQ:
+	case CountryEnumBQ:
 		return true
-	case BR:
+	case CountryEnumBR:
 		return true
-	case BS:
+	case CountryEnumBS:
 		return true
-	case BT:
+	case CountryEnumBT:
 		return true
-	case BV:
+	case CountryEnumBV:
 		return true
-	case BW:
+	case CountryEnumBW:
 		return true
-	case BY:
+	case CountryEnumBY:
 		return true
-	case BZ:
+	case CountryEnumBZ:
 		return true
-	case CA:
+	case CountryEnumCA:
 		return true
-	case CC:
+	case CountryEnumCC:
 		return true
-	case CD:
+	case CountryEnumCD:
 		return true
-	case CF:
+	case CountryEnumCF:
 		return true
-	case CG:
+	case CountryEnumCG:
 		return true
-	case CH:
+	case CountryEnumCH:
 		return true
-	case CI:
+	case CountryEnumCI:
 		return true
-	case CK:
+	case CountryEnumCK:
 		return true
-	case CL:
+	case CountryEnumCL:
 		return true
-	case CM:
+	case CountryEnumCM:
 		return true
-	case CN:
+	case CountryEnumCN:
 		return true
-	case CO:
+	case CountryEnumCO:
 		return true
-	case CR:
+	case CountryEnumCR:
 		return true
-	case CU:
+	case CountryEnumCU:
 		return true
-	case CV:
+	case CountryEnumCV:
 		return true
-	case CW:
+	case CountryEnumCW:
 		return true
-	case CX:
+	case CountryEnumCX:
 		return true
-	case CY:
+	case CountryEnumCY:
 		return true
-	case CZ:
+	case CountryEnumCZ:
 		return true
-	case DE:
+	case CountryEnumDE:
 		return true
-	case DJ:
+	case CountryEnumDJ:
 		return true
-	case DK:
+	case CountryEnumDK:
 		return true
-	case DM:
+	case CountryEnumDM:
 		return true
-	case DO:
+	case CountryEnumDO:
 		return true
-	case DZ:
+	case CountryEnumDZ:
 		return true
-	case EC:
+	case CountryEnumEC:
 		return true
-	case EE:
+	case CountryEnumEE:
 		return true
-	case EG:
+	case CountryEnumEG:
 		return true
-	case EH:
+	case CountryEnumEH:
 		return true
-	case ER:
+	case CountryEnumER:
 		return true
-	case ES:
+	case CountryEnumES:
 		return true
-	case ET:
+	case CountryEnumET:
 		return true
-	case EU:
+	case CountryEnumEU:
 		return true
-	case FI:
+	case CountryEnumFI:
 		return true
-	case FJ:
+	case CountryEnumFJ:
 		return true
-	case FK:
+	case CountryEnumFK:
 		return true
-	case FM:
+	case CountryEnumFM:
 		return true
-	case FO:
+	case CountryEnumFO:
 		return true
-	case FR:
+	case CountryEnumFR:
 		return true
-	case GA:
+	case CountryEnumGA:
 		return true
-	case GB:
+	case CountryEnumGB:
 		return true
-	case GD:
+	case CountryEnumGD:
 		return true
-	case GE:
+	case CountryEnumGE:
 		return true
-	case GF:
+	case CountryEnumGF:
 		return true
-	case GG:
+	case CountryEnumGG:
 		return true
-	case GH:
+	case CountryEnumGH:
 		return true
-	case GI:
+	case CountryEnumGI:
 		return true
-	case GL:
+	case CountryEnumGL:
 		return true
-	case GM:
+	case CountryEnumGM:
 		return true
-	case GN:
+	case CountryEnumGN:
 		return true
-	case GP:
+	case CountryEnumGP:
 		return true
-	case GQ:
+	case CountryEnumGQ:
 		return true
-	case GR:
+	case CountryEnumGR:
 		return true
-	case GS:
+	case CountryEnumGS:
 		return true
-	case GT:
+	case CountryEnumGT:
 		return true
-	case GU:
+	case CountryEnumGU:
 		return true
-	case GW:
+	case CountryEnumGW:
 		return true
-	case GY:
+	case CountryEnumGY:
 		return true
-	case HK:
+	case CountryEnumHK:
 		return true
-	case HM:
+	case CountryEnumHM:
 		return true
-	case HN:
+	case CountryEnumHN:
 		return true
-	case HR:
+	case CountryEnumHR:
 		return true
-	case HT:
+	case CountryEnumHT:
 		return true
-	case HU:
+	case CountryEnumHU:
 		return true
-	case ID:
+	case CountryEnumID:
 		return true
-	case IE:
+	case CountryEnumIE:
 		return true
-	case IL:
+	case CountryEnumIL:
 		return true
-	case IM:
+	case CountryEnumIM:
 		return true
-	case IN:
+	case CountryEnumIN:
 		return true
-	case IO:
+	case CountryEnumIO:
 		return true
-	case IQ:
+	case CountryEnumIQ:
 		return true
-	case IR:
+	case CountryEnumIR:
 		return true
-	case IS:
+	case CountryEnumIS:
 		return true
-	case IT:
+	case CountryEnumIT:
 		return true
-	case JE:
+	case CountryEnumJE:
 		return true
-	case JM:
+	case CountryEnumJM:
 		return true
-	case JO:
+	case CountryEnumJO:
 		return true
-	case JP:
+	case CountryEnumJP:
 		return true
-	case KE:
+	case CountryEnumKE:
 		return true
-	case KG:
+	case CountryEnumKG:
 		return true
-	case KH:
+	case CountryEnumKH:
 		return true
-	case KI:
+	case CountryEnumKI:
 		return true
-	case KM:
+	case CountryEnumKM:
 		return true
-	case KN:
+	case CountryEnumKN:
 		return true
-	case KP:
+	case CountryEnumKP:
 		return true
-	case KR:
+	case CountryEnumKR:
 		return true
-	case KW:
+	case CountryEnumKW:
 		return true
-	case KY:
+	case CountryEnumKY:
 		return true
-	case KZ:
+	case CountryEnumKZ:
 		return true
-	case LA:
+	case CountryEnumLA:
 		return true
-	case LB:
+	case CountryEnumLB:
 		return true
-	case LC:
+	case CountryEnumLC:
 		return true
-	case LI:
+	case CountryEnumLI:
 		return true
-	case LK:
+	case CountryEnumLK:
 		return true
-	case LR:
+	case CountryEnumLR:
 		return true
-	case LS:
+	case CountryEnumLS:
 		return true
-	case LT:
+	case CountryEnumLT:
 		return true
-	case LU:
+	case CountryEnumLU:
 		return true
-	case LV:
+	case CountryEnumLV:
 		return true
-	case LY:
+	case CountryEnumLY:
 		return true
-	case MA:
+	case CountryEnumMA:
 		return true
-	case MC:
+	case CountryEnumMC:
 		return true
-	case MD:
+	case CountryEnumMD:
 		return true
-	case ME:
+	case CountryEnumME:
 		return true
-	case MF:
+	case CountryEnumMF:
 		return true
-	case MG:
+	case CountryEnumMG:
 		return true
-	case MH:
+	case CountryEnumMH:
 		return true
-	case MK:
+	case CountryEnumMK:
 		return true
-	case ML:
+	case CountryEnumML:
 		return true
-	case MM:
+	case CountryEnumMM:
 		return true
-	case MN:
+	case CountryEnumMN:
 		return true
-	case MO:
+	case CountryEnumMO:
 		return true
-	case MP:
+	case CountryEnumMP:
 		return true
-	case MQ:
+	case CountryEnumMQ:
 		return true
-	case MR:
+	case CountryEnumMR:
 		return true
-	case MS:
+	case CountryEnumMS:
 		return true
-	case MT:
+	case CountryEnumMT:
 		return true
-	case MU:
+	case CountryEnumMU:
 		return true
-	case MV:
+	case CountryEnumMV:
 		return true
-	case MW:
+	case CountryEnumMW:
 		return true
-	case MX:
+	case CountryEnumMX:
 		return true
-	case MY:
+	case CountryEnumMY:
 		return true
-	case MZ:
+	case CountryEnumMZ:
 		return true
-	case NA:
+	case CountryEnumNA:
 		return true
-	case NC:
+	case CountryEnumNC:
 		return true
-	case NE:
+	case CountryEnumNE:
 		return true
-	case NF:
+	case CountryEnumNF:
 		return true
-	case NG:
+	case CountryEnumNG:
 		return true
-	case NI:
+	case CountryEnumNI:
 		return true
-	case NL:
+	case CountryEnumNL:
 		return true
-	case NO:
+	case CountryEnumNO:
 		return true
-	case NP:
+	case CountryEnumNP:
 		return true
-	case NR:
+	case CountryEnumNR:
 		return true
-	case NU:
+	case CountryEnumNU:
 		return true
-	case NZ:
+	case CountryEnumNZ:
 		return true
-	case OM:
+	case CountryEnumOM:
 		return true
-	case PA:
+	case CountryEnumPA:
 		return true
-	case PE:
+	case CountryEnumPE:
 		return true
-	case PF:
+	case CountryEnumPF:
 		return true
-	case PG:
+	case CountryEnumPG:
 		return true
-	case PH:
+	case CountryEnumPH:
 		return true
-	case PK:
+	case CountryEnumPK:
 		return true
-	case PL:
+	case CountryEnumPL:
 		return true
-	case PM:
+	case CountryEnumPM:
 		return true
-	case PN:
+	case CountryEnumPN:
 		return true
-	case PR:
+	case CountryEnumPR:
 		return true
-	case PS:
+	case CountryEnumPS:
 		return true
-	case PT:
+	case CountryEnumPT:
 		return true
-	case PW:
+	case CountryEnumPW:
 		return true
-	case PY:
+	case CountryEnumPY:
 		return true
-	case QA:
+	case CountryEnumQA:
 		return true
-	case RE:
+	case CountryEnumRE:
 		return true
-	case RO:
+	case CountryEnumRO:
 		return true
-	case RS:
+	case CountryEnumRS:
 		return true
-	case RU:
+	case CountryEnumRU:
 		return true
-	case RW:
+	case CountryEnumRW:
 		return true
-	case SA:
+	case CountryEnumSA:
 		return true
-	case SB:
+	case CountryEnumSB:
 		return true
-	case SC:
+	case CountryEnumSC:
 		return true
-	case SD:
+	case CountryEnumSD:
 		return true
-	case SE:
+	case CountryEnumSE:
 		return true
-	case SG:
+	case CountryEnumSG:
 		return true
-	case SH:
+	case CountryEnumSH:
 		return true
-	case SI:
+	case CountryEnumSI:
 		return true
-	case SJ:
+	case CountryEnumSJ:
 		return true
-	case SK:
+	case CountryEnumSK:
 		return true
-	case SL:
+	case CountryEnumSL:
 		return true
-	case SM:
+	case CountryEnumSM:
 		return true
-	case SN:
+	case CountryEnumSN:
 		return true
-	case SO:
+	case CountryEnumSO:
 		return true
-	case SR:
+	case CountryEnumSR:
 		return true
-	case SS:
+	case CountryEnumSS:
 		return true
-	case ST:
+	case CountryEnumST:
 		return true
-	case SV:
+	case CountryEnumSV:
 		return true
-	case SX:
+	case CountryEnumSX:
 		return true
-	case SY:
+	case CountryEnumSY:
 		return true
-	case SZ:
+	case CountryEnumSZ:
 		return true
-	case TC:
+	case CountryEnumTC:
 		return true
-	case TD:
+	case CountryEnumTD:
 		return true
-	case TF:
+	case CountryEnumTF:
 		return true
-	case TG:
+	case CountryEnumTG:
 		return true
-	case TH:
+	case CountryEnumTH:
 		return true
-	case TJ:
+	case CountryEnumTJ:
 		return true
-	case TK:
+	case CountryEnumTK:
 		return true
-	case TL:
+	case CountryEnumTL:
 		return true
-	case TM:
+	case CountryEnumTM:
 		return true
-	case TN:
+	case CountryEnumTN:
 		return true
-	case TO:
+	case CountryEnumTO:
 		return true
-	case TR:
+	case CountryEnumTR:
 		return true
-	case TT:
+	case CountryEnumTT:
 		return true
-	case TV:
+	case CountryEnumTV:
 		return true
-	case TW:
+	case CountryEnumTW:
 		return true
-	case TZ:
+	case CountryEnumTZ:
 		return true
-	case UA:
+	case CountryEnumUA:
 		return true
-	case UG:
+	case CountryEnumUG:
 		return true
-	case UM:
+	case CountryEnumUM:
 		return true
-	case US:
+	case CountryEnumUS:
 		return true
-	case UY:
+	case CountryEnumUY:
 		return true
-	case UZ:
+	case CountryEnumUZ:
 		return true
-	case VA:
+	case CountryEnumVA:
 		return true
-	case VC:
+	case CountryEnumVC:
 		return true
-	case VE:
+	case CountryEnumVE:
 		return true
-	case VG:
+	case CountryEnumVG:
 		return true
-	case VI:
+	case CountryEnumVI:
 		return true
-	case VN:
+	case CountryEnumVN:
 		return true
-	case VU:
+	case CountryEnumVU:
 		return true
-	case WF:
+	case CountryEnumWF:
 		return true
-	case WS:
+	case CountryEnumWS:
 		return true
-	case YE:
+	case CountryEnumYE:
 		return true
-	case YT:
+	case CountryEnumYT:
 		return true
-	case ZA:
+	case CountryEnumZA:
 		return true
-	case ZM:
+	case CountryEnumZM:
 		return true
-	case ZW:
+	case CountryEnumZW:
 		return true
 	default:
 		return false
@@ -17002,6 +17002,324 @@ func (e OpenStackBackupFieldEnum) Valid() bool {
 	}
 }
 
+// Defines values for OpenStackDnsRecordSetFieldEnum.
+const (
+	OpenStackDnsRecordSetFieldEnumAccessUrl                        OpenStackDnsRecordSetFieldEnum = "access_url"
+	OpenStackDnsRecordSetFieldEnumBackendId                        OpenStackDnsRecordSetFieldEnum = "backend_id"
+	OpenStackDnsRecordSetFieldEnumBackendStatus                    OpenStackDnsRecordSetFieldEnum = "backend_status"
+	OpenStackDnsRecordSetFieldEnumCreated                          OpenStackDnsRecordSetFieldEnum = "created"
+	OpenStackDnsRecordSetFieldEnumCustomer                         OpenStackDnsRecordSetFieldEnum = "customer"
+	OpenStackDnsRecordSetFieldEnumCustomerAbbreviation             OpenStackDnsRecordSetFieldEnum = "customer_abbreviation"
+	OpenStackDnsRecordSetFieldEnumCustomerName                     OpenStackDnsRecordSetFieldEnum = "customer_name"
+	OpenStackDnsRecordSetFieldEnumCustomerNativeName               OpenStackDnsRecordSetFieldEnum = "customer_native_name"
+	OpenStackDnsRecordSetFieldEnumCustomerUuid                     OpenStackDnsRecordSetFieldEnum = "customer_uuid"
+	OpenStackDnsRecordSetFieldEnumDescription                      OpenStackDnsRecordSetFieldEnum = "description"
+	OpenStackDnsRecordSetFieldEnumErrorMessage                     OpenStackDnsRecordSetFieldEnum = "error_message"
+	OpenStackDnsRecordSetFieldEnumErrorTraceback                   OpenStackDnsRecordSetFieldEnum = "error_traceback"
+	OpenStackDnsRecordSetFieldEnumIsEditable                       OpenStackDnsRecordSetFieldEnum = "is_editable"
+	OpenStackDnsRecordSetFieldEnumIsLimitBased                     OpenStackDnsRecordSetFieldEnum = "is_limit_based"
+	OpenStackDnsRecordSetFieldEnumIsManaged                        OpenStackDnsRecordSetFieldEnum = "is_managed"
+	OpenStackDnsRecordSetFieldEnumIsUsageBased                     OpenStackDnsRecordSetFieldEnum = "is_usage_based"
+	OpenStackDnsRecordSetFieldEnumMarketplaceCategoryName          OpenStackDnsRecordSetFieldEnum = "marketplace_category_name"
+	OpenStackDnsRecordSetFieldEnumMarketplaceCategoryUuid          OpenStackDnsRecordSetFieldEnum = "marketplace_category_uuid"
+	OpenStackDnsRecordSetFieldEnumMarketplaceOfferingName          OpenStackDnsRecordSetFieldEnum = "marketplace_offering_name"
+	OpenStackDnsRecordSetFieldEnumMarketplaceOfferingPluginOptions OpenStackDnsRecordSetFieldEnum = "marketplace_offering_plugin_options"
+	OpenStackDnsRecordSetFieldEnumMarketplaceOfferingType          OpenStackDnsRecordSetFieldEnum = "marketplace_offering_type"
+	OpenStackDnsRecordSetFieldEnumMarketplaceOfferingUuid          OpenStackDnsRecordSetFieldEnum = "marketplace_offering_uuid"
+	OpenStackDnsRecordSetFieldEnumMarketplacePlanUuid              OpenStackDnsRecordSetFieldEnum = "marketplace_plan_uuid"
+	OpenStackDnsRecordSetFieldEnumMarketplaceResourceState         OpenStackDnsRecordSetFieldEnum = "marketplace_resource_state"
+	OpenStackDnsRecordSetFieldEnumMarketplaceResourceUuid          OpenStackDnsRecordSetFieldEnum = "marketplace_resource_uuid"
+	OpenStackDnsRecordSetFieldEnumModified                         OpenStackDnsRecordSetFieldEnum = "modified"
+	OpenStackDnsRecordSetFieldEnumName                             OpenStackDnsRecordSetFieldEnum = "name"
+	OpenStackDnsRecordSetFieldEnumOwnerProjectId                   OpenStackDnsRecordSetFieldEnum = "owner_project_id"
+	OpenStackDnsRecordSetFieldEnumProject                          OpenStackDnsRecordSetFieldEnum = "project"
+	OpenStackDnsRecordSetFieldEnumProjectName                      OpenStackDnsRecordSetFieldEnum = "project_name"
+	OpenStackDnsRecordSetFieldEnumProjectUuid                      OpenStackDnsRecordSetFieldEnum = "project_uuid"
+	OpenStackDnsRecordSetFieldEnumRecordType                       OpenStackDnsRecordSetFieldEnum = "record_type"
+	OpenStackDnsRecordSetFieldEnumRecords                          OpenStackDnsRecordSetFieldEnum = "records"
+	OpenStackDnsRecordSetFieldEnumResourceType                     OpenStackDnsRecordSetFieldEnum = "resource_type"
+	OpenStackDnsRecordSetFieldEnumServiceName                      OpenStackDnsRecordSetFieldEnum = "service_name"
+	OpenStackDnsRecordSetFieldEnumServiceSettings                  OpenStackDnsRecordSetFieldEnum = "service_settings"
+	OpenStackDnsRecordSetFieldEnumServiceSettingsErrorMessage      OpenStackDnsRecordSetFieldEnum = "service_settings_error_message"
+	OpenStackDnsRecordSetFieldEnumServiceSettingsState             OpenStackDnsRecordSetFieldEnum = "service_settings_state"
+	OpenStackDnsRecordSetFieldEnumServiceSettingsUuid              OpenStackDnsRecordSetFieldEnum = "service_settings_uuid"
+	OpenStackDnsRecordSetFieldEnumState                            OpenStackDnsRecordSetFieldEnum = "state"
+	OpenStackDnsRecordSetFieldEnumTenant                           OpenStackDnsRecordSetFieldEnum = "tenant"
+	OpenStackDnsRecordSetFieldEnumTenantName                       OpenStackDnsRecordSetFieldEnum = "tenant_name"
+	OpenStackDnsRecordSetFieldEnumTenantUuid                       OpenStackDnsRecordSetFieldEnum = "tenant_uuid"
+	OpenStackDnsRecordSetFieldEnumTtl                              OpenStackDnsRecordSetFieldEnum = "ttl"
+	OpenStackDnsRecordSetFieldEnumUrl                              OpenStackDnsRecordSetFieldEnum = "url"
+	OpenStackDnsRecordSetFieldEnumUuid                             OpenStackDnsRecordSetFieldEnum = "uuid"
+	OpenStackDnsRecordSetFieldEnumZone                             OpenStackDnsRecordSetFieldEnum = "zone"
+	OpenStackDnsRecordSetFieldEnumZoneName                         OpenStackDnsRecordSetFieldEnum = "zone_name"
+	OpenStackDnsRecordSetFieldEnumZoneUuid                         OpenStackDnsRecordSetFieldEnum = "zone_uuid"
+)
+
+// Valid indicates whether the value is a known member of the OpenStackDnsRecordSetFieldEnum enum.
+func (e OpenStackDnsRecordSetFieldEnum) Valid() bool {
+	switch e {
+	case OpenStackDnsRecordSetFieldEnumAccessUrl:
+		return true
+	case OpenStackDnsRecordSetFieldEnumBackendId:
+		return true
+	case OpenStackDnsRecordSetFieldEnumBackendStatus:
+		return true
+	case OpenStackDnsRecordSetFieldEnumCreated:
+		return true
+	case OpenStackDnsRecordSetFieldEnumCustomer:
+		return true
+	case OpenStackDnsRecordSetFieldEnumCustomerAbbreviation:
+		return true
+	case OpenStackDnsRecordSetFieldEnumCustomerName:
+		return true
+	case OpenStackDnsRecordSetFieldEnumCustomerNativeName:
+		return true
+	case OpenStackDnsRecordSetFieldEnumCustomerUuid:
+		return true
+	case OpenStackDnsRecordSetFieldEnumDescription:
+		return true
+	case OpenStackDnsRecordSetFieldEnumErrorMessage:
+		return true
+	case OpenStackDnsRecordSetFieldEnumErrorTraceback:
+		return true
+	case OpenStackDnsRecordSetFieldEnumIsEditable:
+		return true
+	case OpenStackDnsRecordSetFieldEnumIsLimitBased:
+		return true
+	case OpenStackDnsRecordSetFieldEnumIsManaged:
+		return true
+	case OpenStackDnsRecordSetFieldEnumIsUsageBased:
+		return true
+	case OpenStackDnsRecordSetFieldEnumMarketplaceCategoryName:
+		return true
+	case OpenStackDnsRecordSetFieldEnumMarketplaceCategoryUuid:
+		return true
+	case OpenStackDnsRecordSetFieldEnumMarketplaceOfferingName:
+		return true
+	case OpenStackDnsRecordSetFieldEnumMarketplaceOfferingPluginOptions:
+		return true
+	case OpenStackDnsRecordSetFieldEnumMarketplaceOfferingType:
+		return true
+	case OpenStackDnsRecordSetFieldEnumMarketplaceOfferingUuid:
+		return true
+	case OpenStackDnsRecordSetFieldEnumMarketplacePlanUuid:
+		return true
+	case OpenStackDnsRecordSetFieldEnumMarketplaceResourceState:
+		return true
+	case OpenStackDnsRecordSetFieldEnumMarketplaceResourceUuid:
+		return true
+	case OpenStackDnsRecordSetFieldEnumModified:
+		return true
+	case OpenStackDnsRecordSetFieldEnumName:
+		return true
+	case OpenStackDnsRecordSetFieldEnumOwnerProjectId:
+		return true
+	case OpenStackDnsRecordSetFieldEnumProject:
+		return true
+	case OpenStackDnsRecordSetFieldEnumProjectName:
+		return true
+	case OpenStackDnsRecordSetFieldEnumProjectUuid:
+		return true
+	case OpenStackDnsRecordSetFieldEnumRecordType:
+		return true
+	case OpenStackDnsRecordSetFieldEnumRecords:
+		return true
+	case OpenStackDnsRecordSetFieldEnumResourceType:
+		return true
+	case OpenStackDnsRecordSetFieldEnumServiceName:
+		return true
+	case OpenStackDnsRecordSetFieldEnumServiceSettings:
+		return true
+	case OpenStackDnsRecordSetFieldEnumServiceSettingsErrorMessage:
+		return true
+	case OpenStackDnsRecordSetFieldEnumServiceSettingsState:
+		return true
+	case OpenStackDnsRecordSetFieldEnumServiceSettingsUuid:
+		return true
+	case OpenStackDnsRecordSetFieldEnumState:
+		return true
+	case OpenStackDnsRecordSetFieldEnumTenant:
+		return true
+	case OpenStackDnsRecordSetFieldEnumTenantName:
+		return true
+	case OpenStackDnsRecordSetFieldEnumTenantUuid:
+		return true
+	case OpenStackDnsRecordSetFieldEnumTtl:
+		return true
+	case OpenStackDnsRecordSetFieldEnumUrl:
+		return true
+	case OpenStackDnsRecordSetFieldEnumUuid:
+		return true
+	case OpenStackDnsRecordSetFieldEnumZone:
+		return true
+	case OpenStackDnsRecordSetFieldEnumZoneName:
+		return true
+	case OpenStackDnsRecordSetFieldEnumZoneUuid:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for OpenStackDnsZoneFieldEnum.
+const (
+	OpenStackDnsZoneFieldEnumAccessUrl                        OpenStackDnsZoneFieldEnum = "access_url"
+	OpenStackDnsZoneFieldEnumBackendId                        OpenStackDnsZoneFieldEnum = "backend_id"
+	OpenStackDnsZoneFieldEnumBackendStatus                    OpenStackDnsZoneFieldEnum = "backend_status"
+	OpenStackDnsZoneFieldEnumCreated                          OpenStackDnsZoneFieldEnum = "created"
+	OpenStackDnsZoneFieldEnumCustomer                         OpenStackDnsZoneFieldEnum = "customer"
+	OpenStackDnsZoneFieldEnumCustomerAbbreviation             OpenStackDnsZoneFieldEnum = "customer_abbreviation"
+	OpenStackDnsZoneFieldEnumCustomerName                     OpenStackDnsZoneFieldEnum = "customer_name"
+	OpenStackDnsZoneFieldEnumCustomerNativeName               OpenStackDnsZoneFieldEnum = "customer_native_name"
+	OpenStackDnsZoneFieldEnumCustomerUuid                     OpenStackDnsZoneFieldEnum = "customer_uuid"
+	OpenStackDnsZoneFieldEnumDescription                      OpenStackDnsZoneFieldEnum = "description"
+	OpenStackDnsZoneFieldEnumEmail                            OpenStackDnsZoneFieldEnum = "email"
+	OpenStackDnsZoneFieldEnumErrorMessage                     OpenStackDnsZoneFieldEnum = "error_message"
+	OpenStackDnsZoneFieldEnumErrorTraceback                   OpenStackDnsZoneFieldEnum = "error_traceback"
+	OpenStackDnsZoneFieldEnumIsLimitBased                     OpenStackDnsZoneFieldEnum = "is_limit_based"
+	OpenStackDnsZoneFieldEnumIsOwned                          OpenStackDnsZoneFieldEnum = "is_owned"
+	OpenStackDnsZoneFieldEnumIsShared                         OpenStackDnsZoneFieldEnum = "is_shared"
+	OpenStackDnsZoneFieldEnumIsUsageBased                     OpenStackDnsZoneFieldEnum = "is_usage_based"
+	OpenStackDnsZoneFieldEnumMarketplaceCategoryName          OpenStackDnsZoneFieldEnum = "marketplace_category_name"
+	OpenStackDnsZoneFieldEnumMarketplaceCategoryUuid          OpenStackDnsZoneFieldEnum = "marketplace_category_uuid"
+	OpenStackDnsZoneFieldEnumMarketplaceOfferingName          OpenStackDnsZoneFieldEnum = "marketplace_offering_name"
+	OpenStackDnsZoneFieldEnumMarketplaceOfferingPluginOptions OpenStackDnsZoneFieldEnum = "marketplace_offering_plugin_options"
+	OpenStackDnsZoneFieldEnumMarketplaceOfferingType          OpenStackDnsZoneFieldEnum = "marketplace_offering_type"
+	OpenStackDnsZoneFieldEnumMarketplaceOfferingUuid          OpenStackDnsZoneFieldEnum = "marketplace_offering_uuid"
+	OpenStackDnsZoneFieldEnumMarketplacePlanUuid              OpenStackDnsZoneFieldEnum = "marketplace_plan_uuid"
+	OpenStackDnsZoneFieldEnumMarketplaceResourceState         OpenStackDnsZoneFieldEnum = "marketplace_resource_state"
+	OpenStackDnsZoneFieldEnumMarketplaceResourceUuid          OpenStackDnsZoneFieldEnum = "marketplace_resource_uuid"
+	OpenStackDnsZoneFieldEnumModified                         OpenStackDnsZoneFieldEnum = "modified"
+	OpenStackDnsZoneFieldEnumName                             OpenStackDnsZoneFieldEnum = "name"
+	OpenStackDnsZoneFieldEnumOwnerProjectId                   OpenStackDnsZoneFieldEnum = "owner_project_id"
+	OpenStackDnsZoneFieldEnumProject                          OpenStackDnsZoneFieldEnum = "project"
+	OpenStackDnsZoneFieldEnumProjectName                      OpenStackDnsZoneFieldEnum = "project_name"
+	OpenStackDnsZoneFieldEnumProjectUuid                      OpenStackDnsZoneFieldEnum = "project_uuid"
+	OpenStackDnsZoneFieldEnumRecordsetCount                   OpenStackDnsZoneFieldEnum = "recordset_count"
+	OpenStackDnsZoneFieldEnumResourceType                     OpenStackDnsZoneFieldEnum = "resource_type"
+	OpenStackDnsZoneFieldEnumSerial                           OpenStackDnsZoneFieldEnum = "serial"
+	OpenStackDnsZoneFieldEnumServiceName                      OpenStackDnsZoneFieldEnum = "service_name"
+	OpenStackDnsZoneFieldEnumServiceSettings                  OpenStackDnsZoneFieldEnum = "service_settings"
+	OpenStackDnsZoneFieldEnumServiceSettingsErrorMessage      OpenStackDnsZoneFieldEnum = "service_settings_error_message"
+	OpenStackDnsZoneFieldEnumServiceSettingsState             OpenStackDnsZoneFieldEnum = "service_settings_state"
+	OpenStackDnsZoneFieldEnumServiceSettingsUuid              OpenStackDnsZoneFieldEnum = "service_settings_uuid"
+	OpenStackDnsZoneFieldEnumShares                           OpenStackDnsZoneFieldEnum = "shares"
+	OpenStackDnsZoneFieldEnumState                            OpenStackDnsZoneFieldEnum = "state"
+	OpenStackDnsZoneFieldEnumTenant                           OpenStackDnsZoneFieldEnum = "tenant"
+	OpenStackDnsZoneFieldEnumTenantName                       OpenStackDnsZoneFieldEnum = "tenant_name"
+	OpenStackDnsZoneFieldEnumTenantUuid                       OpenStackDnsZoneFieldEnum = "tenant_uuid"
+	OpenStackDnsZoneFieldEnumTtl                              OpenStackDnsZoneFieldEnum = "ttl"
+	OpenStackDnsZoneFieldEnumUrl                              OpenStackDnsZoneFieldEnum = "url"
+	OpenStackDnsZoneFieldEnumUuid                             OpenStackDnsZoneFieldEnum = "uuid"
+	OpenStackDnsZoneFieldEnumZoneType                         OpenStackDnsZoneFieldEnum = "zone_type"
+)
+
+// Valid indicates whether the value is a known member of the OpenStackDnsZoneFieldEnum enum.
+func (e OpenStackDnsZoneFieldEnum) Valid() bool {
+	switch e {
+	case OpenStackDnsZoneFieldEnumAccessUrl:
+		return true
+	case OpenStackDnsZoneFieldEnumBackendId:
+		return true
+	case OpenStackDnsZoneFieldEnumBackendStatus:
+		return true
+	case OpenStackDnsZoneFieldEnumCreated:
+		return true
+	case OpenStackDnsZoneFieldEnumCustomer:
+		return true
+	case OpenStackDnsZoneFieldEnumCustomerAbbreviation:
+		return true
+	case OpenStackDnsZoneFieldEnumCustomerName:
+		return true
+	case OpenStackDnsZoneFieldEnumCustomerNativeName:
+		return true
+	case OpenStackDnsZoneFieldEnumCustomerUuid:
+		return true
+	case OpenStackDnsZoneFieldEnumDescription:
+		return true
+	case OpenStackDnsZoneFieldEnumEmail:
+		return true
+	case OpenStackDnsZoneFieldEnumErrorMessage:
+		return true
+	case OpenStackDnsZoneFieldEnumErrorTraceback:
+		return true
+	case OpenStackDnsZoneFieldEnumIsLimitBased:
+		return true
+	case OpenStackDnsZoneFieldEnumIsOwned:
+		return true
+	case OpenStackDnsZoneFieldEnumIsShared:
+		return true
+	case OpenStackDnsZoneFieldEnumIsUsageBased:
+		return true
+	case OpenStackDnsZoneFieldEnumMarketplaceCategoryName:
+		return true
+	case OpenStackDnsZoneFieldEnumMarketplaceCategoryUuid:
+		return true
+	case OpenStackDnsZoneFieldEnumMarketplaceOfferingName:
+		return true
+	case OpenStackDnsZoneFieldEnumMarketplaceOfferingPluginOptions:
+		return true
+	case OpenStackDnsZoneFieldEnumMarketplaceOfferingType:
+		return true
+	case OpenStackDnsZoneFieldEnumMarketplaceOfferingUuid:
+		return true
+	case OpenStackDnsZoneFieldEnumMarketplacePlanUuid:
+		return true
+	case OpenStackDnsZoneFieldEnumMarketplaceResourceState:
+		return true
+	case OpenStackDnsZoneFieldEnumMarketplaceResourceUuid:
+		return true
+	case OpenStackDnsZoneFieldEnumModified:
+		return true
+	case OpenStackDnsZoneFieldEnumName:
+		return true
+	case OpenStackDnsZoneFieldEnumOwnerProjectId:
+		return true
+	case OpenStackDnsZoneFieldEnumProject:
+		return true
+	case OpenStackDnsZoneFieldEnumProjectName:
+		return true
+	case OpenStackDnsZoneFieldEnumProjectUuid:
+		return true
+	case OpenStackDnsZoneFieldEnumRecordsetCount:
+		return true
+	case OpenStackDnsZoneFieldEnumResourceType:
+		return true
+	case OpenStackDnsZoneFieldEnumSerial:
+		return true
+	case OpenStackDnsZoneFieldEnumServiceName:
+		return true
+	case OpenStackDnsZoneFieldEnumServiceSettings:
+		return true
+	case OpenStackDnsZoneFieldEnumServiceSettingsErrorMessage:
+		return true
+	case OpenStackDnsZoneFieldEnumServiceSettingsState:
+		return true
+	case OpenStackDnsZoneFieldEnumServiceSettingsUuid:
+		return true
+	case OpenStackDnsZoneFieldEnumShares:
+		return true
+	case OpenStackDnsZoneFieldEnumState:
+		return true
+	case OpenStackDnsZoneFieldEnumTenant:
+		return true
+	case OpenStackDnsZoneFieldEnumTenantName:
+		return true
+	case OpenStackDnsZoneFieldEnumTenantUuid:
+		return true
+	case OpenStackDnsZoneFieldEnumTtl:
+		return true
+	case OpenStackDnsZoneFieldEnumUrl:
+		return true
+	case OpenStackDnsZoneFieldEnumUuid:
+		return true
+	case OpenStackDnsZoneFieldEnumZoneType:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for OpenStackFlavorFieldEnum.
 const (
 	OpenStackFlavorFieldEnumBackendId   OpenStackFlavorFieldEnum = "backend_id"
@@ -17087,6 +17405,8 @@ const (
 	OpenStackFloatingIPFieldEnumCustomerNativeName               OpenStackFloatingIPFieldEnum = "customer_native_name"
 	OpenStackFloatingIPFieldEnumCustomerUuid                     OpenStackFloatingIPFieldEnum = "customer_uuid"
 	OpenStackFloatingIPFieldEnumDescription                      OpenStackFloatingIPFieldEnum = "description"
+	OpenStackFloatingIPFieldEnumDnsDomain                        OpenStackFloatingIPFieldEnum = "dns_domain"
+	OpenStackFloatingIPFieldEnumDnsName                          OpenStackFloatingIPFieldEnum = "dns_name"
 	OpenStackFloatingIPFieldEnumErrorMessage                     OpenStackFloatingIPFieldEnum = "error_message"
 	OpenStackFloatingIPFieldEnumErrorTraceback                   OpenStackFloatingIPFieldEnum = "error_traceback"
 	OpenStackFloatingIPFieldEnumExternalAddress                  OpenStackFloatingIPFieldEnum = "external_address"
@@ -17151,6 +17471,10 @@ func (e OpenStackFloatingIPFieldEnum) Valid() bool {
 	case OpenStackFloatingIPFieldEnumCustomerUuid:
 		return true
 	case OpenStackFloatingIPFieldEnumDescription:
+		return true
+	case OpenStackFloatingIPFieldEnumDnsDomain:
+		return true
+	case OpenStackFloatingIPFieldEnumDnsName:
 		return true
 	case OpenStackFloatingIPFieldEnumErrorMessage:
 		return true
@@ -26056,6 +26380,69 @@ func (e RecipientEnum) Valid() bool {
 	}
 }
 
+// Defines values for RecordTypeEnum.
+const (
+	RecordTypeEnumA     RecordTypeEnum = "A"
+	RecordTypeEnumAAAA  RecordTypeEnum = "AAAA"
+	RecordTypeEnumCAA   RecordTypeEnum = "CAA"
+	RecordTypeEnumCERT  RecordTypeEnum = "CERT"
+	RecordTypeEnumCNAME RecordTypeEnum = "CNAME"
+	RecordTypeEnumHTTPS RecordTypeEnum = "HTTPS"
+	RecordTypeEnumMX    RecordTypeEnum = "MX"
+	RecordTypeEnumNAPTR RecordTypeEnum = "NAPTR"
+	RecordTypeEnumNS    RecordTypeEnum = "NS"
+	RecordTypeEnumPTR   RecordTypeEnum = "PTR"
+	RecordTypeEnumSOA   RecordTypeEnum = "SOA"
+	RecordTypeEnumSPF   RecordTypeEnum = "SPF"
+	RecordTypeEnumSRV   RecordTypeEnum = "SRV"
+	RecordTypeEnumSSHFP RecordTypeEnum = "SSHFP"
+	RecordTypeEnumSVCB  RecordTypeEnum = "SVCB"
+	RecordTypeEnumTLSA  RecordTypeEnum = "TLSA"
+	RecordTypeEnumTXT   RecordTypeEnum = "TXT"
+)
+
+// Valid indicates whether the value is a known member of the RecordTypeEnum enum.
+func (e RecordTypeEnum) Valid() bool {
+	switch e {
+	case RecordTypeEnumA:
+		return true
+	case RecordTypeEnumAAAA:
+		return true
+	case RecordTypeEnumCAA:
+		return true
+	case RecordTypeEnumCERT:
+		return true
+	case RecordTypeEnumCNAME:
+		return true
+	case RecordTypeEnumHTTPS:
+		return true
+	case RecordTypeEnumMX:
+		return true
+	case RecordTypeEnumNAPTR:
+		return true
+	case RecordTypeEnumNS:
+		return true
+	case RecordTypeEnumPTR:
+		return true
+	case RecordTypeEnumSOA:
+		return true
+	case RecordTypeEnumSPF:
+		return true
+	case RecordTypeEnumSRV:
+		return true
+	case RecordTypeEnumSSHFP:
+		return true
+	case RecordTypeEnumSVCB:
+		return true
+	case RecordTypeEnumTLSA:
+		return true
+	case RecordTypeEnumTXT:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for RegistrationSourceEnum.
 const (
 	RegistrationSourceEnumCimd   RegistrationSourceEnum = "cimd"
@@ -33361,6 +33748,24 @@ func (e ZammadArticleTypeEnum) Valid() bool {
 	case ZammadArticleTypeEnumTwitterStatus:
 		return true
 	case ZammadArticleTypeEnumWeb:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ZoneTypeEnum.
+const (
+	PRIMARY   ZoneTypeEnum = "PRIMARY"
+	SECONDARY ZoneTypeEnum = "SECONDARY"
+)
+
+// Valid indicates whether the value is a known member of the ZoneTypeEnum enum.
+func (e ZoneTypeEnum) Valid() bool {
+	switch e {
+	case PRIMARY:
+		return true
+	case SECONDARY:
 		return true
 	default:
 		return false
@@ -47412,6 +47817,18 @@ type DisplayLimitConfigRequest struct {
 	ComponentType string `json:"component_type"`
 }
 
+// DnsZoneShareCreateRequest defines model for DnsZoneShareCreateRequest.
+type DnsZoneShareCreateRequest struct {
+	// TargetTenant UUID of the tenant to share the zone with, on the same cloud
+	TargetTenant openapi_types.UUID `json:"target_tenant"`
+}
+
+// DnsZoneShareDeleteRequest defines model for DnsZoneShareDeleteRequest.
+type DnsZoneShareDeleteRequest struct {
+	// Share UUID of the share to remove, from the zone's shares; also a share with a project Waldur does not know.
+	Share openapi_types.UUID `json:"share"`
+}
+
 // DocsSearchDisabled defines model for DocsSearchDisabled.
 type DocsSearchDisabled struct {
 	Detail string `json:"detail"`
@@ -54330,6 +54747,9 @@ type MergedPluginOptions struct {
 	// DisplayPrepaidLimitsAsTotal If set to True, the UI shows each prepaid component as the total for the whole subscription (the monthly amount times the months ordered) instead of a monthly amount, and the resource's limit_usage sums its usage over the whole subscription. Ordering and billing do not change.
 	DisplayPrepaidLimitsAsTotal *bool `json:"display_prepaid_limits_as_total,omitempty"`
 
+	// DnsEnabled If True, Designate DNS zones are intended to be available for tenants from this offering.
+	DnsEnabled *bool `json:"dns_enabled,omitempty"`
+
 	// EmitDisplayName Emit the user's full name as a GLAuth displayName custom attribute (rendered to LDAP displayName).
 	EmitDisplayName *bool `json:"emit_display_name,omitempty"`
 
@@ -54775,6 +55195,9 @@ type MergedPluginOptionsRequest struct {
 
 	// DisplayPrepaidLimitsAsTotal If set to True, the UI shows each prepaid component as the total for the whole subscription (the monthly amount times the months ordered) instead of a monthly amount, and the resource's limit_usage sums its usage over the whole subscription. Ordering and billing do not change.
 	DisplayPrepaidLimitsAsTotal *bool `json:"display_prepaid_limits_as_total,omitempty"`
+
+	// DnsEnabled If True, Designate DNS zones are intended to be available for tenants from this offering.
+	DnsEnabled *bool `json:"dns_enabled,omitempty"`
 
 	// EmitDisplayName Emit the user's full name as a GLAuth displayName custom attribute (rendered to LDAP displayName).
 	EmitDisplayName *bool `json:"emit_display_name,omitempty"`
@@ -60260,6 +60683,225 @@ type OpenStackDataVolumeRequest struct {
 	VolumeType *string `json:"volume_type,omitempty"`
 }
 
+// OpenStackDnsRecordSet defines model for OpenStackDnsRecordSet.
+type OpenStackDnsRecordSet struct {
+	AccessUrl *OpenStackDnsRecordSet_AccessUrl `json:"access_url,omitempty"`
+
+	// BackendId DNS recordset ID in Designate
+	BackendId *string `json:"backend_id,omitempty"`
+
+	// BackendStatus Designate status: ACTIVE, PENDING or ERROR
+	BackendStatus        *string             `json:"backend_status,omitempty"`
+	Created              *time.Time          `json:"created,omitempty"`
+	Customer             *string             `json:"customer,omitempty"`
+	CustomerAbbreviation *string             `json:"customer_abbreviation,omitempty"`
+	CustomerName         *string             `json:"customer_name,omitempty"`
+	CustomerNativeName   *string             `json:"customer_native_name,omitempty"`
+	CustomerUuid         *openapi_types.UUID `json:"customer_uuid,omitempty"`
+	Description          *string             `json:"description,omitempty"`
+	ErrorMessage         *string             `json:"error_message,omitempty"`
+	ErrorTraceback       *string             `json:"error_traceback,omitempty"`
+
+	// IsEditable Whether the tenant may change the recordset: not Designate's own, and in a zone shared with the tenant one the tenant created.
+	IsEditable   *bool `json:"is_editable,omitempty"`
+	IsLimitBased *bool `json:"is_limit_based,omitempty"`
+
+	// IsManaged SOA and apex NS recordsets belong to Designate and are read only
+	IsManaged                        *bool                   `json:"is_managed,omitempty"`
+	IsUsageBased                     *bool                   `json:"is_usage_based,omitempty"`
+	MarketplaceCategoryName          *string                 `json:"marketplace_category_name,omitempty"`
+	MarketplaceCategoryUuid          *string                 `json:"marketplace_category_uuid,omitempty"`
+	MarketplaceOfferingName          *string                 `json:"marketplace_offering_name,omitempty"`
+	MarketplaceOfferingPluginOptions *map[string]interface{} `json:"marketplace_offering_plugin_options,omitempty"`
+	MarketplaceOfferingType          *string                 `json:"marketplace_offering_type,omitempty"`
+	MarketplaceOfferingUuid          *string                 `json:"marketplace_offering_uuid,omitempty"`
+	MarketplacePlanUuid              *string                 `json:"marketplace_plan_uuid,omitempty"`
+	MarketplaceResourceState         *string                 `json:"marketplace_resource_state,omitempty"`
+	MarketplaceResourceUuid          *string                 `json:"marketplace_resource_uuid,omitempty"`
+	Modified                         *time.Time              `json:"modified,omitempty"`
+
+	// Name Name within the zone: a fully qualified name, a name relative to the zone such as www, or @ for the zone itself.
+	Name *string `json:"name,omitempty"`
+
+	// OwnerProjectId OpenStack project that owns the recordset in Designate
+	OwnerProjectId *string             `json:"owner_project_id,omitempty"`
+	Project        *string             `json:"project,omitempty"`
+	ProjectName    *string             `json:"project_name,omitempty"`
+	ProjectUuid    *openapi_types.UUID `json:"project_uuid,omitempty"`
+
+	// RecordType Record type, such as A, AAAA, CNAME, MX or TXT
+	RecordType *RecordTypeEnum `json:"record_type,omitempty"`
+
+	// Records Record data, one entry per record: addresses for A and AAAA, a name for CNAME, quoted text for TXT.
+	Records                     *[]string           `json:"records,omitempty"`
+	ResourceType                *string             `json:"resource_type,omitempty"`
+	ServiceName                 *string             `json:"service_name,omitempty"`
+	ServiceSettings             *string             `json:"service_settings,omitempty"`
+	ServiceSettingsErrorMessage *string             `json:"service_settings_error_message,omitempty"`
+	ServiceSettingsState        *string             `json:"service_settings_state,omitempty"`
+	ServiceSettingsUuid         *openapi_types.UUID `json:"service_settings_uuid,omitempty"`
+	State                       *CoreStates         `json:"state,omitempty"`
+
+	// Tenant OpenStack tenant of the zone
+	Tenant     *string             `json:"tenant,omitempty"`
+	TenantName *string             `json:"tenant_name,omitempty"`
+	TenantUuid *openapi_types.UUID `json:"tenant_uuid,omitempty"`
+
+	// Ttl Time to live in seconds; empty uses the zone's
+	Ttl      *int                `json:"ttl,omitempty"`
+	Url      *string             `json:"url,omitempty"`
+	Uuid     *openapi_types.UUID `json:"uuid,omitempty"`
+	Zone     *string             `json:"zone,omitempty"`
+	ZoneName *string             `json:"zone_name,omitempty"`
+	ZoneUuid *openapi_types.UUID `json:"zone_uuid,omitempty"`
+}
+
+// OpenStackDnsRecordSetAccessUrl0 defines model for OpenStackDnsRecordSet.AccessUrl.0.
+type OpenStackDnsRecordSetAccessUrl0 = []string
+
+// OpenStackDnsRecordSetAccessUrl1 defines model for OpenStackDnsRecordSet.AccessUrl.1.
+type OpenStackDnsRecordSetAccessUrl1 = string
+
+// OpenStackDnsRecordSet_AccessUrl defines model for OpenStackDnsRecordSet.AccessUrl.
+type OpenStackDnsRecordSet_AccessUrl struct {
+	union json.RawMessage
+}
+
+// OpenStackDnsRecordSetFieldEnum defines model for OpenStackDnsRecordSetFieldEnum.
+type OpenStackDnsRecordSetFieldEnum string
+
+// OpenStackDnsRecordSetRequest defines model for OpenStackDnsRecordSetRequest.
+type OpenStackDnsRecordSetRequest struct {
+	Description *string `json:"description,omitempty"`
+
+	// Name Name within the zone: a fully qualified name, a name relative to the zone such as www, or @ for the zone itself.
+	Name string `json:"name"`
+
+	// RecordType Record type, such as A, AAAA, CNAME, MX or TXT
+	RecordType RecordTypeEnum `json:"record_type"`
+
+	// Records Record data, one entry per record: addresses for A and AAAA, a name for CNAME, quoted text for TXT.
+	Records []string `json:"records"`
+
+	// Ttl Time to live in seconds; empty uses the zone's
+	Ttl *int `json:"ttl,omitempty"`
+}
+
+// OpenStackDnsZone defines model for OpenStackDnsZone.
+type OpenStackDnsZone struct {
+	AccessUrl *OpenStackDnsZone_AccessUrl `json:"access_url,omitempty"`
+
+	// BackendId DNS zone ID in Designate
+	BackendId *string `json:"backend_id,omitempty"`
+
+	// BackendStatus Designate status: ACTIVE, PENDING or ERROR
+	BackendStatus        *string             `json:"backend_status,omitempty"`
+	Created              *time.Time          `json:"created,omitempty"`
+	Customer             *string             `json:"customer,omitempty"`
+	CustomerAbbreviation *string             `json:"customer_abbreviation,omitempty"`
+	CustomerName         *string             `json:"customer_name,omitempty"`
+	CustomerNativeName   *string             `json:"customer_native_name,omitempty"`
+	CustomerUuid         *openapi_types.UUID `json:"customer_uuid,omitempty"`
+	Description          *string             `json:"description,omitempty"`
+
+	// Email Contact address, published in the SOA record
+	Email          *openapi_types.Email `json:"email,omitempty"`
+	ErrorMessage   *string              `json:"error_message,omitempty"`
+	ErrorTraceback *string              `json:"error_traceback,omitempty"`
+	IsLimitBased   *bool                `json:"is_limit_based,omitempty"`
+
+	// IsOwned Whether the tenant owns the zone. A zone shared with the tenant by another project takes recordsets but cannot be changed or deleted.
+	IsOwned *bool `json:"is_owned,omitempty"`
+
+	// IsShared Whether Designate reports the zone shared with other projects
+	IsShared                         *bool                   `json:"is_shared,omitempty"`
+	IsUsageBased                     *bool                   `json:"is_usage_based,omitempty"`
+	MarketplaceCategoryName          *string                 `json:"marketplace_category_name,omitempty"`
+	MarketplaceCategoryUuid          *string                 `json:"marketplace_category_uuid,omitempty"`
+	MarketplaceOfferingName          *string                 `json:"marketplace_offering_name,omitempty"`
+	MarketplaceOfferingPluginOptions *map[string]interface{} `json:"marketplace_offering_plugin_options,omitempty"`
+	MarketplaceOfferingType          *string                 `json:"marketplace_offering_type,omitempty"`
+	MarketplaceOfferingUuid          *string                 `json:"marketplace_offering_uuid,omitempty"`
+	MarketplacePlanUuid              *string                 `json:"marketplace_plan_uuid,omitempty"`
+	MarketplaceResourceState         *string                 `json:"marketplace_resource_state,omitempty"`
+	MarketplaceResourceUuid          *string                 `json:"marketplace_resource_uuid,omitempty"`
+	Modified                         *time.Time              `json:"modified,omitempty"`
+
+	// Name Fully qualified domain name of the zone, such as apps.example.org. The trailing dot is added when missing.
+	Name *string `json:"name,omitempty"`
+
+	// OwnerProjectId OpenStack project that owns the zone in Designate. Another tenant's project for a zone shared with this tenant.
+	OwnerProjectId *string             `json:"owner_project_id,omitempty"`
+	Project        *string             `json:"project,omitempty"`
+	ProjectName    *string             `json:"project_name,omitempty"`
+	ProjectUuid    *openapi_types.UUID `json:"project_uuid,omitempty"`
+	RecordsetCount *int                `json:"recordset_count,omitempty"`
+	ResourceType   *string             `json:"resource_type,omitempty"`
+
+	// Serial SOA serial, raised by Designate on every change
+	Serial                      *int                     `json:"serial,omitempty"`
+	ServiceName                 *string                  `json:"service_name,omitempty"`
+	ServiceSettings             *string                  `json:"service_settings,omitempty"`
+	ServiceSettingsErrorMessage *string                  `json:"service_settings_error_message,omitempty"`
+	ServiceSettingsState        *string                  `json:"service_settings_state,omitempty"`
+	ServiceSettingsUuid         *openapi_types.UUID      `json:"service_settings_uuid,omitempty"`
+	Shares                      *[]OpenStackDnsZoneShare `json:"shares,omitempty"`
+	State                       *CoreStates              `json:"state,omitempty"`
+
+	// Tenant OpenStack tenant this DNS zone belongs to
+	Tenant     *string             `json:"tenant,omitempty"`
+	TenantName *string             `json:"tenant_name,omitempty"`
+	TenantUuid *openapi_types.UUID `json:"tenant_uuid,omitempty"`
+
+	// Ttl Default time to live of the zone's records, in seconds
+	Ttl  *int                `json:"ttl,omitempty"`
+	Url  *string             `json:"url,omitempty"`
+	Uuid *openapi_types.UUID `json:"uuid,omitempty"`
+
+	// ZoneType PRIMARY zones are served by Designate itself
+	ZoneType *ZoneTypeEnum `json:"zone_type,omitempty"`
+}
+
+// OpenStackDnsZoneAccessUrl0 defines model for OpenStackDnsZone.AccessUrl.0.
+type OpenStackDnsZoneAccessUrl0 = []string
+
+// OpenStackDnsZoneAccessUrl1 defines model for OpenStackDnsZone.AccessUrl.1.
+type OpenStackDnsZoneAccessUrl1 = string
+
+// OpenStackDnsZone_AccessUrl defines model for OpenStackDnsZone.AccessUrl.
+type OpenStackDnsZone_AccessUrl struct {
+	union json.RawMessage
+}
+
+// OpenStackDnsZoneFieldEnum defines model for OpenStackDnsZoneFieldEnum.
+type OpenStackDnsZoneFieldEnum string
+
+// OpenStackDnsZoneRequest defines model for OpenStackDnsZoneRequest.
+type OpenStackDnsZoneRequest struct {
+	Description *string `json:"description,omitempty"`
+
+	// Email Contact address, published in the SOA record
+	Email *openapi_types.Email `json:"email,omitempty"`
+
+	// Name Fully qualified domain name of the zone, such as apps.example.org. The trailing dot is added when missing.
+	Name string `json:"name"`
+
+	// Ttl Default time to live of the zone's records, in seconds
+	Ttl *int `json:"ttl,omitempty"`
+}
+
+// OpenStackDnsZoneShare defines model for OpenStackDnsZoneShare.
+type OpenStackDnsZoneShare struct {
+	Created *time.Time `json:"created,omitempty"`
+
+	// TargetProjectId OpenStack project the zone is shared with
+	TargetProjectId  *string             `json:"target_project_id,omitempty"`
+	TargetTenant     *string             `json:"target_tenant,omitempty"`
+	TargetTenantName *string             `json:"target_tenant_name,omitempty"`
+	TargetTenantUuid *openapi_types.UUID `json:"target_tenant_uuid,omitempty"`
+	Uuid             *openapi_types.UUID `json:"uuid,omitempty"`
+}
+
 // OpenStackFixedIp defines model for OpenStackFixedIp.
 type OpenStackFixedIp struct {
 	// IpAddress IP address to assign to the port
@@ -60345,8 +60987,14 @@ type OpenStackFloatingIP struct {
 	CustomerNativeName   *string             `json:"customer_native_name,omitempty"`
 	CustomerUuid         *openapi_types.UUID `json:"customer_uuid,omitempty"`
 	Description          *string             `json:"description,omitempty"`
-	ErrorMessage         *string             `json:"error_message,omitempty"`
-	ErrorTraceback       *string             `json:"error_traceback,omitempty"`
+
+	// DnsDomain Designate zone, with its trailing dot, in which Neutron publishes dns_name. Set when the floating IP is created.
+	DnsDomain *string `json:"dns_domain,omitempty"`
+
+	// DnsName Host label Neutron publishes the address under, in the zone named dns_domain. Set when the floating IP is created.
+	DnsName        *string `json:"dns_name,omitempty"`
+	ErrorMessage   *string `json:"error_message,omitempty"`
+	ErrorTraceback *string `json:"error_traceback,omitempty"`
 
 	// ExternalAddress Optional address that maps to floating IP's address in external networks
 	ExternalAddress                  *OpenStackFloatingIP_ExternalAddress `json:"external_address,omitempty"`
@@ -60431,6 +61079,12 @@ type OpenStackFloatingIPFieldEnum string
 
 // OpenStackFloatingIPRequest defines model for OpenStackFloatingIPRequest.
 type OpenStackFloatingIPRequest struct {
+	// DnsDomain Designate zone, with its trailing dot, in which Neutron publishes dns_name. Set when the floating IP is created.
+	DnsDomain *string `json:"dns_domain,omitempty"`
+
+	// DnsName Host label Neutron publishes the address under, in the zone named dns_domain. Set when the floating IP is created.
+	DnsName *string `json:"dns_name,omitempty"`
+
 	// Router Optional router to use for external network detection
 	Router *string `json:"router,omitempty"`
 }
@@ -66137,6 +66791,37 @@ type PatchedOpenStackBackupRequest struct {
 	// KeptUntil Guaranteed time of backup retention. If null - keep forever.
 	KeptUntil *time.Time `json:"kept_until,omitempty"`
 	Name      *string    `json:"name,omitempty"`
+}
+
+// PatchedOpenStackDnsRecordSetRequest defines model for PatchedOpenStackDnsRecordSetRequest.
+type PatchedOpenStackDnsRecordSetRequest struct {
+	Description *string `json:"description,omitempty"`
+
+	// Name Name within the zone: a fully qualified name, a name relative to the zone such as www, or @ for the zone itself.
+	Name *string `json:"name,omitempty"`
+
+	// RecordType Record type, such as A, AAAA, CNAME, MX or TXT
+	RecordType *RecordTypeEnum `json:"record_type,omitempty"`
+
+	// Records Record data, one entry per record: addresses for A and AAAA, a name for CNAME, quoted text for TXT.
+	Records *[]string `json:"records,omitempty"`
+
+	// Ttl Time to live in seconds; empty uses the zone's
+	Ttl *int `json:"ttl,omitempty"`
+}
+
+// PatchedOpenStackDnsZoneRequest defines model for PatchedOpenStackDnsZoneRequest.
+type PatchedOpenStackDnsZoneRequest struct {
+	Description *string `json:"description,omitempty"`
+
+	// Email Contact address, published in the SOA record
+	Email *openapi_types.Email `json:"email,omitempty"`
+
+	// Name Fully qualified domain name of the zone, such as apps.example.org. The trailing dot is added when missing.
+	Name *string `json:"name,omitempty"`
+
+	// Ttl Default time to live of the zone's records, in seconds
+	Ttl *int `json:"ttl,omitempty"`
 }
 
 // PatchedOpenStackInstanceRequest defines model for PatchedOpenStackInstanceRequest.
@@ -75383,6 +76068,9 @@ type ReconcileRequestRequest struct {
 	SettingsUuid *openapi_types.UUID `json:"settings_uuid,omitempty"`
 	Year         int                 `json:"year"`
 }
+
+// RecordTypeEnum defines model for RecordTypeEnum.
+type RecordTypeEnum string
 
 // ReevaluateResult defines model for ReevaluateResult.
 type ReevaluateResult struct {
@@ -86667,6 +87355,9 @@ type ZammadWebHookReceiver struct {
 type ZammadWebHookReceiverRequest struct {
 	Ticket ZammadTicketReferenceRequest `json:"ticket"`
 }
+
+// ZoneTypeEnum defines model for ZoneTypeEnum.
+type ZoneTypeEnum string
 
 // UnderscoreNamedSummary defines model for _NamedSummary.
 type UnderscoreNamedSummary struct {
@@ -107768,6 +108459,306 @@ type OpenstackBackupsRetrieveParams struct {
 	Field *[]OpenStackBackupFieldEnum `form:"field,omitempty" json:"field,omitempty"`
 }
 
+// OpenstackDnsRecordsetsListParams defines parameters for OpenstackDnsRecordsetsList.
+type OpenstackDnsRecordsetsListParams struct {
+	// BackendId Backend ID
+	BackendId *string `form:"backend_id,omitempty" json:"backend_id,omitempty"`
+
+	// CanManage Can manage
+	CanManage *bool `form:"can_manage,omitempty" json:"can_manage,omitempty"`
+
+	// Customer Customer UUID
+	Customer *openapi_types.UUID `form:"customer,omitempty" json:"customer,omitempty"`
+
+	// CustomerAbbreviation Customer abbreviation
+	CustomerAbbreviation *string `form:"customer_abbreviation,omitempty" json:"customer_abbreviation,omitempty"`
+
+	// CustomerName Customer name
+	CustomerName *string `form:"customer_name,omitempty" json:"customer_name,omitempty"`
+
+	// CustomerNativeName Customer native name
+	CustomerNativeName *string `form:"customer_native_name,omitempty" json:"customer_native_name,omitempty"`
+
+	// CustomerUuid Customer UUID
+	CustomerUuid *openapi_types.UUID `form:"customer_uuid,omitempty" json:"customer_uuid,omitempty"`
+
+	// Description Description
+	Description *string `form:"description,omitempty" json:"description,omitempty"`
+
+	// ExternalIp External IP
+	ExternalIp *string                           `form:"external_ip,omitempty" json:"external_ip,omitempty"`
+	Field      *[]OpenStackDnsRecordSetFieldEnum `form:"field,omitempty" json:"field,omitempty"`
+
+	// Name Name
+	Name *string `form:"name,omitempty" json:"name,omitempty"`
+
+	// NameExact Name (exact)
+	NameExact *string `form:"name_exact,omitempty" json:"name_exact,omitempty"`
+
+	// Page A page number within the paginated result set.
+	Page *Page `form:"page,omitempty" json:"page,omitempty"`
+
+	// PageSize Number of results to return per page.
+	PageSize *PageSize `form:"page_size,omitempty" json:"page_size,omitempty"`
+
+	// Project Project UUID
+	Project *openapi_types.UUID `form:"project,omitempty" json:"project,omitempty"`
+
+	// ProjectName Project name
+	ProjectName *string `form:"project_name,omitempty" json:"project_name,omitempty"`
+
+	// ProjectUuid Project UUID
+	ProjectUuid *openapi_types.UUID `form:"project_uuid,omitempty" json:"project_uuid,omitempty"`
+
+	// RecordType Record type
+	//
+	RecordType *RecordTypeEnum `form:"record_type,omitempty" json:"record_type,omitempty"`
+
+	// ServiceSettingsName Service settings name
+	ServiceSettingsName *string `form:"service_settings_name,omitempty" json:"service_settings_name,omitempty"`
+
+	// ServiceSettingsUuid Service settings UUID
+	ServiceSettingsUuid *openapi_types.UUID `form:"service_settings_uuid,omitempty" json:"service_settings_uuid,omitempty"`
+
+	// State State
+	//
+	State *[]CoreStates `form:"state,omitempty" json:"state,omitempty"`
+
+	// Tenant Tenant URL
+	Tenant *string `form:"tenant,omitempty" json:"tenant,omitempty"`
+
+	// TenantUuid Tenant UUID
+	TenantUuid *openapi_types.UUID `form:"tenant_uuid,omitempty" json:"tenant_uuid,omitempty"`
+
+	// Zone DNS zone URL
+	Zone *string `form:"zone,omitempty" json:"zone,omitempty"`
+
+	// ZoneUuid DNS zone UUID
+	ZoneUuid *openapi_types.UUID `form:"zone_uuid,omitempty" json:"zone_uuid,omitempty"`
+}
+
+// OpenstackDnsRecordsetsCountParams defines parameters for OpenstackDnsRecordsetsCount.
+type OpenstackDnsRecordsetsCountParams struct {
+	// BackendId Backend ID
+	BackendId *string `form:"backend_id,omitempty" json:"backend_id,omitempty"`
+
+	// CanManage Can manage
+	CanManage *bool `form:"can_manage,omitempty" json:"can_manage,omitempty"`
+
+	// Customer Customer UUID
+	Customer *openapi_types.UUID `form:"customer,omitempty" json:"customer,omitempty"`
+
+	// CustomerAbbreviation Customer abbreviation
+	CustomerAbbreviation *string `form:"customer_abbreviation,omitempty" json:"customer_abbreviation,omitempty"`
+
+	// CustomerName Customer name
+	CustomerName *string `form:"customer_name,omitempty" json:"customer_name,omitempty"`
+
+	// CustomerNativeName Customer native name
+	CustomerNativeName *string `form:"customer_native_name,omitempty" json:"customer_native_name,omitempty"`
+
+	// CustomerUuid Customer UUID
+	CustomerUuid *openapi_types.UUID `form:"customer_uuid,omitempty" json:"customer_uuid,omitempty"`
+
+	// Description Description
+	Description *string `form:"description,omitempty" json:"description,omitempty"`
+
+	// ExternalIp External IP
+	ExternalIp *string `form:"external_ip,omitempty" json:"external_ip,omitempty"`
+
+	// Name Name
+	Name *string `form:"name,omitempty" json:"name,omitempty"`
+
+	// NameExact Name (exact)
+	NameExact *string `form:"name_exact,omitempty" json:"name_exact,omitempty"`
+
+	// Page A page number within the paginated result set.
+	Page *Page `form:"page,omitempty" json:"page,omitempty"`
+
+	// PageSize Number of results to return per page.
+	PageSize *PageSize `form:"page_size,omitempty" json:"page_size,omitempty"`
+
+	// Project Project UUID
+	Project *openapi_types.UUID `form:"project,omitempty" json:"project,omitempty"`
+
+	// ProjectName Project name
+	ProjectName *string `form:"project_name,omitempty" json:"project_name,omitempty"`
+
+	// ProjectUuid Project UUID
+	ProjectUuid *openapi_types.UUID `form:"project_uuid,omitempty" json:"project_uuid,omitempty"`
+
+	// RecordType Record type
+	//
+	RecordType *RecordTypeEnum `form:"record_type,omitempty" json:"record_type,omitempty"`
+
+	// ServiceSettingsName Service settings name
+	ServiceSettingsName *string `form:"service_settings_name,omitempty" json:"service_settings_name,omitempty"`
+
+	// ServiceSettingsUuid Service settings UUID
+	ServiceSettingsUuid *openapi_types.UUID `form:"service_settings_uuid,omitempty" json:"service_settings_uuid,omitempty"`
+
+	// State State
+	//
+	State *[]CoreStates `form:"state,omitempty" json:"state,omitempty"`
+
+	// Tenant Tenant URL
+	Tenant *string `form:"tenant,omitempty" json:"tenant,omitempty"`
+
+	// TenantUuid Tenant UUID
+	TenantUuid *openapi_types.UUID `form:"tenant_uuid,omitempty" json:"tenant_uuid,omitempty"`
+
+	// Zone DNS zone URL
+	Zone *string `form:"zone,omitempty" json:"zone,omitempty"`
+
+	// ZoneUuid DNS zone UUID
+	ZoneUuid *openapi_types.UUID `form:"zone_uuid,omitempty" json:"zone_uuid,omitempty"`
+}
+
+// OpenstackDnsRecordsetsRetrieveParams defines parameters for OpenstackDnsRecordsetsRetrieve.
+type OpenstackDnsRecordsetsRetrieveParams struct {
+	Field *[]OpenStackDnsRecordSetFieldEnum `form:"field,omitempty" json:"field,omitempty"`
+}
+
+// OpenstackDnsZonesListParams defines parameters for OpenstackDnsZonesList.
+type OpenstackDnsZonesListParams struct {
+	// BackendId Backend ID
+	BackendId *string `form:"backend_id,omitempty" json:"backend_id,omitempty"`
+
+	// CanManage Can manage
+	CanManage *bool `form:"can_manage,omitempty" json:"can_manage,omitempty"`
+
+	// Customer Customer UUID
+	Customer *openapi_types.UUID `form:"customer,omitempty" json:"customer,omitempty"`
+
+	// CustomerAbbreviation Customer abbreviation
+	CustomerAbbreviation *string `form:"customer_abbreviation,omitempty" json:"customer_abbreviation,omitempty"`
+
+	// CustomerName Customer name
+	CustomerName *string `form:"customer_name,omitempty" json:"customer_name,omitempty"`
+
+	// CustomerNativeName Customer native name
+	CustomerNativeName *string `form:"customer_native_name,omitempty" json:"customer_native_name,omitempty"`
+
+	// CustomerUuid Customer UUID
+	CustomerUuid *openapi_types.UUID `form:"customer_uuid,omitempty" json:"customer_uuid,omitempty"`
+
+	// Description Description
+	Description *string `form:"description,omitempty" json:"description,omitempty"`
+
+	// ExternalIp External IP
+	ExternalIp *string                      `form:"external_ip,omitempty" json:"external_ip,omitempty"`
+	Field      *[]OpenStackDnsZoneFieldEnum `form:"field,omitempty" json:"field,omitempty"`
+
+	// Name Name
+	Name *string `form:"name,omitempty" json:"name,omitempty"`
+
+	// NameExact Name (exact)
+	NameExact *string `form:"name_exact,omitempty" json:"name_exact,omitempty"`
+
+	// Page A page number within the paginated result set.
+	Page *Page `form:"page,omitempty" json:"page,omitempty"`
+
+	// PageSize Number of results to return per page.
+	PageSize *PageSize `form:"page_size,omitempty" json:"page_size,omitempty"`
+
+	// Project Project UUID
+	Project *openapi_types.UUID `form:"project,omitempty" json:"project,omitempty"`
+
+	// ProjectName Project name
+	ProjectName *string `form:"project_name,omitempty" json:"project_name,omitempty"`
+
+	// ProjectUuid Project UUID
+	ProjectUuid *openapi_types.UUID `form:"project_uuid,omitempty" json:"project_uuid,omitempty"`
+
+	// ServiceSettingsName Service settings name
+	ServiceSettingsName *string `form:"service_settings_name,omitempty" json:"service_settings_name,omitempty"`
+
+	// ServiceSettingsUuid Service settings UUID
+	ServiceSettingsUuid *openapi_types.UUID `form:"service_settings_uuid,omitempty" json:"service_settings_uuid,omitempty"`
+
+	// State State
+	//
+	State *[]CoreStates `form:"state,omitempty" json:"state,omitempty"`
+
+	// Tenant Tenant URL
+	Tenant *string `form:"tenant,omitempty" json:"tenant,omitempty"`
+
+	// TenantUuid Tenant UUID
+	TenantUuid *openapi_types.UUID `form:"tenant_uuid,omitempty" json:"tenant_uuid,omitempty"`
+}
+
+// OpenstackDnsZonesCountParams defines parameters for OpenstackDnsZonesCount.
+type OpenstackDnsZonesCountParams struct {
+	// BackendId Backend ID
+	BackendId *string `form:"backend_id,omitempty" json:"backend_id,omitempty"`
+
+	// CanManage Can manage
+	CanManage *bool `form:"can_manage,omitempty" json:"can_manage,omitempty"`
+
+	// Customer Customer UUID
+	Customer *openapi_types.UUID `form:"customer,omitempty" json:"customer,omitempty"`
+
+	// CustomerAbbreviation Customer abbreviation
+	CustomerAbbreviation *string `form:"customer_abbreviation,omitempty" json:"customer_abbreviation,omitempty"`
+
+	// CustomerName Customer name
+	CustomerName *string `form:"customer_name,omitempty" json:"customer_name,omitempty"`
+
+	// CustomerNativeName Customer native name
+	CustomerNativeName *string `form:"customer_native_name,omitempty" json:"customer_native_name,omitempty"`
+
+	// CustomerUuid Customer UUID
+	CustomerUuid *openapi_types.UUID `form:"customer_uuid,omitempty" json:"customer_uuid,omitempty"`
+
+	// Description Description
+	Description *string `form:"description,omitempty" json:"description,omitempty"`
+
+	// ExternalIp External IP
+	ExternalIp *string `form:"external_ip,omitempty" json:"external_ip,omitempty"`
+
+	// Name Name
+	Name *string `form:"name,omitempty" json:"name,omitempty"`
+
+	// NameExact Name (exact)
+	NameExact *string `form:"name_exact,omitempty" json:"name_exact,omitempty"`
+
+	// Page A page number within the paginated result set.
+	Page *Page `form:"page,omitempty" json:"page,omitempty"`
+
+	// PageSize Number of results to return per page.
+	PageSize *PageSize `form:"page_size,omitempty" json:"page_size,omitempty"`
+
+	// Project Project UUID
+	Project *openapi_types.UUID `form:"project,omitempty" json:"project,omitempty"`
+
+	// ProjectName Project name
+	ProjectName *string `form:"project_name,omitempty" json:"project_name,omitempty"`
+
+	// ProjectUuid Project UUID
+	ProjectUuid *openapi_types.UUID `form:"project_uuid,omitempty" json:"project_uuid,omitempty"`
+
+	// ServiceSettingsName Service settings name
+	ServiceSettingsName *string `form:"service_settings_name,omitempty" json:"service_settings_name,omitempty"`
+
+	// ServiceSettingsUuid Service settings UUID
+	ServiceSettingsUuid *openapi_types.UUID `form:"service_settings_uuid,omitempty" json:"service_settings_uuid,omitempty"`
+
+	// State State
+	//
+	State *[]CoreStates `form:"state,omitempty" json:"state,omitempty"`
+
+	// Tenant Tenant URL
+	Tenant *string `form:"tenant,omitempty" json:"tenant,omitempty"`
+
+	// TenantUuid Tenant UUID
+	TenantUuid *openapi_types.UUID `form:"tenant_uuid,omitempty" json:"tenant_uuid,omitempty"`
+}
+
+// OpenstackDnsZonesRetrieveParams defines parameters for OpenstackDnsZonesRetrieve.
+type OpenstackDnsZonesRetrieveParams struct {
+	Field *[]OpenStackDnsZoneFieldEnum `form:"field,omitempty" json:"field,omitempty"`
+}
+
 // OpenstackExternalNetworksListParams defines parameters for OpenstackExternalNetworksList.
 type OpenstackExternalNetworksListParams struct {
 	Field *[]ExternalNetworkFieldEnum `form:"field,omitempty" json:"field,omitempty"`
@@ -122203,6 +123194,33 @@ type OpenstackBackupsRestoreJSONRequestBody = OpenStackBackupRestorationCreateRe
 // OpenstackBackupsSetErredJSONRequestBody defines body for OpenstackBackupsSetErred for application/json ContentType.
 type OpenstackBackupsSetErredJSONRequestBody = SetErredRequest
 
+// OpenstackDnsRecordsetsPartialUpdateJSONRequestBody defines body for OpenstackDnsRecordsetsPartialUpdate for application/json ContentType.
+type OpenstackDnsRecordsetsPartialUpdateJSONRequestBody = PatchedOpenStackDnsRecordSetRequest
+
+// OpenstackDnsRecordsetsUpdateJSONRequestBody defines body for OpenstackDnsRecordsetsUpdate for application/json ContentType.
+type OpenstackDnsRecordsetsUpdateJSONRequestBody = OpenStackDnsRecordSetRequest
+
+// OpenstackDnsRecordsetsSetErredJSONRequestBody defines body for OpenstackDnsRecordsetsSetErred for application/json ContentType.
+type OpenstackDnsRecordsetsSetErredJSONRequestBody = SetErredRequest
+
+// OpenstackDnsZonesPartialUpdateJSONRequestBody defines body for OpenstackDnsZonesPartialUpdate for application/json ContentType.
+type OpenstackDnsZonesPartialUpdateJSONRequestBody = PatchedOpenStackDnsZoneRequest
+
+// OpenstackDnsZonesUpdateJSONRequestBody defines body for OpenstackDnsZonesUpdate for application/json ContentType.
+type OpenstackDnsZonesUpdateJSONRequestBody = OpenStackDnsZoneRequest
+
+// OpenstackDnsZonesCreateRecordsetJSONRequestBody defines body for OpenstackDnsZonesCreateRecordset for application/json ContentType.
+type OpenstackDnsZonesCreateRecordsetJSONRequestBody = OpenStackDnsRecordSetRequest
+
+// OpenstackDnsZonesSetErredJSONRequestBody defines body for OpenstackDnsZonesSetErred for application/json ContentType.
+type OpenstackDnsZonesSetErredJSONRequestBody = SetErredRequest
+
+// OpenstackDnsZonesShareJSONRequestBody defines body for OpenstackDnsZonesShare for application/json ContentType.
+type OpenstackDnsZonesShareJSONRequestBody = DnsZoneShareCreateRequest
+
+// OpenstackDnsZonesUnshareJSONRequestBody defines body for OpenstackDnsZonesUnshare for application/json ContentType.
+type OpenstackDnsZonesUnshareJSONRequestBody = DnsZoneShareDeleteRequest
+
 // OpenstackFloatingIpsAttachToPortJSONRequestBody defines body for OpenstackFloatingIpsAttachToPort for application/json ContentType.
 type OpenstackFloatingIpsAttachToPortJSONRequestBody = OpenStackFloatingIPAttachRequest
 
@@ -122417,6 +123435,9 @@ type OpenstackTenantsUpdateJSONRequestBody = OpenStackTenantRequest
 
 // OpenstackTenantsChangePasswordJSONRequestBody defines body for OpenstackTenantsChangePassword for application/json ContentType.
 type OpenstackTenantsChangePasswordJSONRequestBody = OpenStackTenantChangePasswordRequest
+
+// OpenstackTenantsCreateDnsZoneJSONRequestBody defines body for OpenstackTenantsCreateDnsZone for application/json ContentType.
+type OpenstackTenantsCreateDnsZoneJSONRequestBody = OpenStackDnsZoneRequest
 
 // OpenstackTenantsCreateFloatingIpJSONRequestBody defines body for OpenstackTenantsCreateFloatingIp for application/json ContentType.
 type OpenstackTenantsCreateFloatingIpJSONRequestBody = OpenStackFloatingIPRequest
@@ -134223,6 +135244,130 @@ func (t OpenStackCreateFloatingIPRequest_IpAddress) MarshalJSON() ([]byte, error
 }
 
 func (t *OpenStackCreateFloatingIPRequest_IpAddress) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsOpenStackDnsRecordSetAccessUrl0 returns the union data inside the OpenStackDnsRecordSet_AccessUrl as a OpenStackDnsRecordSetAccessUrl0
+func (t OpenStackDnsRecordSet_AccessUrl) AsOpenStackDnsRecordSetAccessUrl0() (OpenStackDnsRecordSetAccessUrl0, error) {
+	var body OpenStackDnsRecordSetAccessUrl0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromOpenStackDnsRecordSetAccessUrl0 overwrites any union data inside the OpenStackDnsRecordSet_AccessUrl as the provided OpenStackDnsRecordSetAccessUrl0
+func (t *OpenStackDnsRecordSet_AccessUrl) FromOpenStackDnsRecordSetAccessUrl0(v OpenStackDnsRecordSetAccessUrl0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeOpenStackDnsRecordSetAccessUrl0 performs a merge with any union data inside the OpenStackDnsRecordSet_AccessUrl, using the provided OpenStackDnsRecordSetAccessUrl0
+func (t *OpenStackDnsRecordSet_AccessUrl) MergeOpenStackDnsRecordSetAccessUrl0(v OpenStackDnsRecordSetAccessUrl0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsOpenStackDnsRecordSetAccessUrl1 returns the union data inside the OpenStackDnsRecordSet_AccessUrl as a OpenStackDnsRecordSetAccessUrl1
+func (t OpenStackDnsRecordSet_AccessUrl) AsOpenStackDnsRecordSetAccessUrl1() (OpenStackDnsRecordSetAccessUrl1, error) {
+	var body OpenStackDnsRecordSetAccessUrl1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromOpenStackDnsRecordSetAccessUrl1 overwrites any union data inside the OpenStackDnsRecordSet_AccessUrl as the provided OpenStackDnsRecordSetAccessUrl1
+func (t *OpenStackDnsRecordSet_AccessUrl) FromOpenStackDnsRecordSetAccessUrl1(v OpenStackDnsRecordSetAccessUrl1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeOpenStackDnsRecordSetAccessUrl1 performs a merge with any union data inside the OpenStackDnsRecordSet_AccessUrl, using the provided OpenStackDnsRecordSetAccessUrl1
+func (t *OpenStackDnsRecordSet_AccessUrl) MergeOpenStackDnsRecordSetAccessUrl1(v OpenStackDnsRecordSetAccessUrl1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t OpenStackDnsRecordSet_AccessUrl) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *OpenStackDnsRecordSet_AccessUrl) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsOpenStackDnsZoneAccessUrl0 returns the union data inside the OpenStackDnsZone_AccessUrl as a OpenStackDnsZoneAccessUrl0
+func (t OpenStackDnsZone_AccessUrl) AsOpenStackDnsZoneAccessUrl0() (OpenStackDnsZoneAccessUrl0, error) {
+	var body OpenStackDnsZoneAccessUrl0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromOpenStackDnsZoneAccessUrl0 overwrites any union data inside the OpenStackDnsZone_AccessUrl as the provided OpenStackDnsZoneAccessUrl0
+func (t *OpenStackDnsZone_AccessUrl) FromOpenStackDnsZoneAccessUrl0(v OpenStackDnsZoneAccessUrl0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeOpenStackDnsZoneAccessUrl0 performs a merge with any union data inside the OpenStackDnsZone_AccessUrl, using the provided OpenStackDnsZoneAccessUrl0
+func (t *OpenStackDnsZone_AccessUrl) MergeOpenStackDnsZoneAccessUrl0(v OpenStackDnsZoneAccessUrl0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsOpenStackDnsZoneAccessUrl1 returns the union data inside the OpenStackDnsZone_AccessUrl as a OpenStackDnsZoneAccessUrl1
+func (t OpenStackDnsZone_AccessUrl) AsOpenStackDnsZoneAccessUrl1() (OpenStackDnsZoneAccessUrl1, error) {
+	var body OpenStackDnsZoneAccessUrl1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromOpenStackDnsZoneAccessUrl1 overwrites any union data inside the OpenStackDnsZone_AccessUrl as the provided OpenStackDnsZoneAccessUrl1
+func (t *OpenStackDnsZone_AccessUrl) FromOpenStackDnsZoneAccessUrl1(v OpenStackDnsZoneAccessUrl1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeOpenStackDnsZoneAccessUrl1 performs a merge with any union data inside the OpenStackDnsZone_AccessUrl, using the provided OpenStackDnsZoneAccessUrl1
+func (t *OpenStackDnsZone_AccessUrl) MergeOpenStackDnsZoneAccessUrl1(v OpenStackDnsZoneAccessUrl1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t OpenStackDnsZone_AccessUrl) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *OpenStackDnsZone_AccessUrl) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
@@ -164102,6 +165247,256 @@ type ClientInterface interface {
 	// Corresponds with POST /api/openstack-backups/{uuid}/unlink/ (the `OpenstackBackupsUnlink` operationId).
 	OpenstackBackupsUnlink(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// OpenstackDnsRecordsetsList List DNS recordsets
+	//
+	// Recordsets of the Designate zones you can see, SOA and NS included.
+	//
+	// Corresponds with GET /api/openstack-dns-recordsets/ (the `OpenstackDnsRecordsetsList` operationId).
+	OpenstackDnsRecordsetsList(ctx context.Context, params *OpenstackDnsRecordsetsListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// OpenstackDnsRecordsetsCount List DNS recordsets
+	//
+	// Get number of items in the collection matching the request parameters.
+	//
+	// Corresponds with HEAD /api/openstack-dns-recordsets/ (the `OpenstackDnsRecordsetsCount` operationId).
+	OpenstackDnsRecordsetsCount(ctx context.Context, params *OpenstackDnsRecordsetsCountParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// OpenstackDnsRecordsetsDestroy Delete DNS recordset
+	//
+	// Corresponds with DELETE /api/openstack-dns-recordsets/{uuid}/ (the `OpenstackDnsRecordsetsDestroy` operationId).
+	OpenstackDnsRecordsetsDestroy(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// OpenstackDnsRecordsetsRetrieve Get DNS recordset details
+	//
+	// Corresponds with GET /api/openstack-dns-recordsets/{uuid}/ (the `OpenstackDnsRecordsetsRetrieve` operationId).
+	OpenstackDnsRecordsetsRetrieve(ctx context.Context, uuid openapi_types.UUID, params *OpenstackDnsRecordsetsRetrieveParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// OpenstackDnsRecordsetsPartialUpdateWithBody Partially update DNS recordset
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PATCH /api/openstack-dns-recordsets/{uuid}/ (the `OpenstackDnsRecordsetsPartialUpdate` operationId).
+	OpenstackDnsRecordsetsPartialUpdateWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// OpenstackDnsRecordsetsPartialUpdate Partially update DNS recordset
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PATCH /api/openstack-dns-recordsets/{uuid}/ (the `OpenstackDnsRecordsetsPartialUpdate` operationId).
+	OpenstackDnsRecordsetsPartialUpdate(ctx context.Context, uuid openapi_types.UUID, body OpenstackDnsRecordsetsPartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// OpenstackDnsRecordsetsUpdateWithBody Update DNS recordset
+	//
+	// Replace the records, TTL or description. Name and type are fixed.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PUT /api/openstack-dns-recordsets/{uuid}/ (the `OpenstackDnsRecordsetsUpdate` operationId).
+	OpenstackDnsRecordsetsUpdateWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// OpenstackDnsRecordsetsUpdate Update DNS recordset
+	//
+	// Replace the records, TTL or description. Name and type are fixed.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PUT /api/openstack-dns-recordsets/{uuid}/ (the `OpenstackDnsRecordsetsUpdate` operationId).
+	OpenstackDnsRecordsetsUpdate(ctx context.Context, uuid openapi_types.UUID, body OpenstackDnsRecordsetsUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// OpenstackDnsRecordsetsPull Synchronize resource state
+	//
+	// Schedule an asynchronous pull operation to synchronize resource state from the backend. Returns 202 if the pull was scheduled successfully, or 409 if the pull operation is not implemented for this resource type.
+	//
+	// Corresponds with POST /api/openstack-dns-recordsets/{uuid}/pull/ (the `OpenstackDnsRecordsetsPull` operationId).
+	OpenstackDnsRecordsetsPull(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// OpenstackDnsRecordsetsSetErredWithBody Mark resource as ERRED
+	//
+	// Manually transition the resource to ERRED state. This is useful for resources stuck in transitional states (CREATING, UPDATING, DELETING) that cannot be synced via pull. Staff-only operation.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/openstack-dns-recordsets/{uuid}/set_erred/ (the `OpenstackDnsRecordsetsSetErred` operationId).
+	OpenstackDnsRecordsetsSetErredWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// OpenstackDnsRecordsetsSetErred Mark resource as ERRED
+	//
+	// Manually transition the resource to ERRED state. This is useful for resources stuck in transitional states (CREATING, UPDATING, DELETING) that cannot be synced via pull. Staff-only operation.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/openstack-dns-recordsets/{uuid}/set_erred/ (the `OpenstackDnsRecordsetsSetErred` operationId).
+	OpenstackDnsRecordsetsSetErred(ctx context.Context, uuid openapi_types.UUID, body OpenstackDnsRecordsetsSetErredJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// OpenstackDnsRecordsetsSetOk Mark resource as OK
+	//
+	// Manually transition the resource to OK state and clear error fields. Staff-only operation.
+	//
+	// Corresponds with POST /api/openstack-dns-recordsets/{uuid}/set_ok/ (the `OpenstackDnsRecordsetsSetOk` operationId).
+	OpenstackDnsRecordsetsSetOk(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// OpenstackDnsRecordsetsUnlink Unlink resource
+	//
+	// Delete resource from the database without scheduling operations on backend
+	//         and without checking current state of the resource. It is intended to be used
+	//         for removing resource stuck in transitioning state.
+	//
+	// Corresponds with POST /api/openstack-dns-recordsets/{uuid}/unlink/ (the `OpenstackDnsRecordsetsUnlink` operationId).
+	OpenstackDnsRecordsetsUnlink(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// OpenstackDnsZonesList List DNS zones
+	//
+	// Designate zones of the OpenStack tenants you can see.
+	//
+	// Corresponds with GET /api/openstack-dns-zones/ (the `OpenstackDnsZonesList` operationId).
+	OpenstackDnsZonesList(ctx context.Context, params *OpenstackDnsZonesListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// OpenstackDnsZonesCount List DNS zones
+	//
+	// Get number of items in the collection matching the request parameters.
+	//
+	// Corresponds with HEAD /api/openstack-dns-zones/ (the `OpenstackDnsZonesCount` operationId).
+	OpenstackDnsZonesCount(ctx context.Context, params *OpenstackDnsZonesCountParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// OpenstackDnsZonesDestroy Delete DNS zone
+	//
+	// Delete the zone and all its recordsets from Designate.
+	//
+	// Corresponds with DELETE /api/openstack-dns-zones/{uuid}/ (the `OpenstackDnsZonesDestroy` operationId).
+	OpenstackDnsZonesDestroy(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// OpenstackDnsZonesRetrieve Get DNS zone details
+	//
+	// Corresponds with GET /api/openstack-dns-zones/{uuid}/ (the `OpenstackDnsZonesRetrieve` operationId).
+	OpenstackDnsZonesRetrieve(ctx context.Context, uuid openapi_types.UUID, params *OpenstackDnsZonesRetrieveParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// OpenstackDnsZonesPartialUpdateWithBody Partially update DNS zone
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PATCH /api/openstack-dns-zones/{uuid}/ (the `OpenstackDnsZonesPartialUpdate` operationId).
+	OpenstackDnsZonesPartialUpdateWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// OpenstackDnsZonesPartialUpdate Partially update DNS zone
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PATCH /api/openstack-dns-zones/{uuid}/ (the `OpenstackDnsZonesPartialUpdate` operationId).
+	OpenstackDnsZonesPartialUpdate(ctx context.Context, uuid openapi_types.UUID, body OpenstackDnsZonesPartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// OpenstackDnsZonesUpdateWithBody Update DNS zone
+	//
+	// Change the zone's contact email, default TTL or description.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PUT /api/openstack-dns-zones/{uuid}/ (the `OpenstackDnsZonesUpdate` operationId).
+	OpenstackDnsZonesUpdateWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// OpenstackDnsZonesUpdate Update DNS zone
+	//
+	// Change the zone's contact email, default TTL or description.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PUT /api/openstack-dns-zones/{uuid}/ (the `OpenstackDnsZonesUpdate` operationId).
+	OpenstackDnsZonesUpdate(ctx context.Context, uuid openapi_types.UUID, body OpenstackDnsZonesUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// OpenstackDnsZonesCreateRecordsetWithBody Create DNS recordset
+	//
+	// Create a recordset in the zone. The name may be fully qualified, relative to the zone (www), or @ for the zone itself.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/openstack-dns-zones/{uuid}/create_recordset/ (the `OpenstackDnsZonesCreateRecordset` operationId).
+	OpenstackDnsZonesCreateRecordsetWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// OpenstackDnsZonesCreateRecordset Create DNS recordset
+	//
+	// Create a recordset in the zone. The name may be fully qualified, relative to the zone (www), or @ for the zone itself.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/openstack-dns-zones/{uuid}/create_recordset/ (the `OpenstackDnsZonesCreateRecordset` operationId).
+	OpenstackDnsZonesCreateRecordset(ctx context.Context, uuid openapi_types.UUID, body OpenstackDnsZonesCreateRecordsetJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// OpenstackDnsZonesPull Synchronize resource state
+	//
+	// Schedule an asynchronous pull operation to synchronize resource state from the backend. Returns 202 if the pull was scheduled successfully, or 409 if the pull operation is not implemented for this resource type.
+	//
+	// Corresponds with POST /api/openstack-dns-zones/{uuid}/pull/ (the `OpenstackDnsZonesPull` operationId).
+	OpenstackDnsZonesPull(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// OpenstackDnsZonesSetErredWithBody Mark resource as ERRED
+	//
+	// Manually transition the resource to ERRED state. This is useful for resources stuck in transitional states (CREATING, UPDATING, DELETING) that cannot be synced via pull. Staff-only operation.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/openstack-dns-zones/{uuid}/set_erred/ (the `OpenstackDnsZonesSetErred` operationId).
+	OpenstackDnsZonesSetErredWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// OpenstackDnsZonesSetErred Mark resource as ERRED
+	//
+	// Manually transition the resource to ERRED state. This is useful for resources stuck in transitional states (CREATING, UPDATING, DELETING) that cannot be synced via pull. Staff-only operation.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/openstack-dns-zones/{uuid}/set_erred/ (the `OpenstackDnsZonesSetErred` operationId).
+	OpenstackDnsZonesSetErred(ctx context.Context, uuid openapi_types.UUID, body OpenstackDnsZonesSetErredJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// OpenstackDnsZonesSetOk Mark resource as OK
+	//
+	// Manually transition the resource to OK state and clear error fields. Staff-only operation.
+	//
+	// Corresponds with POST /api/openstack-dns-zones/{uuid}/set_ok/ (the `OpenstackDnsZonesSetOk` operationId).
+	OpenstackDnsZonesSetOk(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// OpenstackDnsZonesShareWithBody Share DNS zone
+	//
+	// Share the zone with another tenant of the same cloud. Its project may then see the zone and manage recordsets of its own in it.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/openstack-dns-zones/{uuid}/share/ (the `OpenstackDnsZonesShare` operationId).
+	OpenstackDnsZonesShareWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// OpenstackDnsZonesShare Share DNS zone
+	//
+	// Share the zone with another tenant of the same cloud. Its project may then see the zone and manage recordsets of its own in it.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/openstack-dns-zones/{uuid}/share/ (the `OpenstackDnsZonesShare` operationId).
+	OpenstackDnsZonesShare(ctx context.Context, uuid openapi_types.UUID, body OpenstackDnsZonesShareJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// OpenstackDnsZonesUnlink Unlink resource
+	//
+	// Delete resource from the database without scheduling operations on backend
+	//         and without checking current state of the resource. It is intended to be used
+	//         for removing resource stuck in transitioning state.
+	//
+	// Corresponds with POST /api/openstack-dns-zones/{uuid}/unlink/ (the `OpenstackDnsZonesUnlink` operationId).
+	OpenstackDnsZonesUnlink(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// OpenstackDnsZonesUnshareWithBody Unshare DNS zone
+	//
+	// Stop sharing the zone with a project, given by one of the zone's shares. Refused with 409 while that project still has recordsets in the zone, as Designate would refuse it.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/openstack-dns-zones/{uuid}/unshare/ (the `OpenstackDnsZonesUnshare` operationId).
+	OpenstackDnsZonesUnshareWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// OpenstackDnsZonesUnshare Unshare DNS zone
+	//
+	// Stop sharing the zone with a project, given by one of the zone's shares. Refused with 409 while that project still has recordsets in the zone, as Designate would refuse it.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/openstack-dns-zones/{uuid}/unshare/ (the `OpenstackDnsZonesUnshare` operationId).
+	OpenstackDnsZonesUnshare(ctx context.Context, uuid openapi_types.UUID, body OpenstackDnsZonesUnshareJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// OpenstackExternalNetworksList List external networks
 	//
 	// Get a list of provider-level external networks discovered from OpenStack.
@@ -166369,6 +167764,24 @@ type ClientInterface interface {
 	// Corresponds with POST /api/openstack-tenants/{uuid}/change_password/ (the `OpenstackTenantsChangePassword` operationId).
 	OpenstackTenantsChangePassword(ctx context.Context, uuid openapi_types.UUID, body OpenstackTenantsChangePasswordJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// OpenstackTenantsCreateDnsZoneWithBody Create DNS zone
+	//
+	// Create a Designate zone for the tenant.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/openstack-tenants/{uuid}/create_dns_zone/ (the `OpenstackTenantsCreateDnsZone` operationId).
+	OpenstackTenantsCreateDnsZoneWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// OpenstackTenantsCreateDnsZone Create DNS zone
+	//
+	// Create a Designate zone for the tenant.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/openstack-tenants/{uuid}/create_dns_zone/ (the `OpenstackTenantsCreateDnsZone` operationId).
+	OpenstackTenantsCreateDnsZone(ctx context.Context, uuid openapi_types.UUID, body OpenstackTenantsCreateDnsZoneJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// OpenstackTenantsCreateFloatingIpWithBody Create floating IP for tenant
 	//
 	// Takes any type of body and a specified content type.
@@ -166439,6 +167852,13 @@ type ClientInterface interface {
 	//
 	// Corresponds with POST /api/openstack-tenants/{uuid}/pull/ (the `OpenstackTenantsPull` operationId).
 	OpenstackTenantsPull(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// OpenstackTenantsPullDnsZones Pull DNS zones
+	//
+	// Trigger job to pull the tenant's DNS zones and recordsets from Designate.
+	//
+	// Corresponds with POST /api/openstack-tenants/{uuid}/pull_dns_zones/ (the `OpenstackTenantsPullDnsZones` operationId).
+	OpenstackTenantsPullDnsZones(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// OpenstackTenantsPullFloatingIps Pull floating IPs
 	//
@@ -221491,6 +222911,578 @@ func (c *Client) OpenstackBackupsUnlink(ctx context.Context, uuid openapi_types.
 	return c.Client.Do(req)
 }
 
+// OpenstackDnsRecordsetsList List DNS recordsets
+//
+// Recordsets of the Designate zones you can see, SOA and NS included.
+//
+// Corresponds with GET /api/openstack-dns-recordsets/ (the `OpenstackDnsRecordsetsList` operationId).
+func (c *Client) OpenstackDnsRecordsetsList(ctx context.Context, params *OpenstackDnsRecordsetsListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOpenstackDnsRecordsetsListRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// OpenstackDnsRecordsetsCount List DNS recordsets
+//
+// Get number of items in the collection matching the request parameters.
+//
+// Corresponds with HEAD /api/openstack-dns-recordsets/ (the `OpenstackDnsRecordsetsCount` operationId).
+func (c *Client) OpenstackDnsRecordsetsCount(ctx context.Context, params *OpenstackDnsRecordsetsCountParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOpenstackDnsRecordsetsCountRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// OpenstackDnsRecordsetsDestroy Delete DNS recordset
+//
+// Corresponds with DELETE /api/openstack-dns-recordsets/{uuid}/ (the `OpenstackDnsRecordsetsDestroy` operationId).
+func (c *Client) OpenstackDnsRecordsetsDestroy(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOpenstackDnsRecordsetsDestroyRequest(c.Server, uuid)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// OpenstackDnsRecordsetsRetrieve Get DNS recordset details
+//
+// Corresponds with GET /api/openstack-dns-recordsets/{uuid}/ (the `OpenstackDnsRecordsetsRetrieve` operationId).
+func (c *Client) OpenstackDnsRecordsetsRetrieve(ctx context.Context, uuid openapi_types.UUID, params *OpenstackDnsRecordsetsRetrieveParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOpenstackDnsRecordsetsRetrieveRequest(c.Server, uuid, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// OpenstackDnsRecordsetsPartialUpdateWithBody Partially update DNS recordset
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PATCH /api/openstack-dns-recordsets/{uuid}/ (the `OpenstackDnsRecordsetsPartialUpdate` operationId).
+func (c *Client) OpenstackDnsRecordsetsPartialUpdateWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOpenstackDnsRecordsetsPartialUpdateRequestWithBody(c.Server, uuid, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// OpenstackDnsRecordsetsPartialUpdate Partially update DNS recordset
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PATCH /api/openstack-dns-recordsets/{uuid}/ (the `OpenstackDnsRecordsetsPartialUpdate` operationId).
+func (c *Client) OpenstackDnsRecordsetsPartialUpdate(ctx context.Context, uuid openapi_types.UUID, body OpenstackDnsRecordsetsPartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOpenstackDnsRecordsetsPartialUpdateRequest(c.Server, uuid, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// OpenstackDnsRecordsetsUpdateWithBody Update DNS recordset
+//
+// Replace the records, TTL or description. Name and type are fixed.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PUT /api/openstack-dns-recordsets/{uuid}/ (the `OpenstackDnsRecordsetsUpdate` operationId).
+func (c *Client) OpenstackDnsRecordsetsUpdateWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOpenstackDnsRecordsetsUpdateRequestWithBody(c.Server, uuid, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// OpenstackDnsRecordsetsUpdate Update DNS recordset
+//
+// Replace the records, TTL or description. Name and type are fixed.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PUT /api/openstack-dns-recordsets/{uuid}/ (the `OpenstackDnsRecordsetsUpdate` operationId).
+func (c *Client) OpenstackDnsRecordsetsUpdate(ctx context.Context, uuid openapi_types.UUID, body OpenstackDnsRecordsetsUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOpenstackDnsRecordsetsUpdateRequest(c.Server, uuid, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// OpenstackDnsRecordsetsPull Synchronize resource state
+//
+// Schedule an asynchronous pull operation to synchronize resource state from the backend. Returns 202 if the pull was scheduled successfully, or 409 if the pull operation is not implemented for this resource type.
+//
+// Corresponds with POST /api/openstack-dns-recordsets/{uuid}/pull/ (the `OpenstackDnsRecordsetsPull` operationId).
+func (c *Client) OpenstackDnsRecordsetsPull(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOpenstackDnsRecordsetsPullRequest(c.Server, uuid)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// OpenstackDnsRecordsetsSetErredWithBody Mark resource as ERRED
+//
+// Manually transition the resource to ERRED state. This is useful for resources stuck in transitional states (CREATING, UPDATING, DELETING) that cannot be synced via pull. Staff-only operation.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/openstack-dns-recordsets/{uuid}/set_erred/ (the `OpenstackDnsRecordsetsSetErred` operationId).
+func (c *Client) OpenstackDnsRecordsetsSetErredWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOpenstackDnsRecordsetsSetErredRequestWithBody(c.Server, uuid, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// OpenstackDnsRecordsetsSetErred Mark resource as ERRED
+//
+// Manually transition the resource to ERRED state. This is useful for resources stuck in transitional states (CREATING, UPDATING, DELETING) that cannot be synced via pull. Staff-only operation.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/openstack-dns-recordsets/{uuid}/set_erred/ (the `OpenstackDnsRecordsetsSetErred` operationId).
+func (c *Client) OpenstackDnsRecordsetsSetErred(ctx context.Context, uuid openapi_types.UUID, body OpenstackDnsRecordsetsSetErredJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOpenstackDnsRecordsetsSetErredRequest(c.Server, uuid, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// OpenstackDnsRecordsetsSetOk Mark resource as OK
+//
+// Manually transition the resource to OK state and clear error fields. Staff-only operation.
+//
+// Corresponds with POST /api/openstack-dns-recordsets/{uuid}/set_ok/ (the `OpenstackDnsRecordsetsSetOk` operationId).
+func (c *Client) OpenstackDnsRecordsetsSetOk(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOpenstackDnsRecordsetsSetOkRequest(c.Server, uuid)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// OpenstackDnsRecordsetsUnlink Unlink resource
+//
+// Delete resource from the database without scheduling operations on backend
+//
+//	and without checking current state of the resource. It is intended to be used
+//	for removing resource stuck in transitioning state.
+//
+// Corresponds with POST /api/openstack-dns-recordsets/{uuid}/unlink/ (the `OpenstackDnsRecordsetsUnlink` operationId).
+func (c *Client) OpenstackDnsRecordsetsUnlink(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOpenstackDnsRecordsetsUnlinkRequest(c.Server, uuid)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// OpenstackDnsZonesList List DNS zones
+//
+// Designate zones of the OpenStack tenants you can see.
+//
+// Corresponds with GET /api/openstack-dns-zones/ (the `OpenstackDnsZonesList` operationId).
+func (c *Client) OpenstackDnsZonesList(ctx context.Context, params *OpenstackDnsZonesListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOpenstackDnsZonesListRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// OpenstackDnsZonesCount List DNS zones
+//
+// Get number of items in the collection matching the request parameters.
+//
+// Corresponds with HEAD /api/openstack-dns-zones/ (the `OpenstackDnsZonesCount` operationId).
+func (c *Client) OpenstackDnsZonesCount(ctx context.Context, params *OpenstackDnsZonesCountParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOpenstackDnsZonesCountRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// OpenstackDnsZonesDestroy Delete DNS zone
+//
+// Delete the zone and all its recordsets from Designate.
+//
+// Corresponds with DELETE /api/openstack-dns-zones/{uuid}/ (the `OpenstackDnsZonesDestroy` operationId).
+func (c *Client) OpenstackDnsZonesDestroy(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOpenstackDnsZonesDestroyRequest(c.Server, uuid)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// OpenstackDnsZonesRetrieve Get DNS zone details
+//
+// Corresponds with GET /api/openstack-dns-zones/{uuid}/ (the `OpenstackDnsZonesRetrieve` operationId).
+func (c *Client) OpenstackDnsZonesRetrieve(ctx context.Context, uuid openapi_types.UUID, params *OpenstackDnsZonesRetrieveParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOpenstackDnsZonesRetrieveRequest(c.Server, uuid, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// OpenstackDnsZonesPartialUpdateWithBody Partially update DNS zone
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PATCH /api/openstack-dns-zones/{uuid}/ (the `OpenstackDnsZonesPartialUpdate` operationId).
+func (c *Client) OpenstackDnsZonesPartialUpdateWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOpenstackDnsZonesPartialUpdateRequestWithBody(c.Server, uuid, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// OpenstackDnsZonesPartialUpdate Partially update DNS zone
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PATCH /api/openstack-dns-zones/{uuid}/ (the `OpenstackDnsZonesPartialUpdate` operationId).
+func (c *Client) OpenstackDnsZonesPartialUpdate(ctx context.Context, uuid openapi_types.UUID, body OpenstackDnsZonesPartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOpenstackDnsZonesPartialUpdateRequest(c.Server, uuid, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// OpenstackDnsZonesUpdateWithBody Update DNS zone
+//
+// Change the zone's contact email, default TTL or description.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PUT /api/openstack-dns-zones/{uuid}/ (the `OpenstackDnsZonesUpdate` operationId).
+func (c *Client) OpenstackDnsZonesUpdateWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOpenstackDnsZonesUpdateRequestWithBody(c.Server, uuid, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// OpenstackDnsZonesUpdate Update DNS zone
+//
+// Change the zone's contact email, default TTL or description.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PUT /api/openstack-dns-zones/{uuid}/ (the `OpenstackDnsZonesUpdate` operationId).
+func (c *Client) OpenstackDnsZonesUpdate(ctx context.Context, uuid openapi_types.UUID, body OpenstackDnsZonesUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOpenstackDnsZonesUpdateRequest(c.Server, uuid, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// OpenstackDnsZonesCreateRecordsetWithBody Create DNS recordset
+//
+// Create a recordset in the zone. The name may be fully qualified, relative to the zone (www), or @ for the zone itself.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/openstack-dns-zones/{uuid}/create_recordset/ (the `OpenstackDnsZonesCreateRecordset` operationId).
+func (c *Client) OpenstackDnsZonesCreateRecordsetWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOpenstackDnsZonesCreateRecordsetRequestWithBody(c.Server, uuid, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// OpenstackDnsZonesCreateRecordset Create DNS recordset
+//
+// Create a recordset in the zone. The name may be fully qualified, relative to the zone (www), or @ for the zone itself.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/openstack-dns-zones/{uuid}/create_recordset/ (the `OpenstackDnsZonesCreateRecordset` operationId).
+func (c *Client) OpenstackDnsZonesCreateRecordset(ctx context.Context, uuid openapi_types.UUID, body OpenstackDnsZonesCreateRecordsetJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOpenstackDnsZonesCreateRecordsetRequest(c.Server, uuid, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// OpenstackDnsZonesPull Synchronize resource state
+//
+// Schedule an asynchronous pull operation to synchronize resource state from the backend. Returns 202 if the pull was scheduled successfully, or 409 if the pull operation is not implemented for this resource type.
+//
+// Corresponds with POST /api/openstack-dns-zones/{uuid}/pull/ (the `OpenstackDnsZonesPull` operationId).
+func (c *Client) OpenstackDnsZonesPull(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOpenstackDnsZonesPullRequest(c.Server, uuid)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// OpenstackDnsZonesSetErredWithBody Mark resource as ERRED
+//
+// Manually transition the resource to ERRED state. This is useful for resources stuck in transitional states (CREATING, UPDATING, DELETING) that cannot be synced via pull. Staff-only operation.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/openstack-dns-zones/{uuid}/set_erred/ (the `OpenstackDnsZonesSetErred` operationId).
+func (c *Client) OpenstackDnsZonesSetErredWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOpenstackDnsZonesSetErredRequestWithBody(c.Server, uuid, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// OpenstackDnsZonesSetErred Mark resource as ERRED
+//
+// Manually transition the resource to ERRED state. This is useful for resources stuck in transitional states (CREATING, UPDATING, DELETING) that cannot be synced via pull. Staff-only operation.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/openstack-dns-zones/{uuid}/set_erred/ (the `OpenstackDnsZonesSetErred` operationId).
+func (c *Client) OpenstackDnsZonesSetErred(ctx context.Context, uuid openapi_types.UUID, body OpenstackDnsZonesSetErredJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOpenstackDnsZonesSetErredRequest(c.Server, uuid, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// OpenstackDnsZonesSetOk Mark resource as OK
+//
+// Manually transition the resource to OK state and clear error fields. Staff-only operation.
+//
+// Corresponds with POST /api/openstack-dns-zones/{uuid}/set_ok/ (the `OpenstackDnsZonesSetOk` operationId).
+func (c *Client) OpenstackDnsZonesSetOk(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOpenstackDnsZonesSetOkRequest(c.Server, uuid)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// OpenstackDnsZonesShareWithBody Share DNS zone
+//
+// Share the zone with another tenant of the same cloud. Its project may then see the zone and manage recordsets of its own in it.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/openstack-dns-zones/{uuid}/share/ (the `OpenstackDnsZonesShare` operationId).
+func (c *Client) OpenstackDnsZonesShareWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOpenstackDnsZonesShareRequestWithBody(c.Server, uuid, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// OpenstackDnsZonesShare Share DNS zone
+//
+// Share the zone with another tenant of the same cloud. Its project may then see the zone and manage recordsets of its own in it.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/openstack-dns-zones/{uuid}/share/ (the `OpenstackDnsZonesShare` operationId).
+func (c *Client) OpenstackDnsZonesShare(ctx context.Context, uuid openapi_types.UUID, body OpenstackDnsZonesShareJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOpenstackDnsZonesShareRequest(c.Server, uuid, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// OpenstackDnsZonesUnlink Unlink resource
+//
+// Delete resource from the database without scheduling operations on backend
+//
+//	and without checking current state of the resource. It is intended to be used
+//	for removing resource stuck in transitioning state.
+//
+// Corresponds with POST /api/openstack-dns-zones/{uuid}/unlink/ (the `OpenstackDnsZonesUnlink` operationId).
+func (c *Client) OpenstackDnsZonesUnlink(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOpenstackDnsZonesUnlinkRequest(c.Server, uuid)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// OpenstackDnsZonesUnshareWithBody Unshare DNS zone
+//
+// Stop sharing the zone with a project, given by one of the zone's shares. Refused with 409 while that project still has recordsets in the zone, as Designate would refuse it.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/openstack-dns-zones/{uuid}/unshare/ (the `OpenstackDnsZonesUnshare` operationId).
+func (c *Client) OpenstackDnsZonesUnshareWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOpenstackDnsZonesUnshareRequestWithBody(c.Server, uuid, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// OpenstackDnsZonesUnshare Unshare DNS zone
+//
+// Stop sharing the zone with a project, given by one of the zone's shares. Refused with 409 while that project still has recordsets in the zone, as Designate would refuse it.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/openstack-dns-zones/{uuid}/unshare/ (the `OpenstackDnsZonesUnshare` operationId).
+func (c *Client) OpenstackDnsZonesUnshare(ctx context.Context, uuid openapi_types.UUID, body OpenstackDnsZonesUnshareJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOpenstackDnsZonesUnshareRequest(c.Server, uuid, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // OpenstackExternalNetworksList List external networks
 //
 // Get a list of provider-level external networks discovered from OpenStack.
@@ -226693,6 +228685,44 @@ func (c *Client) OpenstackTenantsChangePassword(ctx context.Context, uuid openap
 	return c.Client.Do(req)
 }
 
+// OpenstackTenantsCreateDnsZoneWithBody Create DNS zone
+//
+// Create a Designate zone for the tenant.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/openstack-tenants/{uuid}/create_dns_zone/ (the `OpenstackTenantsCreateDnsZone` operationId).
+func (c *Client) OpenstackTenantsCreateDnsZoneWithBody(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOpenstackTenantsCreateDnsZoneRequestWithBody(c.Server, uuid, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// OpenstackTenantsCreateDnsZone Create DNS zone
+//
+// Create a Designate zone for the tenant.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/openstack-tenants/{uuid}/create_dns_zone/ (the `OpenstackTenantsCreateDnsZone` operationId).
+func (c *Client) OpenstackTenantsCreateDnsZone(ctx context.Context, uuid openapi_types.UUID, body OpenstackTenantsCreateDnsZoneJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOpenstackTenantsCreateDnsZoneRequest(c.Server, uuid, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // OpenstackTenantsCreateFloatingIpWithBody Create floating IP for tenant
 //
 // Takes any type of body and a specified content type.
@@ -226844,6 +228874,23 @@ func (c *Client) OpenstackTenantsCreateServerGroup(ctx context.Context, uuid ope
 // Corresponds with POST /api/openstack-tenants/{uuid}/pull/ (the `OpenstackTenantsPull` operationId).
 func (c *Client) OpenstackTenantsPull(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewOpenstackTenantsPullRequest(c.Server, uuid)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// OpenstackTenantsPullDnsZones Pull DNS zones
+//
+// Trigger job to pull the tenant's DNS zones and recordsets from Designate.
+//
+// Corresponds with POST /api/openstack-tenants/{uuid}/pull_dns_zones/ (the `OpenstackTenantsPullDnsZones` operationId).
+func (c *Client) OpenstackTenantsPullDnsZones(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOpenstackTenantsPullDnsZonesRequest(c.Server, uuid)
 	if err != nil {
 		return nil, err
 	}
@@ -422639,6 +424686,2095 @@ func NewOpenstackBackupsUnlinkRequest(server string, uuid openapi_types.UUID) (*
 	return req, nil
 }
 
+// NewOpenstackDnsRecordsetsListRequest constructs an http.Request for the OpenstackDnsRecordsetsList method
+func NewOpenstackDnsRecordsetsListRequest(server string, params *OpenstackDnsRecordsetsListParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/openstack-dns-recordsets/")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.BackendId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "backend_id", *params.BackendId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.CanManage != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "can_manage", *params.CanManage, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Customer != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "customer", *params.Customer, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.CustomerAbbreviation != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "customer_abbreviation", *params.CustomerAbbreviation, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.CustomerName != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "customer_name", *params.CustomerName, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.CustomerNativeName != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "customer_native_name", *params.CustomerNativeName, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.CustomerUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "customer_uuid", *params.CustomerUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Description != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "description", *params.Description, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ExternalIp != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "external_ip", *params.ExternalIp, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Field != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "field", *params.Field, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Name != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "name", *params.Name, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.NameExact != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "name_exact", *params.NameExact, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Page != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page", *params.Page, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PageSize != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page_size", *params.PageSize, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Project != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "project", *params.Project, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ProjectName != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "project_name", *params.ProjectName, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ProjectUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "project_uuid", *params.ProjectUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.RecordType != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "record_type", *params.RecordType, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ServiceSettingsName != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "service_settings_name", *params.ServiceSettingsName, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ServiceSettingsUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "service_settings_uuid", *params.ServiceSettingsUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.State != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "state", *params.State, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Tenant != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "tenant", *params.Tenant, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uri"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.TenantUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "tenant_uuid", *params.TenantUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Zone != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "zone", *params.Zone, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uri"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ZoneUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "zone_uuid", *params.ZoneUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewOpenstackDnsRecordsetsCountRequest constructs an http.Request for the OpenstackDnsRecordsetsCount method
+func NewOpenstackDnsRecordsetsCountRequest(server string, params *OpenstackDnsRecordsetsCountParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/openstack-dns-recordsets/")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.BackendId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "backend_id", *params.BackendId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.CanManage != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "can_manage", *params.CanManage, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Customer != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "customer", *params.Customer, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.CustomerAbbreviation != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "customer_abbreviation", *params.CustomerAbbreviation, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.CustomerName != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "customer_name", *params.CustomerName, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.CustomerNativeName != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "customer_native_name", *params.CustomerNativeName, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.CustomerUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "customer_uuid", *params.CustomerUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Description != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "description", *params.Description, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ExternalIp != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "external_ip", *params.ExternalIp, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Name != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "name", *params.Name, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.NameExact != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "name_exact", *params.NameExact, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Page != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page", *params.Page, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PageSize != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page_size", *params.PageSize, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Project != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "project", *params.Project, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ProjectName != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "project_name", *params.ProjectName, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ProjectUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "project_uuid", *params.ProjectUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.RecordType != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "record_type", *params.RecordType, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ServiceSettingsName != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "service_settings_name", *params.ServiceSettingsName, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ServiceSettingsUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "service_settings_uuid", *params.ServiceSettingsUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.State != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "state", *params.State, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Tenant != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "tenant", *params.Tenant, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uri"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.TenantUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "tenant_uuid", *params.TenantUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Zone != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "zone", *params.Zone, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uri"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ZoneUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "zone_uuid", *params.ZoneUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodHead, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewOpenstackDnsRecordsetsDestroyRequest constructs an http.Request for the OpenstackDnsRecordsetsDestroy method
+func NewOpenstackDnsRecordsetsDestroyRequest(server string, uuid openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/openstack-dns-recordsets/%s/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewOpenstackDnsRecordsetsRetrieveRequest constructs an http.Request for the OpenstackDnsRecordsetsRetrieve method
+func NewOpenstackDnsRecordsetsRetrieveRequest(server string, uuid openapi_types.UUID, params *OpenstackDnsRecordsetsRetrieveParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/openstack-dns-recordsets/%s/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Field != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "field", *params.Field, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewOpenstackDnsRecordsetsPartialUpdateRequest calls the generic OpenstackDnsRecordsetsPartialUpdate builder with application/json body
+func NewOpenstackDnsRecordsetsPartialUpdateRequest(server string, uuid openapi_types.UUID, body OpenstackDnsRecordsetsPartialUpdateJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewOpenstackDnsRecordsetsPartialUpdateRequestWithBody(server, uuid, "application/json", bodyReader)
+}
+
+// NewOpenstackDnsRecordsetsPartialUpdateRequestWithBody constructs an http.Request for the OpenstackDnsRecordsetsPartialUpdate method, with any body, and a specified content type
+func NewOpenstackDnsRecordsetsPartialUpdateRequestWithBody(server string, uuid openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/openstack-dns-recordsets/%s/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewOpenstackDnsRecordsetsUpdateRequest calls the generic OpenstackDnsRecordsetsUpdate builder with application/json body
+func NewOpenstackDnsRecordsetsUpdateRequest(server string, uuid openapi_types.UUID, body OpenstackDnsRecordsetsUpdateJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewOpenstackDnsRecordsetsUpdateRequestWithBody(server, uuid, "application/json", bodyReader)
+}
+
+// NewOpenstackDnsRecordsetsUpdateRequestWithBody constructs an http.Request for the OpenstackDnsRecordsetsUpdate method, with any body, and a specified content type
+func NewOpenstackDnsRecordsetsUpdateRequestWithBody(server string, uuid openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/openstack-dns-recordsets/%s/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewOpenstackDnsRecordsetsPullRequest constructs an http.Request for the OpenstackDnsRecordsetsPull method
+func NewOpenstackDnsRecordsetsPullRequest(server string, uuid openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/openstack-dns-recordsets/%s/pull/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewOpenstackDnsRecordsetsSetErredRequest calls the generic OpenstackDnsRecordsetsSetErred builder with application/json body
+func NewOpenstackDnsRecordsetsSetErredRequest(server string, uuid openapi_types.UUID, body OpenstackDnsRecordsetsSetErredJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewOpenstackDnsRecordsetsSetErredRequestWithBody(server, uuid, "application/json", bodyReader)
+}
+
+// NewOpenstackDnsRecordsetsSetErredRequestWithBody constructs an http.Request for the OpenstackDnsRecordsetsSetErred method, with any body, and a specified content type
+func NewOpenstackDnsRecordsetsSetErredRequestWithBody(server string, uuid openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/openstack-dns-recordsets/%s/set_erred/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewOpenstackDnsRecordsetsSetOkRequest constructs an http.Request for the OpenstackDnsRecordsetsSetOk method
+func NewOpenstackDnsRecordsetsSetOkRequest(server string, uuid openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/openstack-dns-recordsets/%s/set_ok/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewOpenstackDnsRecordsetsUnlinkRequest constructs an http.Request for the OpenstackDnsRecordsetsUnlink method
+func NewOpenstackDnsRecordsetsUnlinkRequest(server string, uuid openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/openstack-dns-recordsets/%s/unlink/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewOpenstackDnsZonesListRequest constructs an http.Request for the OpenstackDnsZonesList method
+func NewOpenstackDnsZonesListRequest(server string, params *OpenstackDnsZonesListParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/openstack-dns-zones/")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.BackendId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "backend_id", *params.BackendId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.CanManage != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "can_manage", *params.CanManage, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Customer != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "customer", *params.Customer, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.CustomerAbbreviation != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "customer_abbreviation", *params.CustomerAbbreviation, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.CustomerName != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "customer_name", *params.CustomerName, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.CustomerNativeName != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "customer_native_name", *params.CustomerNativeName, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.CustomerUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "customer_uuid", *params.CustomerUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Description != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "description", *params.Description, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ExternalIp != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "external_ip", *params.ExternalIp, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Field != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "field", *params.Field, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Name != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "name", *params.Name, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.NameExact != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "name_exact", *params.NameExact, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Page != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page", *params.Page, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PageSize != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page_size", *params.PageSize, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Project != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "project", *params.Project, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ProjectName != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "project_name", *params.ProjectName, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ProjectUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "project_uuid", *params.ProjectUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ServiceSettingsName != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "service_settings_name", *params.ServiceSettingsName, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ServiceSettingsUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "service_settings_uuid", *params.ServiceSettingsUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.State != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "state", *params.State, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Tenant != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "tenant", *params.Tenant, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uri"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.TenantUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "tenant_uuid", *params.TenantUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewOpenstackDnsZonesCountRequest constructs an http.Request for the OpenstackDnsZonesCount method
+func NewOpenstackDnsZonesCountRequest(server string, params *OpenstackDnsZonesCountParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/openstack-dns-zones/")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.BackendId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "backend_id", *params.BackendId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.CanManage != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "can_manage", *params.CanManage, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Customer != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "customer", *params.Customer, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.CustomerAbbreviation != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "customer_abbreviation", *params.CustomerAbbreviation, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.CustomerName != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "customer_name", *params.CustomerName, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.CustomerNativeName != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "customer_native_name", *params.CustomerNativeName, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.CustomerUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "customer_uuid", *params.CustomerUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Description != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "description", *params.Description, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ExternalIp != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "external_ip", *params.ExternalIp, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Name != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "name", *params.Name, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.NameExact != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "name_exact", *params.NameExact, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Page != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page", *params.Page, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PageSize != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page_size", *params.PageSize, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Project != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "project", *params.Project, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ProjectName != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "project_name", *params.ProjectName, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ProjectUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "project_uuid", *params.ProjectUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ServiceSettingsName != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "service_settings_name", *params.ServiceSettingsName, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ServiceSettingsUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "service_settings_uuid", *params.ServiceSettingsUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.State != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "state", *params.State, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Tenant != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "tenant", *params.Tenant, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uri"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.TenantUuid != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "tenant_uuid", *params.TenantUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodHead, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewOpenstackDnsZonesDestroyRequest constructs an http.Request for the OpenstackDnsZonesDestroy method
+func NewOpenstackDnsZonesDestroyRequest(server string, uuid openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/openstack-dns-zones/%s/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewOpenstackDnsZonesRetrieveRequest constructs an http.Request for the OpenstackDnsZonesRetrieve method
+func NewOpenstackDnsZonesRetrieveRequest(server string, uuid openapi_types.UUID, params *OpenstackDnsZonesRetrieveParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/openstack-dns-zones/%s/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Field != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "field", *params.Field, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewOpenstackDnsZonesPartialUpdateRequest calls the generic OpenstackDnsZonesPartialUpdate builder with application/json body
+func NewOpenstackDnsZonesPartialUpdateRequest(server string, uuid openapi_types.UUID, body OpenstackDnsZonesPartialUpdateJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewOpenstackDnsZonesPartialUpdateRequestWithBody(server, uuid, "application/json", bodyReader)
+}
+
+// NewOpenstackDnsZonesPartialUpdateRequestWithBody constructs an http.Request for the OpenstackDnsZonesPartialUpdate method, with any body, and a specified content type
+func NewOpenstackDnsZonesPartialUpdateRequestWithBody(server string, uuid openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/openstack-dns-zones/%s/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewOpenstackDnsZonesUpdateRequest calls the generic OpenstackDnsZonesUpdate builder with application/json body
+func NewOpenstackDnsZonesUpdateRequest(server string, uuid openapi_types.UUID, body OpenstackDnsZonesUpdateJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewOpenstackDnsZonesUpdateRequestWithBody(server, uuid, "application/json", bodyReader)
+}
+
+// NewOpenstackDnsZonesUpdateRequestWithBody constructs an http.Request for the OpenstackDnsZonesUpdate method, with any body, and a specified content type
+func NewOpenstackDnsZonesUpdateRequestWithBody(server string, uuid openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/openstack-dns-zones/%s/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewOpenstackDnsZonesCreateRecordsetRequest calls the generic OpenstackDnsZonesCreateRecordset builder with application/json body
+func NewOpenstackDnsZonesCreateRecordsetRequest(server string, uuid openapi_types.UUID, body OpenstackDnsZonesCreateRecordsetJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewOpenstackDnsZonesCreateRecordsetRequestWithBody(server, uuid, "application/json", bodyReader)
+}
+
+// NewOpenstackDnsZonesCreateRecordsetRequestWithBody constructs an http.Request for the OpenstackDnsZonesCreateRecordset method, with any body, and a specified content type
+func NewOpenstackDnsZonesCreateRecordsetRequestWithBody(server string, uuid openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/openstack-dns-zones/%s/create_recordset/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewOpenstackDnsZonesPullRequest constructs an http.Request for the OpenstackDnsZonesPull method
+func NewOpenstackDnsZonesPullRequest(server string, uuid openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/openstack-dns-zones/%s/pull/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewOpenstackDnsZonesSetErredRequest calls the generic OpenstackDnsZonesSetErred builder with application/json body
+func NewOpenstackDnsZonesSetErredRequest(server string, uuid openapi_types.UUID, body OpenstackDnsZonesSetErredJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewOpenstackDnsZonesSetErredRequestWithBody(server, uuid, "application/json", bodyReader)
+}
+
+// NewOpenstackDnsZonesSetErredRequestWithBody constructs an http.Request for the OpenstackDnsZonesSetErred method, with any body, and a specified content type
+func NewOpenstackDnsZonesSetErredRequestWithBody(server string, uuid openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/openstack-dns-zones/%s/set_erred/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewOpenstackDnsZonesSetOkRequest constructs an http.Request for the OpenstackDnsZonesSetOk method
+func NewOpenstackDnsZonesSetOkRequest(server string, uuid openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/openstack-dns-zones/%s/set_ok/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewOpenstackDnsZonesShareRequest calls the generic OpenstackDnsZonesShare builder with application/json body
+func NewOpenstackDnsZonesShareRequest(server string, uuid openapi_types.UUID, body OpenstackDnsZonesShareJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewOpenstackDnsZonesShareRequestWithBody(server, uuid, "application/json", bodyReader)
+}
+
+// NewOpenstackDnsZonesShareRequestWithBody constructs an http.Request for the OpenstackDnsZonesShare method, with any body, and a specified content type
+func NewOpenstackDnsZonesShareRequestWithBody(server string, uuid openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/openstack-dns-zones/%s/share/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewOpenstackDnsZonesUnlinkRequest constructs an http.Request for the OpenstackDnsZonesUnlink method
+func NewOpenstackDnsZonesUnlinkRequest(server string, uuid openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/openstack-dns-zones/%s/unlink/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewOpenstackDnsZonesUnshareRequest calls the generic OpenstackDnsZonesUnshare builder with application/json body
+func NewOpenstackDnsZonesUnshareRequest(server string, uuid openapi_types.UUID, body OpenstackDnsZonesUnshareJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewOpenstackDnsZonesUnshareRequestWithBody(server, uuid, "application/json", bodyReader)
+}
+
+// NewOpenstackDnsZonesUnshareRequestWithBody constructs an http.Request for the OpenstackDnsZonesUnshare method, with any body, and a specified content type
+func NewOpenstackDnsZonesUnshareRequestWithBody(server string, uuid openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/openstack-dns-zones/%s/unshare/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewOpenstackExternalNetworksListRequest constructs an http.Request for the OpenstackExternalNetworksList method
 func NewOpenstackExternalNetworksListRequest(server string, params *OpenstackExternalNetworksListParams) (*http.Request, error) {
 	var err error
@@ -441448,6 +445584,53 @@ func NewOpenstackTenantsChangePasswordRequestWithBody(server string, uuid openap
 	return req, nil
 }
 
+// NewOpenstackTenantsCreateDnsZoneRequest calls the generic OpenstackTenantsCreateDnsZone builder with application/json body
+func NewOpenstackTenantsCreateDnsZoneRequest(server string, uuid openapi_types.UUID, body OpenstackTenantsCreateDnsZoneJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewOpenstackTenantsCreateDnsZoneRequestWithBody(server, uuid, "application/json", bodyReader)
+}
+
+// NewOpenstackTenantsCreateDnsZoneRequestWithBody constructs an http.Request for the OpenstackTenantsCreateDnsZone method, with any body, and a specified content type
+func NewOpenstackTenantsCreateDnsZoneRequestWithBody(server string, uuid openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/openstack-tenants/%s/create_dns_zone/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewOpenstackTenantsCreateFloatingIpRequest calls the generic OpenstackTenantsCreateFloatingIp builder with application/json body
 func NewOpenstackTenantsCreateFloatingIpRequest(server string, uuid openapi_types.UUID, body OpenstackTenantsCreateFloatingIpJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
@@ -441653,6 +445836,40 @@ func NewOpenstackTenantsPullRequest(server string, uuid openapi_types.UUID) (*ht
 	}
 
 	operationPath := fmt.Sprintf("/api/openstack-tenants/%s/pull/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewOpenstackTenantsPullDnsZonesRequest constructs an http.Request for the OpenstackTenantsPullDnsZones method
+func NewOpenstackTenantsPullDnsZonesRequest(server string, uuid openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/openstack-tenants/%s/pull_dns_zones/", pathParam0)
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -550070,6 +554287,284 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /api/openstack-backups/{uuid}/unlink/ (the `OpenstackBackupsUnlink` operationId).
 	OpenstackBackupsUnlinkWithResponse(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*OpenstackBackupsUnlinkResponse, error)
 
+	// OpenstackDnsRecordsetsListWithResponse List DNS recordsets
+	//
+	// Recordsets of the Designate zones you can see, SOA and NS included.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/openstack-dns-recordsets/ (the `OpenstackDnsRecordsetsList` operationId).
+	OpenstackDnsRecordsetsListWithResponse(ctx context.Context, params *OpenstackDnsRecordsetsListParams, reqEditors ...RequestEditorFn) (*OpenstackDnsRecordsetsListResponse, error)
+
+	// OpenstackDnsRecordsetsCountWithResponse List DNS recordsets
+	//
+	// Get number of items in the collection matching the request parameters.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with HEAD /api/openstack-dns-recordsets/ (the `OpenstackDnsRecordsetsCount` operationId).
+	OpenstackDnsRecordsetsCountWithResponse(ctx context.Context, params *OpenstackDnsRecordsetsCountParams, reqEditors ...RequestEditorFn) (*OpenstackDnsRecordsetsCountResponse, error)
+
+	// OpenstackDnsRecordsetsDestroyWithResponse Delete DNS recordset
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /api/openstack-dns-recordsets/{uuid}/ (the `OpenstackDnsRecordsetsDestroy` operationId).
+	OpenstackDnsRecordsetsDestroyWithResponse(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*OpenstackDnsRecordsetsDestroyResponse, error)
+
+	// OpenstackDnsRecordsetsRetrieveWithResponse Get DNS recordset details
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/openstack-dns-recordsets/{uuid}/ (the `OpenstackDnsRecordsetsRetrieve` operationId).
+	OpenstackDnsRecordsetsRetrieveWithResponse(ctx context.Context, uuid openapi_types.UUID, params *OpenstackDnsRecordsetsRetrieveParams, reqEditors ...RequestEditorFn) (*OpenstackDnsRecordsetsRetrieveResponse, error)
+
+	// OpenstackDnsRecordsetsPartialUpdateWithBodyWithResponse Partially update DNS recordset
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /api/openstack-dns-recordsets/{uuid}/ (the `OpenstackDnsRecordsetsPartialUpdate` operationId).
+	OpenstackDnsRecordsetsPartialUpdateWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*OpenstackDnsRecordsetsPartialUpdateResponse, error)
+
+	// OpenstackDnsRecordsetsPartialUpdateWithResponse Partially update DNS recordset
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /api/openstack-dns-recordsets/{uuid}/ (the `OpenstackDnsRecordsetsPartialUpdate` operationId).
+	OpenstackDnsRecordsetsPartialUpdateWithResponse(ctx context.Context, uuid openapi_types.UUID, body OpenstackDnsRecordsetsPartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*OpenstackDnsRecordsetsPartialUpdateResponse, error)
+
+	// OpenstackDnsRecordsetsUpdateWithBodyWithResponse Update DNS recordset
+	//
+	// Replace the records, TTL or description. Name and type are fixed.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /api/openstack-dns-recordsets/{uuid}/ (the `OpenstackDnsRecordsetsUpdate` operationId).
+	OpenstackDnsRecordsetsUpdateWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*OpenstackDnsRecordsetsUpdateResponse, error)
+
+	// OpenstackDnsRecordsetsUpdateWithResponse Update DNS recordset
+	//
+	// Replace the records, TTL or description. Name and type are fixed.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /api/openstack-dns-recordsets/{uuid}/ (the `OpenstackDnsRecordsetsUpdate` operationId).
+	OpenstackDnsRecordsetsUpdateWithResponse(ctx context.Context, uuid openapi_types.UUID, body OpenstackDnsRecordsetsUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*OpenstackDnsRecordsetsUpdateResponse, error)
+
+	// OpenstackDnsRecordsetsPullWithResponse Synchronize resource state
+	//
+	// Schedule an asynchronous pull operation to synchronize resource state from the backend. Returns 202 if the pull was scheduled successfully, or 409 if the pull operation is not implemented for this resource type.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/openstack-dns-recordsets/{uuid}/pull/ (the `OpenstackDnsRecordsetsPull` operationId).
+	OpenstackDnsRecordsetsPullWithResponse(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*OpenstackDnsRecordsetsPullResponse, error)
+
+	// OpenstackDnsRecordsetsSetErredWithBodyWithResponse Mark resource as ERRED
+	//
+	// Manually transition the resource to ERRED state. This is useful for resources stuck in transitional states (CREATING, UPDATING, DELETING) that cannot be synced via pull. Staff-only operation.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/openstack-dns-recordsets/{uuid}/set_erred/ (the `OpenstackDnsRecordsetsSetErred` operationId).
+	OpenstackDnsRecordsetsSetErredWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*OpenstackDnsRecordsetsSetErredResponse, error)
+
+	// OpenstackDnsRecordsetsSetErredWithResponse Mark resource as ERRED
+	//
+	// Manually transition the resource to ERRED state. This is useful for resources stuck in transitional states (CREATING, UPDATING, DELETING) that cannot be synced via pull. Staff-only operation.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/openstack-dns-recordsets/{uuid}/set_erred/ (the `OpenstackDnsRecordsetsSetErred` operationId).
+	OpenstackDnsRecordsetsSetErredWithResponse(ctx context.Context, uuid openapi_types.UUID, body OpenstackDnsRecordsetsSetErredJSONRequestBody, reqEditors ...RequestEditorFn) (*OpenstackDnsRecordsetsSetErredResponse, error)
+
+	// OpenstackDnsRecordsetsSetOkWithResponse Mark resource as OK
+	//
+	// Manually transition the resource to OK state and clear error fields. Staff-only operation.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/openstack-dns-recordsets/{uuid}/set_ok/ (the `OpenstackDnsRecordsetsSetOk` operationId).
+	OpenstackDnsRecordsetsSetOkWithResponse(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*OpenstackDnsRecordsetsSetOkResponse, error)
+
+	// OpenstackDnsRecordsetsUnlinkWithResponse Unlink resource
+	//
+	// Delete resource from the database without scheduling operations on backend
+	//         and without checking current state of the resource. It is intended to be used
+	//         for removing resource stuck in transitioning state.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/openstack-dns-recordsets/{uuid}/unlink/ (the `OpenstackDnsRecordsetsUnlink` operationId).
+	OpenstackDnsRecordsetsUnlinkWithResponse(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*OpenstackDnsRecordsetsUnlinkResponse, error)
+
+	// OpenstackDnsZonesListWithResponse List DNS zones
+	//
+	// Designate zones of the OpenStack tenants you can see.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/openstack-dns-zones/ (the `OpenstackDnsZonesList` operationId).
+	OpenstackDnsZonesListWithResponse(ctx context.Context, params *OpenstackDnsZonesListParams, reqEditors ...RequestEditorFn) (*OpenstackDnsZonesListResponse, error)
+
+	// OpenstackDnsZonesCountWithResponse List DNS zones
+	//
+	// Get number of items in the collection matching the request parameters.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with HEAD /api/openstack-dns-zones/ (the `OpenstackDnsZonesCount` operationId).
+	OpenstackDnsZonesCountWithResponse(ctx context.Context, params *OpenstackDnsZonesCountParams, reqEditors ...RequestEditorFn) (*OpenstackDnsZonesCountResponse, error)
+
+	// OpenstackDnsZonesDestroyWithResponse Delete DNS zone
+	//
+	// Delete the zone and all its recordsets from Designate.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /api/openstack-dns-zones/{uuid}/ (the `OpenstackDnsZonesDestroy` operationId).
+	OpenstackDnsZonesDestroyWithResponse(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*OpenstackDnsZonesDestroyResponse, error)
+
+	// OpenstackDnsZonesRetrieveWithResponse Get DNS zone details
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/openstack-dns-zones/{uuid}/ (the `OpenstackDnsZonesRetrieve` operationId).
+	OpenstackDnsZonesRetrieveWithResponse(ctx context.Context, uuid openapi_types.UUID, params *OpenstackDnsZonesRetrieveParams, reqEditors ...RequestEditorFn) (*OpenstackDnsZonesRetrieveResponse, error)
+
+	// OpenstackDnsZonesPartialUpdateWithBodyWithResponse Partially update DNS zone
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /api/openstack-dns-zones/{uuid}/ (the `OpenstackDnsZonesPartialUpdate` operationId).
+	OpenstackDnsZonesPartialUpdateWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*OpenstackDnsZonesPartialUpdateResponse, error)
+
+	// OpenstackDnsZonesPartialUpdateWithResponse Partially update DNS zone
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /api/openstack-dns-zones/{uuid}/ (the `OpenstackDnsZonesPartialUpdate` operationId).
+	OpenstackDnsZonesPartialUpdateWithResponse(ctx context.Context, uuid openapi_types.UUID, body OpenstackDnsZonesPartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*OpenstackDnsZonesPartialUpdateResponse, error)
+
+	// OpenstackDnsZonesUpdateWithBodyWithResponse Update DNS zone
+	//
+	// Change the zone's contact email, default TTL or description.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /api/openstack-dns-zones/{uuid}/ (the `OpenstackDnsZonesUpdate` operationId).
+	OpenstackDnsZonesUpdateWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*OpenstackDnsZonesUpdateResponse, error)
+
+	// OpenstackDnsZonesUpdateWithResponse Update DNS zone
+	//
+	// Change the zone's contact email, default TTL or description.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /api/openstack-dns-zones/{uuid}/ (the `OpenstackDnsZonesUpdate` operationId).
+	OpenstackDnsZonesUpdateWithResponse(ctx context.Context, uuid openapi_types.UUID, body OpenstackDnsZonesUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*OpenstackDnsZonesUpdateResponse, error)
+
+	// OpenstackDnsZonesCreateRecordsetWithBodyWithResponse Create DNS recordset
+	//
+	// Create a recordset in the zone. The name may be fully qualified, relative to the zone (www), or @ for the zone itself.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/openstack-dns-zones/{uuid}/create_recordset/ (the `OpenstackDnsZonesCreateRecordset` operationId).
+	OpenstackDnsZonesCreateRecordsetWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*OpenstackDnsZonesCreateRecordsetResponse, error)
+
+	// OpenstackDnsZonesCreateRecordsetWithResponse Create DNS recordset
+	//
+	// Create a recordset in the zone. The name may be fully qualified, relative to the zone (www), or @ for the zone itself.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/openstack-dns-zones/{uuid}/create_recordset/ (the `OpenstackDnsZonesCreateRecordset` operationId).
+	OpenstackDnsZonesCreateRecordsetWithResponse(ctx context.Context, uuid openapi_types.UUID, body OpenstackDnsZonesCreateRecordsetJSONRequestBody, reqEditors ...RequestEditorFn) (*OpenstackDnsZonesCreateRecordsetResponse, error)
+
+	// OpenstackDnsZonesPullWithResponse Synchronize resource state
+	//
+	// Schedule an asynchronous pull operation to synchronize resource state from the backend. Returns 202 if the pull was scheduled successfully, or 409 if the pull operation is not implemented for this resource type.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/openstack-dns-zones/{uuid}/pull/ (the `OpenstackDnsZonesPull` operationId).
+	OpenstackDnsZonesPullWithResponse(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*OpenstackDnsZonesPullResponse, error)
+
+	// OpenstackDnsZonesSetErredWithBodyWithResponse Mark resource as ERRED
+	//
+	// Manually transition the resource to ERRED state. This is useful for resources stuck in transitional states (CREATING, UPDATING, DELETING) that cannot be synced via pull. Staff-only operation.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/openstack-dns-zones/{uuid}/set_erred/ (the `OpenstackDnsZonesSetErred` operationId).
+	OpenstackDnsZonesSetErredWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*OpenstackDnsZonesSetErredResponse, error)
+
+	// OpenstackDnsZonesSetErredWithResponse Mark resource as ERRED
+	//
+	// Manually transition the resource to ERRED state. This is useful for resources stuck in transitional states (CREATING, UPDATING, DELETING) that cannot be synced via pull. Staff-only operation.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/openstack-dns-zones/{uuid}/set_erred/ (the `OpenstackDnsZonesSetErred` operationId).
+	OpenstackDnsZonesSetErredWithResponse(ctx context.Context, uuid openapi_types.UUID, body OpenstackDnsZonesSetErredJSONRequestBody, reqEditors ...RequestEditorFn) (*OpenstackDnsZonesSetErredResponse, error)
+
+	// OpenstackDnsZonesSetOkWithResponse Mark resource as OK
+	//
+	// Manually transition the resource to OK state and clear error fields. Staff-only operation.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/openstack-dns-zones/{uuid}/set_ok/ (the `OpenstackDnsZonesSetOk` operationId).
+	OpenstackDnsZonesSetOkWithResponse(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*OpenstackDnsZonesSetOkResponse, error)
+
+	// OpenstackDnsZonesShareWithBodyWithResponse Share DNS zone
+	//
+	// Share the zone with another tenant of the same cloud. Its project may then see the zone and manage recordsets of its own in it.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/openstack-dns-zones/{uuid}/share/ (the `OpenstackDnsZonesShare` operationId).
+	OpenstackDnsZonesShareWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*OpenstackDnsZonesShareResponse, error)
+
+	// OpenstackDnsZonesShareWithResponse Share DNS zone
+	//
+	// Share the zone with another tenant of the same cloud. Its project may then see the zone and manage recordsets of its own in it.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/openstack-dns-zones/{uuid}/share/ (the `OpenstackDnsZonesShare` operationId).
+	OpenstackDnsZonesShareWithResponse(ctx context.Context, uuid openapi_types.UUID, body OpenstackDnsZonesShareJSONRequestBody, reqEditors ...RequestEditorFn) (*OpenstackDnsZonesShareResponse, error)
+
+	// OpenstackDnsZonesUnlinkWithResponse Unlink resource
+	//
+	// Delete resource from the database without scheduling operations on backend
+	//         and without checking current state of the resource. It is intended to be used
+	//         for removing resource stuck in transitioning state.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/openstack-dns-zones/{uuid}/unlink/ (the `OpenstackDnsZonesUnlink` operationId).
+	OpenstackDnsZonesUnlinkWithResponse(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*OpenstackDnsZonesUnlinkResponse, error)
+
+	// OpenstackDnsZonesUnshareWithBodyWithResponse Unshare DNS zone
+	//
+	// Stop sharing the zone with a project, given by one of the zone's shares. Refused with 409 while that project still has recordsets in the zone, as Designate would refuse it.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/openstack-dns-zones/{uuid}/unshare/ (the `OpenstackDnsZonesUnshare` operationId).
+	OpenstackDnsZonesUnshareWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*OpenstackDnsZonesUnshareResponse, error)
+
+	// OpenstackDnsZonesUnshareWithResponse Unshare DNS zone
+	//
+	// Stop sharing the zone with a project, given by one of the zone's shares. Refused with 409 while that project still has recordsets in the zone, as Designate would refuse it.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/openstack-dns-zones/{uuid}/unshare/ (the `OpenstackDnsZonesUnshare` operationId).
+	OpenstackDnsZonesUnshareWithResponse(ctx context.Context, uuid openapi_types.UUID, body OpenstackDnsZonesUnshareJSONRequestBody, reqEditors ...RequestEditorFn) (*OpenstackDnsZonesUnshareResponse, error)
+
 	// OpenstackExternalNetworksListWithResponse List external networks
 	//
 	// Get a list of provider-level external networks discovered from OpenStack.
@@ -552647,6 +557142,24 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /api/openstack-tenants/{uuid}/change_password/ (the `OpenstackTenantsChangePassword` operationId).
 	OpenstackTenantsChangePasswordWithResponse(ctx context.Context, uuid openapi_types.UUID, body OpenstackTenantsChangePasswordJSONRequestBody, reqEditors ...RequestEditorFn) (*OpenstackTenantsChangePasswordResponse, error)
 
+	// OpenstackTenantsCreateDnsZoneWithBodyWithResponse Create DNS zone
+	//
+	// Create a Designate zone for the tenant.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/openstack-tenants/{uuid}/create_dns_zone/ (the `OpenstackTenantsCreateDnsZone` operationId).
+	OpenstackTenantsCreateDnsZoneWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*OpenstackTenantsCreateDnsZoneResponse, error)
+
+	// OpenstackTenantsCreateDnsZoneWithResponse Create DNS zone
+	//
+	// Create a Designate zone for the tenant.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/openstack-tenants/{uuid}/create_dns_zone/ (the `OpenstackTenantsCreateDnsZone` operationId).
+	OpenstackTenantsCreateDnsZoneWithResponse(ctx context.Context, uuid openapi_types.UUID, body OpenstackTenantsCreateDnsZoneJSONRequestBody, reqEditors ...RequestEditorFn) (*OpenstackTenantsCreateDnsZoneResponse, error)
+
 	// OpenstackTenantsCreateFloatingIpWithBodyWithResponse Create floating IP for tenant
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
@@ -552719,6 +557232,15 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with POST /api/openstack-tenants/{uuid}/pull/ (the `OpenstackTenantsPull` operationId).
 	OpenstackTenantsPullWithResponse(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*OpenstackTenantsPullResponse, error)
+
+	// OpenstackTenantsPullDnsZonesWithResponse Pull DNS zones
+	//
+	// Trigger job to pull the tenant's DNS zones and recordsets from Designate.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/openstack-tenants/{uuid}/pull_dns_zones/ (the `OpenstackTenantsPullDnsZones` operationId).
+	OpenstackTenantsPullDnsZonesWithResponse(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*OpenstackTenantsPullDnsZonesResponse, error)
 
 	// OpenstackTenantsPullFloatingIpsWithResponse Pull floating IPs
 	//
@@ -649580,6 +654102,935 @@ func (r OpenstackBackupsUnlinkResponse) ContentType() string {
 	return ""
 }
 
+// OpenstackDnsRecordsetsListResponse200Headers the declared response headers of an HTTP 200 response for OpenstackDnsRecordsetsList
+type OpenstackDnsRecordsetsListResponse200Headers struct {
+	XResultCount *int
+}
+
+type OpenstackDnsRecordsetsListResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *[]OpenStackDnsRecordSet
+	// Headers200 the parsed response headers for an HTTP 200 response
+	Headers200 *OpenstackDnsRecordsetsListResponse200Headers
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r OpenstackDnsRecordsetsListResponse) GetJSON200() *[]OpenStackDnsRecordSet {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r OpenstackDnsRecordsetsListResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r OpenstackDnsRecordsetsListResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r OpenstackDnsRecordsetsListResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r OpenstackDnsRecordsetsListResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type OpenstackDnsRecordsetsCountResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// GetBody returns the raw response body bytes
+func (r OpenstackDnsRecordsetsCountResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r OpenstackDnsRecordsetsCountResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r OpenstackDnsRecordsetsCountResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r OpenstackDnsRecordsetsCountResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type OpenstackDnsRecordsetsDestroyResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// GetBody returns the raw response body bytes
+func (r OpenstackDnsRecordsetsDestroyResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r OpenstackDnsRecordsetsDestroyResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r OpenstackDnsRecordsetsDestroyResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r OpenstackDnsRecordsetsDestroyResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type OpenstackDnsRecordsetsRetrieveResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *OpenStackDnsRecordSet
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r OpenstackDnsRecordsetsRetrieveResponse) GetJSON200() *OpenStackDnsRecordSet {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r OpenstackDnsRecordsetsRetrieveResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r OpenstackDnsRecordsetsRetrieveResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r OpenstackDnsRecordsetsRetrieveResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r OpenstackDnsRecordsetsRetrieveResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type OpenstackDnsRecordsetsPartialUpdateResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *OpenStackDnsRecordSet
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r OpenstackDnsRecordsetsPartialUpdateResponse) GetJSON200() *OpenStackDnsRecordSet {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r OpenstackDnsRecordsetsPartialUpdateResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r OpenstackDnsRecordsetsPartialUpdateResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r OpenstackDnsRecordsetsPartialUpdateResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r OpenstackDnsRecordsetsPartialUpdateResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type OpenstackDnsRecordsetsUpdateResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *OpenStackDnsRecordSet
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r OpenstackDnsRecordsetsUpdateResponse) GetJSON200() *OpenStackDnsRecordSet {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r OpenstackDnsRecordsetsUpdateResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r OpenstackDnsRecordsetsUpdateResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r OpenstackDnsRecordsetsUpdateResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r OpenstackDnsRecordsetsUpdateResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type OpenstackDnsRecordsetsPullResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON202 the response for an HTTP 202 `application/json` response
+	JSON202 *Detail
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *Detail
+}
+
+// GetJSON202 returns the response for an HTTP 202 `application/json` response
+func (r OpenstackDnsRecordsetsPullResponse) GetJSON202() *Detail {
+	return r.JSON202
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r OpenstackDnsRecordsetsPullResponse) GetJSON409() *Detail {
+	return r.JSON409
+}
+
+// GetBody returns the raw response body bytes
+func (r OpenstackDnsRecordsetsPullResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r OpenstackDnsRecordsetsPullResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r OpenstackDnsRecordsetsPullResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r OpenstackDnsRecordsetsPullResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type OpenstackDnsRecordsetsSetErredResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *Detail
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r OpenstackDnsRecordsetsSetErredResponse) GetJSON200() *Detail {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r OpenstackDnsRecordsetsSetErredResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r OpenstackDnsRecordsetsSetErredResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r OpenstackDnsRecordsetsSetErredResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r OpenstackDnsRecordsetsSetErredResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type OpenstackDnsRecordsetsSetOkResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *Detail
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r OpenstackDnsRecordsetsSetOkResponse) GetJSON200() *Detail {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r OpenstackDnsRecordsetsSetOkResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r OpenstackDnsRecordsetsSetOkResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r OpenstackDnsRecordsetsSetOkResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r OpenstackDnsRecordsetsSetOkResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type OpenstackDnsRecordsetsUnlinkResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// GetBody returns the raw response body bytes
+func (r OpenstackDnsRecordsetsUnlinkResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r OpenstackDnsRecordsetsUnlinkResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r OpenstackDnsRecordsetsUnlinkResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r OpenstackDnsRecordsetsUnlinkResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+// OpenstackDnsZonesListResponse200Headers the declared response headers of an HTTP 200 response for OpenstackDnsZonesList
+type OpenstackDnsZonesListResponse200Headers struct {
+	XResultCount *int
+}
+
+type OpenstackDnsZonesListResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *[]OpenStackDnsZone
+	// Headers200 the parsed response headers for an HTTP 200 response
+	Headers200 *OpenstackDnsZonesListResponse200Headers
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r OpenstackDnsZonesListResponse) GetJSON200() *[]OpenStackDnsZone {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r OpenstackDnsZonesListResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r OpenstackDnsZonesListResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r OpenstackDnsZonesListResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r OpenstackDnsZonesListResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type OpenstackDnsZonesCountResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// GetBody returns the raw response body bytes
+func (r OpenstackDnsZonesCountResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r OpenstackDnsZonesCountResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r OpenstackDnsZonesCountResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r OpenstackDnsZonesCountResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type OpenstackDnsZonesDestroyResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// GetBody returns the raw response body bytes
+func (r OpenstackDnsZonesDestroyResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r OpenstackDnsZonesDestroyResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r OpenstackDnsZonesDestroyResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r OpenstackDnsZonesDestroyResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type OpenstackDnsZonesRetrieveResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *OpenStackDnsZone
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r OpenstackDnsZonesRetrieveResponse) GetJSON200() *OpenStackDnsZone {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r OpenstackDnsZonesRetrieveResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r OpenstackDnsZonesRetrieveResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r OpenstackDnsZonesRetrieveResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r OpenstackDnsZonesRetrieveResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type OpenstackDnsZonesPartialUpdateResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *OpenStackDnsZone
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r OpenstackDnsZonesPartialUpdateResponse) GetJSON200() *OpenStackDnsZone {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r OpenstackDnsZonesPartialUpdateResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r OpenstackDnsZonesPartialUpdateResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r OpenstackDnsZonesPartialUpdateResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r OpenstackDnsZonesPartialUpdateResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type OpenstackDnsZonesUpdateResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *OpenStackDnsZone
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r OpenstackDnsZonesUpdateResponse) GetJSON200() *OpenStackDnsZone {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r OpenstackDnsZonesUpdateResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r OpenstackDnsZonesUpdateResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r OpenstackDnsZonesUpdateResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r OpenstackDnsZonesUpdateResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type OpenstackDnsZonesCreateRecordsetResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *OpenStackDnsRecordSet
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r OpenstackDnsZonesCreateRecordsetResponse) GetJSON201() *OpenStackDnsRecordSet {
+	return r.JSON201
+}
+
+// GetBody returns the raw response body bytes
+func (r OpenstackDnsZonesCreateRecordsetResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r OpenstackDnsZonesCreateRecordsetResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r OpenstackDnsZonesCreateRecordsetResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r OpenstackDnsZonesCreateRecordsetResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type OpenstackDnsZonesPullResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON202 the response for an HTTP 202 `application/json` response
+	JSON202 *Detail
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *Detail
+}
+
+// GetJSON202 returns the response for an HTTP 202 `application/json` response
+func (r OpenstackDnsZonesPullResponse) GetJSON202() *Detail {
+	return r.JSON202
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r OpenstackDnsZonesPullResponse) GetJSON409() *Detail {
+	return r.JSON409
+}
+
+// GetBody returns the raw response body bytes
+func (r OpenstackDnsZonesPullResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r OpenstackDnsZonesPullResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r OpenstackDnsZonesPullResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r OpenstackDnsZonesPullResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type OpenstackDnsZonesSetErredResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *Detail
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r OpenstackDnsZonesSetErredResponse) GetJSON200() *Detail {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r OpenstackDnsZonesSetErredResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r OpenstackDnsZonesSetErredResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r OpenstackDnsZonesSetErredResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r OpenstackDnsZonesSetErredResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type OpenstackDnsZonesSetOkResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *Detail
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r OpenstackDnsZonesSetOkResponse) GetJSON200() *Detail {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r OpenstackDnsZonesSetOkResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r OpenstackDnsZonesSetOkResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r OpenstackDnsZonesSetOkResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r OpenstackDnsZonesSetOkResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type OpenstackDnsZonesShareResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON202 the response for an HTTP 202 `application/json` response
+	JSON202 *Status
+}
+
+// GetJSON202 returns the response for an HTTP 202 `application/json` response
+func (r OpenstackDnsZonesShareResponse) GetJSON202() *Status {
+	return r.JSON202
+}
+
+// GetBody returns the raw response body bytes
+func (r OpenstackDnsZonesShareResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r OpenstackDnsZonesShareResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r OpenstackDnsZonesShareResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r OpenstackDnsZonesShareResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type OpenstackDnsZonesUnlinkResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// GetBody returns the raw response body bytes
+func (r OpenstackDnsZonesUnlinkResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r OpenstackDnsZonesUnlinkResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r OpenstackDnsZonesUnlinkResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r OpenstackDnsZonesUnlinkResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type OpenstackDnsZonesUnshareResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON202 the response for an HTTP 202 `application/json` response
+	JSON202 *Status
+}
+
+// GetJSON202 returns the response for an HTTP 202 `application/json` response
+func (r OpenstackDnsZonesUnshareResponse) GetJSON202() *Status {
+	return r.JSON202
+}
+
+// GetBody returns the raw response body bytes
+func (r OpenstackDnsZonesUnshareResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r OpenstackDnsZonesUnshareResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r OpenstackDnsZonesUnshareResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r OpenstackDnsZonesUnshareResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 // OpenstackExternalNetworksListResponse200Headers the declared response headers of an HTTP 200 response for OpenstackExternalNetworksList
 type OpenstackExternalNetworksListResponse200Headers struct {
 	XResultCount *int
@@ -658514,6 +663965,47 @@ func (r OpenstackTenantsChangePasswordResponse) ContentType() string {
 	return ""
 }
 
+type OpenstackTenantsCreateDnsZoneResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *OpenStackDnsZone
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r OpenstackTenantsCreateDnsZoneResponse) GetJSON201() *OpenStackDnsZone {
+	return r.JSON201
+}
+
+// GetBody returns the raw response body bytes
+func (r OpenstackTenantsCreateDnsZoneResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r OpenstackTenantsCreateDnsZoneResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r OpenstackTenantsCreateDnsZoneResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r OpenstackTenantsCreateDnsZoneResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type OpenstackTenantsCreateFloatingIpResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -658720,6 +664212,47 @@ func (r OpenstackTenantsPullResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r OpenstackTenantsPullResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type OpenstackTenantsPullDnsZonesResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON202 the response for an HTTP 202 `application/json` response
+	JSON202 *Status
+}
+
+// GetJSON202 returns the response for an HTTP 202 `application/json` response
+func (r OpenstackTenantsPullDnsZonesResponse) GetJSON202() *Status {
+	return r.JSON202
+}
+
+// GetBody returns the raw response body bytes
+func (r OpenstackTenantsPullDnsZonesResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r OpenstackTenantsPullDnsZonesResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r OpenstackTenantsPullDnsZonesResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r OpenstackTenantsPullDnsZonesResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -743501,6 +749034,478 @@ func (c *ClientWithResponses) OpenstackBackupsUnlinkWithResponse(ctx context.Con
 	return ParseOpenstackBackupsUnlinkResponse(rsp)
 }
 
+// OpenstackDnsRecordsetsListWithResponse List DNS recordsets
+//
+// Recordsets of the Designate zones you can see, SOA and NS included.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/openstack-dns-recordsets/ (the `OpenstackDnsRecordsetsList` operationId).
+func (c *ClientWithResponses) OpenstackDnsRecordsetsListWithResponse(ctx context.Context, params *OpenstackDnsRecordsetsListParams, reqEditors ...RequestEditorFn) (*OpenstackDnsRecordsetsListResponse, error) {
+	rsp, err := c.OpenstackDnsRecordsetsList(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseOpenstackDnsRecordsetsListResponse(rsp)
+}
+
+// OpenstackDnsRecordsetsCountWithResponse List DNS recordsets
+//
+// Get number of items in the collection matching the request parameters.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with HEAD /api/openstack-dns-recordsets/ (the `OpenstackDnsRecordsetsCount` operationId).
+func (c *ClientWithResponses) OpenstackDnsRecordsetsCountWithResponse(ctx context.Context, params *OpenstackDnsRecordsetsCountParams, reqEditors ...RequestEditorFn) (*OpenstackDnsRecordsetsCountResponse, error) {
+	rsp, err := c.OpenstackDnsRecordsetsCount(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseOpenstackDnsRecordsetsCountResponse(rsp)
+}
+
+// OpenstackDnsRecordsetsDestroyWithResponse Delete DNS recordset
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /api/openstack-dns-recordsets/{uuid}/ (the `OpenstackDnsRecordsetsDestroy` operationId).
+func (c *ClientWithResponses) OpenstackDnsRecordsetsDestroyWithResponse(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*OpenstackDnsRecordsetsDestroyResponse, error) {
+	rsp, err := c.OpenstackDnsRecordsetsDestroy(ctx, uuid, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseOpenstackDnsRecordsetsDestroyResponse(rsp)
+}
+
+// OpenstackDnsRecordsetsRetrieveWithResponse Get DNS recordset details
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/openstack-dns-recordsets/{uuid}/ (the `OpenstackDnsRecordsetsRetrieve` operationId).
+func (c *ClientWithResponses) OpenstackDnsRecordsetsRetrieveWithResponse(ctx context.Context, uuid openapi_types.UUID, params *OpenstackDnsRecordsetsRetrieveParams, reqEditors ...RequestEditorFn) (*OpenstackDnsRecordsetsRetrieveResponse, error) {
+	rsp, err := c.OpenstackDnsRecordsetsRetrieve(ctx, uuid, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseOpenstackDnsRecordsetsRetrieveResponse(rsp)
+}
+
+// OpenstackDnsRecordsetsPartialUpdateWithBodyWithResponse Partially update DNS recordset
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /api/openstack-dns-recordsets/{uuid}/ (the `OpenstackDnsRecordsetsPartialUpdate` operationId).
+func (c *ClientWithResponses) OpenstackDnsRecordsetsPartialUpdateWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*OpenstackDnsRecordsetsPartialUpdateResponse, error) {
+	rsp, err := c.OpenstackDnsRecordsetsPartialUpdateWithBody(ctx, uuid, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseOpenstackDnsRecordsetsPartialUpdateResponse(rsp)
+}
+
+// OpenstackDnsRecordsetsPartialUpdateWithResponse Partially update DNS recordset
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /api/openstack-dns-recordsets/{uuid}/ (the `OpenstackDnsRecordsetsPartialUpdate` operationId).
+func (c *ClientWithResponses) OpenstackDnsRecordsetsPartialUpdateWithResponse(ctx context.Context, uuid openapi_types.UUID, body OpenstackDnsRecordsetsPartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*OpenstackDnsRecordsetsPartialUpdateResponse, error) {
+	rsp, err := c.OpenstackDnsRecordsetsPartialUpdate(ctx, uuid, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseOpenstackDnsRecordsetsPartialUpdateResponse(rsp)
+}
+
+// OpenstackDnsRecordsetsUpdateWithBodyWithResponse Update DNS recordset
+//
+// Replace the records, TTL or description. Name and type are fixed.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /api/openstack-dns-recordsets/{uuid}/ (the `OpenstackDnsRecordsetsUpdate` operationId).
+func (c *ClientWithResponses) OpenstackDnsRecordsetsUpdateWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*OpenstackDnsRecordsetsUpdateResponse, error) {
+	rsp, err := c.OpenstackDnsRecordsetsUpdateWithBody(ctx, uuid, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseOpenstackDnsRecordsetsUpdateResponse(rsp)
+}
+
+// OpenstackDnsRecordsetsUpdateWithResponse Update DNS recordset
+//
+// Replace the records, TTL or description. Name and type are fixed.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /api/openstack-dns-recordsets/{uuid}/ (the `OpenstackDnsRecordsetsUpdate` operationId).
+func (c *ClientWithResponses) OpenstackDnsRecordsetsUpdateWithResponse(ctx context.Context, uuid openapi_types.UUID, body OpenstackDnsRecordsetsUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*OpenstackDnsRecordsetsUpdateResponse, error) {
+	rsp, err := c.OpenstackDnsRecordsetsUpdate(ctx, uuid, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseOpenstackDnsRecordsetsUpdateResponse(rsp)
+}
+
+// OpenstackDnsRecordsetsPullWithResponse Synchronize resource state
+//
+// Schedule an asynchronous pull operation to synchronize resource state from the backend. Returns 202 if the pull was scheduled successfully, or 409 if the pull operation is not implemented for this resource type.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/openstack-dns-recordsets/{uuid}/pull/ (the `OpenstackDnsRecordsetsPull` operationId).
+func (c *ClientWithResponses) OpenstackDnsRecordsetsPullWithResponse(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*OpenstackDnsRecordsetsPullResponse, error) {
+	rsp, err := c.OpenstackDnsRecordsetsPull(ctx, uuid, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseOpenstackDnsRecordsetsPullResponse(rsp)
+}
+
+// OpenstackDnsRecordsetsSetErredWithBodyWithResponse Mark resource as ERRED
+//
+// Manually transition the resource to ERRED state. This is useful for resources stuck in transitional states (CREATING, UPDATING, DELETING) that cannot be synced via pull. Staff-only operation.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/openstack-dns-recordsets/{uuid}/set_erred/ (the `OpenstackDnsRecordsetsSetErred` operationId).
+func (c *ClientWithResponses) OpenstackDnsRecordsetsSetErredWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*OpenstackDnsRecordsetsSetErredResponse, error) {
+	rsp, err := c.OpenstackDnsRecordsetsSetErredWithBody(ctx, uuid, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseOpenstackDnsRecordsetsSetErredResponse(rsp)
+}
+
+// OpenstackDnsRecordsetsSetErredWithResponse Mark resource as ERRED
+//
+// Manually transition the resource to ERRED state. This is useful for resources stuck in transitional states (CREATING, UPDATING, DELETING) that cannot be synced via pull. Staff-only operation.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/openstack-dns-recordsets/{uuid}/set_erred/ (the `OpenstackDnsRecordsetsSetErred` operationId).
+func (c *ClientWithResponses) OpenstackDnsRecordsetsSetErredWithResponse(ctx context.Context, uuid openapi_types.UUID, body OpenstackDnsRecordsetsSetErredJSONRequestBody, reqEditors ...RequestEditorFn) (*OpenstackDnsRecordsetsSetErredResponse, error) {
+	rsp, err := c.OpenstackDnsRecordsetsSetErred(ctx, uuid, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseOpenstackDnsRecordsetsSetErredResponse(rsp)
+}
+
+// OpenstackDnsRecordsetsSetOkWithResponse Mark resource as OK
+//
+// Manually transition the resource to OK state and clear error fields. Staff-only operation.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/openstack-dns-recordsets/{uuid}/set_ok/ (the `OpenstackDnsRecordsetsSetOk` operationId).
+func (c *ClientWithResponses) OpenstackDnsRecordsetsSetOkWithResponse(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*OpenstackDnsRecordsetsSetOkResponse, error) {
+	rsp, err := c.OpenstackDnsRecordsetsSetOk(ctx, uuid, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseOpenstackDnsRecordsetsSetOkResponse(rsp)
+}
+
+// OpenstackDnsRecordsetsUnlinkWithResponse Unlink resource
+//
+// Delete resource from the database without scheduling operations on backend
+//
+//	and without checking current state of the resource. It is intended to be used
+//	for removing resource stuck in transitioning state.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/openstack-dns-recordsets/{uuid}/unlink/ (the `OpenstackDnsRecordsetsUnlink` operationId).
+func (c *ClientWithResponses) OpenstackDnsRecordsetsUnlinkWithResponse(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*OpenstackDnsRecordsetsUnlinkResponse, error) {
+	rsp, err := c.OpenstackDnsRecordsetsUnlink(ctx, uuid, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseOpenstackDnsRecordsetsUnlinkResponse(rsp)
+}
+
+// OpenstackDnsZonesListWithResponse List DNS zones
+//
+// Designate zones of the OpenStack tenants you can see.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/openstack-dns-zones/ (the `OpenstackDnsZonesList` operationId).
+func (c *ClientWithResponses) OpenstackDnsZonesListWithResponse(ctx context.Context, params *OpenstackDnsZonesListParams, reqEditors ...RequestEditorFn) (*OpenstackDnsZonesListResponse, error) {
+	rsp, err := c.OpenstackDnsZonesList(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseOpenstackDnsZonesListResponse(rsp)
+}
+
+// OpenstackDnsZonesCountWithResponse List DNS zones
+//
+// Get number of items in the collection matching the request parameters.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with HEAD /api/openstack-dns-zones/ (the `OpenstackDnsZonesCount` operationId).
+func (c *ClientWithResponses) OpenstackDnsZonesCountWithResponse(ctx context.Context, params *OpenstackDnsZonesCountParams, reqEditors ...RequestEditorFn) (*OpenstackDnsZonesCountResponse, error) {
+	rsp, err := c.OpenstackDnsZonesCount(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseOpenstackDnsZonesCountResponse(rsp)
+}
+
+// OpenstackDnsZonesDestroyWithResponse Delete DNS zone
+//
+// Delete the zone and all its recordsets from Designate.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /api/openstack-dns-zones/{uuid}/ (the `OpenstackDnsZonesDestroy` operationId).
+func (c *ClientWithResponses) OpenstackDnsZonesDestroyWithResponse(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*OpenstackDnsZonesDestroyResponse, error) {
+	rsp, err := c.OpenstackDnsZonesDestroy(ctx, uuid, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseOpenstackDnsZonesDestroyResponse(rsp)
+}
+
+// OpenstackDnsZonesRetrieveWithResponse Get DNS zone details
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/openstack-dns-zones/{uuid}/ (the `OpenstackDnsZonesRetrieve` operationId).
+func (c *ClientWithResponses) OpenstackDnsZonesRetrieveWithResponse(ctx context.Context, uuid openapi_types.UUID, params *OpenstackDnsZonesRetrieveParams, reqEditors ...RequestEditorFn) (*OpenstackDnsZonesRetrieveResponse, error) {
+	rsp, err := c.OpenstackDnsZonesRetrieve(ctx, uuid, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseOpenstackDnsZonesRetrieveResponse(rsp)
+}
+
+// OpenstackDnsZonesPartialUpdateWithBodyWithResponse Partially update DNS zone
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /api/openstack-dns-zones/{uuid}/ (the `OpenstackDnsZonesPartialUpdate` operationId).
+func (c *ClientWithResponses) OpenstackDnsZonesPartialUpdateWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*OpenstackDnsZonesPartialUpdateResponse, error) {
+	rsp, err := c.OpenstackDnsZonesPartialUpdateWithBody(ctx, uuid, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseOpenstackDnsZonesPartialUpdateResponse(rsp)
+}
+
+// OpenstackDnsZonesPartialUpdateWithResponse Partially update DNS zone
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /api/openstack-dns-zones/{uuid}/ (the `OpenstackDnsZonesPartialUpdate` operationId).
+func (c *ClientWithResponses) OpenstackDnsZonesPartialUpdateWithResponse(ctx context.Context, uuid openapi_types.UUID, body OpenstackDnsZonesPartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*OpenstackDnsZonesPartialUpdateResponse, error) {
+	rsp, err := c.OpenstackDnsZonesPartialUpdate(ctx, uuid, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseOpenstackDnsZonesPartialUpdateResponse(rsp)
+}
+
+// OpenstackDnsZonesUpdateWithBodyWithResponse Update DNS zone
+//
+// Change the zone's contact email, default TTL or description.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /api/openstack-dns-zones/{uuid}/ (the `OpenstackDnsZonesUpdate` operationId).
+func (c *ClientWithResponses) OpenstackDnsZonesUpdateWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*OpenstackDnsZonesUpdateResponse, error) {
+	rsp, err := c.OpenstackDnsZonesUpdateWithBody(ctx, uuid, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseOpenstackDnsZonesUpdateResponse(rsp)
+}
+
+// OpenstackDnsZonesUpdateWithResponse Update DNS zone
+//
+// Change the zone's contact email, default TTL or description.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /api/openstack-dns-zones/{uuid}/ (the `OpenstackDnsZonesUpdate` operationId).
+func (c *ClientWithResponses) OpenstackDnsZonesUpdateWithResponse(ctx context.Context, uuid openapi_types.UUID, body OpenstackDnsZonesUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*OpenstackDnsZonesUpdateResponse, error) {
+	rsp, err := c.OpenstackDnsZonesUpdate(ctx, uuid, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseOpenstackDnsZonesUpdateResponse(rsp)
+}
+
+// OpenstackDnsZonesCreateRecordsetWithBodyWithResponse Create DNS recordset
+//
+// Create a recordset in the zone. The name may be fully qualified, relative to the zone (www), or @ for the zone itself.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/openstack-dns-zones/{uuid}/create_recordset/ (the `OpenstackDnsZonesCreateRecordset` operationId).
+func (c *ClientWithResponses) OpenstackDnsZonesCreateRecordsetWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*OpenstackDnsZonesCreateRecordsetResponse, error) {
+	rsp, err := c.OpenstackDnsZonesCreateRecordsetWithBody(ctx, uuid, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseOpenstackDnsZonesCreateRecordsetResponse(rsp)
+}
+
+// OpenstackDnsZonesCreateRecordsetWithResponse Create DNS recordset
+//
+// Create a recordset in the zone. The name may be fully qualified, relative to the zone (www), or @ for the zone itself.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/openstack-dns-zones/{uuid}/create_recordset/ (the `OpenstackDnsZonesCreateRecordset` operationId).
+func (c *ClientWithResponses) OpenstackDnsZonesCreateRecordsetWithResponse(ctx context.Context, uuid openapi_types.UUID, body OpenstackDnsZonesCreateRecordsetJSONRequestBody, reqEditors ...RequestEditorFn) (*OpenstackDnsZonesCreateRecordsetResponse, error) {
+	rsp, err := c.OpenstackDnsZonesCreateRecordset(ctx, uuid, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseOpenstackDnsZonesCreateRecordsetResponse(rsp)
+}
+
+// OpenstackDnsZonesPullWithResponse Synchronize resource state
+//
+// Schedule an asynchronous pull operation to synchronize resource state from the backend. Returns 202 if the pull was scheduled successfully, or 409 if the pull operation is not implemented for this resource type.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/openstack-dns-zones/{uuid}/pull/ (the `OpenstackDnsZonesPull` operationId).
+func (c *ClientWithResponses) OpenstackDnsZonesPullWithResponse(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*OpenstackDnsZonesPullResponse, error) {
+	rsp, err := c.OpenstackDnsZonesPull(ctx, uuid, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseOpenstackDnsZonesPullResponse(rsp)
+}
+
+// OpenstackDnsZonesSetErredWithBodyWithResponse Mark resource as ERRED
+//
+// Manually transition the resource to ERRED state. This is useful for resources stuck in transitional states (CREATING, UPDATING, DELETING) that cannot be synced via pull. Staff-only operation.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/openstack-dns-zones/{uuid}/set_erred/ (the `OpenstackDnsZonesSetErred` operationId).
+func (c *ClientWithResponses) OpenstackDnsZonesSetErredWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*OpenstackDnsZonesSetErredResponse, error) {
+	rsp, err := c.OpenstackDnsZonesSetErredWithBody(ctx, uuid, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseOpenstackDnsZonesSetErredResponse(rsp)
+}
+
+// OpenstackDnsZonesSetErredWithResponse Mark resource as ERRED
+//
+// Manually transition the resource to ERRED state. This is useful for resources stuck in transitional states (CREATING, UPDATING, DELETING) that cannot be synced via pull. Staff-only operation.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/openstack-dns-zones/{uuid}/set_erred/ (the `OpenstackDnsZonesSetErred` operationId).
+func (c *ClientWithResponses) OpenstackDnsZonesSetErredWithResponse(ctx context.Context, uuid openapi_types.UUID, body OpenstackDnsZonesSetErredJSONRequestBody, reqEditors ...RequestEditorFn) (*OpenstackDnsZonesSetErredResponse, error) {
+	rsp, err := c.OpenstackDnsZonesSetErred(ctx, uuid, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseOpenstackDnsZonesSetErredResponse(rsp)
+}
+
+// OpenstackDnsZonesSetOkWithResponse Mark resource as OK
+//
+// Manually transition the resource to OK state and clear error fields. Staff-only operation.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/openstack-dns-zones/{uuid}/set_ok/ (the `OpenstackDnsZonesSetOk` operationId).
+func (c *ClientWithResponses) OpenstackDnsZonesSetOkWithResponse(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*OpenstackDnsZonesSetOkResponse, error) {
+	rsp, err := c.OpenstackDnsZonesSetOk(ctx, uuid, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseOpenstackDnsZonesSetOkResponse(rsp)
+}
+
+// OpenstackDnsZonesShareWithBodyWithResponse Share DNS zone
+//
+// Share the zone with another tenant of the same cloud. Its project may then see the zone and manage recordsets of its own in it.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/openstack-dns-zones/{uuid}/share/ (the `OpenstackDnsZonesShare` operationId).
+func (c *ClientWithResponses) OpenstackDnsZonesShareWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*OpenstackDnsZonesShareResponse, error) {
+	rsp, err := c.OpenstackDnsZonesShareWithBody(ctx, uuid, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseOpenstackDnsZonesShareResponse(rsp)
+}
+
+// OpenstackDnsZonesShareWithResponse Share DNS zone
+//
+// Share the zone with another tenant of the same cloud. Its project may then see the zone and manage recordsets of its own in it.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/openstack-dns-zones/{uuid}/share/ (the `OpenstackDnsZonesShare` operationId).
+func (c *ClientWithResponses) OpenstackDnsZonesShareWithResponse(ctx context.Context, uuid openapi_types.UUID, body OpenstackDnsZonesShareJSONRequestBody, reqEditors ...RequestEditorFn) (*OpenstackDnsZonesShareResponse, error) {
+	rsp, err := c.OpenstackDnsZonesShare(ctx, uuid, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseOpenstackDnsZonesShareResponse(rsp)
+}
+
+// OpenstackDnsZonesUnlinkWithResponse Unlink resource
+//
+// Delete resource from the database without scheduling operations on backend
+//
+//	and without checking current state of the resource. It is intended to be used
+//	for removing resource stuck in transitioning state.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/openstack-dns-zones/{uuid}/unlink/ (the `OpenstackDnsZonesUnlink` operationId).
+func (c *ClientWithResponses) OpenstackDnsZonesUnlinkWithResponse(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*OpenstackDnsZonesUnlinkResponse, error) {
+	rsp, err := c.OpenstackDnsZonesUnlink(ctx, uuid, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseOpenstackDnsZonesUnlinkResponse(rsp)
+}
+
+// OpenstackDnsZonesUnshareWithBodyWithResponse Unshare DNS zone
+//
+// Stop sharing the zone with a project, given by one of the zone's shares. Refused with 409 while that project still has recordsets in the zone, as Designate would refuse it.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/openstack-dns-zones/{uuid}/unshare/ (the `OpenstackDnsZonesUnshare` operationId).
+func (c *ClientWithResponses) OpenstackDnsZonesUnshareWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*OpenstackDnsZonesUnshareResponse, error) {
+	rsp, err := c.OpenstackDnsZonesUnshareWithBody(ctx, uuid, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseOpenstackDnsZonesUnshareResponse(rsp)
+}
+
+// OpenstackDnsZonesUnshareWithResponse Unshare DNS zone
+//
+// Stop sharing the zone with a project, given by one of the zone's shares. Refused with 409 while that project still has recordsets in the zone, as Designate would refuse it.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/openstack-dns-zones/{uuid}/unshare/ (the `OpenstackDnsZonesUnshare` operationId).
+func (c *ClientWithResponses) OpenstackDnsZonesUnshareWithResponse(ctx context.Context, uuid openapi_types.UUID, body OpenstackDnsZonesUnshareJSONRequestBody, reqEditors ...RequestEditorFn) (*OpenstackDnsZonesUnshareResponse, error) {
+	rsp, err := c.OpenstackDnsZonesUnshare(ctx, uuid, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseOpenstackDnsZonesUnshareResponse(rsp)
+}
+
 // OpenstackExternalNetworksListWithResponse List external networks
 //
 // Get a list of provider-level external networks discovered from OpenStack.
@@ -747843,6 +753848,36 @@ func (c *ClientWithResponses) OpenstackTenantsChangePasswordWithResponse(ctx con
 	return ParseOpenstackTenantsChangePasswordResponse(rsp)
 }
 
+// OpenstackTenantsCreateDnsZoneWithBodyWithResponse Create DNS zone
+//
+// Create a Designate zone for the tenant.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/openstack-tenants/{uuid}/create_dns_zone/ (the `OpenstackTenantsCreateDnsZone` operationId).
+func (c *ClientWithResponses) OpenstackTenantsCreateDnsZoneWithBodyWithResponse(ctx context.Context, uuid openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*OpenstackTenantsCreateDnsZoneResponse, error) {
+	rsp, err := c.OpenstackTenantsCreateDnsZoneWithBody(ctx, uuid, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseOpenstackTenantsCreateDnsZoneResponse(rsp)
+}
+
+// OpenstackTenantsCreateDnsZoneWithResponse Create DNS zone
+//
+// Create a Designate zone for the tenant.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/openstack-tenants/{uuid}/create_dns_zone/ (the `OpenstackTenantsCreateDnsZone` operationId).
+func (c *ClientWithResponses) OpenstackTenantsCreateDnsZoneWithResponse(ctx context.Context, uuid openapi_types.UUID, body OpenstackTenantsCreateDnsZoneJSONRequestBody, reqEditors ...RequestEditorFn) (*OpenstackTenantsCreateDnsZoneResponse, error) {
+	rsp, err := c.OpenstackTenantsCreateDnsZone(ctx, uuid, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseOpenstackTenantsCreateDnsZoneResponse(rsp)
+}
+
 // OpenstackTenantsCreateFloatingIpWithBodyWithResponse Create floating IP for tenant
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
@@ -747968,6 +754003,21 @@ func (c *ClientWithResponses) OpenstackTenantsPullWithResponse(ctx context.Conte
 		return nil, err
 	}
 	return ParseOpenstackTenantsPullResponse(rsp)
+}
+
+// OpenstackTenantsPullDnsZonesWithResponse Pull DNS zones
+//
+// Trigger job to pull the tenant's DNS zones and recordsets from Designate.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/openstack-tenants/{uuid}/pull_dns_zones/ (the `OpenstackTenantsPullDnsZones` operationId).
+func (c *ClientWithResponses) OpenstackTenantsPullDnsZonesWithResponse(ctx context.Context, uuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*OpenstackTenantsPullDnsZonesResponse, error) {
+	rsp, err := c.OpenstackTenantsPullDnsZones(ctx, uuid, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseOpenstackTenantsPullDnsZonesResponse(rsp)
 }
 
 // OpenstackTenantsPullFloatingIpsWithResponse Pull floating IPs
@@ -822891,6 +828941,584 @@ func ParseOpenstackBackupsUnlinkResponse(rsp *http.Response) (*OpenstackBackupsU
 	return response, nil
 }
 
+// ParseOpenstackDnsRecordsetsListResponse parses an HTTP response from a OpenstackDnsRecordsetsListWithResponse call
+func ParseOpenstackDnsRecordsetsListResponse(rsp *http.Response) (*OpenstackDnsRecordsetsListResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &OpenstackDnsRecordsetsListResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest []OpenStackDnsRecordSet
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 200:
+		var headers OpenstackDnsRecordsetsListResponse200Headers
+		if values := rsp.Header.Values("x-result-count"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "x-result-count", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XResultCount = &value
+		}
+		response.Headers200 = &headers
+	}
+
+	return response, nil
+}
+
+// ParseOpenstackDnsRecordsetsCountResponse parses an HTTP response from a OpenstackDnsRecordsetsCountWithResponse call
+func ParseOpenstackDnsRecordsetsCountResponse(rsp *http.Response) (*OpenstackDnsRecordsetsCountResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &OpenstackDnsRecordsetsCountResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParseOpenstackDnsRecordsetsDestroyResponse parses an HTTP response from a OpenstackDnsRecordsetsDestroyWithResponse call
+func ParseOpenstackDnsRecordsetsDestroyResponse(rsp *http.Response) (*OpenstackDnsRecordsetsDestroyResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &OpenstackDnsRecordsetsDestroyResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParseOpenstackDnsRecordsetsRetrieveResponse parses an HTTP response from a OpenstackDnsRecordsetsRetrieveWithResponse call
+func ParseOpenstackDnsRecordsetsRetrieveResponse(rsp *http.Response) (*OpenstackDnsRecordsetsRetrieveResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &OpenstackDnsRecordsetsRetrieveResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest OpenStackDnsRecordSet
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseOpenstackDnsRecordsetsPartialUpdateResponse parses an HTTP response from a OpenstackDnsRecordsetsPartialUpdateWithResponse call
+func ParseOpenstackDnsRecordsetsPartialUpdateResponse(rsp *http.Response) (*OpenstackDnsRecordsetsPartialUpdateResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &OpenstackDnsRecordsetsPartialUpdateResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest OpenStackDnsRecordSet
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseOpenstackDnsRecordsetsUpdateResponse parses an HTTP response from a OpenstackDnsRecordsetsUpdateWithResponse call
+func ParseOpenstackDnsRecordsetsUpdateResponse(rsp *http.Response) (*OpenstackDnsRecordsetsUpdateResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &OpenstackDnsRecordsetsUpdateResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest OpenStackDnsRecordSet
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseOpenstackDnsRecordsetsPullResponse parses an HTTP response from a OpenstackDnsRecordsetsPullWithResponse call
+func ParseOpenstackDnsRecordsetsPullResponse(rsp *http.Response) (*OpenstackDnsRecordsetsPullResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &OpenstackDnsRecordsetsPullResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
+		var dest Detail
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON202 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Detail
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseOpenstackDnsRecordsetsSetErredResponse parses an HTTP response from a OpenstackDnsRecordsetsSetErredWithResponse call
+func ParseOpenstackDnsRecordsetsSetErredResponse(rsp *http.Response) (*OpenstackDnsRecordsetsSetErredResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &OpenstackDnsRecordsetsSetErredResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest Detail
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseOpenstackDnsRecordsetsSetOkResponse parses an HTTP response from a OpenstackDnsRecordsetsSetOkWithResponse call
+func ParseOpenstackDnsRecordsetsSetOkResponse(rsp *http.Response) (*OpenstackDnsRecordsetsSetOkResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &OpenstackDnsRecordsetsSetOkResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest Detail
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseOpenstackDnsRecordsetsUnlinkResponse parses an HTTP response from a OpenstackDnsRecordsetsUnlinkWithResponse call
+func ParseOpenstackDnsRecordsetsUnlinkResponse(rsp *http.Response) (*OpenstackDnsRecordsetsUnlinkResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &OpenstackDnsRecordsetsUnlinkResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParseOpenstackDnsZonesListResponse parses an HTTP response from a OpenstackDnsZonesListWithResponse call
+func ParseOpenstackDnsZonesListResponse(rsp *http.Response) (*OpenstackDnsZonesListResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &OpenstackDnsZonesListResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest []OpenStackDnsZone
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 200:
+		var headers OpenstackDnsZonesListResponse200Headers
+		if values := rsp.Header.Values("x-result-count"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "x-result-count", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XResultCount = &value
+		}
+		response.Headers200 = &headers
+	}
+
+	return response, nil
+}
+
+// ParseOpenstackDnsZonesCountResponse parses an HTTP response from a OpenstackDnsZonesCountWithResponse call
+func ParseOpenstackDnsZonesCountResponse(rsp *http.Response) (*OpenstackDnsZonesCountResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &OpenstackDnsZonesCountResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParseOpenstackDnsZonesDestroyResponse parses an HTTP response from a OpenstackDnsZonesDestroyWithResponse call
+func ParseOpenstackDnsZonesDestroyResponse(rsp *http.Response) (*OpenstackDnsZonesDestroyResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &OpenstackDnsZonesDestroyResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParseOpenstackDnsZonesRetrieveResponse parses an HTTP response from a OpenstackDnsZonesRetrieveWithResponse call
+func ParseOpenstackDnsZonesRetrieveResponse(rsp *http.Response) (*OpenstackDnsZonesRetrieveResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &OpenstackDnsZonesRetrieveResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest OpenStackDnsZone
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseOpenstackDnsZonesPartialUpdateResponse parses an HTTP response from a OpenstackDnsZonesPartialUpdateWithResponse call
+func ParseOpenstackDnsZonesPartialUpdateResponse(rsp *http.Response) (*OpenstackDnsZonesPartialUpdateResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &OpenstackDnsZonesPartialUpdateResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest OpenStackDnsZone
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseOpenstackDnsZonesUpdateResponse parses an HTTP response from a OpenstackDnsZonesUpdateWithResponse call
+func ParseOpenstackDnsZonesUpdateResponse(rsp *http.Response) (*OpenstackDnsZonesUpdateResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &OpenstackDnsZonesUpdateResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest OpenStackDnsZone
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseOpenstackDnsZonesCreateRecordsetResponse parses an HTTP response from a OpenstackDnsZonesCreateRecordsetWithResponse call
+func ParseOpenstackDnsZonesCreateRecordsetResponse(rsp *http.Response) (*OpenstackDnsZonesCreateRecordsetResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &OpenstackDnsZonesCreateRecordsetResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest OpenStackDnsRecordSet
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseOpenstackDnsZonesPullResponse parses an HTTP response from a OpenstackDnsZonesPullWithResponse call
+func ParseOpenstackDnsZonesPullResponse(rsp *http.Response) (*OpenstackDnsZonesPullResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &OpenstackDnsZonesPullResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
+		var dest Detail
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON202 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Detail
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseOpenstackDnsZonesSetErredResponse parses an HTTP response from a OpenstackDnsZonesSetErredWithResponse call
+func ParseOpenstackDnsZonesSetErredResponse(rsp *http.Response) (*OpenstackDnsZonesSetErredResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &OpenstackDnsZonesSetErredResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest Detail
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseOpenstackDnsZonesSetOkResponse parses an HTTP response from a OpenstackDnsZonesSetOkWithResponse call
+func ParseOpenstackDnsZonesSetOkResponse(rsp *http.Response) (*OpenstackDnsZonesSetOkResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &OpenstackDnsZonesSetOkResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest Detail
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseOpenstackDnsZonesShareResponse parses an HTTP response from a OpenstackDnsZonesShareWithResponse call
+func ParseOpenstackDnsZonesShareResponse(rsp *http.Response) (*OpenstackDnsZonesShareResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &OpenstackDnsZonesShareResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
+		var dest Status
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON202 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseOpenstackDnsZonesUnlinkResponse parses an HTTP response from a OpenstackDnsZonesUnlinkWithResponse call
+func ParseOpenstackDnsZonesUnlinkResponse(rsp *http.Response) (*OpenstackDnsZonesUnlinkResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &OpenstackDnsZonesUnlinkResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParseOpenstackDnsZonesUnshareResponse parses an HTTP response from a OpenstackDnsZonesUnshareWithResponse call
+func ParseOpenstackDnsZonesUnshareResponse(rsp *http.Response) (*OpenstackDnsZonesUnshareResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &OpenstackDnsZonesUnshareResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
+		var dest Status
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON202 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseOpenstackExternalNetworksListResponse parses an HTTP response from a OpenstackExternalNetworksListWithResponse call
 func ParseOpenstackExternalNetworksListResponse(rsp *http.Response) (*OpenstackExternalNetworksListResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -828492,6 +835120,32 @@ func ParseOpenstackTenantsChangePasswordResponse(rsp *http.Response) (*Openstack
 	return response, nil
 }
 
+// ParseOpenstackTenantsCreateDnsZoneResponse parses an HTTP response from a OpenstackTenantsCreateDnsZoneWithResponse call
+func ParseOpenstackTenantsCreateDnsZoneResponse(rsp *http.Response) (*OpenstackTenantsCreateDnsZoneResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &OpenstackTenantsCreateDnsZoneResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest OpenStackDnsZone
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseOpenstackTenantsCreateFloatingIpResponse parses an HTTP response from a OpenstackTenantsCreateFloatingIpWithResponse call
 func ParseOpenstackTenantsCreateFloatingIpResponse(rsp *http.Response) (*OpenstackTenantsCreateFloatingIpResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -828623,6 +835277,32 @@ func ParseOpenstackTenantsPullResponse(rsp *http.Response) (*OpenstackTenantsPul
 			return nil, err
 		}
 		response.JSON409 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseOpenstackTenantsPullDnsZonesResponse parses an HTTP response from a OpenstackTenantsPullDnsZonesWithResponse call
+func ParseOpenstackTenantsPullDnsZonesResponse(rsp *http.Response) (*OpenstackTenantsPullDnsZonesResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &OpenstackTenantsPullDnsZonesResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
+		var dest Status
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON202 = &dest
 
 	}
 
